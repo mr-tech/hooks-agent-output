@@ -239,8 +239,7 @@ in `tools/check-repo-baseline.json`, one entry per failure, each with its reason
 predecessor-era documents of chains before 012 described above, and four closed chain documents that
 carry no stage suffix. A baseline entry that matches no current failure is printed as a `BASELINE`
 warning. A stage agent runs the check to validate **its own output** (the documents its run wrote)
-and fixes its own defects before handing back. Failures in documents it did not write are not its
-findings to carry: they go to `INBOX.md`, never into a chain's stage document.
+and fixes its own defects before handing back.
 
 ## Coordination files
 
@@ -249,9 +248,6 @@ that owns the domain, and never by editing this repo's other files. **The hooks 
 it** (owner ruling, 2026-08-23) and processes it at spawn; it is the session other domains address. `OPEN_QUESTIONS.md` holds what
 only the owner can decide. `TODO.md` holds what is not started. `OWNER-QUEUE.md` holds items waiting
 on the owner, written so each can be acted on without opening another document.
-
-**Resolution is deletion in all four.** A resolved entry is deleted, not ticked — the memory is the
-change it caused: the edit, the commit, the file that now exists.
 
 ## Where the rules actually live
 
