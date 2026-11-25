@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-798 documents · 19 numbered chains · 580 unnumbered.
+801 documents · 19 numbered chains · 583 unnumbered.
 
 ---
 
@@ -122,7 +122,7 @@ closed. A document's path changes when it closes; its name does not.
 | retrospective | `retrospectives/closed/016-send-check-validity-retrospective.md` | Processed |
 | UAT | `uat/closed/016-send-check-validity-uat.md` | Released — APPROVED FOR RELEASE at website 395510e (plan revision 7), released at devops Phase 2D (pushed 2026-11-11T18:29:46Z). Pre-release rows B-1, B-2 and B-5 EXECUTED and PASS. Post-deploy rows B-3, B-4 and B-6 ride handoff/send-check-validity-post-deploy-2026-11-11.md with their unfixed values; UAT-1 LOW (B-6(b) is read on the red border, subject message 5996) is carried there. |
 
-### 017 — 1 open, 28 closed
+### 017 — 0 open, 29 closed
 
 | Stage | Location | Status |
 |---|---|---|
@@ -152,11 +152,11 @@ closed. A document's path changes when it closes; its name does not.
 | QA | `qa/closed/017-existing-items-backlog-m7-qa.md` | Released — Released at release identifier website master 787bec5 and generator prod 8512a1d (pushed 2026-11-19T20:11Z and 20:14Z by devops Stage 2); closed. Anchor fields above keep the values the document was written at. Post-deploy rows B-6 to B-11 ride handoff/017-existing-items-backlog-post-deploy-2026-11-19.md. |
 | QA | `qa/closed/017-existing-items-backlog-m8-qa.md` | Released — Released at release identifier website master 787bec5 and generator prod 8512a1d (pushed 2026-11-19T20:11Z and 20:14Z by devops Stage 2); closed. Anchor fields above keep the values the document was written at. Post-deploy rows B-6 to B-11 ride handoff/017-existing-items-backlog-post-deploy-2026-11-19.md. |
 | QA | `qa/closed/017-existing-items-backlog-qa.md` | Released — Released at release identifier website master 787bec5 and generator prod 8512a1d (pushed 2026-11-19T20:11Z and 20:14Z by devops Stage 2); closed. Anchor fields above keep the values the document was written at. Post-deploy rows B-6 to B-11 ride handoff/017-existing-items-backlog-post-deploy-2026-11-19.md. |
-| retrospective | `retrospectives/017-existing-items-backlog-retrospective.md` | Active — Written after chain 017's close-out (every stage document terminal and in closed/; released website master 787bec5, generator prod 8512a1d). Rests until pi runs on the owner's command. |
+| retrospective | `retrospectives/closed/017-existing-items-backlog-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | security | `security/closed/017-preview-image-generator-security-audit.md` | Review Complete — Review Complete 2026-11-19: pre-release security gate on the preview-image-generator delta 8de2b53..8512a1d (M6) APPROVED, no required control. The reviewed tip is the SHA released: generator prod and master at 8512a1d (ls-remote 20:21Z). L-001 LOW is the plan's exclusion X-21, accepted by the owner (D-32). The observations outside the reviewed delta are carried by steering/017-rulings.md (blocks 08:12Z, 09:01Z, 20:21Z) for the access-defects fixer chain. Nothing is owed by this document. |
 | UAT | `uat/closed/017-existing-items-backlog-uat.md` | Released — Released at release identifier website master 787bec5 and generator prod 8512a1d (pushed 2026-11-19T20:11Z and 20:14Z by devops Stage 2); closed. Anchor fields above keep the values the document was written at. Post-deploy rows B-6 to B-11 ride handoff/017-existing-items-backlog-post-deploy-2026-11-19.md. |
 
-### 018 — 1 open, 17 closed
+### 018 — 0 open, 18 closed
 
 | Stage | Location | Status |
 |---|---|---|
@@ -175,11 +175,11 @@ closed. A document's path changes when it closes; its name does not.
 | QA | `qa/closed/018-next-upgrade-save-size-cap-m3-qa.md` | Released — Released: website master moved 7923a1d to d1bb9b0 at 2026-11-20T08:07:52Z on the owner's release approval (deployment/closed/018-next-upgrade-save-size-cap-deployment.md). M3 PASS at website 969d92a (suite 2261/2261 exit 0), carried to d1bb9b0 by the effort-final verdict. Its function-trace assumption is NOT VERIFIED and carried as a stated limit by the post-deploy handoff. |
 | QA | `qa/closed/018-next-upgrade-save-size-cap-m4-qa.md` | Released — Released: website master moved 7923a1d to d1bb9b0 at 2026-11-20T08:07:52Z on the owner's release approval (deployment/closed/018-next-upgrade-save-size-cap-deployment.md). Effort-final Phase 2 PASS at website d1bb9b0 (62703f1); the release tip is d1bb9b0's tree. Register rows executed by UAT and devops (B-1 to B-5, B-9); B-6, B-7, B-8, B-10 ride the post-deploy handoff. |
 | QA | `qa/closed/018-next-upgrade-save-size-cap-qa.md` | Released — Released: website master moved 7923a1d to d1bb9b0 at 2026-11-20T08:07:52Z on the owner's release approval (deployment/closed/018-next-upgrade-save-size-cap-deployment.md). Phase 1 through revision 8 and the register B-1 to B-10. Pre-release rows B-1 to B-5 and B-9 EXECUTED; B-6, B-7, B-8, B-10 carried by handoff/018-next-upgrade-save-size-cap-post-deploy-2026-11-20.md. |
-| retrospective | `retrospectives/018-next-upgrade-save-size-cap-retrospective.md` | Active — Written after chain 018's close-out (every stage document terminal and in closed/; website master 7923a1d to d1bb9b0, released 2026-11-20T08:07:52Z; post-deploy carrier Addressed). Rests until pi runs on the owner's command. |
+| retrospective | `retrospectives/closed/018-next-upgrade-save-size-cap-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | security | `security/closed/018-next-upgrade-save-size-cap-security-audit.md` | Review Complete — APPROVED at website d1bb9b0, which is the released commit: website master moved to d1bb9b0 at 2026-11-20T08:07:52Z (deployment/closed/018-next-upgrade-save-size-cap-deployment.md). H-002 and M-001 are CLOSED in security/closed/website-deps-review-security-audit.md. On production, devops read Next.js 16.4.6 (B-7 PASS) and UAT read an over-limit save refused with 1 issue (B-6 PASS); security made no request to production. L-001 LOW stays OPEN, not blocking: a tRPC batch lets one request carry about 1,050 capped saves; carried by item 1 of handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md, with I-2 (item 5) and I-3 (its closing paragraph). I-1 and I-4 are stated limits. |
 | UAT | `uat/closed/018-next-upgrade-save-size-cap-uat.md` | Released — Released: website master moved 7923a1d to d1bb9b0 at 2026-11-20T08:07:52Z on the owner's release approval (deployment/closed/018-next-upgrade-save-size-cap-deployment.md). APPROVED FOR RELEASE at website d1bb9b0 (plan revision 8). Pre-release rows B-1 to B-4, B-9 and M5-d EXECUTED; B-5 discharged by devops (READY, deployment record). Post-deploy rows ride the devops handoff with UAT-1's B-7 instrument. |
 
-### 019 — 1 open, 18 closed
+### 019 — 0 open, 19 closed
 
 | Stage | Location | Status |
 |---|---|---|
@@ -200,7 +200,7 @@ closed. A document's path changes when it closes; its name does not.
 | QA | `qa/closed/019-slate-formatting-discord-engine-m5-qa.md` | Committed — Committed at website 48eb60a (devops Stage 1, 2026-11-25), awaiting release. |
 | QA | `qa/closed/019-slate-formatting-discord-engine-m6-qa.md` | Committed — Committed at website 48eb60a (devops Stage 1, 2026-11-25), awaiting release. |
 | QA | `qa/closed/019-slate-formatting-discord-engine-qa.md` | Committed — Committed at website 48eb60a (devops Stage 1, 2026-11-25), awaiting release. Register: B-1 to B-4 and B-6 to B-11 executed; B-5 carried by handoff/slate-formatting-link-targets-post-deploy-2026-11-25.md. |
-| retrospective | `retrospectives/019-slate-formatting-discord-engine-retrospective.md` | Active — Written after plan 019's close-out: every stage document terminal and in closed/; website master 5ec0621 to 48eb60a, pushed 2026-11-25T17:39Z. B-5 is carried by handoff/slate-formatting-link-targets-post-deploy-2026-11-25.md, and its reader had not fired when this was written. Resting state until pi runs on the owner's word. |
+| retrospective | `retrospectives/closed/019-slate-formatting-discord-engine-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | UAT | `uat/closed/019-slate-formatting-discord-engine-uat.md` | Committed — Committed at website 48eb60a (devops Stage 1, 2026-11-25), awaiting release. |
 
 ### 1 — 0 open, 8 closed
@@ -394,6 +394,7 @@ they are the ID-less artifacts that root new efforts.
 | deployment | `deployment/closed/fix-website-save-gate-embeds-deployment.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903 on origin (release-move.js exit 0; ls-remote read back). Fix branch merged and deleted. The owner's hooks.gg check and optional live-database read ride handoff/save-gate-embeds-owner-checks-on-hooks-gg-2026-11-11.md; they do not hold this record open. |
 | handoff | `handoff/017-existing-items-backlog-post-deploy-2026-11-19.md` | Open · priority normal — Carrier of plan 017's post-deploy rows B-6 to B-11 (QA's register) and the forward items that only production can decide, opened at devops Stage 1; both releases are live (E-WEBSITE-PUSH 2026-11-19T20:11Z, E-GENERATOR-PUSH 20:14Z, E-GENERATOR-START 20:15Z) and B-11 is executed; B-6 to B-10 are unread but B-7's first post-website read is 0 failures. B-7 is read by the scheduled headless reader B7R and B-10 by B10R (kit verification/017/post-deploy/kit/); B-6, B-8 and B-9 were moved to a test-account session by his selection (017 rulings block 2026-11-20T02:41Z) and executed PASS on 2026-11-20 (aaccb15), their item handoffs closed Addressed; B-11 is devops's at each deploy. Open: B-7 and B-10. No row gates the release act or the commit. |
 | handoff | `handoff/anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` | Open · priority normal — The red test for a portaled popover's first load inside an open dialog discriminates only while its first case is the file's first render of Child.tsx. Owed: make every case a first load. Blocks nothing; the fix it guards is a static import. |
+| handoff | `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Nineteen architecture-record obligations that chains lodged in INBOX.md and no architect pass has landed (counts in Evidence): Problem Areas, dependency and release reconciliations for website releases 1ad625e to 48eb60a, and the 019 evergreen updates. Nothing here blocks a chain. |
 | handoff | `handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md` | Open · priority normal — Two chain-012 items were each explicitly routed to "handoff material under D18" and no handoff was ever created, so both survived only inside documents that are now in `closed/`. This document is that destination, written after the fact. Both concern the same file - `src/scripts/backfillValid.ts` in `website` - and both are unclosed for the same underlying reason: **no DB-backed instrument exists in this environment**, so neither can be settled by the unit suite that closed everything else on chain 012. Neither is a defect in shipped behaviour; chain 012 released with both known, bounded and accepted on the record. Nothing here reopens chain 012 or amends any of its findings. A third item, from chain 013, was added on 2026-11-11 by owner selection (Item 3). |
 | handoff | `handoff/bug-evaluation-fixes-unclosed-assumptions-2026-11-08.md` | Open · priority normal — Eight Assumption Not Checked items from chain 015's QA and code-review documents that no later document closes and no other carrier holds, found by the Phase 2D sweep and re-read at their sources. Each names the instrument that would close it and the signature of its falsity. None gates anything shipped. |
 | handoff | `handoff/bug-evaluation-research-pm2-show-lines-2026-11-10.md` | Open · priority normal — The bug-evaluation research document still advises pm2 show for the F-31 host read in two places; pm2 show also prints environment values from the invoking shell. The lines are the researcher's to strike or re-point. Nothing runs that command today: the owner-side read is verification/015/pig-host-read.sh, which never calls it. |
@@ -465,6 +466,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/project-utils-consumers-outside-workspace-lose-prisma-kysely-2026-11-22.md` | Open · priority normal — project-utils no longer installs prisma-kysely at runtime (released 2026-11-21). A tree outside the workspace that loads prisma-kysely through project-utils fails at its next re-pin. Known unread: /usr/local/bin/hooks-deprecated/cdn. Waits on a re-pin of such a tree. |
 | handoff | `handoff/pusher-message-update-channels-are-public-2026-11-19.md` | Open · priority normal — Pusher channels message-update-<id> are public and carry a save hash only. Left out of the access-defects fixer chain; no stage owns it yet. |
 | handoff | `handoff/qa-014-bc7-closing-observation-and-test-inventory-2026-11-10.md` | Open · priority normal — Item 1 (BC-7/AC8's terminal write) discharged by QA 2026-11-11. Left: the ID-less test inventory that chain 014 consumed is still Active (the analyst's), and item 3's vocabulary note. Nothing blocks on either. |
+| handoff | `handoff/record-decisions-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Sixteen inbox entries that each ask this record to take or decline an edit to its own convention file (CLAUDE.md), tools, settings, preamble or a closed document, plus one notice whose verbatim owner quote exists nowhere else. None is taken or declined yet; none blocks a chain. |
 | handoff | `handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` | Open · priority normal — Two items plan 016 excludes and does not discharge: the generic failure toast on a refused send (research F-14), and a File component's upload path (with removing File from the add menu). Neither blocks plan 016. The owner is shown both with plan 016 revision 1's Exclusions register. |
 | handoff | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | Open · priority normal — The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so the load and the normaliser disagree on the next line. Owed: a fence count that agrees with the engine. Blocks nothing in plan 019, where it is AC-6.9's residue. |
 | handoff | `handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | Open · priority normal — Three process conditions from plan 019's retrospective for the editor rebuild's plan. They bind only that effort's planning, and nothing waits on them until it opens. |
@@ -474,6 +476,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md` | Open · priority normal — Behaviour plan 019 shipped that no one read in a real browser, and where a user report about it is recorded. None holds the release. |
 | handoff | `handoff/slate-smart-quote-repair-untested-2026-11-24.md` | Open · priority normal — The Slate editor's smart-quote repair has no test, and a mutant that swaps its two replacements survives the whole suite. Owed: a test that reddens on that swap. Blocks nothing. |
 | handoff | `handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | Open · priority normal — Eight eslint errors in website src/components/SlateEditor/index.tsx, present since before plan 019 began. Plan 019 shipped them listed, at website master 48eb60a (2026-11-25T17:39Z); QA's release-tip read still counts 8. The fix goes to the editor rebuild, which rewrites this file. Its sizing document (planning/slate-editor-rebuild-sizing-2026-11-25.md) names this handoff for the rebuild plan to disposition at entry. |
+| handoff | `handoff/source-defects-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Five website test-hygiene findings (two files with comments outside the comment-gate allowlist, a test that mocks react, a load-sensitive timeout, a real-time sleep, a second load-sensitive timeout) and one seeded edge-import-graph suite test, lodged in INBOX.md and carried by no handoff. None blocks a chain. |
 | handoff | `handoff/statbot-api-key-env-schema-2026-11-21.md` | Open · priority normal — STATBOT_API_KEY is read from process.env directly by the two Statbot API handlers rather than through src/env.mjs. Owed only when env.mjs next enters a scope; blocks nothing. |
 | handoff | `handoff/typed-back-edit-leaves-saved-message-draft-2026-11-21.md` | Open · priority normal — Pre-existing, seen before and after fix-desktop-draft-as-typed: on a saved message, typing an edit back to the saved text and clicking away leaves the draft, and a reload still raises the leave prompt. One mechanism is read: an emptied author name stays {name:''}. A second, content-only case is unexplained. Blocks nothing; owed to the planner as a scoping input. |
 | handoff | `handoff/uat-local-stack-test-free-port-race-2026-11-11.md` | Open · priority normal — The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated. |
@@ -556,15 +559,15 @@ they are the ID-less artifacts that root new efforts.
 | retrospective | `retrospectives/closed/fix-hooks-record-shared-engine-retrospective.md` | Processed |
 | retrospective | `retrospectives/closed/fix-uat-local-stack-id-sequence-retrospective.md` | Processed |
 | retrospective | `retrospectives/closed/fix-website-save-gate-embeds-retrospective.md` | Processed |
-| retrospective | `retrospectives/fixer-batch-2026-11-20-retrospective.md` | Active — Fixer-batch retrospective over fix-dialog-closes-on-first-portal-load (website 1ad625e) and fix-personal-message-access (website 983681c), written after both chains closed out. Rests until pi runs on the owner's command. |
-| retrospective | `retrospectives/fixer-batch-2026-11-21-b-retrospective.md` | Active — Fixer-batch retrospective over fix-recent-message-ids (website 76da25c..6f76c6d) and fix-message-not-found (website 6f76c6d..f4baebb), both closed out; the second carries an escaped defect on handoff 7c3e91a4. Rests until pi runs on the owner's command. |
-| retrospective | `retrospectives/fixer-batch-2026-11-21-c-retrospective.md` | Active — Fixer-batch retrospective over fix-import-save-conflict (website f4baebb..b829314) and fix-get-one-absent-not-found (website b829314..b663b35), both released and closed out. |
-| retrospective | `retrospectives/fixer-batch-2026-11-21-retrospective.md` | Active — Fixer-batch retrospective over fix-message-page-header-decode (website 983681c..7923a1d), fix-trpc-batch-limit (website d1bb9b0..76da25c) and fix-website-dependency-audit (record tools, crontab line 2026-11-21T01:11Z), written after all three chains closed out. Rests until pi runs on the owner's command. |
-| retrospective | `retrospectives/fixes-2026-11-21-steering-hooks-3-retrospective.md` | Active — Fixer-batch retrospective over fix-message-link-import-empty (diagnosis only, closed on a known limit, no release) and fix-desktop-draft-as-typed (website b663b35..b68f94c, released, P-1 holds); both closed out. |
-| retrospective | `retrospectives/fixes-2026-11-21-steering-hooks-4-retrospective.md` | Active — Fixer-batch retrospective (batch of one) over fix-api-secret-compare (website b68f94c..0c14d5b, released 18:35:45Z after one QA Failed and one REJECTED round); awaiting pi on the owner's word. |
-| retrospective | `retrospectives/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | Active — Fixer-batch retrospective over one chain, fix-normalize-fence-loop (9c with 9f riding; released website af3d95a 2026-11-23T15:24Z); awaiting pi on the owner's word. |
-| retrospective | `retrospectives/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | Active — Fixer-batch retrospective over one chain, fix-image-uploader-url (9e; released website af3d95a -> 5ec0621 2026-11-23T18:36:07Z); awaiting pi on the owner's word. |
-| retrospective | `retrospectives/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | Active — Fixer-batch retrospective over seven chains of effort fixer-queue-2026-11-21 (released 2026-11-21T23:18Z to 2026-11-23T08:38Z); awaiting pi on the owner's word. |
+| retrospective | `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixer-batch-2026-11-21-b-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixer-batch-2026-11-21-c-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixer-batch-2026-11-21-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixes-2026-11-21-steering-hooks-3-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixes-2026-11-21-steering-hooks-4-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | security | `security/closed/fix-message-page-header-decode-security-audit.md` | Review Complete — APPROVED at website 7923a1d, which is website master at origin since 2026-11-20T02:34:40Z (deployment/closed/fix-message-page-header-decode-deployment.md). The change closes H-001 of security/website-deps-review-security-audit.md. No finding against the change. One read is still owed after the release, the production /_next/image request without the direct sharp: row P-1 of handoff/message-page-header-decode-post-deploy-2026-11-20.md, Owning-Stage devops. |
 | security | `security/closed/fix-personal-message-access-security-audit.md` | Review Complete — Review Complete 2026-11-20: security review of the personal-message access fix, APPROVED at website 983681c, which is the SHA released (website master, ls-remote read at closure). M-001 (MEDIUM, the getOne delete race) was fixed and verified at 983681c and is closed. RC-2, the post-deploy read of the session path on production, is carried by handoff/fix-personal-message-access-post-deploy-2026-11-20.md. I-2 (website dependency advisories) is carried by the INBOX.md entry and opened as its own review on the owner's selection. |
 | security | `security/closed/website-deps-review-security-audit.md` | Review Complete — Review delivered and its three findings CLOSED. The verdict BLOCKED_PENDING_REMEDIATION binds to website 983681c and is discharged: H-001 (HIGH) closed by the release of website 7923a1d (2026-11-20T02:34:40Z), H-002 (HIGH) and M-001 (MEDIUM) by the release of website d1bb9b0 (2026-11-20T08:07:52Z, deployment/closed/018-next-upgrade-save-size-cap-deployment.md). The dependency set production now runs is approved by security/closed/018-next-upgrade-save-size-cap-security-audit.md. On production, devops read Next.js 16.4.6 (row B-7 PASS) and UAT read an over-limit save refused with 1 issue (row B-6 PASS), both in handoff/018-next-upgrade-save-size-cap-post-deploy-2026-11-20.md; security made no request to production. What the review leaves is carried by handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md and one INBOX.md entry for the architect. |
@@ -1101,7 +1104,7 @@ they are the ID-less artifacts that root new efforts.
 | `017-existing-items-backlog-qa.md` | `qa/closed/017-existing-items-backlog-qa.md` |
 | `017-existing-items-backlog-release-tip-fix-code-review.md` | `code-review/closed/017-existing-items-backlog-release-tip-fix-code-review.md` |
 | `017-existing-items-backlog-release-tip-fix-implementation.md` | `implementation/closed/017-existing-items-backlog-release-tip-fix-implementation.md` |
-| `017-existing-items-backlog-retrospective.md` | `retrospectives/017-existing-items-backlog-retrospective.md` |
+| `017-existing-items-backlog-retrospective.md` | `retrospectives/closed/017-existing-items-backlog-retrospective.md` |
 | `017-existing-items-backlog-uat.md` | `uat/closed/017-existing-items-backlog-uat.md` |
 | `017-existing-items-backlog.md` | `planning/closed/017-existing-items-backlog.md` |
 | `017-preview-image-generator-security-audit.md` | `security/closed/017-preview-image-generator-security-audit.md` |
@@ -1133,7 +1136,7 @@ they are the ID-less artifacts that root new efforts.
 | `018-next-upgrade-save-size-cap-m4-qa.md` | `qa/closed/018-next-upgrade-save-size-cap-m4-qa.md` |
 | `018-next-upgrade-save-size-cap-post-deploy-2026-11-20.md` | `handoff/closed/018-next-upgrade-save-size-cap-post-deploy-2026-11-20.md` |
 | `018-next-upgrade-save-size-cap-qa.md` | `qa/closed/018-next-upgrade-save-size-cap-qa.md` |
-| `018-next-upgrade-save-size-cap-retrospective.md` | `retrospectives/018-next-upgrade-save-size-cap-retrospective.md` |
+| `018-next-upgrade-save-size-cap-retrospective.md` | `retrospectives/closed/018-next-upgrade-save-size-cap-retrospective.md` |
 | `018-next-upgrade-save-size-cap-security-audit.md` | `security/closed/018-next-upgrade-save-size-cap-security-audit.md` |
 | `018-next-upgrade-save-size-cap-uat.md` | `uat/closed/018-next-upgrade-save-size-cap-uat.md` |
 | `018-next-upgrade-save-size-cap.md` | `planning/closed/018-next-upgrade-save-size-cap.md` |
@@ -1162,7 +1165,7 @@ they are the ID-less artifacts that root new efforts.
 | `019-slate-formatting-discord-engine-m6-implementation.md` | `implementation/closed/019-slate-formatting-discord-engine-m6-implementation.md` |
 | `019-slate-formatting-discord-engine-m6-qa.md` | `qa/closed/019-slate-formatting-discord-engine-m6-qa.md` |
 | `019-slate-formatting-discord-engine-qa.md` | `qa/closed/019-slate-formatting-discord-engine-qa.md` |
-| `019-slate-formatting-discord-engine-retrospective.md` | `retrospectives/019-slate-formatting-discord-engine-retrospective.md` |
+| `019-slate-formatting-discord-engine-retrospective.md` | `retrospectives/closed/019-slate-formatting-discord-engine-retrospective.md` |
 | `019-slate-formatting-discord-engine-uat.md` | `uat/closed/019-slate-formatting-discord-engine-uat.md` |
 | `019-slate-formatting-discord-engine.md` | `planning/closed/019-slate-formatting-discord-engine.md` |
 | `2026-04-07-plan-005.md` | `deployment/closed/2026-04-07-plan-005.md` |
@@ -1189,6 +1192,7 @@ they are the ID-less artifacts that root new efforts.
 | `architect-hooks-017-closing.md` | `steering/backlog-2026-11-18-briefs/architect-hooks-017-closing.md` |
 | `architect-hooks-017-release-tip-delta.md` | `steering/backlog-2026-11-18-briefs/architect-hooks-017-release-tip-delta.md` |
 | `architect-hooks-017.md` | `steering/backlog-2026-11-18-briefs/architect-hooks-017.md` |
+| `architect-obligations-carried-from-the-inbox-2026-11-25.md` | `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` |
 | `architecture-record-reconciliation-owed-2026-11-10.md` | `handoff/closed/architecture-record-reconciliation-owed-2026-11-10.md` |
 | `assumptions-extract.md` | `verification/017/devops/assumptions-extract.md` |
 | `authorize-guild-admin-tests-membership-not-admin-bits-2026-11-19.md` | `handoff/closed/authorize-guild-admin-tests-membership-not-admin-bits-2026-11-19.md` |
@@ -1480,20 +1484,20 @@ they are the ID-less artifacts that root new efforts.
 | `fix-website-save-gate-embeds-implementation.md` | `implementation/closed/fix-website-save-gate-embeds-implementation.md` |
 | `fix-website-save-gate-embeds-qa.md` | `qa/closed/fix-website-save-gate-embeds-qa.md` |
 | `fix-website-save-gate-embeds-retrospective.md` | `retrospectives/closed/fix-website-save-gate-embeds-retrospective.md` |
-| `fixer-batch-2026-11-20-retrospective.md` | `retrospectives/fixer-batch-2026-11-20-retrospective.md` |
-| `fixer-batch-2026-11-21-b-retrospective.md` | `retrospectives/fixer-batch-2026-11-21-b-retrospective.md` |
-| `fixer-batch-2026-11-21-c-retrospective.md` | `retrospectives/fixer-batch-2026-11-21-c-retrospective.md` |
-| `fixer-batch-2026-11-21-retrospective.md` | `retrospectives/fixer-batch-2026-11-21-retrospective.md` |
+| `fixer-batch-2026-11-20-retrospective.md` | `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` |
+| `fixer-batch-2026-11-21-b-retrospective.md` | `retrospectives/closed/fixer-batch-2026-11-21-b-retrospective.md` |
+| `fixer-batch-2026-11-21-c-retrospective.md` | `retrospectives/closed/fixer-batch-2026-11-21-c-retrospective.md` |
+| `fixer-batch-2026-11-21-retrospective.md` | `retrospectives/closed/fixer-batch-2026-11-21-retrospective.md` |
 | `fixer-fix-dialog-closes-on-first-portal-load.md` | `steering/backlog-2026-11-18-briefs/fixer-fix-dialog-closes-on-first-portal-load.md` |
 | `fixer-queue-2026-11-21-rulings.md` | `steering/fixer-queue-2026-11-21-rulings.md` |
 | `fixer-queue-2026-11-21-standing.md` | `steering/fixer-queue-2026-11-21-standing.md` |
 | `fixer-save-gate-embeds-brief.md` | `steering/queue-hooks-briefs/fixer-save-gate-embeds-brief.md` |
 | `fixer-uat-local-stack-brief.md` | `steering/queue-hooks-briefs/fixer-uat-local-stack-brief.md` |
-| `fixes-2026-11-21-steering-hooks-3-retrospective.md` | `retrospectives/fixes-2026-11-21-steering-hooks-3-retrospective.md` |
-| `fixes-2026-11-21-steering-hooks-4-retrospective.md` | `retrospectives/fixes-2026-11-21-steering-hooks-4-retrospective.md` |
-| `fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | `retrospectives/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` |
-| `fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | `retrospectives/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` |
-| `fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | `retrospectives/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` |
+| `fixes-2026-11-21-steering-hooks-3-retrospective.md` | `retrospectives/closed/fixes-2026-11-21-steering-hooks-3-retrospective.md` |
+| `fixes-2026-11-21-steering-hooks-4-retrospective.md` | `retrospectives/closed/fixes-2026-11-21-steering-hooks-4-retrospective.md` |
+| `fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` |
+| `fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` |
+| `fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` |
 | `gap-dispositions.md` | `verification/015/effort-final/gap-dispositions.md` |
 | `get-one-absent-number-fails-without-not-found-2026-11-19.md` | `handoff/closed/get-one-absent-number-fails-without-not-found-2026-11-19.md` |
 | `get-one-absent-number-still-500-in-production-2026-11-21.md` | `handoff/closed/get-one-absent-number-still-500-in-production-2026-11-21.md` |
@@ -1564,6 +1568,7 @@ they are the ID-less artifacts that root new efforts.
 | `queue-hooks-rulings.md` | `steering/queue-hooks-rulings.md` |
 | `R1.md` | `verification/fix-website-dependency-audit/post-deploy/kit/briefs/R1.md` |
 | `README-code-review-instruments.md` | `verification/013/README-code-review-instruments.md` |
+| `record-decisions-carried-from-the-inbox-2026-11-25.md` | `handoff/record-decisions-carried-from-the-inbox-2026-11-25.md` |
 | `record-engine-code-reviewer-brief.md` | `steering/record-engine-briefs/record-engine-code-reviewer-brief.md` |
 | `record-engine-fixer-brief.md` | `steering/record-engine-briefs/record-engine-fixer-brief.md` |
 | `record-engine-qa-brief.md` | `steering/record-engine-briefs/record-engine-qa-brief.md` |
@@ -1614,6 +1619,7 @@ they are the ID-less artifacts that root new efforts.
 | `slate-quote-marker-normalize-iteration-cap-2026-11-24.md` | `handoff/closed/slate-quote-marker-normalize-iteration-cap-2026-11-24.md` |
 | `slate-smart-quote-repair-untested-2026-11-24.md` | `handoff/slate-smart-quote-repair-untested-2026-11-24.md` |
 | `slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | `handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` |
+| `source-defects-carried-from-the-inbox-2026-11-25.md` | `handoff/source-defects-carried-from-the-inbox-2026-11-25.md` |
 | `statbot-api-key-env-schema-2026-11-21.md` | `handoff/statbot-api-key-env-schema-2026-11-21.md` |
 | `step1-edit-snapshot.md` | `verification/017/qa-phase1/g6-walk/step1-edit-snapshot.md` |
 | `summary.md` | `verification/018/planning/base-validation/summary.md` |
