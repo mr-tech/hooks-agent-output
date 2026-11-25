@@ -26,7 +26,7 @@ QA Phase 1: `qa/019-slate-formatting-discord-engine-qa.md` (record `26f3a3c`). C
 |------|---------|---------|---------|
 | 2026-11-23T18:48 | steering-hooks-fixer (brief `steering/019-brief-implementer.md`) | Implement M2 to M6 | Plan Status set to In Progress (R-23, record `123448ca`). Baseline at `5ec0621`, the pinned install and build, then M2: commits `1005eec` and `22f3e58`. |
 | 2026-11-23T19:40 | qa-019 (message; QA record `0b00154b`, plan row R-26) | Fix round 2: QAF-29 MEDIUM, QAF-30 LOW | Fix commit `7dcedc9`. Section "Fix Round 2" below. |
-| 2026-11-23T19:24 | code-reviewer-019 (message; review record `a8588f39`) | Fix round 1: CR-1, CR-2 | Fix commit `78c5f74`. Section "Fix Round 1" below. CR-3 carried to M5. CR-4 deferred to M3's oracle round (stated below). |
+| 2026-11-23T19:22 | code-reviewer-019 (message; review record `a8588f39`) | Fix round 1: CR-1, CR-2 | Fix commit `78c5f74`. Section "Fix Round 1" below. CR-3 carried to M5. CR-4 deferred to M3's oracle round (stated below). Reconciled 2026-11-25T23:11: the first cell read 2026-11-23T19:24, later than the commit that introduced the row (2026-11-23T19:22Z); set to the commit minute. |
 | 2026-11-23T19:06 | implementer-019 | Checkpoint | Session prefix at 289,182 tokens (`cc-usage.py sessions`), past the 225K seam threshold, after M2. Resumption State written. M3 to M6 are not started. |
 | 2026-11-25T17:10 | devops-019 | Document closed | Status: Committed at website `48eb60a`, awaiting release. |
 

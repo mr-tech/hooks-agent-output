@@ -35,7 +35,7 @@ declaration file, so highlight.js's runtime is absent from `.next` and both call
 (architect AF-10, `../../architect-conformance/hljs-paths/`; critic F-21; QA QAF-10, `../../qa/m2-hljs-resolution/`). This run's
 form-B rows above show build, typecheck and suite passing, and none of them can see it.
 
-## Form A, final (`A-final/`, run 2026-11-20T05:1xZ–05:2xZ)
+## Form A, final (`A-final/`, run 2026-11-20T05:19Z–05:2xZ)
 
 Export of `7923a1d`; `tsconfig.json` with two keys (`moduleResolution` `bundler`; `ts-node` `moduleResolution` `node`), no `paths`
 entry, end-of-file newline kept (`A-final/tsconfig.diff`); `pnpm add next@16.4.6 @next/bundle-analyzer@16.4.6`; `pnpm update

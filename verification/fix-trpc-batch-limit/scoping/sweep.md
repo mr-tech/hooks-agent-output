@@ -209,8 +209,8 @@ At origin/master: `git -C website grep -n -E "getMessage" origin/master -- src/a
 ### Package managers
 
 - website: pnpm. `website:package.json:3` `"packageManager": "pnpm@10.28.2",`. Lockfile `website:pnpm-lock.yaml` (lockfileVersion '9.0', line 1). `website:pnpm-workspace.yaml` contains only `patchedDependencies:` (lines 1-2), no overrides key.
-- preview-image-generator: npm. Lockfile `preview-image-generator:package-lock.json` (lockfileVersion 2, line 3). No pnpm or yarn lockfile at origin/master.
-- project-utils: npm. Lockfile `project-utils:package-lock.json`. No override-like key in its manifest.
+- preview-image-generator: npm. Lockfile `preview-image-generator:package-lock.json` (lockfileVersion 2, line 3). No pnpm or yarn lockfile at origin/master. <!-- check-repo:ignore -->
+- project-utils: npm. Lockfile `project-utils:package-lock.json`. No override-like key in its manifest. <!-- check-repo:ignore -->
 
 ### Override-like keys per manifest
 
@@ -218,7 +218,7 @@ Instrument: `git -C <repo> grep -n -E '"(overrides|resolutions|pnpm|packageManag
 
 - `website:package.json:138` `"overrides": {` with `:139` `"semver": "^7.5.3"`. Top-level key. There is no `resolutions` and no `pnpm.overrides` key.
 - `preview-image-generator:package.json:38` `"overrides": {` with `:39` `"semver": "^7.5.3"`.
-- `project-utils:package.json`: no match (exit 1).
+- `project-utils:package.json`: no match (exit 1). <!-- check-repo:ignore -->
 
 ### Is the pin applied?
 
@@ -310,11 +310,11 @@ Region: `architecture/` (9 files at origin/master), `research/` incl. `research/
 ### Hits at origin/master (6 files)
 
 - `agent-output:architecture/closed/015-bug-evaluation-fixes-architecture-findings.md:72`. Quoted line (the match is "Planner batch"): `**Recommended to the planner** (carrier: planner-hooks-015, Planner batch; it can fold at the M9 carrier text or travel to devops as a note on the handoff it mints, with no review round of its own): in the M9 carrier line and RK-8's Instrument, replace "against the deployed engine" with "locally, on an export of the deployed commit under the deployed Node version, never on the generator host". Also mark the drift probe as a magnitude read, not a falsifier.`
-- `agent-output:planning/closed/007-components-v2-displayable-text-limit.md`
-- `agent-output:planning/closed/013-components-v2-editing-surfaces.md`
-- `agent-output:planning/closed/015-bug-evaluation-fixes.md`
-- `agent-output:planning/closed/016-send-check-validity.md`
-- `agent-output:research/competitive-feature-landscape-2026-11-08.md`
+- `planning/closed/007-components-v2-displayable-text-limit.md`
+- `planning/closed/013-components-v2-editing-surfaces.md`
+- `planning/closed/015-bug-evaluation-fixes.md`
+- `planning/closed/016-send-check-validity.md`
+- `research/competitive-feature-landscape-2026-11-08.md`
 
 No `security/`, `research/closed/` or `architecture/system-architecture.md` file matches at origin/master.
 
@@ -327,12 +327,12 @@ No `security/`, `research/closed/` or `architecture/system-architecture.md` file
 - `agent-output:architecture/closed/017-existing-items-backlog-architecture-findings.md:21`. Quote, excerpt: "...the Planner batch fold..."
 - `agent-output:architecture/closed/018-next-upgrade-save-size-cap-architecture-findings.md:22`, `:23`. Quote, excerpt: "...the Planner batch fold..."
 - `agent-output:architecture/closed/018-next-upgrade-save-size-cap-architecture-findings.md:64`. Quote, excerpt: "The H-001 leftover `x-query-params` write (X-7) sits in the same file,"
-- `agent-output:planning/closed/017-existing-items-backlog.md`
-- `agent-output:planning/closed/018-next-upgrade-save-size-cap.md`
-- `agent-output:security/closed/018-next-upgrade-save-size-cap-security-audit.md`
-- `agent-output:security/closed/fix-personal-message-access-security-audit.md`
-- `agent-output:security/closed/website-deps-review-security-audit.md`
-- `agent-output:security/closed/fix-message-page-header-decode-security-audit.md`
+- `planning/closed/017-existing-items-backlog.md`
+- `planning/closed/018-next-upgrade-save-size-cap.md`
+- `security/closed/018-next-upgrade-save-size-cap-security-audit.md`
+- `security/closed/fix-personal-message-access-security-audit.md`
+- `security/closed/website-deps-review-security-audit.md`
+- `security/closed/fix-message-page-header-decode-security-audit.md`
 
 ### Record sweep, what the predicate cannot see
 

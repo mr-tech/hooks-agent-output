@@ -246,7 +246,7 @@ hooks steering thread starts from `steering/fixer-queue-2026-11-21-standing.md` 
   `planning/slate-editor-rebuild-sizing-2026-11-25.md`.
 - **Carriers this thread owned:**
   - `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md`: trigger is the first user report or the rebuild's scoping.
-  - `handoff/slate-editor-index-preexisting-react-hooks-lint-errors-2026-11-24.md`: trigger is the rebuild's scoping.
+  - `handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md`: trigger is the rebuild's scoping.
   - `handoff/website-leftovers-outside-the-formatting-region-2026-11-25.md`.
   - `handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md`: items 4, 5 and 7, routing.
   - `handoff/slate-formatting-link-targets-post-deploy-2026-11-25.md` (B-5): its crontab reader B5R closes it on a PASS. A FAIL or no

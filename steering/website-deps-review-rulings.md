@@ -382,7 +382,7 @@ this file and an unrelated `convention-check.txt`.
 - Q "017 scripts": **Agent: delete both (Recommended)**, CHOSEN by selection. "I remove the two untracked files on your word here.
   The record holds nothing that depends on them." Not chosen: Agent: leave for cleanup.
 **Done:**
-- Removed `verification/fix-website-dependency-audit/code-review/live-run-one-key-removed-inbox.md` and
+- Removed `verification/fix-website-dependency-audit/code-review/live-run-one-key-removed-inbox.md` and <!-- check-repo:ignore: names the removed file on purpose -->
   `verification/017/devops/close-released.{py,sh}`; `ls` of all three failed after (3 of 3).
 - `OWNER-QUEUE.md` rewritten without its one item, so nothing of this thread's awaits him there.
 

@@ -119,7 +119,7 @@ so there is no test authorship to check.
 
 | Check | Where | Result |
 |---|---|---|
-| Suite | `git archive` export of `132a7ab`, `systemd-run --user --scope -p MemoryMax=8G npx vitest run --reporter=json` | 2358/2358 passed, 165 files, **process exit 0** (`code-review/suite-132a7ab.json`, `suite-132a7ab-exit.txt`) |
+| Suite | `git archive` export of `132a7ab`, `systemd-run --user --scope -p MemoryMax=8G npx vitest run --reporter=json` | 2358/2358 passed, 165 files, **process exit 0** (`verification/fix-delete-dead-cron/code-review/suite-132a7ab.json`, `suite-132a7ab-exit.txt`) |
 | Suite membership vs the fixer's base run | file paths made repo-relative and compared as sets | base 166, fix 165; only at base: `src/server/api/__tests__/cron.scheduled-selection.test.ts`; only at fix: nothing (`suite-membership-diff.txt`) |
 | Typecheck | same export, `npx next typegen` (exit 0), then `pnpm run typecheck` (both tsc programs) | **exit 0** (`typecheck-132a7ab.txt`) |
 | Convention check | `node ~/.claude/tools/convention-check.js /usr/local/bin/hooks/website --since=0c14d5b` | exit 0: 0 FAIL, 0 CANDIDATE, 23 SKIP (`convention-check.txt`). The SKIPs are the deleted paths, `package.json`/`pnpm-lock.yaml` (extensions outside the set), the untracked `.playwright-mcp/*.png`, and the id-token/basename check, which did not run because the checker does not implement the record's class verbatim. This change adds no comment, no test and no basename, so none of those checks has anything to examine. |

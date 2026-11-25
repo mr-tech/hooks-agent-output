@@ -26,9 +26,9 @@ for M3 is owed before M4 is handed on, see Outstanding 1).
 |------|---------|---------|---------|
 | 2026-11-23T23:05 | steering-hooks-fixer (message, resume M4), planner-019 (R-35, R-37, R-41/R-42, R-12), qa-019 (M3 Phase 2 QA Failed: QAF-32, QAF-33) | Resume M4 from the Resumption State; AC-3.7 per-input list; atoms read from element data (SL-12); M3 fix round | Slice 3 committed at `0b9f76f`, `5ccb54d`, `35c4b40`, `cf605d0`, `aa728f3`, `2149ce2`, `771c64f`; M3 fix at `380e82d`. |
 | 2026-11-23T21:33 | steering-hooks-fixer (message, session `2581957`) | Start plan 019 M4; send the flows that hold a decision before code | Flow ask sent 21:18Z. Slice 1 coded and committed. |
-| 2026-11-23T22:20 | (own order) | Slice 2c timestamps, slice 2d field name | Committed at `36924ae` and `6379abc`. |
-| 2026-11-23T22:12 | code-reviewer-019 (message, Round 3 sub-entry) | M3 CR-10 | Fixed at `2c1590f` (M3 document, Round 4); M3 re-handed. Slice 2b (emoji) committed at `c32e058`. |
-| 2026-11-23T22:05 | steering-hooks-fixer (message) | Continue M4 after `/clear`; Revision 10's AC-4.4 (D-17) approved by all three gates, mention code released | Slice 2a: mentions coded test-first and committed at `f131f06`. |
+| 2026-11-23T22:18 | (own order) | Slice 2c timestamps, slice 2d field name | Committed at `36924ae` and `6379abc`. Reconciled 2026-11-25T23:11: the first cell read 2026-11-23T22:20, later than the commit that introduced the row (2026-11-23T22:18Z); set to the commit minute. |
+| 2026-11-23T22:07 | code-reviewer-019 (message, Round 3 sub-entry) | M3 CR-10 | Fixed at `2c1590f` (M3 document, Round 4); M3 re-handed. Slice 2b (emoji) committed at `c32e058`. Reconciled 2026-11-25T23:11: the first cell read 2026-11-23T22:12, later than the commit that introduced the row (2026-11-23T22:07Z); set to the commit minute. |
+| 2026-11-23T22:00 | steering-hooks-fixer (message) | Continue M4 after `/clear`; Revision 10's AC-4.4 (D-17) approved by all three gates, mention code released | Slice 2a: mentions coded test-first and committed at `f131f06`. Reconciled 2026-11-25T23:11: the first cell read 2026-11-23T22:05, later than the commit that introduced the row (2026-11-23T22:00Z); set to the commit minute. |
 | 2026-11-25T17:10 | devops-019 | Document closed | Status: Committed at website `48eb60a`, awaiting release. |
 
 ## Implementation Summary
