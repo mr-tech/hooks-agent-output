@@ -3,29 +3,23 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Open
-Status-Detail: "Cycle 1 pass 1 on plan revision 1: REQUEST REVISION. 15 findings open (1 HIGH, 9 MEDIUM, 5 LOW). M2's size as one milestone is approved. OQ-3 to OQ-7 are open and ride M1. One owner-needing item is with steering (F-1)."
-Artifact-Revision: 1 — read whole at 37b92171; 05569a14 adds a Resumption State section and nothing else
-Reviewed-At: "37b92171 — repos=agent-output; website read at 48eb60a (origin/master)"
-Verdict: REQUEST REVISION
+Status-Detail: "Cycle 1 pass 2 on plan revision 2: APPROVED for M1, the analysis, to start. It is not an approval of implementation: OQ-3 to OQ-7 ride M1, and the pass on the revision that folds M1 gives that verdict. F-1 to F-15 are resolved. F-16 to F-18 (LOW) are open and land in the plan's next revision."
+Artifact-Revision: 2 — the delta from revision 1, read as git diff 37b92171..1bbb25cd
+Reviewed-At: "1bbb25cd — repos=agent-output; website read at 48eb60a (origin/master)"
+Verdict: APPROVED
 ---
 
 # Critique — Plan 020, the editor rebuild
 
-**Artifact**: `planning/020-slate-editor-rebuild.md`, revision 1 (`37b92171`), read whole. The record's tip `05569a14` adds one
-section to it, "Resumption State" (`git diff --numstat 37b92171 05569a14`: 39 added, 0 removed, one hunk after the changelog).
-That section's body was not read before this write (seam order). **Analysis**: none yet; M1 commissions it. **Roadmap**:
-`roadmap/` holds only `.gitkeep`, so alignment is judged against the rulings file and the architecture record.
-**Date**: 2026-11-26.
+**Artifact**: `planning/020-slate-editor-rebuild.md`, revision 2 (`1bbb25cd`). Revision 1 (`37b92171`) was read whole in pass 1;
+this pass read the delta. **Analysis**: none yet; M1 commissions it. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
+is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
 
-**Read for this pass.** `steering/020-brief-critic.md`, `steering/020-brief-common.md` and `steering/020-rulings.md`, whole.
-`research/closed/slate-editor-design-2026-11-25.md` and `planning/closed/slate-editor-rebuild-sizing-2026-11-25.md`, whole.
-`planning/closed/019-slate-formatting-discord-engine.md`: M6 whole, AC-3.2, AC-3.3, AC-5.1 to AC-5.8, M7, the rows D-4, D-13,
-D-21, D-25, D-28 and D-33, the Planner batch's preface and seven of its rows. `architecture/website.md` A-11 and A-12, and the
-two Problem Area rows of `architecture/system-architecture.md` by search. Six open handoffs whole (612ecc22, c9255485, ffab0db5,
-e11d87d1, 5b19c3e4, b8d8f875). `steering/selection-ledger/2026-11-26.md` whole. Website at `origin/master` `48eb60a`, by
-`git show`: `src/@types/slate.d.ts`, `SlateEditor/utils/onKeyDown.ts` and `SlateEditor/index.tsx` whole, two regions of
-`withNormalizeNode.ts`, the head of `discordOracle.ts`, and the installed `slate` and `slate-react` 0.123.0 for the soft-break
-path.
+**Read for pass 2.** `git diff -U1 37b92171 1bbb25cd -- planning/020-slate-editor-rebuild.md`, all 43 hunks (315 lines added,
+112 removed by `--numstat`). From the plan at `1bbb25cd`: the Decisions Register, "The edit class" and the Planner batch.
+`steering/020-rulings.md` whole, blocks 03:01Z and 03:02Z included. The architect's findings on revision 1
+(`architecture/020-slate-editor-rebuild-architecture-findings.md` at `8c9ab12f`) whole. Website at `origin/master` `48eb60a`,
+by `git show` and `git grep`, for the checks in § Assumption Not Checked. What pass 1 read is in that pass's commit (`d9d758f`).
 
 ## Changelog
 
@@ -33,428 +27,197 @@ path.
 |---|---|---|---|
 | 2026-11-26T02:55 | steering-020 (brief `steering/020-brief-critic.md`) | cycle 1 pass 1: plan revision 1, whole-document read | First pass of the cycle, so the whole plan was read at `37b92171`. New findings: F-1 to F-15 (1 HIGH, 9 MEDIUM, 5 LOW), all OPEN. Verdict REQUEST REVISION. M2's size as one milestone is approved. F-1 carries an owner-needing item, sent to steering. Five open questions (OQ-3 to OQ-7) are listed; each rides an M1 step. At the seam, F-4 and F-6 were marked as duplicates of QA Phase 1's QAF-1, QAF-2 and QAF-4. |
 | 2026-11-26T03:04 | steering-020 (message after the clear) | resume, no pass | Resumed after a `/clear` from this document's Resumption State at `9725fccd`. The cache-warm wake is armed again. Re-read: the session-start reads, this document, the plan's Decisions Register and the rulings file whole. Rulings block 03:02Z read: F-1's owner item is disposed by steering (D-7 holds and is not re-put; AN-8 takes the keyboard route's readable limbs), so Question 1 no longer waits on him; F-1's plan-text limbs stay OPEN until revision 2 is read. No claim in this document was re-verified. The plan's working tree shows revision 2 in progress and uncommitted (`git diff --numstat`: 94 added, 70 removed); only its Decisions Register was read, and nothing is judged from it. Record check: PASS, 256 baselined. |
+| 2026-11-26T03:10 | planner-hooks-020 (message naming `1bbb25c`) | cycle 1 pass 2: plan revision 2, delta-bounded | Artifact: revision 2 folds this critique's F-1 to F-15, the architect's AF-1 to AF-6 and QA Phase 1's QAF-1 to QAF-8. Findings addressed: F-1 to F-15, each verified in the delta and collapsed to its disposition line, RESOLVED. New findings: F-16 to F-18, all LOW. F-16 is a second member of the shape stated above F-2, so the stop authority fired on it and no revision is requested for it. Verdict APPROVED, scoped to M1's start. Question 2 is answered by the plan. The Resumption State of the checkpoint is discharged and removed. |
 
 ## Verdict
 
-**REQUEST REVISION — cycle 1 pass 1.**
+**APPROVED — cycle 1 pass 2, for M1 (the analysis) to start.**
 
-- **Pricing.** M2 is sized to the ask: the rebuild he chose (D-1), 019's editor criteria run again, and the items of the fired
-  handoffs the scoping determination placed in scope. One thing is not priced. M1 has grown from the four questions D-1's
-  question text names to eight, two of which need a mounted prototype of the passes (F-7). The paste population the widened
-  limbs take in (F-4) was read by QA Phase 1 while this pass ran, and by its reading adds no work to M2.
-- **M2 as one milestone: approved** (§ Scope Assessment). This approval does not wait on any finding.
-- **What the revision is asked for.** F-1 first: a premise put to him was wrong, and M1's AN-8 does not read the route his own
-  code names. Then F-2 to F-10, which are criteria that contradict each other, name a class that does not match the code, or
-  bind something unread. F-1, F-5 and F-7 change what M1 is commissioned to read, so they land before the analyst starts.
-- **Ladder.** Pass 1 of the cycle. The stop authority has not fired: no finding repeats a shape an earlier revision folded. F-2,
-  F-3 and F-4 are three members of one shape, stated once above F-2 so the revision closes it over its class.
-- **Routes to the owner.** One item, through steering: F-1's corrected premise on the curly-quote question.
+- **What this approves, and what it does not.** Revision 2 is fit for the analyst to work from. It is not an approval of
+  implementation. The plan makes M1 required before that, M1's fold changes criteria (the plan's "Owed re-verdicts" table lists
+  them), and the pass on that fold gives the implementation verdict.
+- **Pricing.** M2 is sized to the ask, and its production size is unchanged from revision 1. What M2 gained (a design-constraints
+  block, the caret table, the engine-not-ready table, the 4,097-line size, the six surfaces) each answers a finding of one of
+  the three gates; none is new machinery. M1 is now priced, and it is larger than revision 1 said: the analyst builds a
+  throwaway prototype of the passes and the loader, a first cut of part of the 865 replaced production lines. D-1's question
+  text, which is agent-authored, called the investigation "short". The undo question that text names cannot be read without
+  the passes running, so the prototype is inside what he was told, at a higher price. The plan's changelog states the delta.
+- **Ladder.** Pass 2 of the cycle. **The stop authority fired** on F-16: it is a second member of the shape stated above F-2,
+  after revision 2 folded the first three. The class is stated below as a property and its residue as a stated limit. No
+  REQUEST REVISION is issued on it.
+- **Open findings.** F-16, F-17 and F-18, all LOW. Each lands in the plan's next revision. One is already owed: the architect's
+  delta pass on revision 2 (`56ee1c72`, APPROVED_WITH_CHANGES on AF-7 by its commit subject; the document is read at this
+  pass's seam, after this commit) asks for a change. This critique stays Open until the three are read landed.
+- **Routes to the owner.** Nothing from this pass.
 
 ## Value Statement Assessment
 
-Present, in user-story form. The "so that" is checkable: "a long message is as safe to edit as a short one" is AC-2.4 and AC-2.5
-across the sized class, and "shows what I wrote whichever way it arrived" is AC-2.1 and AC-2.2. It serves D-1, whose option text
-is quoted beside it. M2 delivers it; nothing is deferred to a later phase. No roadmap document exists to check an epic or a Master
-Product Objective against. One limb is wider than the criteria behind it (F-14).
+Unchanged from pass 1, with F-14 landed: the "long pause" limb now states which edits it covers and its limit. The statement is
+a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delivers it without deferral.
 
 ## Assumption Not Checked
 
-This pass assumes that Discord's message box is built as research P1-2 to P1-9 describe it at build 679963, and does not test
-it. The served client was not fetched or read here, and the Objective, AC-2.6's caret rule and AC-2.10's "that is the mutant"
-all rest on the research's reading. If it is false, M1's own reads of the client (AN-1's history wrapper, AN-8's module read)
-would find a pass, a wrapper or a rewrite the research does not list, or module predicates that no longer match. The analyst
-owns closing it, at M1.
+This pass assumes that the two library mechanisms the new Design constraints rest on behave as the architect's AF-1 read them in
+`slate`, `slate-react` and `slate-history` at the installed versions, and does not test it: that passes run in the wrapper's
+`onChange` before the inner one reach the message in the same flush, and that passes run under `HistoryEditor.withoutSaving`
+after an undo or redo keep the redo stack. Neither was read or run here. If the first is false, AC-2.5's write arrives one
+keystroke late on the prototype. If the second is false, AN-1's two AF-1 sequences lose a redo or undo an unrelated edit. The
+architect owns the reading (its delta pass on revision 2 already reports a correction to AF-1 (b), unread here), and the analyst
+closes it by run at M1 AN-1.
 
-Premises run in this pass, each with its command and figure:
+Premises run in this pass, each with its command and figure. All website reads are at `origin/master` (`48eb60a`).
 
 | Premise | Command | Figure |
 |---|---|---|
-| Files importing Slate (P-2) | `git -C website grep -l "from 'slate" origin/master -- .` to a file; `wc -l <`; `grep -c src/components/SlateEditor/` | 39 files, 38 under the directory; the one outside is `src/@types/slate.d.ts` |
-| The paste differential AC-2.2 cites | `head -c 1500 verification/019/impl/m6-fix5-tip-40947a6/compare-paste-a7ad3f2-vs-40947a6.out.txt` | 15,966 pastes; at `40947a6`: 81 fresh-load, 2,658 text and 2,661 caret disagreements |
-| Is `carried` set by the loader | `git -C website grep -c carried origin/master -- src/components/SlateEditor/utils/getInitialValue.ts` | no match, exit 1 |
-| Version field | `git -C website show origin/master:package.json \| grep -c '"version"'` | 0 |
-| The nine mounted test files | `git -C website ls-tree -r --name-only origin/master -- src/components/SlateEditor \| grep -c '/SlateEditor\.[^/]*\.test\.tsx$'` | 9 |
-| D-1 to D-5's quoted words | `grep -cF` of each quoted string over the ledger day file and the two rulings files | each found, 1 or 2 |
-| The plan's later commit | `git diff --numstat 37b92171 05569a14 -- planning/020-slate-editor-rebuild.md` | 39 added, 0 removed |
+| The delta's size and boundary | `git diff --numstat 37b92171 1bbb25cd -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff | 315 added, 112 removed, 43 hunks; all read |
+| The plan file equals `1bbb25cd` | `git diff --quiet 1bbb25cd -- planning/020-slate-editor-rebuild.md` | exit 0 |
+| P-6's quoted comment | `git show origin/master:…/withNormalizeNode.ts \| grep -n -B2 'BAD_APOSTROPHE_CODEPOINTS ='` | the Stack Overflow link is the line above, as quoted |
+| `Surface` has six members | `git show origin/master:src/utils/markdown/engine.ts \| grep -n -A12 SURFACE_MASKS` | `content`, `embedDescription`, `fieldValue`, `embedTitle`, `embedTitleWithUrl`, `v2Text` |
+| The mounts' surface values | `git grep -n "surface=" origin/master -- src`, test files left out | the five files the plan names, with the values it names; `Desktop.tsx` and `Mobile.tsx` pass the prop through |
+| The editor's one engine parse site | `git grep -n parseLossless origin/master -- src`, test files left out | `unitParse.ts` `parseUnit` is the only caller under `SlateEditor/`; `emojiLift.ts` reaches the engine through `parseUnit` |
+| `nativeEmojiSpans` and `nativeSurfaceParse` | `git grep -n "export.*native…" origin/master -- …/discordOracle.ts` | both exported |
+| `roundTripInputs.ts` exports | `git grep -n "^export" origin/master -- …/roundTripInputs.ts` | the five names the plan lists are among 11 exports |
+| The class contract's names | `git show origin/master:…/renderElementFactory.tsx \| grep -n -o "className=…"` | the six names, and `spellCheck={false}` on the code line |
+| AC-2.17's predicate, a member and a non-member | `git diff --quiet 7cea6a9 48eb60a -- . ':(exclude)src/components/SlateEditor' ':(exclude)src/@types/slate.d.ts'`; the same from `7cea6a9~1`; then `git diff --name-only` of each range to a file and `grep -vc` of the two scope paths | exit 0 and exit 1; 0 of 16 paths outside, and 1 path outside in `7cea6a9` itself |
+| Seven record paths the delta cites | `git cat-file -e HEAD:<path>` each | all present |
 
 ## Unresolved Open Questions
 
 The plan has five open questions not marked resolved or closed: OQ-3 (the colouring's run, AN-4), OQ-4 (undo, AN-1), OQ-5 (the
 Slate version, AN-2), OQ-6 (select-all then Delete over a quote line, AN-6) and OQ-7 (the type-back leftover, AN-6). Each is
-bound to an M1 step, and M1 is required before implementation approval. This pass requests a revision, so the selection
-"approve with these unresolved, or have the planner address them first" is not put now. It is owed at the approving pass. No
-approval is given over them by silence.
+bound to an M1 step. The selection "approve for implementation with these unresolved, or have the planner address them first"
+is not put to him now, because this pass does not approve implementation and the plan already takes the second course: M1
+answers them before implementation approval. If any of the five is still open in the revision that folds M1, the selection is
+put at that pass. No implementation approval is given over them by silence.
 
 ## Findings
 
 Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, which the plan cites, are a different series.
 
-### HIGH
+### Resolved in revision 2
 
-**F-1 HIGH cycle 1 pass 1 — The reason for the quote repair is in the source, and the plan and the question put to him say it is unrecorded.**
-- **State**: OPEN
-- **Location**: plan § Assumptions and open questions, P-6 and OQ-2; D-7; M1 AN-8; AC-2.15. Website `48eb60a`
-  `src/components/SlateEditor/utils/withNormalizeNode.ts`, the comment above `BAD_APOSTROPHE_CODEPOINTS`.
-- **Description**: P-6 says the repair's "origin is older than the history". OQ-2 says "Why the repair exists stays unrecorded:
-  he gave no reason." The question he answered asked "If you know why the straightening exists, say so in a note" (ledger
-  2026-11-26, block 02:31Z, question 2). The source records it. The line above `BAD_APOSTROPHE_CODEPOINTS` is a comment holding
-  a Stack Overflow link whose title is "ios 11 safari html disable smart punctuation" (`git log -S` places the comment at
-  `fae733f`). So the repair undoes the iOS keyboard's Smart Punctuation, which replaces a typed `'` or `"` with a curly quote
-  before the editor sees it. No record document carries this: a search for `ios`, `safari` and `smart punctuation` over the
-  plan, the rulings file, the ledger block, handoff c9255485 and steering's refutation report finds nothing.
-  AN-8 reads three routes in the desktop test-account browser: a typed code point, a paste, and a load. The route the repair
-  serves, a straight quote typed on a keyboard that substitutes a curly one, is not among them, and nothing on this box produces
-  it in Discord's box.
-- **Impact**: If AN-8 reads Discord's box keeping every character, AC-2.15 removes the repair on the typed route. On iOS with
-  Smart Punctuation at its default (on), every `'` and `"` a user types into the Hooks editor is then saved curly: all of the
-  typed straight quotes on that platform. The share of Hooks users on iOS was not read. His answer was given without the reason
-  his own code states.
-- **Recommendation**: D-7 is not re-raised. Its own reopening class covers a route AN-8 cannot read, and this is one.
-  1. P-6 and OQ-2 quote the comment and drop "unrecorded".
-  2. AN-8 names the keyboard-substitution route and says how Discord's box is read on it: from the served client's code alone,
-     marked "read from code, not run", or as a route that cannot be read, which returns to him under D-7.
-  3. AC-2.15 states that route's member and what it means for a user in one sentence.
-  4. The corrected premise goes to him through steering, beside his selection. Sent with this pass.
+Each was verified in the delta at `1bbb25cd`. The arguments are in this document at `435c581`.
 
-### MEDIUM
-
-**One shape, three members (F-2, F-3, F-4).** Plan 019 bound its fresh-load, write and caret limbs to a listed keystroke class.
-Revision 1 widens them to "every member of the edit class". The members the widening adds were not checked at `48eb60a`, and
-for some of them the limb is false today or has no expected value. The remedy is the property per limb: which members of the
-edit class it holds for, read at the base, and which are exempt or residue, each named with its reason. Patching the three
-members below one by one leaves the shape in place.
-
-**F-2 MEDIUM cycle 1 pass 1 — The fresh-load equality over "every stored line attribute" contradicts the carried quote marker.**
-- **State**: OPEN
-- **Location**: AC-2.1, AC-2.2, AC-2.9. Website `48eb60a` `src/@types/slate.d.ts` `CustomElement.carried`;
-  `withNormalizeNode.ts` `splitCarrying` and `resolveCarried`.
-- **Description**: AC-2.1 and AC-2.2 compare "every stored line attribute", and AC-2.2 adds "every attribute the line shape keeps
-  is compared, or the shape drops it". AC-2.9 defines a state the text does not determine: "A marker is carried from the split
-  until the line's text next changes. A loaded or hand-typed `> ` is not carried." At `48eb60a` that state is a stored line
-  attribute, `carried`, set by `splitCarrying` on `insertBreak` and `insertSoftBreak` and never by the loader. So after the Enter
-  member on a `> ` line, the new line differs from a fresh load of the resulting text by AC-2.9's own definition. 019's
-  fresh-load limb listed the attributes it compared (type, quote prefix, fence state, emoji elements), and `carried` was not one.
-- **Impact**: The two criteria cannot both hold as written, so QA Phase 1 cannot key AC-2.2's Enter members. "Or the shape drops
-  it" pushes the carried state out of the line, where AC-2.2 no longer sees it and where undo (AN-1) may not restore it. That
-  is a design consequence decided by a parenthesis.
-- **Recommendation**: Say whether the model holds session state the text does not determine, list it (the carried marker is the
-  one member at `48eb60a`), and say how AC-2.1 and AC-2.2 treat it: exempt by name with AC-2.9 as its criterion, or compared
-  against a stated expected value.
-
-**F-3 MEDIUM cycle 1 pass 1 — The caret limb is false for members of the class it is widened to, and has no expected value outside six kinds.**
-- **State**: OPEN
-- **Location**: AC-2.6; § M2, "The edit class".
-- **Description**: AC-2.6 says "After every member of the edit class the selection is collapsed (a select-all member excepted
-  until its next key), and a `z` typed next lands where a user expects." Two listed member kinds break the first clause by
-  Slate's own behaviour. "An edit away from the selection (selection null…)" has no selection to be collapsed. "Undo … of each
-  member" restores the selection its batch started from, which is a range after a select-all paste or a cut. For the second
-  clause the plan writes an expected position for six kinds (fence, backtick and `\` keystrokes; making and unmaking a quote; an
-  emoji made by the passes; the escape Delete; a caret inside an emoji). Typing, Backspace, Enter, paste, cut, drop, the picker,
-  the move and undo have none. 019's limb gave a hand-written text for every member it bound.
-- **Impact**: The limb cannot be failed outside the six kinds and is false on two it names. 019's paste differential reports
-  2,661 caret disagreements of 15,966; QA's QAF-2 reads them as the probe's oracle, which is one more missing expected
-  position: where the caret lands after a paste at a quote line's start (F-4).
-- **Recommendation**: The limb's domain is the members it gives a position for. Each further member kind gets a row (the kind,
-  where `z` lands, the selection's state), or is named outside the limb with its reason. A criterion that selects an outcome
-  from a finite set of states carries its table.
-
-**F-4 MEDIUM cycle 1 pass 1 — The paste members cite a superseded count, and 019's paste probe reports about 2,660 text and caret disagreements. Duplicates: QAF-1, QAF-2 in qa/020-slate-editor-rebuild-qa.md**
-- **State**: OPEN
-- **Location**: AC-2.2 ("code review's 15,966-paste differential of 019, whose 246 shared fresh-load failures become members");
-  AC-2.5 and AC-2.6 through the edit class's paste member.
-- **Description**: The capture `verification/019/impl/m6-fix5-tip-40947a6/compare-paste-a7ad3f2-vs-40947a6.out.txt` reads, for
-  15,966 pastes: at `a7ad3f2` 85 fresh-load, 2,658 text and 2,661 caret disagreements; at `40947a6` 81, 2,658 and 2,661. So
-  the 246 is the figure at Fix Round 3's trees. The same capture holds the text and caret disagreements, 16.6% and 16.7% of
-  the pastes, shared by both trees. 019 left them outside its limbs (AC-6.9 Residue: "a paste other than the listed members:
-  into a non-empty editor"), and 019's record holds no cause for them (research G-4: "Not probed by the chain"). AC-2.5 and
-  AC-2.6 now bind "a paste … into an empty and a non-empty editor".
-  Read at the seam, after this pass's first commit: QA Phase 1 re-ran the probe at `48eb60a`. Its QAF-1 gives 81 fresh-load
-  failures there, with their keys. Its QAF-2 reads the text and caret counts as the probe's own oracle, which places a paste
-  before a quote line's hidden marker. The figures match this pass's read. QAF-2's cause was not re-derived here.
-- **Impact**: As QA states it. If QAF-2 holds, the 2,660 add no work to M2, and the citation as written sends a reader to a
-  wrong oracle.
-- **Recommendation**: The fold takes QAF-1 and QAF-2. Nothing further is owed to this finding, and no M1 read is needed for it.
-
-**F-5 MEDIUM cycle 1 pass 1 — The engine-not-ready state is scoped to AC-2.19, and every other criterion is a function of it.**
-- **State**: OPEN
-- **Location**: AC-2.19; AC-2.3, AC-2.4, AC-2.5, AC-2.7, AC-2.8; M1 AN-6. Website `48eb60a` `SlateEditor/index.tsx`
-  (`getInitialValue` at mount, `useMarkdown`, `useEngineState`).
-- **Description**: AC-2.19 accepts "the engine's wasm is loading" as an input and binds one property to it: the lines equal a
-  fresh load once the engine is ready. The same state is an input of the round trip, the no-error limb, the write, the emoji
-  rule and the code-state rule, and none of them says what holds while the wasm loads. Under the rebuild the passes ask the
-  engine for emoji (D-6), and for code state too if AN-3 takes the engine's reading. So the window in which a user can type
-  before the engine is ready reaches structure, where today it reaches emoji and colouring. 019 held this as three LOW test
-  gaps (its Fix Round 5 Outstanding 5).
-- **Impact**: A keystroke, a paste or a save in that window is bound by no criterion, so lost text or a throw there passes every
-  gate. The window opens on every cold load of the edit page and lasts as long as the wasm fetch.
-- **Recommendation**: AN-6's first read is the enumerator. The plan states, for each of AC-2.3, AC-2.4, AC-2.5, AC-2.7 and
-  AC-2.8, whether it holds unchanged in the not-ready state or is deferred to AC-2.19's settle.
-
-**F-6 MEDIUM cycle 1 pass 1 — The surfaces class does not match the type it enumerates. Duplicates: QAF-4 in qa/020-slate-editor-rebuild-qa.md**
-- **State**: OPEN. The first paragraph is QAF-4's finding. The two further gaps below it are this critique's alone.
-- **Location**: § M2, "The text classes", **surfaces**; AC-2.1, AC-2.2, AC-2.5, AC-2.6, AC-2.7, AC-2.8, AC-2.10. Website
-  `48eb60a` `src/utils/markdown/engine.ts` `Surface` (`keyof typeof SURFACE_MASKS`); `SlateEditor/index.tsx` `Props`.
-- **Description**: The plan lists "full mode on `content`, `embedDescription`, `fieldValue` and `v2Text`; partial mode on
-  `title` and `fieldName`". `Surface` has six members: `content`, `embedDescription`, `fieldValue`, `embedTitle`,
-  `embedTitleWithUrl` and `v2Text`. `title` and `fieldName` are not members, and `embedTitleWithUrl` is not in the plan's list.
-  At the mounts (`git grep -n "surface=" origin/master -- src`), `EmbedTitle.tsx` and the name editor in `EmbedField.tsx` both
-  pass `'embedTitleWithUrl'` or `'embedTitle'` by whether the embed has a URL, with `partialMarkdown`. So the pairs are six:
-  four full, and two partial masks each reached from two product fields.
-  Two further gaps on the same dimension. AC-2.2, AC-2.5, AC-2.6, AC-2.8 and AC-2.10's count limb name text classes and no
-  surface. And AC-2.1 quantifies a typed route over "every text T in the corpus class, on every surface", while partial mode
-  refuses Enter, so a T holding a line break cannot be typed there.
-- **Impact**: Every "on every surface" criterion is enumerated from a list in which two of six names are not values the prop
-  takes. The url-variant mask is the one 019's QAF-24 found to move emoji spans, and it is absent from the class.
-- **Recommendation**: Enumerate the class from `Surface` and from the mounts' (surface, `partialMarkdown`) pairs, cited by path
-  and symbol. Give each criterion its surface domain. State the typed route's domain in partial mode.
-
-**F-7 MEDIUM cycle 1 pass 1 — M1 is not priced, and AN-7's stop is looser than the ceiling it guards.**
-- **State**: OPEN
-- **Location**: M1 AN-1 and AN-7; RK-2; AC-2.11 "Ceiling"; the changelog's size line.
-- **Description**: D-1's question text calls the investigation "a short investigation first (undo, the Slate version, two design
-  points)", and the sizing lists four questions. M1 has eight and an optional owner step. Two need more than a read. AN-1 asks
-  its undo question "for every edit in AC-2.2's class at N of 5 and 200 lines" "with passes after each change". The passes do
-  not exist at `48eb60a`, so this is a mounted prototype of them driven over the whole edit class. AN-7 asks for "a mounted
-  pass prototype in the export". The plan does not say what the prototype must implement or what becomes of it. The changelog
-  prices all of this as "plus one analysis milestone".
-  Second limb. AN-7 sends its figures to steering "if it is several times `48eb60a`'s figure". RK-2 says "A miss goes to him
-  through steering before code", against AC-2.11's ceiling, which is the base median plus a quarter. Between 1.25 times and
-  "several times", a known miss of the ceiling goes into code.
-- **Impact**: M1 may be the size of a first build of the passes, with no review, and nothing says so. A cost regression between
-  1.25 and "several" times the base reaches him only at hand-off, after M2 is written.
-- **Recommendation**: Price M1 in the size line: what the prototype covers and its fate. Or state AN-1's class as the members the
-  undo question needs, listed, if that is smaller than AC-2.2's. Give AN-7's stop the number AC-2.11 uses, or the reason for a
-  different one.
-
-**F-8 MEDIUM cycle 1 pass 1 — Carried criteria and their enumerators reach the critic by name, not re-derived at `48eb60a`.**
-- **State**: OPEN
-- **Location**: § M2, "The text classes" ("carried from 019 and re-derived at `48eb60a` by QA Phase 1"); AC-2.7; AC-2.14; P-2;
-  P-5; § Testing Strategy, Walks.
-- **Description**: The planner's contract re-derives a carried criterion before the plan reaches the critic. Revision 1 hands
-  that to QA Phase 1. Members found in this pass:
-  1. AC-2.7 names `discordOracle.ts` `nativeSurfaceParse` as "the helper's emoji spans". At `48eb60a` that function returns the
-     parse. The spans come from `nativeEmojiSpans` in the same file, which one editor test already calls
-     (`withNormalizeNode.emoji-set-equals-the-engines.test.tsx`). No file under `src/components/SlateEditor/` calls
-     `nativeSurfaceParse` (`git -C website grep -c nativeSurfaceParse origin/master -- src`, re-run here: three files, all
-     under `src/utils/markdown/__tests__/`).
-  2. AC-2.14 carries 019's AC-5.1 to AC-5.8 and re-derives AC-5.2 and AC-5.7. AC-5.6's text also names what the rebuild
-     removes: "A `codeBlock` element between two lines ends the unit", and context from "`ancestor.lang`, `startCodeBlock`".
-  3. The 272 corpus and the generator live under `src/utils/markdown/__tests__/helpers/` (`discordInputs.ts` `CORPUS`,
-     `markdownGenerator.ts`), out of scope and so fixed. The seed (`GENERATOR_SEED`), the 1,662-line probe (`probeLines`), the
-     block-layer seeds (`blockLayerTexts`) and the knob (`MOUNTED_GENERATOR_COUNT`) live in
-     `src/components/SlateEditor/__tests__/helpers/roundTripInputs.ts`, which M2 may edit and AC-2.17 does not pin. The
-     classes that judge M2 can be changed by M2.
-  4. "019's SL-15 walk list" is cited and not listed. 019 never folded it (its D-33), and 019's text numbers B-10 its seventh
-     member and B-11 its eighth, so it holds walks of the preview, which X-1 excludes, beside the editor's.
-  5. P-2 counts "40 files, 39 under `src/components/SlateEditor/`". The count is 39 and 38 (§ Assumption Not Checked). The
-     planner's capture has 40 non-empty lines, 38 of them under the directory. P-2's conclusion holds.
-  6. P-5 says Shift+Enter "reaches the same `split_node` as Enter and carries a quote marker as Enter does". At `48eb60a` the
-     `apply` override strips `quotePrefix` from a `split_node`, and the carry is `splitCarrying`, wrapped on both `insertBreak`
-     and `insertSoftBreak`. P-5's outcome holds; its mechanism is the one A-11's consequence names.
-  7. 019's walk scripts exist at the paths the plan cites (`verification/020/critic/open-handoffs-vs-plan.md`, task 2). No
-     stage has run them against `48eb60a`.
-- **Impact**: Every downstream reader pays for a stale citation on each read. Member 3 is the one that can change a verdict.
-- **Recommendation**: Re-derive in the plan. Each carried criterion and enumerator names its path and symbol at `48eb60a`, and
-  what of it the new line shape retires. The in-scope enumerators get their identity stated, as AC-2.17 does for the two
-  helpers. As a standing budget for later revisions: a citation of the form "019's X" carries X's path at `48eb60a` beside it.
-
-**F-9 MEDIUM cycle 1 pass 1 — AC-2.10's count is in a unit the plan does not define, and departs from the model without its reason.**
-- **State**: OPEN
-- **Location**: AC-2.10 "Count"; AC-2.11 "Work per line"; M1 AN-3; research P1-4 and Appendix A.
-- **Description**: The limb equates "the number of lines the passes re-decide, and the number of engine parses they run" across
-  sizes, observed at boundaries "the implementer names". Its mutant is "passes re-decide every line on every change (Discord's
-  own passes walk every line, research P1-4; that is the mutant, not the target)". An engine parse has a boundary today, the
-  adapter. "Re-decide" has neither a boundary nor a definition. Research P1-4's code-state pass walks every line and writes only
-  where the state changed: under one reading that walk is N re-decisions and fails, under another it is none. AN-3's engine
-  option, one parse of the document compared line by line, meets the same question. The plan departs from the model D-1 names
-  and says so, without the reason the mirror rule asks for. That reason would be a measurement that a full walk misses the
-  16 ms limb at 2,048 lines; research Appendix A reads 2.7 and 3.8 ms a keystroke for its walk at 1,000 lines, headless.
-- **Impact**: The party under test defines the unit that passes or fails it. The definition decides between a plain walk and
-  per-line bookkeeping, and per-line bookkeeping beside a loader is where 019's fresh-load class came from.
-- **Recommendation**: Define "re-decide" by its effect before code. Give the deviation its reason, with AN-7's reading of a full
-  walk beside it. Or state the count limb over units that have a boundary today and leave line visits to the timed limb.
-
-**F-10 MEDIUM cycle 1 pass 1 — The one behaviour change he selected has no human-observable form and no walk.**
-- **State**: OPEN
-- **Location**: AC-2.7; § Testing Strategy, Walks; Reading Order, `uat` row.
-- **Description**: D-2 and D-6 change what the editor shows, and the divergence they accept is one a person can watch: "the
-  editor shows an emoji the preview shows as code text". AC-2.7 states it as a control in the suite and nowhere as an
-  observation. The walks are 019's B-4, B-9, B-10, B-11, SL-15's list, the Shift+Enter column and UAT-1's cell. The Reading
-  Order sends UAT to "each criterion's human-observable form", and AC-2.7 has none. Discord's own box on this case is unseen
-  (X-8), so a look at ours is the only observation of it before release.
-- **Impact**: UAT judges the release without looking at the change he chose.
-- **Recommendation**: One statement of AC-2.7 names the observation and where it is walked.
+F-1 HIGH cycle 1 pass 1 RESOLVED — P-6 quotes the source comment and OQ-2 withdraws "unrecorded"; AN-8 gains the iPhone and iPad keyboard route, read from code and marked so; AC-2.15 states that route's member and its effect for a user. The owner item was disposed by steering (rulings block 03:02Z).
+F-2 MEDIUM cycle 1 pass 1 RESOLVED — M2 Design constraints, "Session state", names the carried marker as the one such state; AC-2.1 and AC-2.2 exempt it by name, with AC-2.9 as its criterion.
+F-3 MEDIUM cycle 1 pass 1 RESOLVED — AC-2.6 carries a table of 17 member kinds, each with its selection and where `z` lands, or named outside the limb with a reason. Its residue is F-16.
+F-4 MEDIUM cycle 1 pass 1 RESOLVED — AC-2.2 cites the 81 pastes at `48eb60a` with their key file (QAF-1) and states the probe's oracle error (QAF-2). Duplicates: QAF-1, QAF-2 in qa/020-slate-editor-rebuild-qa.md
+F-5 MEDIUM cycle 1 pass 1 RESOLVED — M2 "Engine not ready" table, seven criteria; AN-6's first read is its enumerator.
+F-6 MEDIUM cycle 1 pass 1 RESOLVED — the surfaces class is the six `Surface` values in the pairs the mounts pass, cited by path and symbol; each criterion states its surface domain; the typed route's domain in partial mode is stated. Duplicates: QAF-4 in qa/020-slate-editor-rebuild-qa.md
+F-7 MEDIUM cycle 1 pass 1 RESOLVED — M1 "The prototype, and M1's price" and the changelog's size line; AN-1's members are listed; AN-7's stop is AC-2.11's ceiling and AC-2.10's 16 ms.
+F-8 MEDIUM cycle 1 pass 1 RESOLVED — all seven members: AC-2.7 names `nativeEmojiSpans`; AC-2.14 retires AC-5.6's removed-shape limbs; the in-scope enumerators' identity is held (see F-17); the SL-15 walks are listed, with X-13 for the preview's; P-2 reads 39 and 38; P-5 names the mechanism; UAT owns the first run of 019's scripts.
+F-9 MEDIUM cycle 1 pass 1 RESOLVED — AC-2.10 counts operations through `editor.apply` and parses through `engine.ts` `parseLossless`, both boundaries that exist at `48eb60a`; line visits are left to the timed limb; the parse-count limb's reason is AN-7's to read.
+F-10 MEDIUM cycle 1 pass 1 RESOLVED — AC-2.7 "Human-observable form", walked by UAT (Testing Strategy, Walks).
+F-11 LOW cycle 1 pass 1 RESOLVED — all five: AC-2.1's rule is the code reviewer's read; AC-2.20 reads the JSON report (see F-18); AC-2.17 reads an exit status, exercised on a member and a non-member; AC-2.21 drops the server-render clause; M3's observable cites walk K4's read.
+F-12 LOW cycle 1 pass 1 RESOLVED — AC-2.14's sentence is marked a description; AC-2.17's props sentence rests on the exit status and the typecheck; AC-2.9's partial-mode line cites P-7 and AN-6.
+F-13 LOW cycle 1 pass 1 RESOLVED — § Objective lists every behaviour change with its authority, the escape-caret change marked agent-authored.
+F-14 LOW cycle 1 pass 1 RESOLVED — § Value Statement states which edits "without a long pause" covers, and the limit.
+F-15 LOW cycle 1 pass 1 RESOLVED — § Carried, "Retired as 019's own wording or record", names the four rows.
 
 ### LOW
 
-**F-11 LOW cycle 1 pass 1 — Five criteria name an instrument that cannot observe what they state.**
-- **State**: OPEN
-- **Location**: AC-2.1, AC-2.20, AC-2.17, AC-2.21; M3 "Post-deploy observable".
-- **Description**:
-  1. AC-2.1, "No module outside the passes sets a structure attribute": a negative over source. The equality beside it catches
-     only a setter whose result differs, and the Test Conventions bar a source-text assertion.
-  2. AC-2.20, "No base-red hold-out list (`BASE_RED`, `holdsEmoji`)": a search by name. Neither name matches anything in `src`
-     at `48eb60a` (`git -C website grep -c "BASE_RED\|holdsEmoji" origin/master -- src`, re-run here: no match, exit 1), so
-     the predicate has never been seen to match, and a list under another name passes it.
-  3. AC-2.17 reads `git diff --name-only` as a listing. An absence read from a listing sits inside the output filter. Its
-     blob-identity limb already takes the sound form.
-  4. AC-2.21, `next build` exits 0 "with the editor rendered on the server": the editor's page is a client page under a dynamic
-     segment (`src/app/message/m/[id]/edit/page.tsx`), which a build compiles and does not render.
-  5. The post-deploy observable's instrument is to be "read once before registration". A post-deploy instrument is cited with a
-     read already made. 019's AC-6.9 quotes QA's walk K4 (record `5a9af9be`) reading this error class as a page error in Chrome.
-- **Impact**: Each can pass with its property false.
-- **Recommendation**: Name the instrument that sees the property (the code reviewer's read for 1; an effect for 2; an exit
-  status or a count git computes for 3; what renders the editor on the server for 4; K4, if it is the same instrument, for 5),
-  or drop the clause.
+**The shape of F-2 to F-4, closed as a property (stop authority).** The shape is a limb bound to "every member of the edit class"
+with no value stated for some members. Revision 2 remedied it with exemptions by name and with AC-2.6's table. F-16 is a further
+member, so the class is stated once here and not sent back.
 
-**F-12 LOW cycle 1 pass 1 — Three "unchanged" or "outside" statements cite no row that covers them.**
-- **State**: OPEN
-- **Location**: AC-2.14, AC-2.17, AC-2.9; § Exclusions.
-- **Description**: AC-2.14 says "The colouring's pure functions are unchanged" and cites X-1. X-1 covers `src/utils/markdown/**`;
-  the functions (`styleUnit`, `parseUnit`, `scanHighlight`) are in `src/components/SlateEditor/utils/`, in scope, and nothing
-  holds them unchanged. AC-2.17's "The props type of `index.tsx`'s default export is unchanged" draws the record check's
-  out-of-scope warning on that criterion. AC-2.9's "Partial mode is outside the table" cites nothing.
-- **Impact**: A reader cannot tell a requirement from a description.
-- **Recommendation**: Each cites a row with its reason and carrier, takes an instrument if it is a requirement, or is reworded as
-  a description.
+- **Property.** A limb over the edit class binds exactly the member kinds for which the plan states an expected value. The
+  domain is the ten bullets of M2 "The edit class" at `1bbb25cd`. For each bullet, every limb that names the edit class either
+  gives the value or names the kind outside the limb with a reason.
+- **Verified** for the three limbs that carry per-member values:
+  - Fresh load (AC-2.2): the expected value is the loader's output for the resulting text, which exists for every member. One
+    exemption, the carried marker, by name.
+  - Write (AC-2.5): the expected text is built by the test from its literals, which exists for every member. One stated value,
+    a paste at a quote line's start.
+  - Caret (AC-2.6): the table. Mapped bullet by bullet: typing to four rows; Backspace and Delete to three; Enter and
+    Shift+Enter, the paste, the three select-all and cut kinds, the picker, the off-selection edit and the move to their rows;
+    drop and undo outside the limb, each with its reason. A value change from outside (P-8), if AN-6 finds one, is an edit away
+    from the selection and takes that row.
+- **Residue**, bounded: a Backspace or Delete that removes an emoji element, and one that removes a line break and joins two
+  lines. Both are in the class's second bullet and in no row. That is F-16.
+- **Who bears the cost.** QA Phase 1's re-key meets the two kinds when it keys AC-2.6. By the table's own rule they are outside
+  the limb, so QA keys no caret case for them until a row exists. UAT's walks see them as a user would.
+- **Convergence claim, and its domain.** Over the three limbs above and the ten bullets, no further member lacks a value. The
+  claim does not cover criteria the M1 fold writes, or a member AN-6 adds to the class.
 
-**F-13 LOW cycle 1 pass 1 — The Objective's list of behaviour changes omits one the plan makes.**
-- **State**: OPEN
-- **Location**: § Objective ("Behaviour is kept as 019 released it … except"); AC-2.6, the escape Delete member.
-- **Description**: The Objective keeps 019's behaviour except under D-2, D-3 and "the fired handoffs and UAT-1". AC-2.6 moves the
-  caret after Delete removes a `\` that escapes an emoji, and calls it "a behaviour change this plan makes". Its source is a 019
-  batch row, a stated limit there, and not a fired handoff. The re-derivation gate lists it; the Objective does not.
-- **Impact**: The Objective understates what ships.
-- **Recommendation**: The Objective lists every behaviour change with its authority. For this one, say that it is the planner's
-  choice inside the agreed scope, marked agent-authored.
+**F-16 LOW cycle 1 pass 2 — Two member kinds of the edit class are in no row of the caret table.**
+- **State**: OPEN. No revision is requested for it (stop authority). Landing: the revision that next rewrites AC-2.6's table.
+  The fold of M1 does so for the undo row, and the next revision may take it sooner.
+- **Location**: AC-2.6, the table; M2 "The edit class", second bullet ("Backspace and Delete at the same places", which
+  include "before and after an emoji element" and a line's start and end).
+- **Description**: The table's row is "Backspace or Delete of a plain character". Removing an emoji element, and removing a line
+  break at a line's start or end, are neither a plain character nor in another row. The table says "A member kind not in a row
+  is outside the limb, with the reason its row gives", and these two have no row to give one.
+- **Impact**: Two common edits have no caret expectation, and the plan does not say that is intended.
+- **Recommendation**: A row for each, or one line naming them outside the limb with the reason.
 
-**F-14 LOW cycle 1 pass 1 — The value statement's "long pause" limb is wider than the criteria behind it.**
-- **State**: OPEN
-- **Location**: § Value Statement; RK-2; AC-2.10, AC-2.11.
-- **Description**: The statement promises edits "without … a long pause". AC-2.10 holds 16 ms for a keystroke that changes no
-  other line. For one that does, AC-2.11 holds the base's median plus a quarter, and RK-2 says the worst keystroke "stays
-  expensive" in any Slate design.
-- **Impact**: The plan can pass every criterion with a pause the statement appears to rule out.
-- **Recommendation**: The statement says which edits the limb covers, or the limit is stated beside it.
+**F-17 LOW cycle 1 pass 2 — AC-2.17 and the text classes disagree on whether `roundTripInputs.ts` may change.**
+- **State**: OPEN. Landing: the plan's next revision.
+- **Location**: AC-2.17 ("The two helpers P-4 names and `roundTripInputs.ts` … keep their paths and content by blob identity");
+  M2 "The text classes", the in-scope enumerators ("or, if M2 must edit it, the implementer records why and the values those
+  exports return at `48eb60a` and at the tip are compared equal").
+- **Description**: The first is unconditional. The second admits an edit with a value comparison. A gate reading AC-2.17 alone
+  fails a tip the text classes allow.
+- **Impact**: QA and the code reviewer can reach opposite verdicts on one tip.
+- **Recommendation**: One of the two forms, stated in AC-2.17.
 
-**F-15 LOW cycle 1 pass 1 — Four of 019's batch rows are in no group.**
-- **State**: OPEN
-- **Location**: § Carried from the sizing and plan 019 (F-65: "Every row whose disposition records no discharge, or a partial
-  one, is dispositioned below by group").
-- **Description**: A helper read all 124 rows of 019's batch against groups E, R and P
-  (`verification/020/critic/019-batch-vs-020-groups.md`). Four rows whose cells name an act still owed are in no group and not
-  in the X-5 handoff: F-39 (SL-13), the `jumboable` wording of AC-6.5's reader list, the second M6 fix round's hand-off
-  figures, and F-55 SL-28 limbs (3) and (4). F-39's cell was read in this pass; the other three rest on the helper's quoted
-  words. All four are wording on 019's closed text, or a record 019's fix rounds already made.
-- **Impact**: Nothing is lost, but F-65's sentence is not true as written.
-- **Recommendation**: One line retires the four with the reason.
+**F-18 LOW cycle 1 pass 2 — AC-2.20's "expected to fail" has no instrument.**
+- **State**: OPEN. Landing: the plan's next revision.
+- **Location**: AC-2.20 ("No case … is skipped, todo or expected to fail at the tip: the offline suite's JSON report … shows 0
+  pending and 0 todo cases in those files, and the code reviewer reads that no case exempts inputs from its assertion by a list
+  of known failures").
+- **Description**: The report's pending and todo counts catch a skipped and a todo case. A case declared expected-to-fail runs
+  and is reported as passed, so neither count sees it, and the code reviewer's read as worded is about lists of inputs.
+- **Impact**: The third limb of the negative can be false with the criterion green.
+- **Recommendation**: Name what catches it (the code reviewer's read is enough if it says so), or drop the limb.
 
 ## Questions
 
-1. **For the owner, through steering (F-1).** His answer to the curly-quote question was given without the reason his code
-   records. D-7's words, "In all cases, do what Discord does, if able", do not settle the iOS keyboard route, because Discord's
-   box cannot be read on that route from this box. Steering holds the item.
-2. **For the planner.** AC-2.7's expected spans are now a live call where 019 froze them. That is a marked deviation with a
-   reason, and 019's D-21 is history here, so it is not a finding. Does the plan intend
-   `discordEmojiSpans.frozen-literals.test.ts` (P-4) to be the one place a pin change still reddens for emoji?
+1. **Closed.** F-1's owner item was disposed by steering (rulings block 03:02Z): D-7 holds and is not re-put.
+2. **Answered** by the plan (M2 Mirrors): a pin change still reddens the frozen spans test and `pnpm test:discord`, as intended.
+3. **For the planner, at the M1 fold; not a finding.** In our editor a curly quote that arrives as inserted text is the same
+   event whether a user typed the code point (AN-8's first route) or an iPhone keyboard substituted it (the fourth). AC-2.15
+   can therefore hold only one expected value for both. If AN-8 reads Discord's box as differing between them, for instance
+   because its element turns Smart Punctuation off and ours does not, the difference is in the element's attribute and not in
+   what the editor does with the character. The fold should say which of the two AC-2.15 then binds.
 
 ## Scope Assessment
 
-**M2 as one milestone is approved.** No tree that holds both structure designs can meet AC-2.1 or AC-2.2, so a gate's verdict
-on a part of M2 would be a verdict on a tree that fails the carried criteria. The fired-handoff items live in files M2 rewrites:
-the repair is in `withNormalizeNode.ts` `handleElement`, and the lint errors are in `index.tsx`. The plan's own sentence gives
-a different reason, that splitting "would ship two structure designs at once". Nothing ships before M3, so that sentence is
-worth correcting, but the conclusion stands. What the size costs is one code-review unit over the whole layer. The plan's answer
-to 019 M6's four rejected rounds is the class-recurrence stop, and it is in the milestone.
+**M2 as one milestone stays approved**, and the plan now gives the reason this critique gave. M1's size is in the Verdict's
+pricing line.
 
 ## Risk Assessment
 
-Two hotfix routes that no finding states, both already named by the plan or the record:
+Two hotfix routes that no finding states, both already named by the plan or the record, unchanged from pass 1:
 - **The phone input path.** `DiscordContentEditor/Mobile.tsx` mounts the editor. IME composition is residue (RK-4), and X-11's
-  carrier is an optional owner phone walk on production after deploy. For a chain that rewrites every input path, the first
-  phone exposure is production. The limit is stated with its carrier, so it is not a finding. The share of phone users is
-  unread, so it is not raised as a blocker.
-- **No production signal for an editor exception.** The research names it, and the architecture record gained a Problem Area
-  for it during this pass (`system-architecture.md` changelog, 2026-11-26T02:40). The post-deploy observable is one read at one
-  text.
+  carrier is an optional owner phone walk on production after deploy. The limit is stated with its carrier. The share of phone
+  users is unread, so it is not raised as a blocker.
+- **No production signal for an editor exception.** The plan's Header notes now carry the architect's Problem Area as open and
+  outside the scope. The post-deploy observable is one read at one text.
 
 ## Review-method lines with no finding
 
-- **Release target against the scoping.** Target-Release and block 02:15Z's end step both name website `master` to production.
-- **Reading Order.** Present; five rows; every heading it names resolves to a current section.
-- **Decisions Register.** D-1 to D-5's quoted words are in the ledger and the rulings files. D-6 and D-7 match the 2026-11-26
-  ledger block, read whole.
-- **Scope constraint.** Dated, with reason and voiding event, and reading is stated in scope.
-- **Rollbacks.** M1 has none. M2's is the implementer's. M3's is devops's on his approval. `release-move.js` moves a ref only
-  by fast-forward, so the range revert meets no merge commit.
-- **Entry sweep.** 42 open handoffs; 23 named in the plan. The 19 unnamed triggers were read. None fires on this chain except
-  `architect-obligations-carried-from-the-inbox-2026-11-25` ("the architect's next commission"), which is the architect's and
-  was acted on in its conformance pass.
-- **Fired handoffs.** The table's nine rows are the scoping block's nine.
-- **Sizing totals.** 62 files, 19 production files of 1,558 lines, 43 under `__tests__`, nine mounted test files: matched.
-- **AC-2.9's table against 019's AC-6.7.** The four rows stand; the second now names a `>>>` block's opening line, as 019's
-  SL-16 (3) read it. The Enter column gains Shift+Enter. The Backspace column is new, from SL-16 (1) and AC-6.9's unmaking
-  member. No other cell moved.
-- **Live against frozen spans.** A marked deviation with its reason; no finding (Question 2).
-- **Version.** `package.json` has no `version` field, and the plan writes no version milestone.
-- **Not applicable.** A write matrix, a multi-repo contract, stop members on a raised unit count. No milestone is marked
-  `PREMISE-STALE`.
-
-## Resumption State
-
-Checkpointed 2026-11-26T03:02Z by `critic-hooks-020` at steering-020's ask, at a seam. Nothing of this session's is uncommitted,
-no process is running, and the cache-warm wake is deleted at this checkpoint.
-
-- **Done.** Cycle 1 pass 1 on plan 020 revision 1 (`37b92171`), read whole: REQUEST REVISION, F-1 to F-15 open. Committed at
-  `d9d758f`, with the seam update at `632ba29`. M2's size as one milestone is approved.
-- **Sent.** To `planner-hooks-020`: this document and `632ba29`. To `steering-020`: F-1's owner-needing item. Steering's reply
-  says it holds the item in rulings block 03:01Z (record `ea1ecfa`); that block was not read here. No question of this session's
-  awaits an answer.
-- **Next.** The planner's revision 2, which folds this critique with the architect's AF-1 to AF-6 and QA Phase 1's QAF-1 to
-  QAF-8. That is cycle 1 pass 2.
-  - Depth: delta-bounded, as `git diff 37b92171..<revision 2> -- planning/020-slate-editor-rebuild.md`. The range includes the
-    Resumption State the plan gained at `05569a14`. Read the plan whole only if the delta reshapes a milestone or the boundary
-    cannot be verified.
-  - Read first: the rulings file from block 03:01Z on, for his answer on F-1, before judging AN-8 or AC-2.15. Then the
-    architect's findings document whole; it was read in this pass only as the plan's Resumption State lists it.
-  - Per finding: verify each of F-1 to F-15 in the plan's text and collapse the landed ones to disposition lines. Diff AC-2.9's
-    table. Check any new member list or surface list against website `48eb60a`, by an instrument the planner did not write.
-  - F-2, F-3 and F-4 are one shape. If revision 2 patches members and a further member of that shape appears, the stop
-    authority applies: state the property over its class, verify it, record the rest as stated limits, and issue no REQUEST
-    REVISION on that shape.
-  - Unresolved open questions: OQ-3 to OQ-7 ride M1. The selection "approve with these unresolved, or address them first" is
-    owed at the approving pass.
-  - The Assumption Not Checked line of pass 2 names a new, specific X.
-- **Trees.** agent-output on `master`; this document's last commit before the checkpoint is `632ba29`, and the record's HEAD at
-  this write is `ea1ecfa`. Website on `master` at `48eb60a`, equal to `origin/master`, untouched; the chain branch is not cut.
-- **Evidence.** Every figure a finding rests on is in § Assumption Not Checked or in the finding. Nothing was run and left
-  unrecorded.
-- **Scratchpad.** No entry is kept.
-- **On resume.** Arm the cache-warm wake. Re-read the reads this role makes at session start, this document, the plan's
-  Decisions Register and the rulings file.
+- **Boundary.** Delta-bounded: a revision pass inside the cycle, and the whole delta is readable in the diff. The diff is git's,
+  so a section absent from it is unchanged; AC-2.9's table rows are absent from it.
+- **Design constraints and "what, not how".** The block names forms (the hook, the unsaved-pass rule, the effect on engine
+  state). Each is a required change of the architect's conformance pass and cites the sibling it mirrors, and none is code.
+- **Siblings.** Each new form cites its sibling by path and symbol or Discord's box by research item. The AF-4 choice (code state
+  stored) is marked as following the current pattern, with the route to him if AN-7 reads it missing the ceiling.
+- **Carried criteria.** The text classes carry paths and symbols at `48eb60a`; five were checked here (§ Assumption Not Checked).
+- **Observable criteria.** AC-2.10's two counts each name a boundary present at `48eb60a` and a positive control. AC-2.11's
+  empty-line growth limb says it may miss and names AN-7's stop as the read before code.
+- **Reading Order.** The implementer row and the owed re-verdicts table moved with the revision; both route to current text.
+- **Decisions Register.** D-7's consequence cell gained the keyboard route, attributed to steering's disposition. No other row
+  moved.
+- **Release target.** Not touched by the delta.
+- **Unchanged from pass 1**, and outside the delta: rollbacks, the entry sweep, the fired handoffs, the sizing totals, the
+  version line. No milestone is marked `PREMISE-STALE`.
 
 ## Process record
 
-- **Helper scratch files.** This session's brief to the locations helper said `/tmp` was fine for scratch. That was this
-  session's error: the scratchpad was the place. The helper wrote into `/tmp/claude-1000/`. The nine files its evidence names by
-  full path were removed at the checkpoint. Sixteen more from the same two minutes are left in place, because no document
-  attributes them and a deletion on a guess is not this session's to make: `q1.dq.txt`, `q1.imp.txt`, `q1.req.txt`,
-  `q2.out.txt`, `q3bench.txt`, `q3loc.txt`, `q4all.txt`, `q4b.txt`, `q4c.txt`, `q4c2.txt`, `q4core.txt`, `q4_hit.txt`,
-  `q4p.txt`, `engine.ts`, `idx.tsx` and `rti.ts`. The three intermediate files `open-handoffs-vs-plan.md` names were copied from
-  the scratchpad to `verification/020/critic/open-handoffs-scratch/` and committed.
-- **Helpers.** Three, spawned in this pass, each writing one file under `verification/020/critic/`:
-  `open-handoffs-vs-plan.md` (`general-purpose`), `website-48eb60a-locations.md` (`general-purpose`) and
-  `019-batch-vs-020-groups.md` (`general-purpose-sonnet`, a judgement brief). Every figure a finding rests on was re-run or
-  re-read here, except where the finding says it rests on the helper.
-- **Evidence placement.** The critic's captures sit under `verification/020/critic/`, after the precedent
-  `verification/015/critic-m5h-render-probes/`. Nothing outside `critiques/` and that folder was written.
-- **Seam order.** The architect's findings and QA Phase 1's strategy were committed while this pass ran (`8c9ab12f`,
-  `e49f2bf1`). Neither was read before this critique's first commit (`d9d758f`). A-12 of `architecture/website.md`, which the
-  conformance pass added, was seen when reading A-11. At the seam after that commit, the plan's Resumption State and QA's
-  QAF-1, QAF-2 and QAF-4 were read. F-4 and F-6 then took their `Duplicates:` marks, F-4's text was rewritten around QA's read,
-  and the Verdict's pricing line was corrected. The architect's findings were read only as the plan's Resumption State lists
-  them: AF-1 adds undo members to AN-1, which raises the price F-7 asks for; AF-5 and AF-6 touch F-8's sixth member and F-5
-  without repeating either.
-- **Record check.** `node tools/check-repo.js` at session start: PASS, 256 baselined, with the index-stale warning and the
-  out-of-scope warning F-12 cites. No orphan in `critiques/`.
-- **The website tree.** Read at `origin/master` only. Nothing was built, run or switched.
+- **Pass 1's record** (helper scratch files, the three helpers, evidence placement, seam order) is in this document at
+  `435c581`. The sixteen unattributed files in `/tmp/claude-1000/` named there were left in place and are not this session's.
+- **Pass 2.** No helper was spawned. Nothing was built or run in the website tree; it was read at `origin/master` by `git`.
+  The saved diff is in this session's scratchpad and is removed at the seam.
+- **Seam order.** The architect's delta pass on revision 2 was committed (`56ee1c72`) while this pass ran. Its commit subject
+  was seen in `git log`; the document was not read before this critique's commit.
+- **Record check.** `node tools/check-repo.js` during this pass: PASS, 256 baselined, with the index-stale warning.
