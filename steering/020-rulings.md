@@ -519,3 +519,11 @@ etc.) to lodge it in agents inbox with why that happened." Acted on as his word 
 Effect: whenever 020's next act is a stage's or this thread's and nothing is working on it — no wait on him, an event or a scheduled
 read — this thread lodges one `~/.claude/agents/INBOX.md` entry (inbox-entry skill) naming the act, since when it waited and why,
 at every occurrence, beside driving the act. State at 17:40Z: the implementer is working on M2; no such idle stands.
+
+## 2026-11-26T17:50Z — V-123 observation: the implementer at 415K after about 30 minutes; this thread checkpoints
+
+`cc-usage.py sessions` at 17:50Z: `implementer-hooks-020` busy, prefix 414,758 (155K at 17:20Z; launched 17:19Z); its threshold is
+225K. Busy, so not yet asked to `/checkpoint`; this thread holds an idle subscription on it (steering.md § Coordination files), and the
+checkpoint and clear follow at its next seam. His words on the trial (V-123): "a switch to opus mandates that it not do that." Its
+document `implementation/020-slate-editor-rebuild-m2-implementation.md` exists (uncommitted website changes on the chain branch, its
+own). This thread checkpoints at 17:50Z on the coordinator's ask (prefix 229K at 17:50Z, its reading).
