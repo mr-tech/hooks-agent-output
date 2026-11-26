@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Active
-Status-Detail: "Revision 8 is approved by every gate that reads it before code: the critic (cycle 4, record 057392ad), the architect's delta (dbd0f2a0) and QA Phase 1's re-key (489678f3). No owner question is open. Ready for implementation; steering records the start (rulings block 13:45Z) and the chain branch (13:46Z)."
+Status: In Progress
+Status-Detail: "Revision 8 is approved by every gate that reads it before code: the critic (cycle 4, record 057392ad), the architect's delta (dbd0f2a0) and QA Phase 1's re-key (489678f3). M2 in implementation on website chain/020-slate-editor-rebuild from 48eb60a (start: rulings block 13:45Z)."
 Revision: 8
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -49,6 +49,7 @@ Lane: full
 | 2026-11-26T13:43 | R-22 | planner-hooks-020 | Registered the architect's delta read on revision 8: APPROVED, no new finding (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 8, record `dbd0f2a0`). |
 | 2026-11-26T13:44 | R-23 | planner-hooks-020 | Registered QA Phase 1's re-key of AC-2.11's operations-per-changed-line limb on revision 8: no finding; point 9's figures re-derived from its captures; the plain and empty members' mutant named NM-30 (prediction by construction, owed the implementer's red run); QA's QAF-17 note corrected in place (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 8, record `489678f3`). |
 | 2026-11-26T13:48 | R-24 | planner-hooks-020 | Registered the critique cycle 4 pass 1 on revision 8: APPROVED for implementation, no new finding, cycle closed; its stated limit on the plain and empty members' mutant is met by QA's NM-30 (R-23) (`critiques/020-slate-editor-rebuild-critique.md`, record `057392ad`). Status-Detail brought current: ready for implementation. |
+| 2026-11-26T17:20 | R-25 | implementer-hooks-020 | Status set to In Progress: M2 started on revision 8 under steering's recorded start (`steering/020-rulings.md` block 13:45Z), on website `chain/020-slate-editor-rebuild` at `48eb60a`. Implementation document `implementation/020-slate-editor-rebuild-m2-implementation.md`. |
 
 ## Resumption State
 
