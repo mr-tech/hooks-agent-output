@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 3, folding the three gates' verdicts on revision 2 (critic APPROVED for M1 to start, with F-16 to F-18; architect AF-7; QA QAF-9 to QAF-12); each gate re-reads the delta. No owner item open: critique F-1's item was disposed by steering (rulings block 03:02Z; D-7 holds and AN-8 reads the iPhone keyboard route). M1, the analysis, is REQUIRED before implementation approval."
+Status-Detail: "Revision 3, folding the three gates' verdicts on revision 2 (critic APPROVED for M1 to start, with F-16 to F-18; architect AF-7; QA QAF-9 to QAF-12); each gate re-reads the delta. Architect APPROVED (R-3); QA's QAF-13 (R-4) held for one fold with the critic's verdict. No owner item open: critique F-1's item was disposed by steering (rulings block 03:02Z; D-7 holds and AN-8 reads the iPhone keyboard route). M1, the analysis, is REQUIRED before implementation approval."
 Revision: 3
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -22,6 +22,8 @@ Lane: full
 | 2026-11-26T03:10 | R-1 | planner-hooks-020 | Registered the architect's delta pass on revision 2: APPROVED_WITH_CHANGES, AF-7 MEDIUM (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 2, record `56ee1c72`). Held for one fold with the critic's and QA Phase 1's verdicts on revision 2. |
 | 2026-11-26T03:10 | R-2 | planner-hooks-020 | Registered QA Phase 1's re-key on revision 2: QAF-1 to QAF-8 folded; QAF-9 LOW, QAF-10 MEDIUM, QAF-11 LOW and QAF-12 MEDIUM new (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 2, record `38a0b453`). Held for one fold with the critic's verdict. |
 | 2026-11-26T03:13 | 3 | planner-hooks-020 | Folds the three gates' verdicts on revision 2 in one pass: the critique cycle 1 pass 2 (APPROVED for M1 to start; F-16 to F-18 LOW, record `b3e26ae1`), the architect's delta pass (AF-7 MEDIUM, R-1, record `56ee1c72`) and QA Phase 1's re-key (QAF-9 to QAF-12, R-2, record `38a0b453`); the arguments live in those documents. Scope delta: the Undo constraint is replaced (no pass runs unsaved; passes after an undo or redo apply nothing) and AN-1 gains the engine-ready member, whose undo rule goes to him at the M1 fold; M2 gains AC-2.23 (the class contract asserted on the mounted editor), two caret rows, the parse count's window, and a conditional exit for the curly-quote texts from AC-2.1. Size against the ask: unchanged from revision 2. |
+| 2026-11-26T03:15 | R-3 | planner-hooks-020 | Registered the architect's delta pass on revision 3: APPROVED, no new finding; AF-7 resolved (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 3, record `8d86484`). |
+| 2026-11-26T03:15 | R-4 | planner-hooks-020 | Registered QA Phase 1's re-key on revision 3: QAF-9 to QAF-12 folded; QAF-13 LOW new; NM-21 added, owed a criterion at the M1 fold (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 3, record `cee99732`). Held for one fold with the critic's verdict. |
 
 ## Reading Order
 
@@ -40,7 +42,7 @@ Each role reads these sections, in order; everything else is reference, reached 
 | Limb | Decidable since | Owning gate | State |
 |---|---|---|---|
 | Revision 2's delta from revision 1 | revision 2's commit | critic (cycle 1 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic APPROVED for M1 to start (`b3e26ae1`); architect AF-7 (`56ee1c72`); QA QAF-9 to QAF-12 (`38a0b453`); all folded at revision 3 |
-| Revision 3's delta from revision 2 | revision 3's commit | critic (F-16 to F-18 landed); architect (AF-7 landed); QA Phase 1 (re-key) | Open |
+| Revision 3's delta from revision 2 | revision 3's commit | critic (F-16 to F-18 landed); architect (AF-7 landed); QA Phase 1 (re-key) | Architect: APPROVED (record `8d86484`). QA Phase 1: re-keyed, QAF-13 LOW (record `cee99732`). Critic: open |
 | Every criterion the M1 fold sets or changes (AC-2.6's undo and drop rows, the engine-ready settle's undo rule, AC-2.1's and AC-2.3's typographic members (QAF-10), AC-2.9's select-all cell, AC-2.10, AC-2.11's ceiling figures, AC-2.14's run, AC-2.15's members, AC-2.16, AC-2.19, the engine-not-ready table) | the revision that folds M1 | critic; architect; QA Phase 1 | Not yet decidable: M1 has not run |
 
 ## Header notes
