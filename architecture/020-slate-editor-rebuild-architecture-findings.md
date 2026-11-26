@@ -17,8 +17,9 @@ Written 2026-11-26T10:12, after the delta pass on revision 5 (record `3e03c7ea`)
   Area "Editor exceptions in production leave no signal") and `website.md` A-12 (rows 23, 24).
 - **Next.** The delta pass on revision 6, when the planner's message names it: `git diff 3e03c7ea <rev6> --
   planning/020-slate-editor-rebuild.md`. Check that AF-9 names the `setFragmentData` wrapper and adds the mounted drag-write member,
-  and that AF-10 takes the narrower form or cites a reading over 4,097 empty and 2,048 `a` lines. If steering asks me to take that
-  reading, run it only after its refutation run ends (`verification/020/steering/an7-stop-refutation.md`), in a capped scope.
+  and that AF-10 takes the narrower form or cites a reading over 4,097 empty and 2,048 `a` lines. The reading is not mine: the planner
+  registered AF-9 and AF-10 as R-11 (record `d19763ec`), and steering's refutation run (block 10:14Z) times the folded form on the
+  empty fill to 4,097 and the plain fill to 2,048. Check that the reading revision 6 cites covers redo as well as the edit.
 - **Later.** This chain's closing pass, no later than devops Stage 1: restate or retire A-11 from the implemented tree, then close
   this document. Plan M3 "Record updates" carries it.
 - **Open elsewhere.** `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4) and its entries
