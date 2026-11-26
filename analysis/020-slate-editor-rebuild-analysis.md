@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
 Status: Active
-Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member and redo costs are the prototype's; rebuild-clean-sel-fold (48eb60a's whole-line, dirty-path-free form with code state carried in the replacement, the selection line excepted) matches 48eb60a's selection 30 of 30 and is within base plus a quarter on edits (8 of 8), undo and redo (4 of 4 each). AN-9 (b) and (c) held by planner-hooks-020 (F-19). Handed to planner-hooks-020."
+Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member and redo costs are the prototype's; rebuild-clean-sel-fold (48eb60a's whole-line, dirty-path-free form with code state carried in the replacement, the selection line excepted) matches 48eb60a's selection 30 of 30 and is within base plus a quarter on edits (8 of 8), undo and redo (4 of 4 each). Point 9: on the `a` and empty fills at 200, -fold reads 2.00/1.99 pass operations a changed line and -sel (NM-26's stand-in) 1.00, not 3. AN-9 (b) and (c) held by planner-hooks-020 (F-19). Handed to planner-hooks-020."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
@@ -13,6 +13,7 @@ Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). 
 | 2026-11-26T07:17 | analyst-hooks-020 | AN-9 (a) answered on plan revision 4's commission (`b544dabc`); (b) and (c) held by the planner after F-19 and recorded as held. AN-1 point 5's "released defect" and the Analysis Recommendations line corrected with reconcile notes (core-editor reading, unreachable in production). The "profile the fence members" recommendation is discharged by AN-9 (a). |
 | 2026-11-26T09:05 | analyst-hooks-020 | AN-9 (a) point 7, on the planner's follow-up: `rebuild-clean-sel` checked (30 of 30 selection points; fresh load; settled) and timed in ABBA order after a load-void first run. Edits and undo within base plus a quarter; redo misses on 2 of 4 members at 1,000. Gap 8 closed. A construction fix to the exception (first build kept under an9/sel-v1/) disclosed. |
 | 2026-11-26T10:07 | analyst-hooks-020 | AN-9 (a) point 8, on the planner's redo follow-up: the redo misses are the prototype's (code state written as a separate set_node replayed by history); rebuild-clean-sel-fold carries it in the line replacement, keeps 30 of 30 and 0, and is within base plus a quarter on edits, undo and redo (ABBA). |
+| 2026-11-26T13:39 | analyst-hooks-020 | AN-9 (a) point 9, on the planner's ask for AC-2.11's operations-per-changed-line registration (revision 7): `-fold` reads 2.00 and 1.99 a line on the `a` and empty fills. `-sel` (NM-26's stand-in) reads 1.00 there, not 3, so on those fills that mutation does not go red against the limb. The `a🙂` supplement reads 3.00 and 2.98. |
 
 | Date | Author | Change |
 |---|---|---|
@@ -639,6 +640,36 @@ Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
      So a line costs two operations, and code state is never a separate `set_node` on a line that is also replaced. The line
      holding the selection keeps the range-transform path, normalised, after the batch (point 7). So do `blockQuote` lines, which
      were not folded and not measured folded.
+9. **Operations per changed line, on the planner's ask (13:3xZ), for AC-2.11's limb at plan revision 7 (agent-output
+   `058fac70`).** One keystroke per member and fill at 200 lines, `embedDescription`. A pass-through spy on `editor.apply` splits
+   the operations into the keystroke's own (applied synchronously by the press, with Slate's normalisation inside it) and the
+   passes' (applied in the flush after it). Harness `prototype/src/an9a-opcount.test.ts.txt`. Runner `an9/run-an9a-opcount.sh.txt`:
+   `unshare -rn` under `systemd-run --user --scope` (`RuntimeMaxSec=1190`, `MemoryMax=6G`, `TasksMax=256`). Captures
+   `an9/an9a-opcount-*.jsonl`, all four runs `exit=0`. The changed-line count comes from the text and the edit, worked out by hand
+   in the harness (`CHANGED`). It is n − 3 = 197 for the two line-2 members and n − mid = 100 for the two mid-text members. The
+   editor's own diff of line code state (`code`, `lang`, `startCodeBlock`) is recorded beside it as a cross-check only, and it
+   agrees on every row. The passes' count also equals the wrapper's own `passOps` on every row. Every keystroke applies one
+   operation of its own (`insert_text` or `remove_text`).
+
+   | Member (200 lines) | Changed lines | `-fold`, `a` and empty | `-sel`, `a` and empty | `-fold`, `a🙂` (suppl.) | `-sel`, `a🙂` (suppl.) |
+   |---|---|---|---|---|---|
+   | third backtick at the end of line 2 | 197 | 394 (2.00) | 197 (1.00) | 394 (2.00) | 591 (3.00) |
+   | Backspace at the end of ``` on line 2 | 197 | 394 (2.00) | 197 (1.00) | 394 (2.00) | 591 (3.00) |
+   | third backtick closing a fence mid-text | 100 | 199 (1.99) | 100 (1.00) | 199 (1.99) | 298 (2.98) |
+   | Backspace at the end of the closing ``` mid-text | 100 | 199 (1.99) | 100 (1.00) | 199 (1.99) | 298 (2.98) |
+
+   Each cell gives the pass operations, with their ratio to the changed lines in brackets. The `a` and empty fills read the same in
+   every cell, and so do their operation types.
+   - **[run] `rebuild-clean-sel-fold`: 2.00 and 1.99 a line, within the limb's 2 on all eight.** It writes a `remove_node` and an
+     `insert_node` for each changed line. The mid-text line holds the selection, so it keeps a single `set_node`
+     (199 = 2 × 99 + 1).
+   - **[run] `rebuild-clean-sel` (NM-26's stand-in) reads 1.00 a line on the `a` and empty fills, not about 3.** It writes one
+     `set_node` for each changed line and nothing else, because the emoji pass finds nothing to change on a line with no emoji. Its
+     3 a line (point 8) appears only where the emoji pass also replaces the line: on `a🙂` it reads 3.00 and 2.98 (supplementary
+     rows, outside the commission's fills).
+   - **Consequence, analysis-scoped.** On the fills the limb names, NM-26's form falls under the limb's ceiling of 2, so the limb
+     does not go red under that mutation. On `a🙂` at 200 it does (2.98 to 3.00 against 1.99 to 2.00). How the limb or its
+     mutation is re-aimed is for the planner and QA to decide.
 
 ### Process facts of this run
 
@@ -656,6 +687,8 @@ Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
   03:46Z.
 - The P-8 runs and the type-back run (03:41Z to 03:46Z) ran while that contaminated AN-7 run was live. Neither is a timing.
   AN-1, AN-3, AN-4 and AN-5 ran before it.
+- Point 9's changelog row was first typed with an estimated stamp (13:45). The record's stamp gate refused it, and the row now carries
+  `date -u` at the edit (13:39Z).
 - The changelog helper wrote `keyword-hits.txt` with `/usr/bin/grep`, not through the `rtk` rewrite; its counts are `grep -c`
   computed before any filter.
 - The walker found two editables matching `[data-slate-editor="true"]` (search and message box) and used
@@ -669,6 +702,8 @@ Written 2026-11-26T10:10Z at a checkpoint (steering-020's ask). Repository agent
   `rebuild-clean-sel-fold`, within base plus a quarter on edits, undo and redo) are committed at `88cc811e`. The planner has
   points 7 and 8, the latter by message at 10:1xZ.
 - **Held:** AN-9 (b) and (c), until plan revision 5 withdraws or re-aims them (planner-hooks-020, 06:2xZ, after critique F-19).
+- **Point 9 (13:39Z):** the operations-per-changed-line registration, harness `an9a-opcount.test.ts` added to the export (its `.txt`
+  copy is in `prototype/src/`), with captures `an9/an9a-opcount-*`. Sent to planner-hooks-020.
 - **Next:** none in this stage unless the planner commissions more. Possible asks: `blockQuote` lines folded (point 8, not
   measured) and the revision-5 re-aim of (b) or (c).
 - **Nothing running:** units `analyst-020-an9a` to `-an9f` have ended.

@@ -1,0 +1,61 @@
+/* eslint-disable */
+// AN-9 (a), AC-2.11 "Operations per changed line" registration (plan 020 revision 7): for the four fence members on the plain `a`
+// and empty fills at 200 lines, embedDescription, the operations applied by one keystroke, split into the keystroke's own (applied
+// synchronously by the press, Slate's normalisation inside it) and the passes' (applied in the flush after it, from onChange).
+// Counted with a pass-through spy on editor.apply. The changed-line count is derived from the text and the edit by hand (CHANGED
+// below), never from the editor; the editor's own line-attribute diff is recorded beside it as a cross-check only.
+import { appendFileSync } from 'fs';
+import { it, vi } from 'vitest';
+
+import { caret, flush, protoEditor, textOf } from './harness';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN9_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+
+it(`AN-9 (a) op count ${process.env.AN9_EMOJI_FORM}`, async () => {
+  await startEngine();
+  const n = 200; const mid = 100;
+  // Changed code-state lines, by hand from the text and the edit (Discord's fence reading: a ``` line opens, the next closes, an
+  // unclosed fence runs to the end of the text; a line holding ``` is not itself a code line):
+  //  - line 2 becomes ``` with no closer: lines 3..n-1 enter code. Line 2 itself holds ``` and stays non-code.  n-3
+  //  - line 2 stops being ```: lines 3..n-1 leave code.                                                          n-3
+  //  - line mid becomes ```, closing line 2's fence: line mid (code -> fence line) and mid+1..n-1 leave code.     n-mid
+  //  - line mid stops being ```: line mid and mid+1..n-1 enter code.                                             n-mid
+  const CHANGED = [n - 3, n - 3, n - mid, n - mid];
+  const FILLS: Record<string, string> = { plain: 'a', empty: '', emoji: 'a🙂' }; // emoji: a supplement, set by AN9_FILLS
+  for (const fname of (process.env.AN9_FILLS ?? 'plain,empty').split(',')) {
+    const fill = FILLS[fname];
+    const L = (own: Record<number, string>) => Array.from({ length: n }, (_, i) => own[i] ?? fill).join('\n');
+    const members: Array<[string, string, (e: any) => void, (e: any) => void]> = [
+      ['third backtick at the end of line 2', L({ 2: '``' }), (e) => caret(e, 2, 'end'), (e) => e.insertText('`')],
+      ['Backspace at the end of ``` on line 2', L({ 2: '```' }), (e) => caret(e, 2, 'end'), (e) => e.deleteBackward('character')],
+      ['third backtick closing a fence mid-text', L({ 2: '```', [mid]: '``' }), (e) => caret(e, mid, 'end'), (e) => e.insertText('`')],
+      ['Backspace at the end of the closing ``` mid-text', L({ 2: '```', [mid]: '```' }), (e) => caret(e, mid, 'end'), (e) => e.deleteBackward('character')],
+    ];
+    for (const [mi, [name, text, place, press]] of members.entries()) {
+      const e = await protoEditor(text, 'proto-history');
+      place(e); await flush();
+      const attrs = () => e.children.map((l: any) => JSON.stringify([l.code, l.lang, l.startCodeBlock]));
+      const before = attrs(); const textBefore = textOf(e, 'proto-history');
+      let phase: 'off' | 'press' | 'flush' = 'off';
+      const ops: Record<string, Record<string, number>> = { press: {}, flush: {} };
+      const { apply } = e;
+      e.apply = (op: any) => { if (phase !== 'off') ops[phase][op.type] = (ops[phase][op.type] ?? 0) + 1; apply(op); };
+      e.passOps = 0;
+      phase = 'press'; press(e); phase = 'flush'; await flush(); phase = 'off';
+      const after = attrs();
+      const diffed = after.filter((a: string, i: number) => a !== before[i]).length;
+      const sum = (o: Record<string, number>, skipSel = false) => Object.entries(o).reduce((s, [k, v]) => s + (skipSel && k === 'set_selection' ? 0 : v), 0);
+      const passOps = sum(ops.flush);
+      record({
+        an: 'AN-9a op count', emojiForm: process.env.AN9_EMOJI_FORM, fill: fname, n, member: name,
+        keystrokeOps: ops.press, passOpsByType: ops.flush, passOps, passOpsWrapper: e.passOps,
+        changedByHand: CHANGED[mi], changedEditorDiff: diffed, ratio: +(passOps / CHANGED[mi]).toFixed(3),
+        lengthsEqual: before.length === after.length, textChanged: textOf(e, 'proto-history') !== textBefore,
+      });
+    }
+  }
+}, 600_000);

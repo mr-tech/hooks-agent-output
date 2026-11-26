@@ -1,0 +1,18 @@
+#!/bin/sh
+# AN-9 (a), AC-2.11 "Operations per changed line" registration: one keystroke per member and fill (plain `a`, empty; 200 lines;
+# embedDescription), pass operations counted by an apply spy, on rebuild-clean-sel-fold and rebuild-clean-sel (NM-26's stand-in).
+cd /tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex || exit 2
+V=/usr/local/bin/hooks/agent-output/verification/020/analysis/an9
+for form in rebuild-clean-sel-fold rebuild-clean-sel; do
+  tag=an9a-opcount-$form
+  date -u +%FT%TZ > $V/$tag.started
+  timeout 1200 systemd-run --user --scope -q -p RuntimeMaxSec=1190 -p MemoryMax=6G -p TasksMax=256 --setenv=AN9_OUT=$V/$tag.jsonl --setenv=AN9_EMOJI_FORM=$form unshare -rn npx vitest run --project node src/components/SlateEditor/proto/an9a-opcount.test.ts > $V/$tag.vitest.log.txt 2>&1
+  echo "exit=$?" > $V/$tag.exit
+done
+# Supplement: the same count on the `a🙂` fill, where the emoji pass also replaces the line.
+for form in rebuild-clean-sel-fold rebuild-clean-sel; do
+  tag=an9a-opcount-emoji-$form
+  date -u +%FT%TZ > $V/$tag.started
+  timeout 1200 systemd-run --user --scope -q -p RuntimeMaxSec=1190 -p MemoryMax=6G -p TasksMax=256 --setenv=AN9_OUT=$V/$tag.jsonl --setenv=AN9_EMOJI_FORM=$form --setenv=AN9_FILLS=emoji unshare -rn npx vitest run --project node src/components/SlateEditor/proto/an9a-opcount.test.ts > $V/$tag.vitest.log.txt 2>&1
+  echo "exit=$?" > $V/$tag.exit
+done
