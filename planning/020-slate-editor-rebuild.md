@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 3: every pre-code gate has read it, and the critic APPROVED M1, the analysis, to start (critique cycle 1 closed, R-5); architect APPROVED (R-3); QA re-keyed (R-4). Not approved for implementation: M1 is REQUIRED first, and its fold opens critique cycle 2. Planner batch: QAF-13 and NM-21's criterion, for that fold. No owner item open."
+Status-Detail: "Revision 3: every pre-code gate has read it, and the critic APPROVED M1, the analysis, to start (critique cycle 1 closed, R-5); architect APPROVED (R-3); QA re-keyed (R-4). Not approved for implementation: M1 is REQUIRED first, and its fold opens critique cycle 2. Planner batch: QAF-13, NM-21's criterion and steering's two dispositions of block 03:55Z, for that fold, which waits for the analysis (AN-7 running). No owner item open."
 Revision: 3
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -25,6 +25,7 @@ Lane: full
 | 2026-11-26T03:15 | R-3 | planner-hooks-020 | Registered the architect's delta pass on revision 3: APPROVED, no new finding; AF-7 resolved (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 3, record `8d86484`). |
 | 2026-11-26T03:15 | R-4 | planner-hooks-020 | Registered QA Phase 1's re-key on revision 3: QAF-9 to QAF-12 folded; QAF-13 LOW new; NM-21 added, owed a criterion at the M1 fold (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 3, record `cee99732`). Held for one fold with the critic's verdict. |
 | 2026-11-26T03:16 | R-5 | planner-hooks-020 | Registered the critique cycle 1 pass 3 on revision 3: APPROVED for M1 to start, cycle closed, no new finding (`critiques/closed/020-slate-editor-rebuild-critique.md`, record `11a15085`). QAF-13 parked as a Planner batch row for the revision that folds M1. |
+| 2026-11-26T03:56 | R-6 | planner-hooks-020 | Registered steering's disposition of the analyst's two items (`steering/020-rulings.md` block 03:55Z, record `379adf04`) as two Planner batch rows for the M1 fold, which waits for the analysis to complete (AN-7 running). |
 
 ## Reading Order
 
@@ -901,6 +902,8 @@ Plan 019's batch, by group (row names as 019 gives them):
 |---|---|---|
 | QAF-13 LOW: the emoji image's class `discord-visualizer__emoji` (`website@48eb60a src/components/SlateEditor/utils/renderElementFactory.tsx`, styled by `src/app/_styles/visualizer.scss`, read this pass) joins the Design constraints' class contract and AC-2.23's assertion | `qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 3 (record `cee99732`); R-4 | Parked for the revision that folds M1, which re-opens critique anyway; folded there before M2 starts, so no case is written without it |
 | NM-21 (a pass applying an operation after an undo or redo) owes a criterion | same; R-4 | The M1 fold, with AN-1's history form (the Undo constraint's property becomes its criterion) |
+| Steering's disposition of the analyst's iPhone/iPad keyboard item: D-7 decides the route; no autocorrect attribute change | `steering/020-rulings.md` block 03:55Z, item 1 (record `379adf04`); R-6 | The M1 fold: AN-8's fourth route and AC-2.15's member, with D-7's consequence cell |
+| Steering's disposition of the `> > pq` item: AC-2.9's select-all cell is worded to tell the sequence with Delete from the one without; a cell setting the rebuild apart from both Discord's box and `48eb60a` goes to him through steering | same block, item 2; R-6 | The M1 fold: AC-2.9's select-all cell and OQ-6 |
 
 ## Version Management
 
