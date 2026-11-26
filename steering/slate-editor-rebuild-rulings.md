@@ -1,0 +1,102 @@
+# Rulings — the editor rebuild (Slate layer on Discord's model)
+
+Steering thread: `steering-hooks-new` (renames to `steering-<chain id>` at minting). Coordinator: `steering-coordinator`.
+Carrier until the plan: `planning/slate-editor-rebuild-sizing-2026-11-25.md`. Prior rulings: `steering/fixer-queue-2026-11-21-rulings.md`
+blocks 2026-11-25T15:25Z, 15:28Z, 15:36Z, 15:38Z, 18:09Z (read by this thread 2026-11-26T02:11Z).
+
+## 2026-11-26T02:12Z — his word opening the effort, relayed by the coordinator
+
+His words (typed in `steering-coordinator`'s session; statbot record `steering/coordinator-rulings.md`, block `2026-11-26T02:08:32Z`,
+commit `acf2a6a`): "continue 082, and checks that are due, and the hooks slate rewrite". The limb for this effort is "the hooks slate
+rewrite". Acted on as his word here under steering.md § Approvals move verbatim (a coordinator relay named in its rulings file).
+It lifts block 18:09Z's "not yet". Effect: the scoping determination runs now; no stage starts before it is recorded below; the
+planner then mints the ID.
+Carried as binding the rebuild (block 15:25Z, his selections): emoji "Agent: per line, like Discord (Recommended)"; quote marker
+"Agent: hidden, like Discord (Recommended)". Block 15:28Z: "019 will not carry the new work." Model trials: `~/.claude/agents/TODO.md`
+V-123 (the rebuild's implementer on Opus at high effort) and V-124 (critic narrow re-reads on Opus).
+Disclosed: this thread's first write of this file went through a shell heredoc and the record-write gate refused it
+(record documents are written with Write/Edit or `record-edit.js`); re-issued with the Write tool, which meets the gate.
+
+## 2026-11-26T02:15Z — scoping determination: the editor rebuild (full planned chain)
+
+Made by this thread; he vetoes from this record. Sweeps by two `general-purpose` helpers this turn, under
+`verification/slate-editor-rebuild/scoping/`: `code-sweep.md` (code, three repos at `origin/master`: website `48eb60a`,
+project-utils `a47e683b`, preview-image-generator `8512a1d0`), `open-handoff-sweep.tsv` and `record-hits.md` (the record).
+
+**Property** (his selected option text, block 15:36Z: "removes the designs behind the crash and fresh-load bugs"; stated without sites):
+the message editor keeps its document's structure (code-block state, quote lines, emoji elements) up to date inside the editor
+framework's normalisation step, and builds a loaded message by a different route than an edited one; so an edit can throw the editor's
+iteration-cap error or leave lines a fresh load of the same text would build differently. The rebuild replaces that design with
+Discord's model (flat lines, structure kept in passes after each change, one builder for load and edit; research
+`research/closed/slate-editor-design-2026-11-25.md`, Answered), under his Q2 (emoji per line) and Q3 (quote marker hidden).
+
+**Shape.** A change to existing behaviour: a redesign of one layer, behaviour kept except his Q2 (emoji decided per line). No dated
+outside event (none in his word, blocks 15:25Z–18:09Z, or the sizing). Cause: the crash mechanism is shown by the research's proof of
+concept (P3-2, headless, no React) and was not refuted by a helper at 15:25Z; it is not shown on the mounted code. Blast radius: every
+surface that mounts the editor — `DiscordContentEditor` Desktop and Mobile through `components/dynamics/SlateEditor.tsx`, and the
+edit page's preload (`app/message/m/[id]/edit/page.tsx`) — and the text it saves (`flattenNodeText`), which is what the database stores
+and Discord receives. Specification uncertainty: the four analysis questions the sizing names (research G-3 undo under passes, G-10
+Slate 0.123 → 0.147.4, which reading of "this line is code", OQ-4's run boundary) and the per-line/per-run emoji difference (P3-6),
+unmeasured. Library or consumers: Slate is upstream and its behaviour is not the defect; the fix is in the consumer, website. Whether
+the rebuild also upgrades Slate is the plan's question (the sizing). End step: production — website `master`, which Vercel deploys
+(no `.github/workflows` in website, read by `release-move.js --dry-run`; Vercel git integration per `deployment/closed/019-…-deployment.md`
+line 45). There is no beta. The push needs his approval. `release-move.js /usr/local/bin/hooks/website master 48eb60a --dry-run`:
+"DRY RUN: every check passed; nothing moved" (evidence absent, as a dry run allows); `--report`: "one serving ref at origin (master); no pair".
+
+**Pipeline: the full chain**, as the sizing (§ The answer in brief) sized it:
+planner (mints the ID) → critic (first pass at xhigh; V-124 for narrow re-reads) → architect conformance → QA Phase 1 → an analysis
+milestone before code (the analyst, commissioned by the plan) → implementer (V-123: Opus at high) → code-reviewer → QA Phase 2 →
+UAT → devops for website `master` (Stage 1; Stage 2 on his release approval) with QA Phase 3 on the tip → retrospective at close-out,
+with the test-case scoring beside it. Reasons: about 865 of 1,558 production lines replaced and 25 of 42 test files rewritten or
+retired (the planner's counts, not re-counted); his Q2 changes behaviour; every editor-facing 019 criterion is re-run. Not the fixer:
+it is not one defect in a few files. No researcher: the research is Answered. **No security stage:** the chain ships a browser-side
+editor in a Vercel-hosted app and nothing that root executes on a host (steering.md, Researcher/security). The formatting-region rule
+of `agent-output/CLAUDE.md` applies: QA runs `pnpm test:discord` at Phase 2 and Phase 3.
+
+**Scope statement.** In: website `src/components/SlateEditor/**` (production and its `__tests__`) and `src/@types/slate.d.ts`; the
+mounting files above only as far as the editor's props contract changes (the sizing reads that contract as string in, string out, so
+none is expected). `package.json`/`pnpm-lock.yaml` only if the plan takes the Slate upgrade, then marked a scope delta for him.
+Comparison base: 019's released tree, website `48eb60a` (= `origin/master`, `git ls-remote` this turn).
+Out: the preview, the engine, the adapter and the oracle under `src/utils/markdown/**` (sizing OQ-4: untouched; a change there is a
+re-scope); project-utils and preview-image-generator (0 hits on every predicate of sweep 1 and sweep 2); the other contenteditable
+surfaces — `components/ContentEditable.tsx` (plain-text author, embed author and footer fields, `react-aria` text fields), the JSON
+modal (`JsonModalBody.tsx`), `DiscordContentEditor/Mobile.tsx`'s focus-fix element — none keeps a structure in normalisation.
+Name collisions outside the region a rename must not touch, read first: `codeFence`/`codeBlock` in `src/utils/markdown/engine.ts`;
+`blockQuote`/`codeBlock` classes in `src/app/_styles/markdown.scss`; `codeBlock` in `eslint.config.mjs`, `preview.tsx`, the
+markdown tests and their frozen data; `carried` in `src/app/legal/privacy/page.tsx` and `engine.notice.test.ts` (sweep 2 `[out]` rows).
+Class rule held to one instance: "one builder for load and edit" — a breach is caught by the carried typed-edit property (AC-6.5:
+after any edit, the lines equal a fresh load) and the round trip (AC-3.3), both re-run.
+
+**Open handoffs** (`open-handoff-trigger-sweep.py`, 12 patterns, hooks root: 41 read, 41 open, 0 without a trigger, 0 unreadable;
+49 match rows over 26 handoffs). Fired, in scope, the planner dispositions each at entry:
+`slate-code-line-emoji-load-normaliser-disagree-2026-11-25`, `slate-smart-quote-repair-untested-2026-11-24`,
+`slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24`, `fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23`
+(the insert path and a signed-in walk), `slate-editor-rebuild-retrospective-019-seeds-2026-11-25` (three conditions, before the
+criteria), `slate-formatting-unwalked-browser-behaviour-2026-11-25` (fires on "the editor rebuild's scoping"),
+`slate-formatting-engine-and-oracle-follow-ups-2026-11-25` (fires on "the next chain touching the formatting region opens").
+Fired, split: `typed-back-edit-leaves-saved-message-draft-2026-11-21` ("the next website editing … effort is scoped") — its
+unexplained content-only case is in the property's region and in scope; its author-name case (`EmbedAuthor.tsx`) is an exclusion.
+Fired, excluded: `bug-evaluation-fixes-unclosed-assumptions-2026-11-08` ("the next website … effort is scoped"; its surfaces are
+`getFromUrl`, `/generate`, preview images, upload and sign-out — none the editor's).
+Fires only on a Slate upgrade (a `package.json` dependency edit): `website-trpc-batch-size-and-deps-review-leftovers-2026-11-20`, and
+`website-018-standing-risks-save-toast-and-lint-stack-2026-11-20` RK-5 if a lint dependency moves; the planner dispositions them if
+the plan takes the upgrade. Not fired: `preview-fenced-code-block-test-hand-rolled-renderer-2026-11-24` (the preview's drawing is out),
+`slate-formatting-rollback-stored-emoji-read-2026-11-25` (no revert decided), and the rest of the 26 (triggers on other files,
+reports or events).
+Carried from 019 by the sizing (§ Carried from plan 019): the Planner batch read row by row (F-65), F-63, F-64, UAT-1.
+Released chain whose scope touched this route: plan 019 (Released, website `48eb60a`). Its post-deploy carrier B-5 is closed by the
+coordinator (`62a446f1`); its open carriers are the unwalked-behaviour and rollback handoffs above.
+
+**The record on the mechanism** (`record-hits.md`): architecture 7 files, research 4, planning 8, roadmap 0. Standing design record:
+`architecture/website.md` A-11 (agent-designed, "editor behaviour is added by wrapping editor methods in `withNormalizeNode`"), which
+the rebuild supersedes — the architect's conformance pass carries it. Problem Areas in `architecture/system-architecture.md`
+(rows "The editor reads highlight.js's private emitter tree", "Slate block structure is recognised by hand regexes").
+
+**Not covered by the sweep** (each predicate's limit in `code-sweep.md` § What each predicate cannot see): dynamic or side-effect
+imports of slate, an editor whose `contentEditable` arrives through a spread prop, builders under names other than the three swept
+(`buildLines` is one, found), the lockfile's resolution. The release mechanism exercises the Vercel build, which no sweep read; it is a
+hazard line for devops.
+
+**Owner items now:** none blocks the planner. The plan states the optional owner step (a Discord account in the native experiment,
+research G-1) as the sizing words it. Walk views: the rebuild re-walks 019's flows from 019's scripts (seed 3); the implementer's
+pre-code flow questions come to him in the normal way.
