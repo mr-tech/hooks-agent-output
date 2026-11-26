@@ -4,13 +4,13 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
 Status: Awaiting Implementation
-Status-Detail: "Phase 1 re-keyed on plan 020 revision 7 (record 058fac70). QAF-17 and QAF-18 are folded. The caret copy, cut and emoji-drag probe ran at 48eb60a (verification/020/qa/phase1/rev7/). One new finding: QAF-19 MEDIUM (no member separates the wrapper's condition from an expanded-selection test). Under steering's ruling of 13:33Z it is a stated limit carried to code review and QA Phase 2. Phase 2 starts at the code review's committed verdict."
+Status-Detail: "Phase 1 re-keyed on plan 020 revision 8 (record 2db817c6), AC-2.11's operations-per-changed-line limb only. NM-30 is named as its red-line on the plain and empty fills. My earlier claim that NM-26 reddens there is corrected. No new finding. QAF-19 is carried to Phase 2 as X-19. Phase 2 starts at the code review's committed verdict."
 Phase: 1
 ---
 
 # QA Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
 
-**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 7 (record `058fac70`). Read as diffs from revision 1 (`37b92171`, read in full), through revisions 2 (`1bbb25cd`), 3 (`13acaa44`), 4 (`b544dab`), 5 (`3e03c7ea`) and 6 (`517ac1f1`). Analysis: `analysis/020-slate-editor-rebuild-analysis.md` (record `a8ab8798`), read where the plan cites it.
+**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 8 (record `2db817c6`). Read as diffs from revision 1 (`37b92171`, read in full), through revisions 2 (`1bbb25cd`), 3 (`13acaa44`), 4 (`b544dab`), 5 (`3e03c7ea`), 6 (`517ac1f1`) and 7 (`058fac70`). Analysis: `analysis/020-slate-editor-rebuild-analysis.md` (record `a8ab8798`), read where the plan cites it.
 **Brief**: `steering/020-brief-qa.md` and `steering/020-brief-common.md`, both read in full.
 **Captures**: `verification/020/qa/phase1/` (README there).
 
@@ -25,6 +25,7 @@ Phase: 1
 | 2026-11-26T10:16 | planner-hooks-020 (revision 5, record `3e03c7ea`) | Phase 1 re-key on revision 5's delta | Phase 1 re-key (§ Phase 1 re-key on revision 5). QAF-14 is folded, and its literal domain is counted at the captures. Strategy is set for the engine-rejected state, the drop and foreign-fragment members, and AC-2.11's undo and redo limb. NM-11 and NM-18 are retired; NM-22 to NM-27 are added. Discord's box copy is read at 10:13Z (`text/plain` only). Register sweep: B-4, B-11 and B-13 re-specified, and B-12's dependency discharged. New findings: QAF-15 (MEDIUM) and QAF-16 (LOW). |
 | 2026-11-26T13:29 | planner-hooks-020 (revision 6, record `517ac1f1`) | Phase 1 re-key on revision 6's delta | Phase 1 re-key (§ Phase 1 re-key on revision 6). QAF-15 and QAF-16 are folded and closed. The jsdom drag probe ran at `48eb60a` in an export (`verification/020/qa/phase1/rev6/`): the drag write runs, and the DOM clone turns `a🙂b` into `a⏎b`. This closes revision 5's assumption. slate-react's `onDrop` move is read. NM-28 is added. B-13 is reconciled. New findings: QAF-17 (LOW) and QAF-18 (LOW). |
 | 2026-11-26T13:35 | planner-hooks-020 (revision 7, record `058fac70`) | Phase 1 re-key on revision 7's delta | Phase 1 re-key (§ Phase 1 re-key on revision 7). QAF-17 and QAF-18 are folded and closed. The caret probe ran at `48eb60a` (`verification/020/qa/phase1/rev7/`): plain and quote carets write nothing; a caret on an emoji copies `🙂`; a dragged emoji picture writes `\n`. NM-29 added. SE-3 and B-13 reconciled. New finding QAF-19 (MEDIUM), a stated limit under steering's ruling of 13:33Z. |
+| 2026-11-26T13:43 | planner-hooks-020 (revision 8, record `2db817c6`) | Re-key of AC-2.11's operations-per-changed-line limb | Phase 1 re-key (§ Phase 1 re-key on revision 8). AN-9 point 9's counts are re-derived from the captures. My QAF-17 note's claim that NM-26 reddens on the plain and empty fills is corrected, as my error. NM-30 is named as the limb's red-line there. No finding. |
 
 ## Method, and what this pass ran
 
@@ -563,7 +564,7 @@ Reconciled 2026-11-26T13:30, in answer to the planner's question (record `c55e89
 - it bounds growth from 200 lines to 1,000 (at most 10 times), not operations per line;
 - NM-26, the unfolded form at 3 operations a line, which AN-9 point 7 measured missing redo, is linear and passes it.
 
-The binding that costs no time: in `pnpm test`, the four fence members on the plain and empty fills at 200 lines apply at most the measured form's operations per line whose code state changes (2 for a replaced line), counted with AC-2.10's spy. The measured form is the one steering's run timed within. NM-26 is seen red there. This refines the property QAF-17 wants and does not move its severity.
+The binding that costs no time: in `pnpm test`, the four fence members on the plain and empty fills at 200 lines apply at most the measured form's operations per line whose code state changes (2 for a replaced line), counted with AC-2.10's spy. The measured form is the one steering's run timed within. NM-26 is seen red there. This refines the property QAF-17 wants and does not move its severity. Corrected 2026-11-26T13:43: "NM-26 is seen red there" was wrong, and the error was mine. On the plain and empty fills NM-26 applies 1 operation a line (AN-9 point 9, run), so it passes the bound. The limb's red-line there is NM-30 (§ Phase 1 re-key on revision 8).
 
 QAF-18 LOW Phase 1
 The drop member's expected text says the dragged range is "moved to the drop point". Neither half as written produces a move:
@@ -613,6 +614,24 @@ The Fragments constraint's condition "only where the original wrote" has no memb
 - the caret copy and cut class gains its other direction: a caret on an emoji element copies `🙂` and cut removes the emoji, as at `48eb60a`.
 
 Under steering's ruling of 13:33Z, this is recorded as a stated limit and carried to code review and QA Phase 2. Phase 2 runs both members on the tip.
+
+## Phase 1 re-key on revision 8 (AC-2.11's operations-per-changed-line limb)
+
+Read: the plan's diff `058fac70..2db817c6`, every hunk, and analysis § AN-9 (a) point 9 (record `8e7c9eb7`) with its captures `verification/020/analysis/an9/an9a-opcount-*.jsonl`. Revision 8 changes this one limb. The rest of the strategy stands as re-keyed on revision 7.
+
+**The figures, re-derived from the captures.** All four runs read `exit=0`. Pass operations at 200 lines on `embedDescription`:
+- The folded form (`rebuild-clean-sel-fold`) reads 394 for the line-2 members and 199 for the mid-text members, on the plain, empty and `a🙂` fills alike. That is 2.00 a line over 197 changed lines and 1.99 over 100. The mid-text count is 2 × 99 + 1: the line holding the selection is written by `set_node` (Design constraints, The passes' line write).
+- NM-26's stand-in (`rebuild-clean-sel`) reads 197 and 100 on the plain and empty fills (1.00 a line), and 591 and 298 on `a🙂` (3.00 and 2.98).
+- The plan's changed-line counts (197 and 100) and its per-line figures match the captures.
+
+**Correction (mine).** My reconcile note under QAF-17 (record `47f29fc`) said NM-26 "is seen red" on the plain and empty fills. That was a prediction by construction, never run, and it was wrong. NM-26 adds a separate `set_node` only where the emoji pass also replaces the line. On a fill with no emoji, nothing is replaced, so it applies 1 operation a line and passes an upper bound of 2. AN-9 point 9 ran it and found this. The limb's discriminator on those fills is NM-30 below. The note is corrected in place, beside its text.
+
+**Named mutant added:**
+- NM-30: Line write. A line the passes replace is built without its new code state, and the code state is then written by a separate `set_node` on the same line. The constraint forbids this ("Code state is never a separate `set_node` on a line that is also replaced"). Slate applies the `set_node` because the properties differ, so the line costs `remove_node`, `insert_node` and `set_node`. That is 3 a changed line on every fill, and so on the plain and empty fills too. The prediction (591 and 298 at 200 lines, against the limb's 394 plus the keystroke's own) is by construction from the prototype's `codePass` (`verification/020/analysis/prototype/src/passes.ts.txt`, its folded branch), not run. It counts as evidence only once the implementer's red run shows it. Point 9's harness (`run-an9a-opcount.sh.txt`) is the instrument. AC-2.11's operations-per-changed-line limb on the plain and empty fills.
+
+**Strategy for the limb at Phase 2.** NM-26 is the red-line on `a🙂` and NM-30 on plain and empty. Each is read from its recorded red run, with the cases each reddened named. The positive control stays as stated at revision 7: a keystroke that changes no code state applies 0 pass operations under the same spy. A count under the bound (the 1-operation `set_node` form on plain lines) passes the limb, by design: the limb is an upper bound, and the cheaper form replays less.
+
+No finding. No register row is touched: B-4 is a walk, and this limb is a count in `pnpm test`.
 
 ## Implementation Review (Post-Implementation)
 
@@ -721,7 +740,8 @@ Re-key on revision 7: this pass assumes that a click on an emoji picture in a re
 Written 2026-11-26T06:43 at steering's /checkpoint (steering-020), at a seam.
 
 - **Done.** Phase 1 on plan revisions 1 to 4, each committed: `e49f2bf1` (revision 1, with captures under `verification/020/qa/phase1/`), `38a0b453` (revision 2), `cee99732` (revision 3), `2a7cdcca` (revision 4, the M1 fold). Findings QAF-1 to QAF-14. QAF-1 to QAF-13 are folded. QAF-14 is parked in the plan's Planner batch (R-8, record `f25e4a52`) and folds at revision 5. Register B-1 to B-13 (B-9 withdrawn). Side-effect register SE-1 to SE-6. Named mutants NM-1 to NM-21.
-- **Superseded 2026-11-26T13:35.** Revision 7's re-key is done (§ Phase 1 re-key on revision 7). Next: Phase 2 at the code review's committed verdict. QAF-19's two members run on the tip there, whatever the plan writes. Mint from QAF-19, NM-29 and B-13.
+- **Superseded 2026-11-26T13:43.** Revision 8's re-key of AC-2.11's limb is done (§ Phase 1 re-key on revision 8). Next: Phase 2 at the code review's committed verdict, running X-19's two members and NM-26 and NM-30 on the limb. Mint from QAF-19, NM-30 and B-13.
+- **Earlier (revision 7).** Revision 7's re-key is done (§ Phase 1 re-key on revision 7). Next: Phase 2 at the code review's committed verdict. QAF-19's two members run on the tip there, whatever the plan writes. Mint from QAF-19, NM-29 and B-13.
 - **Earlier (revision 6).** Revision 6's re-key is done (§ Phase 1 re-key on revision 6). Next: the re-key on the revision that folds QAF-17 and QAF-18, read as `git diff 517ac1f1..<that revision>`, or Phase 2 at the code review's committed verdict. Mint from QAF-18, NM-28 and B-13.
 - **Earlier (revision 5).** Revision 5's re-key is done (§ Phase 1 re-key on revision 5). Next: the re-key on the revision that folds QAF-15 and QAF-16, read as `git diff 3e03c7ea..<that revision>`, or Phase 2 at the code review's committed verdict. Mint from QAF-16 and B-13.
 - **Next (as written at 06:43).** Re-key Phase 1 on plan revision 5, when the planner messages it. Read the plan as `git diff <revision 4 commit b544dab>..<revision 5>` (lifecycle: after the first pass, read the diff). Expected content (planner's message, 2026-11-26): QAF-14's fold; architect AF-8 (Slate's fragment insert on drop, and on a paste carrying a slate fragment), which needs a new drop member in the strategy and probably a register row beside B-13; the critic's cycle 2 verdict; AN-9; his answers to OQ-8 (the settle after engine-ready, and its first undo; this keys AC-2.19's settle limb and B-11) and OQ-9 (AC-2.11's ceiling for the four fence members over `a🙂` lines).
