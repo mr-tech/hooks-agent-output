@@ -354,3 +354,6 @@ each further ABBA run starts with the 1-minute load below 18, and the overlappin
 Status Resolved; F-22 carried); architect APPROVED_WITH_CHANGES, AF-9 and AF-10 MEDIUM (`8a06b60c`, R-11); QA Phase 1 re-key, QAF-15
 MEDIUM and QAF-16 LOW (`cd63a812`, R-12). The planner folds AF-9, F-22 and QA's re-key into revision 6, and AF-10 on this thread's
 report. Implementation does not start on revision 5. Critic at 387K idle at its seam: asked to `/checkpoint` 10:45Z.
+Disclosed: at 10:47Z `record-write-gate-hook` refused a shell command that assembled this thread's docket (a memory file, not a
+record) into a scratch path. The gate read the target as `agent-output/$d/dk_new.md`. The docket was then written whole with the
+Write tool, which meets the gate.
