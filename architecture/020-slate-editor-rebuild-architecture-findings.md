@@ -3,19 +3,19 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Delta pass on plan 020 revision 7 (record 058fac70): APPROVED, no new finding; AF-9's form corrected in place (F-23). AF-1 to AF-10 resolved. Open for any further delta and this chain's closing pass (A-11)."
+Status-Detail: "Delta pass on plan 020 revision 8 (record 2db817c6): APPROVED, no new finding. AF-1 to AF-10 resolved. Open for any further delta and this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
 
 ## Resumption State
 
-Written 2026-11-26T13:33, after the delta pass on revision 7 (record `058fac70`).
+Written 2026-11-26T13:43, after the delta pass on revision 8 (record `2db817c6`).
 
-- **Done.** Conformance pass on revision 1 and delta passes on revisions 2 to 7. AF-1 to AF-10 are resolved, and revision 7 is
+- **Done.** Conformance pass on revision 1 and delta passes on revisions 2 to 8. AF-1 to AF-10 are resolved, and revision 8 is
   APPROVED. Record updates landed: `system-architecture.md` (019 limbs; the Problem Areas "Editor exceptions in production leave no
   signal" and "Editor undo and redo replay grows faster than the document") and `website.md` A-12 (rows 23, 24).
-- **Next.** Any further delta the planner names, read from `058fac70`. A Planner batch fold after implementation approval gets the
+- **Next.** Any further delta the planner names, read from `2db817c6`. A Planner batch fold after implementation approval gets the
   closing-pass read described in the definition.
 - **Later.** This chain's closing pass, no later than devops Stage 1. Restate or retire A-11 from the implemented tree: the whole-line
   replacement, the `getDirtyPaths` suppression, and the `insertFragmentData` and `setFragmentData` overrides. Then close this
@@ -30,6 +30,7 @@ Written 2026-11-26T13:33, after the delta pass on revision 7 (record `058fac70`)
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T13:43 | architect-hooks-020 | Delta pass on plan 020 revision 8 (record `2db817c6`); § Delta pass, revision 8. APPROVED, no new finding | From `planner-hooks-020`'s message, under steering's block 13:41Z. Read as `git diff 058fac70 2db817c6` on the plan. Nothing was run. |
 | 2026-11-26T13:33 | architect-hooks-020 | Delta pass on plan 020 revision 7 (record `058fac70`); § Delta pass, revision 7. APPROVED, no new finding. AF-9 gets a reconcile note: its form wrote on the original's no-write paths (my error, caught by critique F-23) | From `planner-hooks-020`'s message. Read as `git diff 517ac1f1 058fac70` on the plan, with `slate-dom` 0.123.0 `setFragmentData`'s returns re-read. Nothing was run. |
 | 2026-11-26T13:26 | architect-hooks-020 | Delta pass on plan 020 revision 6 (record `517ac1f1`); § Delta pass, revision 6. APPROVED; AF-9 and AF-10 resolved; no new finding. `system-architecture.md` gains the Problem Area "Editor undo and redo replay grows faster than the document" | From `planner-hooks-020`'s message. Read as `git diff 3e03c7ea 517ac1f1` on the plan, with steering's refutation report (record `363c4197`) and its `own/summary.txt`. Nothing was run. |
 | 2026-11-26T10:12 | architect-hooks-020 | Delta pass on plan 020 revision 5 (record `3e03c7ea`); § Delta pass, revision 5. APPROVED_WITH_CHANGES on AF-9 MEDIUM (where the drag's `text/plain` write sits) and AF-10 MEDIUM (the line write's scope on emoji-free lines, untimed at the stated extreme). AF-8 resolved | From `planner-hooks-020`'s message. Read as `git diff b544dabc 3e03c7ea` on the plan, with `slate-react` and `slate-dom` 0.123.0, website `48eb60a` and the prototype's `passes.ts.txt` read. Nothing was run. Timing was deferred so it would not load steering's refutation run (block 10:11Z). |
@@ -447,6 +448,28 @@ Read as `git diff 517ac1f1 058fac70 -- planning/020-slate-editor-rebuild.md`. Re
   document lodged at revision 6.
 
 **Verdict on revision 7:** APPROVED. No new finding. AF-9's form is corrected in place, and its reconcile note credits F-23.
+
+
+## Delta pass, revision 8 (record `2db817c6`)
+
+Read as `git diff 058fac70 2db817c6 -- planning/020-slate-editor-rebuild.md`. AN-9 point 9's figures were read only as the plan
+quotes them. Nothing was run.
+
+- **AC-2.11's operations per changed line.** This conforms.
+  - On the `a🙂` fill the limb now turns NM-26, the form behind point 7's redo miss, red: 3.00 and 2.98 against the folded form's
+    2.00 and 1.99.
+  - On plain and empty, NM-26 reads 1.00 a line, so there the limb is an upper bound only, red under a mutant QA names. That is
+    right for a ceiling. It also admits AF-10's narrower form (a), which would read 1, so the bound does not pin a form.
+  - The changed-line counts come from the test's own literal (axiom E).
+- **The 13:41Z constraint.** It changes process only, and adds no form.
+- **X-19 (QAF-19), read for its bearing on AF-9.** X-19 is outside this delta and recorded under block 13:33Z, with no finding.
+  - NM-29, a wrapper keyed on `Range.isExpanded`, differs from the stated form on a collapsed selection on a void. That is exactly
+    the case my revision 7 note covers.
+  - A wrapper keyed on the original's return value writes wherever slate-dom wrote, the void case included. So a dragged emoji
+    picture carries `🙂`, and NM-29 cannot arise by construction.
+  - That note now has a member at QA Phase 2 to decide it. It stays a note for the implementer and code review.
+
+**Verdict on revision 8:** APPROVED. No new finding.
 
 ## Verdict
 
