@@ -287,3 +287,16 @@ recorded here as a block; nothing went to him.
 Analyst's answer 08:1xZ: not its run — its follow-up ran as `analyst-020-an9d.service` (no inner scope). Read this turn:
 `systemctl --user show` gives `an9d` Result=success, ExecMainStatus=0, inactive; its repeat `an9e` active, 0.49 GB of a 6 GB cap.
 The killed run's owner is outside this chain, unidentified; nothing further here. The analyst set its run-3 timings aside for box load.
+
+## 2026-11-26T09:11Z — AN-7's stop stays held: redo misses the ceiling on 2 of 4 fence members
+
+From `planner-hooks-020` 09:0xZ, with revision 5 drafted and uncommitted (`git status`: ` M planning/020-slate-editor-rebuild.md`).
+Read this turn: analysis commit `0ba04950` (09:06Z, AN-9 (a) point 7, `rebuild-clean-sel`): selection 30 of 30; edits and undo within
+base plus a quarter; redo misses on 2 of 4 fence members at 1,000 `a🙂` lines (707 vs 525 ms, 183 vs 140 ms, the planner's figures).
+The planner reads OQ-9 resolved in the chain and calls the stop's release this thread's; it has asked the analyst to profile redo
+(the prototype's cost → revision 5 binds undo and redo to the ceiling; the design's → one question to him with figures).
+Disposition (this thread's): the stop is not released. A redo median past `48eb60a`'s plus a quarter is the stop's own condition
+(plan revision 3, § M1 AN-7). The release waits on the redo profile; then the refutation of block 07:19Z, which now covers edit, undo
+and redo. Told the planner 09:11Z that revision 5 records the stop as held.
+This thread's error: that message cited this block before it was committed (steering.md § Continuity: a block a relay cites is
+committed before the relay is sent); committed straight after.
