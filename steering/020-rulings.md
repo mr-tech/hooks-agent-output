@@ -249,3 +249,16 @@ Hold (this thread's, on the planner's request 06:1xZ): OQ-8 and OQ-9 are put to 
 options; an option resting on the profile or the timings is refuted by a helper first. Implementation approval waits on his answers.
 Two defects of the released editor found in M1 (undoing a merge of two quote lines drops a marker; redo after typing an emoji while the
 engine loads corrupts the text) are fixed members of AC-2.2 — named to him in this session's chat 06:1xZ.
+
+## 2026-11-26T06:21Z — critique F-19: OQ-8's premise questioned; OQ-8 is not put to him on it
+
+From `critic-hooks-020` 06:2xZ (critique cycle 2 pass 1 on revision 4, agent-output `1d6c5802`, REQUEST REVISION on F-19 HIGH; the
+planner has it). F-19: no production mount renders the editor while the engine is loading, so OQ-8, AC-2.19's settle and AN-9 (b) and
+(c) rest on a state users cannot reach; it withdraws the critic's own cycle-1 F-5 (its error, recorded in the critique).
+Read this turn at website `48eb60a` (read from code, not run): `DiscordContentEditor/Desktop.tsx` line 90 and `Mobile.tsx` line 93 render
+`null` in place of `SlateEditor` while `engine === 'pending'`; `git grep -l SlateEditor` over production `.tsx` finds those two, the
+dynamic wrapper, the editor itself and the edit page, whose line 108 only preloads (`import('~/components/SlateEditor')`);
+`src/utils/markdown/engine.ts` 127-150 moves `pending` once to `resolved` or `rejected`, with no reset. The claim stands on that read.
+Disposition (this thread's): the hold of block 06:17Z stands, and OQ-8 is not put to him on the premise F-19 questions — the revision
+that folds F-19 decides whether OQ-8 remains a question. OQ-9 and AN-9 (a) are unaffected. AN-9 (b) and (c) are the planner's
+commission, and the critique names them, so this thread does not route them; it sends nothing to the critic.
