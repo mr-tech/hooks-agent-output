@@ -493,3 +493,9 @@ selection; option wording this thread's.
 Effect: implementation waits on his launch. Steps printed to him in this session (owner-steps). Once the session is live, this thread
 reads its transcript's model and its launch effort; a Sonnet reading goes back to him. The owner-wait notice (key
 `implementer-launch-model`) is resolved: the wait is now his act, which he chose.
+**Launched (read 17:2xZ):** already done by him. `/proc/51890/cmdline`: `claude --agent implementer -n implementer-hooks-020 --effort
+high --model opus "Your brief is in …/020-brief-implementer.md; read it whole …"`, cwd `/usr/local/bin/hooks` (registry row, session
+`0517b96a…`). Transcript `~/.claude/projects/-usr-local-bin-hooks/0517b96a-….jsonl`: 14 assistant entries 17:19:14Z-17:19:43Z, every
+one `message.model` `claude-opus-5-5`. So `--model` beats the frontmatter pin on this launch; V-123 runs as approved (Opus, high from
+the launch record). Busy, prefix 93K. The tmux session has no `@effort` category tag (`tlaunch` sets none), so the sidebar does not
+list it under `slate-editor-rebuild`.
