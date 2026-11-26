@@ -499,3 +499,14 @@ high --model opus "Your brief is in …/020-brief-implementer.md; read it whole 
 one `message.model` `claude-opus-5-5`. So `--model` beats the frontmatter pin on this launch; V-123 runs as approved (Opus, high from
 the launch record). Busy, prefix 93K. The tmux session has no `@effort` category tag (`tlaunch` sets none), so the sidebar does not
 list it under `slate-editor-rebuild`.
+
+## 2026-11-26T17:35Z — out-of-memory kill (count 13 → 14), box-wide; the implementer told to cap its runs
+
+kern.log lines 2229-2617, read this turn: 17:33:55Z `JITWorker invoked oom-killer`; `constraint=CONSTRAINT_NONE … global_oom,
+task_memcg=/user.slice/user-1000.slice/session-18.scope`; `Killed process 4177302 (MainThread)`, anon-rss 914,700 kB. At 17:35Z:
+load 54.23/72.06/35.57; `free -m` swap 4,086 of 4,095 used, `available` 7,980 MB. From `steering-coordinator` (its claim; statbot
+`steering/coordinator-rulings.md` block 17:35:01Z, `36ac2bf7e`): the heaviest run at the kill was `implementer-hooks-020`'s website
+vitest, 33 processes, in capped scope `run-rf8c6c7e…`, ended by 17:34:55Z. Its cap held; the box had too little free.
+Told `implementer-hooks-020` 17:35Z: one heavy job at a time until the 1-minute load is under 18 and swap has room; `--maxWorkers` on
+every vitest run, MemoryMax sized to `free -m` available; any run the kill cut short re-run under those limits and recorded in its
+implementation document. Nothing went to him.
