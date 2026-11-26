@@ -1,0 +1,31 @@
+/* eslint-disable */
+// AN-3's engine reading of "this line is code" (an3.test.ts engineCodeLines, copied verbatim so passes.ts can use it
+// without importing a test file): the engine's code_block content spans, with Discord's closing-fence reparse.
+import { parseLossless } from '~/utils/markdown/engine';
+
+const SURFACE = 'embedDescription';
+const contentSpans = (node: any, out: Array<[number, number]>) => {
+  if (node.kind?.type === 'code_block') {
+    for (const c of node.children) if (c.type === 'token' && c.kind?.type === 'code_content') out.push([c.span.start, c.span.end]);
+  }
+  for (const c of node.children ?? []) if (c.type === 'node') contentSpans(c, out);
+};
+const blocksOf = (node: any, out: any[]) => { if (node.kind?.type === 'code_block') out.push(node); for (const c of node.children ?? []) if (c.type === 'node') blocksOf(c, out); };
+
+export function engineCodeLines(text: string): boolean[] {
+  let tree = parseLossless(SURFACE as any, text);
+  if (text.includes('```')) {
+    const closed = `${text}\n\`\`\``;
+    const second = parseLossless(SURFACE as any, closed);
+    const blocks: any[] = []; if (second) blocksOf(second, blocks);
+    if (blocks.some((b) => b.span.end === closed.length)) tree = second;
+  }
+  const spans: Array<[number, number]> = [];
+  if (tree) contentSpans(tree, spans);
+  const lines = text.split('\n');
+  let at = 0;
+  return lines.map((line) => {
+    const s = at; const e = at + line.length; at = e + 1;
+    return spans.some(([cs, ce]) => cs <= s && e <= ce && !(line.length === 0 && s === ce));
+  });
+}

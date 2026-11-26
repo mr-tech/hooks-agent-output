@@ -1,0 +1,10 @@
+#!/bin/sh
+# AN-7 fourth form: waits for the supplementary base run, then the engine reading, then a paired fence-reading control.
+cd /tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex || exit 2
+while systemctl --user is-active -q analyst-020-an7c; do sleep 10; done
+for code in engine fence; do
+  tag=proto-history-changed-keystroke-code-$code
+  date -u +%FT%TZ > /usr/local/bin/hooks/agent-output/verification/020/analysis/an7/$tag.started
+  AN7_OUT=/usr/local/bin/hooks/agent-output/verification/020/analysis/an7/$tag.jsonl AN7_FORM=proto-history AN7_EMOJI=changed AN7_PART=keystroke AN7_CODE=$code AN7_TEXTS=plain,fencedQuote,manyUnit,codeLineEnter unshare -rn npx vitest run --project node --testTimeout=3500000 src/components/SlateEditor/proto/an7.test.ts > /usr/local/bin/hooks/agent-output/verification/020/analysis/an7/$tag.vitest.log 2>&1
+  echo "exit=$?" > /usr/local/bin/hooks/agent-output/verification/020/analysis/an7/$tag.exit
+done

@@ -1,0 +1,24 @@
+# AN-7 keystroke-class summary over the three main forms: produced summary-keystroke.txt (`python3 -I summary-keystroke.py <dir>`).
+import json,sys,os
+from collections import defaultdict
+D=sys.argv[1]
+R=lambda f:[json.loads(l) for l in open(os.path.join(D,f)) if l.strip()]
+K=lambda r:(r['an'],r.get('text') or r.get('fill'),r['n'],r.get('kind') or r.get('member'),r.get('place'))
+b=R('base-changed-all.jsonl'); p=R('proto-history-changed-all.jsonl'); a=R('proto-history-all-keystroke.jsonl')
+P={K(r):r for r in p}; A={K(r):r for r in a}
+for name,rs in [('base',b),('proto',p),('all',a)]:
+    print(name,'restored=false',sorted({(k[1],k[2],k[3],k[4]) for r in rs for k in [K(r)] if not r['restored']}))
+ks=[r for r in b if r['an']=='AN-7 keystroke']
+print('cells',len(ks),'base >16:',sum(r['medianOfRounds']>16 for r in ks),'proto >16:',sum(P[K(r)]['medianOfRounds']>16 for r in ks),'all >16:',sum(A[K(r)]['medianOfRounds']>16 for r in ks))
+print('proto>1.25*base:',[(K(r)[1:],r['medianOfRounds'],P[K(r)]['medianOfRounds']) for r in ks if P[K(r)]['medianOfRounds']>1.25*r['medianOfRounds']])
+g=defaultdict(dict)
+for r in ks:
+    k=K(r)
+    for nm,src in [('base',r),('proto',P[k]),('all',A[k])]: g[(k[1],nm)][k[2]]=max(g[(k[1],nm)].get(k[2],0),src['medianOfRounds'])
+print('text form max@200 max@top top growth')
+for (t,nm),d in g.items():
+    ns=sorted(d); print(t,nm,d[ns[0]],d[ns[1]],ns[1],round(d[ns[1]]/d[ns[0]],1))
+print('all/changed max ratio', max((A[K(r)]['medianOfRounds']/P[K(r)]['medianOfRounds'],K(r)[1:]) for r in ks))
+print('round spread max (max/min of round medians), keystroke cells, base/proto/all:', *[round(max(max(x['medianMs'] for x in r['rounds'])/min(x['medianMs'] for x in r['rounds']) for r in rs if r['an']=='AN-7 keystroke'),2) for rs in (b,p,a)])
+loads=[float(x['load'].split()[0]) for rs in (b,p,a) for r in rs for x in r['rounds']]
+print('one-minute load range', min(loads), max(loads))

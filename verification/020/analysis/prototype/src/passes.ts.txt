@@ -3,6 +3,7 @@
 // Model: a flat list of lines. A line is { type: 'line' | 'blockQuote', children, code, lang,
 // startCodeBlock, quotePrefix?, carried? }. Structure is kept up by three passes run from the
 // passes wrapper's editor.onChange, before the inner onChange (plan 020 M2 Design constraints, the hook).
+import { engineCodeLines } from './engineCode';
 import {
   createEditor, Editor, Element as SlateElement, Path, Text, Transforms,
 } from 'slate';
@@ -28,11 +29,15 @@ export const plainLine = (text: string): Any => ({
 });
 
 // ---- pass 1: code state (fence count over the whole text; writes only where a line's state changed)
+// AN-7's fourth form: AN7_CODE=engine takes the code state from the engine's reading of the whole text (one parse, or two
+// where a fence is present, per pass); lang and startCodeBlock stay on the fence count, so this times the reading only.
+const ENGINE_CODE = process.env.AN7_CODE === 'engine';
 function codePass(editor: Any): void {
   let fence = NO_FENCE;
+  const engine = ENGINE_CODE ? engineCodeLines(docText(editor.children)) : null;
   editor.children.forEach((line: Any, index: number) => {
     const text = fullText(line);
-    const code = isCodeLine(fence, text);
+    const code = engine ? engine[index] : isCodeLine(fence, text);
     const lang = lineLang(fence, text);
     const startCodeBlock = fence.inCodeBlock;
     if (line.code !== code || line.lang !== lang || line.startCodeBlock !== startCodeBlock) {

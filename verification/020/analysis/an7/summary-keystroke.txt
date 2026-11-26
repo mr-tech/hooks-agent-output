@@ -1,0 +1,33 @@
+base restored=false [('fencedQuote', 200, 'backspace', 'middle'), ('fencedQuote', 200, 'backspace', 'start'), ('fencedQuote', 200, 'delete', 'end'), ('fencedQuote', 2048, 'backspace', 'middle'), ('fencedQuote', 2048, 'backspace', 'start'), ('fencedQuote', 2048, 'delete', 'end'), ('quote', 200, 'backspace', 'middle'), ('quote', 200, 'backspace', 'start'), ('quote', 200, 'delete', 'end'), ('quote', 2048, 'backspace', 'middle'), ('quote', 2048, 'backspace', 'start'), ('quote', 2048, 'delete', 'end')]
+proto restored=false []
+all restored=false []
+cells 170 base >16: 15 proto >16: 0 all >16: 0
+proto>1.25*base: [(('fencedQuote', 2048, 'backspace', 'start'), 3.65, 4.878), (('fencedQuote', 2048, 'backspace', 'middle'), 3.606, 4.91), (('fencedQuote', 2048, 'delete', 'end'), 3.588, 4.525), (('manyUnit', 200, 'delete', 'end'), 0.521, 0.658), (('manyUnit', 1364, 'backspace', 'start'), 2.084, 2.747), (('manyUnit', 1364, 'backspace', 'middle'), 2.131, 2.787)]
+text form max@200 max@top top growth
+plain base 1.786 16.337 2048 9.1
+plain proto 0.719 3.498 2048 4.9
+plain all 0.911 5.492 2048 6.0
+quote base 4.893 47.126 2048 9.6
+quote proto 0.755 4.506 2048 6.0
+quote all 0.935 6.456 2048 6.9
+multiquote base 1.762 17.009 2048 9.7
+multiquote proto 0.623 3.771 2048 6.1
+multiquote all 0.799 5.727 2048 7.2
+fencedQuote base 3.15 28.313 2048 9.0
+fencedQuote proto 0.692 4.923 2048 7.1
+fencedQuote all 0.861 6.38 2048 7.4
+manyUnit base 0.826 4.763 1364 5.8
+manyUnit proto 0.668 2.787 1364 4.2
+manyUnit all 0.791 3.737 1364 4.7
+empty base 0.978 18.339 4097 18.8
+empty proto 0.7 10.048 4097 14.4
+empty all 0.928 13.963 4097 15.0
+emoji base 4.076 20.456 1000 5.0
+emoji proto 1.384 6.34 1000 4.6
+emoji all 1.807 8.355 1000 4.6
+codeLineEnter base 0.51 4.008 2048 7.9
+codeLineEnter proto 0.396 3.422 2048 8.6
+codeLineEnter all 0.558 5.091 2048 9.1
+all/changed max ratio (2.0321811680572113, ('emoji', 1000, 'delete', 'middle'))
+round spread max (max/min of round medians), keystroke cells, base/proto/all: 1.44 1.62 1.43
+one-minute load range 1.51 5.54

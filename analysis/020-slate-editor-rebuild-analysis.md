@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
 Status: Active
-Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; AN-7's timed readings are running (verification/020/analysis/an7/), so AN-7 and the timing half of AN-3 are open. Both owner-needing items disposed by steering-020's rulings block 03:55Z (the iPhone route read under D-7; `> > pq` to the planner as AC-2.9 wording)."
+Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-8 determined. AN-7's stop fires (AC-2.11 ceiling on the four fence members over a🙂 lines, 3.4× to 6.4× base; six sub-5 ms keystroke cells past base plus a quarter) and goes to steering-020 before implementation approval. AN-3: the engine reading as a separate parse misses AC-2.10's 16 ms at the top sizes; fence count recommended. Handed to planner-hooks-020."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
@@ -16,6 +16,7 @@ Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; A
 | 2026-11-26T03:47 | analyst-hooks-020 | Written on plan 020 revision 3's M1 (`planning/020-slate-editor-rebuild.md` § M1; brief `steering/020-brief-analyst.md`). AN-1 to AN-6 and AN-8 answered with captures under `verification/020/analysis/`; AN-7 running. |
 | 2026-11-26T03:54 | analyst-hooks-020 | Checkpoint at steering-020's ask: Resumption State written; two owner items with steering (its rulings block 03:53Z). |
 | 2026-11-26T03:56 | analyst-hooks-020 | Steering's rulings 03:55Z (`379adf04`) received: AN-8 point 3 revised (the iPhone route read from Apple's docs, re-fetched here, and WebKit; inference, not run on a device); AN-6 point 4's `> > pq` routed to the planner; gap 3 closed. |
+| 2026-11-26T06:09 | analyst-hooks-020 | AN-7 written (base, `changed`, `all`, a base supplement for the six rows its cap cut, and the engine-reading form with a paired fence control); AN-3 point 4 determined; AN-7's stop fires; gaps 1 and 2 closed (2 narrowed). Handed to the planner; the stop to steering. |
 
 ## Value Statement and Business Objective
 
@@ -193,11 +194,15 @@ native rule). The fence count is 48eb60a's `codeFence.ts` (`isCodeLine`, `afterL
      the native colouring pays anyway if the pass and the colouring share one parse per document version (AN-4's figures are the
      same order: 16 ms at 4,096 characters); AC-2.8 holds and b8d8f875 is discharged; at 2,048 lines the parse alone is near or
      past 16 ms.
-4. **Determination, pending AN-7.** Recommendation, analysis-scoped: the engine reading meets more of the plan (AC-2.8 and
-   b8d8f875, and Discord's native model under D-1), and its cost is decidable only against AN-7's base readings at the top sizes
-   and a prototype timing with the reading in the code pass; that timing is AN-7's next run. Until it is read, this is not a
-   recommendation for either reading. Under either reading the plan's engine-not-ready table holds as written (the engine reading
-   is deferred to the settle; the fence count holds while pending).
+4. **Determination, with AN-7's fourth form (AN-7 point 5).** **[run]** With the engine reading in the prototype's code pass,
+   33 of 74 keystroke cells exceed AC-2.10's 16 ms at the top sizes: 19.70 ms worst on 2,048 plain, 32.25 ms on the fenced quote,
+   18.07 ms on the many-unit text and 29.32 ms on code-line Enter. Under the fence count the same cells read at most 4.45 ms. So
+   the engine reading as a separate per-keystroke parse does not meet AC-2.10's time limb at the top sizes, and the fence count
+   does. Recommendation, analysis-scoped: the fence count with 019's run is the pair the timings admit (AN-3 point 3's first pair;
+   b8d8f875's 12 members stay undischarged). The engine pair stays open only if the code pass and the colouring share one parse
+   per document version and that shared parse fits 16 ms at the top sizes. That is not timed here: AN-4's figures (16 ms at 4,096
+   characters) put it at or past the limit, **[inference]**. To settle it, time a mounted editor whose colouring and code pass
+   read one parse. Under either reading the plan's engine-not-ready table holds as written.
 
 ### AN-4 — The colouring's run (OQ-3)
 
@@ -301,13 +306,100 @@ Captures: `verification/020/analysis/an6/`, `verification/020/analysis/an8-walk/
 
 ### AN-7 — Base readings for the timed criteria
 
-**Running.** `verification/020/analysis/an7/` (runner `prototype/run-an7.sh.txt`, transient unit `analyst-020-an7b`, started
-03:46Z): three forms in sequence (`base`; `proto-history` with the emoji pass over changed lines; `proto-history` with it over
-every line, keystroke class only), AC-2.10's keystroke class on its eight texts at 200 lines and the top size (median of 50, 5
-rounds, load beside each), and AC-2.11's members at 200 and the top size (median of 25, 5 rounds) and the two paste members. The
-research's worst case (opening a fence over 1,000 `a🙂` lines) is AC-2.11's first member on the `emoji` fill at 1,000. This section
-is written when the run ends. A one-sample smoke run of both forms (scratch only, not cited for any figure) showed every member
-runs; it also surfaced AN-1 point 3's merge-undo defect, which the bench's undo-between-samples exposed on the quote texts.
+Captures: `verification/020/analysis/an7/` (one `<form>.jsonl` per form, each row the median of 5 round medians with each round's
+`/proc/loadavg` beside it; `.started`, `.exit` and `.vitest.log.txt` per form); runners `prototype/run-an7.sh.txt` and
+`prototype/run-an7-engine.sh.txt`; harness `src/an7.test.ts.txt`, `src/passes.ts.txt`, `src/engineCode.ts.txt`. Every figure below
+is read from `an7/summary.txt` (`an7/summary.py.txt`) and `an7/summary-keystroke.txt` (`an7/summary-keystroke.py.txt`), computed over
+those jsonl files. Every reading is **[run]**: core editor, no React render, `embedDescription`, under node, network-isolated. Each
+sample runs from the keystroke to the end of the flush and is undone, untimed, before the next one.
+
+Forms run: `base` (48eb60a, `editorHolding`); `proto-history` with the emoji pass over the changed lines only (`changed`) and over
+every line (`all`, keystroke class only); and the fourth form, `proto-history` `changed` with the code pass on the engine reading
+(`AN7_CODE=engine`), plus a paired fence-reading control run straight after it on the same four texts.
+
+1. **Run conditions.** One-minute load 1.5 to 5.5 over the 18 cores. Other sessions were active, so a cell's five round medians
+   vary by up to 1.44× (base), 1.62× (`changed`) and 1.43× (`all`). The fence control reproduced the `changed` form's keystroke
+   medians within 0.86× to 1.13× on all 74 of its cells. That is the second, independent reading of those figures. The base form
+   ended at its 5,400 s cap (`exit=143`) after 202 of 208 rows: on 4,097 empty lines one sample of the line-2 fence member took
+   about 10 s with its untimed undo. Its six missing rows (four empty-4097 members and the two pastes) were run separately
+   (`base-changed-other-supplement`, exit 0) at **3 samples a round instead of 25**, so those six base medians are thinner than
+   the rest.
+2. **Undo did not restore the text on 12 base keystroke cells.** These are Backspace at the start and middle and Delete at the
+   end, on `quote` and `fencedQuote`, at 200 and 2,048 lines. On those cells the base editor's medians were taken over a text that
+   drifted between samples. **[inference]** This is AN-1 point 3's merge-undo defect. Every prototype cell restored its text.
+3. **AC-2.10, the keystroke class (170 cells; median against 16 ms):**
+
+   | Text | Top size | Base worst at 200 / top (ms) | Prototype `changed` worst at 200 / top (ms) | Prototype `all` worst at top (ms) |
+   |---|---|---|---|---|
+   | plain | 2,048 | 1.79 / **16.34** | 0.72 / 3.50 | 5.49 |
+   | `> ` | 2,048 | 4.89 / **47.13** | 0.76 / 4.51 | 6.46 |
+   | `>>>` | 2,048 | 1.76 / **17.01** | 0.62 / 3.77 | 5.73 |
+   | fenced quote | 2,048 | 3.15 / **28.31** | 0.69 / 4.92 | 6.38 |
+   | many-unit | 1,364 | 0.83 / 4.76 | 0.67 / 2.79 | 3.74 |
+   | empty | 4,097 | 0.98 / **18.34** | 0.70 / 10.05 | 13.96 |
+   | `a🙂` | 1,000 | 4.08 / **20.46** | 1.38 / 6.34 | 8.36 |
+   | code-line Enter | 2,048 | 0.51 / 4.01 | 0.40 / 3.42 | 5.09 |
+
+   - At 48eb60a, **15 of 170** cells exceed 16 ms, all at the top sizes. On the prototype, **0 of 170** exceed it in either emoji
+     form. Only 200 and the top size were run, not AC-2.10's 400 and 1,000 lines.
+   - **The `all` form meets the 16 ms limb at every top size (worst 13.96 ms, 4,097 empty lines).** It costs at most 2.03× the
+     `changed` form (`a🙂` at 1,000, Delete in the middle). That meets the condition AC-2.10 sets for dropping the parse-count limb.
+     The margin at 4,097 empty lines is 2 ms, on a prototype without M2's input wrapper.
+   - **AN-7's stop fires on 6 keystroke cells.** On these the prototype's median is past base plus a quarter: `fencedQuote` at
+     2,048 (Backspace at the start 3.65 → 4.88 ms, Backspace in the middle 3.61 → 4.91 ms, Delete at the end 3.59 → 4.53 ms) and
+     `manyUnit` (Delete at the end at 200, 0.52 → 0.66 ms; Backspace at the start and middle at 1,364, 2.08 → 2.75 and
+     2.13 → 2.79 ms). All six are under 5 ms. The first three are on cells where the base editor's undo did not restore the text
+     (point 2), so their base figure is in doubt.
+4. **AC-2.11, the edits that change other lines (median of 25 a round, 3 on the six supplementary base rows):**
+
+   | Member | Plain 2,048: base / proto | `a🙂` 200: base / proto | `a🙂` 1,000: base / proto | Empty 4,097: base / proto |
+   |---|---|---|---|---|
+   | third backtick at the end of line 2 | 81.99 / 52.69 | 5.46 / **22.83** | 32.60 / **173.12** | 247.93 / 133.60 |
+   | Backspace at the end of ``` on line 2 | 88.56 / 55.52 | 7.31 / **42.62** | 40.76 / **260.63** | 252.53 / 141.55 |
+   | third backtick closing a fence mid-text | 49.23 / 28.96 | 4.41 / **21.23** | 22.97 / **131.85** | 134.52 / 74.98 |
+   | Backspace at the end of the closing ``` mid-text | 46.70 / 28.23 | 3.51 / **11.97** | 18.90 / **82.34** | 119.49 / 69.20 |
+   | `>` making `>>> a` on line 0 | 86.97 / 57.82 | 7.39 / 4.71 | 43.93 / 27.12 | 245.90 / 150.76 |
+   | Backspace unmaking `>>> a` on line 0 | 83.94 / 57.39 | 7.26 / 4.58 | 42.83 / 26.83 | 240.92 / 147.30 |
+
+   Pastes (`a🙂`): 200 lines 80.95 / 78.49 ms; 1,000 lines 1,304.91 / 875.09 ms. At 200 plain and 200 empty lines every
+   prototype member is 0.53× to 0.73× of base (`an7/summary.txt`).
+   - **Ceiling (base plus a quarter): the stop fires on the four fence members over `a🙂` lines**, at 200 (3.4× to 5.8× base)
+     and at 1,000 (4.4× to 6.4× base). The `>>>` members on `a🙂` lines are 0.62× to 0.64×. Every other member, both pastes
+     included, is at or under 0.97× base. **[inference]** The extra cost is the emoji pass re-reading every line whose code state
+     the fence changed: a line entering code loses its emoji elements, and one leaving code regains them. The `>>>` members change
+     no line's code state. No profile was taken.
+   - **The research's worst case** (a fence opened over 1,000 `a🙂` lines) costs 173.12 ms on the prototype. The research's proof of
+     concept read 672 ms, and 48eb60a reads 32.60 ms.
+   - **Growth, 2,048 against 200 (limit 20):** the prototype's six members read 13.9× to 15.1× (base 14.0× to 16.6×). All are
+     within the limit.
+   - **Growth, 4,097 empty against 200 (limit 40): two members miss on the prototype.** The third backtick closing a fence
+     mid-text reads 41.4× (base 39.5×), and Backspace unmaking `>>> a` reads 40.4× (base 43.2×). The other four read 36.7× to
+     39.5×. The base editor misses 40 on four of the six (49.3×, 43.8×, 41.5×, 43.2×), so the limit sits at what both editors read,
+     not above it. The architect's 27 to 68 range is reproduced in kind.
+5. **The fourth form: the engine reading in the code pass** (`changed` emoji form; the reading is AN-3's `engineCodeLines`, copied
+   verbatim, with one diff against `an3.test.ts.txt` showing the body identical; lang and `startCodeBlock` stay on the fence count,
+   so this times the reading alone):
+
+   | Text | Size | Engine worst (ms) | Fence control worst (ms) | Base worst (ms) | Cells over 16 ms |
+   |---|---|---|---|---|---|
+   | plain | 200 / 2,048 | 2.23 / **19.70** | 0.72 / 3.45 | 1.79 / 16.34 | 0 / 12 of 12 |
+   | fenced quote | 200 / 2,048 | 2.83 / **32.25** | 0.76 / 4.45 | 3.15 / 28.31 | 0 / 12 of 12 |
+   | many-unit | 200 / 1,364 | 2.60 / **18.07** | 0.64 / 2.65 | 0.83 / 4.76 | 0 / 8 of 12 |
+   | code-line Enter | 200 / 2,048 | 2.23 / **29.32** | 0.38 / 3.15 | 0.51 / 4.01 | 0 / 1 of 1 |
+
+   **33 of the 74 cells exceed 16 ms, every one at the top size.** Against the fence control on the same cell, the engine
+   reading's worst ratio per text and size is 5.8× to 10.0×. It is past base plus a quarter on 63 of the 74 cells. The plain text holds no fence, so a reading that skipped the
+   parse where the text has no ` ``` ` would not pay it there. The prototype's copy does not skip it, as AN-3 point 2 notes.
+   **[inference]** A pass sharing one parse per document version with a native colouring is not what was timed. That sharing
+   would move the parse's cost, not remove it, and AN-4's colouring figures are the same order.
+6. **Determination for the stop.** AN-7's stop fires on two counts. Under the plan, the figures go to steering before
+   implementation approval.
+   - **(a)** AC-2.11's ceiling on the four fence members over `a🙂` lines, at 3.4× to 6.4× base.
+   - **(b)** Six keystroke cells past base plus a quarter, all under 5 ms, three of them against a base reading the undo defect
+     makes doubtful.
+   - Not part of the stop as the plan words it, but reported beside it: AC-2.11's 40× growth limb misses on two empty-line members
+     by 1.4 and 0.4.
+   - AC-2.10's 16 ms limb holds on the prototype in both emoji forms and fails under the engine reading at the top sizes.
 
 ### AN-8 — What Discord's box does with curly quotes (D-7)
 
@@ -365,6 +457,11 @@ and `served-code-hits.txt`.
 
 ### Process facts of this run
 
+- AN-7's base form was ended by its own `timeout 5400` at 05:16Z (`exit=143`) with six rows unwritten. They were run as
+  `base-changed-other-supplement` under a member filter (`AN7_ONLY`) added to the harness after the runner had ended, at 3 samples
+  a round. The fourth form added `AN7_CODE` to `passes.ts` and `AN7_TEXTS` to the harness. All three are env-gated, and unset they
+  leave the code as the earlier forms ran it, so the `.txt` copies in `prototype/src/` replace the earlier ones in place.
+  The vitest test timeout (3,000,000 ms) did not end the base form early: it was still writing rows at 66 minutes.
 - Claude Code's destructive-command check stopped two compound commands of this session (an `rm -f` of this session's own smoke
   output inside a loop). They were re-issued without the removal, writing to fresh file names. Two later removals were issued as
   literal paths.
@@ -382,31 +479,9 @@ and `served-code-hits.txt`.
 
 ## Resumption State
 
-Written 2026-11-26T03:5xZ at a checkpoint (steering-020's ask). Done: AN-1 to AN-6 and AN-8, in the sections above (commit `87e9f3d8`).
-
-- **Running:** the AN-7 runner, transient user unit `analyst-020-an7b` (`systemctl --user is-active analyst-020-an7b`), script
-  `/tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/run-an7.sh` (copy
-  `verification/020/analysis/prototype/run-an7.sh.txt`), started 03:46Z, runtime cap 16,000 s. Three forms in sequence, each writing
-  `verification/020/analysis/an7/<form>-<emoji>-<part>.{started,jsonl,vitest.log,exit}`: `base-changed-all`,
-  `proto-history-changed-all`, `proto-history-all-keystroke`. An `.exit` file marks a form done. At 03:54Z `base-changed-all.jsonl`
-  held 167 rows (208 expected per full form; the keystroke class's 170 come first). Expected end about 04:40Z. Its export (the
-  runner's cwd) is `/tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex`: keep it; the
-  prototype lives at `src/components/SlateEditor/proto/` there. A run wake was armed for 04:42Z (cron id 4c5f11f1, session-only;
-  it may not survive a clear: re-check the unit on resume).
-- **Next:** (1) when every form has an `.exit`, read the jsonl files (each row: median of round medians, per-round load), write
-  § AN-7: AC-2.10's keystroke medians at 200 and the top size against 16 ms, and AC-2.11's members' base medians (the ceiling
-  figures), prototype against base plus a quarter, the growth ratios, the `all` against `changed` emoji form; apply AN-7's stop (a
-  prototype median past base plus a quarter, or a keystroke of AC-2.10's class past 16 ms, goes to steering before implementation
-  approval). Rename the `.log` files to `.log.txt` (the record ignores `*.log`) and commit `an7/`. (2) The fourth form: add an
-  engine-reading option to `passes.ts` `codePass` (the reading is `an3.test.ts` `engineCodeLines`) only after the runner has ended,
-  never while it runs, and time the keystroke class on the fenced, fenced-quote and many-unit texts at 200 and the top size; fold
-  into § AN-3 point 4 and decide its recommendation. (3) Close the gaps table rows 1 and 2, update Status-Detail, commit, run
-  `node tools/check-repo.js`, and send the planner (`planner-hooks-020`) the document's path. Steering gets no message unless a new
-  owner item or AN-7's stop arises.
-- **Questions sent:** both disposed by steering-020's rulings block 2026-11-26T03:55Z (`379adf04`); folded into AN-8 point 3, AN-6 point 4 and gap 3 at 03:56Z.
-- **Uncommitted:** `verification/020/analysis/an7/` (being written). Nothing in the website tree was touched; the export is the
-  only mutated tree and its `index.tsx` and `vitest.setup.dom.ts` were restored and compared equal to `48eb60a` with `cmp`.
-- **Scratchpad entries kept:** `ex/` (export, runner cwd), `run-an7.sh`. Everything else in the scratchpad may go.
+Written 2026-11-26T06:09Z. Done: AN-1 to AN-8. Nothing running: units `analyst-020-an7b`, `-an7c` and `-an7d` have ended (`.exit` files under
+`verification/020/analysis/an7/`). The export at session 99eee77b's scratchpad (`ex/`) may go; the record holds every harness as
+`.txt`. Next: none in this stage unless the planner commissions gap 2 or the profile in Analysis Recommendations.
 
 ## Open Questions and Remaining Gaps
 
@@ -414,8 +489,8 @@ Later stage documents are authoritative on these items' state.
 
 | # | Unknown | Blocker | What would close it | Owner |
 |---|---|---|---|---|
-| 1 | AN-7's base and prototype figures | The run is in progress | Its output, read into § AN-7 | analyst (this session) |
-| 2 | Whether the engine reading of code state meets AC-2.10's time limb at the top sizes | Needs AN-7's base figures and a prototype timing with the engine reading in the code pass | One more AN-7 form with the reading in the code pass, on the fenced texts | analyst (this session) |
+| 1 | ~~AN-7's base and prototype figures~~ Closed: § AN-7 (six supplementary base rows at 3 samples a round) | — | — | — |
+| 2 | ~~Whether the engine reading of code state meets AC-2.10's time limb at the top sizes~~ Closed as a separate per-keystroke parse: it does not (AN-7 point 5). Open only for a parse shared with the colouring | Not timed | A mounted editor whose colouring and code pass read one parse, at the top sizes | analyst, if the planner keeps the engine pair open |
 | 3 | ~~Whether the iPhone keyboard puts a curly quote into Discord's box~~ Closed: read from Apple's documentation and WebKit source (AN-8 point 3), ruled read under D-7 (rulings 03:55Z). A UIKit-internals residual remains, unrun on a device | — | An iPhone or iPad typing `it's` into Discord's box, if ever wanted | — |
 | 4 | Discord's settle rule when its native formatter becomes ready | Not part of any read made | The served client's native-markdown init path, read as the research read the rest | analyst, if the planner asks |
 | 5 | Why the native run's code-line labels differ from the frozen box on 9 texts | Outside AC-3.2's domain | Per-character diff of those 9 | analyst, if AN-3/AN-4's pair is taken |
@@ -424,8 +499,10 @@ Later stage documents are authoritative on these items' state.
 
 ## Analysis Recommendations
 
-- Run AN-7's fourth form (the engine reading in the prototype's code pass, on the fenced and many-unit texts at the top sizes)
-  before the planner chooses AN-3's reading.
+- If the planner keeps AN-3's engine pair open, time one parse shared by the colouring and the code pass on a mounted editor at
+  the top sizes (gap 2).
+- Profile the prototype's fence members over `a🙂` lines to confirm or refute AN-7 point 4's inference that the emoji pass's
+  re-reading of the lines whose code state changed is the cost.
 - The two released defects found here (merge-undo marker loss; redo after the engine-ready window) each have a run in this
   record that a test can be built from (`merge-undo.test.ts.txt`, `an1-engine.test.ts.txt`). Whether they qualify as escaped
   under Axiom B is QA's to state.

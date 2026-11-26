@@ -19,6 +19,8 @@ const FORM = (process.env.AN7_FORM ?? 'base') as Form;
 const MODE = (process.env.AN7_EMOJI ?? 'changed') as 'changed' | 'all';
 const PART = process.env.AN7_PART ?? 'all';
 const ROUNDS = 5; const SAMPLES = Number(process.env.AN7_SAMPLES ?? 50); const SAMPLES_OTHER = Number(process.env.AN7_SAMPLES_OTHER ?? 25);
+const ONLY = process.env.AN7_ONLY ? new RegExp(process.env.AN7_ONLY) : null; // matched against `${fill} ${n} ${member}`
+const wanted = (id: string) => !ONLY || ONLY.test(id);
 const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
 const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 const load = () => readFileSync('/proc/loadavg', 'utf8').trim();
@@ -64,6 +66,7 @@ it(`AN-7 ${FORM} ${MODE} ${PART}`, async () => {
   const make = (text: string) => () => protoEditor(text, FORM, MODE);
   if (PART === 'all' || PART === 'keystroke') {
     for (const [name, t] of Object.entries(TEXTS)) {
+      if (process.env.AN7_TEXTS && !process.env.AN7_TEXTS.split(',').includes(name)) continue;
       for (const n of [200, t.top]) {
         const text = t.lines(n).join('\n');
         const kinds = name === 'codeLineEnter' ? [['enter', 'middle']] : ['insert', 'backspace', 'delete', 'enter'].flatMap((k) => ['start', 'middle', 'end'].map((p) => [k, p]));
@@ -76,7 +79,7 @@ it(`AN-7 ${FORM} ${MODE} ${PART}`, async () => {
             if (kind === 'insert') e.insertText('x'); else if (kind === 'backspace') e.deleteBackward('character');
             else if (kind === 'delete') e.deleteForward('character'); else e.insertBreak();
           });
-          record({ an: 'AN-7 keystroke', form: FORM, emojiMode: FORM === 'base' ? undefined : MODE, text: name, n, kind, place, ...res });
+          record({ an: 'AN-7 keystroke', form: FORM, code: process.env.AN7_CODE ?? 'fence', emojiMode: FORM === 'base' ? undefined : MODE, text: name, n, kind, place, ...res });
         }
       }
     }
@@ -99,12 +102,14 @@ it(`AN-7 ${FORM} ${MODE} ${PART}`, async () => {
           }],
         ];
         for (const [name, text, place, press] of members) {
+          if (!wanted(`${fname} ${n} ${name}`)) continue;
           const res = await timeMember(make(text), place, press, SAMPLES_OTHER);
           record({ an: 'AN-7 other-lines', form: FORM, fill: fname, n, member: name, ...res });
         }
       }
     }
     for (const n of [200, 1000]) {
+      if (!wanted(`emoji ${n} paste of ${n} lines into an empty editor`)) continue;
       const pasted = Array.from({ length: n }, () => 'a🙂').join('\n');
       const res = await timeMember(make(''), (e) => caret(e, 0, 'end'), (e) => paste(e, pasted, FORM), SAMPLES_OTHER);
       record({ an: 'AN-7 other-lines', form: FORM, fill: 'emoji', n, member: `paste of ${n} lines into an empty editor`, ...res });

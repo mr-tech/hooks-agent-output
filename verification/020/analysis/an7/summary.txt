@@ -1,0 +1,71 @@
+## other-lines ceiling (base*1.25) and growth
+plain    200 third backtick at the end of line 2              base     4.948 proto     3.592 ratio 0.73 
+plain    200 Backspace at the end of ``` on line 2            base     5.513 proto     3.889 ratio 0.71 
+plain    200 third backtick closing a fence mid-text          base     3.301 proto     2.032 ratio 0.62 
+plain    200 Backspace at the end of the closing ``` mid-text base     3.342 proto     2.036 ratio 0.61 
+plain    200 > typed making ">>> a" on line 0                 base     5.659 proto     4.078 ratio 0.72 
+plain    200 Backspace unmaking ">>> a" on line 0             base     5.343 proto     3.813 ratio 0.71 
+plain   2048 third backtick at the end of line 2              base    81.986 proto    52.689 ratio 0.64 
+plain   2048 Backspace at the end of ``` on line 2            base    88.564 proto    55.516 ratio 0.63 
+plain   2048 third backtick closing a fence mid-text          base    49.226 proto    28.956 ratio 0.59 
+plain   2048 Backspace at the end of the closing ``` mid-text base    46.701 proto    28.226 ratio 0.6 
+plain   2048 > typed making ">>> a" on line 0                 base    86.969 proto    57.823 ratio 0.66 
+plain   2048 Backspace unmaking ">>> a" on line 0             base    83.939 proto    57.391 ratio 0.68 
+emoji    200 third backtick at the end of line 2              base     5.462 proto    22.826 ratio 4.18 MISS
+emoji    200 Backspace at the end of ``` on line 2            base     7.305 proto    42.615 ratio 5.83 MISS
+emoji    200 third backtick closing a fence mid-text          base     4.411 proto    21.233 ratio 4.81 MISS
+emoji    200 Backspace at the end of the closing ``` mid-text base     3.508 proto    11.966 ratio 3.41 MISS
+emoji    200 > typed making ">>> a" on line 0                 base     7.391 proto     4.711 ratio 0.64 
+emoji    200 Backspace unmaking ">>> a" on line 0             base     7.257 proto     4.582 ratio 0.63 
+emoji   1000 third backtick at the end of line 2              base    32.602 proto   173.117 ratio 5.31 MISS
+emoji   1000 Backspace at the end of ``` on line 2            base    40.764 proto   260.626 ratio 6.39 MISS
+emoji   1000 third backtick closing a fence mid-text          base    22.974 proto   131.846 ratio 5.74 MISS
+emoji   1000 Backspace at the end of the closing ``` mid-text base    18.898 proto     82.34 ratio 4.36 MISS
+emoji   1000 > typed making ">>> a" on line 0                 base    43.933 proto     27.12 ratio 0.62 
+emoji   1000 Backspace unmaking ">>> a" on line 0             base    42.833 proto    26.827 ratio 0.63 
+empty    200 third backtick at the end of line 2              base     5.032 proto     3.409 ratio 0.68 
+empty    200 Backspace at the end of ``` on line 2            base     5.771 proto     3.663 ratio 0.63 
+empty    200 third backtick closing a fence mid-text          base     3.406 proto     1.813 ratio 0.53 
+empty    200 Backspace at the end of the closing ``` mid-text base     3.467 proto     1.884 ratio 0.54 
+empty    200 > typed making ">>> a" on line 0                 base     5.931 proto     3.812 ratio 0.64 
+empty    200 Backspace unmaking ">>> a" on line 0             base     5.581 proto     3.642 ratio 0.65 
+empty   4097 third backtick at the end of line 2              base   247.931 proto   133.601 ratio 0.54 
+empty   4097 Backspace at the end of ``` on line 2            base   252.533 proto   141.554 ratio 0.56 
+empty   4097 third backtick closing a fence mid-text          base   134.517 proto    74.979 ratio 0.56 
+empty   4097 Backspace at the end of the closing ``` mid-text base   119.491 proto    69.201 ratio 0.58 
+empty   4097 > typed making ">>> a" on line 0                 base   245.904 proto   150.763 ratio 0.61 
+empty   4097 Backspace unmaking ">>> a" on line 0             base   240.916 proto   147.298 ratio 0.61 
+emoji    200 paste of 200 lines into an empty editor          base    80.951 proto    78.491 ratio 0.97 
+emoji   1000 paste of 1000 lines into an empty editor         base  1304.907 proto   875.085 ratio 0.67 
+growth proto/base top/200
+plain 2048 third backtick at the end of line 2 proto 14.7 base 16.6 limit 20 
+plain 2048 Backspace at the end of ``` on line 2 proto 14.3 base 16.1 limit 20 
+plain 2048 third backtick closing a fence mid-text proto 14.2 base 14.9 limit 20 
+plain 2048 Backspace at the end of the closing ``` mid-t proto 13.9 base 14.0 limit 20 
+plain 2048 > typed making ">>> a" on line 0 proto 14.2 base 15.4 limit 20 
+plain 2048 Backspace unmaking ">>> a" on line 0 proto 15.1 base 15.7 limit 20 
+empty 4097 third backtick at the end of line 2 proto 39.2 base 49.3 limit 40 
+empty 4097 Backspace at the end of ``` on line 2 proto 38.6 base 43.8 limit 40 
+empty 4097 third backtick closing a fence mid-text proto 41.4 base 39.5 limit 40 MISS
+empty 4097 Backspace at the end of the closing ``` mid-t proto 36.7 base 34.5 limit 40 
+empty 4097 > typed making ">>> a" on line 0 proto 39.5 base 41.5 limit 40 
+empty 4097 Backspace unmaking ">>> a" on line 0 proto 40.4 base 43.2 limit 40 MISS
+emoji 1000 third backtick at the end of line 2 proto 7.6 base 6.0 limit None 
+emoji 1000 Backspace at the end of ``` on line 2 proto 6.1 base 5.6 limit None 
+emoji 1000 third backtick closing a fence mid-text proto 6.2 base 5.2 limit None 
+emoji 1000 Backspace at the end of the closing ``` mid-t proto 6.9 base 5.4 limit None 
+emoji 1000 > typed making ">>> a" on line 0 proto 5.8 base 5.9 limit None 
+emoji 1000 Backspace unmaking ">>> a" on line 0 proto 5.9 base 5.9 limit None 
+## keystroke: engine vs fence paired, max per text,n; >16
+plain 200 engine max 2.231 fence max 0.715 base max 1.786 worst engine/fence (6.28, 'insert', 'start') engine>base*1.25 cells 8
+plain 2048 engine max 19.699 fence max 3.452 base max 16.337 worst engine/fence (8.45, 'insert', 'start') engine>base*1.25 cells 11
+fencedQuote 200 engine max 2.83 fence max 0.761 base max 3.15 worst engine/fence (7.49, 'insert', 'middle') engine>base*1.25 cells 9
+fencedQuote 2048 engine max 32.253 fence max 4.446 base max 28.313 worst engine/fence (9.02, 'backspace', 'end') engine>base*1.25 cells 9
+manyUnit 200 engine max 2.596 fence max 0.641 base max 0.826 worst engine/fence (7.52, 'insert', 'end') engine>base*1.25 cells 12
+manyUnit 1364 engine max 18.07 fence max 2.652 base max 4.763 worst engine/fence (10.04, 'delete', 'middle') engine>base*1.25 cells 12
+codeLineEnter 200 engine max 2.226 fence max 0.383 base max 0.51 worst engine/fence (5.81, 'enter', 'middle') engine>base*1.25 cells 1
+codeLineEnter 2048 engine max 29.322 fence max 3.149 base max 4.008 worst engine/fence (9.31, 'enter', 'middle') engine>base*1.25 cells 1
+engine >16: [(('plain', 2048, 'insert', 'start'), 17.852), (('plain', 2048, 'insert', 'middle'), 18.049), (('plain', 2048, 'insert', 'end'), 18.077), (('plain', 2048, 'backspace', 'start'), 19.652), (('plain', 2048, 'backspace', 'middle'), 19.699), (('plain', 2048, 'backspace', 'end'), 18.812), (('plain', 2048, 'delete', 'start'), 18.634), (('plain', 2048, 'delete', 'middle'), 18.381), (('plain', 2048, 'delete', 'end'), 19.177), (('plain', 2048, 'enter', 'start'), 18.751), (('plain', 2048, 'enter', 'middle'), 18.552), (('plain', 2048, 'enter', 'end'), 18.483), (('fencedQuote', 2048, 'insert', 'start'), 27.046), (('fencedQuote', 2048, 'insert', 'middle'), 27.23), (('fencedQuote', 2048, 'insert', 'end'), 26.947), (('fencedQuote', 2048, 'backspace', 'start'), 28.986), (('fencedQuote', 2048, 'backspace', 'middle'), 28.441), (('fencedQuote', 2048, 'backspace', 'end'), 27.449), (('fencedQuote', 2048, 'delete', 'start'), 27.577), (('fencedQuote', 2048, 'delete', 'middle'), 27.818), (('fencedQuote', 2048, 'delete', 'end'), 29.154), (('fencedQuote', 2048, 'enter', 'start'), 32.253), (('fencedQuote', 2048, 'enter', 'middle'), 31.876), (('fencedQuote', 2048, 'enter', 'end'), 28.223), (('manyUnit', 1364, 'insert', 'middle'), 16.17), (('manyUnit', 1364, 'backspace', 'start'), 17.065), (('manyUnit', 1364, 'backspace', 'middle'), 16.889), (('manyUnit', 1364, 'delete', 'middle'), 17.264), (('manyUnit', 1364, 'delete', 'end'), 18.07), (('manyUnit', 1364, 'enter', 'start'), 17.392), (('manyUnit', 1364, 'enter', 'middle'), 17.771), (('manyUnit', 1364, 'enter', 'end'), 17.87), (('codeLineEnter', 2048, 'enter', 'middle'), 29.322)]
+fence-control vs form2 max ratio 1.132440476190476 0.8555758683729433
+restored false engine/fence [] []
+loads engine 3.07 2.83 2.97 3/1691 179511

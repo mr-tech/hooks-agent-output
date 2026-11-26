@@ -1,0 +1,34 @@
+# AN-7 summary: produced summary.txt (run as `python3 -I summary.py <this directory>`, 2026-11-26T06:07Z).
+import json,sys,os
+D=sys.argv[1]
+R=lambda f:[json.loads(l) for l in open(os.path.join(D,f)) if l.strip()]
+K=lambda r:(r['an'],r.get('text') or r.get('fill'),r['n'],r.get('kind') or r.get('member'),r.get('place'))
+b=R('base-changed-all.jsonl')+R('base-changed-other-supplement.jsonl'); p=R('proto-history-changed-all.jsonl'); a=R('proto-history-all-keystroke.jsonl')
+B={K(r):r for r in b};P={K(r):r for r in p};A={K(r):r for r in a}
+E={K(r):r for r in R('proto-history-changed-keystroke-code-engine.jsonl')};F={K(r):r for r in R('proto-history-changed-keystroke-code-fence.jsonl')}
+m=lambda r:r['medianOfRounds']
+print('## other-lines ceiling (base*1.25) and growth')
+oth=[k for k in P if k[0]=='AN-7 other-lines']
+for k in oth:
+    bb=B.get(k); print(f"{k[1]:6} {k[2]:5} {k[3][:48]:48} base {m(bb) if bb else None:>9} proto {m(P[k]):>9} ratio {round(m(P[k])/m(bb),2) if bb else None} {'MISS' if bb and m(P[k])>1.25*m(bb) else ''}")
+print('growth proto/base top/200')
+for fill,top,lim in [('plain',2048,20),('empty',4097,40),('emoji',1000,None)]:
+    for k in oth:
+        if k[1]==fill and k[2]==top and 'paste' not in k[3]:
+            k0=(k[0],k[1],200,k[3],k[4])
+            gp=m(P[k])/m(P[k0]); gb=m(B[k])/m(B[k0]) if k in B else None
+            print(fill,top,k[3][:45],'proto',round(gp,1),'base',gb and round(gb,1),'limit',lim,'MISS' if lim and gp>lim else '')
+print('## keystroke: engine vs fence paired, max per text,n; >16')
+from collections import defaultdict
+g=defaultdict(lambda:[0,0,0,None])
+for k in E:
+    x=g[(k[1],k[2])]; x[0]=max(x[0],m(E[k])); x[1]=max(x[1],m(F[k])); x[2]=max(x[2],m(B[k])); r=m(E[k])/m(F[k])
+    if x[3] is None or r>x[3][0]: x[3]=(round(r,2),k[3],k[4])
+for (t,n),x in g.items(): print(t,n,'engine max',x[0],'fence max',x[1],'base max',x[2],'worst engine/fence',x[3], 'engine>base*1.25 cells',sum(1 for k in E if k[1]==t and k[2]==n and m(E[k])>1.25*m(B[k])))
+print('engine >16:',[(k[1:],m(E[k])) for k in E if m(E[k])>16])
+print('fence-control vs form2 max ratio', max(m(F[k])/m(P[k]) for k in F), min(m(F[k])/m(P[k]) for k in F))
+print('restored false engine/fence', [k for k in E if not E[k]['restored']],[k for k in F if not F[k]['restored']])
+print('loads engine', E[next(iter(E))]['rounds'][0]['load'])
+# Keystroke-class figures for the three main forms (counts over 16 ms, cells over base plus a quarter, max per text and size,
+# all-vs-changed ratio, restored=false cells) were computed by the companion block run at 05:44Z in the same session over
+# base-changed-all, proto-history-changed-all and proto-history-all-keystroke; its figures are restated in the analysis.
