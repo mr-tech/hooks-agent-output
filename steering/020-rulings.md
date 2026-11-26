@@ -236,3 +236,16 @@ him through steering". The analyst reports the stored-form prototype over the ce
 plus a quarter, all under 5 ms, three on doubtful bases; AC-2.10's 16 ms held on the prototype (worst 14.0 ms).
 Next act: the planner's M1-fold revision composes the code-state option pair (architect AF-4) with these figures; this thread then has
 the figures' premises refuted by a helper and puts the pair to him. Nothing put to him yet. Implementation approval waits on it.
+
+## 2026-11-26T06:17Z — revision 4 read; AN-7's stop held for AN-9
+
+Plan revision 4 (`b544dabc`, read this turn): folds M1; opens OQ-8 (the settle after the engine loads, and the first undo then) and
+OQ-9 (AN-7's fired stop), each blocked on AN-9 (a profile of the fence cost — design's or prototype's —, the no-settle case, Discord's
+settle rule), commissioned to `analyst-hooks-020`. Its delta: "M1 gains AN-9 …; M2 … drops AC-2.10's parse count and AC-2.11's
+empty-line growth limb on their stated grounds, and leaves AC-2.19's settle and four ceiling members to his answers. Size against the
+ask: M2's production size unchanged; M1 one item larger." Reading (this thread's): not milestone-level — no milestone added or removed,
+the plan unapproved, size unchanged; not put to him.
+Hold (this thread's, on the planner's request 06:1xZ): OQ-8 and OQ-9 are put to him once AN-9 lands and the planner sends both with
+options; an option resting on the profile or the timings is refuted by a helper first. Implementation approval waits on his answers.
+Two defects of the released editor found in M1 (undoing a merge of two quote lines drops a marker; redo after typing an emoji while the
+engine loads corrupts the text) are fixed members of AC-2.2 — named to him in this session's chat 06:1xZ.
