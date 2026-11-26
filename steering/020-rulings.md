@@ -339,3 +339,18 @@ Disposition (this thread's): the stop's condition is any fence member past base 
 member AN-7 timed. The running helper was told 10:14Z to add the empty and plain fills (edit, undo, redo, fresh-load) on the same
 form, edit and redo first. The architect's offered reading is not taken (silence answers its offer). If the planner takes closure (a),
 the changed form is re-timed before the stop is released.
+
+## 2026-11-26T10:46Z — standing check: box-wide out-of-memory from another chain's uncapped suite; revision 5's gate state
+
+**Out of memory (count 11 → 13).** kern.log 1856 and 2228: 10:42:54Z `Killed process 3748692 (node)`, 2.0 GB, and 10:45:11Z
+`Killed process 2874283 (MainThread)`, 1.9 GB, both `CONSTRAINT_NONE` (box-wide, not inside any cap). Read at 10:45Z: load 143.43 on
+`nproc` 18; `free -m` swap 4,049 of 4,095 MB used. Top CPU: node workers under pid 3770591, a `vitest run … --outputFile=
+/usr/local/bin/statbot/agent-output/verification/082/implementation/m4/rev12/suite.rebuild.json` started by `timeout 580 npx vitest`
+(pid 3770570) from the shell of `claude --agent implementer -n implementer-statbot-082`, in `session-18.scope`, no capped scope.
+Another chain's session, so it is not this thread's to stop: told `steering-statbot-082` (its owner) and `steering-coordinator` 10:45Z.
+This chain's sessions were all idle. The refutation helper was told its runs overlapping the window are load-skewed and do not count:
+each further ABBA run starts with the 1-minute load below 18, and the overlapping emoji pair is re-run.
+**Revision 5's gates** (read this turn): critic cycle 2 closed at pass 2, APPROVED for implementation (`f5ca8735`, `critiques/closed/`,
+Status Resolved; F-22 carried); architect APPROVED_WITH_CHANGES, AF-9 and AF-10 MEDIUM (`8a06b60c`, R-11); QA Phase 1 re-key, QAF-15
+MEDIUM and QAF-16 LOW (`cd63a812`, R-12). The planner folds AF-9, F-22 and QA's re-key into revision 6, and AF-10 on this thread's
+report. Implementation does not start on revision 5. Critic at 387K idle at its seam: asked to `/checkpoint` 10:45Z.
