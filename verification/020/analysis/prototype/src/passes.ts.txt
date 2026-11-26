@@ -161,7 +161,10 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
 
   // AN-9 (a): AN9_EMOJI_FORM=rebuild[-line] replaces the line whole with two raw operations, 48eb60a's rebuildLines form
   // (remove_node + insert_node of the line built from its text). Unset, the range-transform form below runs as before.
-  if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-line' || EMOJI_FORM === 'rebuild-clean') {
+  // rebuild-clean-sel: rebuild-clean, except the line holding the selection, which keeps the range-transform form below
+  // (48eb60a leaves its own edited lines to resolveLine's range transforms).
+  const holdsSelection = anchor !== undefined || focus !== undefined;
+  if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-line' || EMOJI_FORM === 'rebuild-clean' || (EMOJI_FORM === 'rebuild-clean-sel' && !holdsSelection)) {
     const children: Any[] = [];
     let at = 0;
     for (const sp of spans) {
@@ -178,7 +181,7 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
     };
     // rebuild-clean: 48eb60a's getDirtyPaths override (withNormalizeNode.ts): the rebuilt line is built normal, so its two
     // operations mark no path dirty, and nothing normalises it.
-    if (EMOJI_FORM === 'rebuild-clean') { editor.rebuildingLine = true; try { rebuild(); } finally { editor.rebuildingLine = false; } }
+    if (EMOJI_FORM === 'rebuild-clean' || EMOJI_FORM === 'rebuild-clean-sel') { editor.rebuildingLine = true; try { rebuild(); } finally { editor.rebuildingLine = false; } }
     else if (EMOJI_FORM === 'rebuild-line') Editor.withoutNormalizing(editor, rebuild); else rebuild();
     if (PROF.on) PROF.revertMs += now() - tp;
     if (sel && (anchor !== undefined || focus !== undefined)) {
@@ -244,12 +247,25 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
 }
 
 function emojiPass(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>): void {
+  if (EMOJI_FORM === 'rebuild-clean-sel') {
+    // the lines holding the selection run after the batch, normalised as the range-transform form needs (48eb60a: resolveLine
+    // runs from normalizeNode, one insert per normalised state)
+    const sel = editor.selection;
+    const held = new Set<number>(sel ? [sel.anchor.path[0], sel.focus.path[0]] : []);
+    Editor.withoutNormalizing(editor, () => emojiPassLines(editor, surface, mode, changed, held));
+    for (const index of [...held].sort((a, b) => b - a)) {
+      const line = editor.children[index];
+      if (line && (mode === 'all' || changed.has(line))) { if (PROF.on) PROF.visited += 1; emojiLine(editor, surface, index); }
+    }
+    return;
+  }
   if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-clean') { Editor.withoutNormalizing(editor, () => emojiPassLines(editor, surface, mode, changed)); return; }
   emojiPassLines(editor, surface, mode, changed);
 }
-function emojiPassLines(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>): void {
+function emojiPassLines(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>, skip: ReadonlySet<number> = new Set()): void {
   for (let index = 0; index < editor.children.length; index += 1) {
     const line = editor.children[index];
+    if (skip.has(index)) continue;
     if (mode === 'changed' && !changed.has(line)) continue;
     if (PROF.on) PROF.visited += 1;
     emojiLine(editor, surface, index);

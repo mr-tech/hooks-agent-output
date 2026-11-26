@@ -1,0 +1,19 @@
+# AN-9 (a) follow-up: rebuild-clean-sel against 48eb60a, edits (an9a-time3-*) and undo/redo at 1,000 (an9a-undo-*), each against
+# base plus a quarter (`python3 -I an9a-sel-summary.py <an9 dir>`).
+import json,sys,os
+D=sys.argv[1]
+rows=lambda f:[json.loads(l) for l in open(os.path.join(D,f)) if l.strip()]
+K=lambda r:(r['n'],r['member'])
+B={K(r):r for r in rows('an9a-time3-base-transforms.jsonl')}; P={K(r):r for r in rows('an9a-time3-proto-history-rebuild-clean-sel.jsonl')}
+print('## edits')
+for k,b in B.items():
+    p=P[k]; x=p['medianOfRounds']/b['medianOfRounds']
+    print(f"{k[0]:5} {k[1][:48]:48} base {b['medianOfRounds']:8.3f} form {p['medianOfRounds']:8.3f} ratio {x:5.2f} {'within' if x<=1.25 else 'MISS'} restored {p['restored']}")
+UB={K(r):r for r in rows('an9a-undo-base-transforms.jsonl')}; UP={K(r):r for r in rows('an9a-undo-proto-history-rebuild-clean-sel.jsonl')}
+for what in ('undo','redo'):
+    print('##',what,'at 1,000')
+    for k,b in UB.items():
+        p=UP[k]; x=p[what]['medianOfRounds']/b[what]['medianOfRounds']
+        print(f"{k[0]:5} {k[1][:48]:48} base {b[what]['medianOfRounds']:8.3f} form {p[what]['medianOfRounds']:8.3f} ratio {x:5.2f} {'within' if x<=1.25 else 'MISS'} consistent {p['textsConsistent']}/{b['textsConsistent']} restored {p['restored']}/{b['restored']}")
+loads=[float(x['load'].split()[0]) for f in os.listdir(D) if (f.startswith('an9a-time3') or f.startswith('an9a-undo')) and f.endswith('.jsonl') for r in rows(f) for rr in ([r['rounds']] if 'rounds' in r else [r['undo']['rounds'],r['redo']['rounds']]) for x in rr]
+print('one-minute load range',min(loads),max(loads))

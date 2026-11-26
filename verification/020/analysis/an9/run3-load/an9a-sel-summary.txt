@@ -1,0 +1,20 @@
+## edits
+  200 third backtick at the end of line 2              base   14.001 form    6.389 ratio  0.46 within restored True
+  200 Backspace at the end of ``` on line 2            base   19.604 form    5.707 ratio  0.29 within restored True
+  200 third backtick closing a fence mid-text          base   12.255 form    2.940 ratio  0.24 within restored True
+  200 Backspace at the end of the closing ``` mid-text base   10.472 form    3.424 ratio  0.33 within restored True
+ 1000 third backtick at the end of line 2              base   32.679 form   43.493 ratio  1.33 MISS restored True
+ 1000 Backspace at the end of ``` on line 2            base   43.259 form   42.095 ratio  0.97 within restored True
+ 1000 third backtick closing a fence mid-text          base   24.218 form   20.731 ratio  0.86 within restored True
+ 1000 Backspace at the end of the closing ``` mid-text base   20.548 form   20.783 ratio  1.01 within restored True
+## undo at 1,000
+ 1000 third backtick at the end of line 2              base 1660.688 form 1630.481 ratio  0.98 within consistent True/True restored True/True
+ 1000 Backspace at the end of ``` on line 2            base  521.817 form  515.103 ratio  0.99 within consistent True/True restored True/True
+ 1000 third backtick closing a fence mid-text          base  142.993 form  142.650 ratio  1.00 within consistent True/True restored True/True
+ 1000 Backspace at the end of the closing ``` mid-text base  383.065 form  397.657 ratio  1.04 within consistent True/True restored True/True
+## redo at 1,000
+ 1000 third backtick at the end of line 2              base  541.145 form  723.540 ratio  1.34 MISS consistent True/True restored True/True
+ 1000 Backspace at the end of ``` on line 2            base 1531.048 form 1759.812 ratio  1.15 within consistent True/True restored True/True
+ 1000 third backtick closing a fence mid-text          base  377.010 form  434.377 ratio  1.15 within consistent True/True restored True/True
+ 1000 Backspace at the end of the closing ``` mid-text base  139.839 form  196.375 ratio  1.40 MISS consistent True/True restored True/True
+one-minute load range 2.66 20.55

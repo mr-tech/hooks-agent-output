@@ -1,0 +1,58 @@
+/* eslint-disable */
+// AN-9 (a) follow-up: the cost of undo and of redo of the four fence members over a🙂 lines, AN-7's method (median of
+// SAMPLES per round, 5 rounds, load beside each). Each sample: place, edit (untimed); undo (timed); redo (timed); undo (untimed).
+import { appendFileSync, readFileSync } from 'fs';
+import { it, vi } from 'vitest';
+
+import { caret, flush, protoEditor, textOf } from './harness';
+
+import type { Form } from './harness';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN9_OUT ?? '/dev/null';
+const FORM = (process.env.AN7_FORM ?? 'base') as Form;
+const SAMPLES = Number(process.env.AN9_SAMPLES ?? 25);
+const ROUNDS = 5;
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+const load = () => readFileSync('/proc/loadavg', 'utf8').trim();
+const L = (n: number, own: Record<number, string>) => Array.from({ length: n }, (_, i) => own[i] ?? 'a🙂').join('\n');
+
+it(`AN-9 (a) undo and redo ${FORM}`, async () => {
+  await startEngine();
+  for (const n of (process.env.AN9_NS ?? '1000').split(',').map(Number)) {
+    const mid = Math.floor(n / 2);
+    const members: Array<[string, string, (e: any) => void, (e: any) => void]> = [
+      ['third backtick at the end of line 2', L(n, { 2: '``' }), (e) => caret(e, 2, 'end'), (e) => e.insertText('`')],
+      ['Backspace at the end of ``` on line 2', L(n, { 2: '```' }), (e) => caret(e, 2, 'end'), (e) => e.deleteBackward('character')],
+      ['third backtick closing a fence mid-text', L(n, { 2: '```', [mid]: '``' }), (e) => caret(e, mid, 'end'), (e) => e.insertText('`')],
+      ['Backspace at the end of the closing ``` mid-text', L(n, { 2: '```', [mid]: '```' }), (e) => caret(e, mid, 'end'), (e) => e.deleteBackward('character')],
+    ];
+    for (const [name, text, place, press] of members) {
+      const e = await protoEditor(text, FORM);
+      const before = textOf(e, FORM);
+      let after = '';
+      const undoRounds: any[] = []; const redoRounds: any[] = []; let consistent = true;
+      for (let r = 0; r < ROUNDS; r += 1) {
+        const us: number[] = []; const rs: number[] = [];
+        for (let k = 0; k < SAMPLES; k += 1) {
+          place(e); await flush(); press(e); await flush();
+          after = textOf(e, FORM);
+          let t = performance.now(); e.undo(); await flush(); us.push(performance.now() - t);
+          if (textOf(e, FORM) !== before) consistent = false;
+          t = performance.now(); e.redo(); await flush(); rs.push(performance.now() - t);
+          if (textOf(e, FORM) !== after) consistent = false;
+          e.undo(); await flush();
+        }
+        undoRounds.push({ medianMs: +median(us).toFixed(3), samples: us.length, load: load() });
+        redoRounds.push({ medianMs: +median(rs).toFixed(3), samples: rs.length, load: load() });
+      }
+      record({ an: 'AN-9a undo and redo', form: FORM, emojiForm: FORM === 'base' ? undefined : process.env.AN9_EMOJI_FORM ?? 'transforms', fill: 'emoji', n, member: name,
+        undo: { rounds: undoRounds, medianOfRounds: median(undoRounds.map((x) => x.medianMs)) },
+        redo: { rounds: redoRounds, medianOfRounds: median(redoRounds.map((x) => x.medianMs)) },
+        textsConsistent: consistent, restored: textOf(e, FORM) === before });
+    }
+  }
+}, 3_500_000);

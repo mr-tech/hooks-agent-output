@@ -1,0 +1,21 @@
+#!/bin/sh
+# AN-9 (a) follow-up, repeat in ABBA order (48eb60a, rebuild-clean-sel, rebuild-clean-sel, 48eb60a) so load drift cancels:
+# edits (AN-7's harness, 25 samples, 5 rounds) at 200 and 1,000, then undo/redo at 1,000 (11 samples, 5 rounds).
+cd /tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex || exit 2
+ONLY='^emoji (200|1000) (third backtick|Backspace at the end of ``` on|Backspace at the end of the closing)'
+i=0
+for spec in "base transforms" "proto-history rebuild-clean-sel" "proto-history rebuild-clean-sel" "base transforms"; do
+  i=$((i+1)); set -- $spec
+  tag=an9a-abba-edit-$i-$1-$2
+  date -u +%FT%TZ > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.started
+  AN7_OUT=/usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.jsonl AN7_FORM=$1 AN9_EMOJI_FORM=$2 AN7_EMOJI=changed AN7_PART=other AN7_ONLY="$ONLY" unshare -rn npx vitest run --project node --testTimeout=3500000 src/components/SlateEditor/proto/an7.test.ts > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.vitest.log.txt 2>&1
+  echo "exit=$?" > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.exit
+done
+i=0
+for spec in "base transforms" "proto-history rebuild-clean-sel" "proto-history rebuild-clean-sel" "base transforms"; do
+  i=$((i+1)); set -- $spec
+  tag=an9a-abba-undo-$i-$1-$2
+  date -u +%FT%TZ > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.started
+  AN9_OUT=/usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.jsonl AN7_FORM=$1 AN9_EMOJI_FORM=$2 AN9_NS=1000 AN9_SAMPLES=11 unshare -rn npx vitest run --project node --testTimeout=3500000 src/components/SlateEditor/proto/an9a-undo.test.ts > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.vitest.log.txt 2>&1
+  echo "exit=$?" > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/$tag.exit
+done

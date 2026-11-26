@@ -4,13 +4,14 @@ Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
 Status: Active
-Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member cost is the prototype's form; 48eb60a's whole-line rebuild form, with no dirty paths, meets base plus a quarter on 8 of 8 cells. AN-9 (b) and (c) held by planner-hooks-020 after critique F-19 (no production mount renders the editor while the engine is pending). Handed to planner-hooks-020."
+Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member cost is the prototype's form; rebuild-clean-sel (48eb60a's whole-line, dirty-path-free form, the selection line excepted) matches 48eb60a's selection 30 of 30 and meets base plus a quarter on edits (8 of 8) and undo (4 of 4); its redo misses on 2 of 4 members at 1,000. AN-9 (b) and (c) held by planner-hooks-020 (F-19). Handed to planner-hooks-020."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
 
 ## Changelog
 | 2026-11-26T07:17 | analyst-hooks-020 | AN-9 (a) answered on plan revision 4's commission (`b544dabc`); (b) and (c) held by the planner after F-19 and recorded as held. AN-1 point 5's "released defect" and the Analysis Recommendations line corrected with reconcile notes (core-editor reading, unreachable in production). The "profile the fence members" recommendation is discharged by AN-9 (a). |
+| 2026-11-26T09:05 | analyst-hooks-020 | AN-9 (a) point 7, on the planner's follow-up: `rebuild-clean-sel` checked (30 of 30 selection points; fresh load; settled) and timed in ABBA order after a load-void first run. Edits and undo within base plus a quarter; redo misses on 2 of 4 members at 1,000. Gap 8 closed. A construction fix to the exception (first build kept under an9/sel-v1/) disclosed. |
 
 | Date | Author | Change |
 |---|---|---|
@@ -548,6 +549,45 @@ Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
    - The work-per-line floor of AC-2.11 (at least N − 3 operations for a line-2 fence keystroke) is met: 3 operations a line,
      2,991 at 1,000. That count is `rebuild-line`'s (`an9a-rebuild-line.jsonl`). `rebuild-clean` applies the same operations in
      a different batching, but its count was not read separately.
+7. **Follow-up on the planner's ask (07:1xZ): `rebuild-clean-sel`, which is `rebuild-clean` with the line holding the selection
+   left to the range-transform form.**
+   - **Construction, disclosed.** The first build (`prototype/src/passes.sel-v1.ts.txt`, captures `an9/sel-v1/`) ran the selection
+     line inside the pass-wide `withoutNormalizing`. Its range transforms need a normalised state between inserts, so the caret
+     after the control edit landed inside the emoji element (`[5,3,0]`), and 28 of 30 points matched. The build used here runs the
+     selection line after the batch, normalised, as 48eb60a's `resolveLine` runs from `normalizeNode` (`passes.ts.txt`
+     `emojiPass`). That fix makes the exception match its own definition, and nothing in it is tuned to a figure.
+   - **[run] Selection, fresh load, settled** (`an9a-forms-rebuild-clean-sel.jsonl`, `an9a-settled-rebuild-clean-sel.jsonl`):
+     - The selection equals 48eb60a's on **30 of 30** points, the control's redo included.
+     - No line differs from a fresh load after the edit, the undo and the redo, and the text is restored.
+     - The passes apply 0 operations after an undo or a redo, and a forced `Editor.normalize` applies 0 after each step.
+   - **A void run, disclosed.** The first timing run (07:20Z to 08:09Z, `an9/run3-load/`) is void for the comparison. The box's
+     one-minute load rose to 13.6–20.6 while 48eb60a's 200-line rows ran, and they read 2× to 3× their earlier figures. On the
+     1,000-line rows the load differed between the two forms. It was repeated in ABBA order (48eb60a, form, form, 48eb60a;
+     `an9/run-an9a-abba.sh.txt`) so drift cancels.
+     - Steering asked whether the kernel's memory kill at 07:51:37Z was this run. It was not: `kern.log` names scope
+       `run-r21940c5f…`, this run was `analyst-020-an9d.service`, and its vitest passed at 07:51:52Z.
+   - **[run] Timings, ABBA repeat, 08:10Z to 09:05Z.** Load 1.9 to 6.0. Edits are AN-7's method (25 samples, 5 rounds). Undo and
+     redo are at 1,000 lines with 11 samples a round (`prototype/src/an9a-undo.test.ts.txt`). Each sample makes the edit untimed,
+     then times one undo and one redo, then undoes untimed. Every figure is from `an9/an9a-abba-summary.txt`, produced by
+     `python3 -I an9/an9a-abba-summary.py.txt an9/`. Each figure is the mean of a form's two runs; the ratio is against base plus a
+     quarter.
+
+     | Member, `a🙂` lines | Edit 200 (form / base, ms) | Edit 1,000 | Undo 1,000 | Redo 1,000 |
+     |---|---|---|---|---|
+     | third backtick at the end of line 2 | 6.04 / 5.33 (1.13) | 40.27 / 32.66 (**1.23**) | 1,556 / 1,583 (0.98) | 707 / 525 (**1.35 MISS**) |
+     | Backspace at the end of ``` on line 2 | 5.68 / 7.19 (0.79) | 37.96 / 41.00 (0.93) | 507 / 539 (0.94) | 1,711 / 1,592 (1.07) |
+     | third backtick closing a fence mid-text | 2.77 / 4.31 (0.64) | 19.10 / 23.20 (0.82) | 134 / 144 (0.93) | 413 / 386 (1.07) |
+     | Backspace at the end of the closing ``` mid-text | 3.43 / 3.56 (0.96) | 20.63 / 19.25 (1.07) | 375 / 384 (0.98) | 183 / 140 (**1.30 MISS**) |
+
+     - Edits: within on 8 of 8. The tightest, 1.23, reads 1.22 to 1.25 across the four pairings, so it sits on the ceiling.
+     - Undo: within on 4 of 4, at 0.93× to 0.98× base.
+     - **Redo misses base plus a quarter on 2 of 4**: the two members that open a fence (third backtick on line 2) or extend one
+       (Backspace on the closing fence). They read 1.27× to 1.40× across the pairings and 1.34× and 1.40× in the void run, so the
+       miss is stable and not load. By the planner's instruction it is reported, not tuned. No profile of the redo was taken.
+     - Text: every sample's undo returned the pre-edit text and every redo the post-edit text, in all eight runs.
+   - **[run] Undo and redo are slow at 48eb60a too.** Undo of the line-2 third backtick takes 1.58 s at 1,000 `a🙂` lines, and redo
+     of the line-2 Backspace 1.59 s. The earlier "about 600 ms per undo" (point 2) was a profile share on the `transforms` form.
+     These are timings.
 
 ### Process facts of this run
 
@@ -590,7 +630,7 @@ Later stage documents are authoritative on these items' state.
 | 5 | Why the native run's code-line labels differ from the frozen box on 9 texts | Outside AC-3.2's domain | Per-character diff of those 9 | analyst, if AN-3/AN-4's pair is taken |
 | 6 | ffab0db5 case 2's actual leftover | Outside the editor (point 5 of AN-6) | A local-build reproduction reading the draft's JSON against the saved data | X-7's carrier |
 | 7 | Discord's box on the native formatter path (G-1) | The test account is on the older path | His optional step in M1 | him (optional) |
-| 8 | Whether `rebuild-clean` with the selection's line left to range transforms matches 48eb60a's caret on the control's redo, at no cost to the fence members | Not run (AN-9 point 5's inference) | The form check and the paired timing with that exception in the pass | analyst, if the planner asks |
+| 8 | ~~Whether `rebuild-clean` with the selection's line left to range transforms matches 48eb60a's caret~~ Closed: it does, 30 of 30 (AN-9 point 7). It costs nothing on edits, and its redo misses base plus a quarter on 2 of 4 members | — | — | — |
 
 ## Analysis Recommendations
 

@@ -1,0 +1,21 @@
+## edit base ['an9a-abba-edit-1-base-transforms.jsonl', 'an9a-abba-edit-4-base-transforms.jsonl'] form ['an9a-abba-edit-2-proto-history-rebuild-clean-sel.jsonl', 'an9a-abba-edit-3-proto-history-rebuild-clean-sel.jsonl']
+  200 third backtick at the end of line 2              base    5.250    5.402 form    6.080    5.996 ratio  1.13 within (pairs 1.16 1.11; outer-inner 1.13 1.14) texts-ok True
+  200 Backspace at the end of ``` on line 2            base    7.281    7.102 form    5.839    5.513 ratio  0.79 within (pairs 0.80 0.78; outer-inner 0.82 0.76) texts-ok True
+  200 third backtick closing a fence mid-text          base    4.398    4.229 form    2.796    2.737 ratio  0.64 within (pairs 0.64 0.65; outer-inner 0.66 0.62) texts-ok True
+  200 Backspace at the end of the closing ``` mid-text base    3.587    3.541 form    3.455    3.396 ratio  0.96 within (pairs 0.96 0.96; outer-inner 0.98 0.95) texts-ok True
+ 1000 third backtick at the end of line 2              base   32.330   32.995 form   40.130   40.408 ratio  1.23 within (pairs 1.24 1.22; outer-inner 1.22 1.25) texts-ok True
+ 1000 Backspace at the end of ``` on line 2            base   40.736   41.265 form   38.087   37.830 ratio  0.93 within (pairs 0.93 0.92; outer-inner 0.92 0.93) texts-ok True
+ 1000 third backtick closing a fence mid-text          base   23.201   23.198 form   18.743   19.464 ratio  0.82 within (pairs 0.81 0.84; outer-inner 0.81 0.84) texts-ok True
+ 1000 Backspace at the end of the closing ``` mid-text base   19.338   19.160 form   20.417   20.850 ratio  1.07 within (pairs 1.06 1.09; outer-inner 1.07 1.08) texts-ok True
+## undo base ['an9a-abba-undo-1-base-transforms.jsonl', 'an9a-abba-undo-4-base-transforms.jsonl'] form ['an9a-abba-undo-2-proto-history-rebuild-clean-sel.jsonl', 'an9a-abba-undo-3-proto-history-rebuild-clean-sel.jsonl']
+# undo
+ 1000 third backtick at the end of line 2              base 1533.889 1632.588 form 1547.961 1564.437 ratio  0.98 within (pairs 1.01 0.96; outer-inner 0.95 1.02) texts-ok True
+ 1000 Backspace at the end of ``` on line 2            base  528.072  549.795 form  503.138  511.310 ratio  0.94 within (pairs 0.95 0.93; outer-inner 0.92 0.97) texts-ok True
+ 1000 third backtick closing a fence mid-text          base  143.197  143.824 form  134.783  132.639 ratio  0.93 within (pairs 0.94 0.92; outer-inner 0.94 0.93) texts-ok True
+ 1000 Backspace at the end of the closing ``` mid-text base  389.728  378.538 form  371.505  378.545 ratio  0.98 within (pairs 0.95 1.00; outer-inner 0.98 0.97) texts-ok True
+# redo
+ 1000 third backtick at the end of line 2              base  510.047  539.960 form  698.899  715.783 ratio  1.35 MISS (pairs 1.37 1.33; outer-inner 1.29 1.40) texts-ok True
+ 1000 Backspace at the end of ``` on line 2            base 1548.644 1636.053 form 1708.344 1713.247 ratio  1.07 within (pairs 1.10 1.05; outer-inner 1.04 1.11) texts-ok True
+ 1000 third backtick closing a fence mid-text          base  387.336  383.767 form  416.014  410.455 ratio  1.07 within (pairs 1.07 1.07; outer-inner 1.08 1.06) texts-ok True
+ 1000 Backspace at the end of the closing ``` mid-text base  142.887  137.541 form  181.293  184.356 ratio  1.30 MISS (pairs 1.27 1.34; outer-inner 1.32 1.29) texts-ok True
+one-minute load range 1.88 6.0
