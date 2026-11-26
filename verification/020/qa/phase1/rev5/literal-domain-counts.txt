@@ -1,0 +1,8 @@
+# AC-2.6 undo row's frozen-literal domain, counted at the captures (QA Phase 1 re-key on revision 5)
+an1.jsonl rows 105 base (an=AN-1, form=base) 28
+members [('> making ">>> " on line 0', 4), ('Backspace', 4), ('Enter on a "> " line', 4), ('a character typed', 4), ('a multi-line paste', 4), ('fence keystroke on line 2', 4), ('select-all then Delete', 4)]
+rows with sel at edit, undo and redo 28
+rows with undo.textIsBefore false []
+an9a-forms-rebuild-clean-sel.jsonl Counter({('proto-history', 'rebuild-clean-sel'): 10, ('base', '48eb60a'): 10})
+base points 30
+base members [('Backspace at the end of ``` on line 2', 8), ('Backspace at the end of ``` on line 2', 200), ('Backspace at the end of the closing ``` mid-text', 8), ('Backspace at the end of the closing ``` mid-text', 200), ('a🙂 typed at the end of line 5 (control)', 8), ('a🙂 typed at the end of line 5 (control)', 200), ('third backtick at the end of line 2', 8), ('third backtick at the end of line 2', 200), ('third backtick closing a fence mid-text', 8), ('third backtick closing a fence mid-text', 200)]
