@@ -14,6 +14,7 @@ Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; A
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-26T03:47 | analyst-hooks-020 | Written on plan 020 revision 3's M1 (`planning/020-slate-editor-rebuild.md` § M1; brief `steering/020-brief-analyst.md`). AN-1 to AN-6 and AN-8 answered with captures under `verification/020/analysis/`; AN-7 running. |
+| 2026-11-26T03:54 | analyst-hooks-020 | Checkpoint at steering-020's ask: Resumption State written; two owner items with steering (its rulings block 03:53Z). |
 
 ## Value Statement and Business Objective
 
@@ -367,6 +368,35 @@ and `served-code-hits.txt`.
 - The walker found two editables matching `[data-slate-editor="true"]` (search and message box) and used
   `[role="textbox"][data-slate-editor="true"]`; it took no screenshots. The test-estate file
   (`~/.claude/skills/discord-test-browser/test-estate.json`) records the 10 messages it sent in `slate-oracle-walk`.
+
+## Resumption State
+
+Written 2026-11-26T03:5xZ at a checkpoint (steering-020's ask). Done: AN-1 to AN-6 and AN-8, in the sections above (commit `87e9f3d8`).
+
+- **Running:** the AN-7 runner, transient user unit `analyst-020-an7b` (`systemctl --user is-active analyst-020-an7b`), script
+  `/tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/run-an7.sh` (copy
+  `verification/020/analysis/prototype/run-an7.sh.txt`), started 03:46Z, runtime cap 16,000 s. Three forms in sequence, each writing
+  `verification/020/analysis/an7/<form>-<emoji>-<part>.{started,jsonl,vitest.log,exit}`: `base-changed-all`,
+  `proto-history-changed-all`, `proto-history-all-keystroke`. An `.exit` file marks a form done. At 03:54Z `base-changed-all.jsonl`
+  held 167 rows (208 expected per full form; the keystroke class's 170 come first). Expected end about 04:40Z. Its export (the
+  runner's cwd) is `/tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex`: keep it; the
+  prototype lives at `src/components/SlateEditor/proto/` there. A run wake was armed for 04:42Z (cron id 4c5f11f1, session-only;
+  it may not survive a clear: re-check the unit on resume).
+- **Next:** (1) when every form has an `.exit`, read the jsonl files (each row: median of round medians, per-round load), write
+  § AN-7: AC-2.10's keystroke medians at 200 and the top size against 16 ms, and AC-2.11's members' base medians (the ceiling
+  figures), prototype against base plus a quarter, the growth ratios, the `all` against `changed` emoji form; apply AN-7's stop (a
+  prototype median past base plus a quarter, or a keystroke of AC-2.10's class past 16 ms, goes to steering before implementation
+  approval). Rename the `.log` files to `.log.txt` (the record ignores `*.log`) and commit `an7/`. (2) The fourth form: add an
+  engine-reading option to `passes.ts` `codePass` (the reading is `an3.test.ts` `engineCodeLines`) only after the runner has ended,
+  never while it runs, and time the keystroke class on the fenced, fenced-quote and many-unit texts at 200 and the top size; fold
+  into § AN-3 point 4 and decide its recommendation. (3) Close the gaps table rows 1 and 2, update Status-Detail, commit, run
+  `node tools/check-repo.js`, and send the planner (`planner-hooks-020`) the document's path. Steering gets no message unless a new
+  owner item or AN-7's stop arises.
+- **Questions sent:** to steering-020 (03:5xZ): the iPhone keyboard route (D-7 "if able") and Discord saving `> > pq` against
+  AC-2.9. Steering holds them (rulings block 03:53Z, `a5fadb1`) and routes his answers.
+- **Uncommitted:** `verification/020/analysis/an7/` (being written). Nothing in the website tree was touched; the export is the
+  only mutated tree and its `index.tsx` and `vitest.setup.dom.ts` were restored and compared equal to `48eb60a` with `cmp`.
+- **Scratchpad entries kept:** `ex/` (export, runner cwd), `run-an7.sh`. Everything else in the scratchpad may go.
 
 ## Open Questions and Remaining Gaps
 
