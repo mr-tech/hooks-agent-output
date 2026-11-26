@@ -2,11 +2,11 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Open
-Status-Detail: "Cycle 3 pass 1 on plan revision 6 (the plan's table calls it cycle 2 pass 3): REQUEST REVISION on F-23 MEDIUM, the drag wrapper's write on a copy or cut with no selection. F-24 LOW rides the same revision. F-1 to F-22 are resolved. No open question. Blocks implementation approval until the revision that folds F-23 is read; that read is one design-constraint sentence."
-Artifact-Revision: 6 — the delta from revision 5, read as git diff 3e03c7ea..517ac1f1
-Reviewed-At: "517ac1f1 — repos=agent-output; website read at 48eb60a (origin/master)"
-Verdict: REQUEST REVISION
+Status: Resolved
+Status-Detail: "Cycle 3 closed at pass 2 on plan revision 7: APPROVED for implementation, as the critic's gate alone. F-1 to F-24 are resolved, each verified in a delta. No open question. Implementation still waits on the architect's delta pass and QA Phase 1's re-key of revision 7."
+Artifact-Revision: 7 — the delta from revision 6, read as git diff 517ac1f1..058fac70
+Reviewed-At: "058fac70 — repos=agent-output; website read at 48eb60a (origin/master)"
+Verdict: APPROVED
 ---
 
 # Critique — Plan 020, the editor rebuild
@@ -15,6 +15,11 @@ Verdict: REQUEST REVISION
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 3 pass 2.** `git diff -U1 517ac1f1 058fac70 -- planning/020-slate-editor-rebuild.md`, all 10 hunks (50 lines
+added, 15 removed by `--numstat`). QA's § Phase 1 re-key on revision 6 at `a16c67c0`, from "Where a move is made" through QAF-17,
+its reconcile note and the head of QAF-18. From the plan at `058fac70`: AC-2.6's text and table. No rulings block is newer than
+13:25Z. Nothing in the website tree was read again; pass 1's reads of the Slate packages and `onCopy.ts` stand.
 
 **Read for cycle 3 pass 1.** `git diff -U1 3e03c7ea 517ac1f1 -- planning/020-slate-editor-rebuild.md`, all 16 hunks (73 lines
 added, 28 removed by `--numstat`). `steering/020-rulings.md` blocks 09:11Z to 13:25Z. `verification/020/steering/an7-stop-refutation.md`
@@ -53,8 +58,35 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-26T10:12 | planner-hooks-020 (message naming `3e03c7ea`) | cycle 2 pass 2: plan revision 5, delta-bounded | Artifact: revision 5 folds F-19 to F-21, the architect's AF-8, QA's QAF-14 and AN-9 (a); it closes OQ-8, resolves OQ-9, withdraws AN-9 (b) and (c) and re-aims AC-2.19 at the rejected state. Findings addressed: F-19, F-20 and F-21, each verified in the delta, RESOLVED. New finding: F-22 LOW, for the Planner batch. Verdict APPROVED for implementation, as this gate alone. No open question remains, so no selection is put. |
 | 2026-11-26T10:14 | planner-hooks-020 (message naming `7dc84fca`) | Document closed | Status: Resolved. Read at `7dc84fca`: the plan's changelog row R-10 and the Planner batch row for F-22 (`git diff --numstat 3e03c7ea 7dc84fca` on the plan: 3 added, 1 removed, both registrations). F-22's landing stage is recorded in the plan, so it closes as landed by the planner when that row is discharged, not as verified by this critic. Carried by the plan: this pass's unchecked assumption (QA Phase 1's re-key against AN-9's captures) and AN-7's stop (Reading Order, "Owed re-verdicts", steering's row). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 3. |
 | 2026-11-26T13:29 | planner-hooks-020 (message naming `517ac1f1`, after a `/clear`) | resume, then cycle 3 pass 1: plan revision 6, delta-bounded | Resumed from this document's Resumption State at `39b3fc7d`; the cache-warm wake is armed again, and the state is discharged and removed. Re-read: the session-start reads, this document whole, the rulings file from block 09:11Z. Nothing written before the resume was re-verified except F-22's landing. Document reopened from `closed/`: Status Open. Artifact: revision 6 folds F-22 (X-18), the architect's AF-9 and AF-10, QA's QAF-15 and QAF-16 and steering's refutation report; AN-7's stop is released. Findings addressed: F-22, verified in the delta, RESOLVED. New findings: F-23 MEDIUM (the drag wrapper writes to the clipboard on a copy or cut with no selection), F-24 LOW. Verdict REQUEST REVISION, on F-23. No open question; nothing for the owner. |
+| 2026-11-26T13:34 | planner-hooks-020 (message naming `058fac70`) | cycle 3 pass 2: plan revision 7, delta-bounded | Artifact: revision 7 folds F-23 and F-24 and QA's QAF-17 and QAF-18: the wrapper writes only where the original wrote, a caret copy and cut member, the drag half by a dispatched `dragstart`, the drop's deletion named as the drive, an operations-per-changed-line limb on AC-2.11, X-17's readings. Findings addressed: F-23 and F-24, each verified in the delta, RESOLVED. New findings: none. One stated limit under the edit-class property (the caret copy and cut has no caret row). Verdict APPROVED for implementation, as this gate alone. No open question, so no selection is put. |
+| 2026-11-26T13:34 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption, at AC-2.2's caret copy and cut member (its red run against the every-path wrapper, the implementer's, audited by QA Phase 2); the stated limit, by AC-2.6's rule for a kind with no row. A revision that changes a criterion, a milestone's scope or an instrument opens cycle 4; under rulings block 13:33Z a finding below HIGH on the Fragments drag write, the drop member or AC-2.11 folds as a stated limit with no gate round. |
 
 ## Verdict
+
+**APPROVED — cycle 3 pass 2, on revision 7 (`058fac70`), for implementation. The cycle closes here.**
+
+- **What this approves.** The critic's gate on the plan as a whole, as at revision 5. It is one of the conditions and not the
+  start: the architect's delta pass and QA Phase 1's re-key read revision 7 too.
+- **Boundary.** Delta-bounded: a revision pass inside the cycle, all 10 hunks read. The delta is larger than pass 1 expected
+  because QA's QAF-17 and QAF-18 ride it; it was read in full, and QA verifies its own two.
+- **Pricing.** Sized to the ask. M2's production size is unchanged: the wrapper gains one condition. The test side gains two
+  members, a caret copy and cut member (F-23) and an operations-per-changed-line limb on the plain and empty fills (QAF-17).
+  Each answers a gate's finding, and the second replaces a timed bench QA priced at about two hours a fill.
+- **F-23 landed as asked.** The wrapper writes only where the original wrote, the two no-write paths are named, and the copy
+  sentence covers a caret. The new member's expected value is "no `setData` call", which the every-path mutant fails on both
+  lines: it writes `> ` on a quote line and the empty string on a plain one. Pass 1's unchecked assumption (what a browser
+  does with an empty `text/plain`) is moot on this form.
+- **F-24 landed.** The drag half cites QA's jsdom run at `48eb60a` and its capture, both present, and X-18's clause is gone.
+- **The new AC-2.11 limb** names its instrument (AC-2.10's spy on `editor.apply`, present at `48eb60a`), its bound (2 a
+  changed line) and what reddens it (NM-26 at 3 a line). The excepted lines take one `set_node`, which is inside the bound.
+- **Ladder.** Pass 2 of cycle 3. The edit-class property (below, under "### LOW") met one more member with no caret row, the
+  caret copy and cut. The stop authority fired on that shape at cycle 1, so it is recorded as a stated limit and no revision is
+  requested: the member applies no operation, AC-2.6's own rule puts a kind with no row outside the limb, and QA keys no caret
+  case for it.
+- **Open questions.** None is open, so no selection is put.
+- **Routes to the owner.** Nothing from this pass.
+
+## Cycle 3 pass 1 verdict (on revision 6)
 
 **REQUEST REVISION — cycle 3 pass 1, on revision 6 (`517ac1f1`).**
 
@@ -166,6 +198,20 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 3 pass 2.** This pass assumes that a `copy` or `cut` event dispatched in jsdom on the mounted editor, with a caret and a data-transfer object, reaches `Editable`'s own `onCopy` or `onCut` and its `ReactEditor.setFragmentData` call on that object, and does not test it: QA's run at `48eb60a` (`verification/020/qa/phase1/rev6/`) dispatched a `dragstart`, not a copy. AC-2.2's caret copy and cut member rests on it. If it is false, that member is green against the wrapper that writes on every return path. The implementer owns it, at the member's red run, which AC-2.2 requires ("Seen red against a wrapper that writes `text/plain` on every return path"); QA Phase 2 audits that run.
+
+Premises run in cycle 3 pass 2.
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat 517ac1f1 058fac70 -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff | 50 added, 15 removed, 10 hunks; all read |
+| The plan file equals `058fac70` | `git diff --quiet 058fac70 -- planning/020-slate-editor-rebuild.md` | exit 0 |
+| The cited records exist | `git cat-file -e <sha>^{commit}` for `47f29fc`, `a16c67c0`, `cd1e6ce8`; `git ls-files verification/020/qa/phase1/rev6` | exit 0 each; three capture files |
+| X-17's figures | pass 1's script over the refutation's run files (the table below) | 1.04 and 1.01 worst, base undo 9,202 ms at 4,097 empty lines |
+| AC-2.6's rule for a kind with no row | `awk` from `- **AC-2.6` in the plan | "A member kind not in a row is outside the limb"; no row names a copy or cut with a caret |
+| Open questions | `grep -n "OPEN QUESTION"`, lines marked resolved or closed left out, counted with `grep -vc` | 2, the same two heading lines as at revision 6 |
+| A mounted cut is already driven at the base | `git ls-tree -r --name-only origin/master -- src/components/SlateEditor` | `utils/__tests__/onCopy.cut.test.tsx` |
+
 **Cycle 3 pass 1.** This pass assumes that a browser replaces the system clipboard when a cancelled `copy` or `cut` event's data holds a `text/plain` item, an empty one included, and does not test it: no browser was driven, and the rule is the Clipboard API's write step as this critic recalls it, not read this pass. F-23's impact on a plain line rests on it. If it is false, Ctrl+C with a caret on a plain line leaves the clipboard unchanged on the stated wrapper form, and F-23's impact narrows to a caret on a quote line, where the written text is the non-empty `> `. QA Phase 1 owns it, at its re-key of revision 6, in the stage browser it used for Discord's box copy.
 
 Premises run in cycle 3 pass 1. All website reads are at `origin/master` (`48eb60a`, equal to the tree's HEAD).
@@ -244,7 +290,7 @@ Premises run in this pass, each with its command and figure. All website reads a
 
 ## Unresolved Open Questions
 
-**At revision 6: none.** The delta opens no question.
+**At revisions 6 and 7: none.** Neither delta opens a question.
 
 **At revision 5: none.** OQ-8 is marked closed (never put to him, under F-19) and OQ-9 resolved (AN-9 point 8). The paragraphs below are the record of earlier revisions.
 
@@ -263,19 +309,10 @@ Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, whic
 
 ### Cycle 3
 
-**F-23 MEDIUM cycle 3 pass 1 — The drag wrapper, as stated, writes to the clipboard on a copy or cut with no selection, where `48eb60a` writes nothing.**
-- **State**: OPEN.
-- **Location**: M2 Design constraints, Fragments, "Where that write sits" ("the plugin wraps `editor.setFragmentData`, calls the original, then sets `text/plain` to `flattenNodeText` of `editor.getFragment()`") and its last bullet ("so the wrapper does not change what a copy writes"). Code: `slate-dom` 0.123.0 `withDOM` `e.setFragmentData`; `slate-react` 0.123.0 `Editable` `onCopy` and `onCut`; `website@48eb60a src/components/SlateEditor/utils/onCopy.ts`.
-- **Description**: The original returns with nothing written on 2 of its 3 paths: no selection, and a collapsed selection off a void. The stated form sets `text/plain` after the original on every path. The plan's "does not change what a copy writes" holds where `onCopy.ts` finds a fragment, prevents the default and writes through `copy-to-clipboard`. With a caret and no selection `onCopy.ts` finds none and leaves the event unhandled, so `Editable`'s own `onCopy` prevents the default and calls `ReactEditor.setFragmentData` on the event's real clipboard data. At `48eb60a` that call writes nothing. On the stated form it writes `> ` for a caret in a quote line and the empty string for a caret in a plain line (both run or read this pass). `onCut` takes the same path.
-- **Impact**: Ctrl+C or Ctrl+X pressed with a caret and no selection replaces what the user had on the clipboard, in every mounted editor. For a quote line that is certain from the code read; for a plain line it rests on this pass's unchecked assumption. No criterion reads it: AC-2.12's copied text and the cut member are over a selection.
-- **Recommendation**: The Fragments constraint states the wrapper's behaviour on the original's two no-write paths (it writes only where the original wrote), and the sentence about copy covers a copy and a cut with a caret. Whether a member line states it too is the planner's and QA's.
+Resolved in revision 7, each verified in the delta at `058fac70`. The arguments are in this document at `bff5892b`.
 
-**F-24 LOW cycle 3 pass 1 — Two new lines name a party for an act that party's record does not hold.**
-- **State**: OPEN.
-- **Location**: M2 "The edit class", the drag half ("Whether jsdom drives it is unread: QA Phase 1 runs it first"); § Exclusions, X-18's carrier cell ("the chain that next touches the line write measures it").
-- **Description**: QA's re-key on revision 5 (`cd63a812`, § Assumption Not Checked) routes the jsdom premise to the implementer, at the drag case's red run, with QA Phase 2 auditing. The plan names QA Phase 1 as the first runner. X-18's last clause promises a measurement by a chain that does not exist; handoff 612ecc22 is cited for the user report and not for that measurement.
-- **Impact**: The implementer and QA each read the other as running the jsdom premise first. X-18's measurement has no carrier, so it is owed by nobody.
-- **Recommendation**: The drag half names the runner QA's record names, or QA's re-key of revision 6 takes it. X-18's clause is dropped, or written on the handoff it cites.
+F-23 MEDIUM cycle 3 pass 1 RESOLVED — M2 Design constraints, Fragments: the wrapper writes only where slate-dom's original wrote, the two no-write paths are named, and the copy sentence covers a copy and a cut with a caret; the edit class and AC-2.2 gain the caret copy and cut member, expected "no `setData` call", red against a wrapper that writes on every return path.
+F-24 LOW cycle 3 pass 1 RESOLVED — the edit class's drag half cites QA Phase 1's jsdom run at `48eb60a` (record `a16c67c0`, capture `verification/020/qa/phase1/rev6/`) and the implementer's red run; X-18's measurement clause is dropped.
 
 ### Cycle 2
 
@@ -331,6 +368,10 @@ member, so the class is stated once here and not sent back.
   the limb, so QA keys no caret case for them until a row exists. UAT's walks see them as a user would.
 - **Convergence claim, and its domain.** Over the three limbs above and the ten bullets, no further member lacks a value. The
   claim does not cover criteria the M1 fold writes, or a member AN-6 adds to the class.
+- **Stated limit, cycle 3 pass 2.** Revision 7 adds a member to the class, a copy and a cut with a caret and no selection.
+  Fresh load and write hold for it (AC-2.2: the text is unchanged). The caret limb has no row for it. It applies no operation,
+  so the caret is the one before it, and AC-2.6's rule puts a kind with no row outside the limb. QA keys no caret case for it;
+  a user report of a moved caret after such a copy is a report against AC-2.6.
 
 Resolved in revision 3, each verified in the delta at `13acaa44`. The arguments are in this document at `b3e26ae1`.
 
@@ -393,3 +434,4 @@ Two hotfix routes that no finding states, both already named by the plan or the 
 - **Record check.** `node tools/check-repo.js` during this pass: PASS, 256 baselined, with the index-stale warning.
 - **Cycle 2.** No helper was spawned in either pass. Nothing was built or run in the website tree; it was read at `origin/master` by `git`, and the installed `slate-dom` under `website/node_modules` was read with `awk`. At the close (`f5ca8735`) the record check failed on three items in other stages' documents, none in this one: two citations of `verification/020/steering/an7-stop-refutation.md`, which did not exist yet (`steering/020-rulings.md`, the architect's findings), and a `.gitignore` under `verification/020/steering/an7-refutation/ex/`. They were left for their authors.
 - **Cycle 3 pass 1.** No helper was spawned. Nothing was built or written in the website tree; it was read at `origin/master` by `git`, the installed `slate`, `slate-dom` and `slate-react` under `website/node_modules` were read with `awk` and `grep`, and one `node -e` call ran `editor.getFragment()` in memory. The refutation's run files were re-summed by an inline script, not saved. Record check during the pass: PASS, 256 baselined; its one warning is the plan's "Engine state" line, unchanged by revision 6. Seen and not this document's: the refutation report says 11 counted runs and `an7-refutation/own/` holds 12 `.exit` files, all `exit=0`; no plan line carries the count.
+- **Cycle 3 pass 2.** No helper was spawned and nothing was run in the website tree. While this pass was being written, `steering-020` sent word of rulings block 13:33Z (findings below HIGH on the drag and drop limb or AC-2.11 fold as stated limits with no gate round). This pass raises no finding, so the block moved nothing in it; the block's presence was read at the seam.
