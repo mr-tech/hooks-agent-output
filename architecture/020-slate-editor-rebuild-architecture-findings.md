@@ -8,6 +8,27 @@ Status-Detail: "Delta pass on plan 020 revision 4, the M1 fold (record b544dabc)
 
 # 020 — architecture conformance: the editor rebuild
 
+## Resumption State
+
+Written 2026-11-26T06:43 at steering's checkpoint request (`steering-020`), after the delta pass on revision 4 (record `2fa71fa`).
+
+- **Done.** Conformance pass on revision 1 (AF-1 to AF-6); delta passes on revisions 2 (AF-7, which corrects AF-1 (b)), 3 (APPROVED)
+  and 4 (AF-8 MEDIUM, the fragment-insert path on drop). `planner-hooks-020` registered AF-8 as R-7 (record `f25e4a52`) and parked
+  it for revision 5. Its added case, a paste from another Slate site taking the fragment path, is already in AF-8's text. Record
+  updates landed: `system-architecture.md` (019 limbs, the new Problem Area "Editor exceptions in production leave no signal") and
+  `website.md` A-12 (rows 23, 24).
+- **Next.** The delta pass on revision 5, when the planner's message names it: `git diff b544dab <rev5> --
+  planning/020-slate-editor-rebuild.md`. Check that AF-8 names (a) or (b) and gives the drop member a node drive. Read the critic's
+  cycle 2 fold and AN-9's answers (OQ-8, OQ-9) for any new form. Then write § Delta pass, revision 5, a changelog row and the
+  Status-Detail, commit, and message the planner.
+- **Later.** This chain's closing pass, no later than devops Stage 1: restate or retire A-11 from the implemented tree, then close
+  this document. Plan M3 "Record updates" carries it.
+- **Open elsewhere.** `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4) and its entries
+  from 2026-11-18 to 2026-11-23 (its changelog row 2026-11-26T02:42).
+- **Trees.** Website `master` `48eb60a`, untouched by this session. agent-output HEAD `28dd452b` at writing, with nothing of mine
+  uncommitted. Captures kept: `verification/020/architect-conformance/` (committed). Scratchpad: nothing kept.
+- **Questions out.** None.
+
 ## Changelog
 
 | Date (UTC) | Agent | Change | Notes |
