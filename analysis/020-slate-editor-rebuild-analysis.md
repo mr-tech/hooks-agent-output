@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
 Status: Active
-Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; AN-7's timed readings are running (verification/020/analysis/an7/), so AN-7 and the timing half of AN-3 are open. Two owner-needing items sent to steering-020 (the iPhone keyboard route; Discord saves `> > pq`)."
+Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; AN-7's timed readings are running (verification/020/analysis/an7/), so AN-7 and the timing half of AN-3 are open. Both owner-needing items disposed by steering-020's rulings block 03:55Z (the iPhone route read under D-7; `> > pq` to the planner as AC-2.9 wording)."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
@@ -15,6 +15,7 @@ Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; A
 |---|---|---|
 | 2026-11-26T03:47 | analyst-hooks-020 | Written on plan 020 revision 3's M1 (`planning/020-slate-editor-rebuild.md` § M1; brief `steering/020-brief-analyst.md`). AN-1 to AN-6 and AN-8 answered with captures under `verification/020/analysis/`; AN-7 running. |
 | 2026-11-26T03:54 | analyst-hooks-020 | Checkpoint at steering-020's ask: Resumption State written; two owner items with steering (its rulings block 03:53Z). |
+| 2026-11-26T03:56 | analyst-hooks-020 | Steering's rulings 03:55Z (`379adf04`) received: AN-8 point 3 revised (the iPhone route read from Apple's docs, re-fetched here, and WebKit; inference, not run on a device); AN-6 point 4's `> > pq` routed to the planner; gap 3 closed. |
 
 ## Value Statement and Business Objective
 
@@ -280,7 +281,9 @@ Captures: `verification/020/analysis/an6/`, `verification/020/analysis/an8-walk/
      editable) kept the quote line and stored **`> > pq`** (message 1575350792657965147; `step7-*.json`). AC-2.9 says "UAT-1's form,
      `> pq`, then a paste of `> pq`, must not save `> > pq`." Discord's box saves exactly that. This is a conflict between a
      criterion and Discord's behaviour; D-7's register text covers curly quotes only, so which governs is not this document's to
-     say (sent to steering, below).
+     say. Steering's rulings block 2026-11-26T03:55Z (`379adf04`) routes it to the planner as AC-2.9 wording; its evidence,
+     including 48eb60a saving `> > pq` on Ctrl+A then paste with no Delete, is `verification/020/steering/quote-paste-refutation.md`
+     (not re-run here).
 5. **Handoff ffab0db5 case 2 [run, mounted editor at 48eb60a].** `an6/an6-typeback.jsonl`: on 276 texts (the 272 corpus and four
    ending `⏎_ _`, the tail the handoff read), mounted, ` QA ctl` typed at the end and deleted with seven Backspaces (through
    `onKeyDown`, then `deleteBackward`): the last value `onChange` handed the message equals the loaded text on **all 276**, and
@@ -333,19 +336,27 @@ and `served-code-hits.txt`.
    - **[read]** WebKit (`Source/WebKit/UIProcess/ios/WKContentViewInteraction.mm` on `main`, fetched 2026-11-26, sha256
      `6b38c927…4c36`, the `if (!_focusedElementInformation.isSpellCheckingEnabled)` block in the text-input-traits setup) turns smart
      quotes and smart dashes off **only when spellcheck is off**. The `autocorrect` attribute sets only the autocorrection type.
-     Whether UIKit's keyboard still substitutes curly quotes when autocorrection is off and spellcheck is on is UIKit behaviour,
-     closed source, **not readable here**; no iPhone is on this box.
+     **[read]** Apple's UIKit documentation (fetched 2026-11-26 by this session, `developer.apple.com/tutorials/data/documentation/`
+     `uikit/uitextinputtraits/smartquotestype`, `uikit/uitextsmartquotestype/default`, `uikit/uitextinputtraits/autocorrectiontype`)
+     makes the smart-quotes default depend on the **keyboard type** alone ("selectively enables smart quotes based on the keyboard
+     type. For example, smart quotes are disabled for email address and password keyboards"), and neither page ties it to the
+     autocorrection type. So with spellcheck on and `autocorrect="off"`, WebKit leaves smart quotes at that default, and the
+     documented default is on for a text keyboard: the keyboard **offers curly quotes** in Discord's box **[inference, from
+     documentation and source; not run on a device]**. The residual is UIKit internals no page states in terms. This revises the
+     earlier "not readable here", after steering's report `verification/020/steering/ios-autocorrect-refutation.md` (rulings block
+     2026-11-26T03:55Z, `379adf04`), whose Apple quotes this session re-fetched and found as quoted.
    - **[read] Our editor at 48eb60a:** in a browser with `beforeinput` support, the editable gets `spellCheck` and `autoCorrect`
      from `react-aria`'s `useTextField` (`inputProps`), which passes them only if the caller does, and no caller does
      (`index.tsx`; `grep` of the mounts), so both attributes are absent and the browser default applies (both on). The code line
      sets `spellCheck={false}`. jsdom shows `spellcheck="false" autocorrect="false"` (`an6/an6-typeback.jsonl`), but that is
      slate-react's fallback for a browser without `beforeinput`, not what Safari renders.
    - **So:** Discord's code keeps a curly quote that arrives as inserted text (point 2, and the desktop typed route observed), so
-     the character's handling on this route is readable: **kept**. What is not readable is whether the iPhone keyboard delivers a
-     curly quote into Discord's box at all, given `autocorrect="off"`. Our element differs from Discord's in that one attribute.
+     the character's handling on this route is readable: **kept**; and by the documented default the keyboard delivers curly quotes
+     into Discord's box despite `autocorrect="off"` (previous bullet). Our element differs from Discord's in that one attribute.
      An editor whose element carries Discord's attributes (spellcheck on, `autocorrect="off"`) and keeps every character would
      behave as Discord's box on this route whatever UIKit does **[inference]**. Setting `autocorrect="off"` also turns off word
-     autocorrection on iOS, which is a behaviour change beyond curly quotes. Sent to steering as D-7's "if able" item (below).
+     autocorrection on iOS, which is a behaviour change beyond curly quotes. The ruling (03:55Z) counts this route as read under
+     D-7, and D-7 decides it: keep every character.
 4. **Determination for AC-2.15.** On the three readable routes Discord's box saves every one of the four code points as typed,
    pasted or loaded, and treats typed and loaded alike. So under D-7 the editor keeps every character. 48eb60a's repair, which
    straightens (`withNormalizeNode.ts` `handleElement`, `rebuildLines` `straightened`), is the behaviour AC-2.15 removes. Typed
@@ -392,8 +403,7 @@ Written 2026-11-26T03:5xZ at a checkpoint (steering-020's ask). Done: AN-1 to AN
   into § AN-3 point 4 and decide its recommendation. (3) Close the gaps table rows 1 and 2, update Status-Detail, commit, run
   `node tools/check-repo.js`, and send the planner (`planner-hooks-020`) the document's path. Steering gets no message unless a new
   owner item or AN-7's stop arises.
-- **Questions sent:** to steering-020 (03:5xZ): the iPhone keyboard route (D-7 "if able") and Discord saving `> > pq` against
-  AC-2.9. Steering holds them (rulings block 03:53Z, `a5fadb1`) and routes his answers.
+- **Questions sent:** both disposed by steering-020's rulings block 2026-11-26T03:55Z (`379adf04`); folded into AN-8 point 3, AN-6 point 4 and gap 3 at 03:56Z.
 - **Uncommitted:** `verification/020/analysis/an7/` (being written). Nothing in the website tree was touched; the export is the
   only mutated tree and its `index.tsx` and `vitest.setup.dom.ts` were restored and compared equal to `48eb60a` with `cmp`.
 - **Scratchpad entries kept:** `ex/` (export, runner cwd), `run-an7.sh`. Everything else in the scratchpad may go.
@@ -406,7 +416,7 @@ Later stage documents are authoritative on these items' state.
 |---|---|---|---|---|
 | 1 | AN-7's base and prototype figures | The run is in progress | Its output, read into § AN-7 | analyst (this session) |
 | 2 | Whether the engine reading of code state meets AC-2.10's time limb at the top sizes | Needs AN-7's base figures and a prototype timing with the engine reading in the code pass | One more AN-7 form with the reading in the code pass, on the fenced texts | analyst (this session) |
-| 3 | Whether the iPhone keyboard puts a curly quote into Discord's box (`autocorrect="off"`, spellcheck on) | UIKit is closed source; no iPhone here | An iPhone or iPad with Smart Punctuation on, typing `it's` into Discord's box and reading the stored content | him (D-7's "if able"; sent to steering) |
+| 3 | ~~Whether the iPhone keyboard puts a curly quote into Discord's box~~ Closed: read from Apple's documentation and WebKit source (AN-8 point 3), ruled read under D-7 (rulings 03:55Z). A UIKit-internals residual remains, unrun on a device | — | An iPhone or iPad typing `it's` into Discord's box, if ever wanted | — |
 | 4 | Discord's settle rule when its native formatter becomes ready | Not part of any read made | The served client's native-markdown init path, read as the research read the rest | analyst, if the planner asks |
 | 5 | Why the native run's code-line labels differ from the frozen box on 9 texts | Outside AC-3.2's domain | Per-character diff of those 9 | analyst, if AN-3/AN-4's pair is taken |
 | 6 | ffab0db5 case 2's actual leftover | Outside the editor (point 5 of AN-6) | A local-build reproduction reading the draft's JSON against the saved data | X-7's carrier |
