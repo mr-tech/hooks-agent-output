@@ -1,7 +1,7 @@
 ---
 UUID: ba01be8d
-Status: Open
-Status-Detail: "Plan 019's one post-deploy row, QA register B-5 (link targets keep their emoji on production), is unread. website master was pushed 2026-11-25T17:39Z; the scheduled reader B5R reads it at its first fire at least 15 minutes later."
+Status: Addressed
+Status-Detail: "Plan 019's one post-deploy row, QA register B-5 (link targets keep their emoji on production), PASSED at its first gated fire, 2026-11-25T18:23Z, 43 minutes after the website master push at 17:39Z: both hrefs equal the row's 'Predicted, fixed' values, no error. Closed by steering-coordinator, which took B-5 from the retired steering-hooks-fixer; its crontab lines are removed."
 Owning-Stage: "the headless devops reader B5R, scheduled by crontab (kit verification/019/post-deploy/kit/); a failed read goes to the owner through the steering thread"
 Review-Trigger: "the first fire of reader B5R at least 15 minutes after the production push of website master carrying plan 019"
 ---
@@ -78,3 +78,4 @@ Plan 019 Testing Strategy (post-deploy observable) and QA register B-5; the carr
 | 2026-11-25T16:44 | devops-019 | Created at Stage 1 with B-5 carried in full, the production baseline, the dry run and the schedule. |
 | 2026-11-25T17:39 | devops-019 | E-WEBSITE-PUSH filled: pushed at 17:39:32Z (origin/master reflog, `update by push`). |
 | 2026-11-25T18:23 | B5R | B-5 read once on production: PASS, both link targets keep their emoji; output `verification/019/post-deploy/kit/out/B5R.20261125T1823Z.json`. | run-B5R-complete |
+| 2026-11-26T02:09 | steering-coordinator | Document closed | Status: Addressed. B-5 PASS read at the output file (anchors `https://x.xn--y-bz3s/` and `https://x.y/%F0%9F%99%82`, `errors` empty, `slightSmileInAnyTarget` false), equal to the row's predicted fixed values; the three `# plan 019 B5R` crontab lines (header and two schedules) removed. |
