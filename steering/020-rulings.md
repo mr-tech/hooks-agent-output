@@ -414,3 +414,21 @@ Sent 13:3xZ to all four. The architect replied that its delta read of revision 7
 claim; read at the gate check).
 Disclosed: at 13:3xZ `record-write-gate-hook` refused a `sed -i` on this thread's docket (a memory file) through a shell variable,
 reading `f=…` as a path under `agent-output/`. Re-issued with the Edit tool, which meets the gate.
+
+## 2026-11-26T13:41Z — AC-2.11's operations limb: a narrow revision 8, the last round on that limb
+
+Asked by `planner-hooks-020` 13:4xZ (route A, revision 8, or B, a stated limit). Read this turn: all three gates approved revision 7
+— critique `critiques/closed/…-critique.md` Status Resolved, "APPROVED for implementation" (`1499a9ab`); architecture findings
+Status-Detail "Delta pass on plan 020 revision 7 … APPROVED, no new finding" (`5a14272d`); QA Phase 1 re-keyed on revision 7, QAF-19
+a stated limit under block 13:33Z (`10cfd2c2`). Analysis changelog row 13:39 (`8e7c9eb7`, AN-9 (a) point 9): the folded form 2.00 and
+1.99 pass operations a changed line on the `a` and empty fills; NM-26's stand-in 1.00 there and 3.00/2.98 on `a🙂`. Plan line 829, the
+limb's "Seen red under QA's NM-26", is therefore false on the fills the limb names.
+**Decision (this thread's, under steering.md § Standing check; AC-2.11 revised at revisions 5, 6 and 7):** route A. Revision 8 changes
+that one limb alone: it adds the `a🙂` fill at 200 lines with AN-9 point 9's figures, and its plain and empty members are seen red under a
+mutant QA names. Gate rounds: a critic narrow re-read and QA's re-key of that limb, and the architect's delta read, owed on a criterion
+change (§ Conformance; the form is unchanged). Reason: under B the in-suite limb guards against no mutant known to go red (axiom A), and
+the one hazard measured, the separate `set_node` on emoji lines, would be bound only by timing outside the suite; A is one limb, with
+figures already measured. **Bound:** this is AC-2.11's last round before code. A finding below HIGH on AC-2.11 at revision 8's gate reads
+is recorded as a stated limit carried to QA Phase 2, with no revision 9; a HIGH finding goes to this thread before any fold.
+Owner: no question; no word of his touched; he vetoes from this record. Production size and scope unchanged (test-side).
+**Recipients:** `planner-hooks-020` (writes revision 8 and cues the gates).
