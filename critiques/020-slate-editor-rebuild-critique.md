@@ -3,10 +3,10 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Open
-Status-Detail: "Cycle 2 pass 1 on plan revision 4, the M1 fold: REQUEST REVISION. F-19 HIGH: no production mount renders the editor while the engine is loading, so OQ-8, AC-2.19's settle and AN-9 (b) and (c) rest on a state users cannot reach. F-20 and F-21 LOW. OQ-8 and OQ-9 are open; no implementation approval is given. Cycle 1's F-1 to F-18 stay resolved."
-Artifact-Revision: 4 — the delta from revision 3, read as git diff 13acaa44..b544dabc
-Reviewed-At: "b544dabc — repos=agent-output; website read at 48eb60a (origin/master)"
-Verdict: REQUEST REVISION
+Status-Detail: "Cycle 2 pass 2 on plan revision 5: APPROVED for implementation, as the critic's gate alone. No open question remains. Implementation still waits on the architect's and QA Phase 1's reads of revision 5 and on steering's hold of AN-7's stop (rulings block 09:11Z). F-1 to F-21 are resolved. F-22 LOW is open for the plan's Planner batch; this document closes when that row is in the plan."
+Artifact-Revision: 5 — the delta from revision 4, read as git diff b544dabc..3e03c7ea
+Reviewed-At: "3e03c7ea — repos=agent-output; website read at 48eb60a (origin/master)"
+Verdict: APPROVED
 ---
 
 # Critique — Plan 020, the editor rebuild
@@ -15,6 +15,11 @@ Verdict: REQUEST REVISION
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 2 pass 2.** `git diff -U1 b544dabc 3e03c7ea -- planning/020-slate-editor-rebuild.md`, all 29 hunks (183 lines
+added, 97 removed by `--numstat`). The analysis's § AN-9 whole, at `88cc811e`. `steering/020-rulings.md` blocks 06:17Z to 09:11Z.
+Website at `origin/master` `48eb60a`: `src/providers/MarkdownProvider.tsx`, `SlateEditor/utils/onCopy.ts`, and the installed
+`slate-dom` 0.123.0 `withDOM` `e.insertData`.
 
 **Read for cycle 2 pass 1.** `git diff -U1 13acaa44 b544dabc -- planning/020-slate-editor-rebuild.md`, all 35 hunks (231 lines
 added, 139 removed by `--numstat`). The analysis whole. `steering/020-rulings.md` blocks 03:15Z to 06:10Z. Website at
@@ -38,8 +43,35 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-26T03:15 | planner-hooks-020 (message naming `13acaa4`) | cycle 1 pass 3: plan revision 3, delta-bounded | Artifact: revision 3 folds F-16 to F-18, the architect's AF-7 and QA Phase 1's QAF-9 to QAF-12. Findings addressed: F-16, F-17 and F-18, each verified in the delta, RESOLVED. Question 3 is carried into AN-8. New findings: none. Verdict APPROVED, scoped to M1's start as at pass 2. |
 | 2026-11-26T03:15 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: the implementation verdict and the open-questions selection (Reading Order, "Owed re-verdicts", the M1 fold's row, which names the critic), and this pass's unchecked assumption (QA Phase 1's re-key of AC-2.10). |
 | 2026-11-26T06:21 | planner-hooks-020 (message naming `b544dab`) | cycle 2 pass 1: plan revision 4 (the M1 fold), delta-bounded | Document reopened from `closed/`: Status Open. Artifact: revision 4 folds the analysis (AN-1 to AN-8) and four Planner batch rows, resolves OQ-3 to OQ-7, opens OQ-8 and OQ-9 for him and adds AN-9. New findings: F-19 HIGH, F-20 LOW, F-21 LOW. F-19 withdraws the premise of this critique's own F-5 (cycle 1 pass 1), which was this critic's error. F-20 is a further member of the edit-class shape, so no revision is requested on it. Verdict REQUEST REVISION, on F-19. F-19 goes to steering too, because it bears on an owner question (OQ-8) and on work now commissioned (AN-9 (b) and (c)). |
+| 2026-11-26T10:12 | planner-hooks-020 (message naming `3e03c7ea`) | cycle 2 pass 2: plan revision 5, delta-bounded | Artifact: revision 5 folds F-19 to F-21, the architect's AF-8, QA's QAF-14 and AN-9 (a); it closes OQ-8, resolves OQ-9, withdraws AN-9 (b) and (c) and re-aims AC-2.19 at the rejected state. Findings addressed: F-19, F-20 and F-21, each verified in the delta, RESOLVED. New finding: F-22 LOW, for the Planner batch. Verdict APPROVED for implementation, as this gate alone. No open question remains, so no selection is put. |
 
 ## Verdict
+
+**APPROVED — cycle 2 pass 2, on revision 5 (`3e03c7ea`), for implementation.**
+
+- **What this approves.** The critic's gate on the plan as a whole: M1 is answered and folded, and M2 and M3 are fit to implement.
+  It is one of the conditions and not the start. Implementation starts when the architect's delta pass and QA Phase 1's re-key
+  have read revision 5 (neither has yet) and steering has released AN-7's stop, which it holds until its refutation re-run of
+  AN-9's edit, undo and redo timings (rulings block 09:11Z). If that re-run moves a criterion, the revision that folds it comes
+  back here.
+- **Boundary.** Delta-bounded: a revision pass inside the cycle, all 29 hunks read.
+- **Pricing.** Sized to the ask. M2's production size is unchanged and M1 is smaller by two items. What revision 5 adds to M2
+  each answers a gate's finding or the analysis: the engine-state constraint (F-19), the line-write form (AN-9 (a), the form
+  that meets the ceiling), the fragment rule with its drag handler (the architect's AF-8) and an undo and redo limb on the four
+  measured fence members. One of them changes behaviour by the planner's choice: a drop inside the editor now inserts the text
+  a copy writes. It is marked agent-authored in § Objective, and steering reads it from the changelog's scope line.
+- **F-19 landed as asked.** The window is re-derived at the mounts, the settle and everything on it are retired, and AC-2.19
+  now binds the one other state the mounts admit. That state was checked here as reachable: the mounts' second condition,
+  `markdown`, is the parsers module's load and does not depend on the engine's state.
+- **OQ-9 is resolved by measurement, not by relaxing anything.** On the folded write form the four fence members read 0.38 to
+  0.57 times `48eb60a` for edits and 0.92 to 1.01 for undo and redo, and the ceiling stands for every member.
+- **Ladder.** Pass 2 of cycle 2. The stop authority did not fire: the edit-class property gained no new residue (F-20's limit
+  is now X-16 in the plan).
+- **Open questions.** None is open: OQ-1 to OQ-7 and OQ-9 are resolved and OQ-8 is closed. No selection is owed.
+- **Open finding.** F-22 LOW, for the Planner batch. It does not hold the approval.
+- **Routes to the owner.** Nothing from this pass.
+
+## Cycle 2 pass 1 verdict (on revision 4)
 
 **REQUEST REVISION — cycle 2 pass 1, on revision 4 (the M1 fold).**
 
@@ -99,6 +131,20 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 2 pass 2.** This pass assumes that the correctness captures of the folded write form are as the analysis reports them (AN-9 point 8: the selection equal to `48eb60a`'s on 30 of 30 points, fresh-load lines after the edit, the undo and the redo, 0 operations from a forced `Editor.normalize`), and does not test it: `an9a-forms-rebuild-clean-sel-fold.jsonl` and `an9a-settled-rebuild-clean-sel-fold.jsonl` were not opened. If it is false, AC-2.4's settled limb or AC-2.2 is red on the fence members at the first M2 tip that uses the Design constraints' line write. QA Phase 1 owns it, at its re-key against those captures. Steering's refutation re-run covers the timings only.
+
+Premises run in cycle 2 pass 2. All website reads are at `origin/master` (`48eb60a`).
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat b544dabc 3e03c7ea -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff | 183 added, 97 removed, 29 hunks; all read |
+| The plan file equals `3e03c7ea` | `git diff --quiet 3e03c7ea -- planning/020-slate-editor-rebuild.md` | exit 0 |
+| The mounts render the editor when the engine is rejected | `git show origin/master:src/providers/MarkdownProvider.tsx`, `useValue` | `markdown` is set by `import('~/utils/markdown')`, independent of the engine's state, so only `pending` keeps the editor out |
+| AN-9's folded-form figures | `grep -n "third backtick at the end of line 2" verification/020/analysis/an9/an9a-abba2-summary.txt` | edit 0.39 at 200 and 0.54 at 1,000, undo 0.99, redo 0.96, each `within`, as the plan and the analysis state |
+| A settled-document criterion exists for the line write's "already normal" | `grep -n "Editor.normalize" planning/020-slate-editor-rebuild.md` | AC-2.4: after every member, a forced `Editor.normalize` over the whole document applies no operation |
+| `insertData` tries the fragment first | `awk` of `e.insertData` in `node_modules/slate-dom/dist/index.js` (0.123.0 by its `package.json`) | `if (!e.insertFragmentData(data)) { e.insertTextData(data); }` |
+| The copy helper the drag mirrors | `git show origin/master:src/components/SlateEditor/utils/onCopy.ts \| grep -n flattenNodeText` | `copy(flattenNodeText(parsed), …)` |
+
 **Cycle 2 pass 1.** This pass assumes that the prototype's undo results are as the analysis reports them (AN-1 points 1 to 4: 28 cells, 0 pass operations after an undo or redo, 84 of 84 selections equal to `48eb60a`'s), and does not test it: `verification/020/analysis/prototype/an1.jsonl` was not opened. If it is false, AC-2.24 or AC-2.2's undo members are red at the first M2 tip that meets the Design constraints. QA Phase 1 owns it, at its re-key of AC-2.24 against that capture.
 
 Premises run in cycle 2 pass 1. All website reads are at `origin/master` (`48eb60a`).
@@ -144,6 +190,8 @@ Premises run in this pass, each with its command and figure. All website reads a
 
 ## Unresolved Open Questions
 
+**At revision 5: none.** OQ-8 is marked closed (never put to him, under F-19) and OQ-9 resolved (AN-9 point 8). The paragraphs below are the record of earlier revisions.
+
 **At revision 4.** Two open questions are not marked resolved or closed, both for him: OQ-8 (when lines settle after the engine loads, and the first undo after it) and OQ-9 (AN-7's fired stop on the four fence members over emoji lines). The plan states it is not approved for implementation while they are open, and this pass requests a revision, so the selection is not put. F-19 bears on whether OQ-8 is a question at all. OQ-3 to OQ-7 are resolved by the analysis. What follows is cycle 1's record.
 
 The plan has five open questions not marked resolved or closed: OQ-3 (the colouring's run, AN-4), OQ-4 (undo, AN-1), OQ-5 (the
@@ -159,27 +207,18 @@ Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, whic
 
 ### Cycle 2
 
-**F-19 HIGH cycle 2 pass 1 — No production mount renders the editor while the engine is loading, and the plan builds an owner question and a criterion on that window.**
-- **State**: OPEN
-- **Location**: OQ-8; AC-2.19; M2 Design constraints, "Engine-ready"; the "Engine not ready" table; M2 "The edit class", the engine-ready member; AC-2.2's second `48eb60a` defect; § Objective, the OQ-8 bullet and "redo after typing an emoji while the engine loads"; AC-2.24 over that member; M1 AN-9 (b) and (c); Testing Strategy, Walks, 019's B-1. Website `48eb60a` `src/components/DiscordContentEditor/Desktop.tsx` and `Mobile.tsx`, the conditional around `<SlateEditor`; `src/utils/markdown/engine.ts` `startEngine`.
-- **Description**: AC-2.19 defines the window as "from a page's first render until the engine's wasm resolves, for every editor mounted in it, on every mount", and the table opens "While the engine's wasm loads, a user can type, paste and save." At `48eb60a` the editor has two production mount sites, and each renders its editor branch as `null` while `engine === 'pending'` (§ Assumption Not Checked, four rows). Desktop shows the preview button until the field is focused and the engine has settled; Mobile's sheet holds no editor until then. The engine's state settles once and has no reset, and the editor reads its text once at mount. So an editor is never mounted pending and never sees the engine become ready. AN-6 point 1 and AN-1 point 5 reached the window by mounting `SlateEditor` directly in a test, which production does not do. The analysis's "Per mount" paragraph read where the engine starts and did not read the mounts' condition. Both mount files are outside the scope and AC-2.17 holds them unchanged, so the gate stands for this chain. The state the mounts do admit beside `resolved` is `rejected`: the editor mounts, the engine never parses, and nothing later changes.
-- **Impact**: OQ-8 would ask him to choose between user-visible undo behaviours that 0 users can reach through the 2 of 2 mounts. AN-9 (b) and (c) are commissioned to inform that choice. "Redo corrupts the text" is listed as a released defect the plan fixes, and no user can produce it. The settle effect, its history rule and the table's deferrals are M2 work and test surface for an unreachable state.
-- **Recommendation**: Re-derive AC-2.19's window at the mounts, cited by path and symbol. Then, for each item in Location, say what is left: which of them the gate makes unreachable and so retires, and what the plan requires in the `rejected` state, which is reachable. Whether the editor should stay correct if it were ever mounted pending is not designed here; if the plan keeps any of it, it says why and for whom, and it is not a question for him. OQ-8 is put to him only if something of it survives the re-derivation. AN-9 (b) and (c) are withdrawn or re-aimed before the analyst spends them.
-- **Withdrawn with it**: this critique's F-5 (cycle 1 pass 1) said the window "opens on every cold load of the edit page and lasts as long as the wasm fetch". That was read from `index.tsx`'s use of the engine state and not checked at the mounts. The error was this critic's, and the table F-5 asked for is part of what F-19 now questions.
+Resolved in revision 5, each verified in the delta at `3e03c7ea`. The arguments are in this document at `1d6c5802`.
 
-**F-20 LOW cycle 2 pass 1 — The caret table's undo row has a captured value for seven members only.**
-- **State**: OPEN. No revision is requested on it (stop authority; the edit-class property under "### LOW" below). Landing: the revision that folds F-19.
-- **Location**: AC-2.6, the row "undo and redo"; M2 "The edit class" ("undo and redo of each member above").
-- **Description**: The row's expected value is "the selection `48eb60a`'s history restores on the same sequence". A test at the tip cannot run `48eb60a`, so the value is a literal taken from a base run, and the record holds one for AN-1's seven members at 28 cells. For the undo of every other member no value is captured. For the merge-undo member the base is the defect the plan fixes, so its selection is not a model.
-- **Stated limit**: the row binds AN-1's seven members; the caret after the undo or redo of any other member is outside the limb. QA Phase 1 meets this at its re-key and keys the seven. A user who finds the caret misplaced after an undo of another member reports it against AC-2.6.
-- **Recommendation**: The row names its domain (the seven, with the capture's path), or the plan names the step that captures the rest.
+F-19 HIGH cycle 2 pass 1 RESOLVED — M2 Design constraints, "Engine state", cites the two mounts and `startEngine`; the engine-rejected table and AC-2.19 bind the rejected state; OQ-8 is closed, AN-9 (b) and (c) withdrawn, the engine-ready member, its settle and the second "released defect" removed; the pending window is X-15. The withdrawal of this critique's F-5 premise stands (this critic's error).
+F-20 LOW cycle 2 pass 1 RESOLVED — AC-2.6's undo row names its captured domain by path (AN-1's 28 cells, AN-9's 30 points), with the merge-undo member written by hand; the rest is X-16.
+F-21 LOW cycle 2 pass 1 RESOLVED — OQ-7, X-7 and AC-2.16 mark the leftover conclusion an inference; AC-2.9's select-all cell marks the paste step the plan's expectation.
 
-**F-21 LOW cycle 2 pass 1 — Two sentences state more than their source does.**
-- **State**: OPEN. Landing: the revision that folds F-19.
-- **Location**: X-7 and OQ-7 ("the leftover is not in the content the editor writes"); AC-2.9, the select-all cells ("each as Discord's box does it").
-- **Description**: (1) AN-6 point 5 ran 276 texts and marks the conclusion an inference: the stored message the handoff names was not read, and the local-build reproduction was not done. The plan states it as found. (2) Rulings block 03:55Z says that after select-all then Delete in Discord's box, "the paste after it" is "unmeasured". The cell's first two steps are observed; the paste that follows is the plan's expectation.
-- **Impact**: A later reader takes an inference and an expectation as observations. X-7's handoff stays open, so nothing is lost.
-- **Recommendation**: Each sentence carries its source's label.
+**F-22 LOW cycle 2 pass 2 — Quote lines holding emoji take the write form AN-9 measured missing the ceiling, and no criterion or exclusion names them.**
+- **State**: OPEN. For the Planner batch; it does not hold the approval. Landing: the plan's next revision that moves code or a criterion.
+- **Location**: M2 Design constraints, "The passes' line write" ("Excepted, and written by `set_node` or range transforms … `blockQuote` lines. AN-9 did not fold quote lines or measure them folded"); AC-2.11's text class; § Exclusions.
+- **Description**: AN-9 point 4 read the range-transform form at 3.4 to 6.4 times `48eb60a` on a fence over `a🙂` lines. The constraint leaves `blockQuote` lines on that form. AC-2.11's ceiling is read on plain, `a🙂` and empty lines, so a fence opened or closed over quote lines that hold emoji is bound by no timed limb, and the plan carries the gap as a clause of a design constraint with no Exclusions row.
+- **Impact**: An edit of that kind can cost several times the released editor's with every criterion green. The input is uncommon: a long run of quoted lines with emoji under a code fence.
+- **Recommendation**: An Exclusions row with its reason and carrier, or the text class that would bind it. Which of the two is the planner's.
 
 ### Resolved in revision 2
 
@@ -242,7 +281,7 @@ F-18 LOW cycle 1 pass 2 RESOLVED — AC-2.20 names the code reviewer's read as t
    because its element turns Smart Punctuation off and ours does not, the difference is in the element's attribute and not in
    what the editor does with the character. The fold should say which of the two AC-2.15 then binds.
 
-4. **For the planner, with OQ-9; not a finding.** The value statement says an edit that changes other lines "is held to no slower than 019's released editor plus a quarter". If he accepts a measured figure above that for the four fence members, that sentence changes, and a changed value statement is put to him as its own text.
+4. **Moot at revision 5** (the ceiling is met with nothing relaxed, so the value statement's sentence stands). As put at cycle 2 pass 1: The value statement says an edit that changes other lines "is held to no slower than 019's released editor plus a quarter". If he accepts a measured figure above that for the four fence members, that sentence changes, and a changed value statement is put to him as its own text.
 
 ## Scope Assessment
 
