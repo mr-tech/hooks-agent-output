@@ -40,6 +40,7 @@ Lane: full
 | 2026-11-26T13:32 | R-15 | planner-hooks-020 | Registered the critique on revision 6: REQUEST REVISION, cycle 3 pass 1 (the plan's table called it cycle 2 pass 3); F-23 MEDIUM and F-24 LOW (`critiques/020-slate-editor-rebuild-critique.md`, record `bff5892b`). Folded at revision 7. |
 | 2026-11-26T13:32 | 7 | planner-hooks-020 | Folds the three gates' verdicts on revision 6: the critique (F-23, F-24; R-15, record `bff5892b`), the architect's delta (APPROVED; R-13, record `cd1e6ce8`) and QA Phase 1's re-key (QAF-17, QAF-18; R-14, record `a16c67c0`, with its QAF-17 reconcile note, record `47f29fc`). The arguments live in those documents. Scope delta: the drag wrapper writes only where slate-dom's original wrote; the drag half is driven by a dispatched `dragstart`; the drop's deletion is named as the drive and the move goes to B-13's walk; the edit class gains a caret copy and cut member; AC-2.11 gains an operations-per-changed-line limb on the plain and empty fills; X-17 states steering's readings. Size against the ask: M2's production size unchanged (one condition in the wrapper); two more test members. |
 | 2026-11-26T13:33 | R-16 | planner-hooks-020 | Registered the architect's delta pass on revision 7: APPROVED, no new finding; AF-9 carries a reconcile note crediting F-23 (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 7, record `5a14272d`). |
+| 2026-11-26T13:34 | R-17 | planner-hooks-020 | Registered steering's decision on the drag and drop limb and AC-2.11 (`steering/020-rulings.md` block 13:33Z, record `744faef`) as a constraint under Decisions Register, "Constraints that narrow what may be reconsidered". |
 
 ## Reading Order
 
@@ -154,6 +155,14 @@ Constraints that narrow what may be reconsidered:
   rebuilt; the preview, the engine, the adapter and the oracle are untouched (sizing OQ-4). Voided by his veto, or by a finding that
   the rebuild cannot meet a criterion without editing an out-of-scope file, which is a re-scope through steering. Reading the
   out-of-scope files is in scope at every milestone; only editing them is barred.
+- **The drag and drop limb and AC-2.11, three revisions running** (rulings block 13:33Z, record `744faef`; steering's decision under
+  `steering.md` § Standing check, "A criterion limb revised in three consecutive revisions is decided by this thread before the next
+  fold"; agent-authored, `steering-020`). Dated 2026-11-26. For the fold of the gates' verdicts on revision 7, a finding below HIGH on
+  Design constraints, Fragments (the drag write), the edit class's drop member or AC-2.11 is recorded in the plan as a stated limit and
+  carried to code review and QA Phase 2. It takes no revision and no further gate round. A HIGH finding takes a revision as usual.
+  Reason: those limbs were revised at revisions 5, 6 and 7, and each fold opened a new sub-HIGH item on them. Reading the limbs stays
+  in scope for every gate; only a revision round on a sub-HIGH finding is barred. Voided by his veto, or by a HIGH finding on the
+  limb. It expires once that fold is written.
 
 ## Objective
 
