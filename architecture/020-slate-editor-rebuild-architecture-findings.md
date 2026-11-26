@@ -3,35 +3,34 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Delta pass on plan 020 revision 5 (record 3e03c7ea): APPROVED_WITH_CHANGES on AF-9 MEDIUM (the drag write's form) and AF-10 MEDIUM (the line write's scope on emoji-free lines). AF-1 to AF-8 resolved. Open for revision 6's delta and this chain's closing pass (A-11)."
+Status-Detail: "Delta pass on plan 020 revision 6 (record 517ac1f1): APPROVED, no new finding; AF-1 to AF-10 resolved. Open for any further delta and this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
 
 ## Resumption State
 
-Written 2026-11-26T10:12, after the delta pass on revision 5 (record `3e03c7ea`).
+Written 2026-11-26T13:26, after the delta pass on revision 6 (record `517ac1f1`).
 
-- **Done.** Conformance pass on revision 1 (AF-1 to AF-6); delta passes on revisions 2 (AF-7, which corrects AF-1 (b)), 3 (APPROVED),
-  4 (AF-8) and 5 (AF-8 resolved; AF-9 and AF-10 MEDIUM). Record updates landed: `system-architecture.md` (019 limbs, the Problem
-  Area "Editor exceptions in production leave no signal") and `website.md` A-12 (rows 23, 24).
-- **Next.** The delta pass on revision 6, when the planner's message names it: `git diff 3e03c7ea <rev6> --
-  planning/020-slate-editor-rebuild.md`. Check that AF-9 names the `setFragmentData` wrapper and adds the mounted drag-write member,
-  and that AF-10 takes the narrower form or cites a reading over 4,097 empty and 2,048 `a` lines. The reading is not mine: the planner
-  registered AF-9 and AF-10 as R-11 (record `d19763ec`), and steering's refutation run (block 10:14Z) times the folded form on the
-  empty fill to 4,097 and the plain fill to 2,048. Check that the reading revision 6 cites covers redo as well as the edit.
-- **Later.** This chain's closing pass, no later than devops Stage 1: restate or retire A-11 from the implemented tree, then close
-  this document. Plan M3 "Record updates" carries it.
-- **Open elsewhere.** `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4) and its entries
-  from 2026-11-18 to 2026-11-23 (its changelog row 2026-11-26T02:42).
-- **Trees.** Website `master` `48eb60a`, untouched by this session. agent-output HEAD `3e03c7ea` at writing, with nothing of mine
-  uncommitted. Captures kept: `verification/020/architect-conformance/` (committed). Scratchpad: nothing kept.
+- **Done.** Conformance pass on revision 1 and delta passes on revisions 2 to 6. AF-1 to AF-10 are resolved, and revision 6 is
+  APPROVED. Record updates landed: `system-architecture.md` (019 limbs; the Problem Areas "Editor exceptions in production leave no
+  signal" and "Editor undo and redo replay grows faster than the document") and `website.md` A-12 (rows 23, 24).
+- **Next.** Any further delta the planner names, read from `517ac1f1`. A Planner batch fold after implementation approval gets the
+  closing-pass read described in the definition.
+- **Later.** This chain's closing pass, no later than devops Stage 1. Restate or retire A-11 from the implemented tree: the whole-line
+  replacement, the `getDirtyPaths` suppression, and the `insertFragmentData` and `setFragmentData` overrides. Then close this
+  document. Plan M3 "Record updates" carries it.
+- **Open elsewhere.** `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4), and its entries from
+  2026-11-18 to 2026-11-23.
+- **Trees.** Website `master` `48eb60a`, untouched by this session. Nothing of mine is uncommitted at writing. Scratchpad: two
+  diffs, not kept.
 - **Questions out.** None.
 
 ## Changelog
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T13:26 | architect-hooks-020 | Delta pass on plan 020 revision 6 (record `517ac1f1`); § Delta pass, revision 6. APPROVED; AF-9 and AF-10 resolved; no new finding. `system-architecture.md` gains the Problem Area "Editor undo and redo replay grows faster than the document" | From `planner-hooks-020`'s message. Read as `git diff 3e03c7ea 517ac1f1` on the plan, with steering's refutation report (record `363c4197`) and its `own/summary.txt`. Nothing was run. |
 | 2026-11-26T10:12 | architect-hooks-020 | Delta pass on plan 020 revision 5 (record `3e03c7ea`); § Delta pass, revision 5. APPROVED_WITH_CHANGES on AF-9 MEDIUM (where the drag's `text/plain` write sits) and AF-10 MEDIUM (the line write's scope on emoji-free lines, untimed at the stated extreme). AF-8 resolved | From `planner-hooks-020`'s message. Read as `git diff b544dabc 3e03c7ea` on the plan, with `slate-react` and `slate-dom` 0.123.0, website `48eb60a` and the prototype's `passes.ts.txt` read. Nothing was run. Timing was deferred so it would not load steering's refutation run (block 10:11Z). |
 | 2026-11-26T06:17 | architect-hooks-020 | Delta pass on plan 020 revision 4, the M1 fold (record `b544dabc`); § Delta pass, revision 4. APPROVED_WITH_CHANGES on AF-8 MEDIUM. `website.md` A-12 gains `discord-visualizer__emoji` | From `planner-hooks-020`'s message. Read as `git diff 13acaa44 b544dab` on the plan, with `slate-dom` and `slate-react` 0.123.0 and website `48eb60a` `visualizer.scss` read. Nothing was run. |
 | 2026-11-26T03:14 | architect-hooks-020 | Delta pass on plan 020 revision 3 (record `13acaa44`); § Delta pass, revision 3. APPROVED; AF-7 resolved; no new finding | From `planner-hooks-020`'s message. Read as `git diff 1bbb25cd 13acaa4` on the plan. Nothing was run. |
@@ -390,6 +389,34 @@ overrides, `insertFragmentData` and AF-9's `setFragmentData`, join its list of w
 
 **Verdict on revision 5:** APPROVED_WITH_CHANGES on AF-9 and AF-10. AF-8 is resolved, and everything else in the delta conforms.
 Neither finding needs him: AF-9 names a form, and AF-10 is a form choice or a measurement.
+
+## Delta pass, revision 6 (record `517ac1f1`)
+
+Read as `git diff 3e03c7ea 517ac1f1 -- planning/020-slate-editor-rebuild.md`, with steering's refutation report
+(`verification/020/steering/an7-stop-refutation.md`, record `363c4197`) and its `own/summary.txt` read. Nothing was run.
+
+- AF-9 RESOLVED. Design constraints, Fragments names the wrapper on `editor.setFragmentData` (call the original, then
+  `flattenNodeText(editor.getFragment())` to `text/plain`) and forbids an `onDragStart` prop, with the mechanism stated. The drag
+  half calls `ReactEditor.setFragmentData(…, 'drag')` on the mounted editor in the `dom` project, which reaches the wrapper through
+  `DOMEditor.setFragmentData`. Under the prop form no wrapper exists, so the emoji is lost and the case turns red, as the plan states.
+  The case does not dispatch `dragstart`, so the handled-prop variant (a move becoming a copy) is guarded by the constraint and by
+  code review, not by the case. That is enough, because the constraint forbids the prop outright.
+- AF-10 RESOLVED by (b). The report times the stated form ABBA against `48eb60a`, for edit, undo and redo, on plain `a` to 2,048 and
+  empty to 4,097. The worst ratios are 0.63 / 1.04 / 1.04 on plain and 0.70 / 1.01 / 1.01 on empty. No cell is over 1.25, and no
+  line differs from a fresh load in its 28 rows. That meets the redo condition I set (message to the planner after R-11). The limits
+  listed beside the figures (5 × 5 samples on those fills, fresh-load check on the first sample, no React render, the keystroke
+  texts and quote members not re-timed) are stated, and QA Phase 2's AC-2.10 and AC-2.11 carry them.
+- X-18 (F-22) is an Exclusions row with its reason and carrier, and adds no form. Quote lines stay on the range-transform write,
+  which keeps the marker's write in one place. It conforms.
+- **A "could be better" observation, lodged as a Problem Area.** The report's base column reads about 9.2 s for one undo, and as long
+  again for its redo, of a fence on line 2 over 4,097 empty lines at `48eb60a`. It reads 2.2 s over 2,048 `a` lines. The rebuild
+  matches `48eb60a` there and does not improve it, which meets this plan's yardstick, so it is no finding against the plan. But the
+  page freezes for that time. It is now `system-architecture.md` Problem Area "Editor undo and redo replay grows faster than the
+  document", with the two fix shapes this document already holds (a snapshot history, AF-1 and AF-7; code state derived, AF-4), both
+  unmeasured.
+
+**Verdict on revision 6:** APPROVED. No new finding. AF-1 to AF-10 are resolved. This document stays open for any further delta and
+for this chain's closing pass (A-11).
 
 ## Verdict
 
