@@ -549,3 +549,14 @@ again in the handoff.
 - Routed assumption: B-7's scripts, to UAT.
 - Phase 2 starts at the code review's committed verdict. It runs `pnpm test:discord` (the formatting region), `MOUNTED_GENERATOR_COUNT=1000`,
   and the effort-final mutation sweep over M2's production diff.
+
+## Resumption State
+
+Written 2026-11-26T06:43 at steering's /checkpoint (steering-020), at a seam.
+
+- **Done.** Phase 1 on plan revisions 1 to 4, each committed: `e49f2bf1` (revision 1, with captures under `verification/020/qa/phase1/`), `38a0b453` (revision 2), `cee99732` (revision 3), `2a7cdcca` (revision 4, the M1 fold). Findings QAF-1 to QAF-14. QAF-1 to QAF-13 are folded. QAF-14 is parked in the plan's Planner batch (R-8, record `f25e4a52`) and folds at revision 5. Register B-1 to B-13 (B-9 withdrawn). Side-effect register SE-1 to SE-6. Named mutants NM-1 to NM-21.
+- **Next.** Re-key Phase 1 on plan revision 5, when the planner messages it. Read the plan as `git diff <revision 4 commit b544dab>..<revision 5>` (lifecycle: after the first pass, read the diff). Expected content (planner's message, 2026-11-26): QAF-14's fold; architect AF-8 (Slate's fragment insert on drop, and on a paste carrying a slate fragment), which needs a new drop member in the strategy and probably a register row beside B-13; the critic's cycle 2 verdict; AN-9; his answers to OQ-8 (the settle after engine-ready, and its first undo; this keys AC-2.19's settle limb and B-11) and OQ-9 (AC-2.11's ceiling for the four fence members over `a🙂` lines).
+- **Approach per item.** A section "Phase 1 re-key on revision 5" inserted before "## Implementation Review" via `record-edit.js`, plus register reconcile lines in the rows' own cells. Mint QAF from the row-form maximum (`^QAF-n <SEV> Phase`, now QAF-14) and B rows from `^| B-n |` (now B-13). Then commit with `git commit --only`, run `check-repo.js`, and SendMessage `planner-hooks-020` with the document and SHA.
+- **Trees.** Website `master` at `48eb60a`; the chain branch is not cut. Nothing is uncommitted or mutated by this session. The scratchpad is empty (the 48eb60a export is removed; re-create it with `git archive 48eb60a | tar -x` and `pnpm install --frozen-lockfile --prefer-offline`, then copy `next-env.d.ts` in for the base typecheck).
+- **Evidence.** All recorded. Browser closed, profile lock "no holder", caches emptied.
+- **Questions out.** None to the owner. The planner has the findings.
