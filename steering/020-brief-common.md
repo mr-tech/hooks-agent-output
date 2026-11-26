@@ -2,8 +2,9 @@
 
 From `steering-hooks-new`, written 2026-11-26T02:2xZ at the determination. Every brief of this chain names this file second, after its
 `Duties negated:` line, and adds only what is its stage's own. Written as `steering/slate-editor-rebuild-brief-common.md`; renamed
-`steering/<ID>-brief-common.md` once the planner mints the ID. Rulings for this chain: `steering/slate-editor-rebuild-rulings.md`
-(renamed with it). The tmux category stays `slate-editor-rebuild` for the whole chain.
+`steering/020-brief-common.md` once the planner minted ID 020 (agent-output `a99c8e01`). Rulings for this chain:
+`steering/020-rulings.md` (first written as `slate-editor-rebuild-rulings.md`). The tmux category stays `slate-editor-rebuild` for the
+whole chain. Session aliases: `steering-hooks-new` → `steering-020`; `planner-hooks-new` → `planner-hooks-020`.
 
 ## His word, the determination, the stage set
 

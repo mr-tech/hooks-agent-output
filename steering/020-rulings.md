@@ -1,6 +1,8 @@
-# Rulings — the editor rebuild (Slate layer on Discord's model)
+# Rulings — plan 020, the editor rebuild (Slate layer on Discord's model)
 
-Steering thread: `steering-hooks-new` (renames to `steering-<chain id>` at minting). Coordinator: `steering-coordinator`.
+Steering thread: `steering-020` (alias chain: `steering-hooks-new` → `steering-020` at minting). Coordinator: `steering-coordinator`.
+File first written as `steering/slate-editor-rebuild-rulings.md`; renamed at minting of ID 020 (agent-output `a99c8e01`).
+Planner: `planner-hooks-new` → `planner-hooks-020`.
 Carrier until the plan: `planning/slate-editor-rebuild-sizing-2026-11-25.md`. Prior rulings: `steering/fixer-queue-2026-11-21-rulings.md`
 blocks 2026-11-25T15:25Z, 15:28Z, 15:36Z, 15:38Z, 18:09Z (read by this thread 2026-11-26T02:11Z).
 
