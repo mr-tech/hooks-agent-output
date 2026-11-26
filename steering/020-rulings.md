@@ -432,3 +432,11 @@ figures already measured. **Bound:** this is AC-2.11's last round before code. A
 is recorded as a stated limit carried to QA Phase 2, with no revision 9; a HIGH finding goes to this thread before any fold.
 Owner: no question; no word of his touched; he vetoes from this record. Production size and scope unchanged (test-side).
 **Recipients:** `planner-hooks-020` (writes revision 8 and cues the gates).
+
+## 2026-11-26T13:42Z — revision 8 read: delta not milestone-level
+
+Plan revision 8 (`2db817c6`, `Revision: 8`, Status Active, read this turn; `git show --numstat`: 26 added, 10 removed, the plan alone).
+Its delta: AC-2.11's operations limb gains the `a🙂` fill where NM-26 reddens, with point 9's figures; on the plain and empty fills it
+is red under a mutant QA names. "Size against the ask: M2's production size unchanged; four more test members." As block 13:41Z
+decided; not milestone-level; not put to him. The planner reports the critic (narrow re-read), QA (re-key of the limb) and the
+architect (delta) cued.
