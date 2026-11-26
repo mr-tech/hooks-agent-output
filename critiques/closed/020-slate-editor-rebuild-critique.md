@@ -2,10 +2,10 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Open
-Status-Detail: "Cycle 1 pass 2 on plan revision 2: APPROVED for M1, the analysis, to start. It is not an approval of implementation: OQ-3 to OQ-7 ride M1, and the pass on the revision that folds M1 gives that verdict. F-1 to F-15 are resolved. F-16 to F-18 (LOW) are open and land in the plan's next revision."
-Artifact-Revision: 2 — the delta from revision 1, read as git diff 37b92171..1bbb25cd
-Reviewed-At: "1bbb25cd — repos=agent-output; website read at 48eb60a (origin/master)"
+Status: Resolved
+Status-Detail: "Cycle 1 closed at pass 3 on plan revision 3: APPROVED for M1, the analysis, to start. It is not an approval of implementation: OQ-3 to OQ-7 ride M1, and the revision that folds M1 opens cycle 2, whose pass gives that verdict (the plan's Owed re-verdicts table carries it). F-1 to F-18 are all resolved."
+Artifact-Revision: 3 — the delta from revision 2, read as git diff 1bbb25cd..13acaa44
+Reviewed-At: "13acaa44 — repos=agent-output; website read at 48eb60a (origin/master)"
 Verdict: APPROVED
 ---
 
@@ -28,10 +28,17 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-26T02:55 | steering-020 (brief `steering/020-brief-critic.md`) | cycle 1 pass 1: plan revision 1, whole-document read | First pass of the cycle, so the whole plan was read at `37b92171`. New findings: F-1 to F-15 (1 HIGH, 9 MEDIUM, 5 LOW), all OPEN. Verdict REQUEST REVISION. M2's size as one milestone is approved. F-1 carries an owner-needing item, sent to steering. Five open questions (OQ-3 to OQ-7) are listed; each rides an M1 step. At the seam, F-4 and F-6 were marked as duplicates of QA Phase 1's QAF-1, QAF-2 and QAF-4. |
 | 2026-11-26T03:04 | steering-020 (message after the clear) | resume, no pass | Resumed after a `/clear` from this document's Resumption State at `9725fccd`. The cache-warm wake is armed again. Re-read: the session-start reads, this document, the plan's Decisions Register and the rulings file whole. Rulings block 03:02Z read: F-1's owner item is disposed by steering (D-7 holds and is not re-put; AN-8 takes the keyboard route's readable limbs), so Question 1 no longer waits on him; F-1's plan-text limbs stay OPEN until revision 2 is read. No claim in this document was re-verified. The plan's working tree shows revision 2 in progress and uncommitted (`git diff --numstat`: 94 added, 70 removed); only its Decisions Register was read, and nothing is judged from it. Record check: PASS, 256 baselined. |
 | 2026-11-26T03:10 | planner-hooks-020 (message naming `1bbb25c`) | cycle 1 pass 2: plan revision 2, delta-bounded | Artifact: revision 2 folds this critique's F-1 to F-15, the architect's AF-1 to AF-6 and QA Phase 1's QAF-1 to QAF-8. Findings addressed: F-1 to F-15, each verified in the delta and collapsed to its disposition line, RESOLVED. New findings: F-16 to F-18, all LOW. F-16 is a second member of the shape stated above F-2, so the stop authority fired on it and no revision is requested for it. Verdict APPROVED, scoped to M1's start. Question 2 is answered by the plan. The Resumption State of the checkpoint is discharged and removed. |
+| 2026-11-26T03:15 | planner-hooks-020 (message naming `13acaa4`) | cycle 1 pass 3: plan revision 3, delta-bounded | Artifact: revision 3 folds F-16 to F-18, the architect's AF-7 and QA Phase 1's QAF-9 to QAF-12. Findings addressed: F-16, F-17 and F-18, each verified in the delta, RESOLVED. Question 3 is carried into AN-8. New findings: none. Verdict APPROVED, scoped to M1's start as at pass 2. |
+| 2026-11-26T03:15 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: the implementation verdict and the open-questions selection (Reading Order, "Owed re-verdicts", the M1 fold's row, which names the critic), and this pass's unchecked assumption (QA Phase 1's re-key of AC-2.10). |
 
 ## Verdict
 
-**APPROVED — cycle 1 pass 2, for M1 (the analysis) to start.**
+**APPROVED — cycle 1 pass 3, for M1 (the analysis) to start. The cycle closes here.**
+
+- **Pass 3, on revision 3 (`13acaa44`).** The delta (69 lines added, 28 removed, 16 hunks, all read) lands F-16 to F-18 and raises no finding. It also folds the architect's AF-7 and QA's QAF-9 to QAF-12; those gates verify their own. Pricing: sized to the ask, unchanged from revision 2. The one new criterion, AC-2.23, asserts the class contract revision 2 already stated, at the architect's and QA's finding. The stop authority did not fire again, and the edit-class property stated below holds with its residue now empty: both residue kinds have rows. What follows is pass 2's verdict, which stands except where this paragraph updates it.
+- **Next.** The revision that folds M1 changes criteria, so it opens cycle 2. The implementation verdict and the open-questions selection are owed there.
+
+Pass 2's verdict, on revision 2:
 
 - **What this approves, and what it does not.** Revision 2 is fit for the analyst to work from. It is not an approval of
   implementation. The plan makes M1 required before that, M1's fold changes criteria (the plan's "Owed re-verdicts" table lists
@@ -57,10 +64,12 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
-This pass assumes that the two library mechanisms the new Design constraints rest on behave as the architect's AF-1 read them in
+**Pass 3.** This pass assumes that an editor built with the passes wrapper and without its React render runs no `decorate`, so that AC-2.10's parse count holds the passes' parses alone (the count's window, from QAF-11), and does not test it. If it is false, the positive control's parse count at `48eb60a` differs between a mounted and an unmounted editor on the same keystroke. QA Phase 1 owns it, at its re-key of AC-2.10. Premises run in pass 3: `git diff --numstat 1bbb25cd 13acaa44` on the plan (69 added, 28 removed); `git diff --quiet 13acaa44` on the plan file (exit 0); `git cat-file -e HEAD:verification/019/code-review/m6fix3-2b82972/crprobe.paste-differential.test.tsx.txt` (exit 0); `git show origin/master:…/roundTripInputs.ts | grep -n "^import"` (two imports, both from `src/utils/markdown/__tests__/helpers/`, as the plan says); `grep -n -E "withoutSaving|unsaved"` over the plan (three body lines, each stating the corrected rule, and the changelog row).
+
+**Pass 2.** This pass assumed that the two library mechanisms the new Design constraints rest on behave as the architect's AF-1 read them in
 `slate`, `slate-react` and `slate-history` at the installed versions, and does not test it: that passes run in the wrapper's
 `onChange` before the inner one reach the message in the same flush, and that passes run under `HistoryEditor.withoutSaving`
-after an undo or redo keep the redo stack. Neither was read or run here. If the first is false, AC-2.5's write arrives one
+after an undo or redo keep the redo stack. Neither was read or run here. (At pass 2's seam the second was read as false in the architect's AF-7; revision 3 replaces the constraint.) If the first is false, AC-2.5's write arrives one
 keystroke late on the prototype. If the second is false, AN-1's two AF-1 sequences lose a redo or undo an unrelated edit. The
 architect owns the reading (its delta pass on revision 2 already reports a correction to AF-1 (b), unread here), and the analyst
 closes it by run at M1 AN-1.
@@ -139,42 +148,17 @@ member, so the class is stated once here and not sent back.
 - **Convergence claim, and its domain.** Over the three limbs above and the ten bullets, no further member lacks a value. The
   claim does not cover criteria the M1 fold writes, or a member AN-6 adds to the class.
 
-**F-16 LOW cycle 1 pass 2 — Two member kinds of the edit class are in no row of the caret table.**
-- **State**: OPEN. No revision is requested for it (stop authority). Landing: the revision that next rewrites AC-2.6's table.
-  The fold of M1 does so for the undo row, and the next revision may take it sooner.
-- **Location**: AC-2.6, the table; M2 "The edit class", second bullet ("Backspace and Delete at the same places", which
-  include "before and after an emoji element" and a line's start and end).
-- **Description**: The table's row is "Backspace or Delete of a plain character". Removing an emoji element, and removing a line
-  break at a line's start or end, are neither a plain character nor in another row. The table says "A member kind not in a row
-  is outside the limb, with the reason its row gives", and these two have no row to give one.
-- **Impact**: Two common edits have no caret expectation, and the plan does not say that is intended.
-- **Recommendation**: A row for each, or one line naming them outside the limb with the reason.
+Resolved in revision 3, each verified in the delta at `13acaa44`. The arguments are in this document at `b3e26ae1`.
 
-**F-17 LOW cycle 1 pass 2 — AC-2.17 and the text classes disagree on whether `roundTripInputs.ts` may change.**
-- **State**: OPEN. Landing: the plan's next revision.
-- **Location**: AC-2.17 ("The two helpers P-4 names and `roundTripInputs.ts` … keep their paths and content by blob identity");
-  M2 "The text classes", the in-scope enumerators ("or, if M2 must edit it, the implementer records why and the values those
-  exports return at `48eb60a` and at the tip are compared equal").
-- **Description**: The first is unconditional. The second admits an edit with a value comparison. A gate reading AC-2.17 alone
-  fails a tip the text classes allow.
-- **Impact**: QA and the code reviewer can reach opposite verdicts on one tip.
-- **Recommendation**: One of the two forms, stated in AC-2.17.
-
-**F-18 LOW cycle 1 pass 2 — AC-2.20's "expected to fail" has no instrument.**
-- **State**: OPEN. Landing: the plan's next revision.
-- **Location**: AC-2.20 ("No case … is skipped, todo or expected to fail at the tip: the offline suite's JSON report … shows 0
-  pending and 0 todo cases in those files, and the code reviewer reads that no case exempts inputs from its assertion by a list
-  of known failures").
-- **Description**: The report's pending and todo counts catch a skipped and a todo case. A case declared expected-to-fail runs
-  and is reported as passed, so neither count sees it, and the code reviewer's read as worded is about lists of inputs.
-- **Impact**: The third limb of the negative can be false with the criterion green.
-- **Recommendation**: Name what catches it (the code reviewer's read is enough if it says so), or drop the limb.
+F-16 LOW cycle 1 pass 2 RESOLVED — AC-2.6's table gains a row for a Backspace or Delete that removes an emoji element and one for a removed line break. The residue named above is empty.
+F-17 LOW cycle 1 pass 2 RESOLVED — M2 "The text classes" drops the edit-with-comparison form; `roundTripInputs.ts` is held by blob identity as AC-2.17 says, and an edit is a scope delta through steering.
+F-18 LOW cycle 1 pass 2 RESOLVED — AC-2.20 names the code reviewer's read as the instrument for a case declared expected to fail.
 
 ## Questions
 
 1. **Closed.** F-1's owner item was disposed by steering (rulings block 03:02Z): D-7 holds and is not re-put.
 2. **Answered** by the plan (M2 Mirrors): a pin change still reddens the frozen spans test and `pnpm test:discord`, as intended.
-3. **For the planner, at the M1 fold; not a finding.** In our editor a curly quote that arrives as inserted text is the same
+3. **Carried** into the plan at revision 3 (M1 AN-8, its fourth route), for the M1 fold to settle. As put at pass 2: In our editor a curly quote that arrives as inserted text is the same
    event whether a user typed the code point (AN-8's first route) or an iPhone keyboard substituted it (the fourth). AC-2.15
    can therefore hold only one expected value for both. If AN-8 reads Discord's box as differing between them, for instance
    because its element turns Smart Punctuation off and ours does not, the difference is in the element's attribute and not in
