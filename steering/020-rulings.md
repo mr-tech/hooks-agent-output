@@ -102,3 +102,26 @@ hazard line for devops.
 **Owner items now:** none blocks the planner. The plan states the optional owner step (a Discord account in the native experiment,
 research G-1) as the sizing words it. Walk views: the rebuild re-walks 019's flows from 019's scripts (seed 3); the implementer's
 pre-code flow questions come to him in the normal way.
+
+## 2026-11-26T02:31Z — selection: OQ-1 wording confirmed; OQ-2 answered in his own words, "do what Discord does"
+
+Ledger: hooks `steering/selection-ledger/2026-11-26.md`, block "2026-11-26T02:31Z — steering-hooks-new". Put 02:3xZ, answered 02:31Z,
+by this thread, on plan 020 revision 0 (`b0490668`) § Assumptions and open questions; option wording this thread's.
+- Q1 (OQ-1, D-2's text, quoted from the plan) — options *Agent: confirm the wording* (it becomes the plan's decision row; the emoji
+  check stays as written; the critic starts once the quote question is answered) / *Agent: re-plan the emoji rule* (another way of
+  deciding emoji; re-planned before the critic reads). **Chosen: "Agent: confirm the wording"** (by selection).
+- Q2 (OQ-2, curly quotes) — options *Agent: typed and pasted only* (typing and pasting straighten as today; opening a saved message
+  never changes it; a loaded curly quote is no longer straightened on edit) / *Agent: everywhere, load included* (a message saved with
+  curly quotes changes the first time it is opened and saved) / *Agent: nowhere, keep every character* (the research names no
+  straightening in Discord's editor; untested). **His words, typed in place of an option: "In all cases, do what Discord does, if able."**
+Premises read this turn: P-6's behaviour, run on the real mounted `SlateEditor` at website `48eb60a` by a `general-purpose-sonnet`
+refutation helper (`verification/020/steering/smart-quote-refutation.md`; vitest `--project dom`, exit 0, 7 passed): NOT REFUTED — a
+load keeps curly quotes, an edit straightens the edited line, typed and pasted quotes straighten at once. Its caveat: `rebuildLines`
+also straightens non-selection lines when a structural rebuild runs, so "until that line is edited" is not the only trigger
+(read from code, not run). The helper symlinked the export's `node_modules` to the shared tree's (offline install failed on
+`@prisma/client` 4.14.1); vitest may have written its cache under `website/node_modules/.vite`. Unread and left out of the option
+text: what Discord's box does with curly quotes (the research names nothing).
+Reading (this thread's): OQ-2's answer is Discord's behaviour, read where it can be read; "In all cases" is his standard for this
+chain's behaviour questions ("if able": where Discord's behaviour cannot be read, the plan says so and the question returns to him).
+**Recipients:** `planner-hooks-020` (registers D-2 from Q1, folds Q2 into AC-2.15 in a revision before the critic reads); every later
+brief through `020-brief-common.md`.
