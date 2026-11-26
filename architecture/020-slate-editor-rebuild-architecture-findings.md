@@ -3,19 +3,19 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Delta pass on plan 020 revision 6 (record 517ac1f1): APPROVED, no new finding; AF-1 to AF-10 resolved. Open for any further delta and this chain's closing pass (A-11)."
+Status-Detail: "Delta pass on plan 020 revision 7 (record 058fac70): APPROVED, no new finding; AF-9's form corrected in place (F-23). AF-1 to AF-10 resolved. Open for any further delta and this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
 
 ## Resumption State
 
-Written 2026-11-26T13:26, after the delta pass on revision 6 (record `517ac1f1`).
+Written 2026-11-26T13:33, after the delta pass on revision 7 (record `058fac70`).
 
-- **Done.** Conformance pass on revision 1 and delta passes on revisions 2 to 6. AF-1 to AF-10 are resolved, and revision 6 is
+- **Done.** Conformance pass on revision 1 and delta passes on revisions 2 to 7. AF-1 to AF-10 are resolved, and revision 7 is
   APPROVED. Record updates landed: `system-architecture.md` (019 limbs; the Problem Areas "Editor exceptions in production leave no
   signal" and "Editor undo and redo replay grows faster than the document") and `website.md` A-12 (rows 23, 24).
-- **Next.** Any further delta the planner names, read from `517ac1f1`. A Planner batch fold after implementation approval gets the
+- **Next.** Any further delta the planner names, read from `058fac70`. A Planner batch fold after implementation approval gets the
   closing-pass read described in the definition.
 - **Later.** This chain's closing pass, no later than devops Stage 1. Restate or retire A-11 from the implemented tree: the whole-line
   replacement, the `getDirtyPaths` suppression, and the `insertFragmentData` and `setFragmentData` overrides. Then close this
@@ -30,6 +30,7 @@ Written 2026-11-26T13:26, after the delta pass on revision 6 (record `517ac1f1`)
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T13:33 | architect-hooks-020 | Delta pass on plan 020 revision 7 (record `058fac70`); § Delta pass, revision 7. APPROVED, no new finding. AF-9 gets a reconcile note: its form wrote on the original's no-write paths (my error, caught by critique F-23) | From `planner-hooks-020`'s message. Read as `git diff 517ac1f1 058fac70` on the plan, with `slate-dom` 0.123.0 `setFragmentData`'s returns re-read. Nothing was run. |
 | 2026-11-26T13:26 | architect-hooks-020 | Delta pass on plan 020 revision 6 (record `517ac1f1`); § Delta pass, revision 6. APPROVED; AF-9 and AF-10 resolved; no new finding. `system-architecture.md` gains the Problem Area "Editor undo and redo replay grows faster than the document" | From `planner-hooks-020`'s message. Read as `git diff 3e03c7ea 517ac1f1` on the plan, with steering's refutation report (record `363c4197`) and its `own/summary.txt`. Nothing was run. |
 | 2026-11-26T10:12 | architect-hooks-020 | Delta pass on plan 020 revision 5 (record `3e03c7ea`); § Delta pass, revision 5. APPROVED_WITH_CHANGES on AF-9 MEDIUM (where the drag's `text/plain` write sits) and AF-10 MEDIUM (the line write's scope on emoji-free lines, untimed at the stated extreme). AF-8 resolved | From `planner-hooks-020`'s message. Read as `git diff b544dabc 3e03c7ea` on the plan, with `slate-react` and `slate-dom` 0.123.0, website `48eb60a` and the prototype's `passes.ts.txt` read. Nothing was run. Timing was deferred so it would not load steering's refutation run (block 10:11Z). |
 | 2026-11-26T06:17 | architect-hooks-020 | Delta pass on plan 020 revision 4, the M1 fold (record `b544dabc`); § Delta pass, revision 4. APPROVED_WITH_CHANGES on AF-8 MEDIUM. `website.md` A-12 gains `discord-visualizer__emoji` | From `planner-hooks-020`'s message. Read as `git diff 13acaa44 b544dab` on the plan, with `slate-dom` and `slate-react` 0.123.0 and website `48eb60a` `visualizer.scss` read. Nothing was run. |
@@ -364,6 +365,10 @@ AF-9 MEDIUM
   is walked (RK-4), and the mechanism stays as named.
 - **Required change.** The Design constraint names the form (a wrapper on `editor.setFragmentData`, never an `onDragStart` prop),
   and the edit class gains the mounted drag-write member above.
+  - *Reconcile note, 2026-11-26T13:33 (delta pass, revision 7): the form above is incomplete, and the error was mine.* "Call the
+    original, then set `text/plain`" writes on the original's two no-write paths: no selection, and a collapsed selection off a void.
+    So a copy or cut with only a caret would overwrite the clipboard, where `48eb60a` writes nothing. The critic caught it (F-23). The
+    corrected form writes only where the original wrote. Revision 7 states it.
 
 AF-10 MEDIUM
 - **What.** The line write replaces "a line whose code state or emoji set the passes change". The prototype does this for every line
@@ -417,6 +422,31 @@ Read as `git diff 3e03c7ea 517ac1f1 -- planning/020-slate-editor-rebuild.md`, wi
 
 **Verdict on revision 6:** APPROVED. No new finding. AF-1 to AF-10 are resolved. This document stays open for any further delta and
 for this chain's closing pass (A-11).
+
+
+## Delta pass, revision 7 (record `058fac70`)
+
+Read as `git diff 517ac1f1 058fac70 -- planning/020-slate-editor-rebuild.md`. Re-read for this pass: `slate-dom` 0.123.0 `withDOM`
+`e.setFragmentData`, its return statements. Nothing was run.
+
+- **Fragments, the wrapper's no-write paths (F-23).** This conforms, and it corrects my AF-9 form (the reconcile note under AF-9).
+  - The wrapper needs no copy of the original's conditions. The original's two no-write paths end in a bare `return`, and its write
+    path ends in `return data`. So the original's return value tells the wrapper whether to write.
+  - That form tracks slate-dom if its conditions change, where a re-stated condition would drift. The plan's "only where the
+    original wrote" admits it.
+  - It is a note for the implementer and code review, not a finding.
+- **The drag half by a dispatched `dragstart` (QAF-18).** This conforms and is stronger than the direct call I accepted at revision
+  6. It goes through `Editable` `onDragStart`, so the unhandled-prop form turns it red. The handled-prop form and the move itself are
+  on B-13's walk, with NM-28 named there. The drop half's deletion is stated as the drive, not as evidence. That is correct, because
+  `onDrop` deletes only under `state.isDraggingInternally`.
+- **The caret copy and cut member.** It is red against an unconditional wrapper, so it guards F-23's case. It follows.
+- **AC-2.11's operations per changed line.** This is a good addition. It holds the line write to the form steering timed, in the
+  offline suite, through the existing pass-through `editor.apply` spy (`website.md` A-11's pattern). Its count comes from the test's
+  own literal, so it meets axiom E. It is red under NM-26, the separate `set_node` form behind point 7's redo miss. It follows.
+- **X-17 and X-18.** These are reasons and carriers, with no new form. X-17 now states the readings behind the Problem Area this
+  document lodged at revision 6.
+
+**Verdict on revision 7:** APPROVED. No new finding. AF-9's form is corrected in place, and its reconcile note credits F-23.
 
 ## Verdict
 
