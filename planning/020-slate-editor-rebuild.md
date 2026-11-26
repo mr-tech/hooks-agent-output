@@ -47,7 +47,12 @@ Nothing uncommitted in the plan; no scratchpad entry kept; no process running. W
   - Compose OQ-8 and OQ-9 with options, who acts and a recommendation, per lifecycle `references/escalation.md`, and send both to
     steering in one message. The OQ-8 options are AN-1 point 5's table plus the no-settle case.
   - All three gates' verdicts on revision 4 are registered (R-7 to R-9) and parked in the Planner batch. AN-9 (b) and (c) are
-    held at the analyst under F-19; (a) continues. Revision 5 folds the batch with AN-9 (a) and his OQ-9 answer: F-19's
+    held at the analyst under F-19. (a) is answered (analysis § AN-9, record `4e0feb49`): `48eb60a`'s `rebuildLines` form meets
+    the ceiling on 8 of 8 cells. A follow-up is commissioned (message 07:19Z): the selection-line exception (the analysis's
+    gap 8), its timings, and undo/redo timing under that form. OQ-9 is expected to close in the chain on that report.
+  - AF-8, planner's lean (read, not run): (a) alone may drop a dragged emoji, because slate-dom `setFragmentData` writes
+    `text/plain` from the DOM. So a drag would write the text the site's `onCopy` writes (`flattenNodeText`), and the drop
+    member asserts that an emoji survives. Revision 5 folds the batch with AN-9 (a) and his OQ-9 answer: F-19's
     re-derivation (OQ-8 is put to him only if something of it survives), AC-2.11's ceiling for the four fence members over
     `a🙂` lines, AF-8's closure and QAF-14/F-20's expected selections.
 - **Approach notes:**
