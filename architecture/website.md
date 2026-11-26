@@ -423,7 +423,8 @@ field on `CustomElement` in `src/@types/slate.d.ts`, beside `quotePrefix`.
 **Mechanism.**
 - `src/components/SlateEditor/utils/renderElementFactory.tsx` renders a code line as an element with class `codeBlock`, a quote line
   as `blockQuoteContainer` holding a `blockQuoteDivider` span and a `blockquote`, and an emoji as `inline-element inline-void` (plus
-  `inline-element__embed` in an embed).
+  `inline-element__embed` in an embed) holding an image of class `discord-visualizer__emoji`, which
+  `src/app/_styles/visualizer.scss` styles and the whitelist's `discord-visualizer.*` admits.
 - `src/app/_styles/markdown.scss` styles those classes under `.markup`, and styles `.codeLine` exactly as `.codeBlock`. The preview
   shares the stylesheet.
 - `eslint.config.mjs` lists the same names in the tailwind plugin's `whitelist`. `tailwindcss/no-custom-classname` is set to `warn`,
@@ -462,3 +463,4 @@ test green, so the change carries a look at a code line and a quote line beside 
 | 2026-11-24T04:02 | 21 | architect-019 | `A-9` gains "Which expected values are frozen", read at website chain commit `2e36107` (unreleased) in the plan 019 delta pass on revision 13 (CF-21). Fetched-source outputs are frozen JSON, and the pinned-engine helper runs live offline. Agent-designed. No selection of his shaped it. |
 | 2026-11-24T04:06 | 22 | architect-019 | Added `A-11` (agent-designed), read at website chain commit `2e36107` (unreleased) in the plan 019 delta pass on revision 14 (CF-22, CF-23): editor behaviour is added by wrapping editor methods in `withNormalizeNode`, key gestures are in `onKeyDown`, and Enter and paste meet at `split_node`. His D-22 selection is cited as authority for the quote behaviour, not as intent. |
 | 2026-11-26T02:42 | 23 | architect-hooks-020 | Added `A-12` (agent-designed), read at website `48eb60a` in the plan 020 conformance pass (AF-2): the editor's rendered class names are read by `markdown.scss` and by the lint whitelist, outside the editor. No selection of his shaped it. `A-11` is not restated at `48eb60a`; plan 020 replaces its mechanism, and its restatement or retirement is that chain's closing pass. |
+| 2026-11-26T06:17 | 24 | architect-hooks-020 | `A-12` gains the emoji image's class `discord-visualizer__emoji` and its stylesheet, read at website `48eb60a` (plan 020 QAF-13, delta pass on revision 4). Agent-designed. |

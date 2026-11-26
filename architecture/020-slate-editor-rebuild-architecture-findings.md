@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Delta pass on plan 020 revision 3 (record 13acaa44): APPROVED, no new finding; AF-1 to AF-7 resolved. Open for the M1 fold's delta and this chain's closing pass (A-11)."
+Status-Detail: "Delta pass on plan 020 revision 4, the M1 fold (record b544dabc): APPROVED_WITH_CHANGES on AF-8 MEDIUM (the fragment-insert path on drop). AF-1 to AF-7 resolved. Open for the fold of OQ-8 and OQ-9 and this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
@@ -12,6 +12,7 @@ Status-Detail: "Delta pass on plan 020 revision 3 (record 13acaa44): APPROVED, n
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T06:17 | architect-hooks-020 | Delta pass on plan 020 revision 4, the M1 fold (record `b544dabc`); § Delta pass, revision 4. APPROVED_WITH_CHANGES on AF-8 MEDIUM. `website.md` A-12 gains `discord-visualizer__emoji` | From `planner-hooks-020`'s message. Read as `git diff 13acaa44 b544dab` on the plan, with `slate-dom` and `slate-react` 0.123.0 and website `48eb60a` `visualizer.scss` read. Nothing was run. |
 | 2026-11-26T03:14 | architect-hooks-020 | Delta pass on plan 020 revision 3 (record `13acaa44`); § Delta pass, revision 3. APPROVED; AF-7 resolved; no new finding | From `planner-hooks-020`'s message. Read as `git diff 1bbb25cd 13acaa4` on the plan. Nothing was run. |
 | 2026-11-26T03:09 | architect-hooks-020 | Delta pass on plan 020 revision 2 (record `1bbb25cd`); § Delta pass, revision 2. APPROVED_WITH_CHANGES on AF-7 MEDIUM. AF-1 to AF-6 resolved as folded. AF-1 (b)'s remedy gets a reconcile note (my error) | From `planner-hooks-020`'s message. Read as `git diff 37b92171 1bbb25c` on the plan, with `slate-history` and `engine.ts` at `48eb60a` re-read. Nothing was run. |
 | 2026-11-26T02:40 | architect-hooks-020 | Conformance pass on plan 020 revision 1 (record `37b92171`). APPROVED_WITH_CHANGES: AF-1, AF-2, AF-3 MEDIUM; AF-4 design variant; AF-5, AF-6 LOW. The master document's 019 limbs that this chain's brief names are landed (§ Record updates this pass). | Commissioned by `steering/020-brief-architect.md` and the common brief. The plan was read whole at `37b92171` (`git diff --quiet 37b92171 -- planning/020-slate-editor-rebuild.md`: exit 0). Website code read at `48eb60a` through `git show`; Slate, slate-react and slate-history read read-only under `website/node_modules` (0.123.0, 0.123.0, 0.113.1, from each `package.json`). One probe ran in a capped scope (AF-3). Nothing ran in the shared tree. |
@@ -244,6 +245,59 @@ passes above.
 
 **Verdict on revision 3:** APPROVED. No new finding. AF-1 to AF-7 are resolved. This document stays open for the M1 fold's delta and
 this chain's closing pass (A-11).
+
+## Delta pass, revision 4 (record `b544dabc`, the M1 fold)
+
+Read as `git diff 13acaa44 b544dab -- planning/020-slate-editor-rebuild.md`. I read the analysis's figures only as the plan quotes
+them, and did not re-derive them (the receiving gate for them is the critic's cycle 2 and QA's re-key). Re-read for this pass:
+`slate-dom` 0.123.0 `dist/index.js` (`insertData`, `insertFragmentData`, `insertTextData`, `getSlateFragmentAttribute`);
+`slate-react` 0.123.0 `Editable` `onDragStart`; website `48eb60a` `src/app/_styles/visualizer.scss` and `SlateEditor/` for fragment
+handling. Nothing was run.
+
+**What conforms.**
+- `slate-history` kept, with the Undo constraint's property and AC-2.24 asserting it. This follows the current pattern on run
+  evidence (AN-1: 0 pass operations after undo or redo on 28 cells; selection equal on 84 of 84). My snapshot recommendation (AF-1,
+  AF-7) was that the history was the better fit if `slate-history` failed. On AN-1's run it does not, and keeping it leaves undo
+  granularity unchanged for users. I withdraw nothing, and I accept the choice.
+- The carry's strip moves from `editor.apply` to the input path. That is `website.md` A-11's consequence applied to the strip, and
+  AN-1 point 3's merge-undo defect at `48eb60a` is the case for it: `slate-history` inverts `merge_node` to `split_node` through
+  `apply`. It follows, with AF-8's gap.
+- Code state on the fence count with 019's run (AF-4's "follow the current pattern", now on AN-3, AN-4 and AN-7's readings). The
+  Problem Area "Slate block structure is recognised by hand regexes" stays open, as `system-architecture.md` already says, with
+  handoff b8d8f875 its carrier. AF-4's variant does not answer OQ-9: emoji on lines a fence swallows change nodes under either form,
+  as AF-4 said.
+- The curly-quote repair removed; the dropped parse-count and empty-line growth limbs (the empty-line drop rests on AF-3's own
+  reading that Slate's cost per operation grows with the document); the engine-ready settle left to OQ-8. All follow, and OQ-8 and
+  OQ-9 are rightly his.
+- The class contract gains `discord-visualizer__emoji` (QAF-13). `visualizer.scss` styles it at `48eb60a`, and the lint whitelist's
+  `discord-visualizer.*` admits it. `website.md` A-12 is extended to say so this pass.
+
+AF-8 MEDIUM
+- **What.** The Design constraint "The carry" puts the marker's strip on "the two wrappers and the paste path". There is a fourth way
+  line nodes enter: Slate's fragment insert. `slate-dom` `insertData` tries `insertFragmentData` first and falls back to
+  `insertTextData` only when there is no fragment. `insertFragmentData` reads `application/x-slate-fragment`, or a
+  `data-slate-fragment` attribute in `text/html`, and hands the parsed nodes to `insertFragment` whole. `slate-react` `Editable`
+  `onDragStart` writes that fragment for every drag inside the editor (`ReactEditor.setFragmentData(editor, event.dataTransfer,
+  'drag')`), so every internal drag and drop takes the fragment path. A paste from another page's Slate editor that writes the HTML
+  attribute does too. `SlateEditor/` at `48eb60a` does not override `insertFragmentData` (`git grep`: only a commented-out line in
+  `utils/index.tsx` and `onCopy.ts`'s own read). The site's `onCopy` writes `text/plain` only, so the site's own copy and cut carry no
+  fragment; drag does.
+- **What that breaks under the plan.** A dropped fragment brings each dragged line's `quotePrefix`, `carried`, `type`, `lang` and
+  `startCodeBlock` with it. The passes re-derive type and code state, but `carried` arrives from outside `splitCarrying`, which the
+  Design constraint "Session state" forbids, and the strip never sees these nodes. The edit class already names "drag and drop, driven
+  as slate-react's drop handler emits it", so AC-2.1, AC-2.2 and AC-2.9 meet this path at the tip.
+- **Required change.** Close the path one of two ways, and say which:
+  - (a) Turn fragment insertion off: `insertFragmentData` returns `false`, so every paste and drop goes through `insertTextData` and the
+    one paste path. Discord's box does this (research P1-6: "Slate's rich fragment paste is switched off"). A dragged emoji element
+    then arrives as its source text and the passes rebuild it, as on any paste. This is the preferable option: one input path fewer,
+    and it follows Discord.
+  - (b) Add `insertFragment` to the strip's paths, and strip session state from inserted nodes.
+  Either way, the drop member gets a node drive: `editor.insertData` called with a data-transfer stub holding
+  `application/x-slate-fragment` is drivable without `caretRangeFromPoint`. Only the caret row stays walked.
+- Mechanism read, not run.
+
+**Verdict on revision 4:** APPROVED_WITH_CHANGES on AF-8 alone. Everything else in the M1 fold conforms. OQ-8 and OQ-9 are his, and
+the revision that folds his answers comes back to this pass on its delta.
 
 ## Verdict
 
