@@ -186,3 +186,17 @@ delta reads of revision 3: M1 was approved to start on revision 2 (`b3e26ae1`), 
 revision, whose M1 text the brief makes govern. Brief `steering/020-brief-analyst.md`; session `analyst-hooks-020`.
 Disclosed: this block's first write went through a shell heredoc and `record-write-gate-hook` refused it; re-issued with the Edit tool,
 which meets the gate. Block 03:02Z above was appended by a `python3` shell script the gate did not catch; same rule, not met then.
+
+## 2026-11-26T03:53Z — two owner-needing items from the analyst (M1), held for refutation before a prompt
+
+From `analyst-hooks-020` 03:5xZ (analysis `analysis/020-slate-editor-rebuild-analysis.md`, `87e9f3d8`; AN-7 still running):
+(1) the iPhone/iPad keyboard route under D-7's "if able": Discord's box keeps curly quotes on typed, pasted and loaded routes (16 of 16,
+test account), its editable has spellcheck on and `autocorrect="off"`; whether the iPhone keyboard substitutes with autocorrect off is
+read as unreadable here; matching Discord by copying `autocorrect="off"` would also turn off iOS word autocorrection, which D-7's words
+do not cover. (2) Discord's box stores `> > pq` for `> pq`, Ctrl+A, paste `> pq` (message `1575350792657965147`); AC-2.9 says UAT-1's
+form must not save `> > pq`; D-7 covers curly quotes only. Steering's reading, a candidate until checked: UAT-1's form is Ctrl+A,
+Delete, then paste, and the analyst reads Discord's Ctrl+A-then-Delete as leaving a plain line, so Discord may differ from AC-2.9 only on
+the sequence with no Delete; AC-2.9's cell and UAT-1 are agent-authored, not his words.
+Two `general-purpose-sonnet` refutation helpers started 03:5xZ: `verification/020/steering/ios-autocorrect-refutation.md` (Apple and
+WebKit sources on smart quotes with autocorrect off) and `verification/020/steering/quote-paste-refutation.md` (the stored message read
+as the test bot; today's editor driven in an export for both sequences). The prompt to him waits on both.
