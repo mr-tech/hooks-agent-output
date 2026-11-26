@@ -382,3 +382,14 @@ does not hold for the plan's line write on any fill AN-7 or AF-10 names. Nothing
 his, and no word of his is touched. AF-10 closes by its closure (b), citing this report. The keystroke and quote members are
 measured on the implementation under AC-2.10 and AC-2.11 at QA Phase 2. Told `planner-hooks-020` 13:2xZ. The export
 `an7-refutation/ex/` (about 900 MB, never to be committed) is removed with this block.
+
+## 2026-11-26T13:25Z — revision 6 read: delta not milestone-level
+
+Plan revision 6 (`517ac1f1`, `Revision: 6`, Status Active, changelog row 13:25, read this turn). Folds F-22 (R-10), AF-9 and AF-10
+(R-11; AF-10 by closure (b), citing `an7-stop-refutation.md`), QAF-15 and QAF-16 (R-12) and block 13:22Z. Its delta: Fragments names
+the drag write's place (a wrapper on `editor.setFragmentData`); the drop member splits into a mounted drag half and a node drop half;
+X-18 states the quote-line limit; AC-2.11's figures named by member. "Size against the ask: M2's production size unchanged …; one more
+mounted test member." Reading (this thread's; he vetoes from this record): not milestone-level — no milestone added or removed, the plan
+unapproved for implementation, production size unchanged; not put to him. No owner question open (Status-Detail). The planner reports
+the critic (cycle 2 pass 3), the architect's delta and QA Phase 1's re-key cued; implementation starts once all three approve
+revision 6.
