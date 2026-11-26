@@ -4,13 +4,13 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
 Status: Awaiting Implementation
-Status-Detail: "Phase 1 re-keyed on plan 020 revision 3 (record 13acaa4). QAF-1 to QAF-12 are folded. One new LOW finding (QAF-13). The M1 fold re-keys this phase again. Phase 2 starts at the code review's committed verdict."
+Status-Detail: "Phase 1 re-keyed on plan 020 revision 4, the M1 fold (record b544dab). QAF-1 to QAF-13 are folded. One new LOW finding (QAF-14). Still owed: AC-2.11's four fence members over emoji lines (OQ-9) and AC-2.19's settle limb (OQ-8), keyed when his answers are folded. Phase 2 starts at the code review's committed verdict."
 Phase: 1
 ---
 
 # QA Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
 
-**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 3 (record `13acaa4`). Read as diffs from revision 1 (`37b92171`, read in full), through revision 2 (`1bbb25cd`).
+**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 4 (record `b544dab`). Read as diffs from revision 1 (`37b92171`, read in full), through revisions 2 (`1bbb25cd`) and 3 (`13acaa44`). Analysis: `analysis/020-slate-editor-rebuild-analysis.md` (record `a8ab8798`), read where the plan cites it.
 **Brief**: `steering/020-brief-qa.md` and `steering/020-brief-common.md`, both read in full.
 **Captures**: `verification/020/qa/phase1/` (README there).
 
@@ -21,6 +21,7 @@ Phase: 1
 | 2026-11-26T02:40 | steering-020 (brief `steering/020-brief-qa.md`) | Phase 1 on plan revision 1 | Phase 1. Baselines re-taken at website `48eb60a` in an export: offline suite, typecheck, eslint, `pnpm test:discord`. The text classes and the paste population re-derived. Side-effect register, infrastructure, named mutants, blocking-condition register B-1 to B-9. Findings QAF-1 to QAF-8 go to the planner as one batch. Status `Awaiting Implementation`. |
 | 2026-11-26T03:10 | planner-hooks-020 (revision 2, record `1bbb25cd`) | Phase 1 re-key on revision 2's delta | Phase 1 re-key (§ Phase 1 re-key on revision 2). QAF-1 to QAF-8 are folded, each checked in the delta. New findings QAF-9 to QAF-12. NM-17 to NM-20 added. B-8's instrument is moved to the page-error event, shown at 03:08Z. Rows B-10 to B-12 added; B-1 amended. |
 | 2026-11-26T03:15 | planner-hooks-020 (revision 3, record `13acaa4`) | Phase 1 re-key on revision 3's delta | Phase 1 re-key (§ Phase 1 re-key on revision 3). QAF-9 to QAF-12 are folded, each checked in the delta. New finding QAF-13 (LOW). NM-21 added. |
+| 2026-11-26T06:18 | planner-hooks-020 (revision 4, the M1 fold, record `b544dab`) | Phase 1 re-key on revision 4's delta | Phase 1 re-key (§ Phase 1 re-key on revision 4). QAF-13 and NM-21 are folded (class contract; AC-2.24). Axiom B stated for M1's two defects and UAT-1. AN-7's base restore limit is checked against AC-2.11's rows. New finding QAF-14 (LOW). B-2 and B-6 predictions set, B-11 re-specified, B-13 added. |
 
 ## Method, and what this pass ran
 
@@ -316,15 +317,16 @@ deployment record) are authoritative on each row's execution state. This table i
 | ID | Class | Condition | Primary instrument | Subject / fallback | Earliest-decidable condition | Predicted value | Failure mode | Owner | Discharging document | State |
 |---|---|---|---|---|---|---|---|---|---|---|
 | B-1 | observable pre-release | AC-2.9's human form (019's B-9): `> a`, Enter, `b` draws `b` inside the quote; a paste of `> a⏎b` draws `b` outside it; the same with Shift+Enter. Reconciled 2026-11-26T03:10: plus revision 2's limb, a quote line and a code line look as they do at `48eb60a` (the class contract) | Test-account browser on UAT's local build (`uat-local-stack.sh up`) | UAT, signed in to the local build. Fallback: a `browser-walker` run of 019's `run-K*.js` adapted | M2 on the chain branch; local stack up | Inside, outside, inside (Shift+Enter) | A paste carries the marker, or Shift+Enter does not: the user's message renders quoted where they did not quote | uat | UAT document for 020 (not yet written; named by the next UAT brief) | Open |
-| B-2 | observable pre-release | UAT-1's cell: `> pq`, select all, Delete, then paste `> pq`, saves per AC-2.9's OQ-6 cell and never `> > pq` | Same as B-1 | UAT; fallback `browser-walker` | AN-6 has set the cell (OQ-6), and M2 has landed | Per AN-6 (not yet read) | The user's quote doubles on paste | uat | UAT document for 020 | Open; depends on AN-6 |
+| B-2 | observable pre-release | UAT-1's cell: `> pq`, select all, Delete, then paste `> pq`, saves per AC-2.9's OQ-6 cell and never `> > pq` | Same as B-1 | UAT; fallback `browser-walker` | AN-6 has set the cell (OQ-6), and M2 has landed | Per AN-6 (not yet read). Reconciled 2026-11-26T06:18 from revision 4's AC-2.9: select all then Delete leaves one empty plain line and saves empty; the paste of `> pq` then saves `> pq`. Without the Delete, select all then a paste of `> pq` saves `> > pq`, as Discord's box does | The user's quote doubles on paste | uat | UAT document for 020 | Open; depends on AN-6 |
+| B-13 | observable pre-release | AC-2.6's drop row (revision 4), walked only: a drag of selected text within the editor and a drop of text from outside it; the content lands at the drop point, an internal drag's source range is removed, the caret is collapsed after the inserted content, and a `z` typed next lands there | Test-account browser on UAT's local build | UAT; fallback `browser-walker` | M2 landed | As the row states (slate-react 0.123.0 `Editable` `onDrop`, read from code by AN-6 point 2) | A drop duplicates or loses the dragged text, or the next character lands elsewhere | uat | UAT document for 020 | Open |
 | B-3 | observable pre-release | AC-2.10's human form (019's B-10): typing in a 2,000-line embed description shows no visible lag | Test-account browser on the local build, with Performance timing read | UAT; fallback `browser-walker` | M2 landed | No frame over 16 ms per keystroke visible; timing read beside it | Typing stutters on long descriptions | uat | UAT document for 020 | Open |
 | B-4 | observable pre-release | AC-2.11's human form (019's B-11): opening and closing a fence near the top of a 2,000-line description, and making `>>> abc` at its top, give no console error; the next character lands at the caret; a reload of the saved draft shows the keystroke | Test-account browser, console read (control shown firing at 02:38Z on hooks.gg) | UAT; fallback `browser-walker` | M2 landed | 0 console errors; caret and reload as stated | An error freezes the box, or the keystroke is lost on reload | uat | UAT document for 020 | Open |
 | B-5 | observable pre-release | AC-2.13, the picker (019's B-4): a guild emoji picked into a content line, a code line and a quote line keeps every character and inserts the text form | Test-account browser on the local build, **signed in to hooks** through Discord OAuth | UAT. If sign-in cannot be completed, the limit quotes the attempt and handoff 5b19c3e4 item 1 stays the carrier (the plan's own fallback) | M2 landed; local stack; OAuth landing per the browser procedure | Text form inserted, nothing else changed | A picked emoji eats characters around the cursor | uat | UAT document for 020 | Open |
-| B-6 | observable pre-release | AC-2.15's human form: typing `it’s` saves what Discord's box saved in AN-8, read in the JSON view | Test-account browser on the local build, JSON view | UAT; fallback `browser-walker` | AN-8 read; M2 landed | AN-8's literal (not yet read) | The saved quote differs from what Discord stores | uat | UAT document for 020 | Open; depends on AN-8 |
+| B-6 | observable pre-release | AC-2.15's human form: typing `it’s` saves what Discord's box saved in AN-8, read in the JSON view | Test-account browser on the local build, JSON view | UAT; fallback `browser-walker` | AN-8 read; M2 landed | AN-8's literal (not yet read). Reconciled 2026-11-26T06:18 from revision 4's AC-2.15: `it’s` saved unchanged | The saved quote differs from what Discord stores | uat | UAT document for 020 | Open; depends on AN-8 |
 | B-7 | observable pre-release | 019's SL-15 walk list re-walked from 019's scripts (seed 3), plus the Shift+Enter column | 019's scripts: `verification/019/qa/phase1-rev21/walk/run-K1.js`, `run-K1b.js`, `run-K2.js`, `run-K3.js`; `phase1-rev24/walk/run-K4.js`; `verification/019/qa/m6/fr6/walk/run-paste.js`, `run-drag.js`; `verification/019/qa/m6/fix/browser/gt-caret-walk.js`; `verification/019/uat/walk/b1-firefox.js` (all present, `find` at 02:35Z) | UAT, driven by `browser-walker`; fallback: QA's scripted run | M2 landed; the scripts re-pointed at the local build | Each script's recorded expectations at 019's release | A flow 019 shipped regresses in a real browser | uat | UAT document for 020 | Open (assumption, below: scripts not yet run at `48eb60a`) |
 | B-8 | post-deploy-observable | M3's observable: on production hooks.gg, as the test account, compose without saving an embed description of 200 `a🙂` lines whose last line ends in a backtick, and type a backtick at the end of line 1. Read the console and the JSON view | Test-account browser on hooks.gg; `browser_console_messages` level `error` | QA, with the test-account browser. Fallback: a `browser-walker` run of the same steps. Reconciled 2026-11-26T03:10: revision 2 names the instrument as the page-error event; `browser_console_messages` returns uncaught page errors (control at 03:08Z, § Phase 1 re-key) | Vercel serves the release tip (devops's deploy record). The release act changes the code this row reads, so it cannot be read before. It never gates the release act | 0 console errors; the JSON view's description holds the typed backtick. **Predicted the same under `48eb60a`**: 019 released the D-28 fix, and `SlateEditor.inline-code-keystrokes-reach-the-message.test.tsx` passed at the base. So this row is a regression health check, not a fixed-versus-unfixed discriminator. The chain fixes no user-reported defect; its fired handoffs are agent records. | The editor throws on a backtick in a long description in production | qa | `handoff/<name>.md`, created by devops at Stage 1 (devops names it) | Open. Instrument shown at minting, 02:38Z: a planted `console.error` captured; `/message` → `/message/m/0/edit`, 0 errors on load, signed out of hooks.gg. Liveness for the "no error" absence: the planted control fired on that page before any zero is read, and the release read repeats the control first |
 | B-10 | observable pre-release | AC-2.7's divergence look (revision 2): in the content editor, `` `a ``, Enter, `` 🙂` `` shows an emoji picture on the editor's line 2 while the preview shows `` a⏎🙂 `` as code text | Test-account browser on UAT's local build, a screenshot of editor and preview side by side | UAT; fallback `browser-walker` | M2 landed; local stack up | Picture in the editor; code text in the preview (D-2's stated divergence) | The user sees the editor and preview disagree. This is the accepted divergence; the row records it. A *missing* picture means the per-line rule is not in force | uat | UAT document for 020 | Open |
-| B-11 | observable pre-release | 019's B-1, editor side (revision 2, Walks): the engine's pending, resolved and rejected states. While the wasm loads, typing and pasting keep the text; once ready, lines settle with no keystroke (AC-2.19 and the engine-not-ready table); on a rejected load, no error and the text kept | Test-account browser on the local build, the wasm request throttled or blocked through the browser's network control | UAT; fallback `browser-walker` | M2 landed; AN-6's enumeration folded | Per the engine-not-ready table | A user who types before the engine loads loses text or sees lines never settle | uat | UAT document for 020 | Open; depends on the M1 fold |
+| B-11 | observable pre-release | 019's B-1, editor side (revision 2, Walks): the engine's pending, resolved and rejected states. While the wasm loads, typing and pasting keep the text; once ready, lines settle with no keystroke (AC-2.19 and the engine-not-ready table); on a rejected load, no error and the text kept | Test-account browser on the local build, the wasm request throttled or blocked through the browser's network control | UAT; fallback `browser-walker` | M2 landed; AN-6's enumeration folded | Per the engine-not-ready table. Reconciled 2026-11-26T06:18: the settle half (when lines become emoji elements, and the first undo after) waits for OQ-8; the pending half is decidable at M2 | A user who types before the engine loads loses text or sees lines never settle | uat | UAT document for 020 | Open; depends on the M1 fold |
 | B-12 | observable pre-release | 019's B-3 (revision 2, Walks): the colouring in Chrome (AC-2.14) | Test-account browser on the local build | UAT; fallback `browser-walker` | M2 landed; AN-4 folded | As 019 released it, except the cases the M1 fold names | Colouring wrong or slow in a real browser | uat | UAT document for 020 | Open; depends on the M1 fold |
 | B-9 | observable pre-release | Optional owner step (research G-1; D-2's reopening class): an account on Discord's native path types `` `a ``, Enter, `` 🙂` `` and says whether line 2 shows an emoji picture | His look, in his terms: "does the second line show an emoji picture?" | The owner, if he has such an account. No agent subject exists (the test account is on the older path, X-8) | M1 (any time) | Unknown; D-2 expects a picture | If no picture appears, D-2's premise is false and the question returns to him | — | — | **Withdrawn at minting**: no agent can run it, and the owner is no fallback subject (register rules). Its cost: D-2's unseen premise stays unseen, stated as X-8. The plan's optional owner step stays where it is, in M1 and outside this register. Recorded here for steering's rulings-file entry |
 
@@ -406,6 +408,56 @@ None is open.
 
 QAF-13 LOW Phase 1
 AC-2.23 and the class contract list six class names. The editor's emoji image also renders `className='discord-visualizer__emoji'` (`website@48eb60a src/components/SlateEditor/utils/renderElementFactory.tsx`), which `src/app/_styles/visualizer.scss` styles. At the base, only `renderElementFactory.emoji-element.test.tsx` reads it, and that is a test M2 may retire under AC-2.20. A rebuilt emoji element that drops the class draws an unstyled image in the editor, and no criterion fails. The property wanted: the class contract lists `discord-visualizer__emoji` on the emoji image, and AC-2.23 asserts it.
+
+## Phase 1 re-key on revision 4
+
+Read: the plan's diff `13acaa44..b544dab`, every hunk, and the analysis where the plan cites it.
+
+**Folded.**
+- QAF-13: the class contract and AC-2.23 now list `discord-visualizer__emoji` on the emoji image.
+- NM-21: AC-2.24 (history) is its criterion, seen red under it.
+
+No QA finding is open.
+
+**The question the plan puts to QA: is each defect M1 found escaped (Test Conventions, Axiom B)?**
+
+Yes, for both, and for UAT-1's cell too. Axiom B admits "a release that shipped the defect". Each defect was run at `48eb60a`, and `48eb60a` is a released tree: `deployment/closed/019-slate-formatting-discord-engine-deployment.md`, `Status: Released`, "website master 48eb60a pushed 2026-11-25T17:39Z". The runs:
+- the undo of a merge of two quote lines drops a marker (analysis AN-1 point 3; `verification/020/analysis/prototype/merge-undo.jsonl`);
+- redo after typing an emoji while the engine loads corrupts the text (AN-1 point 5; `an1-engine.test.ts.txt`);
+- UAT-1, select-all then Delete over `> pq` saves `> ` (steering's run at `48eb60a`, `verification/020/steering/quote-paste-refutation.md`).
+
+So a bug-form test is earned for each. Its one provenance line is `// escaped: deployment/closed/019-slate-formatting-discord-engine-deployment.md`. The spec-form test the plan's criteria already state (AC-2.2's named members, AC-2.9's select-all cell, AC-2.24) needs no provenance line, and remains the default. The suite needs one form or the other per defect, never both for the same surface.
+
+**AN-7's base restore limit, checked against AC-2.11.** The analysis states that undo did not restore the text on 12 base cells. Those 12 are all AC-2.10 keystroke cells:
+- `verification/020/analysis/an7/base-changed-all.jsonl`, split by its `an` field: 170 `AN-7 keystroke` rows (158 restored, 12 not), all on `quote` and `fencedQuote` Backspace and Delete;
+- 32 `AN-7 other-lines` rows, all restored;
+- `base-changed-other-supplement.jsonl`: 6 rows, all restored.
+
+So every `48eb60a` figure AC-2.11's ceiling reads was taken over a restored text. AC-2.10 compares against 16 ms, not against the base, so the 12 doubtful cells bear on no limb.
+
+An instrument note for Phase 2: a bench that re-reads the base on its own probe (AC-2.11 allows it) restores each sample by reloading the value, never by undo, wherever the member is a Backspace or Delete on a quote text. The base's undo is the defective path there.
+
+**Strategy for revision 4's new and changed limbs.**
+- **AC-2.24.**
+  - Population: the edit class × N of 5 and 200 × plain and `a🙂`, on `embedDescription`.
+  - The positive control: the spy counts at least one pass operation inside the edit's own batch on a member that makes structure (a fence keystroke).
+  - The negative control: NM-21.
+  - "Lands in the batch of the edit" is read from `editor.history.undos` (the last batch's operation count against the spy's count for that flush). A spy alone cannot tell which batch an operation landed in.
+- **AC-2.15, kept curly quotes.** 4 code points × typed, pasted, loaded then edited (same line, another line), plus the iPhone route as inserted text, on six surfaces in the modes each admits. The two mutants are the released repair and straighten-on-load-only. The load-alone member stays (SE-1). SE-1's route is now right by design: the load keeps the stored text.
+- **AC-2.9's two select-all cells.** Each has its own expected save (`` (empty) then `> pq` `` with Delete; `> > pq` without Delete). One fixture runs each, so a mutant that collapses the two sequences into one rule reddens one of them.
+- **AC-2.10.** The count is operations alone now, in the window the plan states. The every-line rewrite mutant is its discriminator. The parse-count mutant (NM in revision 3's text) is retired with the limb.
+- **AC-2.11.** The base figures are read from `verification/020/analysis/an7/summary.txt`. For the four fence members over `a🙂` lines nothing is owed until OQ-9 is folded.
+- **AC-2.19.** The window is stated. The settle limb waits for OQ-8. Until then, the strategy owes only the engine-not-ready table's rows, each with the hold-took-effect control (re-key on revision 2).
+- **AC-2.8.** The property holds by construction of one reader. Its discriminator is the plan's second-reader mutant. B1's 12 texts are residue (X-14), not members.
+
+**Finding, revision 4:**
+
+QAF-14 LOW Phase 1
+AC-2.6's undo and redo row takes its expected selection from "the selection `48eb60a`'s history restores on the same sequence". On the members revision 4 adds to the edit class, `48eb60a` is the defective tree:
+- the undo of a merge of two quote lines (`48eb60a` restores `> a⏎b⏎> c` for `> a⏎> b⏎> c`);
+- the engine-not-ready redo (`48eb60a` corrupts `a🙂b🙂` into `ab🙂🙂`).
+
+A selection read from a tree whose text is wrong is no oracle for the right text. The row also leaves unsaid how a test at the tip obtains `48eb60a`'s selection, since the suite runs one tree. The property wanted: for those members the expected selection is written by hand, from the restored text. For the rest it is a literal frozen from a captured `48eb60a` run (AN-1's capture, named by path), never computed at test time from the base code.
 
 ## Implementation Review (Post-Implementation)
 
