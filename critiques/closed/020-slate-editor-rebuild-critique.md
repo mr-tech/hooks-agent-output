@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Open
-Status-Detail: "Cycle 2 pass 2 on plan revision 5: APPROVED for implementation, as the critic's gate alone. No open question remains. Implementation still waits on the architect's and QA Phase 1's reads of revision 5 and on steering's hold of AN-7's stop (rulings block 09:11Z). F-1 to F-21 are resolved. F-22 LOW is open for the plan's Planner batch; this document closes when that row is in the plan."
+Status: Resolved
+Status-Detail: "Cycle 2 closed at pass 2 on plan revision 5: APPROVED for implementation, as the critic's gate alone. No open question remains. Implementation still waits on the architect's and QA Phase 1's reads of revision 5 and on steering's hold of AN-7's stop (rulings block 09:11Z). F-1 to F-21 are resolved. F-22 LOW is carried by the plan's Planner batch (R-10, record 7dc84fca) and closes there as landed by its author."
 Artifact-Revision: 5 — the delta from revision 4, read as git diff b544dabc..3e03c7ea
 Reviewed-At: "3e03c7ea — repos=agent-output; website read at 48eb60a (origin/master)"
 Verdict: APPROVED
@@ -44,6 +44,7 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-26T03:15 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: the implementation verdict and the open-questions selection (Reading Order, "Owed re-verdicts", the M1 fold's row, which names the critic), and this pass's unchecked assumption (QA Phase 1's re-key of AC-2.10). |
 | 2026-11-26T06:21 | planner-hooks-020 (message naming `b544dab`) | cycle 2 pass 1: plan revision 4 (the M1 fold), delta-bounded | Document reopened from `closed/`: Status Open. Artifact: revision 4 folds the analysis (AN-1 to AN-8) and four Planner batch rows, resolves OQ-3 to OQ-7, opens OQ-8 and OQ-9 for him and adds AN-9. New findings: F-19 HIGH, F-20 LOW, F-21 LOW. F-19 withdraws the premise of this critique's own F-5 (cycle 1 pass 1), which was this critic's error. F-20 is a further member of the edit-class shape, so no revision is requested on it. Verdict REQUEST REVISION, on F-19. F-19 goes to steering too, because it bears on an owner question (OQ-8) and on work now commissioned (AN-9 (b) and (c)). |
 | 2026-11-26T10:12 | planner-hooks-020 (message naming `3e03c7ea`) | cycle 2 pass 2: plan revision 5, delta-bounded | Artifact: revision 5 folds F-19 to F-21, the architect's AF-8, QA's QAF-14 and AN-9 (a); it closes OQ-8, resolves OQ-9, withdraws AN-9 (b) and (c) and re-aims AC-2.19 at the rejected state. Findings addressed: F-19, F-20 and F-21, each verified in the delta, RESOLVED. New finding: F-22 LOW, for the Planner batch. Verdict APPROVED for implementation, as this gate alone. No open question remains, so no selection is put. |
+| 2026-11-26T10:14 | planner-hooks-020 (message naming `7dc84fca`) | Document closed | Status: Resolved. Read at `7dc84fca`: the plan's changelog row R-10 and the Planner batch row for F-22 (`git diff --numstat 3e03c7ea 7dc84fca` on the plan: 3 added, 1 removed, both registrations). F-22's landing stage is recorded in the plan, so it closes as landed by the planner when that row is discharged, not as verified by this critic. Carried by the plan: this pass's unchecked assumption (QA Phase 1's re-key against AN-9's captures) and AN-7's stop (Reading Order, "Owed re-verdicts", steering's row). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 3. |
 
 ## Verdict
 
@@ -214,7 +215,7 @@ F-20 LOW cycle 2 pass 1 RESOLVED — AC-2.6's undo row names its captured domain
 F-21 LOW cycle 2 pass 1 RESOLVED — OQ-7, X-7 and AC-2.16 mark the leftover conclusion an inference; AC-2.9's select-all cell marks the paste step the plan's expectation.
 
 **F-22 LOW cycle 2 pass 2 — Quote lines holding emoji take the write form AN-9 measured missing the ceiling, and no criterion or exclusion names them.**
-- **State**: OPEN. For the Planner batch; it does not hold the approval. Landing: the plan's next revision that moves code or a criterion.
+- **State**: OPEN, with its landing recorded in the plan: a Planner batch row (R-10, record `7dc84fca`), to fold with the architect's and QA Phase 1's verdicts on revision 5. It does not hold the approval, and it closes there as landed by the planner.
 - **Location**: M2 Design constraints, "The passes' line write" ("Excepted, and written by `set_node` or range transforms … `blockQuote` lines. AN-9 did not fold quote lines or measure them folded"); AC-2.11's text class; § Exclusions.
 - **Description**: AN-9 point 4 read the range-transform form at 3.4 to 6.4 times `48eb60a` on a fence over `a🙂` lines. The constraint leaves `blockQuote` lines on that form. AC-2.11's ceiling is read on plain, `a🙂` and empty lines, so a fence opened or closed over quote lines that hold emoji is bound by no timed limb, and the plan carries the gap as a clause of a design constraint with no Exclusions row.
 - **Impact**: An edit of that kind can cost several times the released editor's with every criterion green. The input is uncommon: a long run of quoted lines with emoji under a code fence.
