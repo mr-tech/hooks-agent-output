@@ -664,9 +664,22 @@ Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
 
 ## Resumption State
 
-Written 2026-11-26T07:17Z. Done: AN-1 to AN-8, and AN-9 (a). Held: AN-9 (b) and (c), until plan revision 5 withdraws or re-aims them. Nothing is
-running (units `analyst-020-an9a`, `-an9b` and `-an9c` have ended). The export at session 99eee77b's scratchpad (`ex/`) is kept
-while (b) and (c) may return: it holds the prototype with every env-gated form, and `.txt` copies are in `prototype/src/`.
+Written 2026-11-26T10:10Z at a checkpoint (steering-020's ask). Repository agent-output, branch `master`.
+- **Done:** AN-1 to AN-8, and AN-9 (a) with its two follow-ups. Point 7 (`rebuild-clean-sel`) and point 8 (the redo follow-up,
+  `rebuild-clean-sel-fold`, within base plus a quarter on edits, undo and redo) are committed at `88cc811e`. The planner has
+  points 7 and 8, the latter by message at 10:1xZ.
+- **Held:** AN-9 (b) and (c), until plan revision 5 withdraws or re-aims them (planner-hooks-020, 06:2xZ, after critique F-19).
+- **Next:** none in this stage unless the planner commissions more. Possible asks: `blockQuote` lines folded (point 8, not
+  measured) and the revision-5 re-aim of (b) or (c).
+- **Nothing running:** units `analyst-020-an9a` to `-an9f` have ended.
+- **Uncommitted:** nothing of this stage. Nothing in the website tree was touched.
+- **Export kept:** `/tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex/` (session
+  99eee77b's scratchpad). Its `src/components/SlateEditor/proto/` holds the prototype with every env-gated form
+  (`AN7_CODE`, `AN9_PROFILE`, `AN9_EMOJI_FORM` = `transforms`, `rebuild`, `rebuild-line`, `rebuild-clean`, `rebuild-clean-sel`,
+  `rebuild-clean-sel-fold`) and the AN-9 harnesses. `.txt` copies of each are in `verification/020/analysis/prototype/src/`.
+  This session's own scratchpad holds nothing to keep.
+- **Questions sent:** none open. The kernel memory kill at 07:51Z that steering raised was shown not to be this stage's run
+  (AN-9 point 7).
 
 ## Open Questions and Remaining Gaps
 
