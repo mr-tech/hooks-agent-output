@@ -1,0 +1,81 @@
+import copy from 'copy-to-clipboard';
+import { act } from 'react';
+import { Editor, Node, Range, Transforms } from 'slate';
+import {
+  afterEach, beforeAll, describe, expect, it, vi,
+} from 'vitest';
+
+import { mountEditor, unmountEditor } from './helpers/mountedEditor';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('copy-to-clipboard', () => ({ default: vi.fn() }));
+
+beforeAll(async () => { await startEngine(); });
+afterEach(() => { unmountEditor(); vi.mocked(copy).mockClear(); });
+
+const stub = () => {
+  const calls: [string, string][] = [];
+  return {
+    calls,
+    setData: (type: string, value: string) => { calls.push([type, value]); },
+    getData: (type: string) => calls.find(([t]) => t === type)?.[1] ?? '',
+    get types() { return calls.map(([t]) => t); },
+    clearData: () => {}, effectAllowed: 'all', dropEffect: 'none', files: [], items: [],
+  };
+};
+
+const report = (label: string, value: unknown) => { process.stdout.write(`PROBE ${label} ${JSON.stringify(value)}\n`); };
+
+const emojiPath = (editor: Editor) => Array.from(Node.descendants(editor)).find(([n]) => (n as { type?: string }).type === 'emoji')?.[1];
+
+const fire = (target: Element, kind: string, data: ReturnType<typeof stub>) => {
+  const event = new Event(kind, { bubbles: true, cancelable: true }) as Event & { clipboardData: unknown; dataTransfer: unknown };
+  event.clipboardData = data;
+  event.dataTransfer = data;
+  act(() => { target.dispatchEvent(event); });
+  return event.defaultPrevented;
+};
+
+describe('caret copy, cut and drag at the base', () => {
+  it.each([['plain', 'abc', 1], ['quote', '> abc', 1]] as const)('control: caret %s copy and cut', (label, text, offset) => {
+    for (const kind of ['copy', 'cut']) {
+      const { editor, element } = mountEditor(text, false, 'content');
+      act(() => { Transforms.select(editor, { path: [0, 0], offset }); });
+      const data = stub();
+      const prevented = fire(element, kind, data);
+      report(`caret-${label}-${kind}`, { calls: data.calls, prevented, copyMock: vi.mocked(copy).mock.calls, text: Node.string(editor) });
+      unmountEditor(); vi.mocked(copy).mockClear();
+    }
+    expect(true).toBe(true);
+  });
+
+  it('caret on an emoji element: copy and cut', () => {
+    for (const kind of ['copy', 'cut']) {
+      const { editor, element } = mountEditor('a🙂b', false, 'content');
+      const p = emojiPath(editor)!;
+      act(() => { Transforms.select(editor, Editor.start(editor, p)); });
+      const sel = editor.selection!;
+      const data = stub();
+      const prevented = fire(element, kind, data);
+      report(`caret-emoji-${kind}`, {
+        emojiPath: p, collapsed: Range.isCollapsed(sel), calls: data.calls, prevented, copyMock: vi.mocked(copy).mock.calls, text: Node.string(editor), emojiLeft: !!emojiPath(editor),
+      });
+      unmountEditor(); vi.mocked(copy).mockClear();
+    }
+    expect(true).toBe(true);
+  });
+
+  it('dragstart on an emoji picture alone', () => {
+    const { editor, element } = mountEditor('a🙂b', false, 'content');
+    act(() => { Transforms.select(editor, Editor.end(editor, [])); });
+    const img = element.querySelector('img');
+    const data = stub();
+    fire(img ?? element, 'dragstart', data);
+    const sel = editor.selection;
+    report('drag-emoji-alone', {
+      target: (img ?? element).tagName, selection: sel, collapsed: sel ? Range.isCollapsed(sel) : null, types: data.types, plain: data.getData('text/plain'),
+    });
+    expect(true).toBe(true);
+  });
+});

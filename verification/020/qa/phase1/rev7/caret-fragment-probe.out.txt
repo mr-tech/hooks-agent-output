@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/ex48
+
+PROBE caret-plain-copy {"calls":[],"prevented":true,"copyMock":[],"text":"abc"}
+PROBE caret-plain-cut {"calls":[],"prevented":true,"copyMock":[],"text":"abc"}
+PROBE caret-quote-copy {"calls":[],"prevented":true,"copyMock":[],"text":"abc"}
+PROBE caret-quote-cut {"calls":[],"prevented":true,"copyMock":[],"text":"abc"}
+PROBE caret-emoji-copy {"emojiPath":[0,1],"collapsed":true,"calls":[],"prevented":true,"copyMock":[["🙂",{"format":"text/plain"}]],"text":"ab","emojiLeft":true}
+PROBE caret-emoji-cut {"emojiPath":[0,1],"collapsed":true,"calls":[],"prevented":true,"copyMock":[["🙂",{"format":"text/plain"}]],"text":"ab","emojiLeft":false}
+PROBE drag-emoji-alone {"target":"IMG","selection":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}},"collapsed":true,"types":["application/x-slate-fragment","text/html","text/plain"],"plain":"\n"}
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:33:53
+   Duration  2.48s (transform 361ms, setup 20ms, import 1.18s, tests 221ms, environment 640ms)
+

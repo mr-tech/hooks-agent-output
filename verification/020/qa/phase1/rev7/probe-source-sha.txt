@@ -1,0 +1,4 @@
+0dd1cc33e56d0cca0ef5f74659e28a3996901e6da89ef866683176a48177764a  SlateEditor.caret-fragment.test.tsx.txt
+export of website 48eb60a (git archive); helper blob: 48eb60a b9b452ac1a74006aa6f5684b8b26547fa324ee30 export b9b452ac1a74006aa6f5684b8b26547fa324ee30; onCopy.ts 48eb60a 75d4f206c44b09e001f72f0d993f383cd819294d export 75d4f206c44b09e001f72f0d993f383cd819294d
+slate-dom 0.123.0, slate-react 0.123.0
+run: systemd-run --user --scope (RuntimeMaxSec=240, MemoryMax=4G) unshare -rn npx vitest run --project dom <probe>; exit 0; 4 passed (cases report, they assert nothing about the editor)
