@@ -440,3 +440,19 @@ Its delta: AC-2.11's operations limb gains the `a🙂` fill where NM-26 reddens,
 is red under a mutant QA names. "Size against the ask: M2's production size unchanged; four more test members." As block 13:41Z
 decided; not milestone-level; not put to him. The planner reports the critic (narrow re-read), QA (re-key of the limb) and the
 architect (delta) cued.
+
+## 2026-11-26T13:45Z — implementation start recorded on revision 8; the implementer's launch model is a block
+
+**Start** (steering.md § Implementer; planner.md Process step 6). Every pre-code gate approved revision 8 (`2db817c6`), read this turn:
+critique `critiques/closed/020-slate-editor-rebuild-critique.md` Status Resolved, "Cycle 4 … APPROVED for implementation" (`057392ad`);
+architecture findings "Delta pass on plan 020 revision 8 … APPROVED, no new finding" (`dbd0f2a0`); **QA Phase 1** re-keyed on revision
+8, Status Awaiting Implementation (**`489678f3`**). Every OQ in the plan is `[RESOLVED]` or `[CLOSED]` (lines 264-292, read). No
+`handoff/` record added since revision 8's commit (`git log --since='2026-11-26 13:42' --diff-filter=A -- handoff/`: none). Website
+tree: `master` at `48eb60a` = `origin/master` (`git ls-remote`), one untracked `.playwright-mcp/` file. Lockfile: the branch is cut at
+`HEAD`, so nothing differs across the switch. Branch name `chain/020-slate-editor-rebuild` (019's form, `git branch -a`).
+Next: the coordinator's go for the switch; then the implementer (M2).
+**Block — V-123's model.** `~/.claude/agents/implementer.md` pins `model: sonnet`. `tmux-agent spawn` types `launch ROLE NAME --effort
+<pin> "<brief>"` and passes no other flag (`tmux-agent` lines 232-235, read from code, not run); `launch` hands extra flags to `claude`
+(`~/.bash_aliases` line 79), but spawn offers none. `~/.claude/agents/TODO.md` lists "a launch-time model for `tmux-agent spawn`, which
+register rows V-123 and V-124 need" as not started. This thread types into a pane through `tmux-agent` alone, so it has no route to an
+Opus implementer session. A refutation helper checks this before he is asked.
