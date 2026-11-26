@@ -138,3 +138,20 @@ answer to OQ-2, with the wider reading marked as this thread's. The planner's D-
 Started at once per the next-act table (a plan revision → the critic, the architect's conformance pass and QA Phase 1):
 `critic-hooks-020` (xhigh, first pass), `architect-hooks-020`, `qa-hooks-020`, each by `tmux-agent spawn` in category
 `slate-editor-rebuild` with briefs `steering/020-brief-{critic,architect,qa}.md` (`7b0dccde`).
+
+## 2026-11-26T03:01Z — a premise of his OQ-2 selection corrected (critique F-1); this thread's error
+
+Critique cycle 1 pass 1 (`critiques/020-slate-editor-rebuild-critique.md`, `632ba29`, REQUEST REVISION, 15 findings) F-1 HIGH, sent to
+this thread as owner-needing by `critic-hooks-020` 03:0xZ. Read this turn: website `48eb60a`
+`src/components/SlateEditor/utils/withNormalizeNode.ts` line 390, the comment directly above `BAD_APOSTROPHE_CODEPOINTS`, is the link
+`https://stackoverflow.com/questions/48678359/ios-11-safari-html-disable-smart-punctuation` (`git log -S48678359` on that file: `fae733f`,
+2023-02-28, "src dir refactor"). Block 02:31Z's Q2 asked him "If you know why the straightening exists, say so in a note", and plan
+revision 1's P-6/OQ-2 call the reason unrecorded.
+**This thread's error:** the premise "why the repair exists is unrecorded" was put to him unread; the repair's own lines in the source
+file state a reason (the iPhone/iPad keyboard's Smart Punctuation, read from the comment's link, not run). The check that would have
+caught it: reading the lines above the repair in the file before the question was put (the 02:31Z refutation helper ran the behaviour,
+not the comment).
+Disposition pending: a `general-purpose-sonnet` refutation helper is testing the critic's further conclusion that AN-8's routes cannot
+read the iPhone/iPad keyboard route in Discord's box (report to `verification/020/steering/ios-quote-route-refutation.md`). Under
+escalation.md, a corrected premise reopens his selection only where it changes the scope he chose; D-7's "if able" returns an unreadable
+route to him. The planner folds F-1's plan-text limbs (quote the comment in P-6 and OQ-2; AN-8 names the keyboard route) in revision 2.
