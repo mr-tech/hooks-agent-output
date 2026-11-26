@@ -527,3 +527,16 @@ at every occurrence, beside driving the act. State at 17:40Z: the implementer is
 checkpoint and clear follow at its next seam. His words on the trial (V-123): "a switch to opus mandates that it not do that." Its
 document `implementation/020-slate-editor-rebuild-m2-implementation.md` exists (uncommitted website changes on the chain branch, its
 own). This thread checkpoints at 17:50Z on the coordinator's ask (prefix 229K at 17:50Z, its reading).
+
+## 2026-11-26T20:24Z — standing check: two out-of-memory kills (count 14 → 16), not this chain's
+
+kern.log lines 3038-3173, read this turn: 20:10:24Z and 20:11:17Z, each `MainThread invoked oom-killer`, `constraint=CONSTRAINT_MEMCG`,
+`oom_memcg` = `task_memcg` = capped scope `app.slice/run-rd3edd107803a4aec82a51455ecfdb404.scope`; killed pids 2217938 and 2227644,
+anon-rss 4,173,336 and 4,172,884 kB. A cap held (memcg kill, not global). The scope is gone (`systemctl --user status`: not found).
+Whose (candidate, from transcripts): its id appears 8 times in `steering-statbot-084`'s transcript (`7350606e…`) and 3 times in
+`steering-coordinator`'s; 0 times in `implementer-hooks-020`'s (`0517b96a…`). So no 020 session started it, and nothing was sent to the
+implementer, whose mutation re-run is still running from its own scratchpad. At 20:23Z `free -m` available 11,817 MB, swap 3,315 of
+4,095 used. Nothing went to him.
+Disclosed: a recursive `grep -r steering/` after a `cd` was refused by secret-file-gate-hook (it could not rule out
+`preview-image-generator/.github/workflows/prod.yml`, which the record flags). The search was never aimed at that file; re-issued as
+`grep -c`/`grep -l` over absolute paths outside that repository.
