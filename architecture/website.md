@@ -1,6 +1,6 @@
 ---
 Status: Active
-Last Updated: 2026-11-20
+Last Updated: 2026-11-26
 Record-Type: owner-sourced architecture record
 Repo: website (hooks-gg/website)
 ---
@@ -415,6 +415,24 @@ code.
 method, such as `insertBreak`, not at `apply`, where every split meets. Per-line state the saved text does not hold is an optional
 field on `CustomElement` in `src/@types/slate.d.ts`, beside `quotePrefix`.
 
+### A-12 — The editor's rendered class names are a contract with the shared stylesheet and the lint whitelist
+
+**Grade**: agent-designed. Read at website `48eb60a` by architect-hooks-020 (plan 020 conformance pass, AF-2, findings
+`architecture/020-slate-editor-rebuild-architecture-findings.md`). It records no intent of his. Re-verify against the code.
+
+**Mechanism.**
+- `src/components/SlateEditor/utils/renderElementFactory.tsx` renders a code line as an element with class `codeBlock`, a quote line
+  as `blockQuoteContainer` holding a `blockQuoteDivider` span and a `blockquote`, and an emoji as `inline-element inline-void` (plus
+  `inline-element__embed` in an embed).
+- `src/app/_styles/markdown.scss` styles those classes under `.markup`, and styles `.codeLine` exactly as `.codeBlock`. The preview
+  shares the stylesheet.
+- `eslint.config.mjs` lists the same names in the tailwind plugin's `whitelist`. `tailwindcss/no-custom-classname` is set to `warn`,
+  with `markdown.scss` among its `cssFiles`.
+
+**Consequence a change must carry**: a change to the editor's element shape keeps the class each construct renders, or edits the
+stylesheet and the whitelist in the same change. An editor that stops emitting a styled class renders unstyled with every behavioural
+test green, so the change carries a look at a code line and a quote line beside its tests.
+
 ---
 
 ## Addendum changelog
@@ -443,3 +461,4 @@ field on `CustomElement` in `src/@types/slate.d.ts`, beside `quotePrefix`.
 | 2026-11-23T18:00 | 20 | architect-019 | `A-10` picker sentence corrected (plan 019 delta pass on revision 8). It said the map's keys build the picker, which left out the separate `R` button (`MarkdownTimestamp.tsx` lines 115-122 at `af3d95a`). The picker offers the six keys plus `R`. Agent-designed. |
 | 2026-11-24T04:02 | 21 | architect-019 | `A-9` gains "Which expected values are frozen", read at website chain commit `2e36107` (unreleased) in the plan 019 delta pass on revision 13 (CF-21). Fetched-source outputs are frozen JSON, and the pinned-engine helper runs live offline. Agent-designed. No selection of his shaped it. |
 | 2026-11-24T04:06 | 22 | architect-019 | Added `A-11` (agent-designed), read at website chain commit `2e36107` (unreleased) in the plan 019 delta pass on revision 14 (CF-22, CF-23): editor behaviour is added by wrapping editor methods in `withNormalizeNode`, key gestures are in `onKeyDown`, and Enter and paste meet at `split_node`. His D-22 selection is cited as authority for the quote behaviour, not as intent. |
+| 2026-11-26T02:42 | 23 | architect-hooks-020 | Added `A-12` (agent-designed), read at website `48eb60a` in the plan 020 conformance pass (AF-2): the editor's rendered class names are read by `markdown.scss` and by the lint whitelist, outside the editor. No selection of his shaped it. `A-11` is not restated at `48eb60a`; plan 020 replaces its mechanism, and its restatement or retirement is that chain's closing pass. |

@@ -1,0 +1,174 @@
+---
+ID: 020
+Origin: 020
+UUID: 4b7e19c2
+Status: Active
+Status-Detail: "Conformance pass on plan 020 revision 1 (record 37b92171): APPROVED_WITH_CHANGES. AF-1 to AF-3 MEDIUM need a revision; AF-4 is a design variant for the planner (option pair); AF-5 and AF-6 LOW. Later revisions are read on their delta."
+---
+
+# 020 — architecture conformance: the editor rebuild
+
+## Changelog
+
+| Date (UTC) | Agent | Change | Notes |
+|---|---|---|---|
+| 2026-11-26T02:40 | architect-hooks-020 | Conformance pass on plan 020 revision 1 (record `37b92171`). APPROVED_WITH_CHANGES: AF-1, AF-2, AF-3 MEDIUM; AF-4 design variant; AF-5, AF-6 LOW. The master document's 019 limbs that this chain's brief names are landed (§ Record updates this pass). | Commissioned by `steering/020-brief-architect.md` and the common brief. The plan was read whole at `37b92171` (`git diff --quiet 37b92171 -- planning/020-slate-editor-rebuild.md`: exit 0). Website code read at `48eb60a` through `git show`; Slate, slate-react and slate-history read read-only under `website/node_modules` (0.123.0, 0.123.0, 0.113.1, from each `package.json`). One probe ran in a capped scope (AF-3). Nothing ran in the shared tree. |
+
+## Scope of the read
+
+- Plan 020 revision 1, whole; research `research/closed/slate-editor-design-2026-11-25.md` P1-1 to P1-9 and P3-1.
+- Website `48eb60a`: every production file under `src/components/SlateEditor/` except the colouring modules' bodies (`unitStyles.ts`,
+  `unitParse.ts`: imports only), `src/@types/slate.d.ts`, `src/app/_styles/markdown.scss` (the editor's selectors), `eslint.config.mjs`
+  (the tailwind whitelist), `vitest.config.ts` (the project globs), `package.json`.
+- Installed libraries: `slate/dist/index.js` `apply` (the flush); `slate-react/dist/index.js` the `Slate` component's `onContextChange`;
+  `slate-history/dist/index.js` `withHistory` (`undo`, `redo`, `apply`).
+
+## Conformance table: the forms the plan writes
+
+| Form the plan writes | Existing pattern (read at `48eb60a`) | Verdict |
+|---|---|---|
+| Passes after each change, never in `normalizeNode` (Objective) | Editor behaviour is added by wrapping editor methods in one plugin, `withNormalizeNode(withEmojis(withHistory(withReact(createEditor()))))` (`SlateEditor/index.tsx`, the `editor` `useMemo`) | Follows the composition pattern. The hook inside it is unnamed: AF-1 |
+| Line shape: a code line is a line with a code-state attribute; quote line of quote type with the marker stored beside it (Objective) | `CustomElement` in `src/@types/slate.d.ts`: `type` `div`/`codeBlock`/`blockQuote`, `lang`, `startCodeBlock`, `empty`, `quotePrefix?`, `carried?` | A deviation that changes a shape other code reads. Readers inside the scope are the editor's own modules. Readers outside it: AF-2. Whether code state is stored at all: AF-4 |
+| One builder: split into lines, the passes build the rest (Objective) | `getInitialValue.ts` `buildLines` then `emojiLift.ts` `liftLoaded`; `rebuildLines` in `withNormalizeNode.ts` calls the same two | Necessary deviation (the plan's purpose): a second route to the structure is what the rebuild removes |
+| Emoji decided per line (D-2, D-6; AC-2.7) | `emojiLift.ts` `emojiLayout(surface, text, startsInCodeBlock)` called on a run's text from `runUnit.ts` `unitAround` (`withNormalizeNode.ts` `staleEmojiLines`, `resolveEmoji`) | Follows: the same function on one line's text. The run stays for the colouring only (AN-4) |
+| The colouring kept: `unitStyles.ts` `styleUnit`, `unitParse.ts` `parseUnit`, `highlightScan.ts` `scanHighlight`, `RenderLeaf.tsx` (Mirrors) | `decorator.tsx` reads them through `unitAround`; `codeLineRanges` reads `line.lang` | Follows. The glue reads the new line shape (AC-2.14) |
+| The quote carry on Enter and Shift+Enter (AC-2.9, P-5) | `withNormalizeNode.ts` `splitCarrying`, wrapping both `editor.insertBreak` and `editor.insertSoftBreak` | Follows `website.md` A-11's consequence, which this pass carries: AF-5 |
+| Engine-not-ready settling without a keystroke (AC-2.19) | `index.tsx`: `decorate`'s `useMemo` is keyed on `useEngineState()` | Unnamed for the passes: AF-6 |
+| Timed bench, `*.bench.ts` under `__tests__/` (AC-2.10) | `src/components/SlateEditor/utils/__tests__/withNormalizeNode.keystroke-time.bench.ts` and `…fence-and-quote-time.bench.ts`; `vitest.config.ts`'s four projects include only `*.test.ts(x)` | Follows (019's F-47 deviation, kept) |
+| Expected emoji spans live from `discordOracle.ts`, not frozen (Mirrors) | `website.md` A-9 "Which expected values are frozen": a pinned-engine oracle is called live | Follows A-9 |
+| Test helpers under `src/components/SlateEditor/__tests__/helpers/`; P-4's two helpers keep their paths (AC-2.17) | `SlateEditor/__tests__/helpers/` at `48eb60a`; read by `src/utils/markdown/__tests__/discordEmojiSpans.frozen-literals.test.ts` | Follows |
+| Undo stays `slate-history` unless AN-1 says otherwise (OQ-4) | `withHistory` in the composition; `HistoryEditor` in `slate.d.ts` `CustomTypes.Editor` | Follows today's pattern. AF-1 (b) names the mechanism AN-1 must test, and the recommendation |
+
+## Findings
+
+AF-1 MEDIUM
+- **What.** The plan does not name where the passes run or in what order against the editor's own change handler. Slate 0.123.0 has one
+  "after a batch" hook, `editor.onChange`, which is where Discord hangs its passes (research P1-3). Two mechanisms read in the installed
+  libraries constrain that form, and either one, missed, fails an M2 criterion.
+  - (a) **The write.** `slate` `apply` schedules one microtask that calls `editor.onChange(...)` and then sets `editor.operations = []`.
+    `slate-react`'s `Slate` `onContextChange` calls `onValueChange` only when `editor.operations` holds an operation other than
+    `set_selection`. A pass that applies its operations after the inner `onChange` has run lands them in a second flush whose
+    `editor.operations` is empty, so `onValueChange` is not called. The site's `utils/onChange.ts` also returns early on
+    `!editor.operations.length`. The pass's result then reaches `onChange(string)` only with the next keystroke, which is AC-2.5's
+    failure ("A write that arrives only with the next keystroke fails"). A pass that runs first, and then calls the inner `onChange`,
+    hands the settled children in the same flush.
+  - (b) **Undo.** `slate-history` `apply` merges an operation into the last undo batch whenever `editor.operations` is non-empty, and
+    every saved operation sets `history.redos = []`. After `undo()` or `redo()`, `editor.operations` holds the unsaved inverse
+    operations. A pass that then applies saved operations appends them to the batch below the one just undone, and empties the redo
+    stack. So redo after an undo the passes adjust is lost, and the next undo reverses an unrelated edit plus the pass. Passes after
+    undo and redo must run under `HistoryEditor.withoutSaving`, or the history must be snapshots (Discord's form, P1-8).
+- **Required change.** (1) The plan names the hook: the passes wrapper's `onChange` runs the passes and then calls the inner
+  `onChange`, so one flush carries the edit and its passes. (2) AN-1 gains the members (b) names: undo then redo of an edit whose
+  undone state the passes adjust (a fence or `> ` keystroke on line 2 at 200 lines), and undo, then a typed character, then undo. (3)
+  AN-1 states which history form, with (b)'s rule for whichever it keeps.
+- **Recommendation, beyond fit.** A snapshot history is the better fit for passes that derive structure from text: nothing derived ever
+  has to be reversed operation by operation, and (b) cannot arise. It is written under `src/components/SlateEditor/**` and edits no
+  out-of-scope path (`slate-history` stays declared in `package.json`, unimported), so it is inside the scope statement's file list. What
+  changes for a user is undo granularity, which is a behaviour question under D-7's standard. The plan's "a change of undo library is a
+  scope delta for him" should say which of those two it means.
+- Mechanism: read at `slate` `dist/index.js` `apply` (the `FLUSHING` block), `slate-react` `dist/index.js` `onContextChange`,
+  `slate-history` `dist/index.js` `withHistory`. Not run; AN-1's drive is the test.
+
+AF-2 MEDIUM
+- **What.** The line shape changes, and the plan's reader list (P-2: one source file outside the directory imports Slate) covers imports
+  only. The editor's rendered class names are a second form other code reads, and both readers are outside the scope:
+  - `src/app/_styles/markdown.scss` styles `.codeBlock` (with `.codeLine`), `.blockQuoteContainer`, `.blockQuoteDivider`,
+    `.inline-element`, `.inline-void` and `.inline-element__embed`, all of which `renderElementFactory.tsx` emits;
+  - `eslint.config.mjs`'s tailwind `whitelist` lists `codeBlock`, `blockQuoteContainer`, `blockQuoteDivider`, `inline-element`,
+    `inline-void` and `inline-element__embed`. The rule reading it, `tailwindcss/no-custom-classname`, is set to `warn` with
+    `markdown.scss` among its `cssFiles`, so a new class name the editor emits that neither lists is a severity-1 warning (below
+    AC-2.18's severity-2 bar).
+  A rename of the element type `codeBlock` (the Objective's "a code line is a line with a code-state attribute") that also renames the
+  emitted class leaves code lines unstyled with every test green: AC-2.17 catches an edit to the stylesheet, not an editor that stops
+  matching it.
+- **What each reader does with a new form.** `markdown.scss`: an unlisted class gets no style. `eslint.config.mjs`: an unlisted class is
+  a warning on the editor file.
+- **Required change.** M2 states the editor's DOM class contract as kept: the class names above, on the same constructs. A
+  human-observable check that a code line and a quote line look as at `48eb60a` joins AC-2.9's or AC-2.14's walk. Landed as
+  `website.md` A-12 (§ Record updates this pass).
+
+AF-3 MEDIUM
+- **What.** The sized class tops out at 2,048 lines, but a field's line count can be about twice that. A 4,096-character
+  `embedDescription` of newlines is 4,097 empty lines. Over-limit drafts also save (`website.md` W-2), so the field limit bounds Send,
+  not the editor. No member of the sized class is empty lines.
+- **Measured.** A probe of the form a code-state pass takes: after a fence typed on line 0, one attribute set on every later line,
+  under `withHistory`, in plain Slate 0.123.0 with no React (`verification/020/architect-conformance/fence-pass.cjs`, run under
+  `systemd-run --user --scope -p RuntimeMaxSec=120 -p MemoryMax=2G`; output `out.txt` there). Three rounds, one-minute load 4.95:
+  200 `a` lines 3.1 to 6.0 ms; 2,048 `a` lines 55.7 to 61.3 ms; 4,097 empty lines 161.5 to 210.4 ms. The undo batch holds one operation
+  per line (4,097). Doubling the lines from 2,048 to 4,097 multiplied the time by about 2.6, so the cost per operation grows with the
+  document. That is the core alone: React and the browser come on top (RK-2).
+- **Required change.** The sized class gains empty lines (`''` × N) up to 4,097. AC-2.10's and AC-2.11's top size is the field's line
+  extreme, not 2,048, or the plan states why 2,048 bounds it. AN-7 takes `48eb60a`'s reading at that size.
+
+AF-4 INFO (design variant; preferable, not required)
+- **What.** The plan stores code state on each line (the Objective, after Discord's `codeBlockState`, research P1-2). Code state is a
+  function of the text alone, like the colouring, which the site already keeps as decoration (`decorator.tsx`). Stored, opening a fence
+  writes one operation per later line, which is AF-3's cost and RK-2's emoji-free half. Derived once per document object (as
+  `decorator.tsx`'s `pass` cache keys on `editor.children`), a fence keystroke over plain lines changes no node, AC-2.8 ("code state
+  exactly when the colouring styles it as code-block text") holds by construction, and code state is out of undo by construction (what
+  Discord gets by keeping it out of history, P1-3).
+- **Unread, so the variant is not proven.** Whether slate-react 0.123.0 re-renders an element whose node is unchanged when derived
+  state changes. Today a code line's look comes from the element's class (`codeBlock`); a derived form needs either an element
+  re-render or the leaf class `.codeLine`, which `markdown.scss` already styles alike. Emoji on lines a fence swallows still change
+  nodes, so the `a🙂` half of RK-2 stays either way.
+- **Option pair, for the planner.** "Follow the current pattern": code state stays a line attribute, as at `48eb60a` (`type`, `lang`,
+  `startCodeBlock`) and in Discord's box. "Accept the deviation": code state is derived per document object; M1 adds one question (the
+  render route above) to AN-3 or AN-7. If the planner reads D-1's "on Discord's model" as binding this internal detail, the choice is
+  his, through steering.
+
+AF-5 LOW
+- **What.** The passes run on `onChange` and cannot see which input path made a change. AC-2.9's table separates Enter from paste, so
+  the carry must stay in the input-path wrappers, as at `48eb60a` (`splitCarrying` on `insertBreak` and `insertSoftBreak`). The passes
+  read `carried` and clear it when the line's text next changes. They never set it. This is `website.md` A-11's consequence, carried
+  into the new design.
+- **Required change.** None to criteria. M2 states the carry's home in one line, for the implementer and code review.
+
+AF-6 LOW
+- **What.** AC-2.19 needs the passes to run when the engine becomes ready with no edit. Passes on `onChange` do not run without an
+  operation. The existing pattern for engine readiness is `index.tsx`'s `decorate` `useMemo`, keyed on `useEngineState()`.
+- **Required change.** M2 names the trigger (an effect keyed on the engine state that runs the passes once), or AN-6 shows that
+  `48eb60a` has another.
+
+## Observability
+
+- **Always-on (normal) telemetry.** None reaches anyone for an editor exception in production. `package.json` at `48eb60a` declares
+  `@vercel/analytics` and `@vercel/speed-insights` only (no error reporter). `git grep` for `window.onerror`, `unhandledrejection`
+  and `reportError` under `src` finds nothing. `ErrorBoundary.tsx` shows the error to the user and records nothing (Problem Area "The
+  shared error fallback shows users the stack trace"). So if the rebuild met 019's iteration-cap class in production, the only signal
+  would be a user report. M3's post-deploy observable is one walk, not a signal. Lodged as a Problem Area (§ Record updates this pass).
+  It is not a change to this plan: AC-2.4 forbids catching Slate's error inside the editor, and a reporter is outside the scope.
+- **Opt-in (debug) telemetry.** None needed by this plan. AC-2.10's counters are pass-through `vi.mock`s in tests, never counters in
+  `src`, which is right.
+- Neither form may carry message text. A message is user content.
+
+## Problem Areas and record entries this chain touches
+
+- `website.md` A-11 (agent-designed): its mechanism is superseded by M2; its consequence is carried (AF-5) and the shape sentence
+  ("per-line state the saved text does not hold is an optional field on `CustomElement`") holds for the new shape. Restated from the
+  implemented tree at this chain's closing pass (plan M3, "Record updates"). It is not restated at `48eb60a` now: the architect-019
+  limb asked for that only if the rebuild did not come first.
+- "Slate block structure is recognised by hand regexes, not from a lossless parse": true at `48eb60a` (`codeFence.ts` `afterLine`, a
+  triple-backtick parity count). Closes if AN-3 takes the engine's reading, as the plan's Header notes say. Its tree reference is moved
+  to `48eb60a` this pass.
+- "The editor reads highlight.js's private emitter tree": false at `48eb60a`, retired this pass (§ Record updates).
+
+## Record updates this pass
+
+- `system-architecture.md`: the highlight.js row and the hand-kept-rules row moved to the resolved record; the Packaging line, the
+  Dependencies line (`@discord/markdown-wasm` 0.16.0 exact; `emoji-regex` declared with no importer) and the Tests line restated from
+  `48eb60a`; the hand-regex row's tree reference moved to `48eb60a`; a new Problem Area for the editor's missing error signal; a
+  changelog row. These discharge devops-019's entry and limb (3) of architect-019's entry in
+  `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md`, whose discharge line names them.
+- `website.md`: A-12 (the editor's class contract, AF-2), agent-designed.
+- Left open in that handoff, not read this pass: architect-019 limb (2), the Problem Area "Preview images show no guild-resolved display"
+  (whether `/preview` mounts `GuildProvider` was not read: `src/app/_components/Providers.tsx` mounts it, and which routes mount
+  `Providers` was not traced); limb (4)'s reconciliation of the other chains released since 2026-11-20; every entry before 2026-11-25.
+
+## Verdict
+
+APPROVED_WITH_CHANGES on revision 1. AF-1, AF-2 and AF-3 need a revision: each changes a criterion's member set or a named form, and
+each is a defect in the plan as written, not a variant. AF-4 is the planner's choice, with the option pair above. AF-5 and AF-6 are
+one-line statements in M2. Nothing here needs the owner unless the planner routes AF-4 or AF-1's undo granularity to him.
+
+Open items, each with its carrier: AF-1 to AF-6, the planner (this document, delivered by message); A-11's restatement, plan M3
+"Record updates" and this document, which stays open until this chain's closing pass; the handoff's open limbs, the handoff itself.
