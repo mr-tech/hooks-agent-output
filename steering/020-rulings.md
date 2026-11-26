@@ -481,3 +481,15 @@ re-put as a selection prompt. Premises read this turn: `tmux-agent` lines 232-23
 nothing else; `implementer.md` line 4 `model: sonnet`; no registry row named `implementer-hooks-020`; website on
 `chain/020-slate-editor-rebuild` at `48eb60a`. Unread, left out of the option text: whether `--model opus` beats the frontmatter pin
 (not run). Options as block 13:46Z. The answer is recorded in the next block, with the selection-ledger day-file citation.
+
+## 2026-11-26T17:19Z — selection: he launches the implementer on Opus himself
+
+Ledger: hooks `steering/selection-ledger/2026-11-26.md`, block "2026-11-26T17:19Z — steering-020". Put 16:36Z, answered 17:19Z, by
+selection; option wording this thread's.
+- Options: *You: launch it on Opus (Recommended)* (he runs `tlaunch implementer implementer-hooks-020 --model opus "<brief>"` from
+  `/usr/local/bin/hooks`, then `/model` in its pane; untested whether `--model` beats the Sonnet pin; this thread confirms from the
+  transcript) / *Agent: start it on Sonnet* (spawn now on the pin at high; V-123 not run for this chain, its comparison against 019
+  lost). **Chosen: "You: launch it on Opus (Recommended)"** (by selection).
+Effect: implementation waits on his launch. Steps printed to him in this session (owner-steps). Once the session is live, this thread
+reads its transcript's model and its launch effort; a Sonnet reading goes back to him. The owner-wait notice (key
+`implementer-launch-model`) is resolved: the wait is now his act, which he chose.
