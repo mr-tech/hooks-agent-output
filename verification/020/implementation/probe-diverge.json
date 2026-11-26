@@ -1,0 +1,124 @@
+[
+ {
+  "k": "gen:1677",
+  "t": "**https://example.com/path?q=1&r=2#f [a 🙂 b](https://example.com/a_b)**\n  - 🙂 https://x.y/a*b*c🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "lines": [
+   {
+    "type": "div",
+    "code": false,
+    "kids": [
+     "**https://example.com/path?q=1&r=2#f [a 🙂 b](https://example.com/a_b)**"
+    ]
+   },
+   {
+    "type": "div",
+    "code": false,
+    "kids": [
+     "  - ",
+     "[🙂]",
+     " https://x.y/a*b*c",
+     "[🏴󠁧󠁢󠁥󠁮󠁧󠁿]",
+     ""
+    ]
+   }
+  ],
+  "whole": [
+   [
+    77,
+    79
+   ],
+   [
+    97,
+    111
+   ]
+  ]
+ },
+ {
+  "k": "gen:870",
+  "t": "> hello world<id:guide>\nhttps://x.y/a*b*c🙂\\[x\\[",
+  "lines": [
+   {
+    "type": "blockQuote",
+    "code": false,
+    "q": "> ",
+    "kids": [
+     "hello world<id:guide>"
+    ]
+   },
+   {
+    "type": "div",
+    "code": false,
+    "kids": [
+     "https://x.y/a*b*c",
+     "[🙂]",
+     "\\[x\\["
+    ]
+   }
+  ],
+  "whole": [
+   [
+    41,
+    43
+   ]
+  ]
+ },
+ {
+  "k": "link:61",
+  "t": "https://x.y:smile:",
+  "lines": [
+   {
+    "type": "div",
+    "code": false,
+    "kids": [
+     "https://x.y",
+     "[:smile:]",
+     ""
+    ]
+   }
+  ],
+  "whole": [
+   [
+    11,
+    18
+   ]
+  ]
+ },
+ {
+  "k": "gen:1113",
+  "t": "- `__`\\~x\\~ https://x.y/a*b*c 🙂` <game:1558266761101447248> 🙂 https://x.y__ x_y\n> </ping:1558266761101447248>\n## ``[a](https://x.y/a*b*c/🙂) [a 🙂 b](https://example.com/a_b)`` [a 🙂 b](https://x.y/a*b*c)",
+  "lines": [
+   {
+    "type": "div",
+    "code": false,
+    "kids": [
+     "- `__`\\~x\\~ https://x.y/a*b*c ",
+     "[🙂]",
+     "` <game:1558266761101447248> ",
+     "[🙂]",
+     " https://x.y__ x_y"
+    ]
+   },
+   {
+    "type": "blockQuote",
+    "code": false,
+    "q": "> ",
+    "kids": [
+     "</ping:1558266761101447248>"
+    ]
+   },
+   {
+    "type": "div",
+    "code": false,
+    "kids": [
+     "## ``[a](https://x.y/a*b*c/🙂) [a 🙂 b](https://example.com/a_b)`` [a 🙂 b](https://x.y/a*b*c)"
+    ]
+   }
+  ],
+  "whole": [
+   [
+    30,
+    32
+   ]
+  ]
+ }
+]

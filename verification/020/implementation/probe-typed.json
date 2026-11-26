@@ -1,0 +1,43 @@
+[
+ {
+  "text": "👍🏽",
+  "written": "👍🏽",
+  "d": [
+   "line 0: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"👍🏽\"]]"
+  ],
+  "kids": [
+   [
+    "👍",
+    "🏽"
+   ]
+  ]
+ },
+ {
+  "text": ":thumbsup::skin-tone-3:",
+  "written": ":thumbsup::skin-tone-3:",
+  "d": [
+   "line 0: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\":thumbsup::skin-tone-3:\"]]"
+  ],
+  "kids": [
+   [
+    ":thumbsup:",
+    ":skin-tone-3:"
+   ]
+  ]
+ },
+ {
+  "text": "<:a:1><:b:2>",
+  "written": "<:a:1><:b:2>",
+  "d": [
+   "line 0: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"<:b:2>\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"<:a:1>\",\"<:b:2>\"]]"
+  ],
+  "kids": [
+   [
+    "<:a:",
+    "1>",
+    "[<:b:2>]",
+    ""
+   ]
+  ]
+ }
+]

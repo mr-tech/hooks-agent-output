@@ -1,0 +1,491 @@
+{
+ "pastes": [
+  {
+   "key": "140|4|start",
+   "text": "> q",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "140|6|start",
+   "text": "> q",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "143|4|start",
+   "text": "> a\nb",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "143|6|start",
+   "text": "> a\nb",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "148|4|start",
+   "text": "> > nested",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "148|6|start",
+   "text": "> > nested",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "149|4|start",
+   "text": "> **b**",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "149|6|start",
+   "text": "> **b**",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "150|4|start",
+   "text": ">  two spaces",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "150|6|start",
+   "text": ">  two spaces",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "151|4|start",
+   "text": " > leading space",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "151|6|start",
+   "text": " > leading space",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "153|4|start",
+   "text": "> # head",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "153|6|start",
+   "text": "> # head",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "154|4|start",
+   "text": "> - item",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "154|6|start",
+   "text": "> - item",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "156|4|start",
+   "text": "> ",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "156|6|start",
+   "text": "> ",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "158|4|start",
+   "text": "> a\n>>> b",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "158|6|start",
+   "text": "> a\n>>> b",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "368|4|start",
+   "text": "> quoted",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "368|6|start",
+   "text": "> quoted",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "386|4|start",
+   "text": "> __\\[x\\[__\n  - **https://x.y/a(b)c",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "386|6|start",
+   "text": "> __\\[x\\[__\n  - **https://x.y/a(b)c",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "395|6|start",
+   "text": "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "409|4|start",
+   "text": "> `*_<t:1700000000:T> <id:customize>_*` a",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "409|6|start",
+   "text": "> `*_<t:1700000000:T> <id:customize>_*` a",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "424|4|start",
+   "text": "> <game:1558266761101447248>:smile:",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "424|6|start",
+   "text": "> <game:1558266761101447248>:smile:",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "535|4|start",
+   "text": "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "535|6|start",
+   "text": "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "550|4|start",
+   "text": "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "550|6|start",
+   "text": "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "570|4|start",
+   "text": "> https://example.com/a_b🙂",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "570|6|start",
+   "text": "> https://example.com/a_b🙂",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "574|4|start",
+   "text": "> [🙂](https://x.y) https://x.y 🙂",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "574|6|start",
+   "text": "> [🙂](https://x.y) https://x.y 🙂",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "578|4|start",
+   "text": "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "578|6|start",
+   "text": "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "622|4|start",
+   "text": "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "622|6|start",
+   "text": "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "641|4|start",
+   "text": "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "641|6|start",
+   "text": "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "644|4|start",
+   "text": "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "644|6|start",
+   "text": "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "650|4|start",
+   "text": "> @here \\_x\\_",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "650|6|start",
+   "text": "> @here \\_x\\_",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "656|4|start",
+   "text": "> [<:hooks:1558266761101447248>](https://x.y)",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "656|6|start",
+   "text": "> [<:hooks:1558266761101447248>](https://x.y)",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "661|4|start",
+   "text": "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "661|6|start",
+   "text": "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "665|4|start",
+   "text": "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "665|6|start",
+   "text": "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "703|4|start",
+   "text": "> https://x.y/a*b*c 🙂<@&1558266761101447248>",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "703|6|start",
+   "text": "> https://x.y/a*b*c 🙂<@&1558266761101447248>",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "708|4|start",
+   "text": "> <t:1700000000:R>1️⃣",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "708|6|start",
+   "text": "> <t:1700000000:R>1️⃣",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "716|4|start",
+   "text": "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "716|6|start",
+   "text": "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "729|4|start",
+   "text": "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "729|6|start",
+   "text": "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "739|4|start",
+   "text": "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "739|6|start",
+   "text": "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "752|4|start",
+   "text": "> _https://example.com/a_b 🙂",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "752|6|start",
+   "text": "> _https://example.com/a_b 🙂",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "760|4|start",
+   "text": "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "760|6|start",
+   "text": "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "766|4|start",
+   "text": "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "766|6|start",
+   "text": "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "798|4|start",
+   "text": "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "798|6|start",
+   "text": "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "819|4|start",
+   "text": "> `||_tail _||\n<id:home> <t:1700000000:S>",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "819|6|start",
+   "text": "> `||_tail _||\n<id:home> <t:1700000000:S>",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "827|4|start",
+   "text": "> ``*1️⃣*``",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "827|6|start",
+   "text": "> ``*1️⃣*``",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "838|4|start",
+   "text": "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "838|6|start",
+   "text": "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "858|4|start",
+   "text": "> __\\:x\\:",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "858|6|start",
+   "text": "> __\\:x\\:",
+   "base": ">>> a",
+   "place": "start"
+  },
+  {
+   "key": "871|4|start",
+   "text": "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)",
+   "base": ">>> a\nb",
+   "place": "start"
+  },
+  {
+   "key": "871|6|start",
+   "text": "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)",
+   "base": ">>> a",
+   "place": "start"
+  }
+ ],
+ "gen469": "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>"
+}

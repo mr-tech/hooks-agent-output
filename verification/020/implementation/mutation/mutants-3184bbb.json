@@ -1,0 +1,307 @@
+[
+ {
+  "id": "stub: withPasses holds no body beyond withLineModel",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "): Editor {\n  withLineModel(editor);\n",
+  "new": "): Editor {\n  return withLineModel(editor);\n  withLineModel(editor);\n",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts",
+   "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-7: the carry wrapped on insertBreak only",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  editor.insertSoftBreak = splitting(insertSoftBreak);",
+  "new": "  editor.insertSoftBreak = insertSoftBreak;",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "AC-2.9 mutant 1: a carry that never fires",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (carries) Transforms.setNodes(editor, CARRIED, { at: [lineIndex + 1] });",
+  "new": "    if (carries && lineIndex < 0) Transforms.setNodes(editor, CARRIED, { at: [lineIndex + 1] });",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "NM-8: a carry applied to a paste",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "        if (inserted && lineIndex >= 0) stripCreated(editor, lineIndex + 1, breaks);",
+  "new": "        if (inserted && lineIndex >= 0) for (let i = 1; i <= breaks; i += 1) Transforms.setNodes(editor, CARRIED, { at: [lineIndex + i] });",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts"
+  ]
+ },
+ {
+  "id": "AC-2.9 mutant 3: no typed quote marker taken in on a carried marker",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      if (markerKept && content.startsWith(QUOTE_MARKER)) {",
+  "new": "      if (markerKept && content.startsWith(QUOTE_MARKER) && index < 0) {",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-68: a carry that ignores a multi-line quote",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      return text.startsWith(QUOTE_MARKER) && !continued && (!insideFence || fenceQuoted);",
+  "new": "      return text.startsWith(QUOTE_MARKER) && (!insideFence || fenceQuoted);",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-69: a carry that ignores a fence opened on an unquoted line",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      return text.startsWith(QUOTE_MARKER) && !continued && (!insideFence || fenceQuoted);",
+  "new": "      return text.startsWith(QUOTE_MARKER) && !continued;",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+  ]
+ },
+ {
+  "id": "QAF-8: a carry refused on every line inside any fence",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      return text.startsWith(QUOTE_MARKER) && !continued && (!insideFence || fenceQuoted);",
+  "new": "      return text.startsWith(QUOTE_MARKER) && !continued && !insideFence;",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+  ]
+ },
+ {
+  "id": "AN-1 point 3: the strip of a split line on editor.apply (48eb60a form)",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  let afterHistory = false;\n",
+  "new": "  let afterHistory = false;\n  const { apply } = editor;\n  editor.apply = (op) => apply(op.type === 'split_node' && op.path.length === 1 ? { ...op, properties: { ...op.properties, type: 'div', quotePrefix: undefined, carried: undefined } } : op);\n",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts"
+  ]
+ },
+ {
+  "id": "NM-10: select-all then Delete keeps the stored marker",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (whole && editor.children.length === 1) stripCreated(editor, 0, 1);",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "NM-15: the caret left where the passes made an emoji",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  Transforms.select(editor, next);",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-3: the code pass re-decides only the lines holding the selection",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (same) return;",
+  "new": "    if (same || !held.has(index)) return;",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts"
+  ]
+ },
+ {
+  "id": "AC-2.10: the passes rewrite every line on every change",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (same) return;",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts"
+  ]
+ },
+ {
+  "id": "NM-5: a pass run inside normalizeNode at the root",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  editor.onChange = (change) => {\n",
+  "new": "  const { normalizeNode } = editor;\n  editor.normalizeNode = (entry, o) => { if (entry[1].length === 0) runPasses(editor, options, 'none'); normalizeNode(entry, o); };\n  editor.onChange = (change) => {\n    afterHistory = true;\n",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-21: the passes apply after an undo",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    undo();\n    if (editor.operations.length > before) afterHistory = true;",
+  "new": "    undo();",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-26: code state as a separate set_node beside the replacement",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (children) writes.push([index, { ...line, ...state, children }]);",
+  "new": "    if (children) { writes.push([index, { ...line, children }]); sets.push([index, state]); }",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts"
+  ]
+ },
+ {
+  "id": "AC-2.5: the passes run after the inner onChange",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (edited && !skip) runPasses(editor, options, known);\n    known = new Set(editor.children);\n    onChange(change);",
+  "new": "    onChange(change);\n    if (edited && !skip) runPasses(editor, options, known);\n    known = new Set(editor.children);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.fence-and-quote-keystrokes-reach-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "AC-2.2 released form: a fragment inserted as nodes",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    dom.insertFragmentData = () => false;\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-25: the dragged text taken from the DOM clone",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    data.setData('text/plain', flattenNodeText(editor.getFragment()));",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx"
+  ]
+ },
+ {
+  "id": "F-23: the fragment wrapper writes on every return path",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (!data.getData(FRAGMENT_FORMAT)) return;\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx"
+  ]
+ },
+ {
+  "id": "AC-2.15: the typed route straightened (the released repair)",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  editor.insertBreak = splitting(insertBreak);",
+  "new": "  editor.insertBreak = splitting(insertBreak);\n  const { insertText } = editor;\n  editor.insertText = (text, o) => insertText(text.replace(/[\\u2018\\u2019]/g, \"'\").replace(/[\\u201C\\u201D]/g, '\"'), o);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx"
+  ]
+ },
+ {
+  "id": "AC-2.15: a loader that straightens on load only",
+  "file": "src/components/SlateEditor/utils/getInitialValue.ts",
+  "old": "  editor.children = input.split('\\n').map(plainLine);",
+  "new": "  editor.children = input.replace(/[\\u2018\\u2019]/g, \"'\").replace(/[\\u201C\\u201D]/g, '\"').split('\\n').map(plainLine);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts",
+   "src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts"
+  ]
+ },
+ {
+  "id": "AC-2.1: a loader that types a fence line itself",
+  "file": "src/components/SlateEditor/utils/getInitialValue.ts",
+  "old": "  editor.operations = [];\n  return editor.children;",
+  "new": "  editor.operations = [];\n  return editor.children.map((line) => (JSON.stringify(line).includes('```') ? { ...line, code: true } : line));",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts"
+  ]
+ },
+ {
+  "id": "NM-2: the typed route skips the emoji pass the loader runs",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  emojiPass(editor, surface, changedSince(editor, known));",
+  "new": "  if (known === 'none') emojiPass(editor, surface, changedSince(editor, known));",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx"
+  ]
+ },
+ {
+  "id": "AC-2.9 Backspace column: a line inside a multi-line quote unquoted (48eb60a form)",
+  "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+  "old": "  if (atTextStart && line.type === 'blockQuote' && line.quotePrefix) {",
+  "new": "  if (atTextStart && line.type === 'blockQuote') {",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+  ]
+ },
+ {
+  "id": "AC-2.9 Backspace column: a quote line not unquoted",
+  "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+  "old": "  if (atTextStart && line.type === 'blockQuote' && line.quotePrefix) {",
+  "new": "  if (atTextStart && line.type === 'blockQuote' && line.quotePrefix && lineIndex < 0) {",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "NM-19: a renamed quote class",
+  "file": "src/components/SlateEditor/utils/renderElementFactory.tsx",
+  "old": "className=\"blockQuoteContainer\"",
+  "new": "className=\"blockQuote\"",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-19: a code line without its spellcheck setting",
+  "file": "src/components/SlateEditor/utils/renderElementFactory.tsx",
+  "old": "className=\"codeBlock\" spellCheck={false}",
+  "new": "className=\"codeBlock\"",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx"
+  ]
+ },
+ {
+  "id": "NM-13: the line comparator ignores the code state",
+  "file": "src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts",
+  "old": "  .filter(([key, value]) => key !== 'children' && key !== 'carried' && value !== undefined)",
+  "new": "  .filter(([key, value]) => key !== 'children' && key !== 'carried' && key !== 'code' && value !== undefined)",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "emojiLayout: a line parsed with an odd fence closed (the unit form)",
+  "file": "src/components/SlateEditor/utils/emojiLift.ts",
+  "old": "  const tree = parseLossless(surface, text);",
+  "new": "  const tree = parseLossless(surface, text.split('```').length % 2 === 0 ? `${text}\\nx\\n\\`\\`\\`` : text);",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx"
+  ]
+ },
+ {
+  "id": "codeFence reader: a second reader of code state (indented lines)",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      code: isCodeLine(fence, text), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+  "new": "      code: isCodeLine(fence, text) || text.startsWith('    '), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx"
+  ]
+ }
+]
