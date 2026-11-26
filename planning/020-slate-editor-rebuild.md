@@ -50,6 +50,23 @@ Lane: full
 | 2026-11-26T13:44 | R-23 | planner-hooks-020 | Registered QA Phase 1's re-key of AC-2.11's operations-per-changed-line limb on revision 8: no finding; point 9's figures re-derived from its captures; the plain and empty members' mutant named NM-30 (prediction by construction, owed the implementer's red run); QA's QAF-17 note corrected in place (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 8, record `489678f3`). |
 | 2026-11-26T13:48 | R-24 | planner-hooks-020 | Registered the critique cycle 4 pass 1 on revision 8: APPROVED for implementation, no new finding, cycle closed; its stated limit on the plain and empty members' mutant is met by QA's NM-30 (R-23) (`critiques/020-slate-editor-rebuild-critique.md`, record `057392ad`). Status-Detail brought current: ready for implementation. |
 
+## Resumption State
+
+Checkpointed 2026-11-26T13:48Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 8 approved by every pre-code gate, R-24
+committed (record `e83952b4`). Nothing uncommitted in the plan; no scratchpad entry kept; no process running. Website not touched
+(read only).
+
+- **Done:** revisions 5 to 8 folded every gate's findings since revision 4. No owner question is open. The 13:33Z constraint is
+  spent, applied as X-19. The 13:41Z constraint expires with revision 8's reads, all three folded with no finding (R-22 to R-24).
+- **Next:** nothing is owed from the planner. Implementation starts on steering's word (blocks 13:45Z, 13:46Z), and waits on his
+  choice of implementer launch (V-123). After approval, a finding or ruling that changes no code, test or pre-release verifier is
+  parked as a Planner batch row and folded at the seam after the last milestone's QA Phase 2. A finding that changes a criterion
+  of M2 while it is open is a milestone-level scope delta, which goes to him through steering.
+- **Approach notes:** the planner's choices are agent-authored and argued in the Design constraints: `slate-history`; the fence
+  count with 019's run; the strip on the input path; the passes' line write (`48eb60a`'s `rebuildLines` form with code state folded
+  in); Fragments option (a) with the `setFragmentData` wrapper. A later finding against any of them is answered from AN-9's and
+  steering's figures.
+
 ## Reading Order
 
 Each role reads these sections, in order; everything else is reference, reached when a named section cites it.
