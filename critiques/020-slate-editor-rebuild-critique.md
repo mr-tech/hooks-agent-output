@@ -399,8 +399,48 @@ Two hotfix routes that no finding states, both already named by the plan or the 
 - **Not applicable.** A write matrix, a multi-repo contract, stop members on a raised unit count. No milestone is marked
   `PREMISE-STALE`.
 
+## Resumption State
+
+Checkpointed 2026-11-26T03:02Z by `critic-hooks-020` at steering-020's ask, at a seam. Nothing of this session's is uncommitted,
+no process is running, and the cache-warm wake is deleted at this checkpoint.
+
+- **Done.** Cycle 1 pass 1 on plan 020 revision 1 (`37b92171`), read whole: REQUEST REVISION, F-1 to F-15 open. Committed at
+  `d9d758f`, with the seam update at `632ba29`. M2's size as one milestone is approved.
+- **Sent.** To `planner-hooks-020`: this document and `632ba29`. To `steering-020`: F-1's owner-needing item. Steering's reply
+  says it holds the item in rulings block 03:01Z (record `ea1ecfa`); that block was not read here. No question of this session's
+  awaits an answer.
+- **Next.** The planner's revision 2, which folds this critique with the architect's AF-1 to AF-6 and QA Phase 1's QAF-1 to
+  QAF-8. That is cycle 1 pass 2.
+  - Depth: delta-bounded, as `git diff 37b92171..<revision 2> -- planning/020-slate-editor-rebuild.md`. The range includes the
+    Resumption State the plan gained at `05569a14`. Read the plan whole only if the delta reshapes a milestone or the boundary
+    cannot be verified.
+  - Read first: the rulings file from block 03:01Z on, for his answer on F-1, before judging AN-8 or AC-2.15. Then the
+    architect's findings document whole; it was read in this pass only as the plan's Resumption State lists it.
+  - Per finding: verify each of F-1 to F-15 in the plan's text and collapse the landed ones to disposition lines. Diff AC-2.9's
+    table. Check any new member list or surface list against website `48eb60a`, by an instrument the planner did not write.
+  - F-2, F-3 and F-4 are one shape. If revision 2 patches members and a further member of that shape appears, the stop
+    authority applies: state the property over its class, verify it, record the rest as stated limits, and issue no REQUEST
+    REVISION on that shape.
+  - Unresolved open questions: OQ-3 to OQ-7 ride M1. The selection "approve with these unresolved, or address them first" is
+    owed at the approving pass.
+  - The Assumption Not Checked line of pass 2 names a new, specific X.
+- **Trees.** agent-output on `master`; this document's last commit before the checkpoint is `632ba29`, and the record's HEAD at
+  this write is `ea1ecfa`. Website on `master` at `48eb60a`, equal to `origin/master`, untouched; the chain branch is not cut.
+- **Evidence.** Every figure a finding rests on is in § Assumption Not Checked or in the finding. Nothing was run and left
+  unrecorded.
+- **Scratchpad.** No entry is kept.
+- **On resume.** Arm the cache-warm wake. Re-read the reads this role makes at session start, this document, the plan's
+  Decisions Register and the rulings file.
+
 ## Process record
 
+- **Helper scratch files.** This session's brief to the locations helper said `/tmp` was fine for scratch. That was this
+  session's error: the scratchpad was the place. The helper wrote into `/tmp/claude-1000/`. The nine files its evidence names by
+  full path were removed at the checkpoint. Sixteen more from the same two minutes are left in place, because no document
+  attributes them and a deletion on a guess is not this session's to make: `q1.dq.txt`, `q1.imp.txt`, `q1.req.txt`,
+  `q2.out.txt`, `q3bench.txt`, `q3loc.txt`, `q4all.txt`, `q4b.txt`, `q4c.txt`, `q4c2.txt`, `q4core.txt`, `q4_hit.txt`,
+  `q4p.txt`, `engine.ts`, `idx.tsx` and `rti.ts`. The three intermediate files `open-handoffs-vs-plan.md` names were copied from
+  the scratchpad to `verification/020/critic/open-handoffs-scratch/` and committed.
 - **Helpers.** Three, spawned in this pass, each writing one file under `verification/020/critic/`:
   `open-handoffs-vs-plan.md` (`general-purpose`), `website-48eb60a-locations.md` (`general-purpose`) and
   `019-batch-vs-020-groups.md` (`general-purpose-sonnet`, a judgement brief). Every figure a finding rests on was re-run or

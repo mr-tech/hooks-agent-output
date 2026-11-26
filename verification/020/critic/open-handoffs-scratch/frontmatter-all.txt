@@ -1,0 +1,288 @@
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/preview-fenced-code-block-test-hand-rolled-renderer-2026-11-24.md
+UUID: c4ab4b44
+Status: Open
+Status-Detail: "A preview test renders through its own renderToStaticMarkup helper instead of the project's DOM harness, which the Test Conventions call a hand-rolled renderer. Owed: convert it, with a red mutation recorded. Blocks nothing."
+Owning-Stage: implementer
+Review-Trigger: when `website/src/utils/markdown/__tests__/preview.fenced-code-block-draw.test.ts` is next edited, or when a chain next changes the preview's fenced-code-block drawing after plan 019 closes
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/fix-desktop-draft-as-typed-residue-2026-11-21.md
+UUID: 9e2b7c14
+Status: Open
+Status-Detail: "Two limits that fix-desktop-draft-as-typed ships with, unmeasured and unobserved: the per-keystroke draft-write cost on desktop, and caret behaviour in browsers other than Chrome. Neither gates the release; neither is a finding of the chain."
+Owning-Stage: planner
+Review-Trigger: "when the draft store (src/utils/messageDrafts.ts) or its 1 MiB bound is next changed, or when a report of typing lag in the message editor on desktop, or of a jumping caret in the embed author name or footer in Firefox or Safari, reaches the owner or a stage"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/one-hooks-user-several-discord-accounts-2026-11-08.md
+UUID: aad5cae1
+Status: Open
+Status-Detail: "Sign-out revokes and clears one arbitrary Discord account row when a Hooks user holds several, and the account lookup returns an arbitrary one. A known limit by the owner's ruling (chain 015 D34); nothing is owed unless such a user is found or reported."
+Owning-Stage: planner
+Review-Trigger: when a Hooks user holding more than one Discord Accounts row is found (a database read) or reported
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/website-leftovers-outside-the-formatting-region-2026-11-25.md
+UUID: 33d5b2dc
+Status: Open
+Status-Detail: "Three items plan 019 excluded as outside its region, whose only mention was a chain document or a rulings log: dead thumbnail code, the owner's check of rewritten messages, a generator 304."
+Owning-Stage: "steering thread for the website fixer queue (steering-hooks-fixer)"
+Review-Trigger: "when the website fixer queue next opens a chain, or preview-image-generator is next changed"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md
+UUID: e11d87d1
+Status: Open
+Status-Detail: "Three process conditions from plan 019's retrospective for the editor rebuild's plan. They bind only that effort's planning, and nothing waits on them until it opens."
+Owning-Stage: planner
+Review-Trigger: "when the editor rebuild effort opens: its scoping determination, before the planner writes the plan's acceptance criteria"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md
+UUID: ea29cade
+Status: Open
+Status-Detail: "Items 1 to 3 discharged by fixer chain fix-trpc-batch-limit (website master 76da25c, pushed 2026-11-21T00:45:05Z): batching refused, the middleware sets x-pathname on bare /message and no longer writes x-query-params, the dead overrides key deleted. Item 6 discharged by fixer chain fix-website-dependency-audit (tools/website-dependency-audit.js, daily crontab line 43 6 * * * installed 2026-11-21T01:11Z; its first run carried by handoff/fix-website-dependency-audit-first-run-2026-11-21.md). Items 4, 5 and 7 wait on their own triggers."
+Owning-Stage: Unassigned for items 4, 5 and 7. Implementation (fixer or implementer) once the owner routes each; steering carries the routing. Items 1 to 3 and 6 were routed on his word (steering/website-deps-review-rulings.md, block 2026-11-20T23:44Z). Item 4 is in project-utils.
+Review-Trigger: After chain 018's release, when website's src/pages/api/trpc/[trpc].ts, src/middleware.ts, src/app/_navigation/Redirects/Server.tsx or a dependency entry of package.json is next edited, when a tRPC procedure with a list in its input is added, when @trpc/server or zod next changes version, or when website's hosting changes (ecosystem.config.json or vercel.json is next edited, or a deployment that runs next start is proposed), whichever comes first.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/website-trpc-batching-refusal-outside-caller-read-2026-11-21.md
+UUID: 81699538
+Status: Open
+Status-Detail: "Website master 76da25c (pushed 2026-11-21T00:45:05Z) refuses any /api/trpc request naming more than one call, with a 400. Whether any caller outside the site's own client sends one is unknown: the one post-deploy read taken (a 5-minute window) could not decide it. Owed: a read that can see it, when one of the triggers fires."
+Owning-Stage: steering
+Review-Trigger: "when a caller of /api/trpc outside the site's own client is reported or identified as failing (a script, an integration or a third-party tool whose batched request now gets a 400), or when a production request-level read of /api/trpc status codes is next made for any reason"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/qa-014-bc7-closing-observation-and-test-inventory-2026-11-10.md
+UUID: 8eba7253
+Status: Open
+Status-Detail: "Item 1 (BC-7/AC8's terminal write) discharged by QA 2026-11-11. Left: the ID-less test inventory that chain 014 consumed is still Active (the analyst's), and item 3's vocabulary note. Nothing blocks on either."
+Owning-Stage: analyst (item 2, the inventory's closing judgement); steering (item 3, record vocabulary)
+Review-Trigger: when `analysis/test-inventory-2026-08-26.md` is next edited, or when the next website test effort commissioning an analyst or a planner is scoped
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/preview-image-generator-api-key-in-workflow-files-2026-11-08.md
+UUID: 42fff30d
+Status: Open
+Status-Detail: "preview-image-generator's two deploy workflows carry the /generate API key as a literal, not a GitHub secret. Out of chain 015 by the owner's selection; nothing is changed. This record carries no key value."
+Owning-Stage: Unassigned — the owner routes it (fixer or implementer for the workflow change; the owner for rotation, which no agent can perform)
+Review-Trigger: When either preview-image-generator workflow file is next edited, when the generator's API key is rotated, or when the repository's visibility is changed or reviewed — whichever comes first.
+Secret-Files:
+  - "/usr/local/bin/hooks/preview-image-generator/.github/workflows/prod.yml"
+  - "/usr/local/bin/hooks/preview-image-generator/.github/workflows/preview.yml"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23.md
+UUID: 5b19c3e4
+Status: Open
+Status-Detail: "Two unverified paths of the emoji fix: a guild (custom) emoji chosen from the picker, and mobile keyboard composition (IME). Neither can be driven from the pipeline's box. Open until a signed-in guild session or a phone walk reads them."
+Owning-Stage: steering (steering-hooks-fixer routes; the read is a signed-in walk or the owner's phone)
+Review-Trigger: When the website message editor's emoji insert path (the picker's insert handler or SlateEditor setOnInsert) is next edited, or when a signed-in guild session walk of the editor is next run.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/bug-evaluation-fixes-unclosed-assumptions-2026-11-08.md
+UUID: bf5186e5
+Status: Open
+Status-Detail: "Eight Assumption Not Checked items from chain 015's QA and code-review documents that no later document closes and no other carrier holds, found by the Phase 2D sweep and re-read at their sources. Each names the instrument that would close it and the signature of its falsity. None gates anything shipped."
+Owning-Stage: qa (it reads each item's closing instrument; the per-item owner each source document named is kept below)
+Review-Trigger: when the next website or preview-image-generator effort is scoped, or when a user report names one of the surfaces below (getFromUrl, the /generate endpoint, a stored message's preview image, the Upload Message / sign-out paths)
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/preview-image-generator-host-security-posture-2026-11-08.md
+UUID: 26883e7c
+Status: Open
+Status-Detail: "Five host-posture findings on the preview-image-generator production host (H-001 to M-002 of security/015-preview-image-generator-security-audit.md), accepted by the owner as recorded on 2026-11-08 (rulings 09:43Z: no effort, no mitigation). This record carries them past chain 015's closure; nothing is owed until the trigger fires."
+Owning-Stage: "Unassigned — the owner routes it when the trigger fires: a planner (a security follow-up effort) or a fixer for the code-side items (puppeteer bump, `pipe: true`, `deploy.sh` file modes, action pins); the owner for the host-side items (non-root user and PM2 daemon, firewall, Node interpreter), which no agent can perform"
+Review-Trigger: When puppeteer or generic-pool is next bumped in preview-image-generator; when the generator host is next rebuilt, re-provisioned or its Node interpreter changed; when `.github/deploy.sh` or either generator workflow file is next edited; when a vulnerability in Chrome 116.0.5845.96 or Node 18.17.1 is reported as exploited against the product; or when the premise of the acceptance moves — the audience or data Hooks handles changes (architecture `preview-image-generator.md` P-4's scope clause) — whichever comes first
+Secret-Files:
+  - "hooks-pig:/usr/local/bin/hooks-image-preview-generator/deployed/prod/.env"
+  - "hooks-pig:/etc/.pm2/dump.pm2"
+  - "hooks-pig:/etc/.pm2/dump.pm2.bak"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/project-utils-consumers-outside-workspace-lose-prisma-kysely-2026-11-22.md
+UUID: b47e8a79
+Status: Open
+Status-Detail: "project-utils no longer installs prisma-kysely at runtime (released 2026-11-21). A tree outside the workspace that loads prisma-kysely through project-utils fails at its next re-pin. Known unread: /usr/local/bin/hooks-deprecated/cdn. Waits on a re-pin of such a tree."
+Owning-Stage: owner
+Review-Trigger: "when /usr/local/bin/hooks-deprecated/cdn, or any other tree outside /usr/local/bin/hooks/website that names project-utils, is next re-pinned or re-installed against project-utils master"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+UUID: 26c40e4f
+Status: Open
+Status-Detail: "Carrier of plan 017's post-deploy rows B-6 to B-11 (QA's register) and the forward items that only production can decide, opened at devops Stage 1; both releases are live (E-WEBSITE-PUSH 2026-11-19T20:11Z, E-GENERATOR-PUSH 20:14Z, E-GENERATOR-START 20:15Z) and B-11 is executed; B-6 to B-10 are unread but B-7's first post-website read is 0 failures. B-7 is read by the scheduled headless reader B7R and B-10 by B10R (kit verification/017/post-deploy/kit/); B-6, B-8 and B-9 were moved to a test-account session by his selection (017 rulings block 2026-11-20T02:41Z) and executed PASS on 2026-11-20 (aaccb15), their item handoffs closed Addressed; B-11 is devops's at each deploy. Open: B-7 and B-10. No row gates the release act or the commit."
+Owning-Stage: devops
+Review-Trigger: "the scheduled readers' completion rows (B7R, B10R: last cell run-B7R-complete or run-B10R-complete in this record's changelog) and his look report on B-6, B-8 and B-9 after both releases are live; for F-7, the next UAT walk that opens a delete warning or the image dialog in a real browser, or the next change to ImageUploader.tsx or WarningDialog.tsx"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/website-018-standing-risks-save-toast-and-lint-stack-2026-11-20.md
+UUID: 1a8baa02
+Status: Open
+Status-Detail: "Two post-release falsifiers from plan 018's Risks table that only later events can decide: RK-3 (a stored message above a new list bound cannot be re-saved with Save, which shows a reason-less toast) and RK-5 (the lint stack sits on an ESLint major npm marks deprecated). Plan 018 is released; both are stated limits he accepted (D-10, X-16)."
+Owning-Stage: steering
+Review-Trigger: "for RK-3: a user report, or an observation by a stage, of the editor's 'Error. Failed to save message. Please try again.' toast on a message the user did not just paste, or the next edit to the editor's Save error handling; for RK-5: when a lint dependency (eslint, eslint-config-airbnb, eslint-plugin-react, typescript-eslint, eslint-config-next) next fails to install or load, or is next bumped"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/statbot-api-key-env-schema-2026-11-21.md
+UUID: c07b0565
+Status: Open
+Status-Detail: "STATBOT_API_KEY is read from process.env directly by the two Statbot API handlers rather than through src/env.mjs. Owed only when env.mjs next enters a scope; blocks nothing."
+Owning-Stage: Implementation (fixer or implementer) whose scope next includes website src/env.mjs
+Review-Trigger: When website src/env.mjs next enters a chain's scope.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/anchored-popover-first-load-test-is-order-dependent-2026-11-18.md
+UUID: 3415e799
+Status: Open
+Status-Detail: "The red test for a portaled popover's first load inside an open dialog discriminates only while its first case is the file's first render of Child.tsx. Owed: make every case a first load. Blocks nothing; the fix it guards is a static import."
+Owning-Stage: implementer (the session next editing website's AnchoredPopover tests)
+Review-Trigger: when src/components/AnchoredPopover/__tests__/Child.portal-inside-open-dialog.test.tsx is next edited, or a case is added to it
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/mutant-equivalence-by-argument-unverified-2026-11-19.md
+UUID: fbd149ad
+Status: Open
+Status-Detail: "Seven surviving mutants from chain 017 are dispositioned 'equivalent' by argument alone, with no case on a separating input. In 017, three of three argued equivalences that a case later tested were wrong. Owed: for each, a case driving the input that would separate the two forms (kill it), or a recorded run that shows none exists. Nothing blocks on it."
+Owning-Stage: qa
+Review-Trigger: "when the next chain's diff touches website src/**/leaveWithoutAlert.ts, messageDrafts.ts, withLocalStorage.ts or StyledLink.tsx, or preview-image-generator src/generateImage.ts"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/source-defects-carried-from-the-inbox-2026-11-25.md
+UUID: 33d351d0
+Status: Open
+Status-Detail: "Five website test-hygiene findings (two files with comments outside the comment-gate allowlist, a test that mocks react, a load-sensitive timeout, a real-time sleep, a second load-sensitive timeout) and one seeded edge-import-graph suite test, lodged in INBOX.md and carried by no handoff. None blocks a chain."
+Owning-Stage: steering
+Review-Trigger: A steering thread's next scoping of fixer work in the named repositories, or the owner's word opening one.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/newmessagemodal-preexisting-react-hooks-lint-errors-2026-11-21.md
+UUID: 7ca5ab96
+Status: Open
+Status-Detail: "Three eslint errors in website NewMessageModal.tsx, present at f4baebb and left untouched by fix-import-save-conflict (shipped as is, recorded as debt). A later chain fixes them; until then convention-check reports 3 FAIL for any chain that touches the file."
+Owning-Stage: steering (scopes a chain for it)
+Review-Trigger: "when NewMessageModal.tsx's guild-selection effects or its page Transition refs are next edited, or when a chain touching NewMessageModal.tsx meets these FAILs in convention-check"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/typed-back-edit-leaves-saved-message-draft-2026-11-21.md
+UUID: ffab0db5
+Status: Open
+Status-Detail: "Pre-existing, seen before and after fix-desktop-draft-as-typed: on a saved message, typing an edit back to the saved text and clicking away leaves the draft, and a reload still raises the leave prompt. One mechanism is read: an emptied author name stays {name:''}. A second, content-only case is unexplained. Blocks nothing; owed to the planner as a scoping input."
+Owning-Stage: planner
+Review-Trigger: "when the next website editing or data-loss effort is scoped, when EmbedAuthor.tsx's setName or the MessageProvider draft effect is next edited, or when a user report of a leave-page prompt or a restored draft on a message they did not change reaches the owner or a stage"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/preview-image-generator-drain-under-load-unobserved-2026-11-08.md
+UUID: a1ef1314
+Status: Open
+Status-Detail: "Item 1 (the drain under load) is observed: plan 017's generator deploy stop at 2026-11-19T20:15:08Z drained a process holding a pool in 812 ms against the 12000 ms kill_timeout, no SIGKILL. Item 2 (Chromium after a SIGKILL'd stop with live browsers) is still unobserved: that stop ended in SIGINT, so no SIGKILL happened, and section [5] shows 0 orphaned Chromium. It stays open for item 2 only. Nothing blocks on it."
+Owning-Stage: devops (the stage that reads the generator host at a production deploy)
+Review-Trigger: "for item 2 only, the next production stop of hooks-image-preview-generator-prod that ends in SIGKILL while the stopped process's span shows Created instance above 0 (any later prod.yml deploy or restart that reads that way); and before any PM2 upgrade on the generator host past 5.x"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md
+UUID: 260045f1
+Status: Open
+Status-Detail: "Six small items plan 019 left on the formatting engine, its Discord test oracle and the embed residue count (RK-9). None holds 019's release."
+Owning-Stage: planner
+Review-Trigger: "when the @discord/markdown-wasm pin is next changed, or the next chain touching the formatting region opens"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/preview-image-generator-generic-pool-private-field-2026-11-08.md
+UUID: 942c237b
+Status: Open
+Status-Detail: "Carries chain 015's RK-8 past the chain: preview-image-generator's M8-d fix reaches a private member of generic-pool (_waitingClientsQueue, with a callable dequeue), which a generic-pool release within the ^3.9.0 range can rename or remove. The owner accepted the reach with a startup guard (D36, rulings 09:25Z). Minted at Stage 1 so CR-39, AF-32 and L-C9-4 have a carrier when the plan closes."
+Owning-Stage: devops
+Review-Trigger: when a preview-image-generator commit changes the generic-pool version its package-lock.json resolves (3.9.0 at 8de2b53); the same event triggers handoff/preview-image-generator-host-security-posture-2026-11-08.md
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md
+UUID: d065ca61
+Status: Open
+Status-Detail: "Nineteen architecture-record obligations that chains lodged in INBOX.md and no architect pass has landed (counts in Evidence): Problem Areas, dependency and release reconciliations for website releases 1ad625e to 48eb60a, and the 019 evergreen updates. Nothing here blocks a chain."
+Owning-Stage: architect
+Review-Trigger: The architect's next commission in this record.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/pusher-message-update-channels-are-public-2026-11-19.md
+UUID: 1db173d3
+Status: Open
+Status-Detail: "Pusher channels message-update-<id> are public and carry a save hash only. Left out of the access-defects fixer chain; no stage owns it yet."
+Owning-Stage: steering thread for the website access surfaces (to route it to a stage)
+Review-Trigger: when website src/server/api/routers/shared.ts or src/providers/MessageProvider/usePusher.ts is next edited, or when the next chain touching website access control opens
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/bug-evaluation-research-pm2-show-lines-2026-11-10.md
+UUID: 4e799d3e
+Status: Open
+Status-Detail: "The bug-evaluation research document still advises pm2 show for the F-31 host read in two places; pm2 show also prints environment values from the invoking shell. The lines are the researcher's to strike or re-point. Nothing runs that command today: the owner-side read is verification/015/pig-host-read.sh, which never calls it."
+Owning-Stage: researcher
+Review-Trigger: when a researcher is next commissioned in this record, and before research/codebase-bug-evaluation-2026-11-08.md is closed or its Recommendation 3 or gap G-4 is cited as an instruction for a host read
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/message-edit-header-preexisting-lint-findings-2026-11-21.md
+UUID: b88e8be8
+Status: Open
+Status-Detail: "Five eslint findings in website src/app/message/m/[id]/_layout/Navigation.tsx (2 errors, 3 warnings) were already present at b829314. fix-get-one-absent-not-found left them untouched: shipped as is, recorded as debt. A later chain fixes them. Until then, convention-check reports 5 FAIL for any chain that touches the file."
+Owning-Stage: steering (scopes a chain for it)
+Review-Trigger: "when Navigation.tsx's avatar fallback, its unauthenticated name line or its File menu items are next edited, or when a chain touching Navigation.tsx meets these FAILs in convention-check"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/fix-import-save-conflict-unchecked-hazards-2026-11-21.md
+UUID: 5b0c7a42
+Status: Open
+Status-Detail: "Hazard lines the scoping sweep of fixer chain fix-import-save-conflict did not cover and no stage of the chain checked; the chain is released (website master b829314). Nothing here is known broken."
+Owning-Stage: steering (scopes a chain or an analysis for any of these if the trigger fires)
+Review-Trigger: "when a chain next edits NewMessageModal.tsx's submit path, PresetDialog or Form submit handling, the server message.upsert, EditMessageMenu or the oldMessage flow; or when BC-17 (does Discord return a message with both V2 components and content) is answered"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slate-smart-quote-repair-untested-2026-11-24.md
+UUID: c9255485
+Status: Open
+Status-Detail: "The Slate editor's smart-quote repair has no test, and a mutant that swaps its two replacements survives the whole suite. Owed: a test that reddens on that swap. Blocks nothing."
+Owning-Stage: implementer
+Review-Trigger: when `website/src/components/SlateEditor/withNormalizeNode.ts` `handleElement`'s smart-quote repair is next edited, or when a chain next opens that file's normaliser for change after plan 019 closes
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md
+UUID: 54673438
+Status: Open
+Status-Detail: "Two items plan 016 excludes and does not discharge: the generic failure toast on a refused send (research F-14), and a File component's upload path (with removing File from the add menu). Neither blocks plan 016. The owner is shown both with plan 016 revision 1's Exclusions register."
+Owning-Stage: planner (the next website effort scoped after the owner's rulings below); the owner rules whether each item is planned
+Review-Trigger: "when the owner rules on plan 016's Exclusions X-1 or X-2; when src/utils/sendWebhook.ts's toast or the File component's editor or add-menu entry is next edited; when a user reports a send failing with only the generic toast; or when the existing-items queue of his prompt-2 ruling is done (steering/queue-hooks-rulings.md, selections 1 to 4) and new feature work is next planned"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slate-formatting-rollback-stored-emoji-read-2026-11-25.md
+UUID: 64366e77
+Status: Open
+Status-Detail: "Only if plan 019 is rolled back: whether the old site previews and sends a message the new editor saved with emoji characters has not been read."
+Owning-Stage: devops
+Review-Trigger: "a revert of website master past 48eb60a (plan 019's release) is decided"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md
+UUID: b8d8f875
+Status: Open
+Status-Detail: "The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so the load and the normaliser disagree on the next line. Owed: a fence count that agrees with the engine. Blocks nothing in plan 019, where it is AC-6.9's residue."
+Owning-Stage: implementer
+Review-Trigger: when `src/components/SlateEditor/utils/codeFence.ts` `afterLine`, `getInitialValue.ts` `buildLines` or `withNormalizeNode.ts` `resolveLine` is next edited after plan 019's release
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/hydrated-recent-ids-not-canonicalised-2026-11-21.md
+UUID: 09ed9be5
+Status: Open
+Status-Detail: "A stored recent-message id in non-canonical digits (leading zeros) passes the hydration's filter unchanged, so the recent strip cannot match its row; owed: the hydration passes on messageIdShape's canonical output, with duplicates removed. Blocks nothing."
+Owning-Stage: the fixer or implementer of the next chain that edits `keepMessageNumbers` or `hydratedAuthCallback`
+Review-Trigger: when `keepMessageNumbers` (website `src/server/api/utils/shared.ts`) or `hydratedAuthCallback` (website `src/server/auth.ts`) is next edited
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md
+UUID: 67001740
+Status: Open
+Status-Detail: "Eight eslint errors in website src/components/SlateEditor/index.tsx, present since before plan 019 began. Plan 019 shipped them listed, at website master 48eb60a (2026-11-25T17:39Z); QA's release-tip read still counts 8. The fix goes to the editor rebuild, which rewrites this file. Its sizing document (planning/slate-editor-rebuild-sizing-2026-11-25.md) names this handoff for the rebuild plan to disposition at entry."
+Owning-Stage: steering thread for the Slate formatting effort (steering-hooks-fixer), to route the fix (a fixer round or the effort's next plan)
+Review-Trigger: "the editor rebuild's scoping determination; or, earlier, when src/components/SlateEditor/index.tsx is next edited outside that rebuild"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/record-decisions-carried-from-the-inbox-2026-11-25.md
+UUID: 95e721cc
+Status: Open
+Status-Detail: "Sixteen inbox entries that each ask this record to take or decline an edit to its own convention file (CLAUDE.md), tools, settings, preamble or a closed document, plus one notice whose verbatim owner quote exists nowhere else. None is taken or declined yet; none blocks a chain."
+Owning-Stage: steering
+Review-Trigger: The owner's word on any of these, or the next project cleanup of this record.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/message-link-import-loads-only-mentioning-messages-2026-11-21.md
+UUID: 8e9ccc47
+Status: Open
+Status-Detail: "Known limit, on the owner's ruling: a Message Link import loads a message only if it mentions Hooks.gg or Hooks.gg authored it. Any other message imports as an empty draft with Save off. Waits on the Hooks.gg app being granted the Message Content intent after his application to Discord."
+Owning-Stage: steering-hooks (to start a qa-role read when the trigger fires)
+Review-Trigger: "when the Hooks.gg app (1034527356381044828) is granted the Message Content intent, after the owner's application to Discord"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md
+UUID: d7f207a9
+Status: Open
+Status-Detail: >-
+  Two chain-012 items were each explicitly routed to "handoff material under D18" and no handoff was
+  ever created, so both survived only inside documents that are now in `closed/`. This document is
+  that destination, written after the fact. Both concern the same file - `src/scripts/backfillValid.ts`
+  in `website` - and both are unclosed for the same underlying reason: **no DB-backed instrument
+  exists in this environment**, so neither can be settled by the unit suite that closed everything
+  else on chain 012. Neither is a defect in shipped behaviour; chain 012 released with both known,
+  bounded and accepted on the record. Nothing here reopens chain 012 or amends any of its findings.
+  A third item, from chain 013, was added on 2026-11-11 by owner selection (Item 3).
+Owning-Stage: >-
+  Unassigned. The next step is one decision - whether a DB-backed integration harness is worth
+  building in this repo at all - and only then implementation. Deliberately NOT scoped or sized here:
+  steering performed no investigation beyond verifying that both items exist as quoted and that no
+  other record carries them. If the answer is that the harness is not worth building, the right
+  outcome is to say so on this document and close it, not to leave it open indefinitely.
+Review-Trigger: >-
+  Re-read this if a DB-backed integration harness is proposed for any reason, if `backfillValid.ts`
+  is modified, if a second backfill-style mass-mutation script is written for any table, or if
+  anyone proposes running such a script against a host reached through a unix socket.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/message-init-cached-edits-lost-2026-08-27.md
+UUID: 215003eb
+Status: Open
+Status-Detail: >-
+  A test file (`website/src/utils/__tests__/message-init-route0.test.ts`) pinned a bug in its own
+  transcription of MessageProvider's route-0 mount-effect logic, not in the production module
+  itself — the file imported nothing from `~/` or `bot/`. The pin is deleted by plan 014 (D2: delete
+  the pin, log the bug, no bug fixes in a test-cleanup chain). Whether the defect is live in
+  production was NOT verified by chain 014 (out of scope by ruling); an informal, non-authoritative
+  observation is recorded below and should not be read as a verification.
+Owning-Stage: >-
+  Unassigned. Next step, if anyone picks this up: read `src/providers/MessageProvider/index.tsx`'s
+  route-0 mount effect against the informal observation below and decide whether a fix is still
+  needed, then write a real covering test under `~/providers/MessageProvider` that imports the
+  production module (this deleted file never did).
+Review-Trigger: >-
+  Re-read this if a user reports cached local message edits disappearing after a refresh at
+  `/message/m/0`, or if anyone proposes writing a new test for MessageProvider's route-0
+  initialization.
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/uat-local-stack-test-free-port-race-2026-11-11.md
+UUID: 27ac53dc
+Status: Open
+Status-Detail: "The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated."
+Owning-Stage: fixer or implementer (the next chain that edits tools/uatLocalStack.test.js), with qa judging adequacy
+Review-Trigger: "when tools/uatLocalStack.test.js is next edited, or when a run of it next ends in EADDRINUSE or at a runner timeout"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md
+UUID: 612ecc22
+Status: Open
+Status-Detail: "Behaviour plan 019 shipped that no one read in a real browser, and where a user report about it is recorded. None holds the release."
+Owning-Stage: "steering thread for the Slate formatting effort (steering-hooks-fixer)"
+Review-Trigger: "the first user report about the editor or the preview after plan 019's release, or the editor rebuild's scoping, whichever comes first"
+=== FILE: /usr/local/bin/hooks/agent-output/handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md
+UUID: 5e5eed3b
+Status: Open
+Status-Detail: "Nineteen of plan 019's Planner batch rows, on the preview, the engine adapter, the Discord oracle and their tests, left open when 019 released. Plan 020 (the editor rebuild) excludes them by scope. Owed: each row's change, or its stated limit, by the next chain that edits those files. Blocks nothing."
+Owning-Stage: planner
+Review-Trigger: "when a chain whose scope includes website src/utils/markdown/** (the preview, engine.ts, the oracle helpers or their tests) opens, or when website pnpm-lock.yaml is next changed by a chain (row CR-21)"
