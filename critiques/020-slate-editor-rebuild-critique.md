@@ -31,20 +31,20 @@ path.
 
 | Date | Handoff | Request | Summary |
 |---|---|---|---|
-| 2026-11-26T02:55 | steering-020 (brief `steering/020-brief-critic.md`) | cycle 1 pass 1: plan revision 1, whole-document read | First pass of the cycle, so the whole plan was read at `37b92171`. New findings: F-1 to F-15 (1 HIGH, 9 MEDIUM, 5 LOW), all OPEN. Verdict REQUEST REVISION. M2's size as one milestone is approved. F-1 carries an owner-needing item, sent to steering. Five open questions (OQ-3 to OQ-7) are listed; each rides an M1 step. |
+| 2026-11-26T02:55 | steering-020 (brief `steering/020-brief-critic.md`) | cycle 1 pass 1: plan revision 1, whole-document read | First pass of the cycle, so the whole plan was read at `37b92171`. New findings: F-1 to F-15 (1 HIGH, 9 MEDIUM, 5 LOW), all OPEN. Verdict REQUEST REVISION. M2's size as one milestone is approved. F-1 carries an owner-needing item, sent to steering. Five open questions (OQ-3 to OQ-7) are listed; each rides an M1 step. At the seam, F-4 and F-6 were marked as duplicates of QA Phase 1's QAF-1, QAF-2 and QAF-4. |
 
 ## Verdict
 
 **REQUEST REVISION — cycle 1 pass 1.**
 
 - **Pricing.** M2 is sized to the ask: the rebuild he chose (D-1), 019's editor criteria run again, and the items of the fired
-  handoffs the scoping determination placed in scope. Two things are not priced. M1 has grown from the four questions D-1's
-  question text names to eight, two of which need a mounted prototype of the passes (F-7). And the limbs widened to pastes take
-  in about 2,660 paste cases whose cause no document records (F-4).
+  handoffs the scoping determination placed in scope. One thing is not priced. M1 has grown from the four questions D-1's
+  question text names to eight, two of which need a mounted prototype of the passes (F-7). The paste population the widened
+  limbs take in (F-4) was read by QA Phase 1 while this pass ran, and by its reading adds no work to M2.
 - **M2 as one milestone: approved** (§ Scope Assessment). This approval does not wait on any finding.
 - **What the revision is asked for.** F-1 first: a premise put to him was wrong, and M1's AN-8 does not read the route his own
   code names. Then F-2 to F-10, which are criteria that contradict each other, name a class that does not match the code, or
-  bind something unread. F-4, F-5 and F-7 change what M1 is commissioned to read, so they land before the analyst starts.
+  bind something unread. F-1, F-5 and F-7 change what M1 is commissioned to read, so they land before the analyst starts.
 - **Ladder.** Pass 1 of the cycle. The stop authority has not fired: no finding repeats a shape an earlier revision folded. F-2,
   F-3 and F-4 are three members of one shape, stated once above F-2 so the revision closes it over its class.
 - **Routes to the owner.** One item, through steering: F-1's corrected premise on the curly-quote question.
@@ -150,29 +150,29 @@ members below one by one leaves the shape in place.
   clause the plan writes an expected position for six kinds (fence, backtick and `\` keystrokes; making and unmaking a quote; an
   emoji made by the passes; the escape Delete; a caret inside an emoji). Typing, Backspace, Enter, paste, cut, drop, the picker,
   the move and undo have none. 019's limb gave a hand-written text for every member it bound.
-- **Impact**: The limb cannot be failed outside the six kinds and is false on two it names. The paste members already show 2,661
-  caret disagreements of 15,966 in 019's own differential (F-4).
+- **Impact**: The limb cannot be failed outside the six kinds and is false on two it names. 019's paste differential reports
+  2,661 caret disagreements of 15,966; QA's QAF-2 reads them as the probe's oracle, which is one more missing expected
+  position: where the caret lands after a paste at a quote line's start (F-4).
 - **Recommendation**: The limb's domain is the members it gives a position for. Each further member kind gets a row (the kind,
   where `z` lands, the selection's state), or is named outside the limb with its reason. A criterion that selects an outcome
   from a finite set of states carries its table.
 
-**F-4 MEDIUM cycle 1 pass 1 — The paste members cite a superseded count and take in about 2,660 disagreements nobody has read.**
+**F-4 MEDIUM cycle 1 pass 1 — The paste members cite a superseded count, and 019's paste probe reports about 2,660 text and caret disagreements. Duplicates: QAF-1, QAF-2 in qa/020-slate-editor-rebuild-qa.md**
 - **State**: OPEN
 - **Location**: AC-2.2 ("code review's 15,966-paste differential of 019, whose 246 shared fresh-load failures become members");
   AC-2.5 and AC-2.6 through the edit class's paste member.
 - **Description**: The capture `verification/019/impl/m6-fix5-tip-40947a6/compare-paste-a7ad3f2-vs-40947a6.out.txt` reads, for
   15,966 pastes: at `a7ad3f2` 85 fresh-load, 2,658 text and 2,661 caret disagreements; at `40947a6` 81, 2,658 and 2,661. So
-  the 246 is the figure at Fix Round 3's trees, and the figure at `48eb60a` is unread. The same capture holds the text and
-  caret disagreements, 16.6% and 16.7% of the pastes, shared by both trees. 019 left them outside its limbs (AC-6.9 Residue: "a
-  paste other than the listed members: into a non-empty editor"), and no document records their cause (research G-4: "Not probed
-  by the chain"; 019's CR-26 batch row: "not re-derived here"). AC-2.5 and AC-2.6 now bind "a paste … into an empty and a
-  non-empty editor". This pass did not read what the probe's text and caret counts compare. Whether they are the editor's
-  defects at the base or the probe's own expectation is the unread part.
-- **Impact**: If they are the editor's, M2 takes on pre-existing paste fixes that D-1's option text does not name and the size
-  line does not hold. If they are the probe's, the citation sends QA to a wrong oracle.
-- **Recommendation**: M1 reads at `48eb60a` what the three counts are and what causes them, before AC-2.2, AC-2.5 and AC-2.6
-  name paste members. This is an unverified premise, so it is the analyst's. The plan then replaces "246" with the figure and
-  its capture, or drops the count and keeps the property.
+  the 246 is the figure at Fix Round 3's trees. The same capture holds the text and caret disagreements, 16.6% and 16.7% of
+  the pastes, shared by both trees. 019 left them outside its limbs (AC-6.9 Residue: "a paste other than the listed members:
+  into a non-empty editor"), and 019's record holds no cause for them (research G-4: "Not probed by the chain"). AC-2.5 and
+  AC-2.6 now bind "a paste … into an empty and a non-empty editor".
+  Read at the seam, after this pass's first commit: QA Phase 1 re-ran the probe at `48eb60a`. Its QAF-1 gives 81 fresh-load
+  failures there, with their keys. Its QAF-2 reads the text and caret counts as the probe's own oracle, which places a paste
+  before a quote line's hidden marker. The figures match this pass's read. QAF-2's cause was not re-derived here.
+- **Impact**: As QA states it. If QAF-2 holds, the 2,660 add no work to M2, and the citation as written sends a reader to a
+  wrong oracle.
+- **Recommendation**: The fold takes QAF-1 and QAF-2. Nothing further is owed to this finding, and no M1 read is needed for it.
 
 **F-5 MEDIUM cycle 1 pass 1 — The engine-not-ready state is scoped to AC-2.19, and every other criterion is a function of it.**
 - **State**: OPEN
@@ -189,8 +189,8 @@ members below one by one leaves the shape in place.
 - **Recommendation**: AN-6's first read is the enumerator. The plan states, for each of AC-2.3, AC-2.4, AC-2.5, AC-2.7 and
   AC-2.8, whether it holds unchanged in the not-ready state or is deferred to AC-2.19's settle.
 
-**F-6 MEDIUM cycle 1 pass 1 — The surfaces class does not match the type it enumerates.**
-- **State**: OPEN
+**F-6 MEDIUM cycle 1 pass 1 — The surfaces class does not match the type it enumerates. Duplicates: QAF-4 in qa/020-slate-editor-rebuild-qa.md**
+- **State**: OPEN. The first paragraph is QAF-4's finding. The two further gaps below it are this critique's alone.
 - **Location**: § M2, "The text classes", **surfaces**; AC-2.1, AC-2.2, AC-2.5, AC-2.6, AC-2.7, AC-2.8, AC-2.10. Website
   `48eb60a` `src/utils/markdown/engine.ts` `Surface` (`keyof typeof SURFACE_MASKS`); `SlateEditor/index.tsx` `Props`.
 - **Description**: The plan lists "full mode on `content`, `embedDescription`, `fieldValue` and `v2Text`; partial mode on
@@ -408,8 +408,12 @@ Two hotfix routes that no finding states, both already named by the plan or the 
 - **Evidence placement.** The critic's captures sit under `verification/020/critic/`, after the precedent
   `verification/015/critic-m5h-render-probes/`. Nothing outside `critiques/` and that folder was written.
 - **Seam order.** The architect's findings and QA Phase 1's strategy were committed while this pass ran (`8c9ab12f`,
-  `e49f2bf1`). Neither was read before this write, so no finding carries a `Duplicates:` mark. A-12 of
-  `architecture/website.md`, which the conformance pass added, was seen when reading A-11.
+  `e49f2bf1`). Neither was read before this critique's first commit (`d9d758f`). A-12 of `architecture/website.md`, which the
+  conformance pass added, was seen when reading A-11. At the seam after that commit, the plan's Resumption State and QA's
+  QAF-1, QAF-2 and QAF-4 were read. F-4 and F-6 then took their `Duplicates:` marks, F-4's text was rewritten around QA's read,
+  and the Verdict's pricing line was corrected. The architect's findings were read only as the plan's Resumption State lists
+  them: AF-1 adds undo members to AN-1, which raises the price F-7 asks for; AF-5 and AF-6 touch F-8's sixth member and F-5
+  without repeating either.
 - **Record check.** `node tools/check-repo.js` at session start: PASS, 256 baselined, with the index-stale warning and the
   out-of-scope warning F-12 cites. No orphan in `critiques/`.
 - **The website tree.** Read at `origin/master` only. Nothing was built, run or switched.
