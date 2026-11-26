@@ -3,9 +3,9 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Resolved
-Status-Detail: "Cycle 3 closed at pass 2 on plan revision 7: APPROVED for implementation, as the critic's gate alone. F-1 to F-24 are resolved, each verified in a delta. No open question. Implementation still waits on the architect's delta pass and QA Phase 1's re-key of revision 7."
-Artifact-Revision: 7 — the delta from revision 6, read as git diff 517ac1f1..058fac70
-Reviewed-At: "058fac70 — repos=agent-output; website read at 48eb60a (origin/master)"
+Status-Detail: "Cycle 4 opened and closed at pass 1 on plan revision 8, a narrow re-read of AC-2.11's operations-per-changed-line limb: APPROVED for implementation, as the critic's gate alone. No new finding; one stated limit carried to QA (the limb's plain and empty members have no named mutant yet). F-1 to F-24 are resolved. No open question. Implementation still waits on QA's re-key of the limb and the architect's delta read of revision 8."
+Artifact-Revision: 8 — the delta from revision 7, read as git diff 058fac70..2db817c6
+Reviewed-At: "2db817c6 — repos=agent-output; website not read this pass"
 Verdict: APPROVED
 ---
 
@@ -15,6 +15,10 @@ Verdict: APPROVED
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 4 pass 1.** `git diff -U1 058fac70 2db817c6 -- planning/020-slate-editor-rebuild.md`, all 7 hunks (43 lines
+added, 10 removed by `--numstat`). `steering/020-rulings.md` blocks 13:33Z and 13:41Z. The analysis's § AN-9 (a) point 9 at
+`8e7c9eb7`, with its four captures `verification/020/analysis/an9/an9a-opcount-*.jsonl`.
 
 **Read for cycle 3 pass 2.** `git diff -U1 517ac1f1 058fac70 -- planning/020-slate-editor-rebuild.md`, all 10 hunks (50 lines
 added, 15 removed by `--numstat`). QA's § Phase 1 re-key on revision 6 at `a16c67c0`, from "Where a move is made" through QAF-17,
@@ -60,8 +64,37 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-26T13:29 | planner-hooks-020 (message naming `517ac1f1`, after a `/clear`) | resume, then cycle 3 pass 1: plan revision 6, delta-bounded | Resumed from this document's Resumption State at `39b3fc7d`; the cache-warm wake is armed again, and the state is discharged and removed. Re-read: the session-start reads, this document whole, the rulings file from block 09:11Z. Nothing written before the resume was re-verified except F-22's landing. Document reopened from `closed/`: Status Open. Artifact: revision 6 folds F-22 (X-18), the architect's AF-9 and AF-10, QA's QAF-15 and QAF-16 and steering's refutation report; AN-7's stop is released. Findings addressed: F-22, verified in the delta, RESOLVED. New findings: F-23 MEDIUM (the drag wrapper writes to the clipboard on a copy or cut with no selection), F-24 LOW. Verdict REQUEST REVISION, on F-23. No open question; nothing for the owner. |
 | 2026-11-26T13:34 | planner-hooks-020 (message naming `058fac70`) | cycle 3 pass 2: plan revision 7, delta-bounded | Artifact: revision 7 folds F-23 and F-24 and QA's QAF-17 and QAF-18: the wrapper writes only where the original wrote, a caret copy and cut member, the drag half by a dispatched `dragstart`, the drop's deletion named as the drive, an operations-per-changed-line limb on AC-2.11, X-17's readings. Findings addressed: F-23 and F-24, each verified in the delta, RESOLVED. New findings: none. One stated limit under the edit-class property (the caret copy and cut has no caret row). Verdict APPROVED for implementation, as this gate alone. No open question, so no selection is put. |
 | 2026-11-26T13:34 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption, at AC-2.2's caret copy and cut member (its red run against the every-path wrapper, the implementer's, audited by QA Phase 2); the stated limit, by AC-2.6's rule for a kind with no row. A revision that changes a criterion, a milestone's scope or an instrument opens cycle 4; under rulings block 13:33Z a finding below HIGH on the Fragments drag write, the drop member or AC-2.11 folds as a stated limit with no gate round. |
+| 2026-11-26T13:43 | planner-hooks-020 (message naming `2db817c6`) | cycle 4 pass 1: plan revision 8, delta-bounded, narrow; opened and closed in this pass | Artifact: revision 8 re-aims AC-2.11's operations-per-changed-line limb on AN-9 point 9 (the `a🙂` fill added, where NM-26 reddens; a mutant QA names on the plain and empty fills) and records steering's blocks 13:33Z and 13:41Z as constraints, with X-19. New findings: none. One stated limit, carried to QA: the plain and empty members have no named mutant yet. A reconcile note under cycle 3's verdict withdraws that pass's acceptance of the NM-26 red-line (this critic's error). Verdict APPROVED for implementation, as this gate alone. Status stays Resolved; the file was edited in `closed/` and not moved. Carried by the plan: this pass's unchecked assumption, at the limb's `a🙂` red-line (QA Phase 2's run of NM-26 on the tip), and the stated limit, at the limb's last bullet. No open question, so no selection is put. |
 
 ## Verdict
+
+**APPROVED — cycle 4 pass 1, on revision 8 (`2db817c6`), for implementation. The cycle opens and closes here.**
+
+- **What this approves.** The critic's gate on the plan as a whole, as at revision 7. QA's re-key of the limb and the
+  architect's delta read take revision 8 too.
+- **Pass number.** Cycle 3 closed Resolved and revision 8 changes a criterion, so this is cycle 4 pass 1. The plan's table
+  calls it the critic's narrow re-read.
+- **Boundary.** Delta-bounded and narrow: all 7 hunks read. One changes a criterion, AC-2.11's operations-per-changed-line
+  limb. The others are registrations R-16 to R-21, the two constraints from steering's blocks 13:33Z and 13:41Z, X-19 and two
+  Planner batch rows.
+- **Pricing.** Sized to the ask. Production size is unchanged; the limb gains four test members, the fence members on the
+  `a🙂` fill.
+- **The limb now has a mutant that reddens it.** On the `a🙂` fill at 200 lines the folded form reads 394 and 199 pass
+  operations (2.00 and 1.99 a changed line) and NM-26's stand-in 591 and 298 (3.00 and 2.98), read here from the four capture
+  files, not from the analysis's table. The changed-line counts, 197 and 100, are the captures' hand-worked field.
+- **Stated limit, carried to QA.** On the plain and empty fills the limb's eight members are "seen red under a mutant QA
+  names", and no such mutant is named yet: NM-26 reads 1.00 there, under the bound. Until QA's re-key names one that a run
+  shows red, those eight are a bound with no evidence it discriminates. QA bears it: at Phase 2 a member no mutation reddens
+  is removed under the workspace's never-red rule. Under the plan's 13:41Z constraint this takes no revision.
+- **The two constraints** each carry a date, a reason and what voids them, and the premise they state (AC-2.11 and the drag
+  limb revised at revisions 5, 6 and 7) is as the changelog shows. The first is spent on X-19.
+- **X-19** records QA's QAF-19 as a stated limit with QA Phase 2's two members as its carrier. The case it names, a caret
+  on an emoji, is the original's third return path, where F-23's wording keeps the write.
+- **Ladder.** Pass 1 of cycle 4. The stop authority did not fire.
+- **Open questions.** None is open, so no selection is put.
+- **Routes to the owner.** Nothing from this pass.
+
+## Cycle 3 verdict (closed at pass 2, on revision 7)
 
 **APPROVED — cycle 3 pass 2, on revision 7 (`058fac70`), for implementation. The cycle closes here.**
 
@@ -79,6 +112,11 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 - **F-24 landed.** The drag half cites QA's jsdom run at `48eb60a` and its capture, both present, and X-18's clause is gone.
 - **The new AC-2.11 limb** names its instrument (AC-2.10's spy on `editor.apply`, present at `48eb60a`), its bound (2 a
   changed line) and what reddens it (NM-26 at 3 a line). The excepted lines take one `set_node`, which is inside the bound.
+  - Reconciled 2026-11-26T13:43: "what reddens it" was wrong on the fills the limb named, and the error was this critic's.
+    The pass took the plan's "Seen red under QA's NM-26" as read and did not ask what NM-26 writes on a line with no emoji.
+    AN-9 point 9 (`8e7c9eb7`) ran it: 1.00 a line on the plain and empty fills, under the bound. Revision 8 re-aims the limb
+    (the verdict above). The class, a red-line this critique accepted without a run, was not swept; each test's red run at
+    the tip is the implementer's, audited by QA Phase 2.
 - **Ladder.** Pass 2 of cycle 3. The edit-class property (below, under "### LOW") met one more member with no caret row, the
   caret copy and cut. The stop authority fired on that shape at cycle 1, so it is recorded as a stated limit and no revision is
   requested: the member applies no operation, AC-2.6's own rule puts a kind with no row outside the limb, and QA keys no caret
@@ -198,6 +236,17 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 4 pass 1.** This pass assumes that the prototype's `rebuild-clean-sel` form stands in faithfully for QA's NM-26 applied to the implementation, and does not test it: no implementation exists, and the prototype's `passes.ts.txt` was not read this pass. The limb's `a🙂` red-line rests on it. If it is false, NM-26 on the tip reads 2 or fewer pass operations a changed line on the `a🙂` fill and the four new members stay green under it. QA Phase 2 owns it, when it runs NM-26 on the tip.
+
+Premises run in cycle 4 pass 1.
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat 058fac70 2db817c6 -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff | 43 added, 10 removed, 7 hunks; all read |
+| The plan file equals `2db817c6` | `git diff --quiet 2db817c6 -- planning/020-slate-editor-rebuild.md` | exit 0 |
+| The limb's figures | an inline script printing `fill`, `member`, `passOps` and `ratio` from each row of `verification/020/analysis/an9/an9a-opcount-*.jsonl` | 24 rows. Folded form: 394, 394, 199, 199 on each of the three fills. `rebuild-clean-sel`: 591, 591, 298, 298 on `a🙂`; 197, 197, 100, 100 on plain and on empty |
+| The cited rulings blocks exist | `grep -n '^## 2026-11-26T13:[34]' steering/020-rulings.md`; `git cat-file -e 744faef^{commit}` | blocks 13:33Z and 13:41Z; exit 0 |
+
 **Cycle 3 pass 2.** This pass assumes that a `copy` or `cut` event dispatched in jsdom on the mounted editor, with a caret and a data-transfer object, reaches `Editable`'s own `onCopy` or `onCut` and its `ReactEditor.setFragmentData` call on that object, and does not test it: QA's run at `48eb60a` (`verification/020/qa/phase1/rev6/`) dispatched a `dragstart`, not a copy. AC-2.2's caret copy and cut member rests on it. If it is false, that member is green against the wrapper that writes on every return path. The implementer owns it, at the member's red run, which AC-2.2 requires ("Seen red against a wrapper that writes `text/plain` on every return path"); QA Phase 2 audits that run.
 
 Premises run in cycle 3 pass 2.
@@ -290,7 +339,7 @@ Premises run in this pass, each with its command and figure. All website reads a
 
 ## Unresolved Open Questions
 
-**At revisions 6 and 7: none.** Neither delta opens a question.
+**At revisions 6, 7 and 8: none.** No delta opens a question.
 
 **At revision 5: none.** OQ-8 is marked closed (never put to him, under F-19) and OQ-9 resolved (AN-9 point 8). The paragraphs below are the record of earlier revisions.
 
