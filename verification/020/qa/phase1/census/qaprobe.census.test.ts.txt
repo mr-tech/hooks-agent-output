@@ -1,0 +1,43 @@
+// QA Phase 1 census of plan 020's text classes at website 48eb60a. Copied into an export as
+// src/components/SlateEditor/__tests__/qaprobe.census.test.ts (".txt" removed); never into the shared tree.
+import { it } from 'vitest';
+import { writeFileSync, readFileSync } from 'node:fs';
+import {
+  corpusTexts, linkTexts, generatorTexts, probeLines, blockLayerTexts, atomJoins, mountedInputs, MOUNTED_GENERATOR_COUNT,
+} from './helpers/roundTripInputs';
+import { EMOJI_SURFACES, emojiInputs } from './helpers/emojiInputs';
+
+const lines = (t: string) => t.split('\n').length;
+const stat = (xs: string[]) => ({
+  count: xs.length,
+  unique: new Set(xs).size,
+  multiLine: xs.filter((t) => t.includes('\n')).length,
+  maxLines: xs.reduce((m, t) => Math.max(m, lines(t)), 0),
+  totalLines: xs.reduce((s, t) => s + lines(t), 0),
+  withFence: xs.filter((t) => t.includes('```')).length,
+  withQuote: xs.filter((t) => /(^|\n)>/.test(t)).length,
+  withCurly: xs.filter((t) => /[‘’“”]/.test(t)).length,
+  over2000: xs.filter((t) => t.length > 2000).length,
+  over4096: xs.filter((t) => t.length > 4096).length,
+});
+it('census', () => {
+  const b1 = JSON.parse(readFileSync(process.env.B1_TEXTS as string, 'utf8')) as unknown;
+  const b1Texts = (Array.isArray(b1) ? b1 : Object.values(b1 as object)).map((r: unknown) => (typeof r === 'string' ? r : (r as { text: string }).text));
+  const out = {
+    MOUNTED_GENERATOR_COUNT,
+    corpus: stat(corpusTexts()),
+    links: stat(linkTexts()),
+    generator400: stat(generatorTexts(400)),
+    generator1000: stat(generatorTexts(1000)),
+    gen469: generatorTexts(1000)[469],
+    probeLines: stat(probeLines()),
+    blockLayer300: stat(blockLayerTexts(300)),
+    atoms2: stat(atomJoins(2)),
+    mountedPartial: Object.fromEntries((['corpus', 'generator', 'atoms', 'block'] as const).map((k) => [k, mountedInputs(k, true).length])),
+    mountedFull: Object.fromEntries((['corpus', 'generator', 'atoms', 'block'] as const).map((k) => [k, mountedInputs(k, false).length])),
+    b1: stat(b1Texts),
+    emojiSurfaces: EMOJI_SURFACES,
+    emojiInputs: stat((emojiInputs as unknown as () => { text: string }[])().map((x) => (typeof x === 'string' ? x : x.text))),
+  };
+  writeFileSync(process.env.CENSUS_OUT as string, JSON.stringify(out, null, 1));
+});

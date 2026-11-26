@@ -1,0 +1,15 @@
+# usage: python3 -I paste-summary.py <paste-<sha>.json> [<other tree json> <label>]; QA Phase 1 plan 020
+import json, sys, collections
+A = json.load(open(sys.argv[1])); a = A['out']; BASES = A['BASES']; ALL = A['ALL']
+print('pastes', len(a), 'texts', len(ALL), 'bases', len(BASES))
+for lim in ('error', 'freshOk', 'textOk', 'zOk'):
+    bad = [k for k, r in a.items() if ('error' in r) if lim == 'error'] if lim == 'error' else [k for k, r in a.items() if r.get(lim) is False]
+    print(lim, 'fail', len(bad), collections.Counter(BASES[int(k.split('|')[1])] for k in bad).most_common())
+fresh = [k for k, r in a.items() if r.get('freshOk') is False]
+tex = collections.Counter(ALL[int(k.split('|')[0])] for k in fresh)
+print('freshFail distinct paste texts', len(tex))
+for t, n in tex.most_common(15): print('  ', n, repr(t[:70]))
+tf = [k for k, r in a.items() if r.get('textOk') is False]
+print('textFail examples'); [print('  ', k, repr(ALL[int(k.split('|')[0])][:50]), repr(BASES[int(k.split('|')[1])])) for k in tf[:6]]
+print('textFail paste texts containing CR or tab', sum(1 for k in tf if any(c in ALL[int(k.split('|')[0])] for c in '\r\t')))
+json.dump(sorted(fresh), open(sys.argv[1] + '.freshfail-keys.json', 'w'))

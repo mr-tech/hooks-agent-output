@@ -1,0 +1,415 @@
+---
+ID: 020
+Origin: 020
+UUID: 4b7e19c2
+Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
+Status: Awaiting Implementation
+Status-Detail: "Phase 1 test strategy on plan 020 revision 1 (record 37b92171). Eight findings go to the planner as one batch (QAF-1 to QAF-8). Phase 2 starts at the code review's committed verdict."
+Phase: 1
+---
+
+# QA Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
+
+**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 1 (record `37b92171`), read in full.
+**Brief**: `steering/020-brief-qa.md` and `steering/020-brief-common.md`, both read in full.
+**Captures**: `verification/020/qa/phase1/` (README there).
+
+## Changelog
+
+| Date | Agent Handoff | Request | Summary |
+|------|---------------|---------|---------|
+| 2026-11-26T02:40 | steering-020 (brief `steering/020-brief-qa.md`) | Phase 1 on plan revision 1 | Phase 1. Baselines re-taken at website `48eb60a` in an export: offline suite, typecheck, eslint, `pnpm test:discord`. The text classes and the paste population re-derived. Side-effect register, infrastructure, named mutants, blocking-condition register B-1 to B-9. Findings QAF-1 to QAF-8 go to the planner as one batch. Status `Awaiting Implementation`. |
+
+## Method, and what this pass ran
+
+The plan's Reading Order row for qa was read in full (M1, M2, Testing Strategy, Validation, Risks), as was the rest of the plan. The
+architecture record was read at `architecture/website.md` W-1, W-3, A-6 and A-11, and at `architecture/system-architecture.md`
+Problem Area "Slate block structure is recognised by hand regexes". No architect findings document for 020 exists yet
+(`ls architecture | grep 020`: none). No critique for 020 exists yet (`ls critiques | grep 020`: none). This strategy therefore
+reads revision 1 as written. If a critique moves a criterion, this phase is re-keyed (qa.md, Process).
+
+Every run used an export of website `48eb60a` (`git archive 48eb60a | tar -x`) in this session's scratchpad. The export has its own
+`pnpm install --frozen-lockfile --prefer-offline` (exit 0), run under `systemd-run --user --scope` caps. Nothing ran in the shared
+tree. Node v24.14.0, pnpm 10.28.2.
+
+| Run | Command (in the export) | Result | Capture |
+|---|---|---|---|
+| Offline suite | `unshare -rn` with `lo` up; `npx vitest run --project node --project dom --reporter=json` | **exit 0**; 4,785 of 4,785 cases passed, 238 of 238 files (`testResults`); the editor directory has 32 files and 1,581 cases | `base-48eb60a/offline-report.json`, `offline.log`, `netns.txt` (only `lo`) |
+| Typecheck, test program | `npx tsc --noEmit -p tsconfig.test.json` | exit 0 | `base-48eb60a/typecheck.log` |
+| Typecheck, base program | `npx tsc --noEmit` | **exit 2** in a bare export: `src/app/page.tsx(10,26): TS2307 '~/assets/img/product_image.png'`. Exit 0 once `next-env.d.ts` (gitignored, `.gitignore:86`; `git ls-files next-env.d.ts`: 0 lines) is copied in from the shared tree (sha256 recorded) | `typecheck.log`, `typecheck-with-next-env.log`, `next-env-sha.txt` (QAF-6) |
+| eslint | `npx eslint --max-warnings=0 -f json src/components/SlateEditor` (not `pnpm lint`, which runs `--fix`) | exit 1; 8 severity-2 messages, all in `index.tsx` (lines 65, 91, 113, 121, 122, 127, 128, 139: one `no-unused-vars`, one `react-hooks/immutability`, six `react-hooks/use-memo`); 1 warning, `utils/onChange.ts:7` `max-len`; 61 files linted | `base-48eb60a/eslint-slateeditor.json`, `eslint.log` (QAF-7) |
+| Discord comparisons | `npx vitest run --project discord-node --project discord-dom --reporter=json` (network on) | **exit 0**; 41 of 41 passed, 6 files; served wasm sha256 equal to the pinned one (no drift) | `base-48eb60a/discord-report.json`, `discord.log`, `discord.loads.txt` |
+| Census of the text classes | `qaprobe.census.test.ts` (copied into the export, removed after) | exit 0 | `census/census-48eb60a.json`, probe source `census/qaprobe.census.test.ts.txt` |
+| 019's paste differential | `verification/019/code-review/m6fix3-2b82972/crprobe.paste-differential.test.tsx.txt`, unmodified (sha256 recorded), `--project dom` under `unshare -rn` | exit 0; 15,966 pastes | `paste-diff/` (summary script, outputs, the 81 fresh-load-failure keys) |
+
+These figures confirm the plan's Validation lines with a second run. The offline suite's exit 0 was carried from
+`qa/closed/website-48eb60a-release-tip-qa.md`, and the 8 eslint errors came from handoff 67001740. Both are now re-run at `48eb60a`.
+
+## Test Strategy (Pre-Implementation)
+
+The user's side: a person editing a Discord message in the content box, an embed description, a field or a V2 text display. What
+breaks for them is listed here, by how they would meet it:
+1. **An error.** Slate throws, or a timer it leaves throws. The edit is lost or the box freezes (AC-2.4; RK-1).
+2. **A wrong save.** The saved text differs from what they typed or pasted: a marker lost or doubled, an emoji rewritten, a
+   curly quote changed. Or the save lags one keystroke behind (AC-2.3, AC-2.5, AC-2.9, AC-2.12, AC-2.15).
+3. **A changed message they never edited.** Opening a message writes a draft that differs from the stored text, and that draft
+   replaces the server copy at the next open (side-effect register SE-1). Or an edit on one line rewrites another line (AC-2.7,
+   AC-2.15's sub-limb).
+4. **The editor showing something else.** A loaded message draws differently from the same text typed, or a line keeps the wrong
+   code or quote state after an edit (AC-2.1, AC-2.2, AC-2.8).
+5. **The caret in the wrong place** after a structure change (AC-2.6).
+6. **A pause** on a long message (AC-2.10, AC-2.11; RK-2).
+7. **Undo not undoing** (AC-2.2's undo members; RK-5; AN-1).
+
+Test types follow the plan's Testing Strategy:
+- `node`: pure tests of the passes and the builder;
+- `dom`: mounted-editor tests through `onChange` for the write, the caret, the round trip and the edit class;
+- the bench, outside `pnpm test`;
+- `discord-dom`, under `pnpm test:discord`.
+
+The strategy adds no new test type. It adds three things the plan does not yet state:
+- populations measured at the base (below);
+- the conjunct-sole-carrier fixtures (§ Required Unit Tests);
+- the side-effect register.
+
+### Populations at the base, measured
+
+Every count is from `census/census-48eb60a.json` (instrument: the repo's own helpers, called in the export). The plan's "corpus
+class" is the union of the sets below.
+
+| Set (helper at `48eb60a`) | Count (unique) | Multi-line | Most lines | Holds a fence | Holds a `>` line | Holds a curly quote |
+|---|---|---|---|---|---|---|
+| `corpusTexts()` (`discordInputs` `CORPUS`) | 272 (272) | 47 | 7 | 16 | 21 | **0** |
+| `linkTexts()` | 106 (106) | 5 | 3 | 1 | 4 | **0** |
+| `generatorTexts(400)`, seed 20261123 (`pnpm test`) | 400 (397) | 213 | 3 | 39 | 64 | **0** |
+| `generatorTexts(1000)` (`MOUNTED_GENERATOR_COUNT=1000`) | 1,000 (984) | 610 | 3 | 95 | 183 | **0** |
+| `probeLines()` ("the 1,662-line probe") | 1,662 (1,470): 12 fixed lines, 1,500 random strings, 150 fenced pairs | 150 | 4 | 150 | 0 | **0** |
+| `blockLayerTexts(300)` ("the lifted block-layer seeds") | 300 (293) | 257 | 6 | 237 | 205 | **0** |
+| `atomJoins(2)` | 420 (420) | 400 | 2 | 238 | 238 | **0** |
+| `emojiInputs()` | 3,040 (2,798) | 812 | 7 | 262 | 208 | **0** |
+| AN-9 B1's texts (`verification/019/analysis/an9/b1-texts.json`) | 12 (12) | 12 | 5 | 12 | 0 | **0** |
+
+- The plan's word "1,662-line probe" counts entries, not lines. The probe has 1,662 entries and 2,112 lines.
+- Partial mode filters multi-line texts out (`mountedInputs(k, true)`). Partial runs see 225 corpus texts, 187 generator texts, 20
+  atom texts and 43 block texts.
+- `gen:469` is `generatorTexts(1000)[469]`, an index outside the 400 `pnpm test` runs (QAF-5).
+- No set holds a curly quote. So the corpus class cannot express P-6's divergence (QAF-3).
+- No corpus text passes 2,000 characters. The sized class alone reaches the field limits and the growth probes.
+
+**The paste population** (AC-2.2's named member "code review's 15,966-paste differential, whose 246 shared fresh-load failures
+become members").
+- The same probe, unmodified, at `48eb60a` (`paste-diff/paste-summary-48eb60a.out.txt`, `paste-place-48eb60a.out.txt`):
+  - 15,966 pastes (887 texts × 9 bases × start and end);
+  - 0 errors;
+  - **81 fresh-load failures, not 246**. All 81 are at the *start* of the `>>> a` base (41) or the `>>> a\nb` base (40), from 41
+    paste texts that each begin with `> `. Example: `> q` pasted at the start of `>>> a` leaves a line with marker `>>> ` and
+    text `> qa`, which a fresh load of `>>> > qa` does not build.
+- 246 was the count at `2b82972` (`verification/019/code-review/m6fix3-2b82972/paste-compare.out.txt`). The same review recorded 85
+  at `a7ad3f2` (code review 019, Round 8 sub-entry).
+- The keys at `48eb60a` are in `paste-diff/freshfail-keys-48eb60a.json` (QAF-1).
+- The probe's text and caret limbs fail 2,658 and 2,661 pastes at `48eb60a`. Every one is at `start` on the three quote bases.
+  `> q` with `# one` pasted at the start saves `> # oneZq` after a `Z`. That is right for a hidden marker, but the probe's oracle
+  expects `# oneZ> q`, because it inserts at offset 0 of the flattened text, before the marker. So those limbs never examined a
+  paste at the start of a quote line (QAF-2).
+
+### Criterion by criterion
+
+For each criterion: its population at the base, its edge cases, and the controls owed in both directions.
+
+- **AC-2.1 One builder.**
+  - Population: the corpus class above, on 4 full-mode surfaces plus 2 partial masks (QAF-4).
+  - Edge cases: a text whose loaded and typed forms differ only in a curly quote. At `48eb60a` the load keeps `’` and typing
+    straightens it (P-6, steering's run). No corpus text can express this (QAF-3).
+  - Others: a text ending in `\n`; an empty text; a `>>> ` line followed by lines; an unclosed fence; a `> ` line inside a fence
+    opened on a `> ` line.
+  - The positive control is the plan's own (`a` typed gives line `a`).
+  - The negative control is the named mutant "loader types a fence line itself".
+  - Owed beside them: a control where the typed route is the defective one, so the comparison is shown to fail in both directions
+    (NM-2).
+- **AC-2.2 Fresh load after every edit.**
+  - Population: the edit class (13 members by effect) × the corpus and sized classes.
+  - Named members, measured: B1's 12 texts; `gen:469`; the unclean-fence text; the 81 paste keys at `48eb60a` (not 246); the
+    off-selection, move and drag members.
+  - The comparator must compare every attribute the line shape keeps. A comparator that drops one is itself a mutant (NM-13).
+  - Undo and redo of each member are AN-1's to shape. The undo limb counts the lines unlike a fresh load *after* the undo, and the
+    redo limb counts them after the redo.
+- **AC-2.3 Round trip.**
+  - Population: 272 corpus texts, plus 400 generator inputs in `pnpm test` and 1,000 at Phase 2 and Phase 3, in full mode. In partial
+    mode, the single-line subset (225 corpus and 187 generator texts at 400).
+  - The paste limb runs the mode's paste handler. P-7's refusals (a multi-line paste in partial mode; a paste over 6,000 characters)
+    each get a refused member, with the text unchanged after it, and an accepted member at the boundary: a 6,000-character paste
+    accepted, a 6,001-character paste refused.
+- **AC-2.4 No error.** The edit class over the sized class at every N on `content` and `embedDescription`, and over the corpus. The
+  pending-timer limb needs fake timers flushed after each member (`vi.runAllTimers`) and a check that the flush ran at least one
+  timer on a positive control. Shown red by mutation only, as the plan says (NM-5).
+- **AC-2.5 The write.**
+  - Each member's expected text is built from literals.
+  - For a paste at the start of a quote line, the expected text puts the paste *after* the stored marker (QAF-2).
+  - The lag limb fails a write that arrives only with the next keystroke. It reads `onChange`'s last call immediately after the
+    member's `act()`, never after another input.
+- **AC-2.6 The caret.** The hand-written expected texts in the plan; plus a `z` typed after a paste at the start of a quote line
+  (QAF-2's class), and after Shift+Enter on each line type.
+- **AC-2.7 Emoji per line.**
+  - The oracle is `nativeSurfaceParse`, called per line, live. Controls run in both directions per form: the form on a plain line
+    gives an element, and the same form on a code line gives none.
+  - The D-2 divergence control is a positive member of the class the rule admits.
+  - The "no other line changes" members at N of 5, 100, 200 and 1,000 each need a control that *does* change another line, a fence
+    keystroke on the same text. Without one, a counter that reads nothing passes.
+- **AC-2.8 One reading of "inside code".** Per AN-3. If the engine's reading wins, B1's 12 texts are the members where the two readings
+  disagree, so they are the discriminating fixtures. A text where the two readings agree discriminates nothing.
+- **AC-2.9 Quote lines.** The `> ` quote-line predicate has three conjuncts. Each must be the sole carrier of the decision in at
+  least one fixture (§ Required Unit Tests, QAF-8).
+  - Every column needs a member per row of the table.
+  - The Shift+Enter column is driven through slate-react's `insertSoftBreak` route, not by calling `insertBreak`.
+  - UAT-1's form is `> pq`, select all, Delete, then a paste of `> pq`.
+- **AC-2.10 and AC-2.11 Cost.**
+  - The count limb is a cross-size equality per (text, kind, position), with a positive control of at least 1 on each boundary.
+  - The floor of AC-2.11 (N − 3 re-decisions for a line-2 fence keystroke at 200 lines; N for a paste) is a discriminating control
+    against a counter that misses lines.
+  - Timed limbs: five rounds, load recorded, assertion-red on a miss.
+  - AN-7's base readings fill the ceiling. Phase 2 reads the ceiling only after the revision that folds M1 writes them in.
+- **AC-2.12 Emoji forms round trip.** Every form, typed and pasted and loaded. Opening without saving writes nothing to the server.
+  This phase adds: **opening writes no draft either** (SE-1; NM-1).
+- **AC-2.13 The picker.** A UAT walk (B-4 below). Its precondition is a local build signed in through Discord OAuth.
+- **AC-2.14 Colouring.** Re-run of 019's AC-3.2 and AC-5.x. The `discord-dom` lane is green at `48eb60a` (41 of 41). If AN-4 changes
+  the run, the frozen cases it moves are named by the revision folding M1.
+- **AC-2.15 Curly quotes.**
+  - Population: 4 code points × 3 routes (typed, pasted, loaded then edited) × 2 places (the same line, another line) × 2 modes =
+    48 members, less any route AN-8 cannot read.
+  - Each member is a literal from AN-8's capture.
+  - A load alone (no edit) is a member too, by SE-1. It saves nothing, writes no draft, and leaves the text as stored (QAF-3).
+- **AC-2.16 No leftover after a type-back.**
+  - The `typedDeepEqual` limb needs the message provider mounted, because the draft is removed by
+    `MessageProvider/index.tsx`'s effect and not by the editor.
+  - If AN-6 keeps case 2 in the editor, the instrument is the provider's `removeDraft` call, observed through a pass-through spy.
+  - The control: a sequence that does not return to the loaded text keeps a draft.
+- **AC-2.17 Confinement.** The diff's name list over the whole tree. The blob anchors at `48eb60a`:
+  - `emojiInputs.ts` is `845189e91cdd1c435747849fd35a551cdaa70b42`;
+  - `data/emojiSpans.json` is `f90998b539252ed66ec4a6874ecde0edb3ae7756`;
+  - `discordEmojiSpans.frozen-literals.test.ts` is `c0948ff3411278a1f4a97f86e516e36eaae901ee`.
+- **AC-2.18 Lint.** 8 errors at the base (above). Phase 2 reads eslint's JSON, not its exit code, because the warning in
+  `onChange.ts` keeps the exit non-zero (QAF-7).
+- **AC-2.19 The engine not yet loaded.** Per AN-6, per mount. The control is a load after the engine is ready, which must equal the
+  settled not-ready load.
+- **AC-2.20 Retired tests.** At the base the editor holds 32 test files and 2 bench files (offline report; `git ls-tree`). Each
+  deleted file is dispositioned against the class table, with its covering test named and seen red.
+- **AC-2.21 The build.** `next build`, then the typecheck, in one export (QAF-6).
+- **AC-2.22 `simple-markdown`.** The instrument is the suite's `src/utils/markdown/__tests__/simpleMarkdown.absent-from-product.test.ts`.
+  It passed in the base run. The plan's "019's module-graph instrument" is this file.
+
+### Testing Infrastructure Requirements
+
+TESTING INFRASTRUCTURE NEEDED:
+1. **An export per run, with its own install** (`git archive <sha> | tar -x`; `pnpm install --frozen-lockfile --prefer-offline`).
+   For the base typecheck, `next-env.d.ts` is supplied by `next build` in the same export, or copied in with its hash recorded
+   (QAF-6). Shown working this pass.
+2. **Loopback-only namespace for the offline suite** (`unshare -rn`, `ip link set lo up`). Shown working this pass (`netns.txt`).
+3. **The Discord lane** (`pnpm test:discord`), with the network. Reachable at 02:39Z; green; no drift.
+4. **The bench** (`vitest bench` over `*.bench.ts` under `__tests__/`). Two benches exist at the base
+   (`withNormalizeNode.keystroke-time.bench.ts`, `withNormalizeNode.fence-and-quote-time.bench.ts`). The rebuild's bench replaces
+   them.
+5. **Pass-through `vi.mock`s at the re-decision and engine-call boundaries** (AC-2.10). The implementer names the modules; each
+   boundary gets a positive control in the same run.
+6. **The 019 members as literals in the website tree.** B1's 12 texts, `gen:469` and the 81 paste keys' texts live only in the
+   record or beyond the 400 count (QAF-5). The offline suite reads none of the record.
+7. **The local stack** (`agent-output/tools/uat-local-stack.sh`), for UAT's walks and AN-6's type-back.
+   - Probed 02:37Z: `status` reports no container and 127.0.0.1:5432 free; the `postgres:16` image is present; Redis on
+     127.0.0.1:6379 answers PING.
+   - `up` moves `Messages_id_seq` past 900000000000001 and refuses stored ids below it (script header). That satisfies the
+     workspace rule before any save.
+8. **The test-account browser** (`mcp__playwright__*`, profile `mcp-chrome-313b550`). Read once at 02:38Z on production
+   hooks.gg:
+   - a planted `console.error` was captured by `browser_console_messages`;
+   - `/message` redirected to `/message/m/0/edit` with 0 console errors on load;
+   - the site showed "You're not logged in". The browser is signed in to Discord, not to hooks.gg.
+   - Browser closed, caches emptied, lock read "no holder".
+9. **The mutation tools** for the Phase 2 sweep: `~/.claude/tools/mutant-gen.js` and `mutation-run.py` (present).
+
+### Telemetry Validation
+
+The editor logs nothing (`git grep` over `src/components/SlateEditor` at `48eb60a` for I/O calls: none). The observable for a failure
+in the field is a browser console error, which B-8 reads. No structured telemetry is in scope. The chain adds none, and none is
+owed: the plan's uncertainty sits in M1's analysis, not in production diagnosis.
+
+### Required Unit Tests
+
+These are coverage obligations. The implementer picks the cases.
+- **AC-2.9's predicate, each conjunct the sole carrier.** A `> ` quote line is (a) a line whose text begins with `> `, (b) not inside
+  a `>>>` block, and (c) not inside a fence opened on a line that is not itself a `> ` line. Enter at the end of the probed line:
+  - (a) alone: `a⏎b`, Enter on `a`: no carry. Its positive is `> a⏎b`: carry.
+  - (b) alone: `>>> a⏎> b⏎c`, Enter on `> b`: no carry (019's QAF-42 fixture).
+  - (c) alone: `` ```⏎> x⏎y ``, Enter on `> x`: no carry (019's fixture).
+  - **(c)'s inner clause alone, the missing positive:** `` > ```⏎> x⏎> ``` ``, Enter on `> x`. The fence is opened on a `> `
+    line, so the line *is* a quote line and the marker is carried. Without this fixture, a carry that refuses every line inside any
+    fence passes the table (QAF-8).
+- **AC-2.15:** one member per code point, per route, per mode (48 at most), plus the load-alone member (no draft, text as stored).
+- **AC-2.3's paste boundary:** 6,000 accepted, 6,001 refused, text unchanged after the refusal.
+
+### Required Integration Tests
+
+- Mounted through `DiscordContentEditor` Desktop and Mobile, not only `SlateEditor`: opening a stored message writes no draft (SE-1),
+  on both mounts and on the engine-not-ready path (AC-2.19).
+- AC-2.16's type-back with `MessageProvider` mounted, if AN-6 places it in the editor.
+
+### Acceptance Criteria
+
+The plan's AC-2.1 to AC-2.22, as written at revision 1, with QAF-1 to QAF-8 applied by the revision that folds them. M1's
+acceptance is the analysis document (not a QA criterion). AC-2.10's and AC-2.11's timed limbs are read at Phase 2 against AN-7's
+figures.
+
+### Named mutants
+
+Each line gives the behaviour, the wrong change, and its criterion. NM-1 to NM-16 are this document's numbering.
+
+- NM-1: Opening a stored message. The load emits a text different from the stored one, so a draft is written with no edit (a
+  loader that straightens curly quotes, or that drops a stored marker). AC-2.3, AC-2.12, SE-1.
+- NM-2: One builder. The typed route skips a pass the loader runs, so typed and loaded documents differ while each is
+  self-consistent. AC-2.1.
+- NM-3: Structure after an edit. The passes re-decide only the edited line, so a fence opened on line 2 leaves lines below it
+  stale. AC-2.2.
+- NM-4: Emoji unit. Emoji are decided over the run of lines instead of the line. AC-2.7 (the D-2 divergence control).
+- NM-5: Upkeep site. A pass runs inside `normalizeNode`'s root visit. AC-2.4 (the plan's mutant).
+- NM-6: Undo. A pass's operations become their own undo entry, so one undo leaves the pass-built structure without its text.
+  AC-2.2's undo members; AN-1.
+- NM-7: Carry on Shift+Enter. The marker is carried on `insertBreak` only. AC-2.9 (the plan's sixth mutant).
+- NM-8: Carry on paste. A paste holding a line break carries the marker. AC-2.9.
+- NM-9: Paste at a quote line's start. The paste lands before the hidden marker (saved `# one> q` for `# one` into `> q`).
+  AC-2.5 and AC-2.9; discriminated only with QAF-2's oracle.
+- NM-10: Select-all then Delete over `> pq` keeps a stored `> `. AC-2.9's OQ-6 cell.
+- NM-11: Engine not ready. Lines built before the wasm loads are never rebuilt once it is ready. AC-2.19.
+- NM-12: Curly quotes, per AN-8. The load route is skipped by whatever AN-8 finds Discord does (straightening, or keeping). AC-2.15.
+- NM-13: The line comparator ignores one stored attribute (for example `empty`, or the stored marker). AC-2.2. This is a mutant of
+  the test helper; it is run once at Phase 2 to show the comparator compares every attribute.
+- NM-14: Shift+Enter refused in full mode, as partial mode refuses it. The edit class (Enter and Shift+Enter).
+- NM-15: The caret is left inside an emoji element after the passes make one. AC-2.6.
+- NM-16: An edit on one line rewrites another line's characters (P-6's `rebuildLines` caveat). AC-2.15's sub-limb.
+
+## Irreversible Side-Effect Register
+
+Enumerated by effect, meaning what leaves the editor's process state. The editor directory itself performs no I/O: `git grep -n -E
+'upsert|localStorage|fetch\(|pusher|trpc|navigator\.clipboard|setItem'` over `src/components/SlateEditor` (tests excluded) at
+`48eb60a` returns nothing. Its text leaves through `onChange` (`index.tsx` `useEffect(() => { onChange(string); }, [string])`) and
+through `onCopy`.
+
+| ID | Effect | Reached by | Must hold before it fires | Same on every route? | Reversible? | Guard criteria |
+|---|---|---|---|---|---|---|
+| SE-1 | **Draft written to browser storage.** `MessageProvider/index.tsx`'s effect calls `writeDraft(message.id, …)` (`src/utils/messageDrafts.ts` `writeDraft`) whenever the message data differs from the saved data (`typedDeepEqual`). A draft newer than the stored message replaces it at the next open (`index.tsx`, `readDrafts()[message.id]` with `draft.editedAt > message.updatedAt`). | The editor's mount effect fires `onChange` on **mount**, before any keystroke (`index.tsx`, `useEffect(() => { onChange(string); }, [string])`), and again on every change of the flattened text. | On open, the flattened text equals the stored text, so no draft is written. On an edit, the text is what the user typed. | Not shown. The mount effect runs on Desktop, Mobile and the edit page's preload, and on the engine-not-ready path. A load whose text differs on any one of them writes a draft with no edit. The released load keeps curly quotes (P-6), so at `48eb60a` the load route is right. If D-7 leads to straightening on load, the open writes a draft. | No, by the user's own act: the draft survives reload and wins at the next open; only discarding it, or saving, ends it. | AC-2.3 (load then save is the input), AC-2.12 (opening writes nothing), AC-2.19 (not-ready settles to the same text), AC-2.15 (QAF-3: load alone). NM-1. |
+| SE-2 | **Save overwrites the stored message.** `useApiMethods.ts` `persist` → `upsertMessage` (A-6). | The user's Save, or the save-choice dialog. The editor's text is whatever `onChange` last handed the message. | Every character the user did not change is as stored: emoji forms, the stored quote marker, curly quotes per D-7. | Each writer goes through `persist` (A-6). The editor feeds both writers the same text. | No. The site keeps no prior version of the text (UNVERIFIED: no history read this pass). M3 states that a curly quote straightened and saved is not restored by a revert. | AC-2.3, AC-2.5, AC-2.9, AC-2.12, AC-2.15, AC-2.16. |
+| SE-3 | **Clipboard overwritten on copy or cut.** `onCopy.ts`, `copy(flattenNodeText(parsed), …)` (`copy-to-clipboard`). | Ctrl+C or Ctrl+X with a selection. | The copied text includes each selected line's hidden marker, as the save does (AC-2.12's "copied text"). | Copy and cut share `onCopy`. | No, by the app. | AC-2.12 (copied text); the edit class's cut member. |
+| SE-4 | **Pusher broadcast and database write on a local build's save** (workspace `CLAUDE.md`, "Local builds"). | A Save during UAT's or AN-6's walks. | `Messages_id_seq` above 900000000000001 before the first save. `uat-local-stack.sh up` performs and checks this (script header, read this pass). | One route: the stack script. A database stood up another way bypasses it. | No (a broadcast reaches subscribers). | The stack script; UAT and the analyst record the id range written. |
+| SE-5 | **Messages on the Discord test server** (AN-6 and AN-8, the analyst's). | Test account and test bot, guild `1566742402180456559` only. | The channel is in the test guild. | Not this stage's route. | No. | `~/.claude/CLAUDE.md` "Outbound messages"; the analyst's document. |
+| SE-6 | **Production deploy.** A push of website `master`. | Devops, on his approval. | Release-tip verdict (Phase 3) and his approval. | Release consequence: devops's to establish. This pass read no deploy mechanism; the plan's Header notes record `.github/workflows` absent. | Revert and push (M3). Stored text changed under SE-2 is not reverted. | M3; Phase 3. |
+
+**No route is right by accident** at the base for SE-1, as far as this pass can tell: the load keeps the stored text. The risk is the
+rebuild's change under D-7. The register goes to the implementer as input. SE-1's guard runs on all three mounts and the not-ready
+path (§ Required Integration Tests).
+
+## Blocking-condition register
+
+This is the chain's register. Later passes append rows here and cite them. Later stage documents (the UAT document, then the
+deployment record) are authoritative on each row's execution state. This table is point-in-time as of 2026-11-26T02:40Z.
+
+**BLOCKING RELEASE CONDITION** — each pre-release item must be executed and recorded in the UAT document before merge/deploy.
+
+| ID | Class | Condition | Primary instrument | Subject / fallback | Earliest-decidable condition | Predicted value | Failure mode | Owner | Discharging document | State |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B-1 | observable pre-release | AC-2.9's human form (019's B-9): `> a`, Enter, `b` draws `b` inside the quote; a paste of `> a⏎b` draws `b` outside it; the same with Shift+Enter | Test-account browser on UAT's local build (`uat-local-stack.sh up`) | UAT, signed in to the local build. Fallback: a `browser-walker` run of 019's `run-K*.js` adapted | M2 on the chain branch; local stack up | Inside, outside, inside (Shift+Enter) | A paste carries the marker, or Shift+Enter does not: the user's message renders quoted where they did not quote | uat | UAT document for 020 (not yet written; named by the next UAT brief) | Open |
+| B-2 | observable pre-release | UAT-1's cell: `> pq`, select all, Delete, then paste `> pq`, saves per AC-2.9's OQ-6 cell and never `> > pq` | Same as B-1 | UAT; fallback `browser-walker` | AN-6 has set the cell (OQ-6), and M2 has landed | Per AN-6 (not yet read) | The user's quote doubles on paste | uat | UAT document for 020 | Open; depends on AN-6 |
+| B-3 | observable pre-release | AC-2.10's human form (019's B-10): typing in a 2,000-line embed description shows no visible lag | Test-account browser on the local build, with Performance timing read | UAT; fallback `browser-walker` | M2 landed | No frame over 16 ms per keystroke visible; timing read beside it | Typing stutters on long descriptions | uat | UAT document for 020 | Open |
+| B-4 | observable pre-release | AC-2.11's human form (019's B-11): opening and closing a fence near the top of a 2,000-line description, and making `>>> abc` at its top, give no console error; the next character lands at the caret; a reload of the saved draft shows the keystroke | Test-account browser, console read (control shown firing at 02:38Z on hooks.gg) | UAT; fallback `browser-walker` | M2 landed | 0 console errors; caret and reload as stated | An error freezes the box, or the keystroke is lost on reload | uat | UAT document for 020 | Open |
+| B-5 | observable pre-release | AC-2.13, the picker (019's B-4): a guild emoji picked into a content line, a code line and a quote line keeps every character and inserts the text form | Test-account browser on the local build, **signed in to hooks** through Discord OAuth | UAT. If sign-in cannot be completed, the limit quotes the attempt and handoff 5b19c3e4 item 1 stays the carrier (the plan's own fallback) | M2 landed; local stack; OAuth landing per the browser procedure | Text form inserted, nothing else changed | A picked emoji eats characters around the cursor | uat | UAT document for 020 | Open |
+| B-6 | observable pre-release | AC-2.15's human form: typing `it’s` saves what Discord's box saved in AN-8, read in the JSON view | Test-account browser on the local build, JSON view | UAT; fallback `browser-walker` | AN-8 read; M2 landed | AN-8's literal (not yet read) | The saved quote differs from what Discord stores | uat | UAT document for 020 | Open; depends on AN-8 |
+| B-7 | observable pre-release | 019's SL-15 walk list re-walked from 019's scripts (seed 3), plus the Shift+Enter column | 019's scripts: `verification/019/qa/phase1-rev21/walk/run-K1.js`, `run-K1b.js`, `run-K2.js`, `run-K3.js`; `phase1-rev24/walk/run-K4.js`; `verification/019/qa/m6/fr6/walk/run-paste.js`, `run-drag.js`; `verification/019/qa/m6/fix/browser/gt-caret-walk.js`; `verification/019/uat/walk/b1-firefox.js` (all present, `find` at 02:35Z) | UAT, driven by `browser-walker`; fallback: QA's scripted run | M2 landed; the scripts re-pointed at the local build | Each script's recorded expectations at 019's release | A flow 019 shipped regresses in a real browser | uat | UAT document for 020 | Open (assumption, below: scripts not yet run at `48eb60a`) |
+| B-8 | post-deploy-observable | M3's observable: on production hooks.gg, as the test account, compose without saving an embed description of 200 `a🙂` lines whose last line ends in a backtick, and type a backtick at the end of line 1. Read the console and the JSON view | Test-account browser on hooks.gg; `browser_console_messages` level `error` | QA, with the test-account browser. Fallback: a `browser-walker` run of the same steps | Vercel serves the release tip (devops's deploy record). The release act changes the code this row reads, so it cannot be read before. It never gates the release act | 0 console errors; the JSON view's description holds the typed backtick. **Predicted the same under `48eb60a`**: 019 released the D-28 fix, and `SlateEditor.inline-code-keystrokes-reach-the-message.test.tsx` passed at the base. So this row is a regression health check, not a fixed-versus-unfixed discriminator. The chain fixes no user-reported defect; its fired handoffs are agent records. | The editor throws on a backtick in a long description in production | qa | `handoff/<name>.md`, created by devops at Stage 1 (devops names it) | Open. Instrument shown at minting, 02:38Z: a planted `console.error` captured; `/message` → `/message/m/0/edit`, 0 errors on load, signed out of hooks.gg. Liveness for the "no error" absence: the planted control fired on that page before any zero is read, and the release read repeats the control first |
+| B-9 | observable pre-release | Optional owner step (research G-1; D-2's reopening class): an account on Discord's native path types `` `a ``, Enter, `` 🙂` `` and says whether line 2 shows an emoji picture | His look, in his terms: "does the second line show an emoji picture?" | The owner, if he has such an account. No agent subject exists (the test account is on the older path, X-8) | M1 (any time) | Unknown; D-2 expects a picture | If no picture appears, D-2's premise is false and the question returns to him | — | — | **Withdrawn at minting**: no agent can run it, and the owner is no fallback subject (register rules). Its cost: D-2's unseen premise stays unseen, stated as X-8. The plan's optional owner step stays where it is, in M1 and outside this register. Recorded here for steering's rulings-file entry |
+
+## Implementation Review (Post-Implementation)
+
+Phase 2.
+
+## Test Coverage Analysis
+
+Phase 2.
+
+## Test Execution Results
+
+Phase 2. The Phase 1 baselines are in § Method.
+
+## Findings (to the planner, one batch)
+
+QAF-1 MEDIUM Phase 1
+AC-2.2 names its paste members by a stale count: "code review's 15,966-paste differential of 019, whose 246 shared fresh-load
+failures become members". 246 is the count at `2b82972`. The same probe at `48eb60a`, unmodified, gives **81**: 41 paste texts, each
+beginning with `> `, at the start of `>>> a` (41) and `>>> a\nb` (40). The keys are in
+`verification/020/qa/phase1/paste-diff/freshfail-keys-48eb60a.json`. The property wanted: AC-2.2's paste members are named by the
+probe, its tree and its key file (or by the class "a `> `-led paste at the start of a `>>> ` line"), so the member set is the one
+the base actually fails on.
+
+QAF-2 MEDIUM Phase 1
+019's paste probe, which AC-2.2 inherits as its instrument, has a text and caret oracle that cannot be right at the start of a quote
+line. It inserts the paste at offset 0 of the flattened text, before the hidden marker. At `48eb60a` it reports 2,658 text failures
+and 2,661 caret failures, every one at `start` on `> q`, `>>> a` and `>>> a\nb`. The editor's result is correct (`> # oneZq`), and
+the oracle expects `# oneZ> q` (`paste-diff/paste-place-48eb60a.out.txt`). So 019's text and caret limbs never examined a paste
+into a quote line's start: green there is impossible, and red there is uninformative. The property wanted: AC-2.5's and AC-2.6's
+expected text for a paste at a quote line's start places it after the stored marker, and NM-9 is shown red under that oracle.
+
+QAF-3 MEDIUM Phase 1
+No text in any corpus set holds a curly quote. The count is 0 in each of the 272 corpus texts, 106 link texts, 1,000 generator
+texts, 1,662 probe entries, 300 block texts, 420 atom joins, 3,040 emoji inputs and 12 B1 texts (`census-48eb60a.json`). AC-2.1's
+population is the corpus class, so the one input class where `48eb60a`'s load and typed routes are known to differ (P-6) is outside
+it. AC-2.15 rests "a loaded line and the same text typed hold the same characters" on AC-2.1. The typographic fill exists only in
+the sized class, which AC-2.1 does not cover. A load alone, with no edit, is also no member of AC-2.15, yet it decides SE-1 (a draft
+written on open). The property wanted: AC-2.1's population includes the four code points, or AC-2.15 asserts load-equals-typed
+for its own members. AC-2.15 (or AC-2.12) gains a load-alone member: the text is as stored and no draft is written.
+
+QAF-4 LOW Phase 1
+The surfaces class names partial mode "on `title` and `fieldName`", which are mount names. The mounts pass the engine's `Surface`
+values `embedTitle` or `embedTitleWithUrl`, chosen by whether the embed has a URL (`EmbedTitle.tsx` and `EmbedField.tsx` at
+`48eb60a`, `surface={url ? 'embedTitleWithUrl' : 'embedTitle'}`). The masks differ on links, and the suite's own `EMOJI_SURFACES`
+lists all six values. The property wanted: the surfaces class enumerates the six `Surface` values the mounts pass, so AC-2.3 and
+AC-2.7 run both partial masks.
+
+QAF-5 LOW Phase 1
+Three of AC-2.2's named members live outside the offline suite's reach:
+- `gen:469` is `generatorTexts(1000)[469]`; `pnpm test` runs 400.
+- B1's 12 texts exist only in `verification/019/analysis/an9/b1-texts.json`.
+- The paste keys (QAF-1) are in the record.
+
+The property wanted: each named member is a literal in the website suite, so `pnpm test` runs it.
+
+QAF-6 LOW Phase 1
+AC-2.21's "the typecheck exits 0" in an export fails at the base itself. `tsc --noEmit` exits 2 on `~/assets/img/product_image.png`,
+because `next-env.d.ts` is gitignored and absent from a `git archive`. It exits 0 once the file is present (`typecheck-with-next-env.log`).
+The property wanted: AC-2.21 orders `next build` before the typecheck in the same export, or names the supplied file and its hash.
+Without that, the criterion is red at the base for a reason unrelated to the change.
+
+QAF-7 LOW Phase 1
+AC-2.18 counts severity-2 messages only, which is right. The repo's own `lint` script is `eslint --fix . --max-warnings=0`, so the
+directory also fails it on one warning, `utils/onChange.ts:7` `max-len`, in a file M2 keeps. Note also that `pnpm lint` rewrites
+files and is never an instrument. The property wanted: AC-2.18 states whether the warning is in scope. If it is not, the stated
+limit names it, so a Phase 2 reader does not take a non-zero exit as a failure.
+
+QAF-8 MEDIUM Phase 1
+AC-2.9's quote-line predicate has a conjunct with no sole-carrier positive. Clause (c), "not inside a code fence opened on a line
+that is not itself a `> ` line", is exercised only by its negative (`` ```⏎> x⏎y ``, 019's fixture). No fixture puts a `> ` line
+inside a fence opened on a `> ` line, where the marker must still be carried. A carry that refuses every line inside any fence passes
+the table as written. This is a behaviour the plan carries from 019 (AC-6.7 re-run), so at least MEDIUM by the severity floor. The
+property wanted: the table gains the positive fixture `` > ```⏎> x⏎> ``` `` with Enter on `> x` carrying `> `, seen red against a
+mutant that refuses the carry inside any fence.
+
+## Assumption Not Checked
+
+This pass assumes that 019's walk scripts (seed 3, B-7) still drive the editor's pages at `48eb60a` and on the rebuild's local build,
+and does not run them. Its falsity would show as a script failing to find its selectors, or stopping on a changed page, on its first
+run. The stage that owns closing it is UAT, at its first walk on the local build. It is not a production observation. It is named
+again in the handoff.
+
+## Handoff
+
+- To the planner: QAF-1 to QAF-8 as one batch, for the revision that folds M1. QAF-1, QAF-2, QAF-3 and QAF-8 are MEDIUM. Nothing
+  here needs the owner.
+- To the implementer, through the plan: SE-1 to SE-6, the named mutants NM-1 to NM-16, and the conjunct fixtures. These are input,
+  not a post-hoc audit.
+- Routed assumption: B-7's scripts, to UAT.
+- Phase 2 starts at the code review's committed verdict. It runs `pnpm test:discord` (the formatting region), `MOUNTED_GENERATOR_COUNT=1000`,
+  and the effort-final mutation sweep over M2's production diff.

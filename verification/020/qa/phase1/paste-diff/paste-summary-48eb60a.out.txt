@@ -1,0 +1,29 @@
+pastes 15966 texts 887 bases 9
+error fail 0 []
+freshOk fail 81 [('>>> a', 41), ('>>> a\nb', 40)]
+textOk fail 2658 [('>>> a\nb', 886), ('> q', 886), ('>>> a', 886)]
+zOk fail 2661 [('>>> a\nb', 887), ('> q', 887), ('>>> a', 887)]
+freshFail distinct paste texts 41
+   2 '> q'
+   2 '> a\nb'
+   2 '> > nested'
+   2 '> **b**'
+   2 '>  two spaces'
+   2 ' > leading space'
+   2 '> # head'
+   2 '> - item'
+   2 '> '
+   2 '> a\n>>> b'
+   2 '> quoted'
+   2 '> __\\[x\\[__\n  - **https://x.y/a(b)c'
+   2 '> `*_<t:1700000000:T> <id:customize>_*` a'
+   2 '> <game:1558266761101447248>:smile:'
+   2 '> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<'
+textFail examples
+   0|4|start '# one' '>>> a\nb'
+   0|5|start '# one' '> q'
+   0|6|start '# one' '>>> a'
+   1|4|start '## two' '>>> a\nb'
+   1|5|start '## two' '> q'
+   1|6|start '## two' '>>> a'
+textFail paste texts containing CR or tab 6
