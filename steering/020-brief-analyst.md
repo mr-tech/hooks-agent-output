@@ -6,8 +6,9 @@ Common part: `/usr/local/bin/hooks/agent-output/steering/020-brief-common.md`, r
 
 - **You:** session `analyst-hooks-020` (category `slate-editor-rebuild`), cwd `/usr/local/bin/hooks/website`.
 - **Now: M1**, the analysis the plan commissions (`planning/020-slate-editor-rebuild.md` § M1, REQUIRED before implementation
-  approval), on the plan revision the critic approved for M1 to start, as the critique's Status-Detail and the plan's changelog name
-  it; where a later revision has been committed, its M1 text governs. Your scope, runs, export, cap and capture paths are M1's own.
+  approval), on revision 3 (agent-output `13acaa44`, read 03:1xZ), which folds the gates' verdicts on revision 2 — the critic
+  approved M1 to start on revision 2 (`b3e26ae1`) — and changes AN-1 (architect AF-7). The critic, architect and QA are re-reading
+  revision 3's delta as you start; where a later revision is committed, its M1 text governs (the plan's `Revision:` field shows it). Your scope, runs, export, cap and capture paths are M1's own.
 - **The iPhone/iPad keyboard route (AN-8):** rulings block "2026-11-26T03:02Z" (`steering/020-rulings.md`) disposes critique F-1; the
   sources it rests on are `verification/020/steering/ios-quote-route-refutation.md` (read from code, not run). A route you cannot read
   returns to him under D-7's "if able": send it to `steering-020` as an owner-needing item, with what you tried.
