@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/ex48
+
+PROBE plain {"types":["application/x-slate-fragment","text/html","text/plain"],"plain":"abc","fragment":252}
+PROBE emoji {"kinds":["div","span","emoji","span","span"],"types":["application/x-slate-fragment","text/html","text/plain"],"plain":"a\nb","fragmentHasEmoji":true}
+PROBE dragstart {"target":"SPAN","types":["application/x-slate-fragment","text/html","text/plain"],"plain":"a\nb"}
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:26:56
+   Duration  2.72s (transform 350ms, setup 21ms, import 1.41s, tests 164ms, environment 712ms)
+

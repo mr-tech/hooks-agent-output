@@ -1,0 +1,5 @@
+329313691c341a41b11ce5320409a46ec304bbd9ee12ae15f38bf02f841fba1a  SlateEditor.drag-fragment.test.tsx.txt
+export of website 48eb60a (git archive), blob identity of the helper the probe imports:
+  48eb60a blob b9b452ac1a74006aa6f5684b8b26547fa324ee30  export b9b452ac1a74006aa6f5684b8b26547fa324ee30  mountedEditor.tsx
+  slate-dom 0.123.0, slate-react 0.123.0
+run: systemd-run --user --scope (RuntimeMaxSec=240, MemoryMax=4G) unshare -rn npx vitest run --project dom <probe>; exit 0; 3 passed

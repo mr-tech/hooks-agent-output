@@ -1,0 +1,76 @@
+import { act } from 'react';
+import { Editor, Node, Transforms } from 'slate';
+import { ReactEditor } from 'slate-react';
+import {
+  afterEach, beforeAll, describe, expect, it,
+} from 'vitest';
+
+import { mountEditor, unmountEditor } from './helpers/mountedEditor';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+beforeAll(async () => { await startEngine(); });
+afterEach(() => { unmountEditor(); });
+
+const stub = () => {
+  const store = new Map<string, string>();
+  return {
+    store,
+    setData: (type: string, value: string) => { store.set(type, value); },
+    getData: (type: string) => store.get(type) ?? '',
+    get types() { return [...store.keys()]; },
+    clearData: () => { store.clear(); },
+    effectAllowed: 'all',
+    dropEffect: 'none',
+    files: [],
+    items: [],
+  };
+};
+
+const report = (label: string, value: unknown) => {
+  process.stdout.write(`PROBE ${label} ${JSON.stringify(value)}\n`);
+};
+
+const selectAll = (editor: Editor) => {
+  act(() => { Transforms.select(editor, Editor.range(editor, Editor.start(editor, []), Editor.end(editor, []))); });
+};
+
+describe('drag data on the mounted editor at the base', () => {
+  it('plain control: setFragmentData drag over a plain line', () => {
+    const { editor } = mountEditor('abc', false, 'content');
+    selectAll(editor);
+    const data = stub();
+    let error: string | undefined;
+    try { ReactEditor.setFragmentData(editor, data as unknown as DataTransfer, 'drag'); } catch (e) { error = String(e); }
+    report('plain', { error, types: data.types, plain: data.getData('text/plain'), fragment: data.getData('application/x-slate-fragment').length });
+    expect(error).toBeUndefined();
+  });
+
+  it('emoji: setFragmentData drag over a line holding an emoji element', () => {
+    const { editor } = mountEditor('a🙂b', false, 'content');
+    const kinds = Array.from(Node.descendants(editor)).map(([n]) => (n as { type?: string }).type).filter(Boolean);
+    selectAll(editor);
+    const data = stub();
+    let error: string | undefined;
+    try { ReactEditor.setFragmentData(editor, data as unknown as DataTransfer, 'drag'); } catch (e) { error = String(e); }
+    const raw = data.getData('application/x-slate-fragment');
+    let fragmentText: string | undefined;
+    try { fragmentText = JSON.stringify(JSON.parse(decodeURIComponent(window.atob(raw)))); } catch { fragmentText = undefined; }
+    report('emoji', {
+      kinds, error, types: data.types, plain: data.getData('text/plain'), fragmentHasEmoji: fragmentText?.includes('"emoji"'),
+    });
+    expect(kinds).toContain('emoji');
+  });
+
+  it('dragstart: a dragstart event on the editable reaches the drag write', () => {
+    const { editor, element } = mountEditor('a🙂b', false, 'content');
+    selectAll(editor);
+    const data = stub();
+    const target = element.querySelector('[data-slate-string]') ?? element;
+    const event = new Event('dragstart', { bubbles: true, cancelable: true }) as Event & { dataTransfer: unknown };
+    event.dataTransfer = data;
+    let error: string | undefined;
+    try { act(() => { target.dispatchEvent(event); }); } catch (e) { error = String(e); }
+    report('dragstart', { error, target: (target as HTMLElement).tagName, types: data.types, plain: data.getData('text/plain') });
+  });
+});
