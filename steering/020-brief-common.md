@@ -28,10 +28,11 @@ whole chain. Session aliases: `steering-hooks-new` → `steering-020`; `planner-
 
 Repositories: `/usr/local/bin/hooks/website` (the change), `/usr/local/bin/hooks/agent-output` (the record). `/usr/local/bin/hooks` is
 not a repository: use `git -C <repo>` on every call.
-- The website tree is on `master` at `48eb60a`, equal to `origin/master`, with one untracked `.playwright-mcp/` (read 02:16Z). The
-  chain branch is not cut; steering cuts it, on the coordinator's go, before implementation.
-- Until then, read website code at `origin/master` (`git show origin/master:<path>`) and run nothing in the shared tree. A stage that
-  needs a build or a run uses an isolated export with its own install, under a cap.
+- The website tree is on the chain branch `chain/020-slate-editor-rebuild`, cut by steering from `48eb60a` (`origin/master`) at
+  2026-11-26T13:46:37Z on the coordinator's go (statbot record `steering/coordinator-rulings.md`, block 13:45:46Z). 020 holds the tree
+  until its release. The one untracked `.playwright-mcp/` was carried across.
+- Source commits there are the implementer's. Other stages read the tree and run nothing in it that writes. A stage that needs a build
+  or a run of its own uses an isolated export with its own install, under a cap.
 
 ## Standing prohibitions relied on (quoted whole)
 

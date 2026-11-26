@@ -456,3 +456,20 @@ Next: the coordinator's go for the switch; then the implementer (M2).
 (`~/.bash_aliases` line 79), but spawn offers none. `~/.claude/agents/TODO.md` lists "a launch-time model for `tmux-agent spawn`, which
 register rows V-123 and V-124 need" as not started. This thread types into a pane through `tmux-agent` alone, so it has no route to an
 Opus implementer session. A refutation helper checks this before he is asked.
+
+## 2026-11-26T13:46Z — chain branch cut; V-123's launch put to him in plain text (prompts off)
+
+**Cut.** Coordinator's GO, statbot record `steering/coordinator-rulings.md` block 13:45:46Z (`fa3f34315`). Before: `master` at
+`48eb60a02f4a…`, status to a file 13:46:34Z (`?? .playwright-mcp/` only). `git switch --no-track -c chain/020-slate-editor-rebuild
+origin/master` at 13:46:37Z; after: the chain branch at `48eb60a02f4a…`, no upstream, the same one untracked path. Recorded in the
+coordinator's file (statbot `0cd8503`). `020-brief-common.md` rewritten for the cut tree.
+**Refutation of block 13:45Z's launch conclusion** (`general-purpose-sonnet`, read from code, not run): PARTLY REFUTED. Held: `spawn`
+passes no model (`tmux-agent` 215-238), the pin is `model: sonnet` (`implementer.md` line 4), and no `tmux-agent` verb changes a running
+session's model. Refuted: routes to `claude --model opus` exist — `tlaunch`/`launch` forward extra flags to `claude` (`~/.bash_aliases`
+~564 and 518; the comment at line 411, "never overridden here", is stale against the code); `ensure` plus a raw `tmux send-keys`; and
+`TMUX_AGENT_LAUNCH` ("for tests") with `ANTHROPIC_MODEL=opus`. Unread: whether `--model` overrides the agent frontmatter's `model:`
+(not run; `~/.claude/settings.json` line 106 `"model": "opus"`). Reading (this thread's): the first two route around steering.md's "types
+into the pane through `tmux-agent` alone", and the third uses a test hook with an untested effect, so none is this thread's to take.
+**Asked him (plain text, prompts off), 13:4xZ:** options *You: launch it yourself* (the `tlaunch` line with `--model opus`, then
+`/model` in its pane to confirm; if it reads Sonnet, say so) / *Agent: start it on the pinned Sonnet* (V-123 not run for this chain; the
+trial's comparison against 019 is lost). Implementation waits on his answer. Brief `steering/020-brief-implementer.md`.
