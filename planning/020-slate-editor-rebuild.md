@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 8 changes AC-2.11's operations-per-changed-line limb alone (steering's route A, block 13:41Z): the a🙂 fill added, AN-9 point 9's figures beside it, and a red-line per fill. Every gate approved revision 7. The critic's narrow re-read, QA's re-key of the limb and the architect's delta read take revision 8 before implementation approval. No owner question is open."
+Status-Detail: "Revision 8 is approved by every gate that reads it before code: the critic (cycle 4, record 057392ad), the architect's delta (dbd0f2a0) and QA Phase 1's re-key (489678f3). No owner question is open. Ready for implementation; steering records the start (rulings block 13:45Z) and the chain branch (13:46Z)."
 Revision: 8
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -48,6 +48,7 @@ Lane: full
 | 2026-11-26T13:42 | 8 | planner-hooks-020 | Folds AN-9 (a) point 9 (R-21, record `8e7c9eb7`) by steering's route A (block 13:41Z, record `6a92cdd`), recorded as a constraint with its bound. The argument lives in the analysis and the rulings block. Scope delta: AC-2.11's operations-per-changed-line limb gains the `a🙂` fill, where NM-26 reddens, with point 9's figures beside it; on its plain and empty fills it is red under a mutant QA names, since NM-26 reads 1 a line there. Size against the ask: M2's production size unchanged; four more test members. |
 | 2026-11-26T13:43 | R-22 | planner-hooks-020 | Registered the architect's delta read on revision 8: APPROVED, no new finding (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 8, record `dbd0f2a0`). |
 | 2026-11-26T13:44 | R-23 | planner-hooks-020 | Registered QA Phase 1's re-key of AC-2.11's operations-per-changed-line limb on revision 8: no finding; point 9's figures re-derived from its captures; the plain and empty members' mutant named NM-30 (prediction by construction, owed the implementer's red run); QA's QAF-17 note corrected in place (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 8, record `489678f3`). |
+| 2026-11-26T13:48 | R-24 | planner-hooks-020 | Registered the critique cycle 4 pass 1 on revision 8: APPROVED for implementation, no new finding, cycle closed; its stated limit on the plain and empty members' mutant is met by QA's NM-30 (R-23) (`critiques/020-slate-editor-rebuild-critique.md`, record `057392ad`). Status-Detail brought current: ready for implementation. |
 
 ## Reading Order
 
@@ -72,7 +73,7 @@ Each role reads these sections, in order; everything else is reference, reached 
 | AN-7's stop, held (block 09:11Z) | steering's refutation re-run of AN-9's edit, undo and redo timings | steering (release, or the question to him) | Closed: NOT REFUTED, stop released (block 13:22Z; `verification/020/steering/an7-stop-refutation.md`, record `363c4197`) |
 | Revision 6's delta from revision 5 (OQ-9's stop line; Design constraints, The passes' line write (AF-10's reading) and Fragments (AF-9's form); the edit class's drop member (two halves); AC-2.2's drop red-lines; AC-2.11's fence-member note and its undo and redo figures and walk; RK-2; X-18) | revision 6's commit | critic (cycle 3 pass 1, the critic's numbering); architect (conformance, delta); QA Phase 1 (re-key) | Closed: architect APPROVED (`cd1e6ce8`, R-13); QA re-keyed, QAF-17 and QAF-18 (`a16c67c0`, R-14); critic REQUEST REVISION, F-23 and F-24 (`bff5892b`, R-15); all folded at revision 7 |
 | Revision 7's delta from revision 6 (Design constraints, Fragments: the wrapper's no-write paths and the copy sentence; the edit class's drag and drop halves and the caret copy and cut member; AC-2.2's drop red-lines and the caret copy and cut member; AC-2.11's operations-per-changed-line limb; X-17; X-18's carrier) | revision 7's commit | critic (cycle 3 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic APPROVED for implementation, cycle 3 closed (`1499a9ab`, R-19); architect APPROVED (`5a14272d`, R-16); QA re-keyed, QAF-19 recorded as X-19 under block 13:33Z (`10cfd2c2`, R-18) |
-| Revision 8's delta from revision 7 (AC-2.11's operations-per-changed-line limb; the 13:41Z constraint) | revision 8's commit | critic (narrow re-read); architect (delta); QA Phase 1 (re-key of the limb) | Open: architect APPROVED (`dbd0f2a0`, R-22); QA re-keyed, no finding (`489678f3`, R-23); critic pending |
+| Revision 8's delta from revision 7 (AC-2.11's operations-per-changed-line limb; the 13:41Z constraint) | revision 8's commit | critic (narrow re-read); architect (delta); QA Phase 1 (re-key of the limb) | Closed: critic APPROVED for implementation, cycle 4 closed (`057392ad`, R-24); architect APPROVED (`dbd0f2a0`, R-22); QA re-keyed, no finding (`489678f3`, R-23) |
 ## Header notes
 
 - **Plan ID** 020, minted from `.next-id` (20 → 21, record `a99c8e01`). Session `planner-hooks-new`, renamed `planner-hooks-020` by
