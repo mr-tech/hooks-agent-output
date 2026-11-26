@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-801 documents · 19 numbered chains · 583 unnumbered.
+803 documents · 19 numbered chains · 585 unnumbered.
 
 ---
 
@@ -436,6 +436,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/closed/save-originating-tab-raises-its-own-update-prompt-2026-08-25.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 on 2026-11-19) and its post-deploy row B-8, executed PASS 5 of 5 on live hooks.gg on 2026-11-20 02:55-02:56Z by uat-hooks-017-looks as a test account: with two tabs on one message, the saving tab never showed Message Update Detected while typing 38-263 ms after the save, and the other tab showed it 0.64-0.71 s after each save. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-8, record aaccb15. |
 | handoff | `handoff/closed/send-check-validity-post-deploy-2026-11-11.md` | Addressed · priority normal — Addressed: B-3, B-4 and B-6 EXECUTED and PASS on hooks.gg at website master 395510e (uat, 18:35Z to 18:43Z; commit 798ecc6). Carried chain 016's three post-deploy-observable register rows from devops Stage 1, 2026-11-11T14:17Z. Released: website master read 395510e at 2026-11-11T18:29:49Z (Review-Trigger met); the rows are decidable now. UAT is cued through steering as a spawn cue. The reader is the UAT stage (a session, not a scheduled run); the owner is the fallback only. |
 | handoff | `handoff/closed/slate-fence-close-cost-typographic-quote-lines-2026-11-25.md` | Addressed · priority normal — Discharged in plan 019's M6 Fix Round 5 at website 40947a6: the fence close over 1,000 typographic-quote lines measures 38.4 / 44.4 ms (code review, record 32670053) and 40.9 / 44.9 ms (implementer, record ccfa46d7), against 18.5 s at a7ad3f2. Steering ruled CR-29 cleared (effort rulings block 2026-11-25T09:50Z). |
+| handoff | `handoff/closed/slate-formatting-link-targets-post-deploy-2026-11-25.md` | Addressed · priority normal — Plan 019's one post-deploy row, QA register B-5 (link targets keep their emoji on production), PASSED at its first gated fire, 2026-11-25T18:23Z, 43 minutes after the website master push at 17:39Z: both hrefs equal the row's 'Predicted, fixed' values, no error. Closed by steering-coordinator, which took B-5 from the retired steering-hooks-fixer; its crontab lines are removed. |
 | handoff | `handoff/closed/slate-quote-marker-normalize-iteration-cap-2026-11-24.md` | Superseded · priority normal — Superseded by plan 019 AC-6.9 (revision 21, D-24): the owner chose to fix the throw inside chain 019 before its release, so an open chain now carries the fix. |
 | handoff | `handoff/closed/uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` | Addressed · priority normal — Addressed 2026-11-11 by fix-uat-local-stack-id-sequence's third round at 7d59233 (steering's ruling 7cb07bc), and verified at code review Round 1 sub-entry 1. Original detail: tools/uat-local-stack.sh `up` exits 0 when it reuses its own container while \"Messages\" already holds an id below 900000000000001. Only `--seed` (fresh containers only) checks for low ids. Raised as CR-1 LOW in code-review/fix-uat-local-stack-id-sequence-code-review.md and routed here. |
 | handoff | `handoff/closed/unsaved-change-guards-disabled-for-unauthenticated-users-2026-08-24.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 on 2026-11-19) and its post-deploy row B-9, executed PASS on live hooks.gg on 2026-11-20 02:56-03:07Z by uat-hooks-017-looks as a test account: a signed-out draft survived reload, a new tab and signing in; an unsaved edit came back after a forced sign-out; the Servers link raised the unsaved-changes prompt (Cancel kept the edits, Leave Page navigated). Stated limit, carried by handoff/open-content-editor-text-not-drafted-until-close-2026-11-20.md: text in a still-open content editor is drafted only when the editor closes. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-9, record aaccb15. |
@@ -471,7 +472,6 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | Open · priority normal — The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so the load and the normaliser disagree on the next line. Owed: a fence count that agrees with the engine. Blocks nothing in plan 019, where it is AC-6.9's residue. |
 | handoff | `handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | Open · priority normal — Three process conditions from plan 019's retrospective for the editor rebuild's plan. They bind only that effort's planning, and nothing waits on them until it opens. |
 | handoff | `handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md` | Open · priority normal — Six small items plan 019 left on the formatting engine, its Discord test oracle and the embed residue count (RK-9). None holds 019's release. |
-| handoff | `handoff/slate-formatting-link-targets-post-deploy-2026-11-25.md` | Open · priority normal — Plan 019's one post-deploy row, QA register B-5 (link targets keep their emoji on production), is unread. website master was pushed 2026-11-25T17:39Z; the scheduled reader B5R reads it at its first fire at least 15 minutes later. |
 | handoff | `handoff/slate-formatting-rollback-stored-emoji-read-2026-11-25.md` | Open · priority normal — Only if plan 019 is rolled back: whether the old site previews and sends a message the new editor saved with emoji characters has not been read. |
 | handoff | `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md` | Open · priority normal — Behaviour plan 019 shipped that no one read in a real browser, and where a user report about it is recorded. None holds the release. |
 | handoff | `handoff/slate-smart-quote-repair-untested-2026-11-24.md` | Open · priority normal — The Slate editor's smart-quote repair has no test, and a mutant that swaps its two replacements survives the whole suite. Owed: a test that reddens on that swap. Blocks nothing. |
@@ -789,7 +789,9 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/selection-ledger/2026-11-22.md` | — |
 | steering | `steering/selection-ledger/2026-11-23.md` | — |
 | steering | `steering/selection-ledger/2026-11-24.md` | — |
+| steering | `steering/selection-ledger/2026-11-25.md` | — |
 | steering | `steering/slate-editor-design-brief-researcher.md` | — |
+| steering | `steering/slate-editor-rebuild-steering-brief.md` | — |
 | steering | `steering/slate-formatting-brief-common.md` | — |
 | steering | `steering/slate-formatting-brief-planner.md` | — |
 | steering | `steering/slate-formatting-oracle-brief-researcher-resume.md` | — |
@@ -1184,6 +1186,7 @@ they are the ID-less artifacts that root new efforts.
 | `2026-11-22.md` | `steering/selection-ledger/2026-11-22.md` |
 | `2026-11-23.md` | `steering/selection-ledger/2026-11-23.md` |
 | `2026-11-24.md` | `steering/selection-ledger/2026-11-24.md` |
+| `2026-11-25.md` | `steering/selection-ledger/2026-11-25.md` |
 | `an3-table.md` | `verification/019/analysis/an3/an3-table.md` |
 | `analyst-hooks-017.md` | `steering/backlog-2026-11-18-briefs/analyst-hooks-017.md` |
 | `anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` | `handoff/anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` |
@@ -1604,12 +1607,13 @@ they are the ID-less artifacts that root new efforts.
 | `slate-editor-design-brief-researcher.md` | `steering/slate-editor-design-brief-researcher.md` |
 | `slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | `handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` |
 | `slate-editor-rebuild-sizing-2026-11-25.md` | `planning/slate-editor-rebuild-sizing-2026-11-25.md` |
+| `slate-editor-rebuild-steering-brief.md` | `steering/slate-editor-rebuild-steering-brief.md` |
 | `slate-fence-close-cost-typographic-quote-lines-2026-11-25.md` | `handoff/closed/slate-fence-close-cost-typographic-quote-lines-2026-11-25.md` |
 | `slate-formatting-brief-common.md` | `steering/slate-formatting-brief-common.md` |
 | `slate-formatting-brief-planner.md` | `steering/slate-formatting-brief-planner.md` |
 | `slate-formatting-discord-oracle-2026-11-23.md` | `research/closed/slate-formatting-discord-oracle-2026-11-23.md` |
 | `slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md` | `handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md` |
-| `slate-formatting-link-targets-post-deploy-2026-11-25.md` | `handoff/slate-formatting-link-targets-post-deploy-2026-11-25.md` |
+| `slate-formatting-link-targets-post-deploy-2026-11-25.md` | `handoff/closed/slate-formatting-link-targets-post-deploy-2026-11-25.md` |
 | `slate-formatting-oracle-brief-researcher-resume.md` | `steering/slate-formatting-oracle-brief-researcher-resume.md` |
 | `slate-formatting-oracle-brief-researcher.md` | `steering/slate-formatting-oracle-brief-researcher.md` |
 | `slate-formatting-preview-architecture-findings.md` | `architecture/closed/slate-formatting-preview-architecture-findings.md` |
