@@ -325,3 +325,20 @@ Two hotfix routes that no finding states, both already named by the plan or the 
 - **Seam order.** The architect's delta pass on revision 2 was committed (`56ee1c72`) while this pass ran. Its commit subject
   was seen in `git log`; the document was not read before this critique's commit.
 - **Record check.** `node tools/check-repo.js` during this pass: PASS, 256 baselined, with the index-stale warning.
+- **Cycle 2.** No helper was spawned in either pass. Nothing was built or run in the website tree; it was read at `origin/master` by `git`, and the installed `slate-dom` under `website/node_modules` was read with `awk`. At the close (`f5ca8735`) the record check failed on three items in other stages' documents, none in this one: two citations of `verification/020/steering/an7-stop-refutation.md`, which did not exist yet (`steering/020-rulings.md`, the architect's findings), and a `.gitignore` under `verification/020/steering/an7-refutation/ex/`. They were left for their authors.
+
+## Resumption State
+
+Checkpointed 2026-11-26T10:46Z by `critic-hooks-020` at steering-020's ask, at a seam. Nothing of this session's is uncommitted, no process of its own is running, the scratchpad is empty, and the cache-warm wake is deleted at this checkpoint.
+
+- **Done.** Cycle 1 (passes 1 to 3, revisions 1 to 3): closed, APPROVED for M1 to start. Cycle 2 pass 1 on revision 4 (`b544dabc`): REQUEST REVISION on F-19. Cycle 2 pass 2 on revision 5 (`3e03c7ea`): APPROVED for implementation as the critic's gate alone; closed Resolved at `f5ca8735`. F-1 to F-21 are resolved. F-22 LOW is a Planner batch row in the plan (R-10, record `7dc84fca`).
+- **Sent.** Each verdict to `planner-hooks-020` by document and SHA. To `steering-020`: the spawn cue for M1's analyst, and F-19's hold on OQ-8. No question of this session's awaits an answer.
+- **Next.** The planner's revision 6, by steering's word. Whether it opens cycle 3 depends on what it changes: a criterion's text, a milestone's scope or an instrument's form does; a registration or a batch fold of wording alone takes one boundary line.
+  - If a pass is owed: move this document back to `critiques/`, set Status Open, and count the pass as cycle 3 pass 1. Depth: delta-bounded, as `git diff 3e03c7ea..<revision 6> -- planning/020-slate-editor-rebuild.md`; the range includes the registrations R-10 onward. Read the plan whole only if the delta reshapes a milestone or the boundary cannot be verified.
+  - Read first: `steering/020-rulings.md` from block 09:11Z on, for the outcome of steering's refutation re-run of AN-9's timings and whether AN-7's stop is released; then the architect's and QA Phase 1's verdicts on revision 5, which this session did not read.
+  - Check: F-22's disposition (an Exclusions row with reason and carrier, or a text class that binds it); any new claim that a mechanism or a state reaches the editor, at the mounts and handlers in website `48eb60a`, as F-19 was found; any new row over the edit class against the property stated under "### LOW".
+  - No open question stood at revision 5. If revision 6 opens one, the approve-with-it-open selection is owed before any implementation approval.
+  - The Assumption Not Checked line names a new, specific X.
+- **Trees.** agent-output on `master`, HEAD `a23013b5` at this write; this document's last commit before the checkpoint is `f5ca8735`. Website on `master` at `48eb60a`, equal to `origin/master`, untouched; the chain branch is not cut.
+- **Evidence.** Every figure a finding rests on is in § Assumption Not Checked or in the finding. Nothing was run and left unrecorded.
+- **On resume.** Arm the cache-warm wake. Re-read the reads this role makes at session start, this document, the plan's Decisions Register and the rulings file.
