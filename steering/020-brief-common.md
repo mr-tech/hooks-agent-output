@@ -15,8 +15,9 @@ whole chain. Session aliases: `steering-hooks-new` → `steering-020`; `planner-
   `steering/selection-ledger/2026-11-25.md`, block "2026-11-25T15:25Z — steering-hooks-fixer", option text agent-authored): emoji
   "Agent: per line, like Discord (Recommended)"; quote marker "Agent: hidden, like Discord (Recommended)". Block 15:28Z, his words:
   "019 will not carry the new work."
-- His standard for this chain's behaviour questions, typed 2026-11-26T02:31Z on the curly-quote question: "In all cases, do what Discord
-  does, if able." (`steering/020-rulings.md`, block "2026-11-26T02:31Z".)
+- His answer to the curly-quote question (OQ-2), typed 2026-11-26T02:31Z in place of an option: "In all cases, do what Discord does, if
+  able." (`steering/020-rulings.md`, block "2026-11-26T02:31Z"; plan D-7). Steering reads it as reaching this chain's other behaviour
+  questions; that reading is this thread's, not his ruling, and a question it would decide goes to him with his words quoted.
 - Stage set, quoted from block 02:15Z: "planner (mints the ID) → critic (first pass at xhigh; V-124 for narrow re-reads) → architect
   conformance → QA Phase 1 → an analysis milestone before code (the analyst, commissioned by the plan) → implementer (V-123: Opus at
   high) → code-reviewer → QA Phase 2 → UAT → devops for website `master` (Stage 1; Stage 2 on his release approval) with QA Phase 3 on

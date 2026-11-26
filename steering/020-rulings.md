@@ -125,3 +125,16 @@ Reading (this thread's): OQ-2's answer is Discord's behaviour, read where it can
 chain's behaviour questions ("if able": where Discord's behaviour cannot be read, the plan says so and the question returns to him).
 **Recipients:** `planner-hooks-020` (registers D-2 from Q1, folds Q2 into AC-2.15 in a revision before the critic reads); every later
 brief through `020-brief-common.md`.
+
+## 2026-11-26T02:34Z — revision 1 read; the three pre-code gates started
+
+Plan 020 revision 1 (`37b92171`, `Revision: 1`, Status Active, read this turn) folds block 02:31Z: D-6 (his OQ-1 wording), D-7 (his
+OQ-2 words), M1 AN-8 (Discord's box read on the test server per code point and route; a route it cannot read returns to him).
+Its scope delta, "M1 gains one test-server read (AN-8)", is not milestone-level and carries out his own words ("do what Discord does,
+if able"), so it is not put to him; the run continues.
+This thread's error, corrected: `020-brief-common.md` as committed at `31a2b21c` called his words "his standard for this chain's
+behaviour questions" — a brief line widening his quoted words, which steering.md forbids. Rewritten this turn to quote them as his
+answer to OQ-2, with the wider reading marked as this thread's. The planner's D-7 row records it the same way.
+Started at once per the next-act table (a plan revision → the critic, the architect's conformance pass and QA Phase 1):
+`critic-hooks-020` (xhigh, first pass), `architect-hooks-020`, `qa-hooks-020`, each by `tmux-agent spawn` in category
+`slate-editor-rebuild` with briefs `steering/020-brief-{critic,architect,qa}.md` (`7b0dccde`).
