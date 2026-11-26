@@ -28,6 +28,28 @@ Lane: full
 | 2026-11-26T03:56 | R-6 | planner-hooks-020 | Registered steering's disposition of the analyst's two items (`steering/020-rulings.md` block 03:55Z, record `379adf04`) as two Planner batch rows for the M1 fold, which waits for the analysis to complete (AN-7 running). |
 | 2026-11-26T06:15 | 4 | planner-hooks-020 | Folds M1's analysis (`analysis/020-slate-editor-rebuild-analysis.md`, AN-1 to AN-8, record `a8ab8798`) with the Planner batch's four rows (QAF-13; NM-21; steering's block 03:55Z, two items); the arguments live in the analysis. OQ-3 to OQ-7 resolved; OQ-8 and OQ-9 opened for him, each blocked on AN-9, added to M1 and commissioned to the analyst. Scope delta: M1 gains AN-9 (a profile and two reads); M2 keeps `slate-history`, the fence count and 019's run (planner's choices on measured evidence), moves the carry's strip to the input path, removes the curly-quote repair, gains AC-2.24 (history) and two `48eb60a` defects as fixed members, drops AC-2.10's parse count and AC-2.11's empty-line growth limb on their stated grounds, and leaves AC-2.19's settle and four ceiling members to his answers. Size against the ask: M2's production size unchanged; M1 one item larger. |
 
+## Resumption State
+
+Checkpointed 2026-11-26T06:17Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 4 committed (record `b544dabc`).
+Nothing uncommitted in the plan; no scratchpad entry kept; no process running. Website untouched (read only; `master` at `48eb60a`).
+
+- **Pending, outside this session:**
+  - AN-9 (a) to (c), commissioned to `analyst-hooks-020` at revision 4 (message 06:15Z); it confirmed scope and will message when
+    all three are in.
+  - Gate reads of revision 4: critique cycle 2 (`critic-hooks-020`), architect delta (`architect-hooks-020`), QA Phase 1 re-key
+    (`qa-hooks-020`), each messaged 06:15Z.
+  - Steering holds AN-7's stop until OQ-9 is ready (rulings block 06:17Z, record `f6453d3`).
+- **Next, when AN-9 lands:**
+  - Read AN-9.
+  - Compose OQ-8 and OQ-9 with options, who acts and a recommendation, per lifecycle `references/escalation.md`, and send both to
+    steering in one message. The OQ-8 options are AN-1 point 5's table plus the no-settle case.
+  - Register the gates' verdicts on revision 4 as R-rows, or fold their findings with AN-9 and his answers in one revision, 5.
+    That revision writes AC-2.19's settle limb and AC-2.11's ceiling for the four fence members over `a🙂` lines.
+- **Approach notes:**
+  - Planner choices made at revision 4 (agent-authored): `slate-history`; the fence count with 019's run; the strip on the input
+    path.
+  - A gate finding against any of them is answered from the analysis's figures.
+
 ## Reading Order
 
 Each role reads these sections, in order; everything else is reference, reached when a named section cites it.
