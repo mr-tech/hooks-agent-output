@@ -557,6 +557,13 @@ So a drop half that calls `editor.insertData` alone inserts a copy, and the sour
 QAF-17 LOW Phase 1
 X-17 now gives a false reason. Its reason column says "only those four [the fence members over `a🙂` lines] have a `48eb60a` undo and redo reading (AN-9 points 7 and 8)". Steering's refutation run, which revision 6 cites in the line write, now gives `48eb60a` undo and redo readings for the same four fence members on the plain fill to 2,048 lines and the empty fill to 4,097 (`verification/020/steering/an7-refutation/own/summary.txt`). The base undo there is up to 9,202 ms. AC-2.11's undo and redo limb binds only the `a🙂` fill at 1,000. On those fills a tip whose undo of a fence over 4,097 empty lines took 1.3 times the base (12 s rather than 9.2) passes every criterion. The property wanted: either the limb extends to the four fence members at the plain and empty top sizes, with those bases named by member and file, or X-17 states that the readings exist and gives the reason the limb leaves them out.
 
+Reconciled 2026-11-26T13:30, in answer to the planner's question (record `c55e8974`). Leaving the timed bench out is sound on cost. At the plan's own sample count (5 rounds of 11, each sample an edit, a timed undo, a timed redo and an untimed undo, ABBA on both trees), the empty fill alone runs about two hours. But X-17's remaining ground, "AC-2.11's work-per-line count bounds the replayed work", does not cover these fills:
+- that limb runs on the `a🙂` texts only;
+- it bounds growth from 200 lines to 1,000 (at most 10 times), not operations per line;
+- NM-26, the unfolded form at 3 operations a line, which AN-9 point 7 measured missing redo, is linear and passes it.
+
+The binding that costs no time: in `pnpm test`, the four fence members on the plain and empty fills at 200 lines apply at most the measured form's operations per line whose code state changes (2 for a replaced line), counted with AC-2.10's spy. The measured form is the one steering's run timed within. NM-26 is seen red there. This refines the property QAF-17 wants and does not move its severity.
+
 QAF-18 LOW Phase 1
 The drop member's expected text says the dragged range is "moved to the drop point". Neither half as written produces a move:
 - The node drop half calls `editor.insertData` only. In slate-react 0.123.0 the dragged range is removed by `Editable`'s `onDrop`, under `state.isDraggingInternally`, which only `onDragStart` sets (read above). So a literal implementation inserts a copy. It then either fails on a correct tree, or the test removes the range itself and so supplies the behaviour under test.
