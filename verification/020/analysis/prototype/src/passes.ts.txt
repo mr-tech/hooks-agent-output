@@ -1,0 +1,298 @@
+/* eslint-disable */
+// PROTOTYPE for analysis 020 M1 (AN-1, AN-7). Not reviewed, never committed to the website.
+// Model: a flat list of lines. A line is { type: 'line' | 'blockQuote', children, code, lang,
+// startCodeBlock, quotePrefix?, carried? }. Structure is kept up by three passes run from the
+// passes wrapper's editor.onChange, before the inner onChange (plan 020 M2 Design constraints, the hook).
+import {
+  createEditor, Editor, Element as SlateElement, Path, Text, Transforms,
+} from 'slate';
+
+import { afterLine, isCodeLine, lineLang, NO_FENCE } from '../utils/codeFence';
+import isEmojiElement from '../utils/common';
+import { emojiElementOf, emojiLayout } from '../utils/emojiLift';
+import { splitQuote } from '../utils/quoteMarker';
+
+type Any = any;
+export type EmojiMode = 'changed' | 'all';
+export type ProtoOptions = { surface: Any; emojiMode?: EmojiMode; skipAfterHistory?: boolean };
+
+const QUOTE_MARKER = '> ';
+
+export const sourceOf = (child: Any): string => (Text.isText(child) ? child.text : child.source);
+export const lineText = (line: Any): string => line.children.map(sourceOf).join('');
+export const fullText = (line: Any): string => (line.type === 'blockQuote' ? (line.quotePrefix ?? '') : '') + lineText(line);
+export const docText = (children: Any[]): string => children.map(fullText).join('\n');
+
+export const plainLine = (text: string): Any => ({
+  type: 'line', code: false, lang: '', startCodeBlock: false, children: [{ text }],
+});
+
+// ---- pass 1: code state (fence count over the whole text; writes only where a line's state changed)
+function codePass(editor: Any): void {
+  let fence = NO_FENCE;
+  editor.children.forEach((line: Any, index: number) => {
+    const text = fullText(line);
+    const code = isCodeLine(fence, text);
+    const lang = lineLang(fence, text);
+    const startCodeBlock = fence.inCodeBlock;
+    if (line.code !== code || line.lang !== lang || line.startCodeBlock !== startCodeBlock) {
+      Transforms.setNodes(editor, { code, lang, startCodeBlock } as Any, { at: [index] });
+    }
+    fence = afterLine(fence, text);
+  });
+}
+
+// ---- pass 2: quotes (marker hidden and stored beside the text); then the carried marker
+function setMarker(editor: Any, index: number, current: string, desired: string): void {
+  const start = Editor.start(editor, [index]);
+  if (desired.startsWith(current)) {
+    const extra = desired.length - current.length;
+    if (extra > 0) Transforms.delete(editor, { at: { anchor: start, focus: { path: start.path, offset: start.offset + extra } } as Any });
+  } else if (current.startsWith(desired)) {
+    Transforms.insertText(editor, current.slice(desired.length), { at: start });
+  } else {
+    Transforms.insertText(editor, current, { at: start });
+    const again = Editor.start(editor, [index]);
+    Transforms.delete(editor, { at: { anchor: again, focus: { path: again.path, offset: again.offset + desired.length } } as Any });
+  }
+}
+
+function quotePass(editor: Any): void {
+  let continued = false;
+  for (let index = 0; index < editor.children.length; index += 1) {
+    const line = editor.children[index];
+    const current = line.type === 'blockQuote' ? (line.quotePrefix ?? '') : '';
+    const full = current + lineText(line);
+    const split = splitQuote(full, continued);
+    if (!line.code) continued = continued || split.opens;
+    const quoted = !line.code && split.quoted;
+    const desired = quoted ? split.marker : '';
+    if (desired !== current) setMarker(editor, index, current, desired);
+    const type = quoted ? 'blockQuote' : 'line';
+    const after = editor.children[index];
+    if (after.type !== type || (quoted ? after.quotePrefix !== desired : after.quotePrefix !== undefined)) {
+      Transforms.setNodes(editor, { type, quotePrefix: quoted ? desired : undefined } as Any, { at: [index] });
+    }
+  }
+}
+
+function carriedPass(editor: Any, changed: ReadonlySet<Any>): void {
+  for (let index = 0; index < editor.children.length; index += 1) {
+    const line = editor.children[index];
+    if (!line.carried || !changed.has(line)) continue;
+    const content = lineText(line);
+    const kept = line.type === 'blockQuote' && line.quotePrefix === QUOTE_MARKER;
+    if (kept && content.startsWith(QUOTE_MARKER)) {
+      const start = Editor.start(editor, [index]);
+      Transforms.delete(editor, { at: { anchor: start, focus: { path: start.path, offset: start.offset + 2 } } as Any });
+      Transforms.setNodes(editor, { carried: undefined } as Any, { at: [index] });
+    } else if (!kept || (content !== '' && content !== '>')) {
+      Transforms.setNodes(editor, { carried: undefined } as Any, { at: [index] });
+    }
+  }
+}
+
+// ---- pass 3: emoji per line (D-2): the line's own text, parsed alone
+type Span = { start: number; end: number; source: string };
+
+const sourceOffsetOf = (line: Any, point: Any): number => {
+  let from = 0;
+  for (let i = 0; i < point.path[1]; i += 1) from += sourceOf(line.children[i]).length;
+  return point.path.length > 2 ? from + sourceOf(line.children[point.path[1]]).length : from + point.offset;
+};
+
+const pointAtSource = (editor: Any, index: number, flat: number): Any => {
+  const line = editor.children[index];
+  let from = 0;
+  for (let i = 0; i < line.children.length; i += 1) {
+    const child = line.children[i];
+    const width = sourceOf(child).length;
+    if (Text.isText(child) && flat >= from && flat <= from + width) return { path: [index, i], offset: flat - from };
+    from += width;
+  }
+  return Editor.end(editor, [index]);
+};
+
+export let parseCalls = 0;
+export const resetParseCalls = () => { parseCalls = 0; };
+
+function emojiLine(editor: Any, surface: Any, index: number): void {
+  const line = editor.children[index];
+  if (line.code) {
+    if (!line.children.some(isEmojiElement)) return;
+  }
+  const text = lineText(line);
+  let spans: Span[] = [];
+  if (!line.code) {
+    parseCalls += 1;
+    const layout = emojiLayout(surface, text, false);
+    if (!layout) return; // engine not ready: no element made or removed, text kept
+    spans = layout.emojis.map((e: Any) => ({ start: e.start, end: e.end, source: e.source }));
+  }
+  // compare
+  const have: Span[] = [];
+  let from = 0;
+  line.children.forEach((child: Any) => {
+    const w = sourceOf(child).length;
+    if (isEmojiElement(child)) have.push({ start: from, end: from + w, source: child.source });
+    from += w;
+  });
+  const same = have.length === spans.length && have.every((h, i) => h.start === spans[i].start && h.end === spans[i].end);
+  if (same) return;
+
+  const sel = editor.selection;
+  const anchor = sel && sel.anchor.path[0] === index ? sourceOffsetOf(line, sel.anchor) : undefined;
+  const focus = sel && sel.focus.path[0] === index ? sourceOffsetOf(line, sel.focus) : undefined;
+  const want = (s: Span) => spans.some((x) => x.start === s.start && x.end === s.end);
+
+  Editor.withoutNormalizing(editor, () => {
+    // revert elements not wanted, last to first
+    for (let k = line.children.length - 1; k >= 0; k -= 1) {
+      const child = editor.children[index].children[k];
+      if (!isEmojiElement(child)) continue;
+      let start = 0;
+      for (let j = 0; j < k; j += 1) start += sourceOf(editor.children[index].children[j]).length;
+      if (want({ start, end: start + child.source.length, source: child.source })) continue;
+      const prev = editor.children[index].children[k - 1];
+      Transforms.removeNodes(editor, { at: [index, k] });
+      Transforms.insertText(editor, child.source, { at: { path: [index, k - 1], offset: prev.text.length } });
+    }
+  });
+  // insert wanted spans not present, last to first, one per normalised state
+  for (let s = spans.length - 1; s >= 0; s -= 1) {
+    const span = spans[s];
+    const cur = editor.children[index];
+    let at = 0;
+    let placed = false;
+    for (let k = 0; k < cur.children.length; k += 1) {
+      const child = cur.children[k];
+      const w = sourceOf(child).length;
+      if (isEmojiElement(child) && at === span.start) { placed = true; break; }
+      if (Text.isText(child) && span.start >= at && span.end <= at + w) {
+        const element = emojiElementOf({ ...span, src: '', alt: span.source, title: '', custom: false } as Any) as Any;
+        element.type = 'emoji';
+        Transforms.insertNodes(editor, [element], {
+          at: { anchor: { path: [index, k], offset: span.start - at }, focus: { path: [index, k], offset: span.end - at } } as Any,
+        });
+        placed = true;
+        break;
+      }
+      at += w;
+    }
+    if (!placed) throw new Error(`proto: span ${span.start}-${span.end} not placeable on line ${index}`);
+  }
+  // caret rule: a point inside or at the end of a made element goes after it
+  if (sel && (anchor !== undefined || focus !== undefined)) {
+    const moved = (flat: number) => {
+      const hit = spans.find((x) => flat > x.start && flat <= x.end);
+      return hit ? hit.end : flat;
+    };
+    const next = { ...editor.selection } as Any;
+    if (anchor !== undefined) next.anchor = pointAtSource(editor, index, moved(anchor));
+    if (focus !== undefined) next.focus = pointAtSource(editor, index, moved(focus));
+    Transforms.select(editor, next);
+  }
+}
+
+function emojiPass(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>): void {
+  for (let index = 0; index < editor.children.length; index += 1) {
+    const line = editor.children[index];
+    if (mode === 'changed' && !changed.has(line)) continue;
+    emojiLine(editor, surface, index);
+  }
+}
+
+// ---- the wrapper
+const PASS_STATE = new WeakMap<Any, { known: Set<Any>; running: boolean; history: boolean }>();
+
+const changedLines = (editor: Any): Set<Any> => {
+  const state = PASS_STATE.get(editor)!;
+  return new Set(editor.children.filter((line: Any) => !state.known.has(line)));
+};
+
+export function runPasses(editor: Any, options: ProtoOptions, all = false): void {
+  const state = PASS_STATE.get(editor)!;
+  state.running = true;
+  try {
+    Editor.withoutNormalizing(editor, () => { codePass(editor); quotePass(editor); });
+    Editor.withoutNormalizing(editor, () => carriedPass(editor, all ? new Set(editor.children) : changedLines(editor)));
+    emojiPass(editor, options.surface, all ? 'all' : options.emojiMode ?? 'changed', all ? new Set(editor.children) : changedLines(editor));
+  } finally {
+    state.running = false;
+    state.known = new Set(editor.children);
+  }
+}
+
+export const withPasses = (editor: Any, options: ProtoOptions): Any => {
+  const { onChange, undo, redo, isInline, isVoid } = editor;
+  PASS_STATE.set(editor, { known: new Set(editor.children), running: false, history: false });
+  editor.isInline = (el: Any) => (isEmojiElement(el) ? true : isInline(el));
+  editor.isVoid = (el: Any) => (isEmojiElement(el) ? true : isVoid(el));
+  if (undo) {
+    editor.undo = () => { PASS_STATE.get(editor)!.history = true; undo(); };
+    editor.redo = () => { PASS_STATE.get(editor)!.history = true; redo(); };
+  }
+  editor.onChange = (opts: Any) => {
+    const state = PASS_STATE.get(editor)!;
+    const edited = editor.operations.some((op: Any) => op.type !== 'set_selection');
+    const afterHistory = state.history;
+    state.history = false;
+    if (edited && !state.running && !(afterHistory && options.skipAfterHistory)) runPasses(editor, options);
+    else if (!state.running) state.known = new Set(editor.children);
+    onChange(opts);
+  };
+  // the carry (plan 020 M2: stays in the input-path wrappers on insertBreak and insertSoftBreak)
+  const { apply } = editor;
+  editor.passOps = 0;
+  editor.apply = (op: Any) => {
+    if (PASS_STATE.get(editor)?.running) editor.passOps += 1;
+    if (op.type === 'split_node' && op.path.length === 1 && editor.inputSplit && (process.env.PROTO_SPLIT_STRIP ?? 'input') === 'input') {
+      apply({ ...op, properties: { ...op.properties, type: 'line', quotePrefix: undefined, carried: undefined } });
+    } else if (op.type === 'split_node' && op.path.length === 1 && process.env.PROTO_SPLIT_STRIP === 'apply') {
+      apply({ ...op, properties: { ...op.properties, type: 'line', quotePrefix: undefined, carried: undefined } });
+    } else apply(op);
+  };
+  editor.inputSplit = false;
+  editor.withInputSplit = (fn: () => void) => { const was = editor.inputSplit; editor.inputSplit = true; try { fn(); } finally { editor.inputSplit = was; } };
+  const carrying = (split: () => void) => () => {
+    const lineIndex = editor.selection ? Editor.start(editor, editor.selection).path[0] : -1;
+    const carries = lineIndex >= 0 && carriesMarker(editor, lineIndex);
+    editor.withInputSplit(split);
+    if (!carries) return;
+    Transforms.setNodes(editor, { type: 'blockQuote', quotePrefix: QUOTE_MARKER, carried: true } as Any, { at: [lineIndex + 1] });
+  };
+  editor.insertBreak = carrying(editor.insertBreak);
+  editor.insertSoftBreak = carrying(editor.insertSoftBreak);
+  return editor;
+};
+
+function carriesMarker(editor: Any, lineIndex: number): boolean {
+  let fence = NO_FENCE;
+  let fenceQuoted = false;
+  let continued = false;
+  for (let i = 0; i <= lineIndex; i += 1) {
+    const text = fullText(editor.children[i]);
+    const insideFence = fence.inCodeBlock;
+    const code = isCodeLine(fence, text);
+    continued = continued || (!code && splitQuote(text, false).opens);
+    if (i === lineIndex) {
+      const quoted = text.startsWith(QUOTE_MARKER) && !continued;
+      return quoted && (!insideFence || fenceQuoted);
+    }
+    fence = afterLine(fence, text);
+    if (!insideFence && fence.inCodeBlock) fenceQuoted = text.startsWith(QUOTE_MARKER);
+  }
+  return false;
+}
+
+// ---- the one builder: split into lines, then the same passes
+export function loadLines(text: string, surface: Any): Any[] {
+  const editor = withPasses(createEditor() as Any, { surface, emojiMode: 'all' });
+  editor.children = text.split('\n').map(plainLine);
+  runPasses(editor, { surface }, true);
+  editor.operations = [];
+  return editor.children;
+}
+
+export const isElement = SlateElement.isElement;
+export const pathEquals = Path.equals;

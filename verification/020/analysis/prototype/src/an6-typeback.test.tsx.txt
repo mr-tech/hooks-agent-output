@@ -1,0 +1,61 @@
+/* eslint-disable */
+// AN-6: handoff ffab0db5 case 2 at the editor (" QA ctl" typed at the end and deleted with seven Backspaces), and the
+// editable element's spellcheck/autocorrect attributes at 48eb60a (AN-8's fourth route).
+import { appendFileSync } from 'fs';
+import { act } from 'react';
+import { Editor, Transforms } from 'slate';
+import { ELEMENT_TO_NODE } from 'slate-dom';
+import { it, vi } from 'vitest';
+
+import SlateEditor from '..';
+import onKeyDown from '../utils/onKeyDown';
+import { corpusTexts } from '../__tests__/helpers/roundTripInputs';
+
+import { mountDom, unmountDom } from '~/components/__tests__/helpers/dom';
+import { EmojiPickerContext } from '~/components/EmojiPicker/utils';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+vi.mock('~/providers/MarkdownProvider', async () => (await import('../__tests__/helpers/markdownProviderMock')).default(true));
+const OUT = process.env.AN6_OUT ?? '/dev/null';
+const picker = { setOnInsert: () => {}, setShowPicker: () => {}, showPicker: false, insertEmoji: () => {} };
+
+async function mount(initial: string, partial = false) {
+  vi.useFakeTimers();
+  const writes: string[] = [];
+  mountDom(<EmojiPickerContext value={picker}><SlateEditor initialValue={initial} onChange={(v) => writes.push(v)} surface={partial ? 'embedTitle' : 'content'} partialMarkdown={partial} aria-label='m' /></EmojiPickerContext>);
+  act(() => { vi.runOnlyPendingTimers(); });
+  const element = document.querySelector('[data-slate-editor]') as HTMLElement;
+  Object.defineProperty(element, 'isContentEditable', { value: true });
+  return { writes, element, editor: ELEMENT_TO_NODE.get(element) as unknown as Editor };
+}
+
+it('type-back and element attributes', async () => {
+  // attributes
+  for (const partial of [false, true]) {
+    const { element } = await mount('a\n```\nx\n```', partial);
+    const codeLine = element.querySelector('.codeBlock') as HTMLElement | null;
+    appendFileSync(OUT, `${JSON.stringify({ an: 'AN-8 our element', partial, spellcheckAttr: element.getAttribute('spellcheck'), spellcheckProp: (element as any).spellcheck, autocorrect: element.getAttribute('autocorrect'), autocapitalize: element.getAttribute('autocapitalize'), codeLineSpellcheck: codeLine?.getAttribute('spellcheck') ?? null })}\n`);
+    unmountDom(); vi.useRealTimers();
+  }
+  // type-back
+  const texts = [...corpusTexts(), 'hello\n_ _', 'title\n\n_ _', '> q\n_ _', 'a🙂\n_ _'];
+  let differ = 0; const samples: any[] = []; let extraWrites = 0;
+  for (const text of texts) {
+    const { writes, editor } = await mount(text);
+    const first = writes.slice();
+    await act(async () => { Transforms.select(editor, Editor.end(editor, [])); });
+    for (const ch of ' QA ctl') await act(async () => { editor.insertText(ch); });
+    for (let k = 0; k < 7; k += 1) {
+      await act(async () => {
+        const ev: any = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+        onKeyDown(editor, false, undefined)(ev);
+        if (!ev.defaultPrevented) editor.deleteBackward('character');
+      });
+    }
+    await act(async () => { vi.runOnlyPendingTimers(); });
+    if (first.some((w) => w !== text)) extraWrites += 1;
+    if (writes.at(-1) !== text) { differ += 1; if (samples.length < 10) samples.push({ text, last: writes.at(-1) }); }
+    unmountDom(); vi.useRealTimers();
+  }
+  appendFileSync(OUT, `${JSON.stringify({ an: 'AN-6 type-back', texts: texts.length, lastWriteDiffers: differ, openingWroteOtherThanLoaded: extraWrites, samples })}\n`);
+}, 600_000);

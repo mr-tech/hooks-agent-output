@@ -1,0 +1,15 @@
+/* eslint-disable */
+import { it, vi } from 'vitest';
+import { parseLossless, startEngine } from '~/utils/markdown/engine';
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const show = (n: any, text: string, d = 0): string => {
+  if (n.type === 'token' || !n.kind) return `${'  '.repeat(d)}token ${JSON.stringify(n.kind?.type ?? n.kind)} ${JSON.stringify(text.slice(n.span?.start, n.span?.end))}\n`;
+  return `${'  '.repeat(d)}${n.kind.type} [${n.span.start},${n.span.end}] ${JSON.stringify(text.slice(n.span.start, n.span.end))}\n` + (n.children ?? []).map((c: any) => show(c.type === 'node' ? c : c, text, d + 1)).join('');
+};
+it('peek', async () => {
+  await startEngine();
+  for (const t of ['a\n```js\nx\n```\nb', '> ```\n> x\n> ```\ny', 'a\n```\nx', '`a\n🙂`']) {
+    const tree = parseLossless('embedDescription', t);
+    process.stdout.write(`=== ${JSON.stringify(t)}\n${show(tree, t)}`);
+  }
+});

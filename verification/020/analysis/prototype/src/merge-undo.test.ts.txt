@@ -1,0 +1,27 @@
+/* eslint-disable */
+import { appendFileSync } from 'fs';
+import { it, vi } from 'vitest';
+import onKeyDown from '../utils/onKeyDown';
+import { caret, flush, protoEditor, textOf, freshLoadDiff } from './harness';
+import type { Form } from './harness';
+import { startEngine } from '~/utils/markdown/engine';
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.MU_OUT ?? '/dev/null';
+it('undo of a merge of two quote lines', async () => {
+  await startEngine();
+  for (const form of ['base', 'proto-history', 'proto-snapshot'] as Form[]) {
+    for (const [name, text, act] of [
+      ['Delete at the end of line 0 of "> a\\n> b\\n> c"', '> a\n> b\n> c', (e: any) => { caret(e, 0, 'end'); e.deleteForward('character'); }],
+      ['Backspace (keydown handler, then default) at the start of line 2 of "a\\n> b\\n> c"... line 1 text start', 'a\n> b\n> c', (e: any) => { caret(e, 1, 'start'); const ev: any = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }; if (form === 'base') onKeyDown(e, false, undefined)(ev); if (!ev.defaultPrevented) e.deleteBackward('character'); }],
+      ['select from the middle of line 0 to the middle of line 1 of ">>> ab\\n> cd", Delete', '>>> ab\n> cd', (e: any) => { e.select({ anchor: { path: [0, 0], offset: 1 }, focus: { path: [1, 0], offset: 1 } }); e.deleteFragment(); }],
+    ] as Array<[string, string, (e: any) => void]>) {
+      const e = await protoEditor(text, form);
+      await flush();
+      act(e); await flush();
+      const after = textOf(e, form);
+      e.undo(); await flush();
+      const undone = textOf(e, form);
+      appendFileSync(OUT, `${JSON.stringify({ form, name, text, after, undone, restored: undone === text, diffs: freshLoadDiff(e, form).length })}\n`);
+    }
+  }
+});

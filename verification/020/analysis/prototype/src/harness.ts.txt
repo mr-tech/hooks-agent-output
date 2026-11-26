@@ -1,0 +1,149 @@
+/* eslint-disable */
+// PROTOTYPE harness for analysis 020 M1. Drives the prototype (and 48eb60a's editor, for comparison) at the core level.
+import { createEditor, Editor, Text, Transforms } from 'slate';
+import { withHistory } from 'slate-history';
+
+import isEmojiElement from '../utils/common';
+import baseFlatten from '../utils/flattenNodeText';
+import baseInitialValue from '../utils/getInitialValue';
+import { docText, fullText, lineText, loadLines, plainLine, runPasses, withPasses } from './passes';
+
+import type { EmojiMode } from './passes';
+
+type Any = any;
+export const SURFACE = 'embedDescription';
+
+export const flush = async () => { for (let i = 0; i < 4; i += 1) await Promise.resolve(); };
+
+// a snapshot history in Discord's form (research P1-8): whole value and selection, merged by kind of edit
+export function withSnapshots(editor: Any, passesOnRestore = false): Any {
+  const { onChange } = editor;
+  const undos: Any[] = [];
+  const redos: Any[] = [];
+  let prev = { children: editor.children, selection: editor.selection };
+  let lastKind: string | undefined;
+  let restoring = false;
+  const kindOf = (ops: Any[]) => {
+    const kinds = new Set(ops.filter((o: Any) => o.type !== 'set_selection').map((o: Any) => o.type));
+    if (kinds.size === 1 && kinds.has('insert_text')) return 'insert';
+    if (kinds.size === 1 && kinds.has('remove_text')) return 'delete';
+    return 'other';
+  };
+  let skipNext = false;
+  editor.snapshotHistory = { undos, redos, skipNext: () => { skipNext = true; }, reset: () => { prev = { children: editor.children, selection: editor.selection }; lastKind = undefined; } };
+  editor.onChange = (opts: Any) => {
+    const edited = editor.operations.some((o: Any) => o.type !== 'set_selection');
+    onChange(opts); // passes run inside, so the snapshot taken here is settled
+    if (skipNext) { skipNext = false; prev = { children: editor.children, selection: editor.selection }; return; }
+    if (restoring) { restoring = false; prev = { children: editor.children, selection: editor.selection }; return; }
+    if (edited) {
+      const kind = kindOf(editor.operations);
+      if (!(kind === lastKind && kind !== 'other')) { undos.push(prev); redos.length = 0; }
+      lastKind = kind;
+    }
+    prev = { children: editor.children, selection: editor.selection };
+  };
+  const restore = (entry: Any) => {
+    restoring = true;
+    editor.children = entry.children;
+    editor.selection = entry.selection;
+    lastKind = undefined;
+    if (passesOnRestore) {
+      editor.passOps = 0;
+      runPasses(editor, { surface: SURFACE }, true);
+      if (editor.operations.length) return; // Slate's own flush carries the restore and its passes; restoring stays set for it
+    }
+    editor.onChange();
+  };
+  editor.undo = () => { const e = undos.pop(); if (!e) return; redos.push({ children: editor.children, selection: editor.selection }); restore(e); };
+  editor.redo = () => { const e = redos.pop(); if (!e) return; undos.push({ children: editor.children, selection: editor.selection }); restore(e); };
+  return editor;
+}
+
+export type Form = 'proto-history' | 'proto-snapshot' | 'base';
+
+// pass-operation counter: every op applied while the passes run is a pass op
+export function countingApply(editor: Any) {
+  const counts = { all: 0 };
+  const { apply } = editor;
+  editor.apply = (op: Any) => { counts.all += 1; apply(op); };
+  return counts;
+}
+
+export async function protoEditor(text: string, form: Form, emojiMode: EmojiMode = 'changed', extra: { skipAfterHistory?: boolean; passesOnRestore?: boolean } = {}): Promise<Any> {
+  if (form === 'base') {
+    const { editorHolding } = await import('../__tests__/helpers/keystrokes');
+    return editorHolding(text, SURFACE as Any);
+  }
+  let editor: Any;
+  if (form === 'proto-history') editor = withPasses(withHistory(createEditor() as Any), { surface: SURFACE, emojiMode, skipAfterHistory: extra.skipAfterHistory });
+  else editor = withSnapshots(withPasses(createEditor() as Any, { surface: SURFACE, emojiMode }), extra.passesOnRestore);
+  editor.children = loadLines(text, SURFACE);
+  runPasses(editor, { surface: SURFACE }, true); // marks the loaded lines known
+  editor.operations = [];
+  editor.snapshotHistory?.reset();
+  return editor;
+}
+
+// ---- comparison with a fresh load (every stored line attribute, the carried marker exempt)
+const sig = (line: Any): string => JSON.stringify({
+  type: line.type === 'div' ? 'line' : line.type,
+  code: line.code ?? (line.type === 'codeBlock'),
+  lang: line.lang,
+  start: line.startCodeBlock,
+  q: line.type === 'blockQuote' ? line.quotePrefix ?? '> ' : undefined,
+  kids: line.children.map((c: Any) => (Text.isText(c) ? `t:${c.text}` : `e:${c.source}`)).filter((s: string) => s !== 't:'),
+});
+export function freshLoadDiff(editor: Any, form: Form): string[] {
+  const text = textOf(editor, form);
+  let loaded: Any[];
+  if (form === 'base') {
+    loaded = baseInitialValue(text, SURFACE as Any, false);
+  } else loaded = loadLines(text, SURFACE);
+  const diffs: string[] = [];
+  const n = Math.max(loaded.length, editor.children.length);
+  for (let i = 0; i < n; i += 1) {
+    const a = editor.children[i] ? sig(editor.children[i]) : 'missing';
+    const b = loaded[i] ? sig(loaded[i]) : 'missing';
+    if (a !== b) diffs.push(`line ${i}: editor ${a} load ${b}`);
+  }
+  return diffs;
+}
+
+export function textOf(editor: Any, form: Form): string {
+  if (form === 'base') {
+    return baseFlatten(editor.children);
+  }
+  return docText(editor.children);
+}
+
+export const selectionOf = (editor: Any) => (editor.selection ? JSON.stringify({ a: editor.selection.anchor, f: editor.selection.focus }) : 'null');
+
+export function caret(editor: Any, line: number, place: 'start' | 'end' | 'middle') {
+  if (place === 'start') Transforms.select(editor, Editor.start(editor, [line]));
+  else if (place === 'end') Transforms.select(editor, Editor.end(editor, [line]));
+  else {
+    const t = editor.children[line].children[0];
+    Transforms.select(editor, { path: [line, 0], offset: Math.floor(t.text.length / 2) });
+  }
+}
+
+export function paste(editor: Any, text: string, form: Form) {
+  if (form === 'base') {
+    // 48eb60a: slate-react's insertData, through the editor's insertTextData wrapper
+    const data = { getData: (f: string) => (f === 'text/plain' ? text : ''), types: ['text/plain'], files: [], items: [] };
+    editor.insertData(data);
+    return;
+  }
+  // slate-dom 0.123.0 insertTextData's form: split the text on line breaks, splitNodes(always) between, insertText each
+  editor.withInputSplit(() => Editor.withoutNormalizing(editor, () => {
+    if (editor.selection && !(editor.selection.anchor.path.join() === editor.selection.focus.path.join()
+      && editor.selection.anchor.offset === editor.selection.focus.offset)) Editor.deleteFragment(editor);
+    text.split(/\r\n|\r|\n/).forEach((l, i) => {
+      if (i > 0) Transforms.splitNodes(editor, { always: true });
+      editor.insertText(l);
+    });
+  }));
+}
+
+export { docText, fullText, lineText, plainLine, isEmojiElement };

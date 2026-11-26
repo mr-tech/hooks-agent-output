@@ -1,0 +1,149 @@
+/* eslint-disable */
+// AN-1: undo and redo under the passes. Each member: edit, undo, redo, on three forms.
+import { appendFileSync } from 'fs';
+import { Editor, Transforms } from 'slate';
+import { describe, expect, it, vi } from 'vitest';
+
+import {
+  caret, flush, freshLoadDiff, paste, protoEditor, selectionOf, textOf,
+} from './harness';
+
+import type { Form } from './harness';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+const OUT = process.env.AN1_OUT ?? '/dev/null';
+const lines = (n: number, own: Record<number, string>, fill: string) => Array.from({ length: n }, (_, i) => own[i] ?? fill).join('\n');
+
+type Member = { name: string; text: (n: number, fill: string) => string; act: (e: any, n: number, form: Form) => void | Promise<void> };
+
+const mid = (n: number) => Math.floor(n / 2);
+const MEMBERS: Member[] = [
+  { name: 'a character typed', text: (n, f) => lines(n, {}, f), act: (e, n) => { caret(e, mid(n), 'end'); e.insertText('x'); } },
+  { name: 'Backspace', text: (n, f) => lines(n, {}, f), act: (e, n) => { caret(e, mid(n), 'end'); e.deleteBackward('character'); } },
+  { name: 'Enter on a "> " line', text: (n, f) => lines(n, { [mid(n)]: '> q' }, f), act: (e, n) => { caret(e, mid(n), 'end'); e.insertBreak(); } },
+  { name: 'fence keystroke on line 2', text: (n, f) => lines(n, { 2: '``' }, f), act: (e) => { caret(e, 2, 'end'); e.insertText('`'); } },
+  { name: '> making ">>> " on line 0', text: (n, f) => lines(n, { 0: '>> a' }, f), act: (e) => { caret(e, 0, 'start'); e.insertText('>'); } },
+  { name: 'a multi-line paste', text: (n, f) => lines(n, {}, f), act: (e, n, form) => { caret(e, mid(n), 'end'); paste(e, 'p🙂\n> q\n```\nr', form); } },
+  { name: 'select-all then Delete', text: (n, f) => lines(n, { 0: '> q' }, f), act: (e) => { Transforms.select(e, { anchor: Editor.start(e, []), focus: Editor.end(e, []) }); e.deleteFragment(); } },
+];
+
+const FORMS: Form[] = ['proto-history', 'proto-snapshot', 'base'];
+
+function record(row: object) { appendFileSync(OUT, `${JSON.stringify(row)}\n`); }
+
+async function step(e: any, form: Form, fn: () => void | Promise<void>) {
+  const before = (e as any).__ops ?? 0;
+  await fn();
+  await flush();
+  return before;
+}
+
+function instrument(e: any) {
+  // pass-through spy on apply: ops applied inside the onChange flush after an undo or redo are pass ops
+  const counts = { total: 0 };
+  const { apply } = e;
+  e.apply = (op: any) => { counts.total += 1; apply(op); };
+  return counts;
+}
+
+describe('AN-1 undo and redo under the passes', () => {
+  it('runs every member on every form', async () => {
+    await startEngine();
+    for (const form of FORMS) {
+      for (const n of [5, 200]) {
+        for (const fill of ['a', 'a🙂']) {
+          for (const member of MEMBERS) {
+            const e = await protoEditor(member.text(n, fill), form);
+            const counts = instrument(e);
+            const t0 = textOf(e, form);
+            const loadDiff0 = freshLoadDiff(e, form);
+            await member.act(e, n, form); await flush();
+            const t1 = textOf(e, form);
+            const editOps = counts.total;
+            const d1 = freshLoadDiff(e, form);
+            const sel1 = selectionOf(e);
+            const batch = e.history?.undos?.at(-1)?.operations?.length;
+            counts.total = 0; e.passOps = 0;
+            e.undo(); await flush();
+            const undoOps = counts.total; const undoPassOps = e.passOps;
+            const t2 = textOf(e, form); const d2 = freshLoadDiff(e, form); const sel2 = selectionOf(e);
+            counts.total = 0; e.passOps = 0;
+            e.redo(); await flush();
+            const redoOps = counts.total; const redoPassOps = e.passOps;
+            const t3 = textOf(e, form); const d3 = freshLoadDiff(e, form); const sel3 = selectionOf(e);
+            // a second undo: how far back does it go
+            e.undo(); await flush();
+            e.undo(); await flush();
+            const t4 = textOf(e, form);
+            record({
+              an: 'AN-1', form, n, fill, member: member.name,
+              loadDiffAtStart: loadDiff0.length,
+              edit: { changed: t1 !== t0, ops: editOps, freshLoadDiffs: d1.length, firstDiff: d1[0], sel: sel1 },
+              batch, undo: { textIsBefore: t2 === t0, ops: undoOps, passOps: undoPassOps, freshLoadDiffs: d2.length, firstDiff: d2[0], sel: sel2 },
+              redo: { textIsAfter: t3 === t1, ops: redoOps, passOps: redoPassOps, freshLoadDiffs: d3.length, firstDiff: d3[0], sel: sel3 },
+              twoUndosTextIsStart: t4 === t0,
+              text: n === 5 ? { before: t0, after: t1, undone: t2, redone: t3 } : undefined,
+            });
+          }
+        }
+      }
+    }
+    expect(true).toBe(true);
+  }, 600_000);
+
+  it('measures how much one undo takes back', async () => {
+    await startEngine();
+    for (const form of FORMS) {
+      const n = 200; const fill = 'a🙂';
+      const e = await protoEditor(lines(n, {}, fill), form);
+      const start = textOf(e, form);
+      const texts: string[] = [];
+      caret(e, 100, 'end'); await flush();
+      for (const ch of 'xyz') { e.insertText(ch); await flush(); }
+      e.insertBreak(); await flush();
+      for (const ch of 'pq🙂') { e.insertText(ch); await flush(); }
+      e.deleteBackward('character'); await flush();
+      caret(e, 2, 'end'); await flush(); e.insertText('```'); await flush();
+      const end = textOf(e, form);
+      const lineOf = (t: string) => t.split('\n').slice(2, 3).concat(t.split('\n').slice(100, 102)).join('|');
+      let undos = 0;
+      while (textOf(e, form) !== start && undos < 20) { e.undo(); await flush(); undos += 1; texts.push(lineOf(textOf(e, form))); }
+      record({ an: 'AN-1 granularity', form, sequence: 'xyz typed one by one at line 100 end, Enter, p q 🙂 typed, Backspace, then ``` typed at once at line 2 end', end: lineOf(end), undosToStart: undos, afterEachUndo: texts });
+    }
+    expect(true).toBe(true);
+  }, 600_000);
+
+  it('runs AF-1 sequences on every form', async () => {
+    await startEngine();
+    for (const form of FORMS) {
+      for (const fill of ['a', 'a🙂']) {
+        const n = 200;
+        const text = lines(n, { 2: '``' }, fill);
+        // sequence 1: fence keystroke, undo, redo
+        {
+          const e = await protoEditor(text, form); const c = instrument(e);
+          caret(e, 2, 'end'); e.insertText('`'); await flush(); const t1 = textOf(e, form);
+          c.total = 0; e.passOps = 0; e.undo(); await flush(); const u = c.total; const up = e.passOps; const t2 = textOf(e, form); const d2 = freshLoadDiff(e, form);
+          c.total = 0; e.redo(); await flush(); const r = c.total; const t3 = textOf(e, form); const d3 = freshLoadDiff(e, form);
+          record({ an: 'AN-1 AF-1 seq 1', form, n, fill, undo: { textIsBefore: t2 === text, ops: u, passOps: up, diffs: d2.length, first: d2[0] }, redo: { textIsAfter: t3 === t1, ops: r, diffs: d3.length, first: d3[0] } });
+        }
+        // sequence 2: fence keystroke, undo, a typed character, undo
+        {
+          const e = await protoEditor(text, form); const c = instrument(e);
+          caret(e, 2, 'end'); e.insertText('`'); await flush();
+          e.undo(); await flush();
+          caret(e, 100, 'end'); e.insertText('z'); await flush(); const tz = textOf(e, form); const dz = freshLoadDiff(e, form);
+          c.total = 0; e.undo(); await flush(); const u = c.total; const t2 = textOf(e, form); const d2 = freshLoadDiff(e, form);
+          let threw: string | undefined;
+          try { e.redo(); await flush(); } catch (err) { threw = String(err); }
+          const t3 = textOf(e, form);
+          record({ an: 'AN-1 AF-1 seq 2', form, n, fill, afterZ: { textOk: tz === lines(n, { 2: '``', 100: `${fill}z` }, fill), diffs: dz.length }, undo: { textIsBefore: t2 === text, ops: u, diffs: d2.length, first: d2[0] }, redo: { threw, textIsZ: t3 === tz } });
+        }
+      }
+    }
+    expect(true).toBe(true);
+  }, 600_000);
+});

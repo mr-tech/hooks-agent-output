@@ -1,0 +1,18 @@
+AN-6 limb 3 (P-8): the patch applied to the export's src/components/SlateEditor/index.tsx for the two runs, then reverted
+(the reverted file compared equal to `git show 48eb60a:src/components/SlateEditor/index.tsx` with cmp; same for vitest.setup.dom.ts).
+
+Replaced:
+  useEffect(() => { if (!partialMarkdown) editor.children = descendants; }, [string.split('`').length]);
+With:
+  useEffect(() => {
+    const g = globalThis as any; (g.__p8 ??= []).push({ partial: partialMarkdown, same: editor.children === descendants, ticks: string.split('`').length - 1 });
+    if (process.env.P8_MODE !== 'removed' && !partialMarkdown) editor.children = descendants;
+  }, [string.split('`').length]);
+
+And appended to vitest.setup.dom.ts:
+  import './src/components/SlateEditor/proto/p8-report.setup';
+(p8-report.setup.ts.txt beside this file writes one row per test file: effect runs, and how many assigned a different object.)
+
+Runs: `npx vitest run --project dom <every *.test.tsx under src/components/SlateEditor, proto excluded> --reporter=json`,
+P8_MODE=kept and P8_MODE=removed, each under systemd-run --user --scope (RuntimeMaxSec=1190, MemoryMax=6G) and unshare -rn.
+Outputs: ../../an6/p8-kept.*, ../../an6/p8-removed.*

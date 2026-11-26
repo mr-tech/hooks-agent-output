@@ -1,0 +1,391 @@
+---
+ID: 020
+Origin: 020
+UUID: 4b7e19c2
+Parent: slate-editor-design-2026-11-25
+Status: Active
+Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-6 and AN-8 determined; AN-7's timed readings are running (verification/020/analysis/an7/), so AN-7 and the timing half of AN-3 are open. Two owner-needing items sent to steering-020 (the iPhone keyboard route; Discord saves `> > pq`)."
+---
+
+# 020 — Analysis before code: the editor rebuild (plan 020 M1)
+
+## Changelog
+
+| Date | Author | Change |
+|---|---|---|
+| 2026-11-26T03:47 | analyst-hooks-020 | Written on plan 020 revision 3's M1 (`planning/020-slate-editor-rebuild.md` § M1; brief `steering/020-brief-analyst.md`). AN-1 to AN-6 and AN-8 answered with captures under `verification/020/analysis/`; AN-7 running. |
+
+## Value Statement and Business Objective
+
+Plan 020 rebuilds the website editor's Slate layer on Discord's model so that a long message is as safe to edit as a short one. M1
+turns the plan's open design questions into measured answers before any production code is written: whether undo stays correct
+when the structure is kept up by passes after each change (AN-1), whether the Slate version matters (AN-2), which reading of "this
+line is code" and which colouring run to use (AN-3, AN-4), how large the per-line emoji divergence is (AN-5), what the released
+editor does in the cases the criteria rest on (AN-6), what Discord's box does with curly quotes (AN-8), and the cost baselines the
+timed criteria need (AN-7). The Master Product Objective: the record holds no roadmap document (`roadmap/` is empty, the plan's
+Epic-Alignment says so), so it is not cited here.
+
+## Context
+
+- Commission: plan 020 M1, revision 3 (agent-output `13acaa44`; the plan's later commits to `d379be0e` add register rows R-3 to R-5
+  and a Planner batch, and leave M1's text unchanged, read by `git diff 13acaa44 HEAD -- planning/020-slate-editor-rebuild.md`).
+- Decisions Register rows read at their quote column: D-1 to D-7. D-7 registers his words "In all cases, do what Discord does, if
+  able." for the curly-quote question; steering's wider reading is marked in the row as not his words, and this document keeps it
+  apart wherever a finding leans on it.
+- Architecture read: `architecture/website.md` A-11, A-12 and W-3 as the plan cites them; not re-derived here.
+
+## Methodology
+
+- **Base.** One export of website `48eb60a` (`git archive 48eb60a | tar -x`) in this session's scratchpad, with its own
+  `pnpm install --frozen-lockfile --prefer-offline` (exit 0). Nothing ran in the shared tree. Every run was under
+  `systemd-run --user --scope` with `RuntimeMaxSec` and `MemoryMax` caps, and under `unshare -rn` (network-isolated) from its first
+  run.
+- **The prototype** (M1's price): `src/components/SlateEditor/proto/passes.ts` in the export, **298 lines** (`wc -l < passes.ts`).
+  It holds the three passes (code state by the fence count, quotes with the marker hidden and stored beside the text, emoji per
+  line), the hook (the passes run in the passes wrapper's `editor.onChange`, then the inner `onChange`), the carry on
+  `insertBreak`/`insertSoftBreak`, and the loader (split into plain lines, then the same passes). It has no other input-path
+  wrapper, no React render and no tests of its own. Line shape: `{ type: 'line' | 'blockQuote', code, lang, startCodeBlock,
+  quotePrefix?, carried? }`. It is not reviewed and not M2's starting code. Source of it and of every harness:
+  `verification/020/analysis/prototype/src/*.txt`.
+- **Comparison forms** used throughout: `proto-history` (the prototype under `slate-history` 0.113.1), `proto-snapshot` (the
+  prototype under a snapshot history written in the harness after research P1-8, merged by kind of edit; Discord's four-second
+  window is **not modelled**), and `base` (48eb60a's own core editor, `__tests__/helpers/keystrokes.ts` `editorHolding`, the
+  released benches' probe: core editor, no React render, `embedDescription`).
+- **Fresh-load comparison** ("lines a fresh load gives"): every stored line attribute (type, code state, lang, startCodeBlock,
+  stored marker, emoji element sources), the carried marker exempt; on `base`, against `getInitialValue`; on the prototype,
+  against its loader (`harness.ts` `freshLoadDiff`).
+- **Helpers.** Three, in parallel: a `general-purpose` helper extracted the Slate changelogs (AN-2); a `general-purpose-sonnet`
+  helper read Discord's served client as text (AN-8); a `browser-walker` drove Discord's box as test account 1 on the test server
+  (AN-8, AN-6). Each wrote its raw output under `verification/020/analysis/`; the numbers below were read in those files by this
+  session.
+- **Provenance labels** on every finding: **[run]** executed here; **[observed]** seen on Discord as the test account; **[read]**
+  read from code, not run; **[inference]**; **[hypothesis]**.
+
+## Findings
+
+### AN-1 — Undo under passes (OQ-4; research G-3; AF-1, AF-7)
+
+Captures: `verification/020/analysis/prototype/an1.jsonl` (the final run), `an1.vitest.log.txt`; harness `src/an1.test.ts.txt`,
+`src/an1-engine.test.ts.txt`.
+
+1. **[run] Every member, under `slate-history`, restores correctly and the passes apply nothing after an undo or redo.** The seven
+   members (a character typed; Backspace; Enter on a `> ` line; the fence keystroke on line 2; `>` making `>>> ` on line 0; a
+   multi-line paste; select-all then Delete), at N 5 and 200, plain `a` and `a🙂`: 28 cells per form, 84 in all. On every cell of
+   every form, undo returns the text before the edit and redo the text after it, and no line differs from a fresh load after the
+   edit, the undo or the redo. On `proto-history` the pass operations applied after an undo or a redo are 0 on all 28 cells
+   (pass-through count on `editor.apply` while the passes run). The selection after the edit, after the undo and after the redo
+   equals `base`'s on all 28 cells (84 selection pairs compared, 0 differ). So the Undo constraint holds on the prototype without
+   any pass running unsaved: the hook puts every pass operation in the edit's batch, because `slate-history`'s `apply` merges
+   while `editor.operations` is non-empty (`slate-history@0.113.1 dist/index.js` `withHistory` `e.apply`).
+2. **[run] AF-1's two sequences** (200 lines, both fills, all forms): the line-2 fence keystroke, undo, redo restores both ways
+   with fresh-load lines and 0 pass operations after the undo; the fence keystroke, undo, a typed `z` on line 100, undo, redo:
+   every text as expected, no throw.
+3. **[run] A precondition the prototype found: the carry's strip must sit on the input path, not on `apply`.** 48eb60a's
+   `withNormalizeNode.ts` `editor.apply` strips `quotePrefix` from every `split_node`. History's inverse of a `merge_node` is a
+   `split_node`, so undoing a merge of two quote lines drops the restored line's marker:
+   - at 48eb60a itself (`prototype/merge-undo.jsonl`, form `base`): `> a⏎> b⏎> c`, Delete at the end of line 0, gives `> ab⏎> c`,
+     and undo gives `> a⏎b⏎> c`; `>>> ab⏎> cd` with the selection from the middle of line 0 to the middle of line 1, Delete, then
+     undo, gives `>>> ab⏎cd`. **This is a defect of the released editor** (48eb60a is 019's released tree), not seen by any
+     record this session read;
+   - the prototype with the same `apply`-level strip reproduces both (`an1-apply-strip.jsonl`, `merge-undo.jsonl`); with the strip
+     moved inside the `insertBreak`/`insertSoftBreak` wrappers and the paste path (`passes.ts` `withInputSplit`), all three
+     merge-undo cases restore (`merge-undo-input-strip.jsonl`), and every AN-1 figure above is from that form;
+   - under the snapshot form the case does not arise (undo puts the value back).
+4. **[run] How much one undo takes back.** Sequence at 200 `a🙂` lines: `xyz` typed one by one at the end of line 100, Enter, `p`
+   `q` `🙂` typed, Backspace, then ` ``` ` typed at the end of line 2. `proto-history` and `base` take **5** undos to the start, with
+   the same text after each (`an1.jsonl`, row "AN-1 granularity"). The harness's snapshot form takes 6 (its kind-merge splits `pq`
+   from the emoji the pass made); with Discord's four-second window, typing within four seconds would merge further. So under
+   `slate-history` the rebuild's undo granularity equals 48eb60a's on this sequence. **[inference]** A snapshot history would change
+   it for every user on every edit, in a direction not measured here (the window is unmodelled).
+5. **[run] The engine-ready member** (AF-7: `b🙂` typed at the end of line 2 of 5 `a🙂` lines while the engine is pending; the
+   engine becomes ready; undo; redo). What the user sees at the first undo after the settle:
+
+   | Rule | After the settle | After undo | After redo |
+   |---|---|---|---|
+   | `slate-history`, clear the history at the settle | 6 emoji elements, fresh-load lines | nothing happens: the typing before the engine was ready cannot be undone | nothing happens |
+   | `slate-history`, the settle saved as its own entry, passes skipped after undo and redo (the Undo constraint) | as above | the text is unchanged and **every emoji shows as text** (0 elements; 5 lines differ from a fresh load) until each line is next edited | elements back, fresh-load lines |
+   | `slate-history`, own entry, passes **not** skipped | as above | looks unchanged (passes re-make the elements) but the passes applied 19 operations after the undo, saved into the typing's batch, and the redo stack was cleared (`history.redos = []` on a save) | redo does nothing |
+   | snapshot, the settle replaces the current snapshot, passes not run on a restored value | as above | text back to before the typing, emoji as text (5 lines differ) | typed text, elements back |
+   | snapshot, the passes run over a restored value | as above | text back to before the typing, **emoji elements made**, fresh-load lines | typed text, fresh-load lines |
+   | 48eb60a (no settle) | 0 elements, 5 lines differ from a fresh load | text before the typing, elements made by normalisation | **`a🙂b🙂` becomes `ab🙂🙂`**: redo replays the insert at an offset the undo's normalisation moved |
+
+   The last row is a second **released defect [run]** (core editor, one run): type an emoji while the engine loads, let it load,
+   undo, redo, and the text is corrupted. The third row shows why the Undo constraint's "passes after an undo or redo apply
+   nothing" is load-bearing: without it, history is silently rewritten.
+6. **Discord's form [read, from the research only].** Snapshot history, code state kept out of undo, quote and inline objects
+   folded into the edit's entry (research P1-3, P1-8). Discord's settle rule is **not read**: whether Discord's native formatter
+   loads asynchronously and re-runs its passes when it is ready was not part of any read this session made.
+7. **Determination.** `slate-history` works under the passes on every member measured, with undo steps and selections equal to
+   48eb60a's, provided (a) the carry's strip is on the input path, and (b) the passes skip the flush after an undo or redo. The
+   snapshot form avoids both AF-7 cases (row 5 of the table), at the cost of a history rewrite and a granularity change not
+   measured against Discord's window. The settle's rule is a behaviour change either way; the table is what the user sees under
+   each. The choice is the planner's fold and goes to him (the plan says so); this document does not choose.
+
+### AN-2 — Slate 0.123.0 to 0.147.4 (OQ-5; research G-10)
+
+Captures: `verification/020/analysis/an2/` (the four changelogs' range sections, verbatim, from `raw.githubusercontent.com`
+`ianstormtaylor/slate` `main`, fetched 2026-11-26T03:17Z, sha256 in `source.txt`; `keyword-hits.txt`). Read whole here: the
+`slate` and `slate-history` range files; the `slate-react` and `slate-dom` files at the keyword hits.
+
+- **[read] Nothing in the range is needed by the rebuild.** The prototype's passes, hook and history behaviour above run on 0.123.0
+  and 0.113.1 as installed. No entry changes `normalize`'s iteration limit, `shouldNormalize`, `getDirtyPaths` semantics,
+  `onChange`'s flush, `insertSoftBreak` or decorations in a way the design depends on (`slate` 0.134.0 only adds the next dirty path
+  to the loop error's message; 0.146.0 only speeds `withoutNormalizing` bookkeeping).
+- **Entries that bear on it, if an upgrade is ever taken:**
+  - `slate-history` 0.144.0: "Undo and redo now account for changes applied with `HistoryEditor.withoutSaving`. Saved steps are
+    moved past each unsaved operation". This removes the hazard behind AF-7's constraint at the library level, so under 0.144 an
+    unsaved settle would no longer aim later undos at stale paths. It also adds `Transforms.setChildren`, recorded as one undo step.
+  - `slate-history` 0.140.0: "Undo steps now start only when the document is normalized"; changes where batches split.
+  - `slate-react` 0.145.0: a controlled `value` prop applies outside values through `setChildren` "so the selection and history
+    stay valid" (the form P-8's assignment would take, were it live; AN-6 finds it is not).
+  - `slate-react` 0.128.0: "Ignore input, paste and drop events dispatched by script rather than by the user ... This breaks tests
+    that simulate a paste by dispatching an event". The suite's `__tests__/helpers/mountedEditor.tsx` `pasteText` dispatches a
+    `paste` event, so an upgrade past 0.128 breaks that helper.
+  - `slate` 0.130.0 to 0.138.0: changes to deleting an emptied editor, `deleteFragment` of whole blocks, and `insertText`'s
+    selection; each would move the caret and select-all rows of AC-2.6 if taken.
+- **Determination.** The rebuild does not need the upgrade. No scope delta arises from AN-2.
+
+### AN-3 — Which reading of "this line is code" (handoff b8d8f875; CF-36 of 019)
+
+Captures: `verification/020/analysis/prototype/an3.jsonl`, `an3.vitest.log.txt`; harness `src/an3.test.ts.txt`. The engine reading
+takes each `code_block`'s `code_content` span from the pinned engine's lossless parse (`parseLossless`, `embedDescription`); where
+the text holds a fence, a second parse with a closing fence appended is used if its code block runs to the end (research P1-5's
+native rule). The fence count is 48eb60a's `codeFence.ts` (`isCodeLine`, `afterLine`).
+
+1. **[run] Agreement, per line, by text:**
+
+   | Class | Texts | Texts where the two readings differ |
+   |---|---|---|
+   | AN-9 B1's 12 texts of 019 | 12 | **12** |
+   | unclosed fences (5 hand-written) | 5 | 0 |
+   | corpus (272) | 272 | 0 |
+   | generator, seed 20261123 | 400 | 0 |
+   | probe | 1,662 | 0 |
+   | block-layer texts (`blockLayerTexts(300)`) | 300 | **22** |
+   | atom joins (`atomJoins(2)`) | 420 | 0 |
+
+   The B1 differences: an escaped fence (`` \``` ``) the fence count counts and the engine does not, and triple backticks inside
+   line-crossing inline code. In 4 of the 12 the engine reading marks a later line code that the fence count does not (for
+   example `` \```⏎``a 🙂⏎```⏎b 🙂 ``: fence count `0100`, engine `0001`), because the appended-fence rule opens a block at the
+   unescaped ` ``` `. The block-layer differences are fence lines the engine does not take as fences (for example ` ```js* `).
+2. **[run] Cost of one full reading, per keystroke** (median of 50, median of 5 rounds; load 1.4 to 1.6 on 18 cores):
+
+   | Lines | Fill | Fence present | Engine reading (ms) | Fence count (ms) |
+   |---|---|---|---|---|
+   | 200 | `a` | no / yes | 1.22 / 1.25 | 0.03 / 0.03 |
+   | 1,000 | `a` | no / yes | 6.83 / 6.77 | 0.14 / 0.14 |
+   | 2,048 | `a` | no / yes | 15.10 / 14.26 | 0.29 / 0.27 |
+   | 200 | `a🙂` | no / yes | 1.94 / 1.92 | 0.04 / 0.04 |
+   | 1,000 | `a🙂` | no / yes | 11.02 / 10.69 | 0.21 / 0.21 |
+   | 2,048 | `a🙂` | no / yes | 25.09 / 23.12 | 0.42 / 0.43 |
+
+   Without a fence the engine reading needs no parse (no line can be code), so the "no" column is the cost of a reading that does
+   not take that shortcut.
+3. **[inference] The reading is coupled to AN-4's run.** At 48eb60a the colouring styles a line as code-block text exactly when
+   its element is a code block (the decorator skips `codeBlock` lines; units stop at them), so AC-2.8 holds by construction under the
+   fence count with 019's run. Under Discord's native run (one run over every line), code lines are styled from the parse, so
+   AC-2.8 holds only under the engine reading. Two self-consistent pairs:
+   - **fence count + 019's run**: per-keystroke cost of the reading about 0.3 ms at 2,048 lines; AC-2.8 holds; handoff b8d8f875's
+     12 members stay as they are (the editor shows code where the preview does not), so b8d8f875 is not discharged;
+   - **engine reading + native run**: one full-document parse per keystroke when the text holds a fence (the figures above), which
+     the native colouring pays anyway if the pass and the colouring share one parse per document version (AN-4's figures are the
+     same order: 16 ms at 4,096 characters); AC-2.8 holds and b8d8f875 is discharged; at 2,048 lines the parse alone is near or
+     past 16 ms.
+4. **Determination, pending AN-7.** Recommendation, analysis-scoped: the engine reading meets more of the plan (AC-2.8 and
+   b8d8f875, and Discord's native model under D-1), and its cost is decidable only against AN-7's base readings at the top sizes
+   and a prototype timing with the reading in the code pass; that timing is AN-7's next run. Until it is read, this is not a
+   recommendation for either reading. Under either reading the plan's engine-not-ready table holds as written (the engine reading
+   is deferred to the settle; the fence count holds while pending).
+
+### AN-4 — The colouring's run (OQ-3)
+
+Captures: `verification/020/analysis/prototype/an4.jsonl`, `an4.vitest.log.txt`; harness `src/an4.test.ts.txt`. The frozen box values
+are `src/utils/markdown/__tests__/helpers/data/discordNativeBox.json` (281 entries; AC-3.2's expected values as 019 froze them). The
+85 typed cases of 019's AN-6 (`verification/019/analysis/instruments/research-lifted/tb-all-clean.json`) are all among the 281, and
+272 of the 281 are the corpus (by text membership, `python3` set intersection).
+
+- **[run] On AC-3.2's compared domain (non-code lines, emoji element sources left out, as
+  `decorator.native-box-classes.test.ts` compares), neither run changes any expected value.** Both rules match the frozen box on
+  280 of 281 texts; both differ on key 138 (` ```a⏎b```c``` `), which the existing test already excludes as Slate-governed. On the
+  85: 0 differ under either rule. On the 272: 0 differ under either rule.
+- **[run]** The native rule also styles code lines from the parse; on 9 of the 15 frozen texts holding a code block its code-line
+  labels differ from the frozen box's code-line marks. Not examined further: code lines are outside AC-3.2's compared domain, and
+  at 48eb60a they are coloured by highlight.js.
+- **[run] Parse cost of the run a keystroke changes, at 4,096 characters** (median of 50, median of 5 rounds, load about 1.4):
+  2,048 `a` lines: native 15.97 ms, 019's run 15.83 ms (one run either way); 1,365 lines of `a` plus one placeholder: 10.56 ms
+  against 10.47 ms; the many-unit text (`a`, ` ``` `, `x`, ` ``` ` repeated): native 4.25 ms against **0.05 ms** under 019's run
+  (its unit is 5 characters).
+- **Determination.** The run changes no frozen AC-3.2 case, so AC-2.14 needs no case renamed for it. The choice is a cost and
+  coupling choice (AN-3, point 3), not a correctness one, on the frozen evidence.
+
+### AN-5 — The per-line emoji set (D-2; research P3-6)
+
+Capture: `verification/020/analysis/prototype/an5.jsonl`; harness `src/an5.test.ts.txt`. The oracle helper
+(`discordOracle.ts` `nativeEmojiSpans`, content mask) over the whole text, against the same helper over each non-code line alone
+(code lines by the fence count hold none).
+
+- **[run]** corpus: **0 of 272** differ; probe: **0 of 1,662**; generator (seed 20261123, 1,000 inputs): **10 of 1,000** differ.
+- The 10, by class (a text can fall in more than one):
+  - 6: the line alone draws an emoji the whole text puts inside inline code that crosses a line break (inside `code`, under a
+    heading, subtext or list item). This is D-2's accepted divergence.
+  - 3: the whole text draws an emoji on a line the fence count calls code (an unclosed or engine-rejected fence). This is AN-3's
+    reading, not D-2's.
+  - 3: the line alone parses a construct differently from the whole text (a spoiler or link label crossing lines).
+- **Determination.** D-2's divergence touches 6 to 10 generator inputs in 1,000 and no corpus or probe input.
+
+### AN-6 — Released behaviour the criteria rest on
+
+Captures: `verification/020/analysis/an6/`, `verification/020/analysis/an8-walk/`.
+
+1. **While the engine's wasm loads [run, mounted editor at 48eb60a, jsdom; read for the mounts].**
+   `an6-engine.jsonl`: `a🙂⏎> q🙂⏎```⏎x🙂⏎``` ` mounted while `engineState()` is `pending`, then `b🙂` typed at the end of line 0
+   and `c🙂⏎> d` pasted at the end of line 1:
+   - at load: 0 emoji elements; quote and code lines recognised (`div`, `blockQuote`, `div`, `codeBlock`, `div`); the first write
+     equals the stored text;
+   - while pending, after a typed key and a paste: 0 elements; the last write `a🙂b🙂⏎> q🙂c🙂⏎> d⏎```⏎x🙂⏎``` `, equal to the
+     expected text; no error event;
+   - once the engine is ready, with no keystroke: still 0 elements; lines 0 and 1 differ from a fresh load (which holds 4
+     elements); **nothing settles**;
+   - one keystroke on line 0: 4 elements, every line equal to a fresh load.
+
+   Per mount [read]: the engine starts in `MarkdownProvider`'s mount effect (`src/providers/MarkdownProvider.tsx` `useValue`,
+   `void startEngine()`), and its state is module-level (`src/utils/markdown/engine.ts` `state`, `startEngine` memoised), so the
+   window is from the page's first render until wasm init resolves, for every editor mounted in it. Desktop and Mobile render the
+   same component (`DiscordContentEditor/Desktop.tsx`, `Mobile.tsx` through `components/dynamics/SlateEditor.tsx`, `ssr: true`);
+   the edit page's `void import('~/components/SlateEditor')` loads code early and does not start the engine. The server render calls
+   no `startEngine`, so server-rendered and first-render lines are built pending. An editor mounted after the engine resolved (a
+   field opened later) loads with elements.
+
+   Against M2's engine-not-ready table, 48eb60a: AC-2.3's text kept: met; AC-2.4 no error: met on this run; AC-2.5 the write: met;
+   AC-2.6: not read; AC-2.7: no element made while pending (as the table's deferral), **but no settle at ready**; AC-2.8 under the
+   fence count: met (code line recognised while pending); AC-2.9: met (quote recognised while pending). **AC-2.19's settle is a
+   behaviour change from 48eb60a**, which settles a line only when it is next edited.
+2. **The drop handler [read].** `slate-react@0.123.0 dist/index.js` `Editable` `onDrop`: selects the drop point
+   (`ReactEditor.findEventRange`), deletes the dragged range on an internal drag (unless equal to the drop range or a void), then
+   `ReactEditor.insertData`. So the selection after a drop is collapsed after the inserted content (`insertFragment` for an
+   internal drag carrying a Slate fragment, `insertTextData`'s `insertText` otherwise). Not run: jsdom has no
+   `caretRangeFromPoint`, so the drop cannot be driven here.
+3. **P-8's effect [run].** `index.tsx`'s `useEffect(() => { if (!partialMarkdown) editor.children = descendants; },
+   [string.split('`').length])`, instrumented in the export (`prototype/src/p8-index-patch.txt`) over every DOM test under
+   `src/components/SlateEditor` (20 files): it ran 8,234 times and assigned a different object **0** times (`editor.children ===
+   descendants` on every run). With it removed, the same 20 files pass the same 1,427 tests (vitest JSON: 1,427 passed, 0 failed,
+   both runs, exit 0; `an6/p8-kept.report.json`, `an6/p8-removed.report.json`). **It changes nothing on any driven path**; no
+   "change of the editor's value from outside" exists to add to the edit class.
+4. **Ctrl+A then Delete over `> pq` in Discord's box [observed, test account 1, test server, older formatter path].**
+   `an8-walk/step6-*.json`: after typing `> pq` (shown as a quote line, marker hidden), Ctrl+A, Delete leaves **one empty plain
+   line, not a quote line** (`innerHTML` a plain `div`, no `blockquote`); typing `z` then sending stored `z` (message
+   1575350745975365664). So OQ-6's cell: Discord's box leaves an empty plain line, and the next character typed is plain.
+   - **[observed] UAT-1's form differs from AC-2.9's clause.** Typing `> pq`, Ctrl+A, then pasting `> pq` (synthetic paste on the
+     editable) kept the quote line and stored **`> > pq`** (message 1575350792657965147; `step7-*.json`). AC-2.9 says "UAT-1's form,
+     `> pq`, then a paste of `> pq`, must not save `> > pq`." Discord's box saves exactly that. This is a conflict between a
+     criterion and Discord's behaviour; D-7's register text covers curly quotes only, so which governs is not this document's to
+     say (sent to steering, below).
+5. **Handoff ffab0db5 case 2 [run, mounted editor at 48eb60a].** `an6/an6-typeback.jsonl`: on 276 texts (the 272 corpus and four
+   ending `⏎_ _`, the tail the handoff read), mounted, ` QA ctl` typed at the end and deleted with seven Backspaces (through
+   `onKeyDown`, then `deleteBackward`): the last value `onChange` handed the message equals the loaded text on **all 276**, and
+   opening wrote nothing but the loaded text on all 276. **[inference]** So case 2's leftover is not in the content the editor
+   writes, and under the plan's OQ-7 rule it is X-7. **Not done:** the local-build reproduction the plan names (local Postgres, a
+   signed-in save). The editor-level read answers OQ-7's decision rule (whether the leftover is in the content the editor writes);
+   locating the leftover itself is X-7's work. The stored message 6008's full content was not read, so the 276 texts stand in for
+   it.
+6. **Partial mode [read; covered by existing tests].** `getInitialValue.ts` `buildLines(texts, partialMarkdown)`: no quote split,
+   no fence advance; `withNormalizeNode.ts` `editor.normalize` skips `linesAgree` and `normalizeNode` skips `handleEditor` when
+   partial, while `handleElement` (emoji, curly-quote rewrite) still runs; `onKeyDown.ts` refuses `Enter` (Shift+Enter matches
+   `event.key === 'Enter'`, P-5); `index.tsx` `onPaste` refuses a multi-line paste. The typed and pasted round trips in partial mode
+   are run by the existing `SlateEditor.typed-text-reaches-the-message.test.tsx` and `.pasted-text-reaches-the-message.test.tsx`
+   (part of the 1,427 above).
+
+### AN-7 — Base readings for the timed criteria
+
+**Running.** `verification/020/analysis/an7/` (runner `prototype/run-an7.sh.txt`, transient unit `analyst-020-an7b`, started
+03:46Z): three forms in sequence (`base`; `proto-history` with the emoji pass over changed lines; `proto-history` with it over
+every line, keystroke class only), AC-2.10's keystroke class on its eight texts at 200 lines and the top size (median of 50, 5
+rounds, load beside each), and AC-2.11's members at 200 and the top size (median of 25, 5 rounds) and the two paste members. The
+research's worst case (opening a fence over 1,000 `a🙂` lines) is AC-2.11's first member on the `emoji` fill at 1,000. This section
+is written when the run ends. A one-sample smoke run of both forms (scratch only, not cited for any figure) showed every member
+runs; it also surfaced AN-1 point 3's merge-undo defect, which the bench's undo-between-samples exposed on the quote texts.
+
+### AN-8 — What Discord's box does with curly quotes (D-7)
+
+Captures: `verification/020/analysis/an8-walk/` (every draft and stored text with its code points), `an8-code/served-code-read.md`
+and `served-code-hits.txt`.
+
+1. **[observed] Typed, pasted and loaded, every code point kept.** Test account 1, test server, Discord's older formatter path
+   (X-8), desktop Chrome. For each of U+2018, U+2019, U+201C, U+201D:
+   - typed key by key (`an8-typed-HEX aCPb`, Shift+Enter, `x`): the draft and the stored content hold the code point unchanged;
+   - pasted (a `paste` event carrying `text/plain` on the editable): the same;
+   - loaded: the typed message opened in Discord's edit box shows the stored content; `z` typed at the end of line 2 and saved, then
+     `y` typed at the end of line 1 and saved: the code point stays on line 1 both times.
+   16 of 16 route and code-point pairs kept the character. Message ids are in the walker's table (`an8-walk/`), 4 typed, 4 pasted.
+   A user can edit only their own messages, so the plan's "sent by the test bot, opened in Discord's edit box" was not possible;
+   the loaded route used the test account's own typed messages, which held the code points in storage.
+2. **[read] Served code rewrites none of them.** Build 681034, 364 preloaded scripts, 17,763,509 bytes, read as text, nothing
+   executed or kept. 19 hits for the four code points in any written form; none on the box's insert, paste, load or send path (Slate's
+   word-boundary regex, a search-key confusables map, a search possessive stripper, lodash, display strings). The box's paste path
+   (`insertTextData`) takes `text/plain` and only splits on line breaks. The answer does not depend on the formatter path: the native
+   path only parses the value. Limits: lazily loaded scripts and the native parser's wasm were not read.
+3. **The iPhone and iPad keyboard route.**
+   - **[read]** Discord's box receives `spellCheck` from a user setting, **on by default** (`SpellcheckStore`, `u=!0`), and
+     `autoCorrect="off"` from its editor wrapper; `autoCapitalize` is not set. slate-react's `Editable` passes these through where
+     the browser supports `beforeinput` target ranges, and forces `spellcheck=false`, `autocorrect=false` otherwise. **[observed]**
+     On desktop Chrome the main box and the edit box render `spellcheck="true"` and `autocorrect="off"` (`an8-walk/step5-*.json`).
+   - **[read]** WebKit (`Source/WebKit/UIProcess/ios/WKContentViewInteraction.mm` on `main`, fetched 2026-11-26, sha256
+     `6b38c927…4c36`, the `if (!_focusedElementInformation.isSpellCheckingEnabled)` block in the text-input-traits setup) turns smart
+     quotes and smart dashes off **only when spellcheck is off**. The `autocorrect` attribute sets only the autocorrection type.
+     Whether UIKit's keyboard still substitutes curly quotes when autocorrection is off and spellcheck is on is UIKit behaviour,
+     closed source, **not readable here**; no iPhone is on this box.
+   - **[read] Our editor at 48eb60a:** in a browser with `beforeinput` support, the editable gets `spellCheck` and `autoCorrect`
+     from `react-aria`'s `useTextField` (`inputProps`), which passes them only if the caller does, and no caller does
+     (`index.tsx`; `grep` of the mounts), so both attributes are absent and the browser default applies (both on). The code line
+     sets `spellCheck={false}`. jsdom shows `spellcheck="false" autocorrect="false"` (`an6/an6-typeback.jsonl`), but that is
+     slate-react's fallback for a browser without `beforeinput`, not what Safari renders.
+   - **So:** Discord's code keeps a curly quote that arrives as inserted text (point 2, and the desktop typed route observed), so
+     the character's handling on this route is readable: **kept**. What is not readable is whether the iPhone keyboard delivers a
+     curly quote into Discord's box at all, given `autocorrect="off"`. Our element differs from Discord's in that one attribute.
+     An editor whose element carries Discord's attributes (spellcheck on, `autocorrect="off"`) and keeps every character would
+     behave as Discord's box on this route whatever UIKit does **[inference]**. Setting `autocorrect="off"` also turns off word
+     autocorrection on iOS, which is a behaviour change beyond curly quotes. Sent to steering as D-7's "if able" item (below).
+4. **Determination for AC-2.15.** On the three readable routes Discord's box saves every one of the four code points as typed,
+   pasted or loaded, and treats typed and loaded alike. So under D-7 the editor keeps every character. 48eb60a's repair, which
+   straightens (`withNormalizeNode.ts` `handleElement`, `rebuildLines` `straightened`), is the behaviour AC-2.15 removes. Typed
+   equals loaded, so the typographic texts can stay in AC-2.1 and AC-2.3's typed limb (QAF-10's condition does not fire), and M3's
+   rollback exception (re-saved straightened quotes) does not arise.
+
+### Process facts of this run
+
+- Claude Code's destructive-command check stopped two compound commands of this session (an `rm -f` of this session's own smoke
+  output inside a loop). They were re-issued without the removal, writing to fresh file names. Two later removals were issued as
+  literal paths.
+- A `pkill -f run-an7.sh` matched its own shell and ended it (exit 144); the vitest it had started under `systemd-run --scope`
+  kept running. A second launch then ran beside it for about six minutes, both writing one file, so those rows were contended and
+  were deleted by literal path. Both process trees were stopped by pid (`ps` showed none left) before the clean relaunch at
+  03:46Z.
+- The P-8 runs and the type-back run (03:41Z to 03:46Z) ran while that contaminated AN-7 run was live. Neither is a timing.
+  AN-1, AN-3, AN-4 and AN-5 ran before it.
+- The changelog helper wrote `keyword-hits.txt` with `/usr/bin/grep`, not through the `rtk` rewrite; its counts are `grep -c`
+  computed before any filter.
+- The walker found two editables matching `[data-slate-editor="true"]` (search and message box) and used
+  `[role="textbox"][data-slate-editor="true"]`; it took no screenshots. The test-estate file
+  (`~/.claude/skills/discord-test-browser/test-estate.json`) records the 10 messages it sent in `slate-oracle-walk`.
+
+## Open Questions and Remaining Gaps
+
+Later stage documents are authoritative on these items' state.
+
+| # | Unknown | Blocker | What would close it | Owner |
+|---|---|---|---|---|
+| 1 | AN-7's base and prototype figures | The run is in progress | Its output, read into § AN-7 | analyst (this session) |
+| 2 | Whether the engine reading of code state meets AC-2.10's time limb at the top sizes | Needs AN-7's base figures and a prototype timing with the engine reading in the code pass | One more AN-7 form with the reading in the code pass, on the fenced texts | analyst (this session) |
+| 3 | Whether the iPhone keyboard puts a curly quote into Discord's box (`autocorrect="off"`, spellcheck on) | UIKit is closed source; no iPhone here | An iPhone or iPad with Smart Punctuation on, typing `it's` into Discord's box and reading the stored content | him (D-7's "if able"; sent to steering) |
+| 4 | Discord's settle rule when its native formatter becomes ready | Not part of any read made | The served client's native-markdown init path, read as the research read the rest | analyst, if the planner asks |
+| 5 | Why the native run's code-line labels differ from the frozen box on 9 texts | Outside AC-3.2's domain | Per-character diff of those 9 | analyst, if AN-3/AN-4's pair is taken |
+| 6 | ffab0db5 case 2's actual leftover | Outside the editor (point 5 of AN-6) | A local-build reproduction reading the draft's JSON against the saved data | X-7's carrier |
+| 7 | Discord's box on the native formatter path (G-1) | The test account is on the older path | His optional step in M1 | him (optional) |
+
+## Analysis Recommendations
+
+- Run AN-7's fourth form (the engine reading in the prototype's code pass, on the fenced and many-unit texts at the top sizes)
+  before the planner chooses AN-3's reading.
+- The two released defects found here (merge-undo marker loss; redo after the engine-ready window) each have a run in this
+  record that a test can be built from (`merge-undo.test.ts.txt`, `an1-engine.test.ts.txt`). Whether they qualify as escaped
+  under Axiom B is QA's to state.

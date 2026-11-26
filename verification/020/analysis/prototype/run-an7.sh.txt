@@ -1,0 +1,11 @@
+#!/bin/sh
+cd /tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex || exit 2
+V=/usr/local/bin/hooks/agent-output/verification/020/analysis/an7
+mkdir -p $V
+for spec in "base changed all" "proto-history changed all" "proto-history all keystroke"; do
+  set -- $spec
+  tag=$1-$2-$3
+  date -u +%FT%TZ > $V/$tag.started
+  timeout 5400 systemd-run --user --scope -q -p RuntimeMaxSec=5390 -p MemoryMax=6G -p TasksMax=256 --setenv=AN7_OUT=$V/$tag.jsonl --setenv=AN7_FORM=$1 --setenv=AN7_EMOJI=$2 --setenv=AN7_PART=$3 unshare -rn npx vitest run --project node src/components/SlateEditor/proto/an7.test.ts > $V/$tag.vitest.log 2>&1
+  echo "exit=$?" > $V/$tag.exit
+done

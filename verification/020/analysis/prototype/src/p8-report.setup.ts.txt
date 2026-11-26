@@ -1,0 +1,7 @@
+/* eslint-disable */
+import { appendFileSync } from 'fs';
+import { afterAll } from 'vitest';
+afterAll(() => {
+  const runs = (globalThis as any).__p8 ?? [];
+  appendFileSync(process.env.P8_OUT ?? '/dev/null', `${JSON.stringify({ file: (globalThis as any).__vitest_worker__?.filepath ?? 'unknown', mode: process.env.P8_MODE ?? 'kept', effectRuns: runs.length, assignedADifferentObject: runs.filter((r: any) => !r.partial && !r.same).length })}\n`);
+});

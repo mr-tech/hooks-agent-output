@@ -1,0 +1,125 @@
+/* eslint-disable */
+// AN-4: which run of lines the colouring parses — 019's (a run stops at code lines) or Discord's native rule (every
+// consecutive line and quote line, code lines included: under the new model, the whole document).
+import { appendFileSync, readFileSync } from 'fs';
+import { Text } from 'slate';
+import { it, vi } from 'vitest';
+
+import isEmojiElement from '../utils/common';
+import getInitialValue from '../utils/getInitialValue';
+import { unitAround } from '../utils/runUnit';
+import { styleUnit } from '../utils/unitStyles';
+
+import { startEngine } from '~/utils/markdown/engine';
+import { NATIVE_BOX_FROZEN } from '~/utils/markdown/__tests__/helpers/discordInputs';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN4_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+
+const BOX_CLASS: Record<string, string> = {
+  strong: 'strongText', em: 'emText', u: 'uText', s: 'sText', spoiler: 'spoilerText', inlineCode: 'inlineCodeText', link: 'linkText', codeBlockText: 'codeBlockText', codeBlockLang: 'lang', subtext: 'subtextText',
+};
+const BOX_SYNTAX = new Set(['syntaxBefore', 'syntaxAfter', 'codeBlockSyntax']);
+const label = (m: { classes: readonly string[]; syntax: boolean }) => [m.syntax ? 'S' : '', ...[...m.classes].sort()].filter(Boolean).join('+') || '-';
+function expectedLine(text: string, entries: any[]): string[] {
+  const marks = Array.from({ length: text.length }, () => ({ classes: [] as string[], syntax: false }));
+  for (const e of entries) for (let i = 0; i < e.text.length; i += 1) {
+    const m = marks[e.start + i];
+    for (const a of e.attributes) { if (BOX_SYNTAX.has(a)) m.syntax = true; else if (BOX_CLASS[a]) m.classes.push(BOX_CLASS[a]); }
+  }
+  return marks.map(label);
+}
+
+// a unit over every line (native rule): joined with quote markers, an emoji element as one placeholder character
+function wholeUnit(value: any[]) {
+  let text = ''; const lineStarts = new Map<number, number>();
+  value.forEach((el, i) => {
+    if (i > 0) text += '\n';
+    if (el.type === 'blockQuote') text += el.quotePrefix ?? '> ';
+    lineStarts.set(i, text.length);
+    text += el.children.map((c: any) => (Text.isText(c) ? c.text : '?')).join('');
+  });
+  return { text, startsInCodeBlock: false, lineStarts };
+}
+
+function lineLabels(value: any[], i: number, unit: any, styles: any[]): string[] {
+  const line = value[i]; const out: string[] = [];
+  let at = unit.lineStarts.get(i);
+  for (const c of line.children) {
+    if (Text.isText(c)) { for (let k = 0; k < c.text.length; k += 1) { const s = styles[at + k]; out.push(label({ classes: s.classNames, syntax: s.syntax })); } at += c.text.length; } else at += 1;
+  }
+  return out;
+}
+function expectedWithoutElements(expected: string[], line: any, prefixWidth: number) {
+  const kept: string[] = []; let offset = 0;
+  for (const c of line.children) {
+    const w = isEmojiElement(c) ? c.source.length : c.text.length;
+    if (!isEmojiElement(c)) kept.push(...expected.slice(prefixWidth + offset, prefixWidth + offset + w));
+    offset += w;
+  }
+  return kept;
+}
+
+it('AN-4 the run against the frozen box, and its parse cost', async () => {
+  await startEngine();
+  const eightyFive = new Set((JSON.parse(readFileSync('/usr/local/bin/hooks/agent-output/verification/019/analysis/instruments/research-lifted/tb-all-clean.json', 'utf8')) as any[]).map((x) => x.text));
+  const tally: Record<string, { compared: number; differ: number; differCode: number; samples: any[] }> = {};
+  for (const rule of ['019', 'native']) tally[rule] = { compared: 0, differ: 0, differCode: 0, samples: [] };
+  const byText: Record<string, Record<string, boolean>> = {};
+  for (const frozen of NATIVE_BOX_FROZEN as any[]) {
+    const value = getInitialValue(frozen.text, 'content', false) as any[];
+    const lines = frozen.text.split('\n');
+    const whole = wholeUnit(value);
+    const wholeStyles = styleUnit('content', whole.text, false)!;
+    for (const rule of ['019', 'native']) {
+      let same = true; let codeSame = true; const bad: number[] = [];
+      value.forEach((line, i) => {
+        const prefix = line.quotePrefix?.length ?? 0;
+        const expected = expectedWithoutElements(expectedLine(lines[i], frozen.blocks[i] ?? []), line, line.type === 'blockQuote' ? prefix : 0);
+        let got: string[];
+        if (rule === 'native') got = lineLabels(value, i, whole, wholeStyles);
+        else {
+          if (line.type === 'codeBlock') return; // 019 colours code lines by highlight.js, outside AC-3.2's comparison
+          const unit = unitAround(value, i);
+          got = lineLabels(value, i, unit, styleUnit('content', unit.text, unit.startsInCodeBlock)!);
+        }
+        if (JSON.stringify(got) !== JSON.stringify(expected)) {
+          if (line.type === 'codeBlock') codeSame = false; else same = false;
+          bad.push(i);
+        }
+      });
+      tally[rule].compared += 1;
+      if (!same) tally[rule].differ += 1;
+      if (!codeSame) tally[rule].differCode += 1;
+      (byText[frozen.text] ??= {})[rule] = same;
+      if ((!same || !codeSame) && tally[rule].samples.length < 15) tally[rule].samples.push({ key: frozen.key, text: frozen.text, badLines: bad, codeLinesOnly: same });
+    }
+  }
+  const subsets = (pred: (t: string) => boolean) => Object.fromEntries(['019', 'native'].map((r) => [r, Object.entries(byText).filter(([t, v]) => pred(t) && v[r] === false).length]));
+  record({ an: 'AN-4 frozen box', tally, differNonCodeLinesIn85: subsets((t) => eightyFive.has(t)), differNonCodeLinesAll281: subsets(() => true), n85: eightyFive.size });
+
+  // parse cost at 4,096 characters: one styleUnit over the run a keystroke changes
+  const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+  const texts: Record<string, string> = {
+    'plain a, 2048 lines': Array.from({ length: 2048 }, () => 'a').join('\n'),
+    'a🙂, 1365 lines': Array.from({ length: 1365 }, () => 'a?').join('\n'),
+    'many-unit (a,```,x,```) to 4096': Array.from({ length: 820 }, () => 'a\n```\nx\n```').join('\n').slice(0, 4096),
+  };
+  for (const [name, text] of Object.entries(texts)) {
+    const value = getInitialValue(text, 'content', false) as any[];
+    const target = 1;
+    const unit019 = unitAround(value, target);
+    const rounds: any[] = [];
+    for (let r = 0; r < 5; r += 1) {
+      const tn: number[] = []; const to: number[] = [];
+      for (let k = 0; k < 50; k += 1) {
+        const tweak = (s: string) => `${s.slice(0, 2)}${k % 2 ? 'b' : 'c'}${s.slice(3)}`;
+        let t = performance.now(); styleUnit('content', tweak(text), false); tn.push(performance.now() - t);
+        t = performance.now(); styleUnit('content', tweak(unit019.text), unit019.startsInCodeBlock); to.push(performance.now() - t);
+      }
+      rounds.push({ nativeMs: +median(tn).toFixed(3), r019Ms: +median(to).toFixed(3), load: readFileSync('/proc/loadavg', 'utf8').trim() });
+    }
+    record({ an: 'AN-4 parse cost', text: name, chars: text.length, unit019Chars: unit019.text.length, rounds, nativeMedian: median(rounds.map((x) => x.nativeMs)), r019Median: median(rounds.map((x) => x.r019Ms)) });
+  }
+}, 900_000);

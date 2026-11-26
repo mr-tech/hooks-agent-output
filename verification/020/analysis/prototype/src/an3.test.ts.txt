@@ -1,0 +1,92 @@
+/* eslint-disable */
+// AN-3: which reading of "this line is code" — the engine's code_block spans, or the fence count.
+import { appendFileSync, readFileSync } from 'fs';
+import { it, vi } from 'vitest';
+
+import { afterLine, isCodeLine, NO_FENCE } from '../utils/codeFence';
+import { atomJoins, blockLayerTexts, corpusTexts, generatorTexts, probeLines } from '../__tests__/helpers/roundTripInputs';
+
+import { parseLossless, startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN3_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const SURFACE = 'embedDescription';
+
+export function fenceCodeLines(text: string): boolean[] {
+  let fence = NO_FENCE;
+  return text.split('\n').map((line) => { const code = isCodeLine(fence, line); fence = afterLine(fence, line); return code; });
+}
+
+const contentSpans = (node: any, out: Array<[number, number]>) => {
+  if (node.kind?.type === 'code_block') {
+    for (const c of node.children) if (c.type === 'token' && c.kind?.type === 'code_content') out.push([c.span.start, c.span.end]);
+  }
+  for (const c of node.children ?? []) if (c.type === 'node') contentSpans(c, out);
+};
+const blocksOf = (node: any, out: any[]) => { if (node.kind?.type === 'code_block') out.push(node); for (const c of node.children ?? []) if (c.type === 'node') blocksOf(c, out); };
+
+// Discord's native rule (research P1-5): where the text holds a fence, a second parse with a closing fence appended is
+// preferred if its code block runs to the end.
+export function engineCodeLines(text: string): boolean[] {
+  let tree = parseLossless(SURFACE as any, text);
+  if (text.includes('```')) {
+    const closed = `${text}\n\`\`\``;
+    const second = parseLossless(SURFACE as any, closed);
+    const blocks: any[] = []; if (second) blocksOf(second, blocks);
+    if (blocks.some((b) => b.span.end === closed.length)) tree = second;
+  }
+  const spans: Array<[number, number]> = [];
+  if (tree) contentSpans(tree, spans);
+  const lines = text.split('\n');
+  let at = 0;
+  return lines.map((line) => {
+    const s = at; const e = at + line.length; at = e + 1;
+    return spans.some(([cs, ce]) => cs <= s && e <= ce && !(line.length === 0 && s === ce));
+  });
+}
+
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+
+it('AN-3 agreement and cost', async () => {
+  await startEngine();
+  const b1 = JSON.parse(readFileSync('/usr/local/bin/hooks/agent-output/verification/019/analysis/an9/b1-texts.json', 'utf8')) as Array<{ text: string; line: number }>;
+  const classes: Record<string, string[]> = {
+    b1: b1.map((x) => x.text),
+    unclosed: ['a\n```\nx', '```js\nx\ny', '> ```\n> x', 'a\n```\nx\n```\ny\n```\nz', '```\n'],
+    corpus: corpusTexts(), generator: generatorTexts(400), probe: probeLines(), block: blockLayerTexts(300), atoms: atomJoins(2),
+  };
+  for (const [name, texts] of Object.entries(classes)) {
+    let differ = 0; const samples: any[] = [];
+    for (const text of texts) {
+      const f = fenceCodeLines(text); const g = engineCodeLines(text);
+      if (f.join() !== g.join()) {
+        differ += 1;
+        if (samples.length < (name === 'b1' || name === 'unclosed' ? 20 : 6)) samples.push({ text, fence: f.map(Number).join(''), engine: g.map(Number).join('') });
+      }
+    }
+    record({ an: 'AN-3 agreement', class: name, texts: texts.length, differ, samples });
+  }
+  // cost per keystroke: one full reading of the document, as a pass after each change would make
+  const load = () => readFileSync('/proc/loadavg', 'utf8').trim();
+  for (const fill of ['a', 'a🙂']) {
+    for (const n of [200, 1000, 2048]) {
+      for (const fenced of [false, true]) {
+        const lines = Array.from({ length: n }, () => fill);
+        if (fenced) { lines[2] = '```'; lines[Math.floor(n / 2)] = '```'; }
+        const rounds: any[] = [];
+        for (let r = 0; r < 5; r += 1) {
+          const te: number[] = []; const tf: number[] = [];
+          for (let k = 0; k < 50; k += 1) {
+            lines[1] = `${fill}${k % 2 ? 'x' : ''}`; // a keystroke's change
+            const text = lines.join('\n');
+            let t = performance.now(); engineCodeLines(text); te.push(performance.now() - t);
+            t = performance.now(); fenceCodeLines(text); tf.push(performance.now() - t);
+          }
+          rounds.push({ engineMedianMs: +median(te).toFixed(3), fenceMedianMs: +median(tf).toFixed(3), load: load() });
+        }
+        record({ an: 'AN-3 cost', fill, n, fenced, rounds, engineMedianOfRounds: median(rounds.map((x) => x.engineMedianMs)), fenceMedianOfRounds: median(rounds.map((x) => x.fenceMedianMs)) });
+      }
+    }
+  }
+}, 900_000);

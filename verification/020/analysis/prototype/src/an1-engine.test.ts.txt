@@ -1,0 +1,53 @@
+/* eslint-disable */
+// AN-1, AF-7's member: characters typed while the engine is not ready, the engine becoming ready, then undo, then redo.
+import { appendFileSync } from 'fs';
+import { describe, expect, it, vi } from 'vitest';
+
+import { caret, flush, freshLoadDiff, protoEditor, selectionOf, textOf } from './harness';
+import { runPasses } from './passes';
+
+import type { Form } from './harness';
+
+import { engineState, startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+const OUT = process.env.AN1_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const emojiCount = (e: any) => e.children.reduce((n: number, l: any) => n + l.children.filter((c: any) => c.type === 'emoji').length, 0);
+
+describe('AN-1 engine-ready settle', () => {
+  it('records each candidate rule', async () => {
+    const text = Array.from({ length: 5 }, () => 'a🙂').join('\n');
+    const editors: Array<{ form: Form; rule: string; e: any }> = [];
+    for (const [form, rule] of [['proto-history', 'clear the history at the settle'], ['proto-history', 'the settle saved as its own entry'], ['proto-history', 'the settle saved as its own entry; passes skipped after undo and redo'], ['proto-snapshot', 'the settle replaces the current snapshot'], ['proto-snapshot', 'the settle replaces the current snapshot; passes run over a restored snapshot'], ['base', '48eb60a: no settle']] as Array<[Form, string]>) {
+      const e = await protoEditor(text, form, 'changed', { skipAfterHistory: rule.includes('skipped'), passesOnRestore: rule.includes('restored') });
+      caret(e, 2, 'end'); await flush();
+      for (const ch of 'b🙂') { e.insertText(ch); await flush(); }
+      editors.push({ form, rule, e });
+    }
+    const pending = engineState();
+    const before = editors.map(({ e, form }) => ({ emoji: emojiCount(e), text: textOf(e, form) }));
+    await startEngine();
+    for (const [i, { form, rule, e }] of editors.entries()) {
+      const row: any = { an: 'AN-1 AF-7 engine-ready', form, rule, engineBefore: pending, whilePending: before[i] };
+      if (form !== 'base') {
+        e.passOps = 0;
+        if (form === 'proto-snapshot') e.snapshotHistory.skipNext();
+        runPasses(e, { surface: 'embedDescription' }, true);
+        await flush();
+        row.settleOps = e.passOps;
+        if (rule.startsWith('clear')) e.history.undos = [];
+      } else await flush();
+      row.afterSettle = { emoji: emojiCount(e), freshLoadDiffs: freshLoadDiff(e, form).length, text: textOf(e, form), sel: selectionOf(e) };
+      e.passOps = 0;
+      e.undo(); await flush();
+      row.afterUndo = { emoji: emojiCount(e), freshLoadDiffs: freshLoadDiff(e, form).length, first: freshLoadDiff(e, form)[0], text: textOf(e, form), passOps: e.passOps, sel: selectionOf(e) };
+      e.passOps = 0;
+      e.redo(); await flush();
+      row.afterRedo = { emoji: emojiCount(e), freshLoadDiffs: freshLoadDiff(e, form).length, first: freshLoadDiff(e, form)[0], text: textOf(e, form), passOps: e.passOps, sel: selectionOf(e) };
+      record(row);
+    }
+    expect(true).toBe(true);
+  }, 300_000);
+});

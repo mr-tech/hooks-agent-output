@@ -1,0 +1,63 @@
+/* eslint-disable */
+// AN-6 limb 1: the mounted editor at 48eb60a while the engine's wasm is not ready, and after it becomes ready.
+import { appendFileSync } from 'fs';
+import { act } from 'react';
+import { Editor, Transforms } from 'slate';
+import { ELEMENT_TO_NODE } from 'slate-dom';
+import { it, vi } from 'vitest';
+
+import SlateEditor from '..';
+import getInitialValue from '../utils/getInitialValue';
+import flattenNodeText from '../utils/flattenNodeText';
+
+import { mountDom, unmountDom } from '~/components/__tests__/helpers/dom';
+import { EmojiPickerContext } from '~/components/EmojiPicker/utils';
+import { engineState, startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+vi.mock('~/providers/MarkdownProvider', async () => (await import('../__tests__/helpers/markdownProviderMock')).default(false));
+
+const OUT = process.env.AN6_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const picker = { setOnInsert: () => {}, setShowPicker: () => {}, showPicker: false, insertEmoji: () => {} };
+const emojiCount = (e: any) => e.children.reduce((n: number, l: any) => n + l.children.filter((c: any) => c.type === 'emoji').length, 0);
+const sig = (l: any) => JSON.stringify([l.type, l.lang, l.startCodeBlock, l.quotePrefix ?? null, l.children.map((c: any) => (c.type === 'emoji' ? `e:${c.source}` : `t:${c.text}`)).filter((x: string) => x !== 't:')]);
+
+it('AN-6 engine not ready, mounted', async () => {
+  const errors: string[] = [];
+  const onError = (ev: any) => errors.push(String(ev?.error ?? ev));
+  window.addEventListener('error', onError);
+  vi.useFakeTimers();
+  const writes: string[] = [];
+  const initial = 'a🙂\n> q🙂\n```\nx🙂\n```';
+  mountDom(<EmojiPickerContext value={picker}><SlateEditor initialValue={initial} onChange={(v) => writes.push(v)} surface='content' aria-label='m' /></EmojiPickerContext>);
+  act(() => { vi.runOnlyPendingTimers(); });
+  const element = document.querySelector('[data-slate-editor]') as HTMLElement;
+  Object.defineProperty(element, 'isContentEditable', { value: true });
+  const editor = ELEMENT_TO_NODE.get(element) as unknown as Editor;
+  const row: any = { an: 'AN-6 engine-not-ready', engineAtMount: engineState(), initial };
+  row.atLoad = { emoji: emojiCount(editor), types: editor.children.map((l: any) => l.type), firstWrite: writes[0] };
+  // a typed key and a paste while pending
+  await act(async () => { Transforms.select(editor, Editor.end(editor, [0])); editor.insertText('b'); editor.insertText('🙂'); });
+  const paste = new Event('paste', { bubbles: true, cancelable: true }) as any;
+  paste.clipboardData = { getData: (f: string) => (f === 'text/plain' ? 'c🙂\n> d' : ''), types: ['text/plain'], files: [], items: [] };
+  await act(async () => { Transforms.select(editor, Editor.end(editor, [1])); element.dispatchEvent(paste); });
+  await act(async () => { vi.runOnlyPendingTimers(); });
+  const expectedText = 'a🙂b🙂\n> q🙂c🙂\n> d\n```\nx🙂\n```';
+  row.whilePending = { engine: engineState(), emoji: emojiCount(editor), lastWrite: writes.at(-1), textKept: writes.at(-1) === expectedText, editorText: flattenNodeText(editor.children) };
+  // the engine becomes ready
+  await act(async () => { await startEngine(); });
+  await act(async () => { vi.runOnlyPendingTimers(); });
+  const fresh = getInitialValue(flattenNodeText(editor.children), 'content', false) as any[];
+  const diffs = editor.children.map((l: any, i: number) => (sig(l) === sig(fresh[i]) ? null : i)).filter((x) => x !== null);
+  row.afterReady = { engine: engineState(), emoji: emojiCount(editor), linesDifferingFromFreshLoad: diffs, freshLoadEmoji: fresh.reduce((n, l) => n + l.children.filter((c: any) => c.type === 'emoji').length, 0), writesSinceReady: writes.length };
+  // one keystroke on line 0
+  await act(async () => { Transforms.select(editor, Editor.end(editor, [0])); editor.insertText('z'); });
+  await act(async () => { vi.runOnlyPendingTimers(); });
+  const fresh2 = getInitialValue(flattenNodeText(editor.children), 'content', false) as any[];
+  row.afterOneKeyOnLine0 = { emoji: emojiCount(editor), linesDifferingFromFreshLoad: editor.children.map((l: any, i: number) => (sig(l) === sig(fresh2[i]) ? null : i)).filter((x) => x !== null) };
+  row.errors = errors;
+  record(row);
+  window.removeEventListener('error', onError);
+  unmountDom(); vi.useRealTimers();
+});

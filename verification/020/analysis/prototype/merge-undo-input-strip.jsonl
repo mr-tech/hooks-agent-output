@@ -1,0 +1,9 @@
+{"form":"base","name":"Delete at the end of line 0 of \"> a\\n> b\\n> c\"","text":"> a\n> b\n> c","after":"> ab\n> c","undone":"> a\nb\n> c","restored":false,"diffs":0}
+{"form":"base","name":"Backspace (keydown handler, then default) at the start of line 2 of \"a\\n> b\\n> c\"... line 1 text start","text":"a\n> b\n> c","after":"a\nb\n> c","undone":"a\n> b\n> c","restored":true,"diffs":0}
+{"form":"base","name":"select from the middle of line 0 to the middle of line 1 of \">>> ab\\n> cd\", Delete","text":">>> ab\n> cd","after":">>> ad","undone":">>> ab\ncd","restored":false,"diffs":0}
+{"form":"proto-history","name":"Delete at the end of line 0 of \"> a\\n> b\\n> c\"","text":"> a\n> b\n> c","after":"> ab\n> c","undone":"> a\n> b\n> c","restored":true,"diffs":0}
+{"form":"proto-history","name":"Backspace (keydown handler, then default) at the start of line 2 of \"a\\n> b\\n> c\"... line 1 text start","text":"a\n> b\n> c","after":"ab\n> c","undone":"a\n> b\n> c","restored":true,"diffs":0}
+{"form":"proto-history","name":"select from the middle of line 0 to the middle of line 1 of \">>> ab\\n> cd\", Delete","text":">>> ab\n> cd","after":">>> ad","undone":">>> ab\n> cd","restored":true,"diffs":0}
+{"form":"proto-snapshot","name":"Delete at the end of line 0 of \"> a\\n> b\\n> c\"","text":"> a\n> b\n> c","after":"> ab\n> c","undone":"> a\n> b\n> c","restored":true,"diffs":0}
+{"form":"proto-snapshot","name":"Backspace (keydown handler, then default) at the start of line 2 of \"a\\n> b\\n> c\"... line 1 text start","text":"a\n> b\n> c","after":"ab\n> c","undone":"a\n> b\n> c","restored":true,"diffs":0}
+{"form":"proto-snapshot","name":"select from the middle of line 0 to the middle of line 1 of \">>> ab\\n> cd\", Delete","text":">>> ab\n> cd","after":">>> ad","undone":">>> ab\n> cd","restored":true,"diffs":0}

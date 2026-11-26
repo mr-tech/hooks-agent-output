@@ -1,0 +1,54 @@
+/* eslint-disable */
+// AN-5: inputs where the emoji set per line differs from the set over the whole text, by the oracle helper both ways.
+import { appendFileSync } from 'fs';
+import { parseLossless } from '@discord/markdown-wasm';
+import { it, vi } from 'vitest';
+
+import { fenceCodeLines } from './an3.test';
+import { corpusTexts, generatorTexts, probeLines } from '../__tests__/helpers/roundTripInputs';
+
+import { nativeEmojiSpans, SURFACE_MASK_LITERALS } from '~/utils/markdown/__tests__/helpers/discordOracle';
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN5_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+
+function coveringKinds(node: any, s: number, e: number, out: string[]) {
+  if (node.span.start <= s && e <= node.span.end) {
+    out.push(node.kind.type);
+    for (const c of node.children) if (c.type === 'node') coveringKinds(c, s, e, out);
+  }
+}
+
+it('AN-5 per-line emoji set against the whole text', async () => {
+  await startEngine();
+  const classes: Record<string, string[]> = { corpus: corpusTexts(), generator1000: generatorTexts(1000), probe: probeLines() };
+  for (const [name, texts] of Object.entries(classes)) {
+    let differ = 0; const byClass: Record<string, number> = {}; const samples: Record<string, string[]> = {};
+    for (const text of texts) {
+      const whole = new Set(nativeEmojiSpans('content', text).map(([s, e]) => `${s}-${e}`));
+      const code = fenceCodeLines(text);
+      const per = new Set<string>();
+      let at = 0;
+      text.split('\n').forEach((line, i) => {
+        if (!code[i]) for (const [s, e] of nativeEmojiSpans('content', line)) per.add(`${at + s}-${at + e}`);
+        at += line.length + 1;
+      });
+      const extra = [...per].filter((x) => !whole.has(x));
+      const missing = [...whole].filter((x) => !per.has(x));
+      if (!extra.length && !missing.length) continue;
+      differ += 1;
+      const tree = parseLossless(text, SURFACE_MASK_LITERALS.content);
+      const kinds = new Set<string>();
+      for (const x of extra) { const [s, e] = x.split('-').map(Number); const k: string[] = []; coveringKinds(tree, s, e, k); kinds.add(`extra in line, whole text has it inside: ${k.filter((t) => !['document', 'paragraph', 'text'].includes(t)).join('>') || '(plain text; whole parse drew no emoji)'}`); }
+      for (const x of missing) {
+        const [s] = x.split('-').map(Number);
+        const lineIndex = text.slice(0, s).split('\n').length - 1;
+        kinds.add(code[lineIndex] ? 'missing in line: the line is code by the fence count, the whole text draws an emoji' : 'missing in line: the line alone parses it otherwise');
+      }
+      for (const k of kinds) { byClass[k] = (byClass[k] ?? 0) + 1; (samples[k] ??= []).length < 3 && samples[k].push(text); }
+    }
+    record({ an: 'AN-5', class: name, texts: texts.length, differ, byClass, samples });
+  }
+}, 900_000);
