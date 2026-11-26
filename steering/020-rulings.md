@@ -200,3 +200,27 @@ the sequence with no Delete; AC-2.9's cell and UAT-1 are agent-authored, not his
 Two `general-purpose-sonnet` refutation helpers started 03:5xZ: `verification/020/steering/ios-autocorrect-refutation.md` (Apple and
 WebKit sources on smart quotes with autocorrect off) and `verification/020/steering/quote-paste-refutation.md` (the stored message read
 as the test bot; today's editor driven in an export for both sequences). The prompt to him waits on both.
+
+## 2026-11-26T03:55Z — both analyst items disposed without a prompt; the readings he can veto
+
+**Item 1, the iPhone/iPad keyboard route.** Helper report `verification/020/steering/ios-autocorrect-refutation.md`: C3 PARTLY
+REFUTED — WebKit main `WKContentViewInteraction.mm` 7368-7378 maps `autocorrect="off"` to `autocorrectionType = No` alone and sets
+`smartQuotesType = No` only where spellcheck is off; Apple's `smartQuotesType`/`UITextSmartQuotesType.default` pages tie the default to
+the keyboard type, not autocorrection. So in Discord's box (spellcheck on by default, `SpellcheckStore enabled = !0`) the iPhone keyboard
+most likely still types curly quotes, and Discord keeps them (C1 NOT REFUTED over 364 served scripts; the analyst's 16 of 16). Read from
+documentation and source, not run on a device; the UIKit step is inference. C2 (`autocorrect="off"` on Discord's editable) UNDETERMINED
+statically, observed in the DOM by the analyst. C4 NOT REFUTED: our editor at `48eb60a` sets neither attribute.
+Disposition (this thread's): D-7's "if able" is met on this route by that read — Discord keeps every character whatever the keyboard
+types — so D-7 decides it: the rebuild keeps curly quotes typed on an iPhone or iPad. Copying `autocorrect="off"` is not needed for
+quotes (spellcheck governs smart quotes) and would change word autocorrection, which no ruling covers: not taken. Not put to him; told
+him in this session's chat 03:5xZ with the user effect (typing `it's` on an iPhone saves `it’s`, where today's editor straightens it),
+already told him 03:0xZ. He vetoes from this record.
+**Item 2, `> > pq`.** Helper report `verification/020/steering/quote-paste-refutation.md` (+ `.res.jsonl`): D1 NOT REFUTED (message
+`1575350792657965147` read as the test bot: `> > pq`); D2 NOT REFUTED (read from the analyst's evidence: Ctrl+A then Delete leaves a
+plain line in Discord's box); D3 NOT REFUTED, run on the mounted editor at `48eb60a` (`deleteFragment`, programmatic selection): an empty
+quote line saving `> `, then `> > pq`. Extra, run: Ctrl+A then paste with no Delete saves `> > pq` at `48eb60a` too. So on the no-Delete
+sequence Discord and today's editor agree; on UAT-1's sequence (with Delete) Discord leaves a plain line, the paste after it unmeasured.
+Disposition (this thread's): no conflict with any word of his — AC-2.9's cell and UAT-1 are agent-authored, D-7 covers quotes. The
+planner words AC-2.9's cell to tell the two sequences apart; a cell that would set the rebuild apart from both Discord and today's editor
+comes to him through steering. Not put to him.
+**Recipients:** `planner-hooks-020` (03:55Z, both); `analyst-hooks-020` (AN-8 point 3's "unreadable", on its next idle).

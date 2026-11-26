@@ -1,0 +1,6 @@
+typed {"writes":["",">","> ","> p","> pq"],"kids":[{"type":"blockQuote","text":"pq"}]}
+after-delete {"writes":["",">","> ","> p","> pq","> "],"kids":[{"type":"blockQuote","text":""}]}
+after-paste {"writes":["",">","> ","> p","> pq","> ","> > pq"],"kids":[{"type":"blockQuote","text":"> pq"}]}
+B-typed {"writes":["",">","> ","> p","> pq"],"kids":[{"type":"blockQuote","text":"pq"}]}
+B-after-paste {"writes":["",">","> ","> p","> pq","> > pq"],"kids":[{"type":"blockQuote","text":"> pq"}]}
+C-after-paste {"writes":["> pq","> > pq"],"kids":[{"type":"blockQuote","text":"> pq"}]}
