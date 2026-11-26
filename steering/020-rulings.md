@@ -284,3 +284,6 @@ killing cgroup the run's own scope `run-r21940c5f788a4fc7b9393caac07b7593.scope`
 identified (the user journal holds no files). Told `analyst-hooks-020`, the chain's one working session (in a background shell at
 07:43Z on the AN-9 follow-up), to stop and re-run capped if the run was its own and record the kill in its document. The kill is
 recorded here as a block; nothing went to him.
+Analyst's answer 08:1xZ: not its run — its follow-up ran as `analyst-020-an9d.service` (no inner scope). Read this turn:
+`systemctl --user show` gives `an9d` Result=success, ExecMainStatus=0, inactive; its repeat `an9e` active, 0.49 GB of a 6 GB cap.
+The killed run's owner is outside this chain, unidentified; nothing further here. The analyst set its run-3 timings aside for box load.
