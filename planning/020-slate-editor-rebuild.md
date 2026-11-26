@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 0, for critique. Owner items open: OQ-1 (D-13's unit narrowed to the line, his text to confirm) and OQ-2 (why the smart-quote repair exists, and on which routes). M1, the analysis, is REQUIRED before implementation approval."
-Revision: 0
+Status-Detail: "Revision 1, for critique (the critic's first pass starts here). No owner item open: OQ-1 and OQ-2 are answered (D-6, D-7). M1, the analysis, is REQUIRED before implementation approval."
+Revision: 1
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
 Lane: full
@@ -17,6 +17,25 @@ Lane: full
 | Date | Rev | Author | Change |
 |---|---|---|---|
 | 2026-11-26T02:26 | 0 | planner-hooks-new | Written on steering's commission (`steering/020-brief-planner.md`; rulings `steering/020-rulings.md` blocks 02:12Z and 02:15Z). ID minted 20 → 21 (record `a99c8e01`). Cites and closes the sizing document as the decision's carrier (§ Carried from the sizing and plan 019). Scope delta: none; this is the first revision. Size against the ask: the sizing's estimate (about 865 production lines replaced, 459 adapted, 25 of 42 test files rewritten or retired) stands, plus one analysis milestone. |
+| 2026-11-26T02:33 | 1 | planner-hooks-020 | Folds his answers in `steering/020-rulings.md` block 02:31Z (record `31a2b21c`): OQ-1 confirmed becomes D-6; OQ-2, "In all cases, do what Discord does, if able", becomes D-7, with AN-8 (Discord's curly-quote behaviour per route) added to M1 and AC-2.15 rewritten to follow it; P-6 takes steering's refutation run and its `rebuildLines` caveat. Correction: revision 0's OQ-2 option (c) called keeping every character "how Discord's box behaves by the research's read"; the research only lists no rewrite pass, which is not a test, and steering's prompt to him said "untested". Reading Order added (body over 500 lines). Scope delta: M1 gains AN-8, one read on the test server; AC-2.15's member set now comes from that read instead of a route he picks. Size against the ask: unchanged, as revision 0. |
+
+## Reading Order
+
+Each role reads these sections, in order; everything else is reference, reached when a named section cites it.
+
+| Role | Sections |
+|---|---|
+| implementer | Decisions Register; Assumptions and open questions; M2 — The Slate layer on Discord's model; Testing Strategy; Exclusions |
+| code-reviewer | Decisions Register; M2 — The Slate layer on Discord's model; Exclusions; Carried from the sizing and plan 019 |
+| qa | M1 — Analysis before code (REQUIRES ANALYSIS; REQUIRED before implementation approval); M2 — The Slate layer on Discord's model; Testing Strategy; Validation; Risks |
+| uat | Value Statement and Business Objective; Decisions Register; M2 — The Slate layer on Discord's model (each criterion's human-observable form); Testing Strategy |
+| devops | Header notes; M3 — Release; Validation; Exclusions |
+
+### Owed re-verdicts
+
+| Limb | Decidable since | Owning gate | State |
+|---|---|---|---|
+| (none: no gate round has opened) | | | |
 
 ## Header notes
 
@@ -87,10 +106,12 @@ does not re-raise any 019 ruling.
 | ID | Decision (every operative clause) | Date | His words, verbatim, and route | Reopened by |
 |---|---|---|---|---|
 | D-1 | The editor's Slate layer is rebuilt on Discord's model, as its own effort after plan 019's release, with emoji per line and the quote marker hidden. It runs its own full set of checks, with an investigation first. Most of 019's editor checks and its user-test walks run again on the new code. | 2026-11-25 | By selection: "Agent: rebuild after 019 (Recommended)". Option text, agent-authored (`steering-hooks-fixer`): "Once 019 ships, a new effort rebuilds the editor on Discord's model, using your answers on emoji (per line) and quote marks (hidden). It removes the designs behind the crash and fresh-load bugs. The cost is the size above, with its own review, QA and user testing." The question he answered, agent-authored, says: "It runs its own full set of checks, with a short investigation first (undo, the Slate version, two design points). Most of 019's editor checks and its user-test walks run again on the new code." Ledger day file, block "2026-11-25T15:36Z — steering-hooks-fixer". | Owner withdrawal only. Consequence: the stage set; M1; every carried criterion in M2 is 019's released behaviour re-run. |
-| D-2 | For a rebuild, an emoji in the editor becomes an emoji element by looking at its own line only. In inline code wrapped across lines, the editor may show an emoji picture where the preview shows code text. | 2026-11-25 | By selection: "Agent: per line, like Discord (Recommended)". Option text, agent-authored (`steering-hooks-fixer`): "Matches Discord's box and removes that crash family. In the rare case of inline code wrapped across lines, the editor shows an emoji picture where the preview shows code text. Discord's box is expected to do the same, but nobody has seen it yet." The other option was "Agent: keep whole message". Ledger day file, block "2026-11-25T15:25Z — steering-hooks-fixer", question 2. | Owner withdrawal. Or the option's stated unseen premise proving false: an account on Discord's native path shows its box deciding an emoji across lines (research G-1, the optional owner step in M1). That goes back to him. Consequence: AC-2.7, AC-2.9's controls; OQ-1 carries the register text that narrows 019's D-13. |
+| D-2 | For a rebuild, an emoji in the editor becomes an emoji element by looking at its own line only. In inline code wrapped across lines, the editor may show an emoji picture where the preview shows code text. | 2026-11-25 | By selection: "Agent: per line, like Discord (Recommended)". Option text, agent-authored (`steering-hooks-fixer`): "Matches Discord's box and removes that crash family. In the rare case of inline code wrapped across lines, the editor shows an emoji picture where the preview shows code text. Discord's box is expected to do the same, but nobody has seen it yet." The other option was "Agent: keep whole message". Ledger day file, block "2026-11-25T15:25Z — steering-hooks-fixer", question 2. | Owner withdrawal. Or the option's stated unseen premise proving false: an account on Discord's native path shows its box deciding an emoji across lines (research G-1, the optional owner step in M1). That goes back to him. Consequence: AC-2.7's controls; D-6 states the rule in the plan's words. |
 | D-3 | For a rebuild, a quote line's marker is hidden in the editor, as Discord's box hides it, and the site still stores it beside the text so nothing is lost. | 2026-11-25 | By selection: "Agent: hidden, like Discord (Recommended)". Option text, agent-authored (`steering-hooks-fixer`): "Looks like Discord's box. The site still stores the marker beside the text so nothing is lost, so some of that bug family can come back." The other option was "Agent: visible, styled". Same ledger block, question 3. | Owner withdrawal only. Consequence: AC-2.9 (the quote table, with the stored marker); RK-3. |
 | D-4 | Plan 019 does not carry the rebuild. | 2026-11-25 | His words, witnessed by `steering-hooks-fixer`: "019 will not carry the new work." Rulings `steering/fixer-queue-2026-11-21-rulings.md`, block "2026-11-25T15:28Z". | Owner withdrawal only. Consequence: the base is 019's released tree, `48eb60a`. |
 | D-5 | The rebuild opens now. | 2026-11-26 | His words, relayed by `steering-coordinator` (typed in its session; statbot record `steering/coordinator-rulings.md`, block `2026-11-26T02:08:32Z`): "continue 082, and checks that are due, and the hooks slate rewrite". The limb for this effort is "the hooks slate rewrite". `steering/020-rulings.md`, block 02:12Z. It lifts his "Agent: not yet" of 2026-11-25 (ledger day file, block "2026-11-25T18:09Z — steering-hooks-fixer"). | Owner withdrawal only. Consequence: the scoping determination (block 02:15Z) and this plan. |
+| D-6 | In the editor, Discord's formatter still decides which characters are emoji, but it reads one line at a time, with that line's code state, as Discord's own box does; where inline code wraps across a line break, the editor shows an emoji the preview shows as code text. This narrows 019's D-13 from a run of lines to one line. | 2026-11-26 | By selection: "Agent: confirm the wording". The question quoted the plan's text, which is this row's title; the option text, agent-authored (`steering-hooks-new`): "It becomes the plan's decision row, and the emoji check stays as written." The other option was "Agent: re-plan the emoji rule". Ledger `steering/selection-ledger/2026-11-26.md`, block "2026-11-26T02:31Z — steering-hooks-new", question 1; rulings `steering/020-rulings.md` block 02:31Z (record `31a2b21c`). | As D-2: owner withdrawal, or a native-path read showing Discord's box deciding across lines. Consequence: AC-2.7. |
+| D-7 | On curly quotes, in all cases the editor does what Discord's box does, where that can be read; where it cannot, the question returns to him. | 2026-11-26 | His words, typed in place of an option: "In all cases, do what Discord does, if able." The options he was shown, agent-authored (`steering-hooks-new`): "Agent: typed and pasted only", "Agent: everywhere, load included", "Agent: nowhere, keep every character". Ledger `steering/selection-ledger/2026-11-26.md`, block "2026-11-26T02:31Z — steering-hooks-new", question 2; rulings `steering/020-rulings.md` block 02:31Z (record `31a2b21c`). Steering reads "In all cases" as his standard for every behaviour question of this chain (block 02:31Z, agent-authored); this row registers the question he was asked, and the wider reading is not his words. | Owner withdrawal. Or "if able" failing: AN-8 cannot read Discord's box on a route, and that route goes back to him through steering. Consequence: AN-8; AC-2.15. |
 
 Constraints that narrow what may be reconsidered:
 - **The scope statement** (block 02:15Z, steering's determination; he vetoes from the record). Dated 2026-11-26. Reason: one layer is
@@ -152,8 +173,12 @@ Premises read this pass, each at website `48eb60a`:
 - **P-6 (read).** The smart-quote repair: `withNormalizeNode.ts` `handleElement` rewrites U+2018 and U+2019 to `'`, and U+201C and
   U+201D to `"`, on any element Slate normalises; `rebuildLines` applies the same rewrite (`straightened`) to lines it rebuilds and
   did not edit. The loader `getInitialValue.ts` `buildLines` does not. So a loaded smart quote stays in the text until its line is next
-  normalised by an edit, and a typed one is rewritten at once. The repair dates from `fae733f` (2023-02-28, "src dir refactor"), so
-  its origin is older than the history. One builder cannot keep both routes (OQ-2).
+  normalised by an edit, and a typed or pasted one is rewritten at once. Run by steering's refutation helper on the mounted
+  `SlateEditor` at `48eb60a` (`verification/020/steering/smart-quote-refutation.md`; vitest `--project dom`, exit 0, 7 passed): not
+  refuted. A load keeps `it’s “quoted”`; one character typed on that line writes `it's "quoted"x`; on a two-line load `a’⏎b’`, an edit
+  on line 2 straightens line 2 only. Its caveat, read from code and not run: `rebuildLines` also straightens lines other than the
+  edited one when an edit changes structure, so "until its line is edited" is not the only trigger. The repair dates from `fae733f`
+  (2023-02-28, "src dir refactor"), so its origin is older than the history. One builder cannot keep both routes (D-7).
 - **P-7 (read).** Paste: `index.tsx` `onPaste` reads `text/plain` and refuses a multi-line paste in partial mode and a paste over
   `MAX_PASTE_LENGTH` (6,000); otherwise slate-dom's default inserts it.
 - **P-8 (read).** `index.tsx` holds `useEffect(() => { if (!partialMarkdown) editor.children = descendants; },
@@ -161,22 +186,10 @@ Premises read this pass, each at website `48eb60a`:
 
 OPEN QUESTIONS for him (put through steering):
 
-**OPEN QUESTION OQ-1 (D-2's register text; the sizing's owed item).** D-2 narrows 019's D-13 ("The editor's emoji lift takes its
-emoji from Discord's formatter") from a run of lines to one line. The sizing said this narrowing is put to him as its own text when
-the plan is written. The text, for his confirmation: "In the editor, Discord's formatter still decides which characters are emoji,
-but it reads one line at a time, with that line's code state, as Discord's own box does. Where inline code wraps across a line
-break, the editor shows an emoji the preview shows as code text." What follows from each answer: confirmed, it becomes a register
-row and AC-2.7 stands as written; refused, the emoji are decided another way, which is a re-plan of AC-2.7 and reopens D-2.
+OPEN QUESTION [RESOLVED] OQ-1 (D-2's register text): he confirmed the wording by selection; D-6.
 
-**OPEN QUESTION OQ-2 (the smart-quote repair; process step 1).** The released editor turns typed curly quotes (‘ ’ “ ”) into straight
-ones (' "), but leaves curly quotes in a loaded message until that line is edited (P-6). The rebuild has one builder, so it must do
-the same on every route or on none. Questions for him: why does the repair exist, and what is it protecting? Which form should the
-rebuild take?
-- (a) Every route, load included. A message saved with curly quotes would change when opened and re-saved, which the editor does
-  nowhere else (019's AC-6.1b found that opening a box writes nothing).
-- (b) Typed and pasted text only. The one builder then has no rewrite, and the input paths do it before the passes.
-- (c) None. Every character is kept as typed, which is how Discord's box behaves by the research's read (no rewrite pass in P1-4).
-Not decided by the planner: no record states the intent. AC-2.15 takes his answer; until then, M2 cannot close AC-2.15.
+OPEN QUESTION [RESOLVED] OQ-2 (the smart-quote repair): he answered in his own words, "In all cases, do what Discord does, if able";
+D-7. Why the repair exists stays unrecorded: he gave no reason.
 
 OPEN QUESTIONS resolved inside the chain (the analyst's, M1):
 - **OPEN QUESTION OQ-3 (unit, scope assumption of the design).** Which run of lines the colouring parses (sizing OQ-4; research P1-5).
@@ -237,12 +250,21 @@ this plan's ID. It works only on the questions below. Every run is in an export 
   - the research's worst case under the passes model, opening a fence over 1,000 `a🙂` lines (research P3-4: 4,000 operations and
     672 ms in its proof of concept, headless), on a mounted pass prototype in the export. If it is several times `48eb60a`'s figure,
     the figures go to steering before code (RK-2).
+- **AN-8, what Discord's box does with curly quotes (D-7).** For each of U+2018, U+2019, U+201C and U+201D, on three routes:
+  - typed into Discord's box, and pasted into it, as the test account on the test server (guild `1566742402180456559`), reading the
+    draft and, after sending, the stored content as the test bot reads it over the API;
+  - loaded: a message holding them, sent by the test bot, opened in Discord's edit box, one character typed, saved, and its stored
+    content read the same way.
+  Also read the served client's editor modules (the research's method: public assets, read as text, nothing executed or kept) for a
+  rewrite of those code points, and say whether what it finds depends on the formatter path. The test account is on Discord's older
+  path (X-8). A route whose answer cannot be read, or that can differ on the native path by the code read, is named, and goes back to
+  him through steering (D-7's "if able").
 - **Optional owner step (research G-1; D-2's reopening class).** Reading Discord's box on the native path needs an account in
   Discord's native experiment, which the test account is not. If he has one, he types `` `a ``, Enter, `` 🙂` `` in a channel of the
   test server and says whether the second line shows an emoji picture; his quoted words are complete evidence. If he has none, it is
   a stated limit (X-8).
 
-Acceptance: the analysis document answers AN-1 to AN-7, each with its capture, and is read by the planner. The revision that folds it
+Acceptance: the analysis document answers AN-1 to AN-8, each with its capture, and is read by the planner. The revision that folds it
 states, per answer, which criterion it sets or changes, and every changed criterion re-enters critique (§ Revisions).
 
 Rollback: none; the milestone writes only the record.
@@ -343,7 +365,7 @@ against `48eb60a` (D-1).
     tree leaves the caret after the emoji (019's batch row on Fix Round 5's caret change), so this member is a behaviour change this
     plan makes, toward the caret rule the other members follow.
   - A caret inside an emoji element is moved out of it (research P1-9).
-- **AC-2.7 Emoji per line (D-2; 019's AC-6.5 rewritten in its unit; OQ-1).** On every surface, the character ranges turned into emoji
+- **AC-2.7 Emoji per line (D-2, D-6; 019's AC-6.5 rewritten in its unit).** On every surface, the character ranges turned into emoji
   elements on each line equal the oracle helper's emoji spans over that line's text alone, under the surface's mask, and a code line
   holds none. An existing emoji element counts as its source text when its line is read.
   - Expected value: `discordOracle.ts` `nativeSurfaceParse` (the helper's emoji spans), called per line, live, in `pnpm test`. It
@@ -441,9 +463,17 @@ against `48eb60a` (D-1).
   new line shape. AC-5.2 (split invariance) and AC-5.7 (one parse per run) are re-derived over the run AN-4 fixes (OQ-3). The expected
   values of AC-3.2 come from Discord's native box as 019 froze them, re-derived live by `pnpm test:discord`; if AN-4 changes the run,
   the revision that folds M1 names which frozen cases change and why.
-- **AC-2.15 Smart quotes (handoff c9255485; OQ-2).** Over the four code points U+2018, U+2019, U+201C and U+201D, on each route OQ-2's
-  answer names, the saved text is what his answer says, written as literals. Each code point is a member, so `‘`, `“` and `”` are
-  exercised (019's CR-30). Shown red against the swap mutant (019's QA W9). Load and edit agree, by AC-2.1.
+- **AC-2.15 Curly quotes follow Discord's box (D-7; handoff c9255485).** The class: the four code points U+2018, U+2019, U+201C and
+  U+201D, each typed, pasted, and loaded then edited on another character of its line and on another line, in full and partial mode.
+  For every member, the saved text equals what AN-8 read Discord's box saving for that code point on that route, written as literals
+  from AN-8's captures, never from the editor's output (axiom E). Each code point is its own member, so `‘`, `“` and `”` are exercised
+  (019's CR-30).
+  - Load and edit agree by AC-2.1, so a loaded line and the same text typed hold the same characters; a line the user did not edit is
+    never rewritten by an edit elsewhere (P-6's `rebuildLines` caveat is not carried).
+  - Seen red: if Discord's box straightens, against the swap mutant (019's QA W9: ‘ and “ swapped) and against a mutant that skips
+    the load route; if it keeps every character, against the released tree's repair, which rewrites a typed `’`.
+  - A route AN-8 could not read has no member here until he rules on it (D-7's "if able"); M2 does not close AC-2.15 while one is open.
+  - Human-observable form: typing `it’s` on UAT's local build saves what Discord's box saved in AN-8, read in the JSON view.
 - **AC-2.16 No leftover after a type-back (handoff ffab0db5 case 2, if AN-6 places it in the editor; OQ-7).** After any sequence of
   edits that returns the content to its loaded text, the value `onChange` last hands the message equals the loaded text, and the
   message data equals the saved data under `typedDeepEqual`.
@@ -479,7 +509,7 @@ against `48eb60a` (D-1).
   `verification/019/qa/phase1-rev24/walk/`, M6's `walk/run-paste.js`, `run-drag.js` and `fix/browser/gt-caret-walk.js`, UAT's
   `walk/b1-firefox.js`), through the record's pinned browser runner if one exists by then, with `tools/uat-local-stack.sh`.
 
-**Re-derivation gate.** M2 changes product behaviour (D-2's emoji, AC-2.6's escape caret, AC-2.15 per OQ-2). When it ships on the
+**Re-derivation gate.** M2 changes product behaviour (D-2's emoji, AC-2.6's escape caret, AC-2.15 under D-7). When it ships on the
 chain branch, M3 is marked `PREMISE-STALE` until re-argued.
 
 **Rollback.** Before release: revert M2's commits on the chain branch (`git -C /usr/local/bin/hooks/website revert --no-edit
@@ -498,8 +528,9 @@ chain branch, M3 is marked `PREMISE-STALE` until re-argued.
   registration on any page that already logs to the console. It distinguishes the rebuild from a regression of 019's D-28 class.
 - **Rollback.** Revert the release push: `git -C /usr/local/bin/hooks/website revert --no-edit 48eb60a..<tip>` on `master`, then a
   push, by devops on his approval (a production push). The rebuild changes no stored representation (emoji stay saved as typed, the
-  quote marker as stored), so a revert returns 019's editor and leaves every saved message readable by it, with OQ-2's answer the one
-  possible exception: if he chooses (a), messages saved by the rebuild hold straight quotes where they held curly ones.
+  quote marker as stored), so a revert returns 019's editor and leaves every saved message readable by it, with one possible
+  exception: if AN-8 finds Discord's box straightens curly quotes on load (D-7), messages the rebuild re-saved hold straight quotes
+  where they held curly ones, and a revert does not restore them.
 
 ## Testing Strategy
 
@@ -573,7 +604,7 @@ every retired file.
 | Handoff | Disposition |
 |---|---|
 | `slate-code-line-emoji-load-normaliser-disagree-2026-11-25` (b8d8f875) | In scope: AC-2.1, AC-2.2 (its 12 members) and AC-2.8. Discharged at release if AN-3 takes the engine's reading; otherwise its fence-count limb stays open on it. |
-| `slate-smart-quote-repair-untested-2026-11-24` (c9255485) | In scope: AC-2.15, after OQ-2. |
+| `slate-smart-quote-repair-untested-2026-11-24` (c9255485) | In scope: AC-2.15, under D-7 after AN-8. |
 | `slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24` (67001740) | In scope: AC-2.18. |
 | `fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23` (5b19c3e4) | Item 1 in scope (AC-2.13, a signed-in walk). Item 2: X-11. |
 | `slate-editor-rebuild-retrospective-019-seeds-2026-11-25` | In scope: the three seeds are M2's Stops. Discharged by this revision. |
