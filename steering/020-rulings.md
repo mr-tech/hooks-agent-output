@@ -224,3 +224,15 @@ Disposition (this thread's): no conflict with any word of his — AC-2.9's cell 
 planner words AC-2.9's cell to tell the two sequences apart; a cell that would set the rebuild apart from both Discord and today's editor
 comes to him through steering. Not put to him.
 **Recipients:** `planner-hooks-020` (03:55Z, both); `analyst-hooks-020` (AN-8 point 3's "unreadable", on its next idle).
+
+## 2026-11-26T06:10Z — AN-7's stop fired: the timing figures reach steering before implementation approval
+
+From `analyst-hooks-020` 06:0xZ (analysis § AN-7 point 6, agent-output `a8ab8798`; the planner has the document). Plan revision 3,
+§ M1 AN-7: "where a prototype median exceeds `48eb60a`'s median on the same member and probe plus a quarter (AC-2.11's ceiling), or a
+keystroke of AC-2.10's class exceeds 16 ms, the figures go to steering before implementation approval (RK-2)"; and § Design choice
+(lines 250-254): "If AN-7 reads the stored form missing AC-2.11's ceiling at the top size, the revision that folds M1 puts the pair to
+him through steering". The analyst reports the stored-form prototype over the ceiling on the four fence members over `a🙂` lines
+(3.4×-6.4× of `48eb60a`; at 1,000 lines 173 vs 33 ms and 261 vs 41 ms), cause inferred, not profiled; six keystroke cells past base
+plus a quarter, all under 5 ms, three on doubtful bases; AC-2.10's 16 ms held on the prototype (worst 14.0 ms).
+Next act: the planner's M1-fold revision composes the code-state option pair (architect AF-4) with these figures; this thread then has
+the figures' premises refuted by a helper and puts the pair to him. Nothing put to him yet. Implementation approval waits on it.
