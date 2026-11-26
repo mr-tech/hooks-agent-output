@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 7 folds the three gates' verdicts on revision 6: the critique (cycle 3 pass 1, REQUEST REVISION: F-23, F-24), the architect's delta (APPROVED) and QA Phase 1's re-key (QAF-17, QAF-18). No owner question is open. The critic, the architect's delta and QA Phase 1's re-key read it before implementation approval."
-Revision: 7
+Status-Detail: "Revision 8 changes AC-2.11's operations-per-changed-line limb alone (steering's route A, block 13:41Z): the a🙂 fill added, AN-9 point 9's figures beside it, and a red-line per fill. Every gate approved revision 7. The critic's narrow re-read, QA's re-key of the limb and the architect's delta read take revision 8 before implementation approval. No owner question is open."
+Revision: 8
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
 Lane: full
@@ -45,6 +45,7 @@ Lane: full
 | 2026-11-26T13:36 | R-19 | planner-hooks-020 | Registered the critique cycle 3 pass 2 on revision 7: APPROVED for implementation, cycle 3 closed, F-23 and F-24 resolved (`critiques/closed/020-slate-editor-rebuild-critique.md`, record `1499a9ab`). |
 | 2026-11-26T13:36 | R-20 | planner-hooks-020 | Recorded QAF-19 as stated limit X-19 under block 13:33Z, with no revision and no gate round (R-17's constraint, now spent). |
 | 2026-11-26T13:40 | R-21 | planner-hooks-020 | Registered AN-9 (a) point 9, the count for AC-2.11's operations-per-changed-line limb (`analysis/020-slate-editor-rebuild-analysis.md`, record `8e7c9eb7`). Parked as a Planner batch row: the limb's NM-26 red-line does not hold on its named fills. Put to steering under `steering.md` § Standing check (AC-2.11 revised at revisions 5, 6 and 7). |
+| 2026-11-26T13:42 | 8 | planner-hooks-020 | Folds AN-9 (a) point 9 (R-21, record `8e7c9eb7`) by steering's route A (block 13:41Z, record `6a92cdd`), recorded as a constraint with its bound. The argument lives in the analysis and the rulings block. Scope delta: AC-2.11's operations-per-changed-line limb gains the `a🙂` fill, where NM-26 reddens, with point 9's figures beside it; on its plain and empty fills it is red under a mutant QA names, since NM-26 reads 1 a line there. Size against the ask: M2's production size unchanged; four more test members. |
 
 ## Reading Order
 
@@ -69,6 +70,7 @@ Each role reads these sections, in order; everything else is reference, reached 
 | AN-7's stop, held (block 09:11Z) | steering's refutation re-run of AN-9's edit, undo and redo timings | steering (release, or the question to him) | Closed: NOT REFUTED, stop released (block 13:22Z; `verification/020/steering/an7-stop-refutation.md`, record `363c4197`) |
 | Revision 6's delta from revision 5 (OQ-9's stop line; Design constraints, The passes' line write (AF-10's reading) and Fragments (AF-9's form); the edit class's drop member (two halves); AC-2.2's drop red-lines; AC-2.11's fence-member note and its undo and redo figures and walk; RK-2; X-18) | revision 6's commit | critic (cycle 3 pass 1, the critic's numbering); architect (conformance, delta); QA Phase 1 (re-key) | Closed: architect APPROVED (`cd1e6ce8`, R-13); QA re-keyed, QAF-17 and QAF-18 (`a16c67c0`, R-14); critic REQUEST REVISION, F-23 and F-24 (`bff5892b`, R-15); all folded at revision 7 |
 | Revision 7's delta from revision 6 (Design constraints, Fragments: the wrapper's no-write paths and the copy sentence; the edit class's drag and drop halves and the caret copy and cut member; AC-2.2's drop red-lines and the caret copy and cut member; AC-2.11's operations-per-changed-line limb; X-17; X-18's carrier) | revision 7's commit | critic (cycle 3 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic APPROVED for implementation, cycle 3 closed (`1499a9ab`, R-19); architect APPROVED (`5a14272d`, R-16); QA re-keyed, QAF-19 recorded as X-19 under block 13:33Z (`10cfd2c2`, R-18) |
+| Revision 8's delta from revision 7 (AC-2.11's operations-per-changed-line limb; the 13:41Z constraint) | revision 8's commit | critic (narrow re-read); architect (delta); QA Phase 1 (re-key of the limb) | Open |
 ## Header notes
 
 - **Plan ID** 020, minted from `.next-id` (20 → 21, record `a99c8e01`). Session `planner-hooks-new`, renamed `planner-hooks-020` by
@@ -167,6 +169,12 @@ Constraints that narrow what may be reconsidered:
   Reason: those limbs were revised at revisions 5, 6 and 7, and each fold opened a new sub-HIGH item on them. Reading the limbs stays
   in scope for every gate; only a revision round on a sub-HIGH finding is barred. Voided by his veto, or by a HIGH finding on the
   limb. It expires once that fold is written. Applied once, to QAF-19 (X-19, R-20); spent.
+- **AC-2.11's operations-per-changed-line limb, its last round before code** (rulings block 13:41Z, record `6a92cdd`; steering's
+  decision under `steering.md` § Standing check; agent-authored, `steering-020`). Dated 2026-11-26. Revision 8 changes that limb
+  alone, and its gate reads are the critic's narrow re-read, QA's re-key of the limb and the architect's delta read. At those reads,
+  a finding below HIGH on AC-2.11 is recorded as a stated limit carried to QA Phase 2, with no revision 9. A HIGH finding goes to
+  steering before any fold. Reason: AC-2.11 was revised at revisions 5, 6 and 7. Reading AC-2.11 stays in scope for every gate.
+  Voided by his veto. It expires once revision 8's gate reads are folded.
 
 ## Objective
 
@@ -821,13 +829,21 @@ against `48eb60a` (D-1).
     operations applied and engine parses (AC-2.10's two units) at 1,000 lines are at most 10 times those at 200 (basis: work linear in
     the changed lines gives 5; work repeated per operation gives about 25, 019's CR-25). A floor: at 200 lines, at least N − 3
     operations for a line-2 fence keystroke and at least N for a paste, so a counter that misses lines fails (019's QAF-54).
-  - **Operations per changed line, in `pnpm test`** (QA's QAF-17 reconcile note, record `47f29fc`). For the four fence members on
-    the plain `a` and empty fills at 200 lines on `embedDescription`, the pass operations applied, counted with AC-2.10's
-    pass-through spy on `editor.apply`, are at most 2 for each line whose code state the edit changes, plus the keystroke's own
-    operations. 2 is the line write's replacement (Design constraints, The passes' line write), the form steering's refutation run
-    timed within on those fills. The test counts the changed lines from its own text literal and the edit, never from the editor
-    (axiom E). Seen red under QA's NM-26: code state as a separate `set_node` before the replacement, 3 operations a line, the form
-    AN-9 point 7 measured missing redo.
+  - **Operations per changed line, in `pnpm test`** (QA's QAF-17 reconcile note, record `47f29fc`; steering's route A, block
+    13:41Z). For the four fence members on the `a🙂`, plain `a` and empty fills at 200 lines on `embedDescription`, the pass
+    operations applied, counted with AC-2.10's pass-through spy on `editor.apply`, are at most 2 for each line whose code state the
+    edit changes, plus the keystroke's own operations. 2 is the line write's replacement (Design constraints, The passes' line
+    write), the form AN-9 point 8 and steering's refutation run timed within. The test counts the changed lines from its own text
+    literal and the edit, never from the editor (axiom E): 197 for the line-2 members and 100 for the mid-text members.
+    - Measured on the prototype's folded form (analysis § AN-9 (a) point 9, record `8e7c9eb7`;
+      `sh verification/020/analysis/an9/run-an9a-opcount.sh.txt`, all runs exit 0; captures `an9/an9a-opcount-*.jsonl`): 2.00,
+      2.00, 1.99 and 1.99 a changed line on each fill, in the member order of AC-2.11's undo and redo limb. The mid-text members
+      read 1.99 because the selection line keeps one `set_node`.
+    - Seen red on the `a🙂` fill under QA's NM-26, code state as a separate `set_node` before the replacement, the form AN-9 point 7
+      measured missing redo: 3.00, 3.00, 2.98 and 2.98 there (point 9).
+    - On the plain and empty fills NM-26 reads 1.00 a line, because with no emoji nothing is replaced and the `set_node` is the only
+      write (point 9). There these members are seen red under a mutant QA names that applies more than 2 operations a changed
+      line.
   - **Growth, timed, outside the suite.** For each member other than the paste, the median at 2,048 lines is at most 20 times the
     median at 200 (019's CR-23 class). The prototype reads 13.9 to 15.1 times, `48eb60a` 14.0 to 16.6 (AN-7 point 4, run). No growth
     limb is set on empty lines to 4,097: `48eb60a` itself reads 39.5 to 49.3 times there, missing 40 on four of six members, because
@@ -1171,7 +1187,7 @@ Plan 019's batch, by group (row names as 019 gives them):
 | F-23 MEDIUM: the drag wrapper as stated writes `text/plain` on the original's two no-write paths (no selection; a collapsed selection off a void), so a copy or cut with a caret overwrites the clipboard where `48eb60a` writes nothing | `critiques/020-slate-editor-rebuild-critique.md` § Cycle 3, F-23 (record `bff5892b`); R-15 | Discharged at revision 7: Design constraints, Fragments (writes only where the original wrote; the copy sentence covers a caret); the edit class's caret copy and cut member; AC-2.2 |
 | F-24 LOW: the drag half named QA Phase 1 as the jsdom premise's first runner where QA's record names the implementer; X-18 promised a measurement with no carrier | same, F-24; R-15 | Discharged at revision 7: the drag half cites QA Phase 1's run at `48eb60a` (record `a16c67c0`) and the implementer's red run; X-18's clause dropped |
 | QAF-19 MEDIUM: "only where the original wrote" and a wrapper keyed on `Range.isExpanded` (NM-29) differ only on a collapsed selection on a void, and no member decides it. Under NM-29 a dragged emoji picture drops as a line break (base: `onDragStart` selects the void, collapsed; slate-dom writes `text/plain` `⏎`), where `48eb60a` moves the emoji. Wanted: a drag-half member dragging one emoji picture, expected `text/plain` `🙂` by hand, red under NM-29; and the caret copy and cut class's other direction (a caret on an emoji copies `🙂`; cut removes it), observed at `48eb60a` | `qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 7 (record `10cfd2c2`); R-18 | Discharged as a stated limit: X-19 (block 13:33Z) |
-| AN-9 point 9: on the plain `a` and empty fills at 200 lines, `rebuild-clean-sel-fold` applies 2.00, 2.00, 1.99 and 1.99 pass operations per changed line (197 or 100 changed lines, counted by hand), so the limb holds. NM-26's stand-in (`rebuild-clean-sel`) applies 1.00 on all four, because with no emoji the separate `set_node` is the only write, so AC-2.11's "Seen red under QA's NM-26" is false on the fills the limb names. On `a🙂` at 200 (outside the limb), `-sel` reads 3.00, 3.00, 2.98 and 2.98, and `-fold` reads 2.00, 2.00, 1.99 and 1.99. Command: `sh verification/020/analysis/an9/run-an9a-opcount.sh.txt`, all four runs exit 0; captures `an9/an9a-opcount-*.jsonl` | `analysis/020-slate-editor-rebuild-analysis.md` § AN-9 (a) point 9 (record `8e7c9eb7`); R-21 | Open: steering decides the route (revision or stated limit) |
+| AN-9 point 9: on the plain `a` and empty fills at 200 lines, `rebuild-clean-sel-fold` applies 2.00, 2.00, 1.99 and 1.99 pass operations per changed line (197 or 100 changed lines, counted by hand), so the limb holds. NM-26's stand-in (`rebuild-clean-sel`) applies 1.00 on all four, because with no emoji the separate `set_node` is the only write, so AC-2.11's "Seen red under QA's NM-26" is false on the fills the limb names. On `a🙂` at 200 (outside the limb), `-sel` reads 3.00, 3.00, 2.98 and 2.98, and `-fold` reads 2.00, 2.00, 1.99 and 1.99. Command: `sh verification/020/analysis/an9/run-an9a-opcount.sh.txt`, all four runs exit 0; captures `an9/an9a-opcount-*.jsonl` | `analysis/020-slate-editor-rebuild-analysis.md` § AN-9 (a) point 9 (record `8e7c9eb7`); R-21 | Discharged at revision 8: AC-2.11's operations-per-changed-line limb (route A, block 13:41Z) |
 
 ## Version Management
 
