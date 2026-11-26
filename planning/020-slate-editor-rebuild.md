@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 2, for the critic, the architect and QA Phase 1 (each re-reads the delta from revision 1). No owner item open: critique F-1's item was disposed by steering (rulings block 03:02Z; D-7 holds and AN-8 reads the iPhone keyboard route). M1, the analysis, is REQUIRED before implementation approval."
+Status-Detail: "Revision 2, with the critic and QA Phase 1 (each re-reads the delta from revision 1). The architect's delta verdict is in (AF-7, R-1), held for one fold with theirs. No owner item open: critique F-1's item was disposed by steering (rulings block 03:02Z; D-7 holds and AN-8 reads the iPhone keyboard route). M1, the analysis, is REQUIRED before implementation approval."
 Revision: 2
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -19,6 +19,7 @@ Lane: full
 | 2026-11-26T02:26 | 0 | planner-hooks-new | Written on steering's commission (`steering/020-brief-planner.md`; rulings `steering/020-rulings.md` blocks 02:12Z and 02:15Z). ID minted 20 → 21 (record `a99c8e01`). Cites and closes the sizing document as the decision's carrier (§ Carried from the sizing and plan 019). Scope delta: none; this is the first revision. Size against the ask: the sizing's estimate (about 865 production lines replaced, 459 adapted, 25 of 42 test files rewritten or retired) stands, plus one analysis milestone. |
 | 2026-11-26T02:33 | 1 | planner-hooks-020 | Folds his answers in `steering/020-rulings.md` block 02:31Z (record `31a2b21c`): OQ-1 confirmed becomes D-6; OQ-2, "In all cases, do what Discord does, if able", becomes D-7, with AN-8 (Discord's curly-quote behaviour per route) added to M1 and AC-2.15 rewritten to follow it; P-6 takes steering's refutation run and its `rebuildLines` caveat. Correction: revision 0's OQ-2 option (c) called keeping every character "how Discord's box behaves by the research's read"; the research only lists no rewrite pass, which is not a test, and steering's prompt to him said "untested". Reading Order added (body over 500 lines). Scope delta: M1 gains AN-8, one read on the test server; AC-2.15's member set now comes from that read instead of a route he picks. Size against the ask: unchanged, as revision 0. |
 | 2026-11-26T03:02 | 2 | planner-hooks-020 | Folds every gate's findings on revision 1 in one pass: the critique cycle 1 pass 1 (F-1 to F-15, REQUEST REVISION, record `632ba295`), the architect's conformance pass (AF-1 to AF-6, APPROVED_WITH_CHANGES, record `8c9ab12f`) and QA Phase 1 (QAF-1 to QAF-8, record `e49f2bf1`); the arguments live in those documents. F-1's owner item is folded as steering disposed it (`steering/020-rulings.md` block 03:02Z, record `dd624578`). The Resumption State of the checkpoint (record `05569a14`) is discharged and removed. Scope delta: M1 now builds a throwaway prototype of the passes in its export for AN-1 and AN-7, and AN-8 gains the iPhone and iPad keyboard route (block 03:02Z); M2 gains a design-constraints block (the hook, the carry, the engine-ready trigger, the class contract, the session state), the caret table and the engine-not-ready table, empty lines to 4,097 in the sized class, and the six `Surface` values. Size against the ask: M2's production size is unchanged; M1 grows from a read to a read plus an unreviewed prototype of the passes, never committed to the website. |
+| 2026-11-26T03:10 | R-1 | planner-hooks-020 | Registered the architect's delta pass on revision 2: APPROVED_WITH_CHANGES, AF-7 MEDIUM (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 2, record `56ee1c72`). Held for one fold with the critic's and QA Phase 1's verdicts on revision 2. |
 
 ## Reading Order
 
@@ -36,7 +37,7 @@ Each role reads these sections, in order; everything else is reference, reached 
 
 | Limb | Decidable since | Owning gate | State |
 |---|---|---|---|
-| Revision 2's delta from revision 1 (every section; the changelog row names what moved) | revision 2's commit | critic (cycle 1 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Open |
+| Revision 2's delta from revision 1 (every section; the changelog row names what moved) | revision 2's commit | critic (cycle 1 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Architect: APPROVED_WITH_CHANGES, AF-7 (record `56ee1c72`). Critic and QA Phase 1: open |
 | Every criterion the M1 fold sets or changes (AC-2.6's undo row, AC-2.9's select-all cell, AC-2.10, AC-2.11's ceiling figures, AC-2.14's run, AC-2.15's members, AC-2.16, AC-2.19, the engine-not-ready table) | the revision that folds M1 | critic; architect; QA Phase 1 | Not yet decidable: M1 has not run |
 
 ## Header notes
