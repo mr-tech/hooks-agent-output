@@ -262,3 +262,16 @@ dynamic wrapper, the editor itself and the edit page, whose line 108 only preloa
 Disposition (this thread's): the hold of block 06:17Z stands, and OQ-8 is not put to him on the premise F-19 questions — the revision
 that folds F-19 decides whether OQ-8 remains a question. OQ-9 and AN-9 (a) are unaffected. AN-9 (b) and (c) are the planner's
 commission, and the critique names them, so this thread does not route them; it sends nothing to the critic.
+
+## 2026-11-26T07:19Z — AN-9 (a) answered; AN-7's stop stays held until the follow-up run and a refutation
+
+From `planner-hooks-020` 07:1xZ; read this turn: analysis `Status-Detail` and changelog row 07:17 (agent-output `4e0feb49`). AN-9 (a):
+the fence-member cost was the prototype's form; `48eb60a`'s own form (`rebuildLines`, whole-line remove and insert in one
+`withoutNormalizing`, no dirty paths) meets base plus a quarter on 8 of 8 fence cells over `a🙂` lines (worst 1.23× at 1,000 lines,
+the planner's figure), fresh-load agreement holding after edit, undo and redo. Open, by the planner's report: the selection misses
+`48eb60a` on 2 of 30 points (the control's redo), the fix an inference; undo timing under this form unmeasured. The planner has
+asked the analyst for both, and expects OQ-9 to close in the chain (its first option, M2 held to the ceiling, reachable) and OQ-8
+to retire under F-19 in revision 5. Whether AN-7's stop is released is this thread's (the planner's words).
+Disposition (this thread's): the stop stays held. Once the follow-up report lands, a `general-purpose-sonnet` helper briefed with the
+conclusion alone ("the existing form meets the ceiling on every fence cell, undo and redo included") tries to refute it with an
+executed probe; then this thread releases the stop or puts OQ-9 to him. Nothing is put to him now.
