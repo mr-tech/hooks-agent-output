@@ -1,0 +1,40 @@
+## a🙂 (emoji) base runs 2 proto runs 2
+  200 third backtick at the end of line 2                | edit      5.74      2.37  0.41  | undo     71.59     60.18  0.84  | redo     28.42     21.85  0.77  | freshdiff-nonzero 0 textsok True
+  200 Backspace at the end of ``` on line 2              | edit      7.56      3.19  0.42  | undo     29.47     22.83  0.77  | redo     69.78     57.90  0.83  | freshdiff-nonzero 0 textsok True
+  200 third backtick closing a fence mid-text            | edit      4.46      1.73  0.39  | undo      9.87      6.89  0.70  | redo     20.75     16.50  0.80  | freshdiff-nonzero 0 textsok True
+  200 Backspace at the end of the closing ``` mid-text   | edit      3.69      1.88  0.51  | undo     20.76     16.92  0.81  | redo      9.26      6.65  0.72  | freshdiff-nonzero 0 textsok True
+  500 third backtick at the end of line 2                | edit     15.45      6.92  0.45  | undo    427.73    371.84  0.87  | redo    156.89    128.82  0.82  | freshdiff-nonzero 0 textsok True
+  500 Backspace at the end of ``` on line 2              | edit     18.98      8.67  0.46  | undo    154.45    128.21  0.83  | redo    411.15    363.38  0.88  | freshdiff-nonzero 0 textsok True
+  500 third backtick closing a fence mid-text            | edit     11.04      4.71  0.43  | undo     44.73     35.37  0.79  | redo    110.23     94.50  0.86  | freshdiff-nonzero 0 textsok True
+  500 Backspace at the end of the closing ``` mid-text   | edit      9.26      4.17  0.45  | undo    110.21     95.03  0.86  | redo     42.95     34.20  0.80  | freshdiff-nonzero 0 textsok True
+ 1000 third backtick at the end of line 2                | edit     32.77     18.04  0.55  | undo   1690.04   1544.38  0.91  | redo    575.60    497.71  0.86  | freshdiff-nonzero 0 textsok True
+ 1000 Backspace at the end of ``` on line 2              | edit     42.12     21.31  0.51  | undo    578.59    524.01  0.91  | redo   1681.21   1602.03  0.95  | freshdiff-nonzero 0 textsok True
+ 1000 third backtick closing a fence mid-text            | edit     23.71     11.85  0.50  | undo    156.17    138.25  0.89  | redo    410.82    385.35  0.94  | freshdiff-nonzero 0 textsok True
+ 1000 Backspace at the end of the closing ``` mid-text   | edit     19.94     10.77  0.54  | undo    420.50    388.97  0.93  | redo    154.52    136.07  0.88  | freshdiff-nonzero 0 textsok True
+## a (plain) base runs 2 proto runs 2
+  200 third backtick at the end of line 2                | edit      5.72      2.27  0.40  | undo     29.11     23.10  0.79  | redo     27.91     22.24  0.80  | freshdiff-nonzero 0 textsok True
+  200 Backspace at the end of ``` on line 2              | edit      6.59      2.97  0.45  | undo     28.13     22.33  0.79  | redo     26.99     22.00  0.82  | freshdiff-nonzero 0 textsok True
+  200 third backtick closing a fence mid-text            | edit      4.35      1.57  0.36  | undo     11.06      6.90  0.62  | redo     10.37      6.88  0.66  | freshdiff-nonzero 0 textsok True
+  200 Backspace at the end of the closing ``` mid-text   | edit      3.78      1.46  0.39  | undo      8.97      7.06  0.79  | redo      8.98      6.51  0.73  | freshdiff-nonzero 0 textsok True
+ 2048 third backtick at the end of line 2                | edit     84.65     47.64  0.56  | undo   2245.95   2179.50  0.97  | redo   2234.03   2187.88  0.98  | freshdiff-nonzero 0 textsok True
+ 2048 Backspace at the end of ``` on line 2              | edit     87.28     54.58  0.63  | undo   2151.13   2227.33  1.04  | redo   2148.56   2243.77  1.04  | freshdiff-nonzero 0 textsok True
+ 2048 third backtick closing a fence mid-text            | edit     49.12     27.52  0.56  | undo    550.23    553.78  1.01  | redo    555.93    553.44  1.00  | freshdiff-nonzero 0 textsok True
+ 2048 Backspace at the end of the closing ``` mid-text   | edit     46.65     26.86  0.58  | undo    560.56    554.20  0.99  | redo    554.06    553.58  1.00  | freshdiff-nonzero 0 textsok True
+## empty base runs 2 proto runs 2
+  200 third backtick at the end of line 2                | edit      5.45      2.23  0.41  | undo     26.40     22.90  0.87  | redo     25.52     22.28  0.87  | freshdiff-nonzero 0 textsok True
+  200 Backspace at the end of ``` on line 2              | edit      6.29      2.61  0.41  | undo     26.59     21.25  0.80  | redo     25.47     21.15  0.83  | freshdiff-nonzero 0 textsok True
+  200 third backtick closing a fence mid-text            | edit      3.91      1.49  0.38  | undo      8.89      6.78  0.76  | redo      8.67      6.66  0.77  | freshdiff-nonzero 0 textsok True
+  200 Backspace at the end of the closing ``` mid-text   | edit      3.26      1.48  0.45  | undo      8.68      6.57  0.76  | redo      8.16      6.50  0.80  | freshdiff-nonzero 0 textsok True
+ 4097 third backtick at the end of line 2                | edit    224.71    157.02  0.70  | undo   9202.03   9237.47  1.00  | redo   9157.43   9199.87  1.00  | freshdiff-nonzero 0 textsok True
+ 4097 Backspace at the end of ``` on line 2              | edit    236.43    164.60  0.70  | undo   9102.46   9220.22  1.01  | redo   9141.45   9228.81  1.01  | freshdiff-nonzero 0 textsok True
+ 4097 third backtick closing a fence mid-text            | edit    125.65     85.23  0.68  | undo   2145.15   2146.79  1.00  | redo   2161.22   2147.18  0.99  | freshdiff-nonzero 0 textsok True
+ 4097 Backspace at the end of the closing ``` mid-text   | edit    121.35     83.26  0.69  | undo   2142.81   2164.75  1.01  | redo   2147.96   2168.71  1.01  | freshdiff-nonzero 0 textsok True
+WORST ('a🙂 (emoji)', 'edit') (0.5506576337392046, 1000, 'third backtick at the end of line 2')
+WORST ('a🙂 (emoji)', 'undo') (0.9250173009557737, 1000, 'Backspace at the end of the closing ``` mid-text')
+WORST ('a🙂 (emoji)', 'redo') (0.9529050225165342, 1000, 'Backspace at the end of ``` on line 2')
+WORST ('a (plain)', 'edit') (0.6253587612211344, 2048, 'Backspace at the end of ``` on line 2')
+WORST ('a (plain)', 'undo') (1.0354255834959223, 2048, 'Backspace at the end of ``` on line 2')
+WORST ('a (plain)', 'redo') (1.0443144036472862, 2048, 'Backspace at the end of ``` on line 2')
+WORST ('empty', 'edit') (0.6987866556598631, 4097, 'third backtick at the end of line 2')
+WORST ('empty', 'undo') (1.012936889522759, 4097, 'Backspace at the end of ``` on line 2')
+WORST ('empty', 'redo') (1.0096589119606028, 4097, 'Backspace at the end of the closing ``` mid-text')

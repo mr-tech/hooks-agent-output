@@ -357,3 +357,28 @@ report. Implementation does not start on revision 5. Critic at 387K idle at its 
 Disclosed: at 10:47Z `record-write-gate-hook` refused a shell command that assembled this thread's docket (a memory file, not a
 record) into a scratch path. The gate read the target as `agent-output/$d/dk_new.md`. The docket was then written whole with the
 Write tool, which meets the gate.
+
+## 2026-11-26T13:22Z — AN-7's stop released: the refutation is NOT REFUTED on every fill
+
+Report `verification/020/steering/an7-stop-refutation.md`, read whole this turn, with its run files under
+`verification/020/steering/an7-refutation/own/`, committed with this block. The helper was a `general-purpose-sonnet`, briefed by
+blocks 10:11Z and 10:14Z with the conclusion alone. It used its own probe: `48eb60a`'s real editor against `proto-history` with
+`AN9_EMOJI_FORM=rebuild-clean-sel-fold`, in an export at `48eb60a` with its own offline install (the shared tree was untouched).
+Each run was capped at 6G, used one worker, ran under `unshare -rn` and was gated to a 1-minute load below 18; ABBA order; 11 counted
+runs, all exit 0.
+Worst ratio (prototype over base), edit / undo / redo:
+- `a🙂` lines to 1,000: 0.55 / 0.93 / 0.95.
+- plain `a` lines to 2,048: 0.63 / 1.04 / 1.04.
+- empty lines to 4,097: 0.70 / 1.01 / 1.01.
+No cell is over 1.25. Fresh-load differences: none in 28 member × size rows. The emoji base run 4b ran at a draining load (start
+16.71); taking it alone, the worst redo is 1.06. The report's opening line says "worst 1.05", which is one hundredth off its own
+tables (1.04, or 1.06 for 4b alone); that does not change the verdict.
+Its limits, carried as stated limits: plain and empty used 5 × 5 samples, not the analyst's 11 or 25; the fresh-load check ran on the
+first sample of each member and size; no React render was measured. AN-7's keystroke texts (`fencedQuote`, `manyUnit`,
+`codeLineEnter`) and quote members were not re-timed on the folded form. The stop fired on the four fence members alone, and
+AC-2.10's 16 ms held at AN-7 (worst 14.0 ms).
+**Disposition (this thread's, under block 07:19Z):** the stop is released. Its condition (a fence member past base plus a quarter)
+does not hold for the plan's line write on any fill AN-7 or AF-10 names. Nothing goes to him: OQ-9 is resolved without a choice of
+his, and no word of his is touched. AF-10 closes by its closure (b), citing this report. The keystroke and quote members are
+measured on the implementation under AC-2.10 and AC-2.11 at QA Phase 2. Told `planner-hooks-020` 13:2xZ. The export
+`an7-refutation/ex/` (about 900 MB, never to be committed) is removed with this block.
