@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 2, with the critic (cycle 1 pass 2). The architect's delta verdict (AF-7, R-1) and QA Phase 1's re-key (QAF-9 to QAF-12, R-2) are in, held for one fold with the critic's. No owner item open: critique F-1's item was disposed by steering (rulings block 03:02Z; D-7 holds and AN-8 reads the iPhone keyboard route). M1, the analysis, is REQUIRED before implementation approval."
-Revision: 2
+Status-Detail: "Revision 3, folding the three gates' verdicts on revision 2 (critic APPROVED for M1 to start, with F-16 to F-18; architect AF-7; QA QAF-9 to QAF-12); each gate re-reads the delta. No owner item open: critique F-1's item was disposed by steering (rulings block 03:02Z; D-7 holds and AN-8 reads the iPhone keyboard route). M1, the analysis, is REQUIRED before implementation approval."
+Revision: 3
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
 Lane: full
@@ -21,6 +21,7 @@ Lane: full
 | 2026-11-26T03:02 | 2 | planner-hooks-020 | Folds every gate's findings on revision 1 in one pass: the critique cycle 1 pass 1 (F-1 to F-15, REQUEST REVISION, record `632ba295`), the architect's conformance pass (AF-1 to AF-6, APPROVED_WITH_CHANGES, record `8c9ab12f`) and QA Phase 1 (QAF-1 to QAF-8, record `e49f2bf1`); the arguments live in those documents. F-1's owner item is folded as steering disposed it (`steering/020-rulings.md` block 03:02Z, record `dd624578`). The Resumption State of the checkpoint (record `05569a14`) is discharged and removed. Scope delta: M1 now builds a throwaway prototype of the passes in its export for AN-1 and AN-7, and AN-8 gains the iPhone and iPad keyboard route (block 03:02Z); M2 gains a design-constraints block (the hook, the carry, the engine-ready trigger, the class contract, the session state), the caret table and the engine-not-ready table, empty lines to 4,097 in the sized class, and the six `Surface` values. Size against the ask: M2's production size is unchanged; M1 grows from a read to a read plus an unreviewed prototype of the passes, never committed to the website. |
 | 2026-11-26T03:10 | R-1 | planner-hooks-020 | Registered the architect's delta pass on revision 2: APPROVED_WITH_CHANGES, AF-7 MEDIUM (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 2, record `56ee1c72`). Held for one fold with the critic's and QA Phase 1's verdicts on revision 2. |
 | 2026-11-26T03:10 | R-2 | planner-hooks-020 | Registered QA Phase 1's re-key on revision 2: QAF-1 to QAF-8 folded; QAF-9 LOW, QAF-10 MEDIUM, QAF-11 LOW and QAF-12 MEDIUM new (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 2, record `38a0b453`). Held for one fold with the critic's verdict. |
+| 2026-11-26T03:13 | 3 | planner-hooks-020 | Folds the three gates' verdicts on revision 2 in one pass: the critique cycle 1 pass 2 (APPROVED for M1 to start; F-16 to F-18 LOW, record `b3e26ae1`), the architect's delta pass (AF-7 MEDIUM, R-1, record `56ee1c72`) and QA Phase 1's re-key (QAF-9 to QAF-12, R-2, record `38a0b453`); the arguments live in those documents. Scope delta: the Undo constraint is replaced (no pass runs unsaved; passes after an undo or redo apply nothing) and AN-1 gains the engine-ready member, whose undo rule goes to him at the M1 fold; M2 gains AC-2.23 (the class contract asserted on the mounted editor), two caret rows, the parse count's window, and a conditional exit for the curly-quote texts from AC-2.1. Size against the ask: unchanged from revision 2. |
 
 ## Reading Order
 
@@ -38,8 +39,9 @@ Each role reads these sections, in order; everything else is reference, reached 
 
 | Limb | Decidable since | Owning gate | State |
 |---|---|---|---|
-| Revision 2's delta from revision 1 (every section; the changelog row names what moved) | revision 2's commit | critic (cycle 1 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Architect: APPROVED_WITH_CHANGES, AF-7 (record `56ee1c72`). QA Phase 1: re-keyed, QAF-9 to QAF-12 (record `38a0b453`). Critic: open |
-| Every criterion the M1 fold sets or changes (AC-2.6's undo row, AC-2.9's select-all cell, AC-2.10, AC-2.11's ceiling figures, AC-2.14's run, AC-2.15's members, AC-2.16, AC-2.19, the engine-not-ready table) | the revision that folds M1 | critic; architect; QA Phase 1 | Not yet decidable: M1 has not run |
+| Revision 2's delta from revision 1 | revision 2's commit | critic (cycle 1 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic APPROVED for M1 to start (`b3e26ae1`); architect AF-7 (`56ee1c72`); QA QAF-9 to QAF-12 (`38a0b453`); all folded at revision 3 |
+| Revision 3's delta from revision 2 | revision 3's commit | critic (F-16 to F-18 landed); architect (AF-7 landed); QA Phase 1 (re-key) | Open |
+| Every criterion the M1 fold sets or changes (AC-2.6's undo and drop rows, the engine-ready settle's undo rule, AC-2.1's and AC-2.3's typographic members (QAF-10), AC-2.9's select-all cell, AC-2.10, AC-2.11's ceiling figures, AC-2.14's run, AC-2.15's members, AC-2.16, AC-2.19, the engine-not-ready table) | the revision that folds M1 | critic; architect; QA Phase 1 | Not yet decidable: M1 has not run |
 
 ## Header notes
 
@@ -148,7 +150,8 @@ Behaviour is kept as 019 released it (D-1), except these changes, each with its 
   a route that cannot be read returns to him under D-7's "if able";
 - after Delete removes a `\` that escapes an emoji at a line's start, the caret stays where the `\` was (AC-2.6). This is the
   planner's choice inside the agreed scope, agent-authored (`planner-hooks-020`), toward the caret rule the other members follow;
-- how much one undo takes back, if M1's AN-1 recommends a snapshot history that changes it (OQ-4; his);
+- how much one undo takes back, if M1's AN-1 recommends a snapshot history that changes it, and what the first undo after the engine
+  finishes loading does (OQ-4; AN-1; his);
 - the defects this plan names as fixed: the fired handoffs and UAT-1 (§ Fired handoffs).
 
 The scope statement, verbatim (block 02:15Z): "In: website `src/components/SlateEditor/**` (production and its `__tests__`) and
@@ -225,10 +228,12 @@ OPEN QUESTIONS resolved inside the chain (the analyst's, M1):
   Plan 019 stopped a run at a code-block element, which the new model has none of. M1 AN-4 decides.
 - **OPEN QUESTION OQ-4 (layer, scope assumption of the design).** Undo. Discord keeps whole-document snapshots (P1-8); the site uses
   `slate-history`, which reverses operations. The design's premise that passes after a change are undone correctly under
-  `slate-history` is unread beyond three undos (research G-3), and the architect read two mechanisms that break it unless the passes
-  after an undo or redo run unsaved (AF-1 (b)). M1 AN-1 decides. If AN-1 recommends a snapshot history, the files it touches are
+  `slate-history` is unread beyond three undos (research G-3). The architect read that `slate-history` replays an undo or redo batch as
+  recorded, without adjusting it for later operations, so it holds only if every pass operation is saved in the batch of the edit
+  that caused it and the passes after an undo or redo apply nothing; the engine-ready settle, which has no edit, needs a rule of its
+  own (AF-1, as corrected by AF-7). M1 AN-1 decides. If AN-1 recommends a snapshot history, the files it touches are
   inside the scope (`slate-history` stays declared, unimported); what goes to him through steering is the behaviour change, how much
-  one undo takes back compared with `48eb60a`, not the file scope.
+  one undo takes back compared with `48eb60a` and what the first undo after the engine-ready settle does, not the file scope.
 - **OPEN QUESTION OQ-5 (reach, scope assumption of the design).** The Slate version. The research's model was read on Discord's
   bundled Slate; the site runs 0.123.0 against npm's 0.147.4 (P-1). The plan does not take the upgrade. M1 AN-2 reads the changelog;
   if it finds a change in that range the rebuild needs, the upgrade comes back to him as a scope delta (it edits `package.json` and
@@ -260,15 +265,24 @@ tests of its own. It is not reviewed, never committed to the website, and not M2
 under `verification/020/analysis/prototype/` as the analyst's evidence, and M2 is written from this plan. Its size is a first cut of
 M2's passes and loader, a part of the sizing's 865 replaced production lines; the analyst records its line count in the analysis.
 
-- **AN-1, undo under passes (OQ-4; research G-3; architect AF-1).** On the prototype under `slate-history` 0.113.1, with the passes
-  after an undo or redo run under `HistoryEditor.withoutSaving` (AF-1 (b)), at N of 5 and 200 lines, plain and `a🙂`, for these
-  members, each with undo and then redo: a character typed; Backspace; Enter on a `> ` line; a fence keystroke on line 2; `>` making
-  `>>> ` on line 0; a multi-line paste; select-all then Delete; and AF-1's two sequences, undo then redo of the line-2 fence keystroke
-  at 200 lines, and undo, then a typed character, then undo. For each: does undo restore the text before the edit, with the lines a
-  fresh load of that text gives (AC-2.2's comparison, the carried marker exempt as there), does redo restore the text after it, and
-  where is the selection after each (AC-2.6's undo row)? Read Discord's history wrapper's rule (research P1-3: code state kept out of
-  undo; quote and inline objects folded into the edit's entry). Recommend `slate-history` with the unsaved-pass rule, or a snapshot
-  history, with the reason, and state for the one recommended how much one undo takes back against `48eb60a` on the same members.
+- **AN-1, undo under passes (OQ-4; research G-3; architect AF-1 and AF-7).** On the prototype under `slate-history` 0.113.1, at N of
+  5 and 200 lines, plain and `a🙂`, for these members, each with undo and then redo: a character typed; Backspace; Enter on a `> `
+  line; a fence keystroke on line 2; `>` making `>>> ` on line 0; a multi-line paste; select-all then Delete; AF-1's two sequences,
+  undo then redo of the line-2 fence keystroke at 200 lines, and undo, then a typed character, then undo; and AF-7's, characters
+  typed while the engine is not ready, the engine becoming ready, then undo, then redo. For each:
+  - does undo restore the text before the edit, with the lines a fresh load of that text gives (AC-2.2's comparison, the carried
+    marker exempt as there), does redo restore the text after it, and where is the selection after each (AC-2.6's undo row)?
+  - the Undo constraint's property (M2 Design constraints): every pass operation lands in the batch of the edit that caused it, and
+    the passes after an undo or redo apply no operation, read through a spy on `editor.apply`. A pass that applies one after an undo
+    or redo is a defect of the prototype, never a case to run unsaved;
+  - for the engine-ready member, what the user sees at the first undo after the settle under each candidate rule (below).
+  Read Discord's history wrapper's rule (research P1-3: code state kept out of undo; quote and inline objects folded into the edit's
+  entry). Recommend `slate-history` or a snapshot history, weighing that under snapshots neither of AF-7's cases can arise, with the
+  reason, and state for the one recommended how much one undo takes back against `48eb60a` on the same members. Under `slate-history`
+  the engine-ready settle has two candidate rules, each visible to a user: clear the history at the settle, or save the settle as an
+  undo entry of its own. Under a snapshot history the settle replaces the current snapshot. Which rule ships is a behaviour change:
+  the revision that folds M1 puts it to him through steering with the undo granularity (OQ-4), with Discord's form beside it where
+  AN-1 reads one (D-7's row covers curly quotes only).
 - **AN-2, Slate 0.123.0 to 0.147.4 (OQ-5; research G-10).** Read the changelog over that range for changes to `normalize`,
   `shouldNormalize`, `withoutNormalizing`, `onChange`, decorations, `insertSoftBreak`, `insertData` and `getDirtyPaths`. State whether
   any bears on the rebuild, and whether the rebuild needs the upgrade.
@@ -320,7 +334,10 @@ M2's passes and loader, a part of the sizing's 865 replaced production lines; th
   each marked "read from code, not run": whether Discord's box's editable element disables spellcheck (WebKit turns Smart Punctuation
   off for such an element, `verification/020/steering/ios-quote-route-refutation.md` C2), read from its DOM in the test-account
   browser and its served code; and what its code does with a curly quote delivered as inserted text. Also state whether
-  our editor's element disables spellcheck at `48eb60a`.
+  our editor's element disables spellcheck at `48eb60a`. In our editor a curly quote arriving as inserted text is one event whether
+  the user typed the code point (the first route) or the keyboard substituted it (this one), so AC-2.15 holds one expected value
+  for both. If Discord's box differs between them only through its element's spellcheck setting, the fold states whether AC-2.15
+  binds what the editor does with the character, the element's setting, or both (critique cycle 1 pass 2, question 3).
   A route whose answer cannot be read, or that can differ on the native path by the code read, is named, and goes back to him through
   steering (D-7's "if able"), with the user effect stated: on that route an iPhone user's typed `'` and `"` save curly if the editor
   keeps every character.
@@ -363,14 +380,19 @@ conformance pass, AF-1, AF-2, AF-5, AF-6):
   flush carries the edit and its passes. A pass applied after the inner `onChange` lands in a flush whose `editor.operations` is empty,
   and `slate-react` `onContextChange` and `utils/onChange.ts` then hand nothing to the message until the next keystroke (AC-2.5's
   failure). Mirrors Discord's box (research P1-3).
-- **Undo.** Passes that run after an undo or redo run under `HistoryEditor.withoutSaving`, or the history is snapshots; AN-1 decides
-  which (OQ-4).
+- **Undo** (architect AF-7, correcting AF-1 (b)). `slate-history` replays an undo batch's inverse and a redo batch's operations as
+  recorded, never adjusted for later operations, so any unsaved operation that changes structure after a saved batch aims that batch
+  at stale paths and offsets. Under `slate-history`: every pass operation is saved into the batch of the edit that caused it (the hook
+  gives this, since `apply` merges while `editor.operations` is non-empty), and the passes after an undo or redo apply no operation.
+  Nothing runs under `HistoryEditor.withoutSaving`. The engine-ready settle, which follows no edit, takes the rule AN-1's fold sets
+  (clear the history, or an entry of its own). Under a snapshot history the settle replaces the current snapshot. AN-1 decides the
+  history form (OQ-4).
 - **The carry.** The quote-marker carry stays in the input-path wrappers on `insertBreak` and `insertSoftBreak`, as `48eb60a`'s
   `splitCarrying` does (`website.md` A-11's consequence). The passes read the carried state and clear it when the line's text next
   changes; they never set it.
 - **Engine-ready.** When the engine becomes ready, the passes run once with no edit, from an effect keyed on `useEngineState()`,
   mirroring `index.tsx`'s `decorate` `useMemo`, which keys on the same state (`website@48eb60a src/components/SlateEditor/index.tsx`).
-  AC-2.19 rests on it.
+  AC-2.19 rests on it. Its history rule is the Undo constraint's.
 - **The class contract.** The editor keeps the class names it renders on the same constructs: `codeBlock`,
   `blockQuoteContainer`, `blockQuoteDivider`, `inline-element`, `inline-void` and `inline-element__embed`
   (`website@48eb60a src/components/SlateEditor/utils/renderElementFactory.tsx` `renderElementFactory`, read this pass; the code line
@@ -404,8 +426,8 @@ origin/master:<path>`; populations measured by QA Phase 1, `qa/020-slate-editor-
   U+201D, each alone, inside a word, at a line's start and end, and inside inline code and a fence; QAF-3).
   - The in-scope enumerators live in `src/components/SlateEditor/__tests__/helpers/roundTripInputs.ts` (`GENERATOR_SEED`,
     `probeLines`, `blockLayerTexts`, `MOUNTED_GENERATOR_COUNT`, `mountedInputs`). Their identity is held: the file's blob at the tip
-    equals `48eb60a`'s (AC-2.17), or, if M2 must edit it, the implementer records why and the values those exports return at
-    `48eb60a` and at the tip are compared equal, by a run captured under `verification/020/`.
+    equals `48eb60a`'s (AC-2.17). The file imports only the out-of-scope helpers (read this pass), so M2 has no reason to edit it; an
+    edit is a scope delta through steering.
   - B1's 12 texts, `gen:469` (`generatorTexts(1000)[469]`), QAF-1's 81 paste keys and the typographic texts become literals in a
     helper under `src/components/SlateEditor/__tests__/helpers/`, so `pnpm test` runs them (QAF-5). Their sources are
     `verification/019/analysis/an9/b1-texts.json` and `verification/020/qa/phase1/paste-diff/freshfail-keys-48eb60a.json`.
@@ -459,7 +481,8 @@ against `48eb60a` (D-1).
   - The class is named by effect, so a keystroke the plan did not list is still a member wherever it is typed.
   - Named members carried from 019's residue: AN-9 B1's 12 texts; the unclean-fence class (`gen:469`, and `q⏎```ts⏎``a 🙂⏎```⏎🙂`
     with a backtick typed on line `q`; 019's QAF-48 and Fix Round 3 Outstanding 1); the 81 pastes 019's paste probe
-    (`verification/019/impl/m6-fix5-tip-40947a6/`) fails on at `48eb60a`, each a `> `-led text pasted at the start of `>>> a` or
+    (`verification/019/code-review/m6fix3-2b82972/crprobe.paste-differential.test.tsx.txt`, whose `ALL` list the keys index; QAF-9)
+    fails on at `48eb60a`, each a `> `-led text pasted at the start of `>>> a` or
     `>>> a⏎b`, keyed in `verification/020/qa/phase1/paste-diff/freshfail-keys-48eb60a.json` (QAF-1); the off-selection, move and drag
     members.
   - 019's paste probe places a paste before a quote line's hidden marker, so its text and caret verdicts at a quote line's start are
@@ -500,6 +523,8 @@ against `48eb60a` (D-1).
   | a character typed that completes no fence, emoji or quote | collapsed | after the typed character |
   | a fence, backtick or `\` keystroke | collapsed | after the typed character, or where the deleted one was |
   | Backspace or Delete of a plain character | collapsed | where the deleted character was |
+  | Backspace or Delete that removes an emoji element | collapsed | where the element was |
+  | Backspace or Delete that removes a line break, joining two lines (not the quote-unmaking row below) | collapsed | at the join, after the first line's text |
   | making a `>>> ` or `> ` quote | collapsed | the start of the line's text, so `>> a` gives `>>> za` on line 0 (019's D-25 behaviour and F-56) |
   | unmaking one (Backspace at the start of the line's text) | collapsed | the start of the line's text, now plain |
   | an emoji element made by the passes from the characters just typed | collapsed | after the element (Discord's caret rule, research P1-4) |
@@ -582,7 +607,11 @@ against `48eb60a` (D-1).
     - the engine parses, read through a pass-through `vi.mock` of `website@48eb60a src/utils/markdown/engine.ts` `parseLossless`, the
       adapter's one parse entry.
   - Both units have a boundary at `48eb60a`; neither is a counter added to `src`. A positive control in the same run counts at least 1
-    on each. How many lines a pass visits is not counted: a pass may walk every line and write only where a line's state changed, as
+    on each.
+  - The count's window (QAF-11): from the keystroke to the end of the flush that hands the message its text (the hook), on the editor
+    built with the passes wrapper and without its React render, so no `decorate` runs. So the parses counted are the passes' alone. The
+    colouring's parses (`unitStyles.ts` `styleUnit` through `unitParse.ts` `parseUnit`, cached per unit in `decorator.tsx`) are
+    outside this count; their cost is in the timed limb, which is mounted. How many lines a pass visits is not counted: a pass may walk every line and write only where a line's state changed, as
     Discord's passes do (research P1-4), and the timed limb bounds what the walk costs.
   - The parse count departs from Discord's model only if Discord's emoji pass parses every line on every change; the reason would be
     the site's per-call wasm cost. AN-7 reads both forms on the prototype at the top sizes; if the every-line form meets the 16 ms limb
@@ -654,7 +683,10 @@ against `48eb60a` (D-1).
     user with Smart Punctuation on saves curly quotes where they typed straight ones, as in Discord's box.
   - Load alone: opening a stored message holding the four code points, with no edit, writes no draft and nothing to the server
     (QA's SE-1), and the editor's text equals the stored text.
-  - Load equals typed for every member: the typographic texts are in the corpus class, so AC-2.1 covers them (QAF-3).
+  - Load equals typed for every member: the typographic texts are in the corpus class, so AC-2.1 covers them (QAF-3), as long as
+    AN-8 reads Discord's box treating a curly quote alike when typed and when loaded. If it reads them differently, AC-2.1 and
+    AC-2.3's typed limb cannot both hold on those texts under D-7, so the typographic texts leave AC-2.1 and AC-2.3's typed limb, and
+    AC-2.15 is their one criterion. The revision that folds M1 states which, before their cases are written (QAF-10).
   - A route AN-8 could not read has no member here until he rules on it (D-7's "if able"); M2 does not close AC-2.15 while one is open.
   - Human-observable form: typing `it’s` on UAT's local build saves what Discord's box saved in AN-8, read in the JSON view.
 - **AC-2.16 No leftover after a type-back (handoff ffab0db5 case 2, if AN-6 places it in the editor; OQ-7).** After any sequence of
@@ -679,8 +711,9 @@ against `48eb60a` (D-1).
 - **AC-2.20 Retired tests.** Every test file M2 deletes is in the Test Conventions' "Superseded implementation" class, with the test
   that covers the current implementation named and seen red under a mutation (Axiom A). No case under
   `src/components/SlateEditor/__tests__/` is skipped, todo or expected to fail at the tip: the offline suite's JSON report
-  (`--reporter=json`) shows 0 pending and 0 todo cases in those files, and the code reviewer reads that no case exempts inputs from
-  its assertion by a list of known failures (019's CR-7, whose `BASE_RED` and `holdsEmoji` lists are gone at `48eb60a`). The swallowed error in
+  (`--reporter=json`) shows 0 pending and 0 todo cases in those files. A case declared expected to fail (vitest's `.fails`) runs and
+  is reported as passed, so the report cannot see it: the code reviewer's read is that limb's instrument, and it also reads that no
+  case exempts inputs from its assertion by a list of known failures (019's CR-7, whose `BASE_RED` and `holdsEmoji` lists are gone at `48eb60a`). The swallowed error in
   `SlateEditor.fence-and-quote-keystrokes-reach-the-message.test.tsx` (`await settle().catch(() => undefined)`, 019's CR-24) is
   removed.
 - **AC-2.21 The build.** In one export of the tip with its own install, `next build` runs first and exits 0, and then the typecheck
@@ -688,6 +721,12 @@ against `48eb60a` (D-1).
   build writes it, and without it the typecheck exits 2 at `48eb60a` itself (QAF-6).
 - **AC-2.22 `simple-markdown` stays out (019's AC-6.6, one read).** At the tip no module outside `node_modules` and `.next` imports it,
   read by 019's module-graph instrument.
+- **AC-2.23 The class contract (Design constraints; architect AF-2; QAF-12).** On the mounted editor, on each full-mode surface, a
+  code line, a quote line and an emoji element each render with the class names the Design constraints list for them, and the code
+  line's element has spellcheck turned off. Instrument: the mounted DOM. At `48eb60a` only the emoji element's classes are asserted by
+  any test (QA Phase 1 re-key on revision 2), so this criterion is new coverage, seen red under QA's NM-19 (a renamed quote class, or
+  a code line that loses its spellcheck setting).
+  - Human-observable form: AC-2.9's walk, where a code line and a quote line look as at `48eb60a`.
 
 **Stops for this milestone** (the retrospective's seeds, handoff `slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md`):
 - **Class-recurrence stop.** If a fix round is rejected on a member of the same defect class as the round before it (for example
