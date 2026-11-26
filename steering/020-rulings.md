@@ -319,3 +319,11 @@ redo, with fresh-load agreement after each"), to refute it in its own capped ABB
 `verification/020/steering/an7-stop-refutation.md`. The stop is released or put to him on its result.
 Context: analyst idle at about 350K (>325K), asked to `/checkpoint` 10:1xZ; critic at 355K and busy on pass 2 — its checkpoint
 follows that pass.
+
+## 2026-11-26T10:13Z — standing check: two out-of-memory kills (count 9 → 11)
+
+kern.log lines 1382-1383 and 1493-1494: 09:54:48Z and 09:56:39Z, `Killed process` 3171250 and 3191749 (MainThread, anon-rss about
+4.16 GB each), `CONSTRAINT_MEMCG` with the killing cgroup one capped scope, `run-r2a31c1123d63419287e27470743ceddc.scope` (gone by
+10:13Z; `systemctl --user status` cannot find it). Both predate this thread's refutation helper (started 10:1xZ) and the gates' rev-5
+reads (cued 10:10Z). The chain's one session working at 09:54Z, the analyst, ran its timings as `analyst-020-*` service units, not
+scopes (read 08:1xZ). Owner outside this chain, unidentified; no session of the chain told. Recorded here; nothing went to him.
