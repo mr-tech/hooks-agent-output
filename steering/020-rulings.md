@@ -327,3 +327,15 @@ kern.log lines 1382-1383 and 1493-1494: 09:54:48Z and 09:56:39Z, `Killed process
 10:13Z; `systemctl --user status` cannot find it). Both predate this thread's refutation helper (started 10:1xZ) and the gates' rev-5
 reads (cued 10:10Z). The chain's one session working at 09:54Z, the analyst, ran its timings as `analyst-020-*` service units, not
 scopes (read 08:1xZ). Owner outside this chain, unidentified; no session of the chain told. Recorded here; nothing went to him.
+
+## 2026-11-26T10:14Z — AF-10: the stop's refutation widened to the empty and plain fence members
+
+From `architect-hooks-020` 10:1xZ; read this turn: architecture findings `8a06b60c` (delta pass on revision 5, APPROVED_WITH_CHANGES,
+AF-9 and AF-10 MEDIUM). AF-10: revision 5's line write replaces every non-selection line whose code state changes, emoji or not, so
+fences over 4,097 empty lines and 2,048 `a` lines move from one `set_node` a line to two operations a line, untimed on the folded
+form; block 10:11Z's refutation covered the `a🙂` members only. The planner's closures: (a) replace a line only when its emoji set
+changes, or (b) cite an ABBA edit-and-redo reading on AN-7's empty and plain fills. AF-9 (the drag write's form) is the planner's.
+Disposition (this thread's): the stop's condition is any fence member past base plus a quarter, so the refutation must cover every
+member AN-7 timed. The running helper was told 10:14Z to add the empty and plain fills (edit, undo, redo, fresh-load) on the same
+form, edit and redo first. The architect's offered reading is not taken (silence answers its offer). If the planner takes closure (a),
+the changed form is re-timed before the stop is released.
