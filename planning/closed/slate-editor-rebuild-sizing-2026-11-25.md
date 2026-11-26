@@ -1,8 +1,8 @@
 ---
 UUID: 9e25f695
 Parent: slate-editor-design-2026-11-25
-Status: Active
-Status-Detail: "He chose 'Agent: rebuild after 019 (Recommended)' (effort rulings block 2026-11-25T15:36Z). The rebuild of the editor's Slate layer on Discord's model is its own effort after plan 019's release. It does not open on that release: at the release, steering tells him it is ready, and it opens on his word, with a scoping determination then (block 2026-11-25T15:38Z). There is no ID and no plan until then. This document carries that decision until it opens, and is closed by the rebuild plan that cites it. At entry the rebuild takes the four Slate-layer handoffs named in § What it does to 019, and plan 019's unfolded Planner batch as it stands (D-33, 019 revision 26): every row with an open clause, read row by row, not a count (critic F-65); and UAT-1 from 019's UAT (§ Carried from plan 019)."
+Status: Superseded
+Status-Detail: "Superseded by plan 020 (planning/020-slate-editor-rebuild.md), the rebuild plan that cites it, which carries the decision (its D-1 to D-3), the four Slate-layer handoffs, plan 019's Planner batch read row by row, F-63 to F-65 and UAT-1."
 Review-Trigger: "plan 019's release (the production deploy of website master carrying M7)"
 ---
 
@@ -18,6 +18,7 @@ Review-Trigger: "plan 019's release (the production deploy of website master car
 | 2026-11-25T15:53 | R-3 | planner-019 | Became the carrier of plan 019's unfolded Planner batch: 77 rows, as they stand, under D-33 (019 revision 26, record `d79f481`; effort rulings block "2026-11-25T15:46Z"). A rebuild plan reads them at entry, in `planning/019-slate-formatting-discord-engine.md` § Planner batch, beside the four handoffs. |
 | 2026-11-25T15:58 | R-4 | planner-019 | Took plan 019's critique cycle 18 findings F-63 to F-65, all LOW (`critiques/closed/019-slate-formatting-discord-engine-critique.md`, record `3cbae50e`), into § "Carried from plan 019". The "77" in R-3 undercounts (F-65). |
 | 2026-11-25T16:35 | R-5 | planner-019 | Took UAT-1 (LOW, pre_existing) from `uat/019-slate-formatting-discord-engine-uat.md` § Findings (record `d06fe6b5`) into § "Carried from plan 019", on steering's routing (effort rulings block "2026-11-25T16:33Z", record `4465cfbe`). Reconciled 2026-11-25T23:11: the first cell read 2026-11-25T16:40, later than the commit that introduced the row (2026-11-25T16:35Z); set to the commit minute. |
+| 2026-11-26T02:27 | R-6 | planner-hooks-new | Closed Superseded: plan 020 cites it and carries its content (§ Carried from the sizing and plan 019). |
 
 ## What was asked, and what binds it
 

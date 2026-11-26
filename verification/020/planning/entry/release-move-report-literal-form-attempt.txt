@@ -1,0 +1,7 @@
+Command as written in the brief: node ~/.claude/tools/release-move.js /usr/local/bin/hooks/website master 48eb60a --report
+Output (stdout+stderr) and exit code, captured at the time:
+error: unexpected argument master
+usage: release-move.js <repo-path> <ref> <sha> [--remote <name>] [--dry-run] [--push-only | --local-ff] [--qa-record <path> | --reason <text>]
+       release-move.js <repo-path> --report [--remote <name>]
+exit=2
+Corrected invocation, per the usage line: node ~/.claude/tools/release-move.js /usr/local/bin/hooks/website --report  -> see release-move-report.txt

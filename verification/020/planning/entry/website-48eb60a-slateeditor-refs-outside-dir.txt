@@ -1,0 +1,15 @@
+48eb60a:src/app/message/m/[id]/_components/__tests__/MessageNotFound.edit-and-send-pages.test.tsx:99:vi.mock('~/components/SlateEditor', () => ({ default: () => null }));
+48eb60a:src/app/message/m/[id]/edit/__tests__/page.sign-in-exit.test.tsx:53:vi.mock('~/components/SlateEditor', () => ({ default: () => null }));
+48eb60a:src/app/message/m/[id]/edit/page.tsx:108:    void import('~/components/SlateEditor');
+48eb60a:src/components/DiscordContentEditor/Desktop.tsx:6:import SlateEditor from '../dynamics/SlateEditor';
+48eb60a:src/components/DiscordContentEditor/Desktop.tsx:93:          <SlateEditor
+48eb60a:src/components/DiscordContentEditor/Mobile.tsx:7:import SlateEditor from '../dynamics/SlateEditor';
+48eb60a:src/components/DiscordContentEditor/Mobile.tsx:97:              <SlateEditor
+48eb60a:src/components/DiscordContentEditor/__tests__/DiscordContentEditor.desktop-typed-text-reaches-message.test.tsx:18:vi.mock('~/components/dynamics/SlateEditor', () => {
+48eb60a:src/components/DiscordContentEditor/__tests__/DiscordContentEditor.desktop-typed-text-reaches-message.test.tsx:19:  const SlateEditorStub = ({ initialValue, onChange }: SlateStubProps) => {
+48eb60a:src/components/DiscordContentEditor/__tests__/DiscordContentEditor.desktop-typed-text-reaches-message.test.tsx:24:  return { default: SlateEditorStub };
+48eb60a:src/components/DiscordContentEditor/__tests__/DiscordContentEditor.mobile-opens-after-engine-settles.test.tsx:14:vi.mock('~/components/dynamics/SlateEditor', () => ({
+48eb60a:src/components/dynamics/SlateEditor.tsx:3:export default dynamic(() => import('~/components/SlateEditor'), { ssr: true, loading: () => null });
+48eb60a:src/utils/markdown/__tests__/discordEmojiSpans.frozen-literals.test.ts:3:import frozen from '../../../components/SlateEditor/__tests__/helpers/data/emojiSpans.json';
+48eb60a:src/utils/markdown/__tests__/discordEmojiSpans.frozen-literals.test.ts:6:} from '../../../components/SlateEditor/__tests__/helpers/emojiInputs';
+exit=0

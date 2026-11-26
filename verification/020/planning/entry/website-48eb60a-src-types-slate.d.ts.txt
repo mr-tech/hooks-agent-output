@@ -1,0 +1,37 @@
+import type { BaseEditor, BaseRange } from 'slate';
+import type { HistoryEditor } from 'slate-history';
+import type { ReactEditor } from 'slate-react';
+
+declare module 'slate' {
+  interface CustomElement {
+    type: 'div' | 'codeBlock' | 'blockQuote';
+    children: Array<ElementType | CustomText>;
+    lang: string;
+    startCodeBlock: boolean;
+    empty: boolean;
+    quotePrefix?: string;
+    carried?: boolean;
+  }
+
+  export interface EmojiElement extends CustomElement {
+    type: 'emoji';
+    source: string;
+    src: string;
+    alt: string;
+    title: string;
+    custom: boolean;
+  }
+
+  type ElementType = CustomElement | EmojiElement;
+
+  type CustomText = { type: 'span', text: string, classNames?: string[], syntax?: boolean };
+  type CustomRange = BaseRange & { classNames: string[], syntax?: boolean };
+
+  interface CustomTypes {
+    Editor: BaseEditor & ReactEditor & HistoryEditor;
+    Element: ElementType;
+    Text: CustomText;
+    Range: CustomRange;
+  }
+}
+exit=0

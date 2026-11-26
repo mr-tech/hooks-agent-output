@@ -1,0 +1,66 @@
+== /usr/local/bin/hooks/agent-output/handoff/bug-evaluation-fixes-unclosed-assumptions-2026-11-08.md
+5:Owning-Stage: qa (it reads each item's closing instrument; the per-item owner each source document named is kept below)
+6:Review-Trigger: when the next website or preview-image-generator effort is scoped, or when a user report names one of the surfaces below (getFromUrl, the /generate endpoint, a stored message's preview image, the Upload Message / sign-out paths)
+== /usr/local/bin/hooks/agent-output/handoff/fix-desktop-draft-as-typed-residue-2026-11-21.md
+5:Owning-Stage: planner
+6:Review-Trigger: "when the draft store (src/utils/messageDrafts.ts) or its 1 MiB bound is next changed, or when a report of typing lag in the message editor on desktop, or of a jumping caret in the embed author name or footer in Firefox or Safari, reaches the owner or a stage"
+== /usr/local/bin/hooks/agent-output/handoff/fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23.md
+5:Owning-Stage: steering (steering-hooks-fixer routes; the read is a signed-in walk or the owner's phone)
+6:Review-Trigger: When the website message editor's emoji insert path (the picker's insert handler or SlateEditor setOnInsert) is next edited, or when a signed-in guild session walk of the editor is next run.
+== /usr/local/bin/hooks/agent-output/handoff/hydrated-recent-ids-not-canonicalised-2026-11-21.md
+5:Owning-Stage: the fixer or implementer of the next chain that edits `keepMessageNumbers` or `hydratedAuthCallback`
+6:Review-Trigger: when `keepMessageNumbers` (website `src/server/api/utils/shared.ts`) or `hydratedAuthCallback` (website `src/server/auth.ts`) is next edited
+== /usr/local/bin/hooks/agent-output/handoff/mutant-equivalence-by-argument-unverified-2026-11-19.md
+5:Owning-Stage: qa
+6:Review-Trigger: "when the next chain's diff touches website src/**/leaveWithoutAlert.ts, messageDrafts.ts, withLocalStorage.ts or StyledLink.tsx, or preview-image-generator src/generateImage.ts"
+== /usr/local/bin/hooks/agent-output/handoff/preview-fenced-code-block-test-hand-rolled-renderer-2026-11-24.md
+5:Owning-Stage: implementer
+6:Review-Trigger: when `website/src/utils/markdown/__tests__/preview.fenced-code-block-draw.test.ts` is next edited, or when a chain next changes the preview's fenced-code-block drawing after plan 019 closes
+== /usr/local/bin/hooks/agent-output/handoff/project-utils-consumers-outside-workspace-lose-prisma-kysely-2026-11-22.md
+5:Owning-Stage: owner
+6:Review-Trigger: "when /usr/local/bin/hooks-deprecated/cdn, or any other tree outside /usr/local/bin/hooks/website that names project-utils, is next re-pinned or re-installed against project-utils master"
+== /usr/local/bin/hooks/agent-output/handoff/pusher-message-update-channels-are-public-2026-11-19.md
+5:Owning-Stage: steering thread for the website access surfaces (to route it to a stage)
+6:Review-Trigger: when website src/server/api/routers/shared.ts or src/providers/MessageProvider/usePusher.ts is next edited, or when the next chain touching website access control opens
+== /usr/local/bin/hooks/agent-output/handoff/qa-014-bc7-closing-observation-and-test-inventory-2026-11-10.md
+5:Owning-Stage: analyst (item 2, the inventory's closing judgement); steering (item 3, record vocabulary)
+6:Review-Trigger: when `analysis/test-inventory-2026-08-26.md` is next edited, or when the next website test effort commissioning an analyst or a planner is scoped
+== /usr/local/bin/hooks/agent-output/handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md
+5:Owning-Stage: planner (the next website effort scoped after the owner's rulings below); the owner rules whether each item is planned
+6:Review-Trigger: "when the owner rules on plan 016's Exclusions X-1 or X-2; when src/utils/sendWebhook.ts's toast or the File component's editor or add-menu entry is next edited; when a user reports a send failing with only the generic toast; or when the existing-items queue of his prompt-2 ruling 
+== /usr/local/bin/hooks/agent-output/handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md
+5:Owning-Stage: implementer
+6:Review-Trigger: when `src/components/SlateEditor/utils/codeFence.ts` `afterLine`, `getInitialValue.ts` `buildLines` or `withNormalizeNode.ts` `resolveLine` is next edited after plan 019's release
+== /usr/local/bin/hooks/agent-output/handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md
+5:Owning-Stage: planner
+6:Review-Trigger: "when the editor rebuild effort opens: its scoping determination, before the planner writes the plan's acceptance criteria"
+== /usr/local/bin/hooks/agent-output/handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md
+5:Owning-Stage: planner
+6:Review-Trigger: "when the @discord/markdown-wasm pin is next changed, or the next chain touching the formatting region opens"
+== /usr/local/bin/hooks/agent-output/handoff/slate-formatting-rollback-stored-emoji-read-2026-11-25.md
+5:Owning-Stage: devops
+6:Review-Trigger: "a revert of website master past 48eb60a (plan 019's release) is decided"
+== /usr/local/bin/hooks/agent-output/handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md
+5:Owning-Stage: "steering thread for the Slate formatting effort (steering-hooks-fixer)"
+6:Review-Trigger: "the first user report about the editor or the preview after plan 019's release, or the editor rebuild's scoping, whichever comes first"
+== /usr/local/bin/hooks/agent-output/handoff/slate-smart-quote-repair-untested-2026-11-24.md
+5:Owning-Stage: implementer
+6:Review-Trigger: when `website/src/components/SlateEditor/withNormalizeNode.ts` `handleElement`'s smart-quote repair is next edited, or when a chain next opens that file's normaliser for change after plan 019 closes
+== /usr/local/bin/hooks/agent-output/handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md
+5:Owning-Stage: steering thread for the Slate formatting effort (steering-hooks-fixer), to route the fix (a fixer round or the effort's next plan)
+6:Review-Trigger: "the editor rebuild's scoping determination; or, earlier, when src/components/SlateEditor/index.tsx is next edited outside that rebuild"
+== /usr/local/bin/hooks/agent-output/handoff/statbot-api-key-env-schema-2026-11-21.md
+5:Owning-Stage: Implementation (fixer or implementer) whose scope next includes website src/env.mjs
+6:Review-Trigger: When website src/env.mjs next enters a chain's scope.
+== /usr/local/bin/hooks/agent-output/handoff/typed-back-edit-leaves-saved-message-draft-2026-11-21.md
+5:Owning-Stage: planner
+6:Review-Trigger: "when the next website editing or data-loss effort is scoped, when EmbedAuthor.tsx's setName or the MessageProvider draft effect is next edited, or when a user report of a leave-page prompt or a restored draft on a message they did not change reaches the owner or a stage"
+== /usr/local/bin/hooks/agent-output/handoff/website-018-standing-risks-save-toast-and-lint-stack-2026-11-20.md
+5:Owning-Stage: steering
+6:Review-Trigger: "for RK-3: a user report, or an observation by a stage, of the editor's 'Error. Failed to save message. Please try again.' toast on a message the user did not just paste, or the next edit to the editor's Save error handling; for RK-5: when a lint dependency (eslint, eslint-config-a
+== /usr/local/bin/hooks/agent-output/handoff/website-leftovers-outside-the-formatting-region-2026-11-25.md
+5:Owning-Stage: "steering thread for the website fixer queue (steering-hooks-fixer)"
+6:Review-Trigger: "when the website fixer queue next opens a chain, or preview-image-generator is next changed"
+== /usr/local/bin/hooks/agent-output/handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md
+5:Owning-Stage: Unassigned for items 4, 5 and 7. Implementation (fixer or implementer) once the owner routes each; steering carries the routing. Items 1 to 3 and 6 were routed on his word (steering/website-deps-review-rulings.md, block 2026-11-20T23:44Z). Item 4 is in project-utils.
+6:Review-Trigger: After chain 018's release, when website's src/pages/api/trpc/[trpc].ts, src/middleware.ts, src/app/_navigation/Redirects/Server.tsx or a dependency entry of package.json is next edited, when a tRPC procedure with a list in its input is added, when @trpc/server or zod next changes v
