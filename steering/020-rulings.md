@@ -410,3 +410,7 @@ AC-2.11 is recorded in the plan as a stated limit and carried to code review and
 round on it; a HIGH finding takes a revision as usual. Reason: each fold so far opened a new sub-HIGH item on the same limb (F-23 was
 the wrapper introduced by AF-9's fold), and the limb's behaviour is exercised by the mounted test members and B-13's walk at Phase 2.
 **Recipients:** `planner-hooks-020` (folds by it); `critic-hooks-020`, `architect-hooks-020`, `qa-hooks-020` (reading revision 7 now).
+Sent 13:3xZ to all four. The architect replied that its delta read of revision 7 was already committed as APPROVED with no finding (its
+claim; read at the gate check).
+Disclosed: at 13:3xZ `record-write-gate-hook` refused a `sed -i` on this thread's docket (a memory file) through a shell variable,
+reading `f=…` as a path under `agent-output/`. Re-issued with the Edit tool, which meets the gate.
