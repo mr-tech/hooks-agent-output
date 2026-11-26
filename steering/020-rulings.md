@@ -275,3 +275,12 @@ to retire under F-19 in revision 5. Whether AN-7's stop is released is this thre
 Disposition (this thread's): the stop stays held. Once the follow-up report lands, a `general-purpose-sonnet` helper briefed with the
 conclusion alone ("the existing form meets the ceiling on every fence cell, undo and redo included") tries to refute it with an
 executed probe; then this thread releases the stop or puts OQ-9 to him. Nothing is put to him now.
+
+## 2026-11-26T08:13Z — standing check: an out-of-memory kill (count 8 → 9)
+
+`grep -c 'invoked oom-killer' /var/log/kern.log`: 9 at 08:13Z (8 at 07:43Z). The new kill, kern.log line 1211 onward: 07:51:37Z,
+`Memory cgroup out of memory: Killed process 1476396 (MainThread)`, anon-rss 6,194,920 kB, constraint `CONSTRAINT_MEMCG` with the
+killing cgroup the run's own scope `run-r21940c5f788a4fc7b9393caac07b7593.scope` — a capped run stopped at its cap. Owner not
+identified (the user journal holds no files). Told `analyst-hooks-020`, the chain's one working session (in a background shell at
+07:43Z on the AN-9 follow-up), to stop and re-run capped if the run was its own and record the kill in its document. The kill is
+recorded here as a block; nothing went to him.
