@@ -473,3 +473,11 @@ into the pane through `tmux-agent` alone", and the third uses a test hook with a
 **Asked him (plain text, prompts off), 13:4xZ:** options *You: launch it yourself* (the `tlaunch` line with `--model opus`, then
 `/model` in its pane to confirm; if it reads Sonnet, say so) / *Agent: start it on the pinned Sonnet* (V-123 not run for this chain; the
 trial's comparison against 019 is lost). Implementation waits on his answer. Brief `steering/020-brief-implementer.md`.
+
+## 2026-11-26T16:36Z — V-123's launch re-put as a selection prompt (prompts back on)
+
+Prompts on, relayed by `steering-coordinator` 16:3xZ. Block 13:46Z's ask, unanswered (no reply of his in this session since 13:4xZ),
+re-put as a selection prompt. Premises read this turn: `tmux-agent` lines 232-235 build `launch ROLE NAME [--effort PIN] OPEN` and
+nothing else; `implementer.md` line 4 `model: sonnet`; no registry row named `implementer-hooks-020`; website on
+`chain/020-slate-editor-rebuild` at `48eb60a`. Unread, left out of the option text: whether `--model opus` beats the frontmatter pin
+(not run). Options as block 13:46Z. The answer is recorded in the next block, with the selection-ledger day-file citation.
