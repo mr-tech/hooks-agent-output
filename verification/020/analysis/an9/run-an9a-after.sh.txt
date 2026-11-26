@@ -1,0 +1,6 @@
+#!/bin/sh
+# AN-9 (a), after the paired timing: the form check with 48eb60a's selection beside it, then the phase profile and a CPU profile of the per-line rebuild form.
+cd /tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex || exit 2
+while systemctl --user is-active -q analyst-020-an9a; do sleep 5; done
+AN9_OUT=/usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-forms-base-selection.jsonl AN9_EMOJI_FORM=rebuild-line unshare -rn npx vitest run --project node src/components/SlateEditor/proto/an9a-forms.test.ts > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-forms-base-selection.vitest.log.txt 2>&1; echo "exit=$?" > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-forms-base-selection.exit
+AN9_OUT=/usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-rebuild-line.jsonl AN9_CPUPROFILE_OUT=/usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-rebuild-line.cpuprofile AN9_EMOJI_FORM=rebuild-line unshare -rn npx vitest run --project node --testTimeout=1800000 src/components/SlateEditor/proto/an9a.test.ts > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-rebuild-line.vitest.log.txt 2>&1; echo "exit=$?" > /usr/local/bin/hooks/agent-output/verification/020/analysis/an9/an9a-rebuild-line.exit

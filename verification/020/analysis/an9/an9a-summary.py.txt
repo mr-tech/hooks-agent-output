@@ -1,0 +1,15 @@
+# AN-9 (a) paired timings: each prototype form against base plus a quarter, per member (`python3 -I an9a-summary.py <an9 dir>`).
+import json,sys,os
+D=sys.argv[1]
+R=lambda f:{(r['n'],r['member']):r for r in (json.loads(l) for l in open(os.path.join(D,f)) if l.strip())}
+pairs=[('run 1','an9a-time-base-transforms.jsonl',['an9a-time-proto-history-transforms.jsonl','an9a-time-proto-history-rebuild.jsonl','an9a-time-proto-history-rebuild-line.jsonl']),
+       ('run 2','an9a-time2-base-transforms.jsonl',['an9a-time2-proto-history-rebuild-clean.jsonl'])]
+for name,bf,pfs in pairs:
+    B=R(bf); print('##',name,'base',bf)
+    for pf in pfs:
+        P=R(pf); print('#',pf)
+        for k,b in B.items():
+            p=P[k]; ceil=1.25*b['medianOfRounds']
+            print(f"{k[0]:5} {k[1][:48]:48} base {b['medianOfRounds']:8.3f} form {p['medianOfRounds']:9.3f} ratio {p['medianOfRounds']/b['medianOfRounds']:5.2f} {'within' if p['medianOfRounds']<=ceil else 'MISS'} restored {p['restored']}")
+loads=[float(x['load'].split()[0]) for f in os.listdir(D) if f.startswith('an9a-time') and f.endswith('.jsonl') for l in open(os.path.join(D,f)) if l.strip() for x in json.loads(l)['rounds']]
+print('one-minute load range',min(loads),max(loads))

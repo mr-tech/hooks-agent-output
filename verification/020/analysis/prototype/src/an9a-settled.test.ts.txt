@@ -1,0 +1,33 @@
+/* eslint-disable */
+// AN-9 (a): after each fence member over a🙂 lines (and its undo and redo), a forced Editor.normalize applies no operation,
+// so the lines the rebuild-clean form leaves unnormalised are already normal.
+import { appendFileSync } from 'fs';
+import { Editor } from 'slate';
+import { it, vi } from 'vitest';
+
+import { caret, flush, protoEditor } from './harness';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN9_OUT ?? '/dev/null';
+const L = (n: number, own: Record<number, string>) => Array.from({ length: n }, (_, i) => own[i] ?? 'a🙂').join('\n');
+const forced = (e: any) => { let ops = 0; const { apply } = e; e.apply = (op: any) => { ops += 1; apply(op); }; Editor.normalize(e, { force: true }); e.apply = apply; return ops; };
+
+it('AN-9 (a) settled after the rebuild', async () => {
+  await startEngine();
+  const n = 200; const mid = 100;
+  const members: Array<[string, string, (e: any) => void, (e: any) => void]> = [
+    ['third backtick at the end of line 2', L(n, { 2: '``' }), (e) => caret(e, 2, 'end'), (e) => e.insertText('`')],
+    ['Backspace at the end of ``` on line 2', L(n, { 2: '```' }), (e) => caret(e, 2, 'end'), (e) => e.deleteBackward('character')],
+    ['third backtick closing a fence mid-text', L(n, { 2: '```', [mid]: '``' }), (e) => caret(e, mid, 'end'), (e) => e.insertText('`')],
+    ['Backspace at the end of the closing ``` mid-text', L(n, { 2: '```', [mid]: '```' }), (e) => caret(e, mid, 'end'), (e) => e.deleteBackward('character')],
+    ['🙂🙂 typed at the end of line 5 (control)', L(n, {}), (e) => caret(e, 5, 'end'), (e) => e.insertText('🙂🙂')],
+  ];
+  for (const [name, text, place, press] of members) {
+    const e = await protoEditor(text, 'proto-history');
+    place(e); await flush(); press(e); await flush();
+    const afterEdit = forced(e); e.undo(); await flush(); const afterUndo = forced(e); e.redo(); await flush(); const afterRedo = forced(e);
+    appendFileSync(OUT, `${JSON.stringify({ an: 'AN-9a forced normalize ops', form: process.env.AN9_EMOJI_FORM ?? 'transforms', n, member: name, afterEdit, afterUndo, afterRedo })}\n`);
+  }
+}, 600_000);

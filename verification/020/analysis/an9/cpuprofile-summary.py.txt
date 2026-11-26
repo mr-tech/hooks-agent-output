@@ -1,0 +1,21 @@
+# Self and inclusive time by function from a V8 .cpuprofile (`python3 -I cpuprofile-summary.py <file>`).
+import json,sys,collections
+p=json.load(open(sys.argv[1])); nodes={n['id']:n for n in p['nodes']}
+dt=collections.Counter()
+for sid,d in zip(p['samples'],p['timeDeltas']): dt[sid]+=d
+parent={}
+for n in p['nodes']:
+    for c in n.get('children',[]): parent[c]=n['id']
+key=lambda n:f"{n['callFrame']['functionName'] or '(anon)'} {n['callFrame']['url'].split('/node_modules/')[-1].split('/src/')[-1]}:{n['callFrame']['lineNumber']+1}"
+self_=collections.Counter(); incl=collections.Counter()
+for sid,t in dt.items():
+    self_[key(nodes[sid])]+=t
+    seen=set(); x=sid
+    while x is not None:
+        k=key(nodes[x])
+        if k not in seen: incl[k]+=t; seen.add(k)
+        x=parent.get(x)
+tot=sum(dt.values())
+print('total ms',round(tot/1000,1))
+print('-- self top 20'); [print(round(t/1000,1),round(100*t/tot,1),'%',k) for k,t in self_.most_common(20)]
+print('-- inclusive top 45'); [print(round(t/1000,1),round(100*t/tot,1),'%',k) for k,t in incl.most_common(45)]

@@ -4,12 +4,13 @@ Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
 Status: Active
-Status-Detail: "M1 of plan 020 (revision 3). AN-1 to AN-8 determined. AN-7's stop fires (AC-2.11 ceiling on the four fence members over a🙂 lines, 3.4× to 6.4× base; six sub-5 ms keystroke cells past base plus a quarter) and goes to steering-020 before implementation approval. AN-3: the engine reading as a separate parse misses AC-2.10's 16 ms at the top sizes; fence count recommended. Handed to planner-hooks-020."
+Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member cost is the prototype's form; 48eb60a's whole-line rebuild form, with no dirty paths, meets base plus a quarter on 8 of 8 cells. AN-9 (b) and (c) held by planner-hooks-020 after critique F-19 (no production mount renders the editor while the engine is pending). Handed to planner-hooks-020."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
 
 ## Changelog
+| 2026-11-26T07:17 | analyst-hooks-020 | AN-9 (a) answered on plan revision 4's commission (`b544dabc`); (b) and (c) held by the planner after F-19 and recorded as held. AN-1 point 5's "released defect" and the Analysis Recommendations line corrected with reconcile notes (core-editor reading, unreachable in production). The "profile the fence members" recommendation is discharged by AN-9 (a). |
 
 | Date | Author | Change |
 |---|---|---|
@@ -112,8 +113,15 @@ Captures: `verification/020/analysis/prototype/an1.jsonl` (the final run), `an1.
    | snapshot, the passes run over a restored value | as above | text back to before the typing, **emoji elements made**, fresh-load lines | typed text, fresh-load lines |
    | 48eb60a (no settle) | 0 elements, 5 lines differ from a fresh load | text before the typing, elements made by normalisation | **`a🙂b🙂` becomes `ab🙂🙂`**: redo replays the insert at an offset the undo's normalisation moved |
 
-   The last row is a second **released defect [run]** (core editor, one run): type an emoji while the engine loads, let it load,
-   undo, redo, and the text is corrupted. The third row shows why the Undo constraint's "passes after an undo or redo apply
+   The last row is a defect of 48eb60a's core editor **[run]** (core editor, one run): type an emoji while the engine loads, let it
+   load, undo, redo, and the text is corrupted. **It is not reachable in production:** no production mount renders the editor
+   while the engine is pending (website `48eb60a` `src/components/DiscordContentEditor/Desktop.tsx` and `Mobile.tsx` render null on
+   `engine === 'pending'`, and they are the only non-test importers of `components/dynamics/SlateEditor`; `src/utils/markdown/engine.ts`
+   `startEngine` settles once, and nothing resets it, read with `git grep` at `48eb60a`). *Reconcile note, 2026-11-26T06:4xZ:* this
+   line said "a second **released defect**" until this revision. That was written from a run on the core editor, which has no
+   mount gate, before critique F-19 (`critiques/020-slate-editor-rebuild-critique.md`, record `1d6c5802`) pointed to the gate. The
+   planner checked the gate, and so did this session. The run stays as a core-editor reading; whether any of it bears on the
+   engine's `rejected` state is revision 5's to say. The third row shows why the Undo constraint's "passes after an undo or redo apply
    nothing" is load-bearing: without it, history is silently rewritten.
 6. **Discord's form [read, from the research only].** Snapshot history, code state kept out of undo, quote and inline objects
    folded into the edit's entry (research P1-3, P1-8). Discord's settle rule is **not read**: whether Discord's native formatter
@@ -455,6 +463,92 @@ and `served-code-hits.txt`.
    equals loaded, so the typographic texts can stay in AC-2.1 and AC-2.3's typed limb (QAF-10's condition does not fire), and M3's
    rollback exception (re-saved straightened quotes) does not arise.
 
+### AN-9 — The premises OQ-8 and OQ-9 turn on (commissioned at plan revision 4)
+
+Commission: plan 020 revision 4 § M1 AN-9 (agent-output `b544dabc`), by `planner-hooks-020`. **(b) and (c) are held** at the
+planner's request (06:2xZ). Critique F-19 (`critiques/020-slate-editor-rebuild-critique.md`, record `1d6c5802`) found that no
+production mount renders the editor while the engine is pending. The planner checked it, and this session re-read it at website
+`48eb60a` with `git grep`: `src/components/DiscordContentEditor/Desktop.tsx` and `Mobile.tsx` render null on
+`engine === 'pending'`, they are the only non-test importers of `components/dynamics/SlateEditor`, and `src/utils/markdown/engine.ts`
+`startEngine` memoises one `initWasm()` promise whose handlers are the only callers of `settle`. (b) never ran. The (c) read was
+stopped before it wrote anything, and its downloads were deleted. Revision 5 withdraws or re-aims both.
+
+**(a) Where the time goes in the four fence members over `a🙂` lines.** Captures: `verification/020/analysis/an9/`. Harness
+`prototype/src/an9a.test.ts.txt` (shape, phases, CPU profile), `an9a-forms.test.ts.txt` (fresh-load, undo, redo, selection against
+48eb60a), `an9a-settled.test.ts.txt`, and `passes.ts.txt`. Every addition is env-gated (`AN9_PROFILE`, `AN9_EMOJI_FORM`), and with
+those unset the prototype is the one AN-7 timed. Runners: `an9/run-an9a.sh.txt`, `run-an9a-after.sh.txt`, `run-an9a-clean.sh.txt`.
+Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
+
+1. **[run] 48eb60a pays the same conversion.** `an9a.jsonl` rows "AN-9a shape", 8 lines. On all four members both 48eb60a and the
+   prototype strip the emoji elements from every line a fence takes in and restore them on every line it gives back. Before and
+   after, the per-line element counts are the same in both editors. So the extra cost is not "keeping emoji as elements".
+2. **[run] The prototype's cost is in Slate's range-target `Transforms.insertNodes` and per-line normalisation.**
+   - Phases, `an9a.jsonl` rows "AN-9a phases", median of 11 presses. At 1,000 lines the emoji pass is 143–238 ms of a
+     170–260 ms keystroke on the line-2 members, and the code pass 21–27 ms. The emoji pass rewrites 997 lines with 4 operations
+     each (3,988 in all, as in the research's proof of concept). The parse itself (`emojiLayout`) is under 2 ms.
+   - CPU profile: `an9a.cpuprofile` (5 presses and their untimed undos), summarised by `an9/cpuprofile-subtree.py.txt` into
+     `an9a.cpuprofile-runPasses.txt`. Inside the passes, `insertNodes` with a range location takes 86.8%, normalisation inside it
+     28%, and the range delete it makes 31%.
+   - **[run] Undo of these members is costly too.** Undo is untimed by AN-7. In the same profile the five undos take 3.1 s
+     (`updateDirtyPaths` 57% of the whole profile), about 600 ms per undo at 1,000 lines. This is a profile share, not a timing.
+3. **[read] 48eb60a's form.** `website@48eb60a src/components/SlateEditor/utils/withNormalizeNode.ts`:
+   - `rebuildLines` replaces each changed line with two raw operations, `remove_node` and `insert_node` of the line built from its
+     text, inside one `Editor.withoutNormalizing`.
+   - While it does, `editor.getDirtyPaths` returns `[]` (`rebuilding.has(editor) ? [] : getDirtyPaths(op)`), so the rebuilt lines
+     are never marked dirty, never normalised, and the dirty set does not grow with the rebuild.
+   - The edited line itself (`ownLines`) is left to range transforms (`resolveLine`).
+4. **[run] Four forms of the emoji pass, timed against 48eb60a.** AN-7's method: median of 25, 5 rounds, the untimed undo between
+   samples, `emojiMode` `changed`. Each table cell is the form's median over 48eb60a's; within means at most 1.25.
+
+   | Form (`AN9_EMOJI_FORM`) | 200 lines (4 members) | 1,000 lines (4 members) | Base plus a quarter |
+   |---|---|---|---|
+   | `transforms` (AN-7's prototype) | 3.56×–6.04× | 4.33×–6.41× | miss on 8 of 8 |
+   | `rebuild`: whole line, one `withoutNormalizing` over the pass | 2.49×–8.07× | 7.74×–37.12× | miss on 8 of 8 |
+   | `rebuild-line`: whole line, normalised per line | 1.44×–1.90× | 2.53×–3.23× | miss on 8 of 8 |
+   | **`rebuild-clean`**: whole line, the pass in one `withoutNormalizing`, the two operations marking no dirty path (48eb60a's form) | **0.63×–1.15×** | **0.97×–1.23×** | **within on 8 of 8** |
+
+   **`rebuild-clean` at 1,000 lines** (`an9/an9a-time2-*.jsonl`, paired run 07:02Z to 07:15Z):
+
+   | Member | Form (ms) | 48eb60a (ms) | Ratio |
+   |---|---|---|---|
+   | third backtick at the end of line 2 | 40.33 | 32.82 | 1.23 |
+   | Backspace at the end of ``` on line 2 | 41.18 | 41.11 | 1.00 |
+   | third backtick closing a fence mid-text | 23.08 | 23.77 | 0.97 |
+   | Backspace at the end of the closing ``` mid-text | 21.49 | 20.09 | 1.07 |
+
+   At 200 lines, 6.40, 5.49, 2.93 and 3.29 ms against 5.58, 7.07, 4.61 and 3.49 ms.
+   - Every figure is read from `an9/an9a-summary.txt`, produced by `python3 -I an9/an9a-summary.py.txt an9/` over the
+     `an9a-time*.jsonl` files. The first three forms pair with run 1's base and `rebuild-clean` with run 2's.
+   - 48eb60a's medians in run 2 are 0.93× to 1.10× of run 1's, and the two runs are 0.95× to 1.06× of AN-7's on the same eight
+     cells. That is the independent re-reading of the base figures.
+   - One-minute load 1.9 to 6.2. The tightest cell, 1.23, sits 0.02 under the ceiling, so it can flip with load.
+5. **[run] Correctness of `rebuild-clean`.** `an9a-forms-rebuild-clean.jsonl`, at 8 and 200 lines, on the four members and a control
+   (`b🙂` typed at the end of line 5; the settled check's control types `🙂🙂`):
+   - After the edit, the undo and the redo, no line differs from a fresh load, undo and redo restore the text, and the passes apply
+     0 operations after an undo or a redo.
+   - A forced `Editor.normalize` after each of the three applies 0 operations (`an9a-settled.jsonl`, 200 lines, five members), so
+     the lines left unnormalised are already normal.
+   - The selection equals 48eb60a's on 28 of 30 points. **The two exceptions are the control's redo**, at 8 and at 200 lines: the caret lands at the start of
+     line 6 (`[6,0]` offset 0), where 48eb60a's is in line 5 (`[5,2]` offset 1). The redo replays the whole-line replacement of the
+     caret's own line. 48eb60a leaves its own edited line to range transforms (point 3). The `transforms` form matched 48eb60a
+     there. `rebuild-line` shows the same exception (`an9a-forms-base-selection.jsonl`).
+   - **[inference]** Keeping range transforms for the line that holds the selection, as 48eb60a does, would remove the exception
+     at no cost to the four fence members, whose own line has no emoji. Not run.
+6. **Determination for OQ-9.** The 3.4× to 6.4× AN-7 read is a cost of the prototype's form of the emoji pass, not of the design.
+   A form that keeps emoji as elements, per line, under `slate-history` with the passes on the hook meets 48eb60a plus a quarter
+   on all eight cells. That form is 48eb60a's own `rebuildLines` form, transplanted into the pass (**[run]**, points 4 and 5). Its
+   margin at 1,000 lines on the line-2 third backtick is 0.02.
+   - What the form asks of M2's Design constraints (analysis-scoped; the wording is the planner's):
+     - The emoji pass writes a line whose emoji set changed as one replacement of the line, `remove_node` then `insert_node` of the
+       line built from its text and code state, inside one `Editor.withoutNormalizing` over the pass. Those operations mark no
+       dirty path (an `editor.getDirtyPaths` that returns `[]` while they apply), so the built line must already be normal.
+     - The line holding the selection is excepted (point 5).
+   - Under the Undo constraint this holds as measured: the replacement is saved into the edit's batch, undo and redo restore it,
+     and the passes apply nothing after either.
+   - The work-per-line floor of AC-2.11 (at least N − 3 operations for a line-2 fence keystroke) is met: 3 operations a line,
+     2,991 at 1,000. That count is `rebuild-line`'s (`an9a-rebuild-line.jsonl`). `rebuild-clean` applies the same operations in
+     a different batching, but its count was not read separately.
+
 ### Process facts of this run
 
 - AN-7's base form was ended by its own `timeout 5400` at 05:16Z (`exit=143`) with six rows unwritten. They were run as
@@ -479,9 +573,9 @@ and `served-code-hits.txt`.
 
 ## Resumption State
 
-Written 2026-11-26T06:09Z. Done: AN-1 to AN-8. Nothing running: units `analyst-020-an7b`, `-an7c` and `-an7d` have ended (`.exit` files under
-`verification/020/analysis/an7/`). The export at session 99eee77b's scratchpad (`ex/`) may go; the record holds every harness as
-`.txt`. Next: none in this stage unless the planner commissions gap 2 or the profile in Analysis Recommendations.
+Written 2026-11-26T07:17Z. Done: AN-1 to AN-8, and AN-9 (a). Held: AN-9 (b) and (c), until plan revision 5 withdraws or re-aims them. Nothing is
+running (units `analyst-020-an9a`, `-an9b` and `-an9c` have ended). The export at session 99eee77b's scratchpad (`ex/`) is kept
+while (b) and (c) may return: it holds the prototype with every env-gated form, and `.txt` copies are in `prototype/src/`.
 
 ## Open Questions and Remaining Gaps
 
@@ -492,17 +586,17 @@ Later stage documents are authoritative on these items' state.
 | 1 | ~~AN-7's base and prototype figures~~ Closed: § AN-7 (six supplementary base rows at 3 samples a round) | — | — | — |
 | 2 | ~~Whether the engine reading of code state meets AC-2.10's time limb at the top sizes~~ Closed as a separate per-keystroke parse: it does not (AN-7 point 5). Open only for a parse shared with the colouring | Not timed | A mounted editor whose colouring and code pass read one parse, at the top sizes | analyst, if the planner keeps the engine pair open |
 | 3 | ~~Whether the iPhone keyboard puts a curly quote into Discord's box~~ Closed: read from Apple's documentation and WebKit source (AN-8 point 3), ruled read under D-7 (rulings 03:55Z). A UIKit-internals residual remains, unrun on a device | — | An iPhone or iPad typing `it's` into Discord's box, if ever wanted | — |
-| 4 | Discord's settle rule when its native formatter becomes ready | Not part of any read made | The served client's native-markdown init path, read as the research read the rest | analyst, if the planner asks |
+| 4 | Discord's settle rule when its native formatter becomes ready | Commissioned as AN-9 (c), then held: no production mount renders the editor while the engine is pending (F-19; AN-9) | Revision 5's re-aim, if any | planner (revision 5) |
 | 5 | Why the native run's code-line labels differ from the frozen box on 9 texts | Outside AC-3.2's domain | Per-character diff of those 9 | analyst, if AN-3/AN-4's pair is taken |
 | 6 | ffab0db5 case 2's actual leftover | Outside the editor (point 5 of AN-6) | A local-build reproduction reading the draft's JSON against the saved data | X-7's carrier |
 | 7 | Discord's box on the native formatter path (G-1) | The test account is on the older path | His optional step in M1 | him (optional) |
+| 8 | Whether `rebuild-clean` with the selection's line left to range transforms matches 48eb60a's caret on the control's redo, at no cost to the fence members | Not run (AN-9 point 5's inference) | The form check and the paired timing with that exception in the pass | analyst, if the planner asks |
 
 ## Analysis Recommendations
 
 - If the planner keeps AN-3's engine pair open, time one parse shared by the colouring and the code pass on a mounted editor at
   the top sizes (gap 2).
-- Profile the prototype's fence members over `a🙂` lines to confirm or refute AN-7 point 4's inference that the emoji pass's
-  re-reading of the lines whose code state changed is the cost.
-- The two released defects found here (merge-undo marker loss; redo after the engine-ready window) each have a run in this
-  record that a test can be built from (`merge-undo.test.ts.txt`, `an1-engine.test.ts.txt`). Whether they qualify as escaped
-  under Axiom B is QA's to state.
+- The released defect found here (merge-undo marker loss, AN-1 point 3) has a run in this record that a test can be built from
+  (`merge-undo.test.ts.txt`). Whether it qualifies as escaped under Axiom B is QA's to state. *Reconcile note,
+  2026-11-26T06:4xZ:* this line named two released defects until this revision. The second, redo after the engine-ready window
+  (`an1-engine.test.ts.txt`), is a core-editor reading that production does not reach (AN-1 point 5).

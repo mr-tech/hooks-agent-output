@@ -118,6 +118,11 @@ const pointAtSource = (editor: Any, index: number, flat: number): Any => {
   return Editor.end(editor, [index]);
 };
 
+// AN-9 (a): env-gated profile counters (AN9_PROFILE=1); unset, nothing below is read or written.
+export const PROF: Any = { on: process.env.AN9_PROFILE === '1', codeQuote: 0, carried: 0, emoji: 0, layout: 0, visited: 0, rewritten: 0, revertMs: 0, insertMs: 0, selectMs: 0, ops: {} };
+export const resetProf = () => { Object.assign(PROF, { codeQuote: 0, carried: 0, emoji: 0, layout: 0, visited: 0, rewritten: 0, revertMs: 0, insertMs: 0, selectMs: 0, ops: {} }); };
+const now = () => performance.now();
+const EMOJI_FORM = process.env.AN9_EMOJI_FORM ?? 'transforms';
 export let parseCalls = 0;
 export const resetParseCalls = () => { parseCalls = 0; };
 
@@ -130,7 +135,9 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
   let spans: Span[] = [];
   if (!line.code) {
     parseCalls += 1;
+    const tl = PROF.on ? now() : 0;
     const layout = emojiLayout(surface, text, false);
+    if (PROF.on) PROF.layout += now() - tl;
     if (!layout) return; // engine not ready: no element made or removed, text kept
     spans = layout.emojis.map((e: Any) => ({ start: e.start, end: e.end, source: e.source }));
   }
@@ -144,11 +151,45 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
   });
   const same = have.length === spans.length && have.every((h, i) => h.start === spans[i].start && h.end === spans[i].end);
   if (same) return;
+  if (PROF.on) PROF.rewritten += 1;
+  let tp = PROF.on ? now() : 0;
 
   const sel = editor.selection;
   const anchor = sel && sel.anchor.path[0] === index ? sourceOffsetOf(line, sel.anchor) : undefined;
   const focus = sel && sel.focus.path[0] === index ? sourceOffsetOf(line, sel.focus) : undefined;
   const want = (s: Span) => spans.some((x) => x.start === s.start && x.end === s.end);
+
+  // AN-9 (a): AN9_EMOJI_FORM=rebuild[-line] replaces the line whole with two raw operations, 48eb60a's rebuildLines form
+  // (remove_node + insert_node of the line built from its text). Unset, the range-transform form below runs as before.
+  if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-line' || EMOJI_FORM === 'rebuild-clean') {
+    const children: Any[] = [];
+    let at = 0;
+    for (const sp of spans) {
+      children.push({ text: text.slice(at, sp.start) });
+      const element = emojiElementOf({ ...sp, src: '', alt: sp.source, title: '', custom: false } as Any) as Any;
+      element.type = 'emoji';
+      children.push(element);
+      at = sp.end;
+    }
+    children.push({ text: text.slice(at) });
+    const rebuild = () => {
+      editor.apply({ type: 'remove_node', path: [index], node: editor.children[index] });
+      editor.apply({ type: 'insert_node', path: [index], node: { ...line, children } });
+    };
+    // rebuild-clean: 48eb60a's getDirtyPaths override (withNormalizeNode.ts): the rebuilt line is built normal, so its two
+    // operations mark no path dirty, and nothing normalises it.
+    if (EMOJI_FORM === 'rebuild-clean') { editor.rebuildingLine = true; try { rebuild(); } finally { editor.rebuildingLine = false; } }
+    else if (EMOJI_FORM === 'rebuild-line') Editor.withoutNormalizing(editor, rebuild); else rebuild();
+    if (PROF.on) PROF.revertMs += now() - tp;
+    if (sel && (anchor !== undefined || focus !== undefined)) {
+      const moved = (flat: number) => { const hit = spans.find((x) => flat > x.start && flat <= x.end); return hit ? hit.end : flat; };
+      const next = { ...(editor.selection ?? sel) } as Any;
+      if (anchor !== undefined) next.anchor = pointAtSource(editor, index, moved(anchor));
+      if (focus !== undefined) next.focus = pointAtSource(editor, index, moved(focus));
+      Transforms.select(editor, next);
+    }
+    return;
+  }
 
   Editor.withoutNormalizing(editor, () => {
     // revert elements not wanted, last to first
@@ -163,6 +204,7 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
       Transforms.insertText(editor, child.source, { at: { path: [index, k - 1], offset: prev.text.length } });
     }
   });
+  if (PROF.on) { PROF.revertMs += now() - tp; tp = now(); }
   // insert wanted spans not present, last to first, one per normalised state
   for (let s = spans.length - 1; s >= 0; s -= 1) {
     const span = spans[s];
@@ -186,6 +228,7 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
     }
     if (!placed) throw new Error(`proto: span ${span.start}-${span.end} not placeable on line ${index}`);
   }
+  if (PROF.on) { PROF.insertMs += now() - tp; tp = now(); }
   // caret rule: a point inside or at the end of a made element goes after it
   if (sel && (anchor !== undefined || focus !== undefined)) {
     const moved = (flat: number) => {
@@ -197,12 +240,18 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
     if (focus !== undefined) next.focus = pointAtSource(editor, index, moved(focus));
     Transforms.select(editor, next);
   }
+  if (PROF.on) PROF.selectMs += now() - tp;
 }
 
 function emojiPass(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>): void {
+  if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-clean') { Editor.withoutNormalizing(editor, () => emojiPassLines(editor, surface, mode, changed)); return; }
+  emojiPassLines(editor, surface, mode, changed);
+}
+function emojiPassLines(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>): void {
   for (let index = 0; index < editor.children.length; index += 1) {
     const line = editor.children[index];
     if (mode === 'changed' && !changed.has(line)) continue;
+    if (PROF.on) PROF.visited += 1;
     emojiLine(editor, surface, index);
   }
 }
@@ -219,9 +268,13 @@ export function runPasses(editor: Any, options: ProtoOptions, all = false): void
   const state = PASS_STATE.get(editor)!;
   state.running = true;
   try {
+    let t = PROF.on ? now() : 0;
     Editor.withoutNormalizing(editor, () => { codePass(editor); quotePass(editor); });
+    if (PROF.on) { PROF.codeQuote += now() - t; t = now(); }
     Editor.withoutNormalizing(editor, () => carriedPass(editor, all ? new Set(editor.children) : changedLines(editor)));
+    if (PROF.on) { PROF.carried += now() - t; t = now(); }
     emojiPass(editor, options.surface, all ? 'all' : options.emojiMode ?? 'changed', all ? new Set(editor.children) : changedLines(editor));
+    if (PROF.on) PROF.emoji += now() - t;
   } finally {
     state.running = false;
     state.known = new Set(editor.children);
@@ -229,7 +282,8 @@ export function runPasses(editor: Any, options: ProtoOptions, all = false): void
 }
 
 export const withPasses = (editor: Any, options: ProtoOptions): Any => {
-  const { onChange, undo, redo, isInline, isVoid } = editor;
+  const { onChange, undo, redo, isInline, isVoid, getDirtyPaths } = editor;
+  editor.getDirtyPaths = (op: Any) => (editor.rebuildingLine ? [] : getDirtyPaths(op));
   PASS_STATE.set(editor, { known: new Set(editor.children), running: false, history: false });
   editor.isInline = (el: Any) => (isEmojiElement(el) ? true : isInline(el));
   editor.isVoid = (el: Any) => (isEmojiElement(el) ? true : isVoid(el));
@@ -250,7 +304,7 @@ export const withPasses = (editor: Any, options: ProtoOptions): Any => {
   const { apply } = editor;
   editor.passOps = 0;
   editor.apply = (op: Any) => {
-    if (PASS_STATE.get(editor)?.running) editor.passOps += 1;
+    if (PASS_STATE.get(editor)?.running) { editor.passOps += 1; if (PROF.on) PROF.ops[op.type] = (PROF.ops[op.type] ?? 0) + 1; }
     if (op.type === 'split_node' && op.path.length === 1 && editor.inputSplit && (process.env.PROTO_SPLIT_STRIP ?? 'input') === 'input') {
       apply({ ...op, properties: { ...op.properties, type: 'line', quotePrefix: undefined, carried: undefined } });
     } else if (op.type === 'split_node' && op.path.length === 1 && process.env.PROTO_SPLIT_STRIP === 'apply') {

@@ -1,0 +1,76 @@
+/* eslint-disable */
+// AN-9 (a): where the time goes in the four fence members over a🙂 lines (prototype, proto-history, emoji pass on changed lines).
+import { appendFileSync, writeFileSync } from 'fs';
+import { Session } from 'node:inspector/promises';
+import { it, vi } from 'vitest';
+
+import isEmojiElement from '../utils/common';
+import { caret, flush, protoEditor } from './harness';
+import { PROF, resetProf } from './passes';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN9_OUT ?? '/dev/null';
+const PROFILE_OUT = process.env.AN9_CPUPROFILE_OUT;
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+const SAMPLES = Number(process.env.AN9_SAMPLES ?? 11);
+
+const L = (n: number, own: Record<number, string>) => Array.from({ length: n }, (_, i) => own[i] ?? 'a🙂').join('\n');
+const members = (n: number): Array<[string, string, (e: any) => void, (e: any) => void]> => {
+  const mid = Math.floor(n / 2);
+  return [
+    ['third backtick at the end of line 2', L(n, { 2: '``' }), (e) => caret(e, 2, 'end'), (e) => e.insertText('`')],
+    ['Backspace at the end of ``` on line 2', L(n, { 2: '```' }), (e) => caret(e, 2, 'end'), (e) => e.deleteBackward('character')],
+    ['third backtick closing a fence mid-text', L(n, { 2: '```', [mid]: '``' }), (e) => caret(e, mid, 'end'), (e) => e.insertText('`')],
+    ['Backspace at the end of the closing ``` mid-text', L(n, { 2: '```', [mid]: '```' }), (e) => caret(e, mid, 'end'), (e) => e.deleteBackward('character')],
+  ];
+};
+const shape = (e: any) => e.children.map((l: any) => `${l.code ? 'C' : '-'}${l.children.filter(isEmojiElement).length}`).join(' ');
+
+it('AN-9 (a) profile', async () => {
+  await startEngine();
+  // 1. shape: what each form leaves on the lines a fence takes in (code state, emoji elements per line), at 8 lines
+  for (const form of ['base', 'proto-history'] as const) {
+    for (const [name, text, place, press] of members(8)) {
+      const e = await protoEditor(text, form);
+      const before = shape(e);
+      place(e); await flush(); press(e); await flush();
+      record({ an: 'AN-9a shape', form, member: name, before, after: shape(e) });
+    }
+  }
+  // 2. phase breakdown on the prototype, median of SAMPLES (each sample undone, untimed)
+  PROF.on = true;
+  for (const n of [200, 1000]) {
+    for (const [name, text, place, press] of members(n)) {
+      const e = await protoEditor(text, 'proto-history');
+      const rows: any[] = [];
+      for (let k = 0; k < SAMPLES; k += 1) {
+        place(e); await flush();
+        resetProf(); e.passOps = 0;
+        const t = performance.now(); press(e); await flush(); const total = performance.now() - t;
+        rows.push({ total, passOps: e.passOps, ...JSON.parse(JSON.stringify(PROF)) });
+        PROF.on = false; e.undo(); await flush(); PROF.on = true;
+      }
+      const med = (k: string) => +median(rows.map((r) => r[k])).toFixed(3);
+      const r0 = rows[0];
+      record({ an: 'AN-9a phases', n, member: name, samples: SAMPLES, totalMs: med('total'), codeQuoteMs: med('codeQuote'), carriedMs: med('carried'), emojiMs: med('emoji'),
+        layoutMs: med('layout'), revertMs: med('revertMs'), insertMs: med('insertMs'), selectMs: med('selectMs'), visited: r0.visited, rewritten: r0.rewritten, passOps: r0.passOps, ops: r0.ops });
+    }
+  }
+  PROF.on = false;
+  // 3. one CPU profile of the 1,000-line Backspace-on-line-2 member (5 presses), self time by function
+  if (PROFILE_OUT) {
+    const [name, text, place, press] = members(1000)[1];
+    const e = await protoEditor(text, 'proto-history');
+    const session = new Session(); session.connect();
+    await session.post('Profiler.enable'); await session.post('Profiler.setSamplingInterval', { interval: 100 });
+    await session.post('Profiler.start');
+    for (let k = 0; k < 5; k += 1) { place(e); await flush(); press(e); await flush(); e.undo(); await flush(); }
+    const { profile } = await session.post('Profiler.stop') as any;
+    writeFileSync(PROFILE_OUT, JSON.stringify(profile));
+    session.disconnect();
+    record({ an: 'AN-9a cpuprofile', member: name, n: 1000, presses: 5, note: 'presses and their undos together' });
+  }
+}, 3_000_000);

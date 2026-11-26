@@ -1,0 +1,39 @@
+## run 1 base an9a-time-base-transforms.jsonl
+# an9a-time-proto-history-transforms.jsonl
+  200 third backtick at the end of line 2              base    5.573 form    25.968 ratio  4.66 MISS restored True
+  200 Backspace at the end of ``` on line 2            base    7.580 form    45.797 ratio  6.04 MISS restored True
+  200 third backtick closing a fence mid-text          base    4.183 form    22.043 ratio  5.27 MISS restored True
+  200 Backspace at the end of the closing ``` mid-text base    3.546 form    12.633 ratio  3.56 MISS restored True
+ 1000 third backtick at the end of line 2              base   33.499 form   174.041 ratio  5.20 MISS restored True
+ 1000 Backspace at the end of ``` on line 2            base   41.488 form   266.100 ratio  6.41 MISS restored True
+ 1000 third backtick closing a fence mid-text          base   23.254 form   132.079 ratio  5.68 MISS restored True
+ 1000 Backspace at the end of the closing ``` mid-text base   19.072 form    82.571 ratio  4.33 MISS restored True
+# an9a-time-proto-history-rebuild.jsonl
+  200 third backtick at the end of line 2              base    5.573 form    27.214 ratio  4.88 MISS restored True
+  200 Backspace at the end of ``` on line 2            base    7.580 form    61.161 ratio  8.07 MISS restored True
+  200 third backtick closing a fence mid-text          base    4.183 form    17.724 ratio  4.24 MISS restored True
+  200 Backspace at the end of the closing ``` mid-text base    3.546 form     8.819 ratio  2.49 MISS restored True
+ 1000 third backtick at the end of line 2              base   33.499 form   526.628 ratio 15.72 MISS restored True
+ 1000 Backspace at the end of ``` on line 2            base   41.488 form  1540.166 ratio 37.12 MISS restored True
+ 1000 third backtick closing a fence mid-text          base   23.254 form   390.903 ratio 16.81 MISS restored True
+ 1000 Backspace at the end of the closing ``` mid-text base   19.072 form   147.598 ratio  7.74 MISS restored True
+# an9a-time-proto-history-rebuild-line.jsonl
+  200 third backtick at the end of line 2              base    5.573 form    10.614 ratio  1.90 MISS restored True
+  200 Backspace at the end of ``` on line 2            base    7.580 form    12.128 ratio  1.60 MISS restored True
+  200 third backtick closing a fence mid-text          base    4.183 form     6.031 ratio  1.44 MISS restored True
+  200 Backspace at the end of the closing ``` mid-text base    3.546 form     5.714 ratio  1.61 MISS restored True
+ 1000 third backtick at the end of line 2              base   33.499 form   108.193 ratio  3.23 MISS restored True
+ 1000 Backspace at the end of ``` on line 2            base   41.488 form   113.242 ratio  2.73 MISS restored True
+ 1000 third backtick closing a fence mid-text          base   23.254 form    58.814 ratio  2.53 MISS restored True
+ 1000 Backspace at the end of the closing ``` mid-text base   19.072 form    51.164 ratio  2.68 MISS restored True
+## run 2 base an9a-time2-base-transforms.jsonl
+# an9a-time2-proto-history-rebuild-clean.jsonl
+  200 third backtick at the end of line 2              base    5.583 form     6.401 ratio  1.15 within restored True
+  200 Backspace at the end of ``` on line 2            base    7.074 form     5.485 ratio  0.78 within restored True
+  200 third backtick closing a fence mid-text          base    4.613 form     2.929 ratio  0.63 within restored True
+  200 Backspace at the end of the closing ``` mid-text base    3.485 form     3.291 ratio  0.94 within restored True
+ 1000 third backtick at the end of line 2              base   32.824 form    40.325 ratio  1.23 within restored True
+ 1000 Backspace at the end of ``` on line 2            base   41.114 form    41.177 ratio  1.00 within restored True
+ 1000 third backtick closing a fence mid-text          base   23.765 form    23.075 ratio  0.97 within restored True
+ 1000 Backspace at the end of the closing ``` mid-text base   20.091 form    21.488 ratio  1.07 within restored True
+one-minute load range 1.86 6.18

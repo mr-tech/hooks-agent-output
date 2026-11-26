@@ -1,0 +1,40 @@
+runPasses subtree ms 601.2
+-- self top 12
+185.2 30.8 % normalizeNode$1 slate/dist/index.js:6178
+40.9 6.8 % normalizeNode slate/dist/index.js:2903
+33.1 5.5 % (anon) slate/dist/index.js:1065
+20.2 3.4 % getDirtyPaths slate/dist/index.js:2807
+19.7 3.3 % path$1 slate/dist/index.js:6413
+18.9 3.1 % editor.isInline components/SlateEditor/proto/passes.ts:408
+17.7 3.0 % replaceChildren slate/dist/index.js:2170
+16.5 2.7 % isText slate/dist/index.js:1018
+12.8 2.1 % (anon) slate/dist/index.js:2322
+11.2 1.9 % sourceOf components/SlateEditor/proto/passes.ts:33
+11.1 1.8 % emojiLine components/SlateEditor/proto/passes.ts:187
+8.6 1.4 % apply slate/dist/index.js:2736
+-- inclusive top 25
+601.2 100.0 % runPasses components/SlateEditor/proto/passes.ts:376
+565.1 94.0 % withoutNormalizing slate/dist/index.js:1837
+564.5 93.9 % withoutNormalizing$1 slate/dist/index.js:6557
+563.5 93.7 % withoutNormalizing slate/dist/index.js:4398
+480.7 80.0 % emojiPassLines components/SlateEditor/proto/passes.ts:362
+480.7 80.0 % emojiPass components/SlateEditor/proto/passes.ts:355
+478.0 79.5 % emojiLine components/SlateEditor/proto/passes.ts:187
+326.2 54.3 % normalize$1 slate/dist/index.js:6401
+326.2 54.3 % normalize slate/dist/index.js:1780
+325.6 54.2 % normalize slate/dist/index.js:3694
+311.9 51.9 % (anon) slate/dist/index.js:3729
+258.9 43.1 % normalizeNode$1 slate/dist/index.js:6178
+160.1 26.6 % e.apply slate-history/dist/index.js:188
+160.1 26.6 % editor.apply components/SlateEditor/proto/passes.ts:432
+157.1 26.1 % apply$1 slate/dist/index.js:6111
+154.7 25.7 % apply slate/dist/index.js:2736
+127.7 21.2 % rebuild components/SlateEditor/proto/passes.ts:245
+105.9 17.6 % (anon) components/SlateEditor/proto/passes.ts:381
+99.1 16.5 % codePass components/SlateEditor/proto/passes.ts:48
+97.6 16.2 % (anon) components/SlateEditor/proto/passes.ts:51
+82.7 13.8 % setNodes$1 slate/dist/index.js:6491
+82.7 13.8 % setNodes slate/dist/index.js:2551
+82.2 13.7 % setNodes slate/dist/index.js:5574
+79.4 13.2 % (anon) slate/dist/index.js:5576
+73.7 12.3 % normalizeNode slate/dist/index.js:2903

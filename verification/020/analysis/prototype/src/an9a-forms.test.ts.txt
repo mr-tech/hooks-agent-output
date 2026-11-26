@@ -1,0 +1,43 @@
+/* eslint-disable */
+// AN-9 (a): the emoji form under AN9_EMOJI_FORM keeps fresh-load agreement, undo and redo on the four fence members over a🙂 lines.
+import { appendFileSync } from 'fs';
+import { it, vi } from 'vitest';
+
+import { caret, flush, freshLoadDiff, protoEditor, selectionOf, textOf } from './harness';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN9_OUT ?? '/dev/null';
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const L = (n: number, own: Record<number, string>) => Array.from({ length: n }, (_, i) => own[i] ?? 'a🙂').join('\n');
+
+it('AN-9 (a) form check', async () => {
+  await startEngine();
+  for (const n of [8, 200]) {
+    const mid = Math.floor(n / 2);
+    const members: Array<[string, string, (e: any) => void, (e: any) => void]> = [
+      ['third backtick at the end of line 2', L(n, { 2: '``' }), (e) => caret(e, 2, 'end'), (e) => e.insertText('`')],
+      ['Backspace at the end of ``` on line 2', L(n, { 2: '```' }), (e) => caret(e, 2, 'end'), (e) => e.deleteBackward('character')],
+      ['third backtick closing a fence mid-text', L(n, { 2: '```', [mid]: '``' }), (e) => caret(e, mid, 'end'), (e) => e.insertText('`')],
+      ['Backspace at the end of the closing ``` mid-text', L(n, { 2: '```', [mid]: '```' }), (e) => caret(e, mid, 'end'), (e) => e.deleteBackward('character')],
+      ['a🙂 typed at the end of line 5 (control)', L(n, {}), (e) => caret(e, 5, 'end'), (e) => e.insertText('b🙂')],
+    ];
+    for (const [name, text, place, press] of members) {
+     for (const form of ['proto-history', 'base'] as const) {
+      const e = await protoEditor(text, form);
+      place(e); await flush();
+      const before = textOf(e, form);
+      press(e); await flush();
+      const after = textOf(e, form);
+      const r: any = { an: 'AN-9a form check', editor: form, form: form === 'base' ? '48eb60a' : process.env.AN9_EMOJI_FORM ?? 'transforms', n, member: name };
+      r.editDiffs = freshLoadDiff(e, form).length; r.selAfterEdit = selectionOf(e);
+      e.passOps = 0; e.undo(); await flush(); r.undoText = textOf(e, form) === before; r.undoDiffs = freshLoadDiff(e, form).length; r.undoPassOps = e.passOps; const sel3 = selectionOf(e);
+      e.passOps = 0; e.redo(); await flush(); r.redoText = textOf(e, form) === after; r.redoDiffs = freshLoadDiff(e, form).length; r.redoPassOps = e.passOps;
+      r.selAfterRedo = selectionOf(e);
+      r.selAfterUndo = sel3;
+      record(r);
+     }
+    }
+  }
+}, 600_000);
