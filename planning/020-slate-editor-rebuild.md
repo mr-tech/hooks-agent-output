@@ -54,7 +54,7 @@ Lane: full
 
 Checkpointed 2026-11-26T13:48Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 8 approved by every pre-code gate, R-24
 committed (record `e83952b4`). Nothing uncommitted in the plan; no scratchpad entry kept; no process running. Website not touched
-(read only).
+(read only): on `chain/020-slate-editor-rebuild` at `48eb60a`, read at checkpoint. The record repository is on `master`.
 
 - **Done:** revisions 5 to 8 folded every gate's findings since revision 4. No owner question is open. The 13:33Z constraint is
   spent, applied as X-19. The 13:41Z constraint expires with revision 8's reads, all three folded with no finding (R-22 to R-24).
