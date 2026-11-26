@@ -510,3 +510,12 @@ vitest, 33 processes, in capped scope `run-rf8c6c7e…`, ended by 17:34:55Z. Its
 Told `implementer-hooks-020` 17:35Z: one heavy job at a time until the 1-minute load is under 18 and swap has room; `--maxWorkers` on
 every vitest run, MemoryMax sized to `free -m` available; any run the kill cut short re-run under those limits and recorded in its
 implementation document. Nothing went to him.
+
+## 2026-11-26T17:40Z — his command: lodge every no-wait idle of the chain in the agents inbox
+
+His words, typed in `steering-coordinator`'s session at 17:39Z, relayed verbatim (statbot record `steering/coordinator-rulings.md`
+block 2026-11-26T17:39:56Z, `7bdd90438`, read this turn): "tell steering that each time a chain idles with no wait (failed handoff,
+etc.) to lodge it in agents inbox with why that happened." Acted on as his word here (steering.md § Approvals move verbatim).
+Effect: whenever 020's next act is a stage's or this thread's and nothing is working on it — no wait on him, an event or a scheduled
+read — this thread lodges one `~/.claude/agents/INBOX.md` entry (inbox-entry skill) naming the act, since when it waited and why,
+at every occurrence, beside driving the act. State at 17:40Z: the implementer is working on M2; no such idle stands.
