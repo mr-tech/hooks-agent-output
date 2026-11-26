@@ -1,0 +1,45 @@
+base-0 files 5 total ms 3472.3
+-- self top 12
+1396.9 40.2 % add slate/dist/index.js:2688
+689.0 19.8 % post node:inspector:115
+326.3 9.4 % transform slate/dist/index.js:288
+289.6 8.3 % endsBefore slate/dist/index.js:182
+192.0 5.5 % updateDirtyPaths slate/dist/index.js:2683
+102.3 2.9 % (garbage collector) :0
+66.0 1.9 % n slate/dist/index.js:2674
+50.0 1.4 % apply slate/dist/index.js:2736
+26.8 0.8 % (anon) slate/dist/index.js:3386
+21.3 0.6 % get vitest/dist/module-evaluator.js:87
+19.1 0.6 % insertChildren slate/dist/index.js:2164
+18.6 0.5 % _createForOfIteratorHelper$1 slate-dom/dist/index.js:1696
+-- inclusive top 30
+3472.3 100.0 % (root) :0
+3368.0 97.0 % (anon) components/SlateEditor/proto/an9a-redo.test.ts:27
+3368.0 97.0 % processTicksAndRejections node:internal/process/task_queues:72
+2677.5 77.1 % e.redo slate-history/dist/index.js:131
+2677.1 77.1 % withoutNormalizing slate/dist/index.js:4398
+2677.1 77.1 % withoutNormalizing$1 slate/dist/index.js:6557
+2677.1 77.1 % withoutNormalizing slate/dist/index.js:1837
+2677.1 77.1 % (anon) slate-history/dist/index.js:139
+2677.1 77.1 % withoutSaving slate-history/dist/index.js:101
+2618.7 75.4 % (anon) slate-history/dist/index.js:140
+2611.7 75.2 % editor.apply components/SlateEditor/utils/withNormalizeNode.ts:483
+2611.7 75.2 % e.apply components/SlateEditor/proto/an9a-redo.test.ts:50
+2603.5 75.0 % e.apply slate-history/dist/index.js:188
+2599.3 74.9 % e.apply slate-react/dist/index.js:4519
+2598.3 74.8 % e.apply slate-dom/dist/index.js:1767
+2496.0 71.9 % apply$1 slate/dist/index.js:6111
+2490.9 71.7 % apply slate/dist/index.js:2736
+2281.4 65.7 % updateDirtyPaths slate/dist/index.js:2683
+1396.9 40.2 % add slate/dist/index.js:2688
+689.6 19.9 % post node:inspector:115
+689.6 19.9 % (anon) node:internal/util:499
+689.6 19.9 % fn node:internal/util:498
+626.5 18.0 % transform slate/dist/index.js:2775
+615.9 17.7 % transform slate/dist/index.js:288
+289.6 8.3 % endsBefore slate/dist/index.js:182
+102.3 2.9 % (garbage collector) :0
+84.4 2.4 % normalize slate/dist/index.js:1780
+82.3 2.4 % getMatches slate-dom/dist/index.js:2008
+82.2 2.4 % transform slate/dist/index.js:2233
+81.0 2.3 % editor.normalize components/SlateEditor/utils/withNormalizeNode.ts:479

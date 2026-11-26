@@ -1,0 +1,18 @@
+# Self time by function, and inclusive time for named frames, merged over several .cpuprofile files
+# (`python3 -I cpuprofile-merge.py <out-label> <file>...`).
+import json,sys,collections
+key=lambda n:f"{n['callFrame']['functionName'] or '(anon)'} {n['callFrame']['url'].split('/node_modules/')[-1].split('/src/')[-1]}:{n['callFrame']['lineNumber']+1}"
+self_=collections.Counter(); incl=collections.Counter(); tot=0
+for f in sys.argv[2:]:
+    p=json.load(open(f)); nodes={n['id']:n for n in p['nodes']}; parent={c:n['id'] for n in p['nodes'] for c in n.get('children',[])}
+    dt=collections.Counter()
+    for sid,d in zip(p['samples'],p['timeDeltas']): dt[sid]+=d
+    for sid,t in dt.items():
+        tot+=t; self_[key(nodes[sid])]+=t; seen=set(); x=sid
+        while x is not None:
+            k=key(nodes[x])
+            if k not in seen: incl[k]+=t; seen.add(k)
+            x=parent.get(x)
+print(sys.argv[1],'files',len(sys.argv)-2,'total ms',round(tot/1000,1))
+print('-- self top 12'); [print(round(t/1000,1),round(100*t/tot,1),'%',k) for k,t in self_.most_common(12)]
+print('-- inclusive top 30'); [print(round(t/1000,1),round(100*t/tot,1),'%',k) for k,t in incl.most_common(30)]

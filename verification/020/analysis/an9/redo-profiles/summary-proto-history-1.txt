@@ -1,0 +1,45 @@
+proto-history-1 files 5 total ms 1418.4
+-- self top 12
+443.5 31.3 % add slate/dist/index.js:2688
+439.8 31.0 % post node:inspector:115
+140.0 9.9 % transform slate/dist/index.js:288
+101.0 7.1 % updateDirtyPaths slate/dist/index.js:2683
+83.0 5.8 % endsBefore slate/dist/index.js:182
+37.3 2.6 % (garbage collector) :0
+29.4 2.1 % n slate/dist/index.js:2674
+28.2 2.0 % apply slate/dist/index.js:2736
+11.7 0.8 % (anon) slate/dist/index.js:1065
+11.4 0.8 % getDirtyPaths slate/dist/index.js:2807
+9.3 0.7 % modifyDescendant slate/dist/index.js:2180
+8.4 0.6 % _defineProperty slate/dist/index.js:431
+-- inclusive top 30
+1418.4 100.0 % (root) :0
+1372.7 96.8 % (anon) components/SlateEditor/proto/an9a-redo.test.ts:27
+934.9 65.9 % withoutNormalizing slate/dist/index.js:4398
+934.9 65.9 % withoutNormalizing$1 slate/dist/index.js:6557
+934.9 65.9 % withoutNormalizing slate/dist/index.js:1837
+929.9 65.6 % (anon) slate-history/dist/index.js:139
+929.9 65.6 % withoutSaving slate-history/dist/index.js:101
+929.9 65.6 % e.redo slate-history/dist/index.js:131
+929.9 65.6 % editor.redo components/SlateEditor/proto/passes.ts:444
+921.2 64.9 % (anon) slate-history/dist/index.js:140
+920.1 64.9 % e.apply components/SlateEditor/proto/an9a-redo.test.ts:50
+919.9 64.9 % e.apply slate-history/dist/index.js:188
+919.9 64.9 % editor.apply components/SlateEditor/proto/passes.ts:461
+917.9 64.7 % apply$1 slate/dist/index.js:6111
+911.8 64.3 % apply slate/dist/index.js:2736
+802.4 56.6 % updateDirtyPaths slate/dist/index.js:2683
+443.5 31.3 % add slate/dist/index.js:2688
+442.8 31.2 % fn node:internal/util:498
+442.0 31.2 % post node:inspector:115
+442.0 31.2 % (anon) node:internal/util:499
+228.5 16.1 % transform slate/dist/index.js:2775
+223.4 15.7 % transform slate/dist/index.js:288
+83.0 5.8 % endsBefore slate/dist/index.js:182
+49.9 3.5 % transform slate/dist/index.js:2233
+37.3 2.6 % (garbage collector) :0
+29.4 2.1 % n slate/dist/index.js:2674
+26.9 1.9 % getDirtyPaths$1 slate/dist/index.js:6190
+26.9 1.9 % editor.getDirtyPaths components/SlateEditor/proto/passes.ts:431
+26.1 1.8 % getDirtyPaths slate/dist/index.js:2807
+21.2 1.5 % modifyChildren slate/dist/index.js:2200

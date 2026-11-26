@@ -32,7 +32,36 @@ export const plainLine = (text: string): Any => ({
 // AN-7's fourth form: AN7_CODE=engine takes the code state from the engine's reading of the whole text (one parse, or two
 // where a fence is present, per pass); lang and startCodeBlock stay on the fence count, so this times the reading only.
 const ENGINE_CODE = process.env.AN7_CODE === 'engine';
-function codePass(editor: Any): void {
+// AN-9 (a), redo: AN9_EMOJI_FORM=rebuild-clean-sel-fold folds the code state into the line replacement, as 48eb60a's rebuilt
+// line carries its type: a line whose code state changes is replaced once, built with its new code state and the emoji
+// elements that state gives it, so it costs two operations instead of a set_node and a replacement. A blockQuote line, the
+// line holding the selection, or an engine not ready keep the set_node.
+function foldedLine(editor: Any, surface: Any, line: Any, attrs: Any): Any | undefined {
+  if (line.type !== 'line') return undefined;
+  const text = lineText(line);
+  let spans: Span[] = [];
+  if (!attrs.code) {
+    parseCalls += 1;
+    const layout = emojiLayout(surface, text, false);
+    if (!layout) return undefined;
+    spans = layout.emojis.map((e: Any) => ({ start: e.start, end: e.end, source: e.source }));
+  }
+  const children: Any[] = [];
+  let at = 0;
+  for (const sp of spans) {
+    children.push({ text: text.slice(at, sp.start) });
+    const element = emojiElementOf({ ...sp, src: '', alt: sp.source, title: '', custom: false } as Any) as Any;
+    element.type = 'emoji';
+    children.push(element);
+    at = sp.end;
+  }
+  children.push({ text: text.slice(at) });
+  return { ...line, ...attrs, children };
+}
+
+function codePass(editor: Any, surface?: Any): void {
+  const sel = editor.selection;
+  const held = new Set<number>(sel ? [sel.anchor.path[0], sel.focus.path[0]] : []);
   let fence = NO_FENCE;
   const engine = ENGINE_CODE ? engineCodeLines(docText(editor.children)) : null;
   editor.children.forEach((line: Any, index: number) => {
@@ -41,7 +70,14 @@ function codePass(editor: Any): void {
     const lang = lineLang(fence, text);
     const startCodeBlock = fence.inCodeBlock;
     if (line.code !== code || line.lang !== lang || line.startCodeBlock !== startCodeBlock) {
-      Transforms.setNodes(editor, { code, lang, startCodeBlock } as Any, { at: [index] });
+      const folded = EMOJI_FORM === 'rebuild-clean-sel-fold' && !held.has(index) ? foldedLine(editor, surface, line, { code, lang, startCodeBlock }) : undefined;
+      if (folded) {
+        editor.rebuildingLine = true;
+        try {
+          editor.apply({ type: 'remove_node', path: [index], node: editor.children[index] });
+          editor.apply({ type: 'insert_node', path: [index], node: folded });
+        } finally { editor.rebuildingLine = false; }
+      } else Transforms.setNodes(editor, { code, lang, startCodeBlock } as Any, { at: [index] });
     }
     fence = afterLine(fence, text);
   });
@@ -164,7 +200,7 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
   // rebuild-clean-sel: rebuild-clean, except the line holding the selection, which keeps the range-transform form below
   // (48eb60a leaves its own edited lines to resolveLine's range transforms).
   const holdsSelection = anchor !== undefined || focus !== undefined;
-  if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-line' || EMOJI_FORM === 'rebuild-clean' || (EMOJI_FORM === 'rebuild-clean-sel' && !holdsSelection)) {
+  if (EMOJI_FORM === 'rebuild' || EMOJI_FORM === 'rebuild-line' || EMOJI_FORM === 'rebuild-clean' || ((EMOJI_FORM === 'rebuild-clean-sel' || EMOJI_FORM === 'rebuild-clean-sel-fold') && !holdsSelection)) {
     const children: Any[] = [];
     let at = 0;
     for (const sp of spans) {
@@ -181,7 +217,7 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
     };
     // rebuild-clean: 48eb60a's getDirtyPaths override (withNormalizeNode.ts): the rebuilt line is built normal, so its two
     // operations mark no path dirty, and nothing normalises it.
-    if (EMOJI_FORM === 'rebuild-clean' || EMOJI_FORM === 'rebuild-clean-sel') { editor.rebuildingLine = true; try { rebuild(); } finally { editor.rebuildingLine = false; } }
+    if (EMOJI_FORM === 'rebuild-clean' || (EMOJI_FORM === 'rebuild-clean-sel' || EMOJI_FORM === 'rebuild-clean-sel-fold')) { editor.rebuildingLine = true; try { rebuild(); } finally { editor.rebuildingLine = false; } }
     else if (EMOJI_FORM === 'rebuild-line') Editor.withoutNormalizing(editor, rebuild); else rebuild();
     if (PROF.on) PROF.revertMs += now() - tp;
     if (sel && (anchor !== undefined || focus !== undefined)) {
@@ -247,7 +283,7 @@ function emojiLine(editor: Any, surface: Any, index: number): void {
 }
 
 function emojiPass(editor: Any, surface: Any, mode: EmojiMode, changed: ReadonlySet<Any>): void {
-  if (EMOJI_FORM === 'rebuild-clean-sel') {
+  if ((EMOJI_FORM === 'rebuild-clean-sel' || EMOJI_FORM === 'rebuild-clean-sel-fold')) {
     // the lines holding the selection run after the batch, normalised as the range-transform form needs (48eb60a: resolveLine
     // runs from normalizeNode, one insert per normalised state)
     const sel = editor.selection;
@@ -285,7 +321,7 @@ export function runPasses(editor: Any, options: ProtoOptions, all = false): void
   state.running = true;
   try {
     let t = PROF.on ? now() : 0;
-    Editor.withoutNormalizing(editor, () => { codePass(editor); quotePass(editor); });
+    Editor.withoutNormalizing(editor, () => { codePass(editor, options.surface); quotePass(editor); });
     if (PROF.on) { PROF.codeQuote += now() - t; t = now(); }
     Editor.withoutNormalizing(editor, () => carriedPass(editor, all ? new Set(editor.children) : changedLines(editor)));
     if (PROF.on) { PROF.carried += now() - t; t = now(); }

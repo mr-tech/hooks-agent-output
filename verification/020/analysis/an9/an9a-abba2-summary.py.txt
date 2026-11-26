@@ -1,0 +1,21 @@
+# AN-9 (a) redo follow-up, ABBA repeat: rebuild-clean-sel-fold against 48eb60a. Per form, the mean of its two runs' medians-of-rounds;
+# the ratio form/base against base plus a quarter; each run's ratio beside it (`python3 -I an9a-abba-summary.py <an9 dir>`).
+import json,sys,os,glob
+D=sys.argv[1]
+def load(kind,form):
+    fs=sorted(glob.glob(os.path.join(D,f'an9a-abba2-{kind}-*-{form}.jsonl')))
+    return [{(r['n'],r['member']):r for r in (json.loads(l) for l in open(f) if l.strip())} for f in fs], [os.path.basename(f) for f in fs]
+loads=[]
+for kind,whats in (('edit',[None]),('undo',['undo','redo'])):
+    B,bn=load(kind,'base-transforms'); P,pn=load(kind,'proto-history-rebuild-clean-sel-fold')
+    print('##',kind,'base',bn,'form',pn)
+    for what in whats:
+        if what: print('#',what)
+        for k in B[0]:
+            g=lambda r:(r[what]['medianOfRounds'] if what else r['medianOfRounds'])
+            for run in B+P:
+                rr=run[k][what]['rounds'] if what else run[k]['rounds']; loads+= [float(x['load'].split()[0]) for x in rr]
+            b=[g(x[k]) for x in B]; p=[g(x[k]) for x in P]; mb=sum(b)/2; mp=sum(p)/2; ratio=mp/mb
+            ok=all(x[k]['restored'] and x[k].get('textsConsistent',True) for x in B+P)
+            print(f"{k[0]:5} {k[1][:48]:48} base {b[0]:8.3f} {b[1]:8.3f} form {p[0]:8.3f} {p[1]:8.3f} ratio {ratio:5.2f} {'within' if ratio<=1.25 else 'MISS'} (pairs {p[0]/b[0]:.2f} {p[1]/b[1]:.2f}; outer-inner {p[0]/b[1]:.2f} {p[1]/b[0]:.2f}) texts-ok {ok}")
+print('one-minute load range',min(loads),max(loads))

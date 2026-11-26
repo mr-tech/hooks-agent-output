@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
 Status: Active
-Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member cost is the prototype's form; rebuild-clean-sel (48eb60a's whole-line, dirty-path-free form, the selection line excepted) matches 48eb60a's selection 30 of 30 and meets base plus a quarter on edits (8 of 8) and undo (4 of 4); its redo misses on 2 of 4 members at 1,000. AN-9 (b) and (c) held by planner-hooks-020 (F-19). Handed to planner-hooks-020."
+Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member and redo costs are the prototype's; rebuild-clean-sel-fold (48eb60a's whole-line, dirty-path-free form with code state carried in the replacement, the selection line excepted) matches 48eb60a's selection 30 of 30 and is within base plus a quarter on edits (8 of 8), undo and redo (4 of 4 each). AN-9 (b) and (c) held by planner-hooks-020 (F-19). Handed to planner-hooks-020."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
@@ -12,6 +12,7 @@ Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). 
 ## Changelog
 | 2026-11-26T07:17 | analyst-hooks-020 | AN-9 (a) answered on plan revision 4's commission (`b544dabc`); (b) and (c) held by the planner after F-19 and recorded as held. AN-1 point 5's "released defect" and the Analysis Recommendations line corrected with reconcile notes (core-editor reading, unreachable in production). The "profile the fence members" recommendation is discharged by AN-9 (a). |
 | 2026-11-26T09:05 | analyst-hooks-020 | AN-9 (a) point 7, on the planner's follow-up: `rebuild-clean-sel` checked (30 of 30 selection points; fresh load; settled) and timed in ABBA order after a load-void first run. Edits and undo within base plus a quarter; redo misses on 2 of 4 members at 1,000. Gap 8 closed. A construction fix to the exception (first build kept under an9/sel-v1/) disclosed. |
+| 2026-11-26T10:07 | analyst-hooks-020 | AN-9 (a) point 8, on the planner's redo follow-up: the redo misses are the prototype's (code state written as a separate set_node replayed by history); rebuild-clean-sel-fold carries it in the line replacement, keeps 30 of 30 and 0, and is within base plus a quarter on edits, undo and redo (ABBA). |
 
 | Date | Author | Change |
 |---|---|---|
@@ -588,6 +589,56 @@ Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
    - **[run] Undo and redo are slow at 48eb60a too.** Undo of the line-2 third backtick takes 1.58 s at 1,000 `a🙂` lines, and redo
      of the line-2 Backspace 1.59 s. The earlier "about 600 ms per undo" (point 2) was a profile share on the `transforms` form.
      These are timings.
+8. **Redo follow-up on the planner's ask (09:0xZ): where the two redo misses go, and a form without them.**
+   - **[run] Split of one redo.** `an9/an9a-redo-split.jsonl`, harness `prototype/src/an9a-redo.test.ts.txt`, 1,000 `a🙂` lines,
+     median of 15. Each redo is split into its synchronous call (slate-history's replay, with Slate's normalisation inside it) and
+     the flush after it (`onChange`: the passes).
+     - 48eb60a: 522.6 and 142.2 ms, all synchronous. The flush is under 0.02 ms, and the replay is 2 operations a line (997
+       `remove_node` and 997 `insert_node`; 499 and 499).
+     - `rebuild-clean-sel`: 683.4 and 182.3 ms, of which the flush is 1.6 and 1.3 ms. **The passes after a redo read every
+       changed line (998 and 500 visited) and write nothing** (0 rewritten, 0 operations, as point 7 measured), in about 1.5 ms.
+       The replay is 3 operations a line, 997 `set_node` more than 48eb60a.
+   - **[run] CPU profile.** Five redos per editor and member: `an9/redo-profiles/*.cpuprofile`, merged by
+     `an9/cpuprofile-merge.py.txt` into `redo-profiles/summary-*.txt`. In `rebuild-clean-sel`'s redo of the line-2 member,
+     `e.redo` takes 83.7% of the profile, and Slate's dirty-path bookkeeping during the replay (`updateDirtyPaths`) 77.0%. Its
+     per-operation cost grows with the number of operations already replayed in the batch. 48eb60a's profile shows the same frames,
+     at its smaller operation count. **No rendering is in these figures**: the harness is the core editor with no React render, so
+     nothing of a mounted render is measured here.
+   - **Determination: the cost is the prototype's.** 48eb60a's rebuilt line carries its type, so its code state rides inside the
+     one replacement. The prototype wrote code state as a separate `set_node` before the emoji pass replaced the same line. That
+     extra operation per line is what history replays, and it is not needed by any form that keeps emoji as elements.
+   - **The form: `rebuild-clean-sel-fold`** (`passes.ts.txt` `foldedLine`, `codePass`; the build before it is kept as
+     `prototype/src/passes.before-fold.ts.txt`).
+     - The code pass replaces a line whose code state changes once, built with its new code state and the emoji elements that
+       state gives it, its two operations marking no dirty path.
+     - The emoji pass then finds that line already right.
+     - A `blockQuote` line, the line holding the selection, and a not-ready engine keep the `set_node` path.
+     - **[run] Correctness** (`an9a-forms-rebuild-clean-sel-fold.jsonl`, `an9a-settled-rebuild-clean-sel-fold.jsonl`):
+       - The selection equals 48eb60a's on 30 of 30 points.
+       - No line differs from a fresh load after the edit, the undo and the redo, and the text is restored.
+       - The passes apply 0 operations after an undo or a redo, and a forced normalize applies 0 operations after each step.
+     - **[run] Redo split:** 503.9 and 129.4 ms, with the same operations as 48eb60a.
+   - **[run] ABBA re-read, 09:12Z to 10:07Z.** Load 2.3 to 8.1. Method as in point 7 (`an9/run-an9a-abba2.sh.txt`), figures
+     from `python3 -I an9/an9a-abba2-summary.py.txt an9/` → `an9/an9a-abba2-summary.txt`. Each figure is the mean of a form's two
+     runs.
+
+     | Member, `a🙂` lines | Edit 200 (form / base, ms) | Edit 1,000 | Undo 1,000 | Redo 1,000 |
+     |---|---|---|---|---|
+     | third backtick at the end of line 2 | 2.31 / 5.97 (0.39) | 18.50 / 34.07 (0.54) | 1,554 / 1,572 (0.99) | 500 / 519 (0.96) |
+     | Backspace at the end of ``` on line 2 | 3.15 / 7.71 (0.41) | 21.62 / 41.52 (0.52) | 496 / 529 (0.94) | 1,509 / 1,561 (0.97) |
+     | third backtick closing a fence mid-text | 1.71 / 4.53 (0.38) | 11.65 / 23.43 (0.50) | 134 / 145 (0.92) | 378 / 390 (0.97) |
+     | Backspace at the end of the closing ``` mid-text | 1.59 / 3.96 (0.40) | 10.89 / 19.24 (0.57) | 396 / 392 (1.01) | 139 / 142 (0.97) |
+
+     **Within base plus a quarter on every cell: edits 8 of 8, undo 4 of 4, redo 4 of 4.** The ratios hold across the four
+     pairings: the widest is 0.35 to 0.59 on edits, 0.88 to 1.04 on undo and 0.92 to 1.02 on redo. Every sample's undo and redo
+     returned the expected text.
+     - Edits are now about half of 48eb60a's at 1,000 lines, because the pass makes two operations a line where `rebuild-clean-sel`
+       made three. The 1.23 cell of point 7 reads 0.54.
+   - **What it adds to point 6's Design-constraint reading** (analysis-scoped; the wording is the planner's). The code pass writes
+     a line whose code state changes as that same one replacement, carrying the new code state and the emoji elements it gives.
+     So a line costs two operations, and code state is never a separate `set_node` on a line that is also replaced. The line
+     holding the selection keeps the range-transform path, normalised, after the batch (point 7). So do `blockQuote` lines, which
+     were not folded and not measured folded.
 
 ### Process facts of this run
 

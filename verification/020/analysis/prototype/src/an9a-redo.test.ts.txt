@@ -1,0 +1,64 @@
+/* eslint-disable */
+// AN-9 (a), redo: where the time of a redo goes on the two members whose redo missed (1,000 a🙂 lines). Per sample: edit and
+// undo (untimed); redo split into its synchronous call (slate-history's replay and Slate's normalisation inside it) and the flush
+// after it (onChange: the passes on the prototype); then undo (untimed). Then one CPU profile of REDOS redos.
+import { appendFileSync, writeFileSync } from 'fs';
+import { Session } from 'node:inspector/promises';
+import { it, vi } from 'vitest';
+
+import { caret, flush, protoEditor } from './harness';
+import { PROF, resetProf } from './passes';
+
+import type { Form } from './harness';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+const OUT = process.env.AN9_OUT ?? '/dev/null';
+const FORM = (process.env.AN7_FORM ?? 'base') as Form;
+const SAMPLES = Number(process.env.AN9_SAMPLES ?? 15);
+const record = (row: object) => appendFileSync(OUT, `${JSON.stringify(row)}\n`);
+const median = (xs: number[]) => { const s = [...xs].sort((a, b) => a - b); return +s[Math.floor(s.length / 2)].toFixed(3); };
+const L = (n: number, own: Record<number, string>) => Array.from({ length: n }, (_, i) => own[i] ?? 'a🙂').join('\n');
+
+it(`AN-9 (a) redo profile ${FORM}`, async () => {
+  await startEngine();
+  const n = 1000; const mid = 500;
+  const members: Array<[string, string, (e: any) => void, (e: any) => void]> = [
+    ['third backtick at the end of line 2', L(n, { 2: '``' }), (e) => caret(e, 2, 'end'), (e) => e.insertText('`')],
+    ['Backspace at the end of the closing ``` mid-text', L(n, { 2: '```', [mid]: '```' }), (e) => caret(e, mid, 'end'), (e) => e.deleteBackward('character')],
+  ];
+  for (const [mi, [name, text, place, press]] of members.entries()) {
+    const e = await protoEditor(text, FORM);
+    const counts: any = {};
+    const { apply } = e;
+    let counting = false;
+    e.apply = (op: any) => { if (counting) counts[op.type] = (counts[op.type] ?? 0) + 1; apply(op); };
+    const sync: number[] = []; const flushMs: number[] = []; const passes: number[] = []; const total: number[] = [];
+    for (let k = 0; k < SAMPLES; k += 1) {
+      place(e); await flush(); press(e); await flush(); e.undo(); await flush();
+      for (const key of Object.keys(counts)) delete counts[key];
+      PROF.on = FORM !== 'base'; resetProf(); counting = true;
+      const t0 = performance.now(); e.redo(); const t1 = performance.now(); await flush(); const t2 = performance.now();
+      counting = false; PROF.on = false;
+      sync.push(t1 - t0); flushMs.push(t2 - t1); total.push(t2 - t0); passes.push(PROF.codeQuote + PROF.carried + PROF.emoji);
+      e.undo(); await flush();
+    }
+    record({ an: 'AN-9a redo split', form: FORM, emojiForm: FORM === 'base' ? undefined : process.env.AN9_EMOJI_FORM, n, member: name, samples: SAMPLES,
+      totalMs: median(total), syncMs: median(sync), flushMs: median(flushMs), passesMs: median(passes), opsInRedo: { ...counts },
+      passVisited: PROF.visited, passRewritten: PROF.rewritten });
+    if (process.env.AN9_CPUPROFILE_DIR) {
+      const session = new Session(); session.connect();
+      await session.post('Profiler.enable'); await session.post('Profiler.setSamplingInterval', { interval: 100 });
+      for (let k = 0; k < 5; k += 1) {
+        place(e); await flush(); press(e); await flush(); e.undo(); await flush();
+        await session.post('Profiler.start');
+        e.redo(); await flush();
+        const { profile } = await session.post('Profiler.stop') as any;
+        writeFileSync(`${process.env.AN9_CPUPROFILE_DIR}/an9a-redo-${FORM}-${mi}-${k}.cpuprofile`, JSON.stringify(profile));
+        e.undo(); await flush();
+      }
+      session.disconnect();
+    }
+  }
+}, 3_000_000);
