@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Conformance pass on plan 020 revision 1 (record 37b92171): APPROVED_WITH_CHANGES. AF-1 to AF-3 MEDIUM need a revision; AF-4 is a design variant for the planner (option pair); AF-5 and AF-6 LOW. Later revisions are read on their delta."
+Status-Detail: "Delta pass on plan 020 revision 2 (record 1bbb25cd): APPROVED_WITH_CHANGES on AF-7 MEDIUM, which corrects my AF-1 (b) undo remedy. AF-1 to AF-6 are folded. Open until this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
@@ -12,6 +12,7 @@ Status-Detail: "Conformance pass on plan 020 revision 1 (record 37b92171): APPRO
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T03:09 | architect-hooks-020 | Delta pass on plan 020 revision 2 (record `1bbb25cd`); § Delta pass, revision 2. APPROVED_WITH_CHANGES on AF-7 MEDIUM. AF-1 to AF-6 resolved as folded. AF-1 (b)'s remedy gets a reconcile note (my error) | From `planner-hooks-020`'s message. Read as `git diff 37b92171 1bbb25c` on the plan, with `slate-history` and `engine.ts` at `48eb60a` re-read. Nothing was run. |
 | 2026-11-26T02:40 | architect-hooks-020 | Conformance pass on plan 020 revision 1 (record `37b92171`). APPROVED_WITH_CHANGES: AF-1, AF-2, AF-3 MEDIUM; AF-4 design variant; AF-5, AF-6 LOW. The master document's 019 limbs that this chain's brief names are landed (§ Record updates this pass). | Commissioned by `steering/020-brief-architect.md` and the common brief. The plan was read whole at `37b92171` (`git diff --quiet 37b92171 -- planning/020-slate-editor-rebuild.md`: exit 0). Website code read at `48eb60a` through `git show`; Slate, slate-react and slate-history read read-only under `website/node_modules` (0.123.0, 0.123.0, 0.113.1, from each `package.json`). One probe ran in a capped scope (AF-3). Nothing ran in the shared tree. |
 
 ## Scope of the read
@@ -57,6 +58,11 @@ AF-1 MEDIUM
     operations. A pass that then applies saved operations appends them to the batch below the one just undone, and empties the redo
     stack. So redo after an undo the passes adjust is lost, and the next undo reverses an unrelated edit plus the pass. Passes after
     undo and redo must run under `HistoryEditor.withoutSaving`, or the history must be snapshots (Discord's form, P1-8).
+    - *Reconcile note, 2026-11-26T03:09 (delta pass, revision 2): the remedy in the sentence above is incomplete, and the error was
+      mine.* It was defensible as a fix for the merge and redo-wipe mechanism alone. But `undo` applies the recorded batch's inverse
+      operations as recorded, with no rebasing. So any unsaved structural operation applied after a saved batch leaves that batch's
+      inverse pointing at stale paths and offsets. Running passes unsaved is safe only where they apply nothing. The corrected rule is
+      AF-7, and the plan's four lines that carry the old remedy are listed there.
 - **Required change.** (1) The plan names the hook: the passes wrapper's `onChange` runs the passes and then calls the inner
   `onChange`, so one flush carries the edit and its passes. (2) AN-1 gains the members (b) names: undo then redo of an edit whose
   undone state the passes adjust (a fence or `> ` keystroke on line 2 at 200 lines), and undo, then a typed character, then undo. (3)
@@ -163,6 +169,60 @@ AF-6 LOW
 - Left open in that handoff, not read this pass: architect-019 limb (2), the Problem Area "Preview images show no guild-resolved display"
   (whether `/preview` mounts `GuildProvider` was not read: `src/app/_components/Providers.tsx` mounts it, and which routes mount
   `Providers` was not traced); limb (4)'s reconciliation of the other chains released since 2026-11-20; every entry before 2026-11-25.
+
+## Delta pass, revision 2 (record `1bbb25cd`)
+
+Read as `git diff 37b92171 1bbb25c -- planning/020-slate-editor-rebuild.md`, with `slate-history` `dist/index.js` (`undo`, `redo`,
+`apply`, `shouldMerge`) and website `48eb60a` `src/utils/markdown/engine.ts` re-read. Nothing was run.
+
+**AF-1 to AF-6, as folded.**
+- AF-1 RESOLVED: the hook and its order (Design constraints, "The hook"), AN-1's members and OQ-4's wording. Its undo remedy is
+  corrected by AF-7.
+- AF-2 RESOLVED: Design constraints, "The class contract"; AC-2.9's walk gains the look.
+- AF-3 RESOLVED: empty lines to 4,097 in the sized class, AC-2.10, AC-2.11 and AN-7. The empty-line growth bound (40×) is stated
+  with my probe beside it and AN-7's stop deciding.
+- AF-4 RESOLVED: the planner took "follow the current pattern" (§ Assumptions), and the pair goes to him if AN-7 misses the ceiling.
+- AF-5 and AF-6 RESOLVED: Design constraints, "The carry" and "Engine-ready".
+
+**New forms in the delta.**
+
+| Form | Existing pattern | Verdict |
+|---|---|---|
+| AC-2.10's parse count through a pass-through `vi.mock` of `engine.ts` `parseLossless` | `parseLossless` is the adapter's one parse entry (`engine.ts` at `48eb60a`). The editor reaches it only through `unitParse.ts` (`emojiLift.ts` and `unitStyles.ts` import `nodeRenderer` and `modifierStyle` only) | Follows. In a mounted test the count also takes the colouring's parses from `decorate`. Both are bounded the same way, so the limb holds as written |
+| AC-2.10's operation count through a spy on `editor.apply` | 019's pass-through spies (`website.md` A-11's `apply`) | Follows |
+| The prototype under `verification/020/analysis/prototype/`, never committed to the website | `verification/<chain>/` holds a run's instruments (lifecycle, Placing a New Artifact) | Follows |
+| The session-state rule (the carried marker alone, exempt by name) | `CustomElement.carried` at `48eb60a` | Follows |
+| AC-2.17 as an exit status over excluded paths | — | Not an architectural form |
+
+AF-7 MEDIUM
+- **What.** Revision 2's Design constraint "Undo" carries my AF-1 (b) remedy: passes after an undo or redo run under
+  `HistoryEditor.withoutSaving`. That is unsafe whenever the passes apply anything. `slate-history` `undo` applies
+  `batch.operations.map(Operation.inverse).reverse()` as recorded, and `redo` applies the batch's operations as recorded; neither
+  transforms them through later operations. An unsaved operation that changes structure after a saved batch, such as an emoji element
+  inserted (which splits a text node) or a marker deleted (which shifts offsets), leaves that batch's inverse aimed at paths and
+  offsets that no longer hold. The undo then removes the wrong text or throws.
+- **Where it bites under the plan.**
+  - (i) Passes after undo or redo: safe only if they apply nothing. They do apply nothing when every pass operation of an edit is
+    saved into that edit's batch, which the hook gives (`apply` merges while `editor.operations` is non-empty). Undo then returns to
+    a settled document. So the right rule is a property, not an unsaved run: the passes after an undo or redo apply no operation.
+  - (ii) The engine-ready settle (Design constraints, "Engine-ready"). It runs from an effect with no edit, so `editor.operations` is
+    empty. Saved, its operations form an undo entry the user never made (`shouldMerge` merges only adjacent `insert_text` or
+    `remove_text`), so the first Ctrl+Z after the engine loads takes the emoji elements away and wipes redo. Unsaved, they invalidate
+    every batch the user typed before the engine was ready, which is the engine-not-ready table's window.
+- **Required change.**
+  - (1) The "Undo" constraint becomes: under `slate-history`, every pass operation is saved into the batch of the edit that caused it
+    (the hook gives this), and the passes after an undo or redo apply no operation. AN-1 asserts that property on its members, and a
+    pass that does apply one is a defect, not a case to run unsaved.
+  - (2) The engine-ready settle states its history rule, and AN-1 gains its member: type in the not-ready window, let the engine
+    become ready, then undo, then redo. Under `slate-history` the candidates are to clear the history at the settle, or to save it as
+    its own entry, each a user-visible behaviour; under a snapshot history the settle replaces the current snapshot.
+  - (3) Revision 2's four lines carrying the old remedy (`grep -n -E "withoutSaving|unsaved"` over the plan at `1bbb25c`: lines 227,
+    262, 268 and 364; `grep -c`: 4) are replaced. AF-1 (b)'s sentence on "the unsaved inverse operations" describes the mechanism, not the remedy, and stands.
+- **Recommendation.** This strengthens AF-1's: a snapshot history needs no operation to stay valid through later ones, so neither (i)
+  nor (ii) can arise. AN-1's recommendation should weigh it.
+- Mechanism read, not run. AN-1's drive is the test.
+
+**Verdict on revision 2:** APPROVED_WITH_CHANGES on AF-7 alone. Everything else in the delta conforms.
 
 ## Verdict
 
