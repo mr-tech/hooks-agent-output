@@ -155,3 +155,19 @@ Disposition pending: a `general-purpose-sonnet` refutation helper is testing the
 read the iPhone/iPad keyboard route in Discord's box (report to `verification/020/steering/ios-quote-route-refutation.md`). Under
 escalation.md, a corrected premise reopens his selection only where it changes the scope he chose; D-7's "if able" returns an unreadable
 route to him. The planner folds F-1's plan-text limbs (quote the comment in P-6 and OQ-2; AN-8 names the keyboard route) in revision 2.
+
+## 2026-11-26T03:02Z — F-1's owner item disposed: his D-7 answer holds; AN-8 reads the keyboard route's readable limbs
+
+Refutation helper (`general-purpose-sonnet`, report `verification/020/steering/ios-quote-route-refutation.md`, read from code and
+sources, nothing run): C1 (the repair is for iOS Smart Punctuation) NOT REFUTED, though the code straightens on every platform; C2 (the
+iOS route cannot be read in Discord's box here) NOT REFUTED for the event iOS delivers (WebKit `insertText:` suggests a plain insert, a
+replace-style delivery not excluded), but REFUTED in part: WebKit turns Smart Punctuation off where the focused element's spellcheck is
+disabled, so whether an iPhone keyboard puts a curly quote into Discord's box at all can be read from Discord's box's DOM or served
+code; C3 (an iPhone user's typed quote would save curly) NOT REFUTED, today's straightening running at edit time.
+**Disposition (this thread's, under escalation.md "A premise corrected after the selection"):** the correction does not change the
+scope he chose — his words "In all cases, do what Discord does, if able" (D-7) decide the keyboard route as every other route — so his
+answer holds and is not re-put. M1's AN-8 reads, for the iPhone/iPad keyboard route, Discord's box's spellcheck setting and what its
+code does with a delivered curly quote; what stays unreadable returns to him under D-7's "if able", with the corrected premise and the
+user effect (C3) in the question. He was told the error and the correction in this session's chat, 03:0xZ.
+**Recipients:** `planner-hooks-020` (revision 2 folds F-1 with AN-8's keyboard-route limbs; message 03:02Z); `critic-hooks-020` (its F-1
+owner item disposed; told in the message naming its Resumption State after its clear).
