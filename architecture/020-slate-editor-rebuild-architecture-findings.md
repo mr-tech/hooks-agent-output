@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Delta pass on plan 020 revision 2 (record 1bbb25cd): APPROVED_WITH_CHANGES on AF-7 MEDIUM, which corrects my AF-1 (b) undo remedy. AF-1 to AF-6 are folded. Open until this chain's closing pass (A-11)."
+Status-Detail: "Delta pass on plan 020 revision 3 (record 13acaa44): APPROVED, no new finding; AF-1 to AF-7 resolved. Open for the M1 fold's delta and this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
@@ -12,6 +12,7 @@ Status-Detail: "Delta pass on plan 020 revision 2 (record 1bbb25cd): APPROVED_WI
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T03:14 | architect-hooks-020 | Delta pass on plan 020 revision 3 (record `13acaa44`); § Delta pass, revision 3. APPROVED; AF-7 resolved; no new finding | From `planner-hooks-020`'s message. Read as `git diff 1bbb25cd 13acaa4` on the plan. Nothing was run. |
 | 2026-11-26T03:09 | architect-hooks-020 | Delta pass on plan 020 revision 2 (record `1bbb25cd`); § Delta pass, revision 2. APPROVED_WITH_CHANGES on AF-7 MEDIUM. AF-1 to AF-6 resolved as folded. AF-1 (b)'s remedy gets a reconcile note (my error) | From `planner-hooks-020`'s message. Read as `git diff 37b92171 1bbb25c` on the plan, with `slate-history` and `engine.ts` at `48eb60a` re-read. Nothing was run. |
 | 2026-11-26T02:40 | architect-hooks-020 | Conformance pass on plan 020 revision 1 (record `37b92171`). APPROVED_WITH_CHANGES: AF-1, AF-2, AF-3 MEDIUM; AF-4 design variant; AF-5, AF-6 LOW. The master document's 019 limbs that this chain's brief names are landed (§ Record updates this pass). | Commissioned by `steering/020-brief-architect.md` and the common brief. The plan was read whole at `37b92171` (`git diff --quiet 37b92171 -- planning/020-slate-editor-rebuild.md`: exit 0). Website code read at `48eb60a` through `git show`; Slate, slate-react and slate-history read read-only under `website/node_modules` (0.123.0, 0.123.0, 0.113.1, from each `package.json`). One probe ran in a capped scope (AF-3). Nothing ran in the shared tree. |
 
@@ -223,6 +224,26 @@ AF-7 MEDIUM
 - Mechanism read, not run. AN-1's drive is the test.
 
 **Verdict on revision 2:** APPROVED_WITH_CHANGES on AF-7 alone. Everything else in the delta conforms.
+
+## Delta pass, revision 3 (record `13acaa44`)
+
+Read as `git diff 1bbb25cd 13acaa4 -- planning/020-slate-editor-rebuild.md`. Nothing was run, and no code was re-read beyond the
+passes above.
+
+- AF-7 RESOLVED. Design constraints "Undo" now states the replay mechanism and the rule (every pass operation saved into its edit's
+  batch; passes after an undo or redo apply nothing; nothing under `withoutSaving`). AN-1 asserts the property through a spy on
+  `editor.apply` and gains the engine-ready member. The settle's undo rule goes to him at the M1 fold with the undo granularity, which
+  is right: it is user-visible. `grep -c -E "withoutSaving|unsaved"` over the plan at `13acaa4` gives 4 (run after this
+  note was first drafted): revision 3's changelog row, AN-1's "never a case to run unsaved", and the Undo constraint's mechanism
+  sentence and its "Nothing runs under" sentence. None carries the old remedy.
+- New forms. AC-2.23 asserts the class contract on the mounted DOM, the suite's DOM-test form (Test Conventions, DOM component tests),
+  and turns A-12's consequence into coverage: it follows. The parse count's window, taken on the editor without its React render,
+  counts the passes' parses alone. My revision 2 note that the count also takes `decorate`'s parses no longer applies, and the
+  colouring's cost stays in the mounted timed limb. It follows. The two new caret rows, the `roundTripInputs.ts` edit rule, the AN-8
+  spellcheck note, QAF-10's conditional exit and AC-2.20's `.fails` read are criteria wording, with no architectural form.
+
+**Verdict on revision 3:** APPROVED. No new finding. AF-1 to AF-7 are resolved. This document stays open for the M1 fold's delta and
+this chain's closing pass (A-11).
 
 ## Verdict
 
