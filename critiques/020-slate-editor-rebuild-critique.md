@@ -32,6 +32,7 @@ path.
 | Date | Handoff | Request | Summary |
 |---|---|---|---|
 | 2026-11-26T02:55 | steering-020 (brief `steering/020-brief-critic.md`) | cycle 1 pass 1: plan revision 1, whole-document read | First pass of the cycle, so the whole plan was read at `37b92171`. New findings: F-1 to F-15 (1 HIGH, 9 MEDIUM, 5 LOW), all OPEN. Verdict REQUEST REVISION. M2's size as one milestone is approved. F-1 carries an owner-needing item, sent to steering. Five open questions (OQ-3 to OQ-7) are listed; each rides an M1 step. At the seam, F-4 and F-6 were marked as duplicates of QA Phase 1's QAF-1, QAF-2 and QAF-4. |
+| 2026-11-26T03:04 | steering-020 (message after the clear) | resume, no pass | Resumed after a `/clear` from this document's Resumption State at `9725fccd`. The cache-warm wake is armed again. Re-read: the session-start reads, this document, the plan's Decisions Register and the rulings file whole. Rulings block 03:02Z read: F-1's owner item is disposed by steering (D-7 holds and is not re-put; AN-8 takes the keyboard route's readable limbs), so Question 1 no longer waits on him; F-1's plan-text limbs stay OPEN until revision 2 is read. No claim in this document was re-verified. The plan's working tree shows revision 2 in progress and uncommitted (`git diff --numstat`: 94 added, 70 removed); only its Decisions Register was read, and nothing is judged from it. Record check: PASS, 256 baselined. |
 
 ## Verdict
 
