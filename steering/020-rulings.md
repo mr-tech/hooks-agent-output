@@ -393,3 +393,20 @@ mounted test member." Reading (this thread's; he vetoes from this record): not m
 unapproved for implementation, production size unchanged; not put to him. No owner question open (Status-Detail). The planner reports
 the critic (cycle 2 pass 3), the architect's delta and QA Phase 1's re-key cued; implementation starts once all three approve
 revision 6.
+
+## 2026-11-26T13:33Z — revision 7 read; the drag and drop limb, revised three revisions running, decided before the next fold
+
+Plan revision 7 (`058fac70`, `Revision: 7`, Status Active, changelog row 13:32, read this turn). Folds critique cycle 3 pass 1 (REQUEST
+REVISION: F-23 MEDIUM, the drag wrapper overwriting the clipboard on a caret-only Ctrl+C/Ctrl+X; F-24 LOW; R-15), the architect's delta
+on revision 6 (APPROVED, R-13) and QA's QAF-17, QAF-18 (R-14). Delta: the wrapper writes only where slate-dom's original wrote; the drag
+half driven by a dispatched `dragstart`; the drop's deletion named as the drive, the move to B-13's walk; a caret copy and cut member;
+AC-2.11 an operations-per-changed-line limb on the plain and empty fills; X-17 states steering's readings. "Size against the ask: M2's
+production size unchanged (one condition in the wrapper); two more test members." Reading (this thread's): not milestone-level; not put
+to him. No owner question open.
+**Three consecutive revisions** (changelog rows 5, 6, 7, read this turn): the Fragments constraint's drag write and its drop member
+(added rev 5; place and split rev 6; condition and drive rev 7); AC-2.11 (a new limb each revision). **Decision (this thread's, under
+steering.md § Standing check):** for the next fold, a gate's finding below HIGH on the Fragments drag write, the drop member or
+AC-2.11 is recorded in the plan as a stated limit and carried to code review and QA Phase 2, with no revision and no further gate
+round on it; a HIGH finding takes a revision as usual. Reason: each fold so far opened a new sub-HIGH item on the same limb (F-23 was
+the wrapper introduced by AF-9's fold), and the limb's behaviour is exercised by the mounted test members and B-13's walk at Phase 2.
+**Recipients:** `planner-hooks-020` (folds by it); `critic-hooks-020`, `architect-hooks-020`, `qa-hooks-020` (reading revision 7 now).
