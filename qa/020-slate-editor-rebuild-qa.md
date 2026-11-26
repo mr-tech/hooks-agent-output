@@ -4,13 +4,13 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
 Status: Awaiting Implementation
-Status-Detail: "Phase 1 re-keyed on plan 020 revision 2 (record 1bbb25cd). QAF-1 to QAF-8 are folded. Four new findings go to the planner (QAF-9 to QAF-12; QAF-10 and QAF-12 MEDIUM). The M1 fold re-keys this phase again. Phase 2 starts at the code review's committed verdict."
+Status-Detail: "Phase 1 re-keyed on plan 020 revision 3 (record 13acaa4). QAF-1 to QAF-12 are folded. One new LOW finding (QAF-13). The M1 fold re-keys this phase again. Phase 2 starts at the code review's committed verdict."
 Phase: 1
 ---
 
 # QA Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
 
-**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 2 (record `1bbb25cd`), read as the diff from revision 1 (`37b92171`), which this phase read in full.
+**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 3 (record `13acaa4`). Read as diffs from revision 1 (`37b92171`, read in full), through revision 2 (`1bbb25cd`).
 **Brief**: `steering/020-brief-qa.md` and `steering/020-brief-common.md`, both read in full.
 **Captures**: `verification/020/qa/phase1/` (README there).
 
@@ -20,6 +20,7 @@ Phase: 1
 |------|---------------|---------|---------|
 | 2026-11-26T02:40 | steering-020 (brief `steering/020-brief-qa.md`) | Phase 1 on plan revision 1 | Phase 1. Baselines re-taken at website `48eb60a` in an export: offline suite, typecheck, eslint, `pnpm test:discord`. The text classes and the paste population re-derived. Side-effect register, infrastructure, named mutants, blocking-condition register B-1 to B-9. Findings QAF-1 to QAF-8 go to the planner as one batch. Status `Awaiting Implementation`. |
 | 2026-11-26T03:10 | planner-hooks-020 (revision 2, record `1bbb25cd`) | Phase 1 re-key on revision 2's delta | Phase 1 re-key (§ Phase 1 re-key on revision 2). QAF-1 to QAF-8 are folded, each checked in the delta. New findings QAF-9 to QAF-12. NM-17 to NM-20 added. B-8's instrument is moved to the page-error event, shown at 03:08Z. Rows B-10 to B-12 added; B-1 amended. |
+| 2026-11-26T03:15 | planner-hooks-020 (revision 3, record `13acaa4`) | Phase 1 re-key on revision 3's delta | Phase 1 re-key (§ Phase 1 re-key on revision 3). QAF-9 to QAF-12 are folded, each checked in the delta. New finding QAF-13 (LOW). NM-21 added. |
 
 ## Method, and what this pass ran
 
@@ -376,6 +377,35 @@ QAF-12 MEDIUM Phase 1
 The class contract (Design constraints) is a behaviour the plan keeps. At the base, no assertion fails if it is lost, except for the emoji element. No editor test reads `blockQuoteContainer`, `blockQuoteDivider`, the code line's class or its `spellCheck={false}` (above). The rebuild replaces the quote and code element shapes, which is exactly where a rename slips. The class contract's only check is UAT's look (AC-2.9's human form), and that sees styling, not `spellCheck`. By the severity floor this is MEDIUM. The property wanted: a mounted render asserts each contract class on its construct and the code line's `spellcheck="false"`, seen red under NM-19.
 
 The re-key's Assumption Not Checked stands as § Assumption Not Checked states: 019's walk scripts are unrun at `48eb60a`. The plan now records UAT as its owner (Testing Strategy, Walks).
+
+## Phase 1 re-key on revision 3
+
+Read: the plan's diff `1bbb25cd..13acaa4`, every hunk.
+
+**QAF-9 to QAF-12, as folded.** Each was checked in the delta:
+- QAF-9: AC-2.2 cites `verification/019/code-review/m6fix3-2b82972/crprobe.paste-differential.test.tsx.txt`.
+- QAF-10: AC-2.15's conditional exit from AC-2.1 and AC-2.3's typed limb, decided at the M1 fold; listed in Owed re-verdicts.
+- QAF-11: AC-2.10's window, on the editor without its React render, so it counts the passes' parses alone. The colouring's cost sits in the timed limb.
+- QAF-12: AC-2.23, on the mounted DOM, seen red under NM-19.
+
+None is open.
+
+**Re-derived this pass.**
+- `roundTripInputs.ts` imports only `discordInputs` and `markdownGenerator` (`git show 48eb60a:…`, its two `import` lines), as revision 3 states.
+- The class contract's source: `renderElementFactory.tsx` at `48eb60a` renders `className="codeBlock" spellCheck={false}`, `className="blockQuoteContainer"` with a `blockQuoteDivider` span, and `classNames('inline-element inline-void', isEmbed && 'inline-element__embed')`, as AC-2.23 lists. It also renders `className='discord-visualizer__emoji'` on the emoji image (QAF-13).
+
+**Strategy additions for revision 3's new limbs.**
+- **The Undo constraint.** Every pass operation lands in its edit's batch, and the passes after an undo or redo apply none. On the prototype this is AN-1's read. In M2 it is a mechanism rule with no criterion of its own until the M1 fold writes AC-2.6's undo row and the engine-ready rule. NM-21 is the mutant it owes once the fold names its criterion. The instrument is the `editor.apply` spy the plan names, counting operations from the undo's call to the end of its flush.
+- **AC-2.6's two new rows** (an emoji element removed; a line join). Each gets a member on line 0, a middle line and the last line, with the expected text written by hand. The join row's control is the quote-unmaking row, which is the same keystroke on a quote line's start and has a different expected caret.
+- **AC-2.23.** Coverage is per construct and per full-mode surface. The control in the other direction is a plain line, which holds none of the code or quote classes.
+
+**Named mutant added:**
+- NM-21: Undo. A pass applies an operation after an undo or redo, so a later redo replays its batch at stale paths. This is the Undo constraint; its criterion is set by the M1 fold (AC-2.2's undo members, AC-2.6's undo row).
+
+**Finding, revision 3:**
+
+QAF-13 LOW Phase 1
+AC-2.23 and the class contract list six class names. The editor's emoji image also renders `className='discord-visualizer__emoji'` (`website@48eb60a src/components/SlateEditor/utils/renderElementFactory.tsx`), which `src/app/_styles/visualizer.scss` styles. At the base, only `renderElementFactory.emoji-element.test.tsx` reads it, and that is a test M2 may retire under AC-2.20. A rebuilt emoji element that drops the class draws an unstyled image in the editor, and no criterion fails. The property wanted: the class contract lists `discord-visualizer__emoji` on the emoji image, and AC-2.23 asserts it.
 
 ## Implementation Review (Post-Implementation)
 
