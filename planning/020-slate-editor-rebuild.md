@@ -19,6 +19,45 @@ Lane: full
 | 2026-11-26T02:26 | 0 | planner-hooks-new | Written on steering's commission (`steering/020-brief-planner.md`; rulings `steering/020-rulings.md` blocks 02:12Z and 02:15Z). ID minted 20 → 21 (record `a99c8e01`). Cites and closes the sizing document as the decision's carrier (§ Carried from the sizing and plan 019). Scope delta: none; this is the first revision. Size against the ask: the sizing's estimate (about 865 production lines replaced, 459 adapted, 25 of 42 test files rewritten or retired) stands, plus one analysis milestone. |
 | 2026-11-26T02:33 | 1 | planner-hooks-020 | Folds his answers in `steering/020-rulings.md` block 02:31Z (record `31a2b21c`): OQ-1 confirmed becomes D-6; OQ-2, "In all cases, do what Discord does, if able", becomes D-7, with AN-8 (Discord's curly-quote behaviour per route) added to M1 and AC-2.15 rewritten to follow it; P-6 takes steering's refutation run and its `rebuildLines` caveat. Correction: revision 0's OQ-2 option (c) called keeping every character "how Discord's box behaves by the research's read"; the research only lists no rewrite pass, which is not a test, and steering's prompt to him said "untested". Reading Order added (body over 500 lines). Scope delta: M1 gains AN-8, one read on the test server; AC-2.15's member set now comes from that read instead of a route he picks. Size against the ask: unchanged, as revision 0. |
 
+## Resumption State
+
+Checkpointed 2026-11-26 by `planner-hooks-020` at steering-020's ask, at a seam: revision 1 committed (record `37b92171`), the critic
+reading it. Nothing uncommitted; no scratchpad entry kept; no process running. Website untouched (read only, at `48eb60a`).
+
+- **Waiting on:** the critic's verdict on revision 1. When it lands, fold every gate's findings into one revision, revision 2.
+- **Held for that fold:**
+  - Architect conformance on revision 1, APPROVED_WITH_CHANGES:
+    `architecture/020-slate-editor-rebuild-architecture-findings.md` (record `8c9ab12f`).
+    - AF-1 MEDIUM: name where the passes run. They run before the inner `onChange`, or the write lags (AC-2.5). A pass after undo or
+      redo runs `withoutSaving`. AN-1 gains undo→redo and undo→type→undo members. The architect recommends a snapshot history.
+    - AF-2 MEDIUM: M2 states that the rendered class names (`codeBlock`, `blockQuoteContainer`, `blockQuoteDivider`,
+      `inline-element*`) are kept, because `markdown.scss` and `eslint.config.mjs` read them. A walk looks at a code line and a quote
+      line.
+    - AF-3 MEDIUM: empty lines up to 4,097 join the sized class and the top size of AC-2.10 and AC-2.11. AN-7 reads the base there.
+    - AF-4 INFO, my choice: code state as a line attribute, or derived per document object. If D-1's "Discord's model" binds that
+      detail, the choice is his.
+    - AF-5 LOW: the carry stays in the `insertBreak`/`insertSoftBreak` wrappers. One line in M2.
+    - AF-6 LOW: name the engine-ready trigger for AC-2.19. One line in M2.
+    - Answered to the architect (message sent): OQ-4's "scope delta for him" means the undo behaviour (how much one undo takes back),
+      not the file scope. Revision 2 rewords OQ-4 to say so.
+  - QA Phase 1 on revision 1: `qa/020-slate-editor-rebuild-qa.md` (record `e49f2bf1`), § Findings; captures
+    `verification/020/qa/phase1/`. Its baselines at `48eb60a`: offline suite 4,785 of 4,785, exit 0; eslint 8 errors; test:discord 41 of 41.
+    - QAF-1 MEDIUM: AC-2.2's 246 becomes 81 at `48eb60a` (`paste-diff/freshfail-keys-48eb60a.json`).
+    - QAF-2 MEDIUM: 019's paste probe pastes before the hidden marker, and its text and caret limbs fail falsely. State where a paste
+      into a quote line lands.
+    - QAF-3 MEDIUM: add curly-quote texts to the corpus class. AC-2.15 gains a load-alone member: no draft written on open (SE-1).
+    - QAF-4 LOW: name the six Surface values; partial mode runs under `embedTitle` and `embedTitleWithUrl`.
+    - QAF-5 LOW: `gen:469`, B1's 12 texts and the paste keys become suite literals.
+    - QAF-6 LOW: AC-2.21 runs `next build` before the typecheck.
+    - QAF-7 LOW: the `max-len` warning in `onChange.ts`. Planner's intent: in scope, since AC-2.18 should read `--max-warnings=0`.
+    - QAF-8 MEDIUM: AC-2.9 needs a positive fixture: a `> ` line inside a fence opened on a `> ` line carries.
+    - QA's registers for the implementer, cited through the plan: SE-1 to SE-6, NM-1 to NM-16, B-1 to B-9 (B-9 withdrawn).
+- **On fold:**
+  - Revision 2's changelog row names all three gates.
+  - Run the count and OQ sweeps, then check-repo.
+  - Cue steering (critic re-read; architect and QA re-read of the delta).
+  - Update the Reading Order's owed re-verdicts table.
+
 ## Reading Order
 
 Each role reads these sections, in order; everything else is reference, reached when a named section cites it.
