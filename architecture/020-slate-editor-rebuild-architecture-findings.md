@@ -3,29 +3,27 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Delta pass on plan 020 revision 4, the M1 fold (record b544dabc): APPROVED_WITH_CHANGES on AF-8 MEDIUM (the fragment-insert path on drop). AF-1 to AF-7 resolved. Open for the fold of OQ-8 and OQ-9 and this chain's closing pass (A-11)."
+Status-Detail: "Delta pass on plan 020 revision 5 (record 3e03c7ea): APPROVED_WITH_CHANGES on AF-9 MEDIUM (the drag write's form) and AF-10 MEDIUM (the line write's scope on emoji-free lines). AF-1 to AF-8 resolved. Open for revision 6's delta and this chain's closing pass (A-11)."
 ---
 
 # 020 — architecture conformance: the editor rebuild
 
 ## Resumption State
 
-Written 2026-11-26T06:43 at steering's checkpoint request (`steering-020`), after the delta pass on revision 4 (record `2fa71fa`).
+Written 2026-11-26T10:12, after the delta pass on revision 5 (record `3e03c7ea`).
 
-- **Done.** Conformance pass on revision 1 (AF-1 to AF-6); delta passes on revisions 2 (AF-7, which corrects AF-1 (b)), 3 (APPROVED)
-  and 4 (AF-8 MEDIUM, the fragment-insert path on drop). `planner-hooks-020` registered AF-8 as R-7 (record `f25e4a52`) and parked
-  it for revision 5. Its added case, a paste from another Slate site taking the fragment path, is already in AF-8's text. Record
-  updates landed: `system-architecture.md` (019 limbs, the new Problem Area "Editor exceptions in production leave no signal") and
-  `website.md` A-12 (rows 23, 24).
-- **Next.** The delta pass on revision 5, when the planner's message names it: `git diff b544dab <rev5> --
-  planning/020-slate-editor-rebuild.md`. Check that AF-8 names (a) or (b) and gives the drop member a node drive. Read the critic's
-  cycle 2 fold and AN-9's answers (OQ-8, OQ-9) for any new form. Then write § Delta pass, revision 5, a changelog row and the
-  Status-Detail, commit, and message the planner.
+- **Done.** Conformance pass on revision 1 (AF-1 to AF-6); delta passes on revisions 2 (AF-7, which corrects AF-1 (b)), 3 (APPROVED),
+  4 (AF-8) and 5 (AF-8 resolved; AF-9 and AF-10 MEDIUM). Record updates landed: `system-architecture.md` (019 limbs, the Problem
+  Area "Editor exceptions in production leave no signal") and `website.md` A-12 (rows 23, 24).
+- **Next.** The delta pass on revision 6, when the planner's message names it: `git diff 3e03c7ea <rev6> --
+  planning/020-slate-editor-rebuild.md`. Check that AF-9 names the `setFragmentData` wrapper and adds the mounted drag-write member,
+  and that AF-10 takes the narrower form or cites a reading over 4,097 empty and 2,048 `a` lines. If steering asks me to take that
+  reading, run it only after its refutation run ends (`verification/020/steering/an7-stop-refutation.md`), in a capped scope.
 - **Later.** This chain's closing pass, no later than devops Stage 1: restate or retire A-11 from the implemented tree, then close
   this document. Plan M3 "Record updates" carries it.
 - **Open elsewhere.** `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4) and its entries
   from 2026-11-18 to 2026-11-23 (its changelog row 2026-11-26T02:42).
-- **Trees.** Website `master` `48eb60a`, untouched by this session. agent-output HEAD `28dd452b` at writing, with nothing of mine
+- **Trees.** Website `master` `48eb60a`, untouched by this session. agent-output HEAD `3e03c7ea` at writing, with nothing of mine
   uncommitted. Captures kept: `verification/020/architect-conformance/` (committed). Scratchpad: nothing kept.
 - **Questions out.** None.
 
@@ -33,6 +31,7 @@ Written 2026-11-26T06:43 at steering's checkpoint request (`steering-020`), afte
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-26T10:12 | architect-hooks-020 | Delta pass on plan 020 revision 5 (record `3e03c7ea`); § Delta pass, revision 5. APPROVED_WITH_CHANGES on AF-9 MEDIUM (where the drag's `text/plain` write sits) and AF-10 MEDIUM (the line write's scope on emoji-free lines, untimed at the stated extreme). AF-8 resolved | From `planner-hooks-020`'s message. Read as `git diff b544dabc 3e03c7ea` on the plan, with `slate-react` and `slate-dom` 0.123.0, website `48eb60a` and the prototype's `passes.ts.txt` read. Nothing was run. Timing was deferred so it would not load steering's refutation run (block 10:11Z). |
 | 2026-11-26T06:17 | architect-hooks-020 | Delta pass on plan 020 revision 4, the M1 fold (record `b544dabc`); § Delta pass, revision 4. APPROVED_WITH_CHANGES on AF-8 MEDIUM. `website.md` A-12 gains `discord-visualizer__emoji` | From `planner-hooks-020`'s message. Read as `git diff 13acaa44 b544dab` on the plan, with `slate-dom` and `slate-react` 0.123.0 and website `48eb60a` `visualizer.scss` read. Nothing was run. |
 | 2026-11-26T03:14 | architect-hooks-020 | Delta pass on plan 020 revision 3 (record `13acaa44`); § Delta pass, revision 3. APPROVED; AF-7 resolved; no new finding | From `planner-hooks-020`'s message. Read as `git diff 1bbb25cd 13acaa4` on the plan. Nothing was run. |
 | 2026-11-26T03:09 | architect-hooks-020 | Delta pass on plan 020 revision 2 (record `1bbb25cd`); § Delta pass, revision 2. APPROVED_WITH_CHANGES on AF-7 MEDIUM. AF-1 to AF-6 resolved as folded. AF-1 (b)'s remedy gets a reconcile note (my error) | From `planner-hooks-020`'s message. Read as `git diff 37b92171 1bbb25c` on the plan, with `slate-history` and `engine.ts` at `48eb60a` re-read. Nothing was run. |
@@ -319,6 +318,77 @@ AF-8 MEDIUM
 
 **Verdict on revision 4:** APPROVED_WITH_CHANGES on AF-8 alone. Everything else in the M1 fold conforms. OQ-8 and OQ-9 are his, and
 the revision that folds his answers comes back to this pass on its delta.
+
+## Delta pass, revision 5 (record `3e03c7ea`)
+
+Read as `git diff b544dabc 3e03c7ea -- planning/020-slate-editor-rebuild.md`. Re-read for this pass: `slate-react` 0.123.0
+`dist/index.js` `Editable` `onDragStart` and `onDrop` and `isEventHandled`; `slate-dom` 0.123.0 `dist/index.js` `insertData`,
+`insertFragmentData` and `setFragmentData`; website `48eb60a` `SlateEditor/utils/onCopy.ts`, `withNormalizeNode.ts` (`rebuildLines`,
+the `getDirtyPaths` override), `DiscordContentEditor/Desktop.tsx` (the `engine === 'pending'` gate) and `git grep "dynamics/SlateEditor"`
+(2 importers, tests left out); the prototype's `passes.ts.txt` `codePass` and `foldedLine`; `an9a-abba2-summary.txt`. Nothing was
+run. I did not time anything: steering's refutation run started 10:1xZ (block 10:11Z), and a run of mine on the same box would load
+both.
+
+**What conforms.**
+- AF-8 RESOLVED, as option (a). `slate-dom` `insertData` calls `insertTextData` exactly when `insertFragmentData` returns false, so
+  one override closes both fragment sources. It is an editor-method override, the plugin pattern (`website.md` A-11). The drop and
+  foreign-fragment members are driven through `editor.insertData` with a stub, as AF-8 asked. The drag half the planner added is
+  right: `setFragmentData` sets `text/plain` from `getPlainText` of the DOM clone, and an emoji element is an image there. Its form
+  is AF-9.
+- Engine state. The premise holds at `48eb60a`: `Desktop.tsx` renders `null` while `engine === 'pending'`, and `Desktop.tsx` and
+  `Mobile.tsx` are the only importers. Retiring the settle removes AF-6's trigger and AF-7 (ii). Both were right for a window no
+  mount reaches, so neither is owed any more. X-15 names the condition that re-opens it.
+- The passes' line write follows `48eb60a`'s own form. `rebuildLines` applies `remove_node` then `insert_node` under
+  `rebuilding.add(editor)`, and `editor.getDirtyPaths` returns `[]` while it rebuilds. The fold, with code state carried in the
+  replacement as `rebuildLines`' line carries its type, makes redo replay the base's operations. The selection line and `blockQuote`
+  lines keep `set_node`, which keeps the selection's mapping and the marker. AF-10 is the scope of the replacement.
+- AC-2.11's undo and redo limb, AC-2.6's undo row (QAF-14, F-20), the engine-rejected table and AC-2.19 are criteria wording on run
+  evidence, with no new form.
+
+AF-9 MEDIUM
+- **What.** The Design constraint "Fragments" says that a drag inside the editor writes the copy's text to `text/plain`, but not
+  where that write sits. The obvious home, an `onDragStart` prop on `Editable`, fails either way it goes:
+  - `Editable` `onDragStart` calls the prop first, through `isEventHandled`. If the prop does not mark the event handled, Slate then
+    calls `ReactEditor.setFragmentData(editor, event.dataTransfer, 'drag')`, which writes `text/plain` from the DOM clone over the
+    prop's value. The emoji is lost, as with no write at all.
+  - If the prop does mark it handled, Slate skips `state.isDraggingInternally = true` and the void selection. `onDrop` then does not
+    delete the dragged range, so a move becomes a copy, and a drag that starts on an emoji element does not select it.
+- **The form that works.** Wrap `editor.setFragmentData` in the plugin. Call the original, then set `text/plain` to `flattenNodeText`
+  of `editor.getFragment()`. That is the plugin pattern (A-11, beside the `insertFragmentData` override). It covers drag, copy and cut
+  in one place, and it leaves `onCopy.ts`'s result unchanged, since that reads the same fragment into the same flattening.
+- **Test.** The node drive hands `insertData` a hand-built stub. So the drag's write is not exercised, and neither of the failures
+  above can turn the case red. `setFragmentData` needs a DOM range (`DOMEditor.toDOMRange`), so the write is driven in the `dom`
+  project: mount the editor, select a range holding an emoji element, dispatch `dragstart` on it with a data-transfer stub, then read
+  `text/plain`. Seen red against the prop form, and red on the moved-not-copied text after the drop for the handled variant. Unread:
+  whether jsdom's `Range.cloneContents` and slate-dom's `getPlainText` run there. QA Phase 1 runs that. If they do not, the write
+  is walked (RK-4), and the mechanism stays as named.
+- **Required change.** The Design constraint names the form (a wrapper on `editor.setFragmentData`, never an `onDragStart` prop),
+  and the edit class gains the mounted drag-write member above.
+
+AF-10 MEDIUM
+- **What.** The line write replaces "a line whose code state or emoji set the passes change". The prototype does this for every line
+  of type `line` outside the selection (`passes.ts.txt` `codePass`: `foldedLine` returns a line for any such line, emoji or not). So
+  opening a fence over 4,097 empty lines, or over 2,048 `a` lines, now writes two operations a line where revision 4's form wrote
+  one `set_node`. AF-3 measured Slate's cost per operation rising with the document size, and 4,097 empty lines is the plan's stated
+  extreme. AN-9 point 8 timed only the four members over `a🙂` lines. The plan says the rest were "none … re-read on the folded
+  form". The edit ceiling's base at 4,097 empty lines is 247.93 ms. A doubled operation count there is not shown to stay within it
+  plus a quarter. That is an inference, not a reading.
+- **The narrower form.** Replace a line only when its emoji set changes, with its code state folded in. A line whose code state
+  alone changes takes one `set_node`. This keeps the plan's rule "code state is never a separate `set_node` on a line that is also
+  replaced", which is what point 7's redo miss needs (three operations on one line). It keeps emoji-free lines at revision 4's one
+  operation. Point 8's four members are unchanged by it, since every line there holds an emoji. `rebuildLines` at `48eb60a` rebuilds
+  only the lines its emoji check marks stale, which is this narrower scope.
+- **Required change.** Either take the narrower form, or show the stated form inside the ceiling on the fence members over 4,097
+  empty lines and 2,048 `a` lines, on AN-7's harness (its `empty` and `plain` fills), ABBA against `48eb60a`, edit and redo. The
+  measurement is owed under either choice before the stop's release covers those members. It is not in steering's refutation brief,
+  which names the `a🙂` members only. I can run it after that run ends, on steering's word.
+
+**Bears on A-11's restatement** (this chain's closing pass). The line write keeps two parts of today's mechanism: the whole-line
+replacement and the `getDirtyPaths` suppression while it runs. So the restated A-11 keeps a sentence on each. The Fragments
+overrides, `insertFragmentData` and AF-9's `setFragmentData`, join its list of wrapped editor methods.
+
+**Verdict on revision 5:** APPROVED_WITH_CHANGES on AF-9 and AF-10. AF-8 is resolved, and everything else in the delta conforms.
+Neither finding needs him: AF-9 names a form, and AF-10 is a form choice or a measurement.
 
 ## Verdict
 
