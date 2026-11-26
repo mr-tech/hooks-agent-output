@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Revision 4 folds M1's analysis (AN-1 to AN-8, record a8ab8798); it opens critique cycle 2, and the architect and QA Phase 1 re-read the delta. Not approved for implementation: two owner items are open (OQ-8, the settle after the engine loads; OQ-9, AN-7's fired stop on fences over emoji lines), each blocked on AN-9, commissioned to the analyst at this revision."
-Revision: 4
+Status-Detail: "Revision 5 folds AN-9 (a) and every gate's findings on revision 4 (AF-8, QAF-14, F-19 to F-21); no owner question is open (OQ-8 closed, OQ-9 resolved). Critique cycle 2 pass 2, the architect's delta and QA Phase 1's re-key read it. Not approved for implementation: AN-7's stop is held by steering until its refutation re-run of AN-9's timings (block 09:11Z)."
+Revision: 5
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
 Lane: full
@@ -30,35 +30,7 @@ Lane: full
 | 2026-11-26T06:20 | R-7 | planner-hooks-020 | Registered the architect's delta pass on revision 4: APPROVED_WITH_CHANGES, AF-8 MEDIUM (`architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 4, record `2fa71fa4`). Parked as a Planner batch row; held for one fold with the critic's cycle 2 verdict and AN-9. |
 | 2026-11-26T06:20 | R-8 | planner-hooks-020 | Registered QA Phase 1's re-key on revision 4: QAF-13 and NM-21 folded; Axiom B answered; QAF-14 LOW new (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 4, record `2a7cdcca`). Parked as a Planner batch row; held for the same fold. |
 | 2026-11-26T06:22 | R-9 | planner-hooks-020 | Registered the critique cycle 2 pass 1 on revision 4: REQUEST REVISION on F-19 HIGH; F-20 and F-21 LOW (`critiques/020-slate-editor-rebuild-critique.md`, record `1d6c5802`). Parked as Planner batch rows for revision 5. AN-9 (b) and (c) held at the analyst pending that revision (message 06:22Z). |
-
-## Resumption State
-
-Checkpointed 2026-11-26T06:17Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 4 committed (record `b544dabc`).
-Nothing uncommitted in the plan; no scratchpad entry kept; no process running. Website untouched (read only; `master` at `48eb60a`).
-
-- **Pending, outside this session:**
-  - AN-9 (a) to (c), commissioned to `analyst-hooks-020` at revision 4 (message 06:15Z); it confirmed scope and will message when
-    all three are in.
-  - Gate reads of revision 4: critique cycle 2 (`critic-hooks-020`), architect delta (`architect-hooks-020`), QA Phase 1 re-key
-    (`qa-hooks-020`), each messaged 06:15Z.
-  - Steering holds AN-7's stop until OQ-9 is ready (rulings block 06:17Z, record `f6453d3`).
-- **Next, when AN-9 lands:**
-  - Read AN-9.
-  - Compose OQ-8 and OQ-9 with options, who acts and a recommendation, per lifecycle `references/escalation.md`, and send both to
-    steering in one message. The OQ-8 options are AN-1 point 5's table plus the no-settle case.
-  - All three gates' verdicts on revision 4 are registered (R-7 to R-9) and parked in the Planner batch. AN-9 (b) and (c) are
-    held at the analyst under F-19. (a) is answered (analysis § AN-9, record `4e0feb49`): `48eb60a`'s `rebuildLines` form meets
-    the ceiling on 8 of 8 cells. A follow-up is commissioned (message 07:19Z): the selection-line exception (the analysis's
-    gap 8), its timings, and undo/redo timing under that form. OQ-9 is expected to close in the chain on that report.
-  - AF-8, planner's lean (read, not run): (a) alone may drop a dragged emoji, because slate-dom `setFragmentData` writes
-    `text/plain` from the DOM. So a drag would write the text the site's `onCopy` writes (`flattenNodeText`), and the drop
-    member asserts that an emoji survives. Revision 5 folds the batch with AN-9 (a) and his OQ-9 answer: F-19's
-    re-derivation (OQ-8 is put to him only if something of it survives), AC-2.11's ceiling for the four fence members over
-    `a🙂` lines, AF-8's closure and QAF-14/F-20's expected selections.
-- **Approach notes:**
-  - Planner choices made at revision 4 (agent-authored): `slate-history`; the fence count with 019's run; the strip on the input
-    path.
-  - A gate finding against any of them is answered from the analysis's figures.
+| 2026-11-26T10:09 | 5 | planner-hooks-020 | Folds AN-9 (a) (analysis § AN-9 points 1 to 8, records `4e0feb49`, `0ba04950`, `88cc811e`) with the five Planner batch rows: the architect's AF-8 (R-7), QA's QAF-14 (R-8) and the critique's F-19 to F-21 (R-9). It also takes steering's block 09:11Z (AN-7's stop held for its refutation re-run). The arguments live in those documents. OQ-8 is closed under F-19 and OQ-9 is resolved by AN-9's measurement, so no owner question is open; the Resumption State of 06:17Z is discharged. Scope delta: M1 withdraws AN-9 (b) and (c). M2 gains three Design constraints, Engine state, The passes' line write (`48eb60a`'s `rebuildLines` form with code state folded in) and Fragments (option (a), with the drag writing the copy's text), and the drop and foreign-fragment members. AC-2.11 gains an undo and redo limb on the four fence members. AC-2.19 is re-aimed from the pending window to the rejected state. The engine-ready member and its settle are removed, with X-15 to X-17. Size against the ask: M2's production size unchanged (one write form chosen, one Slate default overridden, one wrapper added); M1 smaller by two items. |
 
 ## Reading Order
 
@@ -78,8 +50,9 @@ Each role reads these sections, in order; everything else is reference, reached 
 |---|---|---|---|
 | Revision 2's delta from revision 1 | revision 2's commit | critic (cycle 1 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic APPROVED for M1 to start (`b3e26ae1`); architect AF-7 (`56ee1c72`); QA QAF-9 to QAF-12 (`38a0b453`); all folded at revision 3 |
 | Revision 3's delta from revision 2 | revision 3's commit | critic (F-16 to F-18 landed); architect (AF-7 landed); QA Phase 1 (re-key) | Closed: architect APPROVED (`8d86484`); QA re-keyed, QAF-13 parked in the Planner batch (`cee99732`); critic APPROVED for M1 to start, cycle 1 closed (`11a15085`) |
-| Revision 4's delta from revision 3, the M1 fold (Design constraints' Undo, carry, engine-ready and code-state lines; the engine-not-ready table; the edit class; AC-2.2's named members; AC-2.6's drop and undo rows; AC-2.7's counts; AC-2.8; AC-2.9's select-all cells; AC-2.10's count and readings; AC-2.11's growth and ceiling; AC-2.15; AC-2.16; AC-2.19; AC-2.23; AC-2.24; OQ-3 to OQ-9; AN-9; M3's rollback) | revision 4's commit | critic (cycle 2); architect (conformance, delta); QA Phase 1 (re-key) | Open: critic REQUEST REVISION, F-19 to F-21 (`1d6c5802`, R-9); architect AF-8 (`2fa71fa4`, R-7); QA re-keyed, QAF-14 (`2a7cdcca`, R-8); both parked in the Planner batch |
-| AC-2.11's ceiling for the four fence members over `a🙂` lines (OQ-9) and AC-2.19's settle limb with its undo rule (OQ-8) | the revision that folds AN-9 and his answers | critic; architect; QA Phase 1 | Not yet decidable: AN-9 and his answers outstanding |
+| Revision 4's delta from revision 3, the M1 fold (Design constraints' Undo, carry, engine-ready and code-state lines; the engine-not-ready table; the edit class; AC-2.2's named members; AC-2.6's drop and undo rows; AC-2.7's counts; AC-2.8; AC-2.9's select-all cells; AC-2.10's count and readings; AC-2.11's growth and ceiling; AC-2.15; AC-2.16; AC-2.19; AC-2.23; AC-2.24; OQ-3 to OQ-9; AN-9; M3's rollback) | revision 4's commit | critic (cycle 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic REQUEST REVISION, F-19 to F-21 (`1d6c5802`, R-9); architect AF-8 (`2fa71fa4`, R-7); QA re-keyed, QAF-14 (`2a7cdcca`, R-8); all folded at revision 5 |
+| Revision 5's delta from revision 4 (Objective; OQ-7 to OQ-9; M1 AN-1 and AN-6 re-status lines, AN-9 and its Acceptance; Design constraints' Undo, Engine state, The passes' line write, Fragments and Session state; the engine-rejected table; the edit class's drop, foreign-fragment and undo members; AC-2.2's named members; AC-2.6's text, drop and undo rows; AC-2.9's select-all cell; AC-2.11's fence members and its undo and redo limb; AC-2.16; AC-2.19; Testing Strategy; RK-2; X-7, X-15 to X-17) | revision 5's commit | critic (cycle 2 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Open |
+| AN-7's stop, held (block 09:11Z) | steering's refutation re-run of AN-9's edit, undo and redo timings | steering (release, or the question to him) | Open |
 ## Header notes
 
 - **Plan ID** 020, minted from `.next-id` (20 → 21, record `a99c8e01`). Session `planner-hooks-new`, renamed `planner-hooks-020` by
@@ -187,10 +160,11 @@ Behaviour is kept as 019 released it (D-1), except these changes, each with its 
   included (D-7; AN-8; AC-2.15), where `48eb60a` straightens them;
 - after Delete removes a `\` that escapes an emoji at a line's start, the caret stays where the `\` was (AC-2.6). This is the
   planner's choice inside the agreed scope, agent-authored (`planner-hooks-020`), toward the caret rule the other members follow;
-- when the lines become emoji elements after the engine finishes loading, and what the first undo after that does (OQ-8; his);
-- the defects this plan names as fixed: the fired handoffs and UAT-1 (§ Fired handoffs), and two `48eb60a` defects M1 found
-  (AC-2.2's named members): the undo of a merge of two quote lines drops a marker, and redo after typing an emoji while the engine
-  loads corrupts the text.
+- a drop inside the editor inserts the text a copy of the dragged range writes, as a paste of it would, where `48eb60a` inserts the
+  dragged nodes whole (Design constraints, Fragments; architect AF-8). This is the planner's choice, agent-authored
+  (`planner-hooks-020`): it follows Discord's box (research P1-6) and the site's own copy (`onCopy.ts`);
+- the defects this plan names as fixed: the fired handoffs and UAT-1 (§ Fired handoffs), and one `48eb60a` defect M1 found (AC-2.2's
+  named member): the undo of a merge of two quote lines drops a marker.
 
 The scope statement, verbatim (block 02:15Z): "In: website `src/components/SlateEditor/**` (production and its `__tests__`) and
 `src/@types/slate.d.ts`; the mounting files above only as far as the editor's props contract changes (the sizing reads that contract
@@ -253,7 +227,7 @@ Premises read this pass, each at website `48eb60a`:
 - **P-8 (read).** `index.tsx` holds `useEffect(() => { if (!partialMarkdown) editor.children = descendants; },
   [string.split('`').length])`, one of handoff 67001740's eight lint errors (`react-hooks/immutability`). What it is for is unread.
 
-OPEN QUESTIONS for him (put through steering; OQ-8 and OQ-9 open):
+OPEN QUESTIONS for him (put through steering; none open):
 
 OPEN QUESTION [RESOLVED] OQ-1 (D-2's register text): he confirmed the wording by selection; D-6.
 
@@ -261,20 +235,15 @@ OPEN QUESTION [RESOLVED] OQ-2 (the smart-quote repair): he answered in his own w
 D-7. The question's premise that the repair's reason was unknown was wrong: the source records it (P-6). Steering disposed the
 correction without re-putting the question (block 03:02Z), and AN-8 reads the keyboard route.
 
-- **OPEN QUESTION OQ-8 (his; blocked on AN-9 (b) and (c)).** When the lines become what a fresh load builds after the engine
-  finishes loading, and what the first undo after that does. At `48eb60a` nothing settles at ready; a line settles when it is next
-  edited, and redo after that window corrupts the text (AN-1 point 5, run). AN-1's table gives what a user sees under each rule the
-  prototype ran: clear the history at the settle (the typing done before the engine was ready can no longer be undone); save the
-  settle as its own undo entry (the first undo turns every emoji on those lines back into text until the line is next edited); or a
-  snapshot history (not taken: AN-1). The third candidate, no settle, a line settling when next edited as today, was not run on the
-  prototype; AN-9 (b) runs it and AN-9 (c) reads Discord's own rule. Then the options go to him through steering, with the
-  planner's recommendation.
-- **OPEN QUESTION OQ-9 (his; blocked on AN-9 (a)).** AN-7's stop fired on AC-2.11's ceiling: opening or closing a code block over
-  lines holding emoji costs 3.4 to 6.4 times `48eb60a` on the prototype (173 ms against 33 ms at 1,000 such lines). Every other
-  member is at or under `48eb60a`. Whether that is a cost of the design or of the prototype is not yet known: AN-9 (a) profiles it.
-  Then the options (M2 held to the ceiling; or the ceiling for those four members set at a measured figure he accepts) go to him
-  through steering, with the planner's recommendation. The six keystroke cells AN-7 also reported past `48eb60a` plus a quarter
-  are all under 5 ms, and AC-2.10 bounds a keystroke by 16 ms, not by `48eb60a`, so they miss no criterion.
+- **OPEN QUESTION [CLOSED] OQ-8 (the settle after the engine loads).** Never put to him: no production mount renders the editor
+  while the engine is pending, so no editor sees the engine become ready (critique F-19; AC-2.19). AN-9 (b) and (c) are withdrawn.
+- **OPEN QUESTION [RESOLVED] OQ-9 (AN-7's fired stop on fences over emoji lines).** The miss was the prototype's cost, not the
+  design's. `48eb60a`'s own write form, with code state folded into the line's replacement, meets the ceiling on every cell: edits 8
+  of 8, undo 4 of 4, redo 4 of 4 (AN-9 point 8, run; Design constraints, The passes' line write). So the first option, M2 held to
+  the ceiling, is met with nothing relaxed, and there is no choice left for him. AN-7's stop stays held until steering's refutation
+  re-run of the edit, undo and redo timings (block 09:11Z). After it, steering releases the stop or puts the question to him.
+  AN-7 also reported six keystroke cells past `48eb60a` plus a quarter. All are under 5 ms, and AC-2.10 bounds a keystroke by
+  16 ms, not by `48eb60a`, so they miss no criterion.
 
 OPEN QUESTIONS resolved inside the chain (the analyst's, M1; analysis `analysis/020-slate-editor-rebuild-analysis.md`, record
 `a8ab8798`):
@@ -282,19 +251,19 @@ OPEN QUESTIONS resolved inside the chain (the analyst's, M1; analysis `analysis/
   case (AN-4, run), and 019's run pairs with the fence count (Design constraints, Code state).
 - **OPEN QUESTION [RESOLVED] OQ-4 (undo).** `slate-history` is kept: it works under the passes on every member AN-1 ran, with the
   carry's strip on the input path and the passes applying nothing after an undo or redo, and one undo takes back what it takes back at
-  `48eb60a` (AN-1 points 1, 3 and 4, run), so undo granularity does not change and nothing goes to him on it. The engine-ready
-  settle's rule is OQ-8.
+  `48eb60a` (AN-1 points 1, 3 and 4, run), so undo granularity does not change and nothing goes to him on it.
 - **OPEN QUESTION [RESOLVED] OQ-5 (the Slate version).** No upgrade: nothing in 0.123.0 to 0.147.4 is needed (AN-2, read). X-9 stands.
 - **OPEN QUESTION [RESOLVED] OQ-6 (UAT-1's cell).** Discord's box leaves one empty plain line (AN-6 point 4, observed); AC-2.9's cell
   says so, with steering's disposition of the paste that follows (block 03:55Z).
-- **OPEN QUESTION [RESOLVED] OQ-7 (handoff ffab0db5, case 2).** The leftover is not in the content the editor writes (AN-6 point 5,
-  run on 276 texts): X-7.
+- **OPEN QUESTION [RESOLVED] OQ-7 (handoff ffab0db5, case 2).** The leftover is inferred not to be in the content the editor writes:
+  `48eb60a` meets AC-2.16's first limb on 276 texts (AN-6 point 5, run). The stored message the handoff names was not read and the
+  local-build reproduction was not done, so the conclusion is AN-6's inference (critique F-21): X-7.
 
 Design choice taken by the planner (architect AF-4, the option pair in the architect's findings): code state stays a stored line
 attribute, which follows the current pattern (`48eb60a` `slate.d.ts` `CustomElement` `type`, `lang`, `startCodeBlock`) and Discord's box
 (`codeBlockState`, research P1-2). AN-7's ceiling miss is on the members over emoji lines, which the derived variant does not remove:
-emoji on lines a fence swallows still change nodes under either form (architect AF-4). So the pair is not put to him; OQ-9 carries the
-miss.
+emoji on lines a fence swallows still change nodes under either form (architect AF-4). So the pair is not put to him. The miss was
+the prototype's write form, closed by the Design constraints' emoji-pass write (OQ-9 resolved).
 
 ## Plan
 
@@ -328,6 +297,9 @@ M2's passes and loader, a part of the sizing's 865 replaced production lines; th
   the engine-ready settle has two candidate rules, each visible to a user: clear the history at the settle, or save the settle as an
   undo entry of its own. Under a snapshot history the settle replaces the current snapshot. Which rule ships is a behaviour change:
   it goes to him through steering as OQ-8, with Discord's form beside it where one is read (D-7's row covers curly quotes only).
+  Superseded at revision 5: AF-7's engine-ready member and the settle rules describe a window no production mount reaches. AN-1 ran
+  them on an editor mounted directly (critique F-19; the analysis's reconcile note on AN-1 point 5). OQ-8 is closed and no criterion
+  rests on them.
 - **AN-2, Slate 0.123.0 to 0.147.4 (OQ-5; research G-10).** Read the changelog over that range for changes to `normalize`,
   `shouldNormalize`, `withoutNormalizing`, `onChange`, decorations, `insertSoftBreak`, `insertData` and `getDirtyPaths`. State whether
   any bears on the rebuild, and whether the rebuild needs the upgrade.
@@ -345,7 +317,9 @@ M2's passes and loader, a part of the sizing's 865 replaced production lines; th
 - **AN-6, released behaviour the criteria rest on, read at `48eb60a` or on Discord's box:**
   - while the engine's wasm is still loading, what the editor builds on load and on edit, on each mount (Desktop, Mobile, the edit
     page's preload), and what settles once it is ready; and, for each row of M2's engine-not-ready table, whether `48eb60a` meets
-    the row (a typed key, a paste and a save in that window; the text kept; any error). This read is the table's enumerator;
+    the row (a typed key, a paste and a save in that window; the text kept; any error). This read is the table's enumerator.
+    Superseded at revision 5: the mounts render no editor while pending (critique F-19). The read stands as the `48eb60a` column of
+    the engine-rejected table, on the editor path the two states share (M2, Engine rejected);
   - what slate-react 0.123.0's drop handler leaves selected after a drop (AC-2.6's drop row);
   - what `index.tsx`'s backtick-count effect (P-8) is for, read by removing it in the export and driving the mounted editor;
   - Ctrl+A then Delete over `> pq` in Discord's box on the test server, as the test account, and the draft text after it (OQ-6);
@@ -397,18 +371,14 @@ M2's passes and loader, a part of the sizing's 865 replaced production lines; th
     design's (any Slate form that keeps emoji as elements pays it, research P3-4) or the prototype's (a form that would meet
     `48eb60a` plus a quarter, named, with a reading of it if it can be built in under an hour). The analysis's recommendation
     "profile the prototype's fence members" is this item.
-  - (b) Run AN-1's engine-ready member under no settle: the passes run only on edits, so a line becomes emoji elements when it is
-    next edited, as at `48eb60a`. Type `b🙂` while the engine is not ready, let it become ready, type one character on that line,
-    then undo, undo, redo, redo; and the same with the character typed on another line. Report what the user sees after each step
-    (text, emoji elements, fresh-load agreement), and whether the passes apply any operation after an undo or redo.
-  - (c) Read Discord's own rule: whether its native formatter loads after the box is shown and re-runs its passes when ready, from
-    the served client's native-markdown init path, read as the research read the rest (the analysis's gap 4). Where it cannot be
-    read, say so with the attempt.
-  Captures under `verification/020/analysis/an9/`. Each answer feeds OQ-8 or OQ-9 and nothing else.
+  - (b) and (c), the settle after the engine loads, are withdrawn under critique F-19, before either ran (OQ-8 closed; the
+    analysis records them as held).
+  Captures under `verification/020/analysis/an9/`.
 
 Acceptance: the analysis document answers AN-1 to AN-9, each with its capture, and is read by the planner. AN-1 to AN-8 are answered
-(record `a8ab8798`, folded at revision 4); AN-9 is open. The revision that folds it
-states, per answer, which criterion it sets or changes, and every changed criterion re-enters critique (§ Revisions).
+(record `a8ab8798`, folded at revision 4). AN-9 (a) is answered (analysis § AN-9 points 1 to 8, records `4e0feb49`, `0ba04950`
+and `88cc811e`), folded at revision 5: it sets the Design constraints' line write and AC-2.11's ceiling, undo and redo limbs, and
+it moves AC-2.6's undo row. Every changed criterion re-enters critique (§ Revisions).
 
 Rollback: none; the milestone writes only the record.
 
@@ -449,18 +419,57 @@ conformance pass, AF-1, AF-2, AF-5, AF-6):
   AN-1's determination, agent-authored: on every member AN-1 ran, undo and redo restore the text with fresh-load lines, the passes
   apply 0 operations after an undo or redo on all 28 cells, the selection equals `48eb60a`'s on 84 of 84 pairs (28 cells, after the
   edit, the undo and the redo), and one undo takes back what it takes
-  back at `48eb60a`; a snapshot history would change undo granularity for every user, in a direction AN-1 did not measure). The
-  engine-ready settle's rule is OQ-8's (his).
+  back at `48eb60a`; a snapshot history would change undo granularity for every user, in a direction AN-1 did not measure).
 - **The carry.** The quote-marker carry stays in the input-path wrappers on `insertBreak` and `insertSoftBreak`, as `48eb60a`'s
   `splitCarrying` does (`website.md` A-11's consequence). The passes read the carried state and clear it when the line's text next
   changes; they never set it. The strip of the marker from a split line also sits on the input path (the two wrappers and the paste
   path), never on `editor.apply`: `slate-history` undoes a `merge_node` with a `split_node`, so an `apply`-level strip drops the
   restored line's marker on undo. That is a defect of `48eb60a` (AN-1 point 3, run: `> a⏎> b⏎> c`, Delete at the end of line 0,
   then undo, gives `> a⏎b⏎> c`), and the prototype with the strip on the input path restores all three of AN-1's merge-undo cases.
-- **Engine-ready.** If OQ-8 keeps a settle, when the engine becomes ready the passes run once with no edit, from an effect keyed on
-  `useEngineState()`, mirroring `index.tsx`'s `decorate` `useMemo`, which keys on the same state
-  (`website@48eb60a src/components/SlateEditor/index.tsx`). At `48eb60a` nothing settles at ready: a line settles when it is next
-  edited (AN-6 point 1, run). AC-2.19 rests on OQ-8.
+- **Engine state.** The editor is mounted only after the engine has settled, and the engine never moves again, so no settle runs
+  and nothing is keyed on the engine becoming ready (critique F-19, re-read this pass at `website@48eb60a`):
+  - `src/components/DiscordContentEditor/Desktop.tsx` and `Mobile.tsx` render their `<SlateEditor` branch as `null` while
+    `engine === 'pending'`;
+  - they are the only importers of `components/dynamics/SlateEditor` (`git grep -n "dynamics/SlateEditor" 48eb60a -- src`, test
+    files left out: 2 lines);
+  - `src/utils/markdown/engine.ts` `startEngine` memoises one `initWasm()` promise and calls `settle` only from its resolve and
+    reject handlers, and no export resets `state`.
+  An editor therefore meets `resolved` or `rejected` for its whole life. In `rejected`, `parseLossless` returns `undefined` (read
+  at `48eb60a`), so the passes make no emoji element and nothing changes later (AC-2.19). The mounts are outside the scope, and
+  AC-2.17 holds them unchanged.
+- **The passes' line write** (the planner's choice on AN-9 (a), run; agent-authored).
+  - A line whose code state or emoji set the passes change is written as one replacement of the line: `remove_node`, then
+    `insert_node` of the line built from its text with its new code state and the emoji elements that state gives. Code state is
+    never a separate `set_node` on a line that is also replaced.
+  - All replacements of one pass run sit inside one `Editor.withoutNormalizing`. While they apply they mark no dirty path, so a
+    built line is already normal.
+  - Excepted, and written by `set_node` or range transforms after that batch, normalised: the line holding the selection, and
+    `blockQuote` lines. AN-9 did not fold quote lines or measure them folded. With the engine rejected, no emoji element arises, so
+    a code-state change is a `set_node`.
+  - This mirrors `website@48eb60a src/components/SlateEditor/utils/withNormalizeNode.ts` `rebuildLines`, whose rebuilt line
+    carries its type. It also mirrors that file's `getDirtyPaths` override (`rebuilding.has(editor) ? [] : …`) and `resolveLine`
+    for the edited line (analysis § AN-9 points 3 and 8, read). A redo then replays exactly `48eb60a`'s operations (point 8).
+  The measured basis is analysis § AN-9 point 8 on this form (`rebuild-clean-sel-fold`; ABBA run 09:12Z to 10:07Z, one-minute load
+  2.3 to 8.1, `verification/020/analysis/an9/an9a-abba2-summary.txt` from `python3 -I an9/an9a-abba2-summary.py.txt an9/`):
+  - the four fence members over `a🙂` lines: edits 0.38 to 0.57 times `48eb60a` at 200 and 1,000 lines; undo 0.92 to 1.01 and redo
+    0.96 to 0.97 at 1,000. Across the four pairings: edits 0.35 to 0.59, undo 0.88 to 1.04, redo 0.92 to 1.02;
+  - the selection equal to `48eb60a`'s on 30 of 30 points;
+  - fresh-load lines after the edit, the undo and the redo;
+  - 0 pass operations after an undo or redo;
+  - 0 operations from a forced `Editor.normalize`.
+  AN-7's per-range insert form misses edits on 8 of 8 (AN-9 point 4). The unfolded whole-line form misses redo on 2 of 4 (point 7):
+  its separate code-state `set_node` is replayed before the replacement, at 3 operations a line, and Slate's `updateDirtyPaths` cost
+  during replay grows with the operations already replayed (point 8, profiled).
+- **Fragments** (architect AF-8; the planner's choice of its option (a), agent-authored). Every paste and every drop goes through
+  `insertTextData`. `insertFragmentData` returns false, so no `application/x-slate-fragment` and no `data-slate-fragment` in
+  `text/html` inserts nodes, whoever wrote it. This follows Discord's box (research P1-6). A drag inside the editor writes to
+  `text/plain` the text the site's copy writes for the same range (`website@48eb60a src/components/SlateEditor/utils/onCopy.ts`, its
+  `flattenNodeText(parsed)` of the fragment). So a drop inserts what a copy and paste of the range would. Why both halves are needed
+  (read, not run): slate-dom 0.123.0 `withDOM` `e.insertData` tries `e.insertFragmentData` first, which decodes either source and
+  calls `e.insertFragment`. slate-react 0.123.0 `Editable` `onDragStart` calls `setFragmentData(…, 'drag')`, and `onDrop` calls
+  `ReactEditor.insertData`. slate-dom's own `setFragmentData` takes `text/plain` from the cloned DOM, where an emoji element is an
+  image with no text, so with option (a) alone a dragged emoji would be inferred lost. At `48eb60a`, `index.tsx` overrides `onCopy`,
+  `onCut` and `onPaste` and no drag handler, and its `onPaste` only refuses input (P-7).
 - **Code state** is a stored line attribute (§ Assumptions, the AF-4 choice), read by the fence count (`website@48eb60a src/components/SlateEditor/utils/codeFence.ts` `isCodeLine`,
   `afterLine`), and the colouring keeps 019's run, a run stopping at a code line (the planner's choice on AN-3 and AN-4,
   agent-authored). The engine's reading, as its own parse per keystroke, exceeds AC-2.10's 16 ms on 33 of 74 cells at the top sizes,
@@ -474,21 +483,24 @@ conformance pass, AF-1, AF-2, AF-5, AF-6):
   read at `48eb60a`). Renaming the element type does not rename the class.
 - **Session state.** The model holds one piece of line state the text does not determine: the carried quote marker (at `48eb60a`
   `CustomElement.carried`, set by `splitCarrying`, never by the loader). AC-2.9 is its criterion; AC-2.1 and AC-2.2 exempt it by
-  name. Any further such state is a deviation the implementer names in the implementation document, with its criterion.
+  name. No input path brings it in from outside `splitCarrying`: a fragment inserts no nodes (Fragments, above). Any further such
+  state is a deviation the implementer names in the implementation document, with its criterion.
 
-**Engine not ready.** While the engine's wasm loads, a user can type, paste and save. Each criterion that takes the engine as an input
-states which holds in that window. AN-6 point 1 ran `48eb60a` against each row (mounted, jsdom; the window lasts from the page's first
-render until the wasm resolves, for every editor mounted in it).
+**Engine rejected.** When the engine's wasm fails to load, the mounts render the editor with the engine `rejected` for its whole
+life (Design constraints, Engine state). A user can then type, paste and save. Each criterion that takes the engine as an input states
+which of its limbs hold in that state. In the `48eb60a` column, AN-6 point 1 ran the editor mounted directly with the engine `pending`
+(jsdom). That is the same editor path as `rejected`: `parseLossless` returns `undefined` in both, and `unitParse.ts` `parseUnit` is the
+editor's one caller (read at `48eb60a`). No run was taken with the state `rejected`.
 
-| Criterion | While the engine is not ready | `48eb60a` (AN-6 point 1) |
+| Criterion | With the engine rejected | `48eb60a` (AN-6 point 1, on the shared path) |
 |---|---|---|
-| AC-2.3 round trip | holds as when ready | met |
-| AC-2.4 no error | holds as when ready | met on the run |
-| AC-2.5 the write | holds as when ready | met |
-| AC-2.6 the caret | holds as when ready, except the emoji row, deferred with AC-2.7 | not read |
-| AC-2.7 emoji per line | deferred to the engine becoming ready: no emoji element is made, and each line's text is kept; when the lines become emoji elements is OQ-8's | no element made while pending; none made at ready either, until the line is next edited |
-| AC-2.8 inside code | holds as when ready (the fence count takes no engine input) | met |
-| AC-2.9 quote lines | holds as when ready (no engine input) | met |
+| AC-2.3 round trip | holds as when resolved | met |
+| AC-2.4 no error | holds as when resolved | met on the run |
+| AC-2.5 the write | holds as when resolved | met |
+| AC-2.6 the caret | holds as when resolved, except the rows that make or remove an emoji element, which do not arise | not read |
+| AC-2.7 emoji per line | no emoji element is made, and each line's text is kept, for the editor's life | no element made |
+| AC-2.8 inside code | holds as when resolved (the fence count takes no engine input) | met |
+| AC-2.9 quote lines | holds as when resolved (no engine input) | met |
 
 **The text classes** used below, carried from 019 and re-derived at `48eb60a` in this pass (paths and symbols read by `git show
 origin/master:<path>`; populations measured by QA Phase 1, `qa/020-slate-editor-rebuild-qa.md` § Populations at the base):
@@ -528,10 +540,14 @@ Its members, each with a driven case:
 - select-all then Delete, select-all then a paste, and cut;
 - an edit away from the selection (selection null, or in another part of the document), and a top-level move of a line (019's
   CR-28, CR-31);
-- drag and drop, driven as slate-react's drop handler emits it;
+- drag and drop inside the editor: the drag's data as the editor writes it, then the drop's `insertData`, driven in node as
+  `editor.insertData` with a data-transfer stub (no `caretRangeFromPoint` needed; architect AF-8). The stub holds the drag's
+  `text/plain` and an `application/x-slate-fragment`, over a range holding an emoji element, a quote line whose marker is
+  carried, and a code line;
+- a paste or drop whose data carries a Slate fragment from elsewhere: `application/x-slate-fragment`, or a `data-slate-fragment`
+  attribute in `text/html`, beside `text/plain`;
 - an emoji inserted by the picker (`setOnInsert`);
-- undo and redo of each member above, an undo of a merge of two quote lines among them (AN-1 point 3), and characters typed while
-  the engine is not ready, then the engine becoming ready, then undo and redo (AN-1 point 5).
+- undo and redo of each member above, an undo of a merge of two quote lines among them (AN-1 point 3).
 No change of the editor's value from outside exists: `index.tsx`'s backtick-count effect (P-8) ran 8,234 times over the 20 mounted
 test files and assigned a different value 0 times, and with it removed the same 1,427 tests pass (AN-6 point 3, run).
 Members not drivable in node (IME composition, the browser's native input path) are residue, walked only (RK-4).
@@ -560,15 +576,19 @@ against `48eb60a` (D-1).
     fails on at `48eb60a`, each a `> `-led text pasted at the start of `>>> a` or
     `>>> a⏎b`, keyed in `verification/020/qa/phase1/paste-diff/freshfail-keys-48eb60a.json` (QAF-1); the off-selection, move and drag
     members.
-  - Two members `48eb60a` fails, found by M1 (each a defect of the released editor, run in the analysis; whether each counts as
-    escaped under the Test Conventions' Axiom B is QA's to state):
-    - the undo of a merge of two quote lines restores both lines' markers: `> a⏎> b⏎> c`, Delete at the end of line 0, then undo,
-      gives `> a⏎> b⏎> c`; and `>>> ab⏎> cd`, a selection from the middle of line 0 to the middle of line 1, Delete, then undo,
-      gives `>>> ab⏎> cd` (AN-1 point 3; `48eb60a` gives `> a⏎b⏎> c` and `>>> ab⏎cd`; runs in
-      `verification/020/analysis/prototype/merge-undo.jsonl`);
-    - typing `b🙂` while the engine is not ready, the engine becoming ready, then undo and redo, gives back the typed text
-      (`48eb60a`'s redo turns `a🙂b🙂` into `ab🙂🙂`; AN-1 point 5, `an1-engine.test.ts.txt`). The lines after the undo follow OQ-8's
-      rule.
+  - A member `48eb60a` fails, found by M1. It is a defect of the released editor, run in the analysis, and it is escaped under the
+    Test Conventions' Axiom B (QA Phase 1 re-key on revision 4, record `2a7cdcca`: `deployment/closed/019-slate-formatting-discord-engine-deployment.md`
+    records `48eb60a` Released). The undo of a merge of two quote lines restores both lines' markers:
+    - `> a⏎> b⏎> c`, Delete at the end of line 0, then undo, gives `> a⏎> b⏎> c`;
+    - `>>> ab⏎> cd`, a selection from the middle of line 0 to the middle of line 1, Delete, then undo, gives `>>> ab⏎> cd`.
+    `48eb60a` gives `> a⏎b⏎> c` and `>>> ab⏎cd` (AN-1 point 3; runs in `verification/020/analysis/prototype/merge-undo.jsonl`).
+  - The drop and foreign-fragment members (the edit class): the text saved after the drop equals the text before the drag with the
+    dragged range's copied text (`onCopy.ts`'s form) moved to the drop point. An emoji element in the range comes back as an emoji
+    element. No line holds a stored marker, carried marker, code state or emoji element that the fresh load of the resulting text
+    does not build. A foreign fragment inserts its `text/plain` alone.
+    - Seen red against the released tree's `insertFragmentData`, which inserts the fragment's nodes whole. The carried marker then
+      arrives on a line the fresh load builds without one.
+    - Also seen red against a mutant that takes `text/plain` from slate-dom's DOM clone (the emoji is lost).
   - 019's paste probe places a paste before a quote line's hidden marker, so its text and caret verdicts at a quote line's start are
     its own oracle's error, not the editor's (QAF-2; `verification/020/qa/phase1/paste-diff/paste-place-48eb60a.out.txt`). The
     expected text of a paste at a quote line's start places it after the stored marker (AC-2.5, AC-2.6).
@@ -600,7 +620,8 @@ against `48eb60a` (D-1).
 - **AC-2.6 The caret (019's AC-6.9 caret limb, extended).** The limb's domain is the member kinds in this table, on the corpus and
   sized classes on the `content` and `embedDescription` surfaces. For each, the selection after the edit is as the row states, and a
   `z` typed next lands where the row says; the expected text is written by hand, never read from the editor. A member kind not in a
-  row is outside the limb, with the reason its row gives.
+  row is outside the limb, with the reason its row gives. The caret after an undo or redo of a member outside the undo row's captured
+  domain is outside the limb (critique F-20; X-16).
 
   | Member kind | Selection after | Where `z` lands |
   |---|---|---|
@@ -621,8 +642,8 @@ against `48eb60a` (D-1).
   | an emoji inserted by the picker | collapsed | after the inserted text form |
   | a caret placed inside an emoji element | collapsed | after the element (research P1-9) |
   | an edit away from the selection, and a top-level move of a line | the selection before the edit, mapped through its operations; a null selection stays null | where that mapped selection is; outside the limb when null |
-  | a drop | collapsed, after the inserted content (slate-react 0.123.0 `Editable` `onDrop` selects the drop point, deletes an internal drag's range, then inserts; AN-6 point 2, read from code, not run) | after the inserted content. Not drivable in jsdom (no `caretRangeFromPoint`), so this row is walked only (RK-4) |
-  | undo and redo | the selection `48eb60a`'s history restores on the same sequence, which equals the prototype's on 84 of 84 pairs over AN-1's 28 cells (AN-1 point 1, run) | where that selection is; a range stays a range until the next key |
+  | a drop | collapsed, after the inserted text (slate-react 0.123.0 `Editable` `onDrop` selects the drop point, deletes an internal drag's range, then calls `insertData`; AN-6 point 2, read from code, not run) | after the inserted text. The node drive (the edit class) reads it after `editor.insertData`, from a selection set at the drop point. The drop point itself, which needs `caretRangeFromPoint`, is walked only (RK-4) |
+  | undo and redo, over the captured domain: AN-1's seven members at its 28 cells, and AN-9's four fence members over `a🙂` lines with its control at 30 points | the selection `48eb60a`'s history restores on the same sequence, a literal frozen from the base run (`verification/020/analysis/prototype/an1.jsonl`; `verification/020/analysis/an9/an9a-forms-rebuild-clean-sel.jsonl`, the base rows). Not for the merge-undo member, where `48eb60a` is the defect: there the selection is written by hand as the selection before the Delete after the undo (for `> a⏎> b⏎> c`, collapsed at the end of line 0's text; for `>>> ab⏎> cd`, the range from the middle of line 0 to the middle of line 1), and as the selection after the Delete after the redo (collapsed at the join) (QAF-14) | where that selection is; a range stays a range until the next key |
 - **AC-2.7 Emoji per line (D-2, D-6; 019's AC-6.5 rewritten in its unit).** On every surface, the character ranges turned into emoji
   elements on each line equal the oracle helper's emoji spans over that line's text alone, under the surface's mask, and a code line
   holds none. An existing emoji element counts as its source text when its line is read.
@@ -673,12 +694,14 @@ against `48eb60a` (D-1).
     typed after the replacing one is content, so `> > b` saves `> > b` (019's SL-16).
   - Ending a continued quote: Backspace at the start of the carried line's text removes the carried marker (`onKeyDown.ts`
     `normalizeBackspace`'s carried branch, read at `48eb60a`).
-  - Select-all over a quote line, two sequences, each as Discord's box does it (steering's disposition, block 03:55Z; D-7's standard
-    is curly quotes only, so these cells rest on that disposition, not on D-7):
+  - Select-all over a quote line, two sequences (steering's disposition, block 03:55Z; D-7's standard is curly quotes only, so these
+    cells rest on that disposition, not on D-7):
     - Select-all then Delete over `> pq` leaves one empty plain line, not a quote line; the message saves empty, and a character
-      typed next is plain (AN-6 point 4, observed in Discord's box: `z` typed then sent stored `z`). A paste of `> pq` into that
-      line then saves `> pq`. At `48eb60a` this sequence leaves an empty quote line saving `> `, and the paste then saves `> > pq`
-      (UAT-1; steering's run at `48eb60a`, `verification/020/steering/quote-paste-refutation.md`), so this cell is a fixed defect.
+      typed next is plain. That much is observed in Discord's box (AN-6 point 4: `z` typed then sent stored `z`). A paste of `> pq`
+      into that line then saves `> pq`. That step is the plan's expectation: block 03:55Z records the paste after it in Discord's box
+      as "unmeasured" (critique F-21). At `48eb60a` this sequence leaves an empty quote line saving `> `, and the paste then saves
+      `> > pq` (UAT-1; steering's run at `48eb60a`, `verification/020/steering/quote-paste-refutation.md`), so this cell is a fixed
+      defect.
     - Select-all then a paste of `> pq` over `> pq`, with no Delete, keeps the quote line and saves `> > pq`, as Discord's box does
       (message `1575350792657965147`, read as the test bot) and as `48eb60a` does (steering's run): kept, not changed.
   - Undo of a merge of two quote lines restores both markers (AC-2.2's named member; AN-1 point 3).
@@ -741,11 +764,26 @@ against `48eb60a` (D-1).
     1,000 and 247.93 ms on 4,097 empty lines. The bench reads its base from that file, and a re-reading of the base on the
     bench's own probe replaces it where the probes differ. A miss goes to steering with its figures and load before hand-off, and is
     not a fix-round failure on its own.
-  - **Where the prototype misses the ceiling (AN-7's stop, fired).** The four fence members over `a🙂` lines read 3.4 to 5.8 times
-    `48eb60a` at 200 lines and 4.4 to 6.4 times at 1,000 (for example 173.12 ms against 32.60 ms for the third backtick at 1,000
-    lines). Every other member, both pastes included, reads at most 0.97 times `48eb60a`. The cause is inferred, not profiled: the
-    emoji pass re-reading every line whose code state the fence changed (AN-7 point 4). OQ-9 (his) decides this limb for those four
-    members, after AN-9's profile.
+  - **The four fence members over `a🙂` lines (OQ-9 resolved; AN-7's stop held for steering's re-run, block 09:11Z).** The ceiling
+    holds for them as for every member. On the prototype with the Design constraints' line write they read 0.38 to 0.41 times
+    `48eb60a` at 200 lines and 0.50 to 0.57 times at 1,000. The figures are analysis § AN-9 point 8: ABBA run, 09:12Z to 10:07Z,
+    one-minute load 2.3 to 8.1, AN-7's method, `verification/020/analysis/an9/an9a-abba2-summary.txt` from `python3 -I
+    an9/an9a-abba2-summary.py.txt an9/`. AN-7's 3.4 to 6.4 times was the prototype's per-range insert form (AN-9 point 4). Every
+    other member, both pastes included, read at most 0.97 times `48eb60a` on AN-7's prototype (AN-7 point 4); none was re-read on
+    the folded form.
+  - **Undo and redo, timed, outside the suite.** For each of the four fence members over 1,000 `a🙂` lines, the median of one undo,
+    and of one redo, of that edit is at most `48eb60a`'s median on the same member and probe plus a quarter. A reading is five
+    rounds of 11 samples, ABBA-paired with the base, with the load recorded beside each round. Each sample makes the edit untimed,
+    times one undo and one redo, then undoes untimed (AN-9 point 7's harness, `verification/020/analysis/prototype/src/an9a-undo.test.ts.txt`).
+    - `48eb60a`'s figures: undo 1,572, 529, 145 and 392 ms; redo 519, 1,561, 390 and 142 ms, in the member order above
+      (`an9a-abba2-summary.txt`). The bench re-reads them on its own probe where the probes differ.
+    - The prototype on the folded form reads undo 0.92 to 1.01 and redo 0.96 to 0.97 times (AN-9 point 8).
+    - A miss goes to steering with its figures and load, as the ceiling's does.
+    - Basis: the edit ceiling's yardstick (019's SL-29), applied to history. A redo replays the edit's batch, so a write form that
+      adds operations per line slows redo where the edit stays within (AN-9 points 7 and 8).
+    - Other members' undo and redo cost is outside the limb (X-17).
+    - Human-observable form: on UAT's local build, in a 1,000-line `a🙂` embed description, opening a code block on line 2 and then
+      pressing undo and redo keeps the text and shows no console error (B-11's walk, extended).
   - The paste clause of 019's headline is restated here: a paste is bound by the work-per-line count and the ceiling against
     `48eb60a` (019's QAF-53 (b)).
   - Human-observable form: on UAT's local build, opening and closing a code block near the top of a 2,000-line embed description, and
@@ -792,8 +830,8 @@ against `48eb60a` (D-1).
 - **AC-2.16 No leftover after a type-back (handoff ffab0db5 case 2).** After any sequence of edits that returns the content to its
   loaded text, the value `onChange` last hands the message equals the loaded text, and the message data equals the saved data under
   `typedDeepEqual`. `48eb60a` meets the first limb on all 276 texts AN-6 drove (the 272 corpus and four ending `⏎_ _`; AN-6 point
-  5, run), so the handoff's leftover is outside the content the editor writes, and is X-7. The criterion stays as a property the
-  rebuild keeps.
+  5, run). From that, AN-6 infers that the handoff's leftover is outside the content the editor writes (X-7). The stored message
+  was not read, so this is an inference (critique F-21). The criterion stays as a property the rebuild keeps.
 - **AC-2.17 Confinement (X-1, X-2, X-3).** Over the whole tree, against `48eb60a`, no path changes outside
   `src/components/SlateEditor/**` and `src/@types/slate.d.ts`: `git -C website diff --quiet 48eb60a <tip> -- .
   ':(exclude)src/components/SlateEditor' ':(exclude)src/@types/slate.d.ts'` exits 0 (an exit status git computes, read beside the
@@ -808,11 +846,16 @@ against `48eb60a` (D-1).
   `utils/onChange.ts` (QAF-7) is in scope. The repo's `pnpm lint` rewrites files and is never the instrument. At `48eb60a` the
   directory reads 8 errors (QA Phase 1, `verification/020/qa/phase1/`). The behaviour each of the eight errors' sites carried is kept,
   shown by the tests above.
-- **AC-2.19 The engine not yet loaded.** The window: from a page's first render until the engine's wasm resolves, for every editor
-  mounted in it, on every mount (AN-6 point 1: the engine starts in `MarkdownProvider`'s mount effect and its state is module-level;
-  the edit page's preload loads code and does not start it; a server render builds lines pending). The engine-not-ready table holds
-  in the window. When the lines become what a fresh load builds, and what the first undo after that does, is OQ-8's (his): this
-  criterion's settle limb is written by the revision that folds his answer. At `48eb60a` a line settles only when it is next edited.
+- **AC-2.19 The engine rejected (critique F-19; Design constraints, Engine state).** For every editor the mounts render while the
+  engine's state is `rejected`, on the four full-mode surfaces and the two partial-mode ones, the engine-rejected table holds for the
+  editor's life, over the corpus and sized classes and every member of the edit class.
+  - Instrument: the mounted editor with the engine module's state `rejected`.
+  - Seen red against a mutant that makes emoji elements from a parse it does not have, or that calls the engine with no check of its
+    state.
+  - The window AC-2.19 had at revision 4, while the engine is pending, is outside production: neither mount renders the editor then
+    (X-15). No criterion asks what the editor does if mounted pending.
+  - Human-observable form: on UAT's local build, with the wasm request blocked in the browser, the content editor opens, typing
+    `a🙂` shows `a🙂` as text with no emoji picture, and the JSON view holds `a🙂` (019's B-1, its rejected state, editor side).
 - **AC-2.20 Retired tests.** Every test file M2 deletes is in the Test Conventions' "Superseded implementation" class, with the test
   that covers the current implementation named and seen red under a mutation (Axiom A). No case under
   `src/components/SlateEditor/__tests__/` is skipped, todo or expected to fail at the tip: the offline suite's JSON report
@@ -889,7 +932,7 @@ every retired file.
   `discord-dom` under `pnpm test:discord`.
 - **Critical scenarios.** The edit class over the sized texts at 200 and the top size; the fence, `>>>` and inline-code members of
   019's class; the unclean-fence and B1 texts; undo and redo of each; the quote table; per-line emoji with its divergence control;
-  engine-not-ready loads.
+  the drop and foreign-fragment members; mounts with the engine rejected.
 - **Commands.** `pnpm test` (offline, projects `node` and `dom`), green under `unshare -rn` with loopback up, with its exit code
   recorded beside the counters; `pnpm test:discord` at QA Phase 2 and Phase 3; `pnpm run typecheck`; eslint over the directory;
   `next build` in an export. Every run in an export, never in the shared tree, until the chain branch is cut.
@@ -900,8 +943,8 @@ every retired file.
   timed limbs (AC-2.10, AC-2.11) need the tip, so they run at the fix round and QA Phase 2.
 - **Walks.** UAT walks, from 019's scripts where one exists (the seeds; M2 Stops): 019's B-4 (AC-2.13, the picker), B-9 (AC-2.9,
   with the Shift+Enter column, UAT-1's cell and the code-line and quote-line look of the class contract), B-10 (AC-2.10) and B-11
-  (AC-2.11); 019's B-1 (its AC-2.5, the engine's pending, resolved and rejected states, editor side: AC-2.19 and the engine-not-ready
-  table) and B-3 (its AC-5.5, the colouring in Chrome: AC-2.14); AC-2.7's divergence look; AC-2.15's `it’s`; AC-2.6's drop row,
+  (AC-2.11); 019's B-1 (its AC-2.5), its rejected state only, editor side (AC-2.19 and the engine-rejected table; the pending
+  state shows no editor, which is the mounts' behaviour, X-15) and B-3 (its AC-5.5, the colouring in Chrome: AC-2.14); AC-2.7's divergence look; AC-2.15's `it’s`; AC-2.6's drop row,
   which jsdom cannot drive (a drag within the editor and a drop from outside it). Those are SL-15's editor
   members (019 plan, `planning/closed/019-slate-formatting-discord-engine.md`, M2 AC-2.5 and M5 AC-5.5, read this pass); its other
   members walk the preview (X-13). No stage has run 019's scripts against `48eb60a`; UAT owns that check at its first walk on the local build (QA Phase 1,
@@ -928,8 +971,11 @@ every retired file.
 - **RK-2. The worst keystroke stays expensive.** While emoji are elements, a keystroke that changes a thousand lines costs thousands
   of operations in any Slate design (research P3-4: 672 ms headless at 1,000 `a🙂` lines). Opening a fence over 4,097 empty lines read
   161.5 to 210.4 ms in plain Slate with no React (architect AF-3). Observed in M1: AN-7's stop fired on the four fence members over
-  `a🙂` lines (3.4 to 6.4 times `48eb60a`; 173.12 ms at 1,000 lines), while every other member reads at or under `48eb60a`. With
-  him as OQ-9, after AN-9 (a)'s profile. Falsifier at the tip: AC-2.11's ceiling as OQ-9 sets it, and B-11's walk.
+  `a🙂` lines, 3.4 to 6.4 times `48eb60a` on the prototype's per-range insert form. On `48eb60a`'s whole-line form with code state
+  folded in (Design constraints, The passes' line write), those members read 0.38 to 0.57 times `48eb60a` for edits, and 0.92 to
+  1.01 for undo and redo (AN-9 point 8, ABBA). The prototype lacks M2's input wrappers. Undo and redo at 1,000 such lines take 0.1
+  to 1.6 s at `48eb60a` too, which is Slate's replay cost (point 8, profiled). Falsifier at the tip: AC-2.11's ceiling and its
+  undo and redo limb, read as their miss rule states, and B-11's walk.
 - **RK-3. The stored quote marker keeps part of 019's C4 bug family** (D-3's option text says so). Falsifier: AC-2.9's table and the
   round trip.
 - **RK-4. What node cannot drive.** IME composition, the browser's native input path and real-browser cost are walked only. Falsifier:
@@ -952,7 +998,10 @@ every retired file.
 | X-4 | Handoff 260045f1 (engine and oracle follow-ups), items 1 to 6 | Every item is on `src/utils/markdown/**` or `src/@types/jsdom.d.ts` (X-1) | `handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md`, which stays open |
 | X-5 | Plan 019's Planner batch rows on the preview, the engine, the oracle and their tests (§ Carried, group P) | Out of scope by X-1 | `handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` (written this pass) |
 | X-6 | Handoff ffab0db5 case 1 (an emptied embed author name), and handoff `bug-evaluation-fixes-unclosed-assumptions-2026-11-08` | Outside the editor (`EmbedAuthor.tsx`; `getFromUrl`, `/generate`, preview images, upload, sign-out) | Those handoffs, which stay open |
-| X-7 | Handoff ffab0db5 case 2 | AN-6 point 5 (run, 276 texts): the leftover is not in the content the editor writes, so it is outside the editor | That handoff, which stays open |
+| X-7 | Handoff ffab0db5 case 2 | AN-6 point 5 (run, 276 texts; the conclusion an inference, since the stored message was not read): the leftover is inferred not to be in the content the editor writes, so it is outside the editor | That handoff, which stays open |
+| X-15 | The editor's behaviour if mounted while the engine is pending | No production mount renders it then (Design constraints, Engine state; critique F-19). The mounts are outside the scope and held unchanged (AC-2.17) | Stated limit. A chain that changes a mount's engine gate re-opens it |
+| X-17 | Undo and redo cost of edit-class members other than AC-2.11's four fence members over `a🙂` lines | Only those four have a `48eb60a` undo and redo reading (AN-9 points 7 and 8). Redo replays the edit's batch, so AC-2.11's work-per-line count bounds the replayed work for the rest | Stated limit. A user report of a slow undo is recorded on handoff 612ecc22 (RK-4) |
+| X-16 | The caret after an undo or redo of an edit-class member outside AC-2.6's captured undo domain | No base selection is captured for those members. `48eb60a` cannot run at the tip, and AN-1 and AN-9 captured the domain the row names (critique F-20) | Stated limit. A user report of a misplaced caret after undo is recorded against AC-2.6 on handoff 612ecc22, the report carrier (RK-4) |
 | X-8 | Discord's native path seen running (research G-1; 019's X-13) | The test account is on the older path | The optional owner step in M1; a stated limit if no account |
 | X-9 | A Slate upgrade, and the two handoffs it would fire (`website-trpc-batch-size-and-deps-review-leftovers-2026-11-20`; `website-018-standing-risks-save-toast-and-lint-stack-2026-11-20` RK-5) | Not taken (OQ-5); `package.json` is out of scope unless taken | Those handoffs, unfired |
 | X-10 | Handoff 612ecc22 items 1 (timestamp locale in the preview) and 5 (the native box) | Item 1 is the preview (X-1); item 5 is X-8 | That handoff, which stays the report carrier |
@@ -998,7 +1047,7 @@ Plan 019's batch, by group (row names as 019 gives them):
   the 20:58Z yardstick (AC-2.11's ceiling against `48eb60a`); QAF-54 (AC-2.11's floor); F-58 (`>>>` over `a🙂` lines in AC-2.11's
   class); CR-26's shared fresh-load failures (AC-2.2, as the 81 the probe fails on at `48eb60a`, QAF-1); Fix Round 4 Outstanding 5, `empty` (AC-2.2); Fix Round 5's caret change and inputs 237
   and 238 (AC-2.6); CR-28's off-selection and drag routes and CR-31 (the edit class); CR-30 (AC-2.15); Fix Round 5 Outstanding 5's
-  engine-not-ready conjuncts (AC-2.19) and code-line skip (AC-2.8); QAF-56 (AC-2.10's five rounds); F-62 (the class by effect); CR-7
+  engine-not-ready conjuncts (AC-2.19, re-aimed at the rejected state; the pending window is X-15) and code-line skip (AC-2.8); QAF-56 (AC-2.10's five rounds); F-62 (the class by effect); CR-7
   (AC-2.20); CF-32 (design guidance: key settled state on line objects; one drain for a paste).
 - **Group R, retired with the mechanism they describe** (no carrier owed): AC-6.5 "Which text it hands the engine" (per-line lift);
   CF-24 (the oracle helper is out of scope, X-1); CF-25, CF-27, CF-30, CF-31, CF-33's admitted reading, CF-34, CF-35, R-111's
@@ -1021,11 +1070,11 @@ Plan 019's batch, by group (row names as 019 gives them):
 | NM-21 (a pass applying an operation after an undo or redo) owes a criterion | same; R-4 | Discharged at revision 4: AC-2.24 |
 | Steering's disposition of the analyst's iPhone/iPad keyboard item: D-7 decides the route; no autocorrect attribute change | `steering/020-rulings.md` block 03:55Z, item 1 (record `379adf04`); R-6 | Discharged at revision 4: AC-2.15's iPhone and iPad member; D-7's consequence cell |
 | Steering's disposition of the `> > pq` item: AC-2.9's select-all cell is worded to tell the sequence with Delete from the one without; a cell setting the rebuild apart from both Discord's box and `48eb60a` goes to him through steering | same block, item 2; R-6 | Discharged at revision 4: AC-2.9's two select-all cells, neither setting the rebuild apart from both Discord's box and `48eb60a`; OQ-6 |
-| AF-8 MEDIUM: a fourth input path, Slate's fragment insert (internal drag and drop, or a paste carrying `application/x-slate-fragment` or `data-slate-fragment`), brings session state past the strip; close it by (a) `insertFragmentData` returning false (Discord's choice, research P1-6; architect recommends it) or (b) a strip on `insertFragment`, with a node drive for the drop member either way. Mechanism re-derived at source this pass (read, not run): slate-dom 0.123.0 `dist/index.js` `withDOM` `e.insertData` calls `e.insertFragmentData` first, which decodes either source and calls `e.insertFragment`; slate-react 0.123.0 `Editable` `onDragStart` calls `setFragmentData(…, 'drag')` and `onDrop` calls `ReactEditor.insertData`; `website@48eb60a src/components/SlateEditor/index.tsx` overrides only `onCopy`, `onCut` and `onPaste`, and its `onPaste` only refuses input, so a paste also reaches `insertData` | `architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 4 (record `2fa71fa4`); R-7 | Open: to fold at revision 5 |
-| QAF-14 LOW: AC-2.6's undo row takes its expected selection from `48eb60a`'s history, the defective tree on the merge-undo and engine-not-ready redo members; wanted: hand-written expected selections for those members, literals frozen from AN-1's captured base run (named by path) for the rest | `qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 4 (record `2a7cdcca`); R-8 | Open: to fold at revision 5, with F-20 |
-| F-19 HIGH: no production mount renders the editor while the engine is pending; re-derive AC-2.19's window at the mounts and retire or re-aim what rests on it (OQ-8; AC-2.19; the Engine-ready constraint; the Engine not ready table; the edit class's engine-ready member; AC-2.2's second `48eb60a` defect; AC-2.24 over it; AN-9 (b) and (c); the Objective's lines; Testing Strategy's B-1), stating what the `rejected` state requires. Premise re-derived at source this pass: `website@48eb60a src/components/DiscordContentEditor/Desktop.tsx` and `Mobile.tsx` render `null` while `engine === 'pending'` and are the only importers of `components/dynamics/SlateEditor` (`git grep -n "dynamics/SlateEditor" 48eb60a -- src`, tests left out: 2); `src/utils/markdown/engine.ts` `startEngine` settles once, and no export resets `state` | `critiques/020-slate-editor-rebuild-critique.md` § Cycle 2, F-19 (record `1d6c5802`); R-9 | Open: to fold at revision 5 |
-| F-20 LOW: AC-2.6's undo row has a captured value for AN-1's seven members only; the row names its domain or the plan names the capturing step | same, F-20; R-9 | Open: to fold at revision 5, with QAF-14 |
-| F-21 LOW: X-7/OQ-7's leftover claim and AC-2.9's select-all paste step carry their sources' labels (inference; unmeasured) | same, F-21; R-9 | Open: to fold at revision 5 |
+| AF-8 MEDIUM: a fourth input path, Slate's fragment insert (internal drag and drop, or a paste carrying `application/x-slate-fragment` or `data-slate-fragment`), brings session state past the strip; close it by (a) `insertFragmentData` returning false (Discord's choice, research P1-6; architect recommends it) or (b) a strip on `insertFragment`, with a node drive for the drop member either way. Mechanism re-derived at source this pass (read, not run): slate-dom 0.123.0 `dist/index.js` `withDOM` `e.insertData` calls `e.insertFragmentData` first, which decodes either source and calls `e.insertFragment`; slate-react 0.123.0 `Editable` `onDragStart` calls `setFragmentData(…, 'drag')` and `onDrop` calls `ReactEditor.insertData`; `website@48eb60a src/components/SlateEditor/index.tsx` overrides only `onCopy`, `onCut` and `onPaste`, and its `onPaste` only refuses input, so a paste also reaches `insertData` | `architecture/020-slate-editor-rebuild-architecture-findings.md` § Delta pass, revision 4 (record `2fa71fa4`); R-7 | Discharged at revision 5: Design constraints, Fragments (option (a), with the drag writing the copy's text); the edit class's drop and foreign-fragment members; AC-2.2; AC-2.6's drop row |
+| QAF-14 LOW: AC-2.6's undo row takes its expected selection from `48eb60a`'s history, the defective tree on the merge-undo and engine-not-ready redo members; wanted: hand-written expected selections for those members, literals frozen from AN-1's captured base run (named by path) for the rest | `qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 4 (record `2a7cdcca`); R-8 | Discharged at revision 5: AC-2.6's undo row (frozen base literals by path; the merge-undo member written by hand) |
+| F-19 HIGH: no production mount renders the editor while the engine is pending; re-derive AC-2.19's window at the mounts and retire or re-aim what rests on it (OQ-8; AC-2.19; the Engine-ready constraint; the Engine not ready table; the edit class's engine-ready member; AC-2.2's second `48eb60a` defect; AC-2.24 over it; AN-9 (b) and (c); the Objective's lines; Testing Strategy's B-1), stating what the `rejected` state requires. Premise re-derived at source this pass: `website@48eb60a src/components/DiscordContentEditor/Desktop.tsx` and `Mobile.tsx` render `null` while `engine === 'pending'` and are the only importers of `components/dynamics/SlateEditor` (`git grep -n "dynamics/SlateEditor" 48eb60a -- src`, tests left out: 2); `src/utils/markdown/engine.ts` `startEngine` settles once, and no export resets `state` | `critiques/020-slate-editor-rebuild-critique.md` § Cycle 2, F-19 (record `1d6c5802`); R-9 | Discharged at revision 5: Design constraints, Engine state; the engine-rejected table; AC-2.19; OQ-8 closed; AN-9 (b) and (c) withdrawn; AC-2.2's engine member and the Objective's line removed; X-15; Testing Strategy's B-1 |
+| F-20 LOW: AC-2.6's undo row has a captured value for AN-1's seven members only; the row names its domain or the plan names the capturing step | same, F-20; R-9 | Discharged at revision 5: AC-2.6's undo row names its captured domain; X-16 |
+| F-21 LOW: X-7/OQ-7's leftover claim and AC-2.9's select-all paste step carry their sources' labels (inference; unmeasured) | same, F-21; R-9 | Discharged at revision 5: OQ-7, X-7, AC-2.16 and AC-2.9's select-all cell carry their sources' labels |
 
 ## Version Management
 
