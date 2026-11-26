@@ -300,3 +300,22 @@ Disposition (this thread's): the stop is not released. A redo median past `48eb6
 and redo. Told the planner 09:11Z that revision 5 records the stop as held.
 This thread's error: that message cited this block before it was committed (steering.md § Continuity: a block a relay cites is
 committed before the relay is sent); committed straight after.
+
+## 2026-11-26T10:11Z — revision 5 read; the refutation of AN-7's stop started
+
+Plan revision 5 (`3e03c7ea`, `Revision: 5`, read this turn; changelog row 10:09). Folds AN-9 (a) points 1-8 (`4e0feb49`,
+`0ba04950`, `88cc811e`), AF-8 (R-7), QAF-14 (R-8), F-19 to F-21 (R-9) and block 09:11Z. OQ-8 closed under F-19, OQ-9 resolved, the
+stop recorded as held in "Owed re-verdicts". Its delta: M1 withdraws AN-9 (b) and (c); M2 gains three Design constraints (Engine
+state; the passes' line write, `48eb60a`'s `rebuildLines` form with code state folded in; Fragments, option (a)), the drop and
+foreign-fragment members, an undo/redo limb on AC-2.11, AC-2.19 re-aimed at the rejected state; "Size against the ask: M2's
+production size unchanged …; M1 smaller by two items". Reading (this thread's): not milestone-level — no milestone added or removed,
+the plan unapproved, size unchanged; not put to him. The planner cued the critic (cycle 2 pass 2), the architect and QA; all three
+were busy at 10:10Z.
+AN-9 point 8 (`88cc811e`, the planner's figures): the redo misses were the prototype's (code state written as a separate `set_node`);
+`rebuild-clean-sel-fold` within the ceiling on every cell (edits 0.38-0.57, undo 0.92-1.01, redo 0.96-0.97; `an9a-abba2-summary.txt`).
+Started 10:1xZ, under block 07:19Z: a `general-purpose-sonnet` helper briefed with the conclusion alone ("`rebuild-clean-sel-fold` is
+within `48eb60a`'s median plus a quarter on every cell of the four fence members over `a🙂` lines to 1,000 lines, for edit, undo and
+redo, with fresh-load agreement after each"), to refute it in its own capped ABBA runs in an isolated export. Report to
+`verification/020/steering/an7-stop-refutation.md`. The stop is released or put to him on its result.
+Context: analyst idle at about 350K (>325K), asked to `/checkpoint` 10:1xZ; critic at 355K and busy on pass 2 — its checkpoint
+follows that pass.
