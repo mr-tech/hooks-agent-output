@@ -722,3 +722,24 @@ QA (`qa-hooks-020`, woken by the planner for B-8's amendment) is retrying the te
 `browser-walker` holds it (UAT pane, 13:24Z), so QA was told the holder and that its base read is due only before devops Stage 1.
 Box: oom count 17 (unchanged); usage live, session 4%, weekly_all 83%; `free -m` available 7,883 MB. No prompt open in any session.
 Check re-armed: `fbb8e927`, 13:54Z.
+
+## 2026-11-27T14:09Z — UAT Failed at e97cc3b; M2's cap applies (fired about 12:07Z, missed by this thread)
+
+`uat/020-slate-editor-rebuild-uat.md` (`105686e2` 14:06:46Z), Status UAT Failed, NOT APPROVED at website `e97cc3b`, plan revision 10.
+§ Findings, read whole: UAT-1 HIGH (B-14: click an emoji picture, type `z`, the key is dropped; same on production `48eb60a`);
+UAT-2 MEDIUM (React #185 in 2 of 4 runs of 019's caret walk; not run at `48eb60a`); UAT-3 MEDIUM (2,000-line keystroke 46-63 ms
+keydown to paint, production 60-83 ms; "one display frame" and B-3's 16 ms hold in node only); UAT-4 MEDIUM (B-13: a picture alone
+starts no drag; a range pressed on its picture moves only the picture; same on production); UAT-5 INFO (a walker's `rtk`-refused
+deletes re-issued through `/usr/bin/find` by literal path; his ruling asked).
+**The cap (steering.md § Standing check).** M2's hours, from commit times read this turn. Implementation ran 11-26 17:19Z (launch,
+block 17:19Z) to 02:05:17Z (`805bb498`), 8h46m. The fix ran 02:33:17Z (`6b835738`) to 03:08:46Z (`3959dd7a`), 36m. That totals 9h22m.
+Review ran 02:06-02:33 and 03:09-03:28 (`8e2603a6`), 46m. QA Phase 2 ran 03:31:08Z (`964a7cb5`) to 13:02:20Z (`95d3309e`), 9h31m.
+Review and QA together took 10h17m, past 9h22m, so the cap fired at about 12:07Z, during QA Phase 2. This thread's error: the
+12:28Z checkpoint generation and the 12:54Z and 13:24Z checks did not evaluate it. Applied now. Each further gap below HIGH on M2
+goes to the plan's Planner batch as a stated limit, with no round (a gate's severity-floor finding excepted). UAT-2, UAT-3 and UAT-4
+are MEDIUM, so each goes as a stated limit. UAT-1 HIGH takes a round, unless he chooses otherwise. Spend:
+`cc-usage.py chain hooks-020 --since 2026-11-26T17:19` TOTAL $158.88 (2,242 requests), the chain's sessions in that window. M2
+alone is not separable by this instrument.
+Next: a refutation helper (`general-purpose-sonnet`) repeats UAT-1 on production in a fresh headless profile. Then the cap is told
+to him and two questions are put (UAT-1's disposition; UAT-5's block). The implementer is stopped (13:04Z), and a fix round is his
+Opus launch (V-123).
