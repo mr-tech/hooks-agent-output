@@ -14,8 +14,10 @@ document `implementation/020-slate-editor-rebuild-m2-implementation.md` (last co
   content editor holding `a🙂b`, a click on the emoji picture puts the caret in the void's zero-width text, and a `z` typed next is
   not inserted. AC-2.6's row "a caret placed inside an emoji element" and register B-14 predict `a🙂zb`. Production `48eb60a` does
   the same; the plan claims the behaviour. His ruling: a fix round, on Opus (rulings block "2026-11-27T16:3xZ" names the selection).
-- The plan: `planning/020-slate-editor-rebuild.md`, **revision 10**, M2. Its Decisions Register, constraints and Exclusions bind as
-  before.
+- The plan: `planning/020-slate-editor-rebuild.md`, M2. Revision 11 registers this round (D-10) and is being revised for UAT-2
+  (critique F-28); read the plan's current `Revision` at your start. Its Decisions Register, constraints and Exclusions bind as
+  before; where the plan and rulings blocks 16:32Z and 17:21Z disagree on this round's scope, the blocks govern until the planner's
+  revision lands.
 - **The red is browser-faithful.** UAT's routing: QA's headless node drive covers a path the browser does not take
   (`verification/020/qa/phase2/caret/probe-base-48eb60a.out.txt`, `qaprobe.caret-in-void.test.ts.txt`). The failing test drives the
   path a real pointer click takes (the selection landing in the void's `data-slate-zero-width` text, then a typed key), is seen red
