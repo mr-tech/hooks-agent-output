@@ -743,3 +743,25 @@ alone is not separable by this instrument.
 Next: a refutation helper (`general-purpose-sonnet`) repeats UAT-1 on production in a fresh headless profile. Then the cap is told
 to him and two questions are put (UAT-1's disposition; UAT-5's block). The implementer is stopped (13:04Z), and a fix round is his
 Opus launch (V-123).
+
+## 2026-11-27T14:13Z — UAT-1 and UAT-5 put to him in plain text (prompts off); the cap told
+
+Selection prompt refused by prompt-gate-hook: "the owner has blocking prompts off (2026-11-27T13:17:36Z set by
+steering-coordinator)". Put in plain text instead, and the turn ends. His reply is read as a selection.
+- **Refutation of UAT-1** (`general-purpose-sonnet`, Playwright chromium-1200, headless, fresh context, `MemoryMax=2G`, on
+  `https://hooks.gg/message/m/0/edit`, not signed in, nothing saved): HELD. After typing `a🙂b`, one `img alt="🙂"`
+  (`discord-visualizer__emoji`). A mouse click at its centre put the anchor in the void's `data-slate-zero-width` U+FEFF text, offset 1.
+  After `z` the text was unchanged (`61 0a feff 0a 62`). The control, a click after `b`, inserted the `z`. Limits: the DOM text only,
+  no JSON view; the later rounds were not clean; no comparison with Discord's box. At the tip: UAT's executed walk (`105686e2`), not
+  repeated by the helper.
+- **UAT-5's refusal text**, read 14:1xZ (`strings $(which rtk)`): "rtk find does not support compound predicates or actions (e.g.
+  -not, -exec). Use `find` directly."
+- **Q1 (lost key)**, options: *You: relaunch the builder on Opus (Recommended)* (the implementer on Opus as V-123 needs, the command
+  printed; a fix with a browser-faithful red, then code review, QA and UAT re-check B-14; the release waits) / *Agent: fix it on the
+  default model* (spawned on the Sonnet pin; the same round; V-123 has no comparison for it) / *Agent: ship it as a known limit*
+  (the plan records it as production's behaviour today; the release goes to devops for his push approval; a later fix is separate work).
+- **Q2 (find refusal)**, options: *Agent: no, it followed the remedy (Recommended)* / *Agent: yes, record it as a workaround* (and
+  lodge it in the agents inbox).
+- Told with Q1: the cap (block 14:09Z), with its hours and spend; UAT-2, UAT-3 and UAT-4 go as stated limits.
+Words his text replaced: UAT-1 to UAT-5, B-14, B-13, B-3, React #185, V-123, `implementer-hooks-020`, `rtk`, `e97cc3b`, `48eb60a`.
+owner-wait notice sent (key `uat-1-disposition`).
