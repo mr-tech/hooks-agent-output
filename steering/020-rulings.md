@@ -842,3 +842,12 @@ known limit* (recorded as production's behaviour today; the planner restates "wi
 - Words the prompt replaced: UAT-2, F-28, X-20, RK-1, React #185, `e97cc3b`, `48eb60a`.
 Effect: overrides M2's cap for UAT-2 alone. The fix brief (not yet launched) now carries UAT-2. Told: `planner-hooks-020` (X-20 out of
 the stated limits, D-10 widened; its next revision), `critic-hooks-020` (F-28's answer). UAT-3 and UAT-4 stay limits.
+
+## 2026-11-27T21:29Z — the fix round launched by him, on Opus at high
+
+His words, typed in the coordinator's session at about 21:29Z and relayed by `steering-coordinator` (its rulings block
+"2026-11-27T21:29:16Z", `6679b5312`): "implementer launched." Read this turn: `/proc/1327569/cmdline` `claude --agent implementer -n
+implementer-hooks-020 --effort high --model opus Read /usr/local/bin/hooks/agent-output/steering/020-brief-implementer-uat1.md and
+follow it.`, cwd `/usr/local/bin/hooks`; transcript `e4ba4099-….jsonl`, 53 assistant entries, every `message.model` `claude-opus-5-5`.
+V-123 runs as approved. The brief it reads is `a19ca07e`'s (revision 12, QA's Phase 1 re-key). owner-wait `implementer-launch`
+resolved. Between 17:53Z and 21:29Z every next act waited on him; no park (under six hours).
