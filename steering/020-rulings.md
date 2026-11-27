@@ -813,3 +813,16 @@ Effect: the implementer fix round waits on his launch, brief `steering/020-brief
 its transcript's model (a Sonnet reading goes back to him). Q1 and Q3 go to `planner-hooks-020` (the sentence folds at its next
 pass; a fix round is not a ship-as-limit, so no "lost keystroke" sentence is owed). Q2 and Q1 go to `uat-hooks-020`, whose UAT-5
 asked the ruling and whose walk re-runs at the fix's SHA. owner-wait `uat-1-disposition` resolved.
+
+## 2026-11-27T16:39Z — critic F-28: does UAT-2 join the fix round or ship as a limit; a refutation run on production started
+
+From `critic-hooks-020` (SendMessage 16:3xZ), an owner-needing item. Read this turn: plan `Revision: 11` (`0a8c9ce4`) folds his
+16:31Z selections (D-9, D-10) and UAT-2 to UAT-4 as X-20 to X-22; critique cycle 6 pass 1 REQUEST REVISION (`371590e8`), F-28 HIGH:
+X-20 (React #185, 2 of 4 caret-walk runs at `e97cc3b`, stack ending in an editor `onChange`, UAT lines 129-135) stands against RK-1's
+falsifier (plan line 1137, "any member of the edit class raising an error on the mounted editor") and the value statement's "without
+an error" (line 159). Production not run (UAT line 134). His 16:31Z ledger block holds no UAT-2 question (read). This thread's error:
+block 14:13Z told him the cap's limits but put no question on what a UAT-2 limit does to the value statement, which planner.md
+335-338 puts to him as its own text. So F-28 is his: (a) UAT-2 joins the UAT-1 fix round (base run at `48eb60a`, a reproduction
+naming the loop; the fix brief line 24 now excludes it) or (b) it ships as a limit and "without an error" is restated to him.
+Before the prompt: a `general-purpose-sonnet` refutation helper runs UAT's walk on production (headless, not signed in, nothing
+saved, `MemoryMax=2G`), and at the tip only if a server already serves port 3000. The prompt is put on its result.
