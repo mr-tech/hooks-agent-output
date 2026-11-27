@@ -1,0 +1,20 @@
+[
+ {
+  "id": "withPasses.ts:158:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "h[1]]",
+  "new": "h[2]]"
+ },
+ {
+  "id": "withPasses.ts:234:===",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "r === u",
+  "new": "r !== u"
+ },
+ {
+  "id": "NM-15",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "spans.find((span) => flat > span.start && flat <= span.end)?.end ?? flat",
+  "new": "flat"
+ }
+]

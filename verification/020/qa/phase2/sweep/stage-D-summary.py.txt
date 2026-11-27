@@ -1,0 +1,35 @@
+"""Summarise stage D (sweep at 5a440e4). usage: python3 -I stage-D-summary.py.txt <out-dir>
+
+Prints runner.exit; the newest mutation-table-*.json's "score" verbatim; counts by "outcome";
+every row's id with its outcome; and for KILLED rows, up to 5 failing_titles each.
+"""
+import glob
+import json
+import os
+import sys
+from collections import Counter
+
+out = sys.argv[1]
+with open(os.path.join(out, 'runner.exit'), encoding='utf-8') as handle:
+    print('runner.exit: %s' % handle.read().strip())
+tables = glob.glob(os.path.join(out, 'mutation-table-*.json'))
+newest = max(tables, key=os.path.getmtime)
+with open(newest, encoding='utf-8') as handle:
+    table = json.load(handle)
+print('table: %s' % os.path.basename(newest))
+print('score: %s' % table['score'])
+rows = table['mutants']
+counts = Counter(row['outcome'] for row in rows)
+print('rows: %d' % len(rows))
+for name in sorted(counts):
+    print('outcome %s: %d' % (name, counts[name]))
+print('rows (id | outcome):')
+for row in rows:
+    print('  %s | %s' % (row['id'], row['outcome']))
+print('KILLED rows, failing_titles (max 5 each):')
+for row in rows:
+    if row['outcome'] == 'KILLED':
+        titles = row.get('failing_titles') or []
+        print('  %s' % row['id'])
+        for title in titles[:5]:
+            print('    - %s' % title)

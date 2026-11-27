@@ -1,0 +1,21 @@
+import json,subprocess,sys,os
+X,V=sys.argv[1],sys.argv[2]
+T='src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts'
+runs=[('tip',None,None,None)]+[(m['id'],m['file'],m['old'],m['new']) for m in json.load(open(os.path.join(V,'mutants.json')))]
+res=[]
+for i,(name,f,old,new) in enumerate(runs):
+    orig=None
+    if f:
+        p=os.path.join(X,f); orig=open(p).read(); assert orig.count(old)==1,name; open(p,'w').write(orig.replace(old,new))
+    out=os.path.join(V,f'run-{i}.json')
+    cmd=['systemd-run','--user','--scope','-q','-p','MemoryMax=2048M','-p','RuntimeMaxSec=600','unshare','-rn','sh','-c',f"ip link set lo up; npx vitest run --project node --maxWorkers=1 --reporter=json --outputFile={out} {T}"]
+    with open(os.path.join(V,f'run-{i}.stdout.txt'),'w') as so, open(os.path.join(V,f'run-{i}.stderr.txt'),'w') as se:
+        rc=subprocess.run(cmd,cwd=X,stdout=so,stderr=se).returncode
+    if orig is not None: open(os.path.join(X,f),'w').write(orig)
+    t=json.load(open(out))
+    fails=[a['title'] for r in t['testResults'] for a in r['assertionResults'] if a['status']=='failed']
+    res.append({'run':name,'exit':rc,'total':t['numTotalTests'],'failed':len(fails),'failures':fails})
+json.dump(res,open(os.path.join(V,'caret3-runs.json'),'w'),ensure_ascii=False,indent=1)
+for r in res:
+    print(r['run'],'| exit',r['exit'],'| total',r['total'],'| failed',r['failed'])
+    for f in r['failures']: print('    ',f[:120])

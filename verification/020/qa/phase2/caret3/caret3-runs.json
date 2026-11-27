@@ -1,0 +1,37 @@
+[
+ {
+  "run": "tip",
+  "exit": 0,
+  "total": 29,
+  "failed": 0,
+  "failures": []
+ },
+ {
+  "run": "withPasses.ts:158:num:2",
+  "exit": 1,
+  "total": 29,
+  "failed": 1,
+  "failures": [
+   "after an edit away from a caret inside an emoji element that is not first on its line, making an emoji on that line"
+  ]
+ },
+ {
+  "run": "withPasses.ts:234:===",
+  "exit": 0,
+  "total": 29,
+  "failed": 0,
+  "failures": []
+ },
+ {
+  "run": "NM-15",
+  "exit": 1,
+  "total": 29,
+  "failed": 4,
+  "failures": [
+   "after an emoji element completed with the caret inside its source, text after it",
+   "after an emoji element completed with the caret inside its source, after another emoji on the line",
+   "after an emoji element completed with the caret inside its source, before another emoji on the line",
+   "keeps its anchor and moves its focus after the element"
+  ]
+ }
+]

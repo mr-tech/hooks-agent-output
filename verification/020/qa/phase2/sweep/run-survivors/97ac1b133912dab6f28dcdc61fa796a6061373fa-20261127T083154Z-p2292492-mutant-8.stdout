@@ -1,0 +1,19 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/survivors/20261127T083154Z-p2292492/mutant-8
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 6 failed) 28611ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 4910ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 4847ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4956ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 6052ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 3745ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 3816ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx (2 tests | 2 failed) 40696ms
+     × hands the message that text in a full-markdown editor 35108ms
+     × hands the message that text in a single-line editor 5587ms
+
+ Test Files  2 failed | 246 passed (248)
+      Tests  8 failed | 5364 passed (5372)
+   Start at  09:04:51
+   Duration  246.17s (transform 6.84s, setup 687ms, import 113.06s, tests 262.61s, environment 77.71s)
+

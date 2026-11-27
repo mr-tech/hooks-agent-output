@@ -1,0 +1,470 @@
+[
+ {
+  "id": "withPasses.ts:103:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "\n  if (des",
+  "new": "\n  if (false && des",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:105:>",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "a > 0",
+  "new": "a >= 0",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:105:num",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "> 0) ",
+  "new": "> 1) ",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:127:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  if (af",
+  "new": "  if (false && af",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:127:!==",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "e !== t",
+  "new": "e === t",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:158:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "h[1]]",
+  "new": "h[2]]",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:165:<",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "i < l",
+  "new": "i <= l",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:195:walk-first",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "> spans.s",
+  "new": "> (Array.isArray(spans) ? spans.slice(0, 1) : spans).s",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:195:walk-last",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "> spans.s",
+  "new": "> (Array.isArray(spans) ? spans.slice(-1) : spans).s",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:197:num",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": " - 1; k",
+  "new": " - 2; k",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:197:>=",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "k >= 0",
+  "new": "k > 0",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:197:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": ">= 0; k",
+  "new": ">= 1; k",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:200:walk-last",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "children.slice(0, k)",
+  "new": "(Array.isArray(children.slice(0, k)) ? children.slice(0, k).slice(-1) : children.slice(0, k))",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:200:num",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "ce(0, k",
+  "new": "ce(1, k",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:200:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "ngth, 0);\n   ",
+  "new": "ngth, 1);\n   ",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:214:walk-first",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "emojiSpansHeld(lineAt(editor, index))",
+  "new": "(Array.isArray(emojiSpansHeld(lineAt(editor, index))) ? emojiSpansHeld(lineAt(editor, index)).slice(0, 1) : emojiSpansHeld(lineAt(editor, index)))",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:214:walk-last",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "emojiSpansHeld(lineAt(editor, index))",
+  "new": "(Array.isArray(emojiSpansHeld(lineAt(editor, index))) ? emojiSpansHeld(lineAt(editor, index)).slice(-1) : emojiSpansHeld(lineAt(editor, index)))",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:234:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  if (!e",
+  "new": "  if (false && !e",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:234:||",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "n || (",
+  "new": "n && (",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:234:===",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "r === u",
+  "new": "r !== u",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:236:walk-first",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "   spans.fi",
+  "new": "   (Array.isArray(spans) ? spans.slice(0, 1) : spans).fi",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:236:walk-last",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "   spans.fi",
+  "new": "   (Array.isArray(spans) ? spans.slice(-1) : spans).fi",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:236:<=",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "t <= s",
+  "new": "t < s",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:250:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  if (!c",
+  "new": "  if (false && !c",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:253:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": ";\n    if (line.t",
+  "new": ";\n    if (false && line.t",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:281:false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "ed = false;\n  l",
+  "new": "ed = true;\n  l",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:294:false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "n false;\n",
+  "new": "n true;\n",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:333:&&",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "d && !",
+  "new": "d || !",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:341:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "ndo();\n    if (editor.oper",
+  "new": "ndo();\n    if (false && editor.oper",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:341:>",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": ");\n    if (editor.operations.length > before) afterHistory = true;\n  };\n ",
+  "new": ");\n    if (editor.operations.length >= before) afterHistory = true;\n  };\n ",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:341:true",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "story = true;\n  };\n ",
+  "new": "story = false;\n  };\n ",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:346:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "edo();\n    if (editor.oper",
+  "new": "edo();\n    if (false && editor.oper",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:346:>",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": ");\n    if (editor.operations.length > before) afterHistory = true;\n  };\n\n",
+  "new": ");\n    if (editor.operations.length >= before) afterHistory = true;\n  };\n\n",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:346:true",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "story = true;\n  };\n\n",
+  "new": "story = false;\n  };\n\n",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:350:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "[0] : -1;\n    c",
+  "new": "[0] : -2;\n    c",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:353:>=",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "1 >= e",
+  "new": "1 > e",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:366:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "[0] : -1;\n     ",
+  "new": "[0] : -2;\n     ",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:368:false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "ed = false;\n   ",
+  "new": "ed = true;\n   ",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:371:&&",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "d && l",
+  "new": "d || l",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ }
+]

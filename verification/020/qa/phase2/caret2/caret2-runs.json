@@ -1,0 +1,38 @@
+[
+ {
+  "run": "tip",
+  "exit": 0,
+  "total": 27,
+  "failed": 0,
+  "failures": []
+ },
+ {
+  "run": "withPasses.ts:236:walk-first",
+  "exit": 1,
+  "total": 27,
+  "failed": 1,
+  "failures": [
+   "after an emoji element completed with the caret inside its source, after another emoji on the line"
+  ]
+ },
+ {
+  "run": "withPasses.ts:236:walk-last",
+  "exit": 1,
+  "total": 27,
+  "failed": 1,
+  "failures": [
+   "after an emoji element completed with the caret inside its source, before another emoji on the line"
+  ]
+ },
+ {
+  "run": "NM-15",
+  "exit": 1,
+  "total": 27,
+  "failed": 3,
+  "failures": [
+   "after an emoji element completed with the caret inside its source, text after it",
+   "after an emoji element completed with the caret inside its source, after another emoji on the line",
+   "after an emoji element completed with the caret inside its source, before another emoji on the line"
+  ]
+ }
+]

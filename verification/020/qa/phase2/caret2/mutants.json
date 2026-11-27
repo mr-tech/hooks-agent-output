@@ -1,0 +1,32 @@
+[
+ {
+  "id": "withPasses.ts:236:walk-first",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "   spans.fi",
+  "new": "   (Array.isArray(spans) ? spans.slice(0, 1) : spans).fi",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "withPasses.ts:236:walk-last",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "   spans.fi",
+  "new": "   (Array.isArray(spans) ? spans.slice(-1) : spans).fi",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx",
+   "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts"
+  ]
+ },
+ {
+  "id": "NM-15",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "spans.find((span) => flat > span.start && flat <= span.end)?.end ?? flat",
+  "new": "flat"
+ }
+]
