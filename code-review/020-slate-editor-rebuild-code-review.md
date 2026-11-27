@@ -2,7 +2,7 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "e75fb7c — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c (6d30cf3, e75fb7c), test files only"
+Reviewed-At: "97ac1b1 — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entry is e75fb7c..97ac1b1"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -23,13 +23,16 @@ Verdict: APPROVED
 | 2026-11-27T02:18 | steering-020 (brief `steering/020-brief-code-reviewer.md`, record `cbaa604c`) | Round 1: M2 at the implementation document's `Handoff-At` | Opened. Stage start: the implementation document at `805bb498`, `Handoff-At` `5bdb967`, equal to the chain branch's head when read. |
 | 2026-11-27T02:32 | — | Round 1 verdict | Round 1: REJECTED at `5bdb967` (re-verified at round end: the head is unmoved, and the tree is clean but for the untracked `.playwright-mcp/`). CR-1 MEDIUM at the severity floor (the handler wiring, both probe mutants SURVIVED 5,357 of 5,357); CR-4 MEDIUM; CR-2, CR-3, CR-5 and CR-6 LOW; CR-7 INFO. Probes under `verification/020/code-review/round1/`. Disclosed: one sweep refused by `secret-file-gate-hook` and re-issued in its absolute-path form. |
 | 2026-11-27T03:27 | implementer-hooks-020 (message: fix handed over at website `e75fb7c`; implementation record `3959dd7a`, `Handoff-At` `e75fb7c`) | Round 1 fix sub-entry: `5bdb967..e75fb7c`, test files only | Round 1 fix sub-entry: APPROVED at `e75fb7c`. The head was unmoved at the start and the end, and `src` was clean. Production lines in the fix: 0. Every path is under `__tests__/`: 14 paths, 0 outside (`git diff --quiet 5bdb967 e75fb7c -- . ':(exclude)**/__tests__/**'` exits 0). CR-1 to CR-6 are closed, each with its check captured. Round 1's own probes were re-run at `e75fb7c`: 6 of 6 KILLED, where both handler-wiring mutants SURVIVED at `5bdb967`. Two re-attack mutants of this review's own: 2 of 2 KILLED. Probes under `verification/020/code-review/round1/fix1/`. Handed to QA Phase 2. Disclosed: `stamp-gate-hook` refused this row's first stamp because it was typed ahead of the clock. The stamp was replaced by the `date -u` minute. |
+| 2026-11-27T03:45 | qa-hooks-020 (message: QA's test-only commit `97ac1b1`, parent `e75fb7c`) | Round 1 sub-entry: QA's test-only commit | Round 1 QA sub-entry: tests alone at `97ac1b1`. One test file gains 37 lines and loses 0; no production path is touched, and production lines are 0. `Reviewed-At` moves to `97ac1b1`. Stage start: at the read, QA's document committed in the record (`964a7cb5`) named `e75fb7c`, not `97ac1b1`, and QA's message says its captures are not yet committed. The result is bound to the committed website SHA. QA's document naming `97ac1b1` is owed (§ QA sub-entry). Result sent to QA. |
 
 ## Resumption State
 
 Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
 - **Done:** Round 1 of M2 at `5bdb967`: REJECTED (record `6b835738`, plan R-26). Round 1's fix sub-entry at `e75fb7c`:
   APPROVED. It is committed with this row, and the plan row is next. The verdict goes to `qa-hooks-020` for QA Phase 2.
-- **Next:** none of mine on M2 unless QA routes something back. Per § Round 1 fix sub-entry, a test-only commit QA makes to close
+- **Done, 03:45Z:** QA's test-only commit `97ac1b1` was read as a Round 1 sub-entry: tests alone. The result went to `qa-hooks-020`.
+- **Next:** at QA's next record commit, confirm its document names `97ac1b1` (§ QA sub-entry). Otherwise, none of mine on M2 unless
+  QA routes something back. Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
 - **Uncommitted or mutated:** nothing. The website tree was never written. The three mutation work folders are empty, because the
   runner removed its exports.
@@ -424,6 +427,31 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
 - **Fixture provenance** re-run at `e75fb7c`: exit 0, control firing (`round1/fix1/fixture-provenance.out.txt`). The fix touched no
   fixture.
 - **New findings: none.**
+
+## Round 1 sub-entry — QA's test-only commit `e75fb7c..97ac1b1`
+
+- **Tree.** `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `97ac1b1…`, and `src` was clean
+  (`round1/qa-97ac1b1/src-status.txt`, empty). The diff was read whole by `git diff e75fb7c 97ac1b1`.
+- **Stage start.** No record commit names `97ac1b1`. QA's latest committed document is `964a7cb5` (Phase 2 opened at `e75fb7c`),
+  and `git grep 97ac1b1` over `qa/` at the record's HEAD finds nothing. The website commit is fixed, so the read below is bound to
+  it. QA's document must name `97ac1b1` at its next commit. At that commit this review confirms the SHA, and nothing more is owed.
+- **Tests alone.** Only `SlateEditor.drag-drop-and-copy.test.tsx` changes, +37 and -0. The check
+  `git diff --quiet e75fb7c 97ac1b1 -- . ':(exclude)**/__tests__/**'` exits 0. Production lines: **0**.
+- **Read beside the production code it covers** (`onCopy.ts`, `withPasses`' `setFragmentData`, as Round 1 read them). The commit adds
+  three cases:
+  - a dragged emoji picture writes its source;
+  - the picture, dropped at the end, moves with fresh-load lines;
+  - a copy or cut with the caret on an emoji element hands the clipboard its source. Copy leaves `a🙂b` and cut leaves `ab`.
+
+  Each case is spec-form, and its titles name surfaces and behaviours. `dragPicture` dispatches `dragstart` on the `img` and lets
+  slate-react select the void. That makes it a second, different drag helper beside `drag`, in the same file: under the Helper
+  policy's threshold, so not a finding. No new test double; `copy-to-clipboard` is the file's existing mock.
+- **Conventions.** `convention-check.js website --since=e75fb7c` gives 1 file, 0 FAIL, 0 CANDIDATE, exit 0
+  (`round1/qa-97ac1b1/convention-check.txt`). Its ID-token and basename SKIP is covered by `fix1/id-token-check.sh e75fb7c 97ac1b1`:
+  0 hits, control firing (`round1/qa-97ac1b1/id-token-check.txt`).
+- **Not re-run here:** QA's reds (NM-29, NM-29b, the collapsed-copy refusal). Test adequacy is QA's gate, and its captures sit under
+  `verification/020/qa/phase2/x19/`.
+- **Result to QA:** tests alone, touching no production path. No finding.
 
 ## Verdict
 
