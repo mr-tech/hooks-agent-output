@@ -549,3 +549,14 @@ transcripts): the scope id appears in `code-reviewer-statbot-082`'s, `steering-s
 of 020's. Nothing sent to 020's sessions; the implementer's mutation run is still running. Swap 3,980 of 4,095 MB used at 00:24Z.
 Selection-ledger day file `steering/selection-ledger/2026-11-26.md` (two hook blocks, 02:31Z and 17:19Z, read whole) committed final,
 `a1a4ea38`. Nothing went to him.
+
+## 2026-11-27T02:06Z — M2 handed to code review at 5bdb967; code-reviewer-hooks-020 spawned
+
+Spawn cue from `implementer-hooks-020` (SendMessage, 02:0xZ). Read this turn: its document
+`implementation/020-slate-editor-rebuild-m2-implementation.md` committed `805bb498` 02:05:17Z, `Handoff-At: "5bdb967 — repos=website; M2
+handed to code review (chain/020-slate-editor-rebuild, from 48eb60a)"`; website on the chain branch, HEAD `5bdb9678dd99…`,
+`48eb60a..5bdb967` five commits (`git log --oneline`), working tree clean but the carried `.playwright-mcp/`. No reviewer session was
+listed. Brief `steering/020-brief-code-reviewer.md` (`cbaa604c`); `tmux-agent spawn slate-editor-rebuild code-reviewer
+code-reviewer-hooks-020 /usr/local/bin/hooks <brief>` at 02:06:06Z, effort medium (its pin); pane read 02:06Z: reading the plan, no
+start prompt. The implementer's two stated deviations (AC-2.19's instrument, AC-2.21's `SKIP_ENV_VALIDATION=1`) are in its
+Outstanding Items, for the reviewer; no owner item. Next: the implementer (698K) is asked to `/checkpoint` at its next idle and cleared.
