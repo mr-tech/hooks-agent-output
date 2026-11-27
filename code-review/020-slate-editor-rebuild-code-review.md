@@ -31,8 +31,8 @@ Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
 - **Done:** Round 1 of M2 at `5bdb967`: REJECTED (record `6b835738`, plan R-26). Round 1's fix sub-entry at `e75fb7c`:
   APPROVED. It is committed with this row, and the plan row is next. The verdict goes to `qa-hooks-020` for QA Phase 2.
 - **Done, 03:45Z:** QA's test-only commit `97ac1b1` was read as a Round 1 sub-entry: tests alone. The result went to `qa-hooks-020`.
-- **Next:** at QA's next record commit, confirm its document names `97ac1b1` (§ QA sub-entry). Otherwise, none of mine on M2 unless
-  QA routes something back. Per § Round 1 fix sub-entry, a test-only commit QA makes to close
+- **Next:** none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
+  (reconcile note in § QA sub-entry). Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
 - **Uncommitted or mutated:** nothing. The website tree was never written. The three mutation work folders are empty, because the
   runner removed its exports.
@@ -435,6 +435,9 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
 - **Stage start.** No record commit names `97ac1b1`. QA's latest committed document is `964a7cb5` (Phase 2 opened at `e75fb7c`),
   and `git grep 97ac1b1` over `qa/` at the record's HEAD finds nothing. The website commit is fixed, so the read below is bound to
   it. QA's document must name `97ac1b1` at its next commit. At that commit this review confirms the SHA, and nothing more is owed.
+  - **Reconcile note, 2026-11-27T03:47Z: the stage start is now in the record.** QA's record commit `3b5e802a` names `97ac1b1`:
+    `git grep -c 97ac1b1 3b5e802a -- qa/020-slate-editor-rebuild-qa.md` gives 5, under § "X-19's members, written by this stage
+    (website `97ac1b1`)". The website head was still `97ac1b1` at that check. The sub-entry's result is unchanged.
 - **Tests alone.** Only `SlateEditor.drag-drop-and-copy.test.tsx` changes, +37 and -0. The check
   `git diff --quiet e75fb7c 97ac1b1 -- . ':(exclude)**/__tests__/**'` exits 0. Production lines: **0**.
 - **Read beside the production code it covers** (`onCopy.ts`, `withPasses`' `setFragmentData`, as Round 1 read them). The commit adds
