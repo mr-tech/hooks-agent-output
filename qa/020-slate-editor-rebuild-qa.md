@@ -970,16 +970,22 @@ Phase 2: this pass assumes that the benches' node timings, with no React render,
 
 ## Resumption State
 
-Written 2026-11-26T06:43 at steering's /checkpoint (steering-020), at a seam.
+Written 2026-11-27T13:05 at steering's /checkpoint request (steering-020), at a seam: QA Phase 2 closed.
 
-- **Done.** Phase 1 on plan revisions 1 to 4, each committed: `e49f2bf1` (revision 1, with captures under `verification/020/qa/phase1/`), `38a0b453` (revision 2), `cee99732` (revision 3), `2a7cdcca` (revision 4, the M1 fold). Findings QAF-1 to QAF-14. QAF-1 to QAF-13 are folded. QAF-14 is parked in the plan's Planner batch (R-8, record `f25e4a52`) and folds at revision 5. Register B-1 to B-13 (B-9 withdrawn). Side-effect register SE-1 to SE-6. Named mutants NM-1 to NM-21.
-- **Superseded 2026-11-27T13:02.** Phase 2 is done: QA Complete at website `e97cc3b`. Next: Phase 3 at release readiness, when devops requests it. The register's rows are UAT's until then.
-- **Earlier.** Revision 8's re-key of AC-2.11's limb is done (§ Phase 1 re-key on revision 8). Next: Phase 2 at the code review's committed verdict, running X-19's two members and NM-26 and NM-30 on the limb. Mint from QAF-19, NM-30 and B-13.
-- **Earlier (revision 7).** Revision 7's re-key is done (§ Phase 1 re-key on revision 7). Next: Phase 2 at the code review's committed verdict. QAF-19's two members run on the tip there, whatever the plan writes. Mint from QAF-19, NM-29 and B-13.
-- **Earlier (revision 6).** Revision 6's re-key is done (§ Phase 1 re-key on revision 6). Next: the re-key on the revision that folds QAF-17 and QAF-18, read as `git diff 517ac1f1..<that revision>`, or Phase 2 at the code review's committed verdict. Mint from QAF-18, NM-28 and B-13.
-- **Earlier (revision 5).** Revision 5's re-key is done (§ Phase 1 re-key on revision 5). Next: the re-key on the revision that folds QAF-15 and QAF-16, read as `git diff 3e03c7ea..<that revision>`, or Phase 2 at the code review's committed verdict. Mint from QAF-16 and B-13.
-- **Next (as written at 06:43).** Re-key Phase 1 on plan revision 5, when the planner messages it. Read the plan as `git diff <revision 4 commit b544dab>..<revision 5>` (lifecycle: after the first pass, read the diff). Expected content (planner's message, 2026-11-26): QAF-14's fold; architect AF-8 (Slate's fragment insert on drop, and on a paste carrying a slate fragment), which needs a new drop member in the strategy and probably a register row beside B-13; the critic's cycle 2 verdict; AN-9; his answers to OQ-8 (the settle after engine-ready, and its first undo; this keys AC-2.19's settle limb and B-11) and OQ-9 (AC-2.11's ceiling for the four fence members over `a🙂` lines).
-- **Approach per item.** A section "Phase 1 re-key on revision 5" inserted before "## Implementation Review" via `record-edit.js`, plus register reconcile lines in the rows' own cells. Mint QAF from the row-form maximum (`^QAF-n <SEV> Phase`, now QAF-14) and B rows from `^| B-n |` (now B-13). Then commit with `git commit --only`, run `check-repo.js`, and SendMessage `planner-hooks-020` with the document and SHA.
-- **Trees.** Website `master` at `48eb60a`; the chain branch is not cut. Nothing is uncommitted or mutated by this session. The scratchpad is empty (the 48eb60a export is removed; re-create it with `git archive 48eb60a | tar -x` and `pnpm install --frozen-lockfile --prefer-offline`, then copy `next-env.d.ts` in for the base typecheck).
-- **Evidence.** All recorded. Browser closed, profile lock "no holder", caches emptied.
-- **Questions out.** None to the owner. The planner has the findings.
+- **Done.**
+  - Phase 1 on plan revisions 1 to 8, each committed. Findings QAF-1 to QAF-19 are folded or carried. QAF-19 is X-19.
+  - Phase 2 on M2: **QA Complete** at website `e97cc3b` (§ Phase 2 — M2 at website `e75fb7c` through § Verdict; record `95d3309e`). The plan row is R-28 (`db74215e`), plan Status `QA Complete`.
+  - Phase 2 raised and closed QAF-20 and QAF-21 (MEDIUM) by six test-only commits on `chain/020-slate-editor-rebuild`: `97ac1b1`, `464335b`, `d6593c8`, `5a440e4`, `bb20d5a` and `e97cc3b`. Code review read every one as a Round 1 sub-entry (Reviewed-At `e97cc3b`).
+  - The register holds B-1 to B-14 (B-9 withdrawn). B-14 was minted at Phase 2.
+- **Next.** Phase 3, the release-tip verdict, when devops requests it at release readiness (`~/.claude/agent-skills/stage-procedures/qa-phase-3.md`). Before then, re-key only if a plan revision changes an M2 criterion or the release condition. The walks (B-1 to B-7, B-10 to B-14) are UAT's.
+- **Approach for Phase 3.** Compare the release tip's tree with `e97cc3b`. If production is byte-identical and only records moved, the Phase 2 verdict stands (devops Phase 2A step 3). Otherwise, run the differential over the verified surface and re-run the suites, `pnpm test:discord` (the formatting region) and the scoped sweep on the round's diff alone. The instruments are under `verification/020/qa/phase2/`:
+  - `suites/` for the release commands;
+  - `sweep/run-sweep.sh` and the mutant sets;
+  - `bench/bench-run.py.txt` with `fence-bench-base.bench.ts.txt` and `abba-summary.py.txt` for the timed limbs.
+- **Trees.**
+  - Website: branch `chain/020-slate-editor-rebuild`, HEAD `e97cc3b`. The tree was never moved by this session; this session's writes there were its six test commits.
+  - Record: everything of this stage's is committed. `INBOX.md` holds two FYI entries of mine, uncommitted by design (the inbox owner commits).
+  - Nothing is mutated and unrestored. Every export and work folder is removed.
+- **Evidence.** All recorded and committed, under `verification/020/qa/phase1/` (and `rev5/` to `rev7/`) and `verification/020/qa/phase2/`. The browser is closed, with the profile lock "no holder" and caches emptied (Phase 1, 10:13Z).
+- **Scratchpad.** Empty; nothing kept.
+- **Questions out.** None to the owner. Steering has the UAT spawn cue (sent at the verdict). The INBOX entry on code review's link (`code-review/020-…:525`) is for code-reviewer-hooks-020.
