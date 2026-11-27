@@ -775,7 +775,10 @@ It asks the planner to register UAT-2, UAT-3 and UAT-4 as Planner batch stated l
 answer. Lodged in `~/.claude/agents/INBOX.md` (FYI, steering-020) under his command (block 11-26 17:40Z), with the cap missed
 since about 12:07Z as a related item. Check re-armed: `336f252e`, 14:54Z.
 
-## 2026-11-27T14:27Z — Q3 to him in plain text: the restated value-statement sentence (UAT-3)
+## 2026-11-27T14:25Z — Q3 to him in plain text: the restated value-statement sentence (UAT-3)
+
+Disclosed: this heading was first written as 14:27Z, a typed estimate ahead of the clock. stamp-gate-hook flagged it after the
+commit `d4dad896`; it is re-stamped from `date -u` (14:25Z), which meets the gate's stated standard.
 
 From `planner-hooks-020` (SendMessage 14:2xZ): UAT-2, UAT-3 and UAT-4 are registered as Planner batch rows (R-31, `fc8883a7`
 14:24:57Z, read). The UAT-3 limit contradicts the value statement, plan line 164: "'Without a long pause' covers a keystroke that
