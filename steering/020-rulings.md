@@ -774,3 +774,18 @@ The brief to `planner-hooks-020` (SendMessage 14:24Z) had been due since block 1
 It asks the planner to register UAT-2, UAT-3 and UAT-4 as Planner batch stated limits under the cap, with UAT-1 held for his
 answer. Lodged in `~/.claude/agents/INBOX.md` (FYI, steering-020) under his command (block 11-26 17:40Z), with the cap missed
 since about 12:07Z as a related item. Check re-armed: `336f252e`, 14:54Z.
+
+## 2026-11-27T14:27Z — Q3 to him in plain text: the restated value-statement sentence (UAT-3)
+
+From `planner-hooks-020` (SendMessage 14:2xZ): UAT-2, UAT-3 and UAT-4 are registered as Planner batch rows (R-31, `fc8883a7`
+14:24:57Z, read). The UAT-3 limit contradicts the value statement, plan line 164: "'Without a long pause' covers a keystroke that
+changes only its own line: one display frame (AC-2.10)." planner.md lines 335-338 require that "a restated value statement is put
+to the owner as its own text, separate from any ship question". His 13:18Z ruling covers checks of a class already running, not the
+value statement's text, so this is put. It goes in plain text (prompts still off) as its own question, beside Q1 and Q2.
+- Options: *Agent: use the planner's wording (Recommended)*. That wording, agent-authored by `planner-hooks-020`: "'Without a long
+  pause' covers a keystroke that changes only its own line. The editor's own work for it fits one display frame (AC-2.10, measured
+  without the page's render). In the browser, a 2,000-line description takes about 46 to 63 ms from key to screen, faster than the
+  released editor's 60 to 83 ms." / *Agent: claim only "faster than today"* (the frame claim dropped; the sentence states only the
+  browser figures against the released editor's) / *Agent: keep the sentence as written* (the plan states the frame claim with
+  UAT-3 recorded beside it as a known limit).
+- The planner says a ship-as-limit answer to Q1 puts "without … a lost keystroke" through the same treatment, in a later prompt.
