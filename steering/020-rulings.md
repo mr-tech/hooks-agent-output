@@ -592,3 +592,18 @@ Relayed by `steering-coordinator` 11:1xZ (statbot record `steering/coordinator-r
 he stopped both long-idle sessions at about 11:10Z, with no Resumption State asked first. Read here at 11:14Z: `/proc/2197288`
 (critic) and `/proc/2593756` (analyst) are absent, and no registry row carries either name. Their documents are the record. No act
 of either role is due on 020. When one is next due, that role is spawned fresh from its document (steering.md § Sessions).
+
+## 2026-11-27T11:39Z — his command: consider stopping idle candidates; planner stopped, implementer kept
+
+His words, typed in `steering-coordinator`'s session, relayed verbatim (statbot `steering/coordinator-rulings.md` block
+2026-11-27T11:38:48Z, `bf435e2`): "Go ahead and tell the steering agents to consider killing / checkpointing the agents that you had
+said are good candidates before." Acted on as his word here (steering.md § Approvals move verbatim). The candidates the coordinator
+named were `planner-hooks-020` and `implementer-hooks-020`. I re-derived both at 11:39Z.
+- **`planner-hooks-020` stopped** 11:39:37Z (`tmux-agent stop`, exit 0, pid 2054727). Its Resumption State is in the plan's §
+  Resumption State, checkpointed 11-26 13:48Z, "nothing is owed from the planner". It has had no request since its clear
+  (`cc-usage.py sessions`: no request row), so no fresh checkpoint was owed. It is spawned fresh from that section on a revision.
+- **`implementer-hooks-020` kept.** Its Checkpoint `306951f6` (03:14Z) stands, and since then it has had cache-warm wakes alone, at
+  80K. Stopping it would make any M2 fix round wait on him. V-123 runs it on Opus, `tmux-agent spawn` still sets no model
+  (`~/.local/bin/tmux-agent` has no `model` string; `~/.claude/agents/TODO.md` still lists the launch-time model "Not started"), and
+  so a respawn is his launch (blocks 13:46Z, 17:19Z). The cost of keeping it is one wake an hour on an 80K prefix. It is stopped
+  once QA Phase 2 passes M2, or now on his word.
