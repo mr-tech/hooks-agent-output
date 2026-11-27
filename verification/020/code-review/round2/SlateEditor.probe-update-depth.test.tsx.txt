@@ -1,0 +1,73 @@
+import { appendFileSync } from 'node:fs';
+import { act, useState } from 'react';
+import { Editor, Transforms } from 'slate';
+import { ELEMENT_TO_NODE } from 'slate-dom';
+import { afterEach, it, vi } from 'vitest';
+
+import DiscordContentEditor from '~/components/DiscordContentEditor';
+import { mountDom, unmountDom } from '~/components/__tests__/helpers/dom';
+import { EmojiPickerContext } from '~/components/EmojiPicker/utils';
+
+const OUT = process.env.PROBE_OUT as string;
+const log = (...a: unknown[]) => appendFileSync(OUT, `${a.map(String).join(' ')}\n`);
+
+vi.mock('~/env.mjs', () => ({ env: { NEXT_PUBLIC_DISCORD_CLIENT_ID: 'test' } }));
+vi.mock('~/providers/MarkdownProvider', async () => (await import('./helpers/markdownProviderMock')).default(true));
+vi.mock('~/components/dynamics/SlateEditor', async () => ({ default: (await import('..')).default }));
+vi.mock('~/components/dynamics/Markdown', () => ({ default: ({ value }: { value: string }) => <span>{value}</span> }));
+vi.mock('~/components/DiscordContentEditor/useCustomEmojis', () => ({ default: () => [] }));
+vi.mock('~/providers/IsMobileProvider', () => ({ useIsMobile: () => false }));
+vi.mock('~/components/EmojiPicker', async () => {
+  const { EmojiPickerContext: Context } = await import('~/components/EmojiPicker/utils');
+  const closed = {
+    setOnInsert: () => {}, setShowPicker: () => {}, showPicker: false, insertEmoji: () => {},
+  };
+  return { default: ({ children }: { children: React.ReactNode }) => <Context value={closed}>{children}</Context> };
+});
+
+afterEach(() => { unmountDom(); vi.useRealTimers(); });
+
+const Host = () => {
+  const [value, setValue] = useState('');
+  return (
+    <DiscordContentEditor className='' showEdit forceOpen value={value} onChange={setValue} limit={6000} staticParser={() => []} surface='content' />
+  );
+};
+
+const key = (element: HTMLElement, ch: string) => {
+  const code = ch.charCodeAt(0);
+  const init = { key: ch, charCode: code, keyCode: code, which: code, bubbles: true, cancelable: true };
+  element.dispatchEvent(new KeyboardEvent('keydown', init));
+  element.dispatchEvent(new KeyboardEvent('keypress', init));
+  element.dispatchEvent(new KeyboardEvent('keyup', init));
+};
+
+it.each([['act per keystroke', 'act'], ['key events, microtasks between', 'micro'], ['key events, a macrotask between', 'macro'], ['key events, Enter and a, macrotask between', 'enter']] as const)('probe %s', async (name, mode) => {
+  void EmojiPickerContext;
+  const errors: string[] = [];
+  const spy = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => { errors.push(args.map(String).join(' ')); });
+  const host = mountDom(<Host />);
+  await act(async () => { await Promise.resolve(); });
+  const element = host.querySelector('[data-slate-editor]') as HTMLElement;
+  Object.defineProperty(element, 'isContentEditable', { value: true });
+  const editor = ELEMENT_TO_NODE.get(element) as unknown as Editor;
+  await act(async () => { Transforms.select(editor, Editor.end(editor, [])); });
+  for (let i = 0; i < 200; i += 1) {
+    if (mode === 'act') {
+      await act(async () => { editor.insertText('a'); }); // eslint-disable-line no-await-in-loop
+    } else if (mode === 'micro') {
+      key(element, 'a');
+      await Promise.resolve(); // eslint-disable-line no-await-in-loop
+      await Promise.resolve(); // eslint-disable-line no-await-in-loop
+    } else {
+      if (mode === 'enter' && i % 2 === 0) {
+        element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+      } else key(element, 'a');
+      await new Promise((r) => { setTimeout(r, 0); }); // eslint-disable-line no-await-in-loop
+    }
+  }
+  await act(async () => { await new Promise((r) => { setTimeout(r, 50); }); });
+  spy.mockRestore();
+  const depth = errors.filter((e) => e.includes('Maximum update depth'));
+  log(`${name}: errors ${errors.length}, update-depth ${depth.length}; text length ${Editor.string(editor, []).length}; first: ${(depth[0] ?? errors[0] ?? '').slice(0, 160)}`);
+});

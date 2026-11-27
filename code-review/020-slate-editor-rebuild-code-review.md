@@ -2,10 +2,10 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "e97cc3b — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entries are e75fb7c..97ac1b1, 97ac1b1..464335b, 464335b..d6593c8, d6593c8..5a440e4 and 5a440e4..e97cc3b"
+Reviewed-At: "5b06c2e — repos=website; Round 2 is the UAT fix round's UAT-2 limb (e97cc3b..5b06c2e: 1879fb1, dfaec3c, 5b06c2e). Round 1 was M2 at 5bdb967, with its sub-entries to e97cc3b"
 Status: In Review
-Round: 1
-Verdict: APPROVED
+Round: 2
+Verdict: APPROVED_WITH_COMMENTS
 ---
 
 # Code Review: 020 — The editor rebuild: the website's Slate layer on Discord's model
@@ -27,6 +27,7 @@ Verdict: APPROVED
 | 2026-11-27T03:55 | qa-hooks-020 (message: QA's second test-only commit `464335b`, parent `97ac1b1`; QA record `2c92b006`, QAF-20) | Round 1 sub-entry: QA's second test-only commit | Round 1 QA sub-entry: tests alone at `464335b`. 3 paths, all under `__tests__/`, and 0 production lines. Stage start: QA's record `2c92b006` names `464335b`. `Reviewed-At` moves to `464335b`. The new fixture was checked independently against the AN-9a capture: 10 of 10 cells match, control firing. No finding. Result sent to QA. |
 | 2026-11-27T04:03 | qa-hooks-020 (message: QA's third test-only commit `d6593c8`, parent `464335b`; QA record `2557a263`, QAF-21) | Round 1 sub-entry: QA's third test-only commit | Round 1 QA sub-entry: tests alone at `d6593c8`. 2 paths, both under `__tests__/`, and 0 production lines. Stage start: QA's record `2557a263` names `d6593c8`. `Reviewed-At` moves to `d6593c8`. The frozen expectations were checked independently against the oracle side of QA's probe: 84 of 84 match, control firing. The oracle reads Discord's wasm with its own mask literals and no editor module. No finding. Result sent to QA. |
 | 2026-11-27T09:08 | qa-hooks-020 (message: QA's fourth test-only commit `5a440e4`, parent `d6593c8`; QA record `f83120cf`, NM-15) | Round 1 sub-entry: QA's fourth test-only commit | Round 1 QA sub-entry: tests alone at `5a440e4`. One table row is added to `withPasses.caret-after-edit.test.ts`, and production lines are 0. Stage start: QA's record `f83120cf` names `5a440e4`. `Reviewed-At` moves to `5a440e4`. No finding. Result sent to QA. |
+| 2026-11-27T23:14 | implementer-hooks-020 (message: UAT fix round, UAT-2 limb; implementation record `bb61f7da`, `Handoff-At` `5b06c2e`) | Round 2: the UAT-2 limb, `e97cc3b..5b06c2e` | Round 2: APPROVED_WITH_COMMENTS at `5b06c2e`. The head was unmoved at the start and the end. Production lines: `index.tsx` +13 and -3. Findings, all LOW: CR-8 (the `descendants` state is written on every change and read only at mount), CR-9 (pre-existing: `utils/onChange.ts`' selection branch cannot run from `onValueChange`), CR-10 (the claim "the same texts in the same order" holds only for one edit per React batch; the differential shows the fix reports a supersequence). Probes are under `verification/020/code-review/round2/`. Handed to QA. Disclosed: `record-write-gate-hook` refused a shell write to a scratchpad copy because the path was unexpanded; it was re-issued with the literal scratchpad path. |
 | 2026-11-27T11:31 | qa-hooks-020 (message: QA's fifth and sixth test-only commits `bb20d5a` and `e97cc3b`; QA record `c8329c5d`) | Round 1 sub-entry: QA's commits `5a440e4..e97cc3b`, read as one | Round 1 QA sub-entry: tests alone at `e97cc3b`. One test file gains 15 lines and loses 0 (three table rows and one case), and production lines are 0. Stage start: QA's record `c8329c5d` names both SHAs. `Reviewed-At` moves to `e97cc3b`. No finding. Result sent to QA. |
 
 ## Resumption State
@@ -43,7 +44,9 @@ Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
   went to `qa-hooks-020`.
 - **Done, 11:31Z:** QA's commits `bb20d5a` and `e97cc3b` were read as one Round 1 sub-entry: tests alone. The result went to
   `qa-hooks-020`.
-- **Next:** none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
+- **Done, 23:14Z:** Round 2, the UAT-2 limb `e97cc3b..5b06c2e`: APPROVED_WITH_COMMENTS (CR-8 to CR-10, LOW). Handed to QA.
+- **Next:** the implementer's next unit (UAT-1's limbs, D-12 and D-13) when it arrives. It reopens production, so it is a new
+  round. Check CR-8 and CR-9 there, and CR-10's record correction. Otherwise, none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
   (reconcile note in § QA sub-entry). Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
 - **Uncommitted or mutated:** nothing. The website tree was never written. The three mutation work folders are empty, because the
@@ -584,6 +587,175 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
   this new case, which QA ran and records green under that mutant. So the call stands on a run, as the rule asks. Its acceptance is
   QA's disposition, not this review's.
 - **Result to QA:** tests alone, touching no production path. No finding.
+
+## Round 2 — the UAT fix round's UAT-2 limb, `e97cc3b..5b06c2e`
+
+### Scope, tree and stage start
+
+- **Stage start.** The implementation document at record `bb61f7da`, `Handoff-At` `5b06c2e`. Steering sent no brief for this round:
+  the implementer's message was the handoff. So I read the plan's Decisions Register (D-11) and the record's own assumptions.
+  `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `5b06c2e…` at the start and the end, and `src` was clean
+  (`round2/src-status.txt`). Every file was read by `git diff e97cc3b 5b06c2e` or `git show 5b06c2e:<path>`.
+- **Criteria assessed.** These are as the plan states them at revision 13 (`223080f5`), read at round open:
+  - AC-2.4's update-depth member (D-11, from revision 12), with QAF-22 and QAF-23 as parked notes on it;
+  - AC-2.5, the write;
+  - the Design constraints that `index.tsx` touches.
+
+  UAT-1's limbs (D-12, D-13) are not in this range.
+- **Files reviewed.** All three paths of the range, read whole: `src/components/SlateEditor/index.tsx` (+13 and -3, the only
+  production file), `__tests__/SlateEditor.typed-keys-settle.test.tsx` (new) and `__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx`
+  (+9 and -1). Also read, unchanged: `utils/onChange.ts`, `DiscordContentEditor/Desktop.tsx` and `Mobile.tsx`, and slate-react
+  0.123.0's `Slate` `onContextChange` (`dist/index.js`).
+- **Production lines: 13** added, by `git diff --numstat e97cc3b 5b06c2e`. The largest count of any round is still Round 1's, so QA
+  Phase 2 is not skipped.
+- **Process whose output is the evidence.** The red and the browser elimination are the implementer's runs, which this review read
+  and did not author. This round's own instruments are a differential of both trees (CR-10) and a probe of one finding (CR-8), both
+  under Captured instruments.
+- **Disclosure: a control refused one shell write, and it was re-issued.** `record-write-gate-hook` refused
+  `git show bb61f7da:<implementation document> > $S/impl.md`. The hook read the unexpanded `$S/impl.md` as a path inside
+  `agent-output`. The write was aimed at my scratchpad, never at a record. It was re-issued with the literal absolute scratchpad
+  path, which shows the hook its true target, and the hook let it through. No record document was written through the shell.
+
+### The change, read against the plan
+
+- **The mechanism.** The text now reaches the message from the editor's value-change handler (`changeValue`), not from
+  `useEffect(() => onChange(string), [string])`. That removes the effect hop the implementer names as the loop. React's
+  nested-update counter is read in `react-dom-client.development.js` 19.2.4 by the implementer and not re-read here.
+  - The one report at mount is kept: `useEffect(…, [])` reads `reported.current`.
+  - So is one report per distinct text: `if (text === reported.current) return`.
+  - `useLatest` is the codebase's pattern: 20 non-test call sites in 19 files, 19 of them besides the editor's own
+    (`git grep -c "= useLatest" 5b06c2e -- src ':(exclude)**/__tests__/**'`, written to a file and summed). The implementation
+    document's pattern claim holds.
+- **The red** (`SlateEditor.typed-keys-settle.test.tsx`):
+  - it types 200 letters, and separately 100 Enter-and-letter pairs, one key per task, with act's environment off;
+  - limb (a) asserts no "Maximum update depth" message;
+  - limb (b) asserts zero `onChange` calls and zero commits over 20 further task turns, which is QAF-22's property;
+  - it also asserts the message's last text.
+
+  It is spec-form, and its title names a behaviour. The convention check's CANDIDATE, `setTimeout(resolve, 0)` at `nextTask`, is
+  accepted as dispositioned. It is the task boundary the defect needs, no duration is waited on or asserted, and the old 100 ms
+  wait was replaced by 20 task turns (`dfaec3c`). The test is not time-based in the testing-patterns sense.
+- **Behaviours the diff claims to preserve, each with the test whose red is recorded** (the implementation document's named
+  mutants, `fix-uat/mutation/`):
+  - the mount report: "the loaded text not reported at mount", KILLED (4);
+  - the remembered text: "the reported text not remembered", KILLED (4);
+  - one report per text change: "a change that leaves the text as reported is reported again", KILLED at `5b06c2e` by the added
+    case "hands the message no further write when a paste over the whole text leaves the text as it was". That case asserts the
+    whole `writes` array, `['ab']`.
+
+  No preserved behaviour is left at the severity floor.
+- **The microtask-deferral survivor.** Its equivalence for AC-2.4's member rests on the red's settle cases, which ran green under
+  that mutant (`run-named-dfaec3c/`). So it stands on a run. The timing residue is named in the record, and QA's sweep carries the
+  deferral mutants.
+- **The desktop hop** (`DiscordContentEditor/Desktop.tsx` through `usePassedProp`) is the same class as the fix, a state handed
+  on through a passive effect, at a site outside the scope fence. This round does not raise it as a finding:
+  - it is a stated limit by steering's ruling of 22:07Z under M2's cap;
+  - it is registered at R-38 (`eb5fdd44`) as a candidate stated limit, with the planner's batch as its carrier.
+
+  CR-8's probe confirms it is not carried by the editor: with the dead store removed, the desktop jsdom probe still logs the
+  update-depth message (2 and 3 per 200 keys). It is this round's Assumption Not Checked.
+
+### Findings
+
+**CR-8 LOW Round 2 Engineering Standards**: The editor's `descendants` state is written on every change and read only at mount
+- **Location**: `src/components/SlateEditor/index.tsx` `SlateEditor`, `useState<Descendant[]>` (`descendants`, `setDescendants`)
+  and `storeValue`, called first in `changeValue`; `utils/onChange.ts`'s `setDescendants(descendants)`.
+- **Class**: React state the component sets on every change whose value no later render reads, so each keystroke schedules a
+  component update that drives nothing.
+- **Enumeration**: `useState` in the editor's production files (`git grep -n useState 5b06c2e -- 'src/components/SlateEditor/**'
+  ':(exclude)**/__tests__/**'`) gives 1 hit, `descendants`. Its readers (`grep -n -w descendants` over `index.tsx` at `5b06c2e`) are 3
+  lines: the declaration, `reported`'s initial value and `Slate`'s `initialValue` memo. Both readers run at mount only. At `e97cc3b`
+  the same state fed `string`, which made it live. The predicate does not see a reader reached through a spread or a context.
+  There is none in the file.
+- **Issue**: The fix made the state dead and kept its setter. Every value change still calls `setDescendants(next)` with a new
+  array, so `SlateEditor` re-renders once per keystroke for nothing. This is the same path whose update count is UAT-2.
+  - **Measured** (`round2/run-dead-state-probe.sh`): in jsdom, on the implementer's desktop probe at `5b06c2e`, removing
+    `storeValue(next)` cut React's act() warnings per 200 keys from 1,002 to 804 and from 800 to 600. That is one update per key.
+  - It did **not** clear the update-depth message: 3 to 2 with a task between keys, 3 to 3 with Enter and a letter.
+  - So it is not the carrier of the desktop residue. Its cost in a browser is an unmeasured hypothesis: one wasted render of the
+    editor component per keystroke.
+- **Required Action**: eliminate the class, meaning no editor state is set per change unless a render reads it.
+  - **Preferred (structural)**: hold the initial value without state (`useMemo` or `useState`'s initializer with no setter), and
+    remove the `setDescendants` limb.
+  - **Remedy cost**: `utils/onChange.ts` then keeps only its selection branch, which CR-9 shows cannot run. Callers of
+    `onChangeHandler`: only `index.tsx`.
+  - **Falsity signature**: a mounted case counting `SlateEditor`'s commits under `Profiler` is 1 per key now and 0 after the
+    change. Asserted as a count, never a timeout.
+  - **Routing**: this is not at the severity floor. It goes to the implementer's next unit (UAT-1's limbs), which reopens
+    `index.tsx` and `onChange.ts`.
+
+**CR-9 LOW Round 2 Correctness (pre-existing)**: `utils/onChange.ts`' selection branch cannot run from `onValueChange`
+- **Location**: `src/components/SlateEditor/utils/onChange.ts`, the `isSelectionChange` branch (the emoji-adjacent caret shift on
+  `anchor.path.length === 3`) and the `!editor.operations.length` return. Wired by `index.tsx` as `onValueChange`.
+- **Class**: Logic wired to a Slate change callback whose firing condition excludes the input the logic is written for.
+- **Enumeration**: The editor's Slate change props at `5b06c2e`
+  (`git grep -n "onValueChange=\|onSelectionChange=" 5b06c2e -- src ':(exclude)**/__tests__/**'`) give 1 hit, `onValueChange={changeValue}`.
+  slate-react 0.123.0 `Slate` `onContextChange` calls `onValueChange` only when `editor.operations.find(op => op.type !== 'set_selection')`.
+  The branch requires `every(op => op.type === 'set_selection')`, and the early return requires no operations. So both are
+  unreachable from that call. It was the same at `48eb60a` (`onValueChange={useCallback(onChangeHandler(...))}`), so it predates
+  the chain. The read does not cover a direct call of the handler outside `index.tsx`, and there is none (`git grep` of the import:
+  1 hit).
+- **Issue**: Dead code shaped like the behaviour D-12 now asks for, arrows crossing an emoji in one press. The next unit could take
+  it for a working mechanism.
+- **Required Action**: The implementer's next unit (D-12, D-13) either deletes the branch or rewires it to `onSelectionChange` with
+  a red. Falsity signature: an arrow-key case reads the caret's path after one press. Whichever form is taken, the unit states it.
+
+**CR-10 LOW Round 2 Record Accuracy**: "The editor reports the same texts in the same order" holds only for one edit per React batch
+- **Location**: the implementation document § "The UAT fix round", the line "User-visible flows: UAT-2's fix changes no flow. The
+  editor reports the same texts in the same order". Also `index.tsx` `changeValue`.
+- **Class**: A decision-neutrality claim stated from the mechanism, not settled by executing both trees.
+- **Enumeration**: `round2/run-write-differential.sh` and `compare-writes.mjs` (control firing). 150 seeded sequences of 8 mounted
+  steps (typing, paste, Backspace, Enter, undo, redo, caret moves, and two edits inside one `act`) were run at `e97cc3b` and at
+  `5b06c2e`, recording every write.
+  - **Final text**: identical in 150 of 150.
+  - **Writes**: identical in the 88 sequences without a batched step. They differ in all 62 that have one.
+  - **In each of the 62**: the fix's writes contain the base's in order, the last write is equal, and there are never fewer.
+
+  The instrument's blind spot: it drives jsdom under `act`, so how often a browser task holds two Slate flushes is not measured.
+- **Issue**: Before, the effect reported once per React commit, so two Slate flushes in one batch gave one report. Now each flush's
+  distinct text is reported. That arguably fits "one report per text change" better, and nothing a criterion reads changes:
+  AC-2.5's last text is equal. But the record states an equivalence that the execution refutes.
+- **Required Action**: the implementation document states the property the differential shows: a supersequence of the base's
+  writes, with the same last text, differing only where one React batch holds more than one Slate flush. It cites this round's
+  differential. No code change. `no test`: the differential is the captured check.
+
+### Verdict
+
+**Round 2: APPROVED_WITH_COMMENTS at `5b06c2e`.** The fix removes the effect hop the implementer's reproduction names. The red is
+4 of 4 at `e97cc3b` and green at the fix, and its settle limb answers QAF-22's hiding concern. Every behaviour the diff claims to
+preserve has a killed mutant. CR-8 to CR-10 are LOW and route to the next unit and the record. None is at the severity floor.
+
+### Assumption Not Checked
+
+- **Round 2**: This review assumes the desktop path's `usePassedProp` effect hop, left in place under steering's 22:07Z ruling,
+  raises no React #185 in a production build in a real browser. The review does not test it. In jsdom at `5b06c2e` that hop alone
+  still logs "Maximum update depth" 3 times per 200 keys typed one per task (CR-8's probe, the control rows). The implementer's
+  browser runs at the fix show 0 in 6 on a development build, where a 2-in-6 base rate gives about a 9% chance of six clean runs.
+  If false, 019's caret walk on the desktop editor raises #185 as a page error at the fix. Owner: QA's B-15 and UAT's ten-run read
+  on UAT's local build (AC-2.4's member), on the desktop layout.
+
+### Captured instruments
+
+Under `agent-output/verification/020/code-review/round2/`, committed with this round's record:
+- `run-dead-state-probe.sh`, with `SlateEditor.probe-update-depth.test.tsx.txt` (the implementer's desktop probe, copied
+  unchanged). Output is in `dead-state/`.
+  - `control` and `no-store` are two exports of `5b06c2e`. The mutant was read back from disk: 0 `storeValue(next)` remain.
+  - Both runs exit 0, 4 tests each.
+- `run-write-differential.sh`, with `SlateEditor.probe-write-differential.test.tsx.txt`. Output is in `write-diff/`: 150 rows per
+  tree, each exit 0.
+  - `compare-writes.mjs` produces `compare-writes.out.txt` (control PASS, exit 0) and `compare-writes.tally.txt`.
+- `convention-check.txt` (`--since=e97cc3b`: 3 files, 0 FAIL, 1 CANDIDATE dispositioned above, exit 0) and `id-token-check.txt`
+  (0 hits, control firing).
+- `src-status.txt` (empty).
+- The exports were removed after each run.
+
+### Next Steps
+
+- **To QA** (`qa-hooks-020`): Phase 2 on the UAT-2 limb at `5b06c2e`. Production is `index.tsx` alone. Also this round's Assumption
+  Not Checked (B-15, the desktop layout), and the deferral mutants the record names as residue.
+- **To the implementer** (`implementer-hooks-020`): CR-8 and CR-9 in the next unit, which reopens `index.tsx` and `onChange.ts` for
+  D-12 and D-13. CR-10 is a record correction.
+- **To UAT**: the ten-run read of AC-2.4's member on the desktop layout (this round's Assumption Not Checked).
 
 ## Verdict
 
