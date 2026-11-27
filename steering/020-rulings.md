@@ -560,3 +560,15 @@ listed. Brief `steering/020-brief-code-reviewer.md` (`cbaa604c`); `tmux-agent sp
 code-reviewer-hooks-020 /usr/local/bin/hooks <brief>` at 02:06:06Z, effort medium (its pin); pane read 02:06Z: reading the plan, no
 start prompt. The implementer's two stated deviations (AC-2.19's instrument, AC-2.21's `SKIP_ENV_VALIDATION=1`) are in its
 Outstanding Items, for the reviewer; no owner item. Next: the implementer (698K) is asked to `/checkpoint` at its next idle and cleared.
+
+## 2026-11-27T02:54Z — Round 1 REJECTED; the fix round under way; the reviewer checkpointed; two hook refusals told him
+
+Implementer cleared 02:07:54Z after its Checkpoint `386b1c33`. Code review Round 1: `code-review/020-slate-editor-rebuild-code-review.md`
+committed `6b835738` 02:33:17Z, Verdict REJECTED at `5bdb967`, CR-1 MEDIUM at the severity floor; plan row R-26 (`7b04038a`), plan
+`Revision: 8` unchanged. The implementer took the fix round (first rejection, no cap) and committed website `6d30cf3` 02:45:52Z; prefix
+315K at 02:54Z (threshold 225K; checkpoint and clear at its next seam).
+`code-reviewer-hooks-020` idle at 345K (threshold 325K) at its seam: asked to `/checkpoint` 02:54Z, cleared once it is committed.
+Swap 4,086 of 4,095 MB used, `free -m` available 4,599 MB: the implementer was sent block 17:35Z's caps by pointer, since its clear
+dropped them from its context.
+Hook refusals told him in chat, his ruling asked: the reviewer's `git grep` after `cd website` (02:1xZ; its document § Round 1,
+Disclosure, `6b835738`), and this thread's at 20:24Z (block 20:24Z). Both were re-issued in a form naming the true target. Unanswered.
