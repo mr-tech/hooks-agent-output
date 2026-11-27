@@ -540,3 +540,12 @@ implementer, whose mutation re-run is still running from its own scratchpad. At 
 Disclosed: a recursive `grep -r steering/` after a `cd` was refused by secret-file-gate-hook (it could not rule out
 `preview-image-generator/.github/workflows/prod.yml`, which the record flags). The search was never aimed at that file; re-issued as
 `grep -c`/`grep -l` over absolute paths outside that repository.
+
+## 2026-11-27T00:24Z — standing check: one out-of-memory kill (count 16 → 17), not this chain's; day ledger committed
+
+kern.log lines 3174-3261, read this turn: 00:07:12Z `MainThread invoked oom-killer`, `CONSTRAINT_MEMCG` in capped scope
+`run-r3e552308e1b04587b81f06275ad2c0a7.scope` (now inactive); killed pid 974441, anon-rss 647,328 kB. Whose (candidate, from
+transcripts): the scope id appears in `code-reviewer-statbot-082`'s, `steering-statbot-082`'s and `implementer-statbot-082`'s, in none
+of 020's. Nothing sent to 020's sessions; the implementer's mutation run is still running. Swap 3,980 of 4,095 MB used at 00:24Z.
+Selection-ledger day file `steering/selection-ledger/2026-11-26.md` (two hook blocks, 02:31Z and 17:19Z, read whole) committed final,
+`a1a4ea38`. Nothing went to him.
