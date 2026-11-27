@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: QA Complete
-Status-Detail: "UAT Failed on M2 at website e97cc3b (uat/020-slate-editor-rebuild-uat.md, record 105686e2). A fix round on M2 on Opus carries UAT-1 (D-10) and UAT-2 (D-11, AC-2.4's update-depth member), and waits on his launch. UAT-3 and UAT-4 are stated limits under M2's cap (X-21, X-22). Revision 12 folds critique cycle 6 pass 1 (F-28, F-29) with his 17:21Z selection. The critic approved it (R-33) and QA re-keyed the new member (R-34, B-15), so the round's red waits only on his launch. QAF-22 and QAF-23 (LOW) are parked under the cap. M3's marking lifted at R-30, and B-8 carries the curly-quote limb (dacc399e)."
+Status: In Progress
+Status-Detail: "UAT Failed on M2 at website e97cc3b (uat/020-slate-editor-rebuild-uat.md, record 105686e2). The fix round on M2 on Opus is in progress (R-35), carrying UAT-1 (D-10) and UAT-2 (D-11, AC-2.4's update-depth member). UAT-3 and UAT-4 are stated limits under M2's cap (X-21, X-22). Revision 12 folds critique cycle 6 pass 1 (F-28, F-29) with his 17:21Z selection. The critic approved it (R-33) and QA re-keyed the new member (R-34, B-15). QAF-22 and QAF-23 (LOW) are parked under the cap. M3's marking lifted at R-30, and B-8 carries the curly-quote limb (dacc399e)."
 Revision: 12
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -63,6 +63,7 @@ Lane: full
 | 2026-11-27T17:23 | 12 | planner-hooks-020 | Folds the critique cycle 6 pass 1 (F-28 HIGH, F-29 LOW; record `371590e8`) with his selection of 17:21Z (rulings block 17:21Z, record `d65b231a`), which becomes D-11; the arguments live there. UAT-2 joins the fix round under a new AC-2.4 member, read over 10 runs of 019's caret walk. Steering's production run, re-counted here by `grep -c` per log, reads 2 of 6. RK-1 records the member, and X-20 is withdrawn. The cap becomes a constraint entry, and D-9's reopening names UAT's B-3 probe. Gate rounds: the critic's cycle 6 pass 2; QA's re-key of the member; the architect's closing pass. The fix round's red waits on the critic and QA. Stated-limit alternative: none, since he chose the fix. Scope delta: M2's fix round gains UAT-2, by his selection (D-11), with one AC-2.4 member riding it. Size against the ask: M2 grows by one defect fix inside the open fix round. |
 | 2026-11-27T17:25 | R-33 | planner-hooks-020 | Registered the critique cycle 6 pass 2 on revision 12: APPROVED, cycle closed, F-28 and F-29 resolved (`critiques/closed/020-slate-editor-rebuild-critique.md`, record `0adaea16`). The critic's state in the Owed re-verdicts row for revision 12 is this row. QA's re-key of AC-2.4's new member is still owed before the fix round's red. |
 | 2026-11-27T17:28 | R-34 | planner-hooks-020 | Registered QA Phase 1's re-key on revision 12: B-15 minted, with B-3 and B-13 closed as stated limits; QAF-22 LOW and QAF-23 LOW parked as Planner batch rows under M2's cap (`qa/020-slate-editor-rebuild-qa.md` § Phase 1 re-key on revision 12, record `94ad70b1`). Neither holds the fix round's red. |
+| 2026-11-27T21:44 | R-35 | implementer-hooks-020 | Status set to In Progress: M2's fix round for UAT-1 (D-10) and UAT-2 (D-11) started on revision 12, at website `e97cc3b` (brief `steering/020-brief-implementer-uat1.md`). |
 
 ## Resumption State
 
