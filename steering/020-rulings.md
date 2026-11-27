@@ -684,3 +684,15 @@ to the plan's constraints.
 revision 9, a new cycle. Its brief points to block 13:12Z for his ruling and says it is not yet in the register.
 Also seen: `node tools/check-repo.js` FAIL, 1 unbaselined: a link in `code-review/020-slate-editor-rebuild-code-review.md` line 525
 (`qa/phase2/emoji-controls/probe.json`). The code reviewer's document. It rides the next necessary send to that session.
+
+## 2026-11-27T13:17Z — selection: D-8 committed directly, on his sanction
+
+Ledger: hooks `steering/selection-ledger/2026-11-27.md`, the second "steering-020" block of the day (put 13:15Z, answered 13:16Z, by
+selection; wording this thread's). Options: *Agent: commit it directly (Recommended)* (the row and its changelog line put back and
+committed with the plain commit-by-filename command, exactly those two lines; an earlier steering write landed in one commit the same
+way, its command unread) / *Agent: leave it out of the plan* (the decision lives in the rulings file and the day's selection record
+only) / *Discuss first* (nothing written to the plan; the critic continues). **Chosen: "Agent: commit it directly (Recommended)"**.
+Words his prompt replaced: `plan-row-commit.js`, `git commit --only`, the Decisions Register, D-8, R-29, R-17 (`3e282bd2`).
+Effect: D-8 and R-29 re-written as at 13:13Z (R-29's time and its sanction clause new) and committed by `git commit --only
+planning/020-slate-editor-rebuild.md`, its diff read first. This covers this registration alone, under steering.md § Approvals move
+verbatim ("this thread performs it itself"). No planner pass was in flight (`planner-hooks-020` idle, 13:17Z).
