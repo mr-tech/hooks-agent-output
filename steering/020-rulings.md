@@ -893,3 +893,13 @@ Effect: a criterion change (AC-2.6's "caret placed inside an emoji element" row,
 `implementer-hooks-020` (both limbs released to code on these answers; its held click patch re-aimed to select-the-element; the
 blocks govern until the revision lands), `planner-hooks-020` (revision), `qa-hooks-020` (B-14's expected value; its red obligations),
 `uat-hooks-020` (B-14 re-walk expectation). The critic reads the planner's revision.
+
+## 2026-11-27T22:01Z — revision 13 read; the critic briefed for a new cycle
+
+Spawn cue from `planner-hooks-020`. Read this turn: plan `Revision: 13` (`223080f5` 22:01:22Z, +27/-9), changelog row 13: D-12
+(arrows) and D-13 (click) fold block 21:59Z; AC-2.6's row split into click / arrows / every other route; M3's premise argued. Its
+scope delta is milestone-level on the open M2 and is the content of his 21:59Z selection, whose click option said the planner changes
+the plan's line and UAT's check — so it is not re-put to him (this thread's reading). `critic-hooks-020` (cleared 17:53Z) briefed by
+SendMessage 22:01Z, naming its Resumption State `e8219e02` and its LINKS failure at line 122. `tmux-agent effort-level
+critic-hooks-020 medium` refused (busy), retried at its next idle. Implementer prefix 345K at 22:00Z, past 225K: its checkpoint
+and clear wait on its next idle seam (subscription held).
