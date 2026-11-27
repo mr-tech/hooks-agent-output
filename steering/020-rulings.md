@@ -607,3 +607,16 @@ named were `planner-hooks-020` and `implementer-hooks-020`. I re-derived both at
   (`~/.local/bin/tmux-agent` has no `model` string; `~/.claude/agents/TODO.md` still lists the launch-time model "Not started"), and
   so a respawn is his launch (blocks 13:46Z, 17:19Z). The cost of keeping it is one wake an hour on an 80K prefix. It is stopped
   once QA Phase 2 passes M2, or now on his word.
+
+## 2026-11-27T11:48Z — his ruling: the two secret-file-gate-hook refusals were false positives
+
+His words, typed in this session, answering the question re-put at 03:15Z (blocks 11-26 20:24Z, 11-27 02:54Z): "false positive
+anything inside of a GitHub workflow file is not a secret."
+Effect here: both refusals, the reviewer's `git grep` after `cd website` (code review § Round 1, Disclosure, `6b835738`) and this
+thread's recursive grep at 20:24Z, are closed as false positives. Nothing more is owed on 020.
+The flag behind both is `handoff/preview-image-generator-api-key-in-workflow-files-2026-11-08.md`, `Secret-Files:`
+`/usr/local/bin/hooks/preview-image-generator/.github/workflows/prod.yml`. It is the only workflow-file entry across the hooks,
+statbot and paracord handoffs, read 11:48Z. The flagged set is read from those fields by `~/.claude/tools/secret-file-gate-hook.js`.
+Changing the hook or that flag belongs to the agents domain, not to this thread. It was lodged in `~/.claude/agents/INBOX.md` with his
+words. The host `.env` and pm2 dump flags (`handoff/preview-image-generator-host-security-posture-2026-11-08.md`) are not workflow
+files, and his words do not reach them.
