@@ -696,3 +696,16 @@ Words his prompt replaced: `plan-row-commit.js`, `git commit --only`, the Decisi
 Effect: D-8 and R-29 re-written as at 13:13Z (R-29's time and its sanction clause new) and committed by `git commit --only
 planning/020-slate-editor-rebuild.md`, its diff read first. This covers this registration alone, under steering.md § Approvals move
 verbatim ("this thread performs it itself"). No planner pass was in flight (`planner-hooks-020` idle, 13:17Z).
+
+## 2026-11-27T13:18Z — his ruling: a check of a class already running is not put to him
+
+His words, typed in this session after the 13:12Z and 13:16Z selections: "I don't need to be asked for these kinds of changes. Like,
+if UAT or QA was already going to do a pass through the editor and do all kinds of formatting, whatever, like, this additional check
+is in the same class of checks that are already occurring. So I don't need to be asked if QA wanted to write an extra letter A or B or
+any character. I do not care. I already have approved a QA pass, or even that's just already part of the plan, so I don't know why
+something this specific is being brought to me. Lodge this in agent's inbox as well."
+Effect here (this thread's reading): a revision that adds a check, read or walk step to a class of verification the approved plan
+already runs (same stage, same surface, same kind of instrument) is not put to him as a milestone-level delta. It is read, recorded
+in this file with his words cited, and the gates run on it as usual. Block 13:09Z's prompt was such a case. A new milestone, a
+changed deliverable or a check of a new class still goes to him. Lodged in `~/.claude/agents/INBOX.md` (FYI, steering-020) with his
+words, for GLOSSARY "Scope delta", steering.md § Planner and planner.md line 354.
