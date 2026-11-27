@@ -1,0 +1,647 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 64 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 20: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 61: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 2048 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1024: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 20: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 61: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 2048 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1024: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/64]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit made at a point while the selection is elsewhere > a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 5: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++   "line 8: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:330:57
+    328|     const shapes = lineShapes(editor.children as Element[]);
+    329|     expect(error).toBe('');
+    330|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+       |                                                         ^
+    331|     expect(editor.selection).toEqual(selection);
+    332|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected 'x at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+AssertionError: expected 'x at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || x at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ` at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ` at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || \ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂","👍🏽",":smile:"]] || \ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || > at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || > at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || * at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || * at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || _ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || _ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ~ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ~ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || | at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || | at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || x at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ` at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ` at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || \ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || \ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || > at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || > at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || * at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || * at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || _ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || _ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ~ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ~ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || | at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || | at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+AssertionError: expected 'x at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["<:hooks:1558266761101447248>"]] || ` at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na‘b\n```y\nbx', …(1) ] to deeply equal [ '```\na‘b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a‘b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na’b\n```y\nbx', …(1) ] to deeply equal [ '```\na’b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a’b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na“b\n```y\nbx', …(1) ] to deeply equal [ '```\na“b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a“b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na”b\n```y\nbx', …(1) ] to deeply equal [ '```\na”b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a”b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the work an edit that changes other lines does, per line > for the third backtick at the end of line 2, reaches at least every line below the fence at 200 lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the work an edit that changes other lines does, per line > for Backspace at the end of a fence on line 2, reaches at least every line below the fence at 200 lines
+AssertionError: expected 2 to be greater than or equal to 197
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:203:25
+    201|   it.each(FENCE_MEMBERS.slice(0, 2).map((member) => [member.name, memb…
+    202|     const small = await memberWindow(member, 200, EMOJI);
+    203|     expect(small.total).toBeGreaterThanOrEqual(197);
+       |                         ^
+    204|   });
+    205| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:213:28
+    211|     const changed = (member.changed as (lines: number) => number)(200);
+    212|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    213|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+       |                            ^
+    214|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+    215|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:282:73
+    280|       expect({ batches: run.saved, savedOperations: run.savedOperation…
+    281|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    282|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    283|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    284|       expect(run.undone.text).toBe(run.before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 2: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:282:73
+    280|       expect({ batches: run.saved, savedOperations: run.savedOperation…
+    281|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    282|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    283|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    284|       expect(run.undone.text).toBe(run.before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:282:73
+    280|       expect({ batches: run.saved, savedOperations: run.savedOperation…
+    281|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    282|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    283|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    284|       expect(run.undone.text).toBe(run.before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/64]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:282:73
+    280|       expect({ batches: run.saved, savedOperations: run.savedOperation…
+    281|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    282|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    283|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    284|       expect(run.undone.text).toBe(run.before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/64]⎯
+

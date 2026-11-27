@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-survivors-full-3184bbb/20261126T193537Z-p1799662/mutant-69
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 1 failed) 9063ms
+     × leaves the lines of "```js\nx\n```\n> q" with "# h\ntext\n> q\n-# s" pasted as a fresh load builds them 9ms
+
+ Test Files  1 failed | 244 passed (245)
+      Tests  1 failed | 5289 passed (5290)
+   Start at  00:06:52
+   Duration  267.92s (transform 7.13s, setup 647ms, import 115.62s, tests 298.25s, environment 79.04s)
+

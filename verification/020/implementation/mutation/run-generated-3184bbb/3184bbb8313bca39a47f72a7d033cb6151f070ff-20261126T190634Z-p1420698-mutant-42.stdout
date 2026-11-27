@@ -1,0 +1,21 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-42
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 11 failed) 908ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 106ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 63ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 83ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 84ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 76ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo 46ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo 29ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo 33ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo 29ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo 30ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 75ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  11 failed | 242 passed (253)
+   Start at  19:10:58
+   Duration  5.71s (transform 555ms, setup 49ms, import 1.16s, tests 5.81s, environment 2.64s)
+

@@ -1,0 +1,102 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on content, in a message of 123 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on content, in a message of 200 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on content, in a message of 1000 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on embedDescription, in a message of 123 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on embedDescription, in a message of 200 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on embedDescription, in a message of 1000 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> a"' > on embedDescription, in a message of 2048 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on content, in a message of 123 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on content, in a message of 200 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on content, in a message of 1000 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on embedDescription, in a message of 123 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on embedDescription, in a message of 200 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on embedDescription, in a message of 1000 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > '> typed at the start of line 0 ">> ab…' > on embedDescription, in a message of 2048 > raises no error
+AssertionError: expected 'Could not completely normalize the ed…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Could not completely normalize the editor after 126 iterations! This is usually due to incorrect normalization logic that leaves a node in an invalid state.
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:102:27
+    100|
+    101|   it('raises no error', () => {
+    102|     expect(outcome.error).toBe('');
+       |                           ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on content, in a message of 122 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on content, in a message of 123 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on content, in a message of 200 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on content, in a message of 1000 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on embedDescription, in a message of 122 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on embedDescription, in a message of 123 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on embedDescription, in a message of 200 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on embedDescription, in a message of 1000 > raises no error
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the start of the text of…' > on embedDescription, in a message of 2048 > raises no error
+AssertionError: expected 'Could not completely normalize the ed…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Could not completely normalize the editor after 84 iterations! This is usually due to incorrect normalization logic that leaves a node in an invalid state.
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:102:27
+    100|
+    101|   it('raises no error', () => {
+    102|     expect(outcome.error).toBe('');
+       |                           ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > a paste of lines of a🙂 into an empty description > of 200 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ 'line 199: a🙂 but expected a🙂z' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 199: a🙂 but expected a🙂z",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > a paste of lines of a🙂 into an empty description > of 1000 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ 'line 999: a🙂 but expected a🙂z' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 999: a🙂 but expected a🙂z",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+

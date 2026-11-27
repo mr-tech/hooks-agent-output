@@ -1,0 +1,122 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-66
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 19 failed) 128ms
+     × in the middle of a quote line saves what the table says 8ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 4ms
+     × in the middle of the first line of a multi-line quote saves what the table says 2ms
+     × in the middle of a quote line saves what the table says 1ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 2ms
+     × in the middle of the first line of a multi-line quote saves what the table says 1ms
+     × at the start of a quote line lands after the stored marker 2ms
+     × on a quote line does what the table says 4ms
+     × on the opening line of a multi-line quote does what the table says 1ms
+     × on a line inside a multi-line quote does what the table says 4ms
+     × leaves an empty line when the carried marker is removed with Backspace 2ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 2ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 3ms
+     × is cleared when the marker of a carried code line is deleted by hand 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 3ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 3ms
+     × then a paste of a quote line keeps the quote line, the pasted marker saved as text 1ms
+     × restores both lines' markers after Delete at the end of a quote line 3ms
+     × restores both lines' markers after deleting a range across two quote lines 1ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 18ms
+     × still keep a fence and a quote line, which take no engine input 8ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 82 failed) 657ms
+     × "> q" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 8ms
+     × "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> > nested" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> **b**" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × ">  two spaces" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> - item" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> quoted" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://example.com/a_b🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> @here \\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\:x\\:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 7ms
+     × "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 3 failed) 105ms
+     × after making a multi-line quote 7ms
+     × after unmaking a quote with Backspace at the start of its text 1ms
+     × after a paste at a quote line's start 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 3 failed) 54ms
+     × hides a quote marker and stores it beside the line text 8ms
+     × quotes every line after a block quote opening, the opening marker stored on the first 2ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 6ms
+
+ Test Files  5 failed | 2 passed (7)
+      Tests  108 failed | 145 passed (253)
+   Start at  19:13:45
+   Duration  5.75s (transform 548ms, setup 49ms, import 1.18s, tests 5.65s, environment 2.72s)
+

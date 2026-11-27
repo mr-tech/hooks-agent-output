@@ -1,0 +1,85 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right in front of the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -5,11 +5,11 @@
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 2,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -8,9 +8,10 @@
+    },
+    {
+      "offset": 0,
+      "path": [
+        0,
+-       2,
++       1,
++       0,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after an emoji element made from the characters just typed
+AssertionError: expected { collapsed: false, text: 'z' } to deeply equal { collapsed: true, text: ':smile:z' }
+
+- Expected
++ Received
+
+  {
+-   "collapsed": true,
+-   "text": ":smile:z",
++   "collapsed": false,
++   "text": "z",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

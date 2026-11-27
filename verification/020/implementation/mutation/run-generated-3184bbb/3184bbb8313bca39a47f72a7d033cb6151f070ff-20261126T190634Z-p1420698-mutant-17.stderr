@@ -1,0 +1,77 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a code line with the code block class and spellcheck off
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a code line with the code block class and spellcheck off
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a code line with the code block class and spellcheck off
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a code line with the code block class and spellcheck off
+AssertionError: expected [ '', null ] to deeply equal [ 'codeBlock', 'false' ]
+
+- Expected
++ Received
+
+  [
+-   "codeBlock",
+-   "false",
++   "",
++   null,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx:20:63
+     18|     const { element } = mountEditor('```\nx\n```', false, surface);
+     19|     const code = lineElements(element)[1];
+     20|     expect([code.className, code.getAttribute('spellcheck')]).toEqual(…
+       |                                                               ^
+     21|   });
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+

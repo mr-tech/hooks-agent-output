@@ -1,0 +1,27 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-139
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 6 failed) 73ms
+     × keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements 21ms
+     × keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements 3ms
+     × keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "a:smile:b" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 10 failed) 638ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 74ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 44ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 58ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 45ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 44ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo 22ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo 30ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo 12ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo 26ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 40ms
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  16 failed | 237 passed (253)
+   Start at  19:21:56
+   Duration  5.25s (transform 588ms, setup 57ms, import 1.16s, tests 5.07s, environment 2.63s)
+

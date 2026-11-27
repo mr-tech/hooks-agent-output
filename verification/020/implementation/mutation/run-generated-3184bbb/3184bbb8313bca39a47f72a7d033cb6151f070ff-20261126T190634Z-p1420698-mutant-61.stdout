@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-61
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 2 failed) 120ms
+     × restores both lines' markers after Delete at the end of a quote line 8ms
+     × restores both lines' markers after deleting a range across two quote lines 4ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 18ms
+     × still keep a fence and a quote line, which take no engine input 8ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 56ms
+     × quotes every line after a block quote opening, the opening marker stored on the first 8ms
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  4 failed | 249 passed (253)
+   Start at  19:13:12
+   Duration  5.29s (transform 585ms, setup 60ms, import 1.13s, tests 5.06s, environment 2.73s)
+

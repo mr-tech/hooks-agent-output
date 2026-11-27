@@ -1,0 +1,189 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "offset": 4,
++     "offset": 0,
+      "path": [
+-       0,
+        0,
++       2,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 0,
+      "path": [
+        0,
+-       0,
++       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "offset": 5,
++     "offset": 1,
+      "path": [
+-       0,
+        0,
++       2,
+      ],
+    },
+    {
+-     "offset": 5,
++     "offset": 1,
+      "path": [
+        0,
+-       0,
++       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "offset": 0,
+      "path": [
+        0,
+-       2,
++       4,
+      ],
+    },
+    {
+      "offset": 0,
+      "path": [
+        0,
+-       2,
++       4,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "offset": 6,
++     "offset": 2,
+      "path": [
+-       0,
+        0,
++       2,
+      ],
+    },
+    {
+-     "offset": 6,
++     "offset": 2,
+      "path": [
+        0,
+-       0,
++       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '\ at the start of line 4: line 4: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ \ at the start of line 4: line 4: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+AssertionError: expected '` at the end of line 1: line 1: [[["c…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the end of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+

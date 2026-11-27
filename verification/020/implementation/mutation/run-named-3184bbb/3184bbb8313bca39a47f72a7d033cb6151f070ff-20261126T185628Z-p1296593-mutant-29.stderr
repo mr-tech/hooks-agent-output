@@ -1,0 +1,18 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > the comparison of a typed editor with a load of its text > finds a difference where the typed lines hold a code state the load does not
+AssertionError: expected [] to not deeply equal []
+
+Compared values have no visual difference.
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:78:72
+     76|     await typeText(mounted, 'a');
+     77|     mounted.editor.children = [{ ...(mounted.editor.children[0] as obj…
+     78|     expect(loadedShapeDifferences(mounted, 'a', false, 'content')).not…
+       |                                                                        ^
+     79|   });
+     80| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

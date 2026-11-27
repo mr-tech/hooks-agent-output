@@ -1,0 +1,81 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-173
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 10 failed) 120ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 7ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 1ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 1ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 4ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 3ms
+     × on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket 4ms
+     × on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × is cleared when the marker of a carried code line is deleted by hand 3ms
+     × is resolved on the first line of the editor too 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 18 failed) 59ms
+     × keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements 13ms
+     × keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "a:smile:b" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements 1ms
+     × turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed 8ms
+     × turns an emoji into an element when it arrives as a text node in a line that was already settled 5ms
+     × turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it 2ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 1ms
+     × puts an emoji element back to text once a web address is typed in front of it 1ms
+     × puts an emoji element of the second line of a code block back to text 3ms
+     × puts each emoji element of a fenced code line back to text 1ms
+     × puts a caret on the element at the same place in the text 2ms
+     × puts a caret right after the element at the same place in the text 1ms
+     × puts a caret after the element and a typed backtick at the same place in the text 2ms
+     × puts a caret on a second element at the same place in the text 2ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 34 failed) 653ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 69ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 38ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 46ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 36ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 41ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo 24ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo 33ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo 12ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo 33ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 38ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 8ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 6ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 5ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 6 failed) 3329ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 1667ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1629ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a link address 5ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a bare address 4ms
+     × are the engine's emoji after each emoji token of the probe is typed after a backslash 3ms
+     × are the engine's emoji after each emoji token of the probe is typed between two characters of plain text 4ms
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  68 failed | 185 passed (253)
+   Start at  19:25:45
+   Duration  4.50s (transform 507ms, setup 40ms, import 1.12s, tests 4.30s, environment 2.55s)
+

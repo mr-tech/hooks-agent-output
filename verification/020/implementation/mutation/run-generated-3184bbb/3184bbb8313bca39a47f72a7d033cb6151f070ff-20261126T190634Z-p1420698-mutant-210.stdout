@@ -1,0 +1,25 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-210
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 8 failed) 116ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 6ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 4ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 2ms
+     × on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket 3ms
+     × on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × is cleared when the marker of a carried code line is deleted by hand 2ms
+     × is resolved on the first line of the editor too 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 75ms
+     × turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 93ms
+     × after making a multi-line quote 9ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 2 failed) 3396ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 1767ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1595ms
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  12 failed | 241 passed (253)
+   Start at  19:29:47
+   Duration  4.61s (transform 576ms, setup 54ms, import 1.13s, tests 4.36s, environment 2.65s)
+

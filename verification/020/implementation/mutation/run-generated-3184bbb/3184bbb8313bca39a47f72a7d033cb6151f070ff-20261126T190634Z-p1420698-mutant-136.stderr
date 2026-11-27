@@ -1,0 +1,28 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a :ok🙂 ', '[🙂]', ' b' ] to deeply equal [ 'a :ok', '[🙂]', ' ', '[🙂]', ' b' ]
+
+- Expected
++ Received
+
+  [
+-   "a :ok",
+-   "[🙂]",
+-   " ",
++   "a :ok🙂 ",
+    "[🙂]",
+    " b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,39 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-4
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts (16 tests | 16 failed) 55ms
+     × lists a unicode emoji with its source span and image 13ms
+     × lists an emoji typed as a name, with the characters around it with its source span and image 1ms
+     × lists a skin-tone sequence with its source span and image 1ms
+     × lists a still custom emoji with its source span and image 1ms
+     × lists an animated custom emoji with its source span and image 1ms
+     × lists no emoji for a copyright sign and a trademark sign 1ms
+     × lists no emoji for a heart with no emoji presentation 0ms
+     × lists no emoji for an emoji after a backslash 0ms
+     × lists no emoji for a name that is no emoji 1ms
+     × keeps an id past 2^53 as digits that survive JSON 1ms
+     × lists no emoji inside inline code 1ms
+     × lists no emoji inside a masked link 8ms
+     × lists no emoji inside a bare link address 1ms
+     × lists no emoji inside a fenced code block 1ms
+     × lists the emoji outside a code span and none inside it 1ms
+     × builds the element of a span with the span's own image, alt and title and no line fields set 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 2 failed) 58ms
+     × makes an emoji element from the line text, and none on a code line 9ms
+     × decides an emoji on its own line, so inline code broken across lines does not hide it 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout-cache.test.ts (2 tests | 2 failed) 50ms
+     × parses a line once for the same surface and text, and again when either differs 13ms
+     × forgets the oldest unit once 256 others have followed it, and keeps the newest 11ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 6 failed) 3587ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 1824ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1734ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a link address 6ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a bare address 4ms
+     × are the engine's emoji after each emoji token of the probe is typed after a backslash 4ms
+     × are the engine's emoji after each emoji token of the probe is typed between two characters of plain text 4ms
+
+ Test Files  4 failed (4)
+      Tests  26 failed | 9 passed (35)
+   Start at  19:08:01
+   Duration  4.70s (transform 321ms, setup 14ms, import 512ms, tests 3.75s, environment 656ms)
+

@@ -1,0 +1,1800 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed
+AssertionError: expected [ [ 'a`', '[🙂]', '`b' ], 'a`🙂`b' ] to deeply equal [ [ 'a`🙂`b' ], 'a`🙂`b' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a`🙂`b",
++     "a`",
++     "[🙂]",
++     "`b",
+    ],
+    "a`🙂`b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:76:66
+     74|     Transforms.insertText(editor, '`', { at: at([0, 2], 0) });
+     75|     await settle();
+     76|     expect([shown(editor, 0), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+     77|     const backtick = { anchor: at([0, 0], 1), focus: at([0, 0], 2), cl…
+     78|     Transforms.delete(editor, { at: backtick });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](https://x.y)" is typed after it
+AssertionError: expected [ '[', '[🙂]', '](https://x.y)' ] to deeply equal [ '[🙂](https://x.y)' ]
+
+- Expected
++ Received
+
+  [
+-   "[🙂](https://x.y)",
++   "[",
++   "[🙂]",
++   "](https://x.y)",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:117:30
+    115|     Transforms.insertText(editor, typed, { at: at([0, 2], 0) });
+    116|     await settle();
+    117|     expect(shown(editor, 0)).toEqual(children);
+       |                              ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element back to text once a web address is typed in front of it
+AssertionError: expected [ 'https://x.y/a', '[🙂]', '' ] to deeply equal [ 'https://x.y/a🙂' ]
+
+- Expected
++ Received
+
+  [
+-   "https://x.y/a🙂",
++   "https://x.y/a",
++   "[🙂]",
++   "",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:124:30
+    122|     Transforms.insertText(editor, 'https://x.y/', { at: at([0, 0], 0) …
+    123|     await settle();
+    124|     expect(shown(editor, 0)).toEqual(['https://x.y/a🙂']);
+       |                              ^
+    125|   });
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ 'c', '[🙂]', 'd' ], …(1) ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,10 @@
+  [
+    [
+-     "c🙂d",
++     "c",
++     "[🙂]",
++     "d",
+    ],
+    "```
+  ab
+  c🙂d
+  ```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ 'a', '[🙂]', 'b' ], …(1) ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "a",
++     "[🙂]",
++     "b",
+    ],
+    "```
+  a🙂b
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+AssertionError: expected [ { path: [ +0, 1, +0 ], …(1) }, …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "offset": 4,
++     "offset": 0,
+      "path": [
+        0,
++       1,
+        0,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 0,
+      "path": [
+        0,
++       1,
+        0,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "offset": 4,
++     "offset": 0,
+      "path": [
+-       0,
+        0,
++       2,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 0,
+      "path": [
+        0,
+-       0,
++       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+AssertionError: expected [ Array(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "offset": 5,
++     "offset": 1,
+      "path": [
+-       0,
+        0,
++       2,
+      ],
+    },
+    {
+-     "offset": 5,
++     "offset": 1,
+      "path": [
+        0,
+-       0,
++       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+AssertionError: expected [ 'wow :o`🙂` hi', …(579) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "wow :o`🙂` hi",
++   "no :x`👍` ok",
++   "a :x`👍🏻` b",
++   ":skin-tone-1`🙂` a",
++   "\\👍`🏻`ok: a",
++   ":ok`🙂` a",
++   ":a`🙂` a",
++   "x`🙂` abcdefghijklmnopq",
++   "`🙂` *a*",
++   "`👍🏻` *a*",
++   " o`:a:`ok",
++   "`:a:`up:100a*",
++   "`<:x:123>`:_:m",
++   "o:`:x:`xthumbsup:~~",
++   "\\:skin-tone-1:a_:o`🔥`",
++   "::`:a:`othumbsup:",
++   "`:b:`b:ok",
++   "thumbsup:`:up:`m",
++   "o`:thumbsup:`:a",
++   ":o`❤️`",
++   ":skin-tone-1a:up*:100`<:x:123>`",
++   "`:ok:`~~",
++   "`:id:`.:100",
++   "`:ok:`\\:o:",
++   "#ok:`:m:`cool_:m",
++   "`:ok:`up",
++   "thumbsup: :skin-tone-1`:id:`m.",
++   "#`<:x:123>`",
++   "`:id:`up",
++   "thumbsup:`:100:`ok:",
++   ":skin-tone-1\\:100`:id:`cool:a",
++   "`🙂`",
++   "`<:x:123>`",
++   ":#:upthumbsup:`:a:`ok:",
++   "`:100:`ok:",
++   "*`:x:`x*",
++   "a_~~:a_`👍🏻`ok:",
++   ":m`🔥`a:idok:",
++   "`❤️`:b",
++   "`<:x:123>`:skin-tone-1 _:100thumbsup:",
++   ":cool~~_#`:o:`100o:",
++   ":ok`🙂`_:",
++   " a`:o:`ook::up.",
++   "`:x:`id",
++   "`🔥`.:",
++   ":a`👍🏻`:x_thumbsup::id",
++   "`:thumbsup:`",
++   ":skin-tone-1:skin-tone-1 o: thumbsup`:a:`up",
++   "##thumbsup:.:`:cool:`o",
++   "\\❤️`:ok:`",
++   "`👍🏻`:x",
++   ":b#`❤️`",
++   ".:x`<:x:123>`::ok athumbsup:",
++   "\\:okathumbsup`:o:`o:",
++   "`🙂`:b_ ",
++   "`:x:`o~~:x_",
++   "`❤️`.::id",
++   ":ok`<:x:123>`:id",
++   "#_:x#`:m:`id",
++   ".`🔥`thumbsup: ",
++   ":100.`❤️`:ok",
++   "~~:aa:100`👍🏻`",
++   "`❤️`#",
++   "o:`:a:`ok: ",
++   ":okok:`🔥`",
++   "ok:a `❤️`\\:100ok:",
++   "`🙂`:skin-tone-1:_",
++   "`:cool:`a",
++   "`👍🏻`",
++   "*`🔥`:100# ",
++   "thumbsup:`:ok:`up",
++   ".*`🙂`:cool_",
++   ":m `:a:`100a~~.:x",
++   "`:a:`id:m",
++   ":ok`🔥`ao::ok",
++   ":x~~`:100:`a:id.",
++   "thumbsup:`:up:`ok:",
++   "_:.`🔥`:",
++   "`:bo:`:cool",
++   ":o`🙂`:up",
++   "`👍🏻`",
++   "`👍🏻`:athumbsup::100\\",
++   "`:a:`skin-tone-1.",
++   ":a`👍🏻`:up",
++   "`🙂`:x",
++   ":skin-tone-1`❤️`:x",
++   ":a~~`:ok:`ok:#a#thumbsup:",
++   "`🙂`:ok",
++   ".o:`🔥`",
++   ":skin-tone-1:o`❤️`",
++   "o:#`:up:`",
++   ":m`🙂`:a",
++   "`:b:`skin-tone-1\\",
++   "`:ok:`*",
++   "o:*:coolo:a.`:id:`",
++   "`:100:`100",
++   "`:o:`id:100",
++   "`:ok:`bthumbsup:#",
++   ":skin-tone-1~~:ok_`👍🏻`",
++   "`👍🏻`:b.# :o_\\",
++   ":#`❤️`",
++   "`<:x:123>` ",
++   "`❤️`\\",
++   "`❤️`:",
++   "_`:up:`ok:*",
++   "`❤️`",
++   ":x`❤️`",
++   "ok:`:ok:`\\",
++   "`👍🏻`:#:upo::o",
++   "`:100:`100:a",
++   "`<:x:123>`\\:cool",
++   "*:a*:up`❤️`:m",
++   ":b.`<:x:123>`",
++   "*`:ok:`",
++   "`:id:`ok",
++   "#:`:m:`cool",
++   "`:m:`xthumbsup::x",
++   "`:100:`oo:",
++   "__ok:`:100:`skin-tone-1",
++   ".`:100:`100:ok.:x",
++   ":xok:`:o:`cool",
++   "._.`👍🏻`",
++   ":xthumbsup::100~~`❤️`o::skin-tone-1",
++   "`🙂`",
++   "`:ok:`x:skin-tone-1",
++   ":upok:`🙂`",
++   "a~~`👍🏻`::x~~",
++   "`👍🏻`:a",
++   ":id`🔥`:",
++   "`:cool:`100:\\#",
++   ".`:up:`100o:_",
++   "`🔥`*:skin-tone-1",
++   ":id`🔥`:coolthumbsup:",
++   "`❤️`",
++   ":100thumbsup:`🙂`",
++   "a.`👍🏻`#ok:",
++   "`:up:`skin-tone-1 :100~~ ",
++   "`:ok:`o:",
++   "o:`<:x:123>`.#:up",
++   "o:`:ok:`.:up",
++   "#:oka:#:m`🔥`:o",
++   "`👍🏻`:100*",
++   "`👍🏻`:",
++   "~~`:x:`ok:",
++   "`👍🏻`",
++   "`🔥` a",
++   "`<:x:123>`.:b_:o.a:m",
++   "`:100:`skin-tone-1",
++   ".`👍🏻`. :",
++   "`:100:`ok:",
++   "#a_o:`🔥`\\:",
++   "_:id`🔥`*",
++   "_:upa `:ok:`id",
++   "o:`🔥`",
++   ":m`<:x:123>`:ok ",
++   "ok:_`:up:`x#:o",
++   "`<:x:123>`",
++   "~~:x`🙂`:skin-tone-1",
++   "o:`:cool:`coola_:o",
++   "`:ok:`x\\:ok:m",
++   ":id`👍🏻`",
++   ":`:up:`b\\",
++   "thumbsup`:o:` :m#\\",
++   "thumbsup:\\ `:a:`x~~",
++   ":upa.`🙂`:cool .",
++   "`❤️`",
++   ":o_:a`<:x:123>`a:up_",
++   "*~~`:ok:`:b#",
++   "ok:`🙂`:x ",
++   "`🔥`** :a",
++   ":cool*`:cool:`x*a:m~~",
++   "thumbsup:`:id:`skin-tone-1",
++   "`:ok:`:b",
++   "`<:x:123>`:skin-tone-1:x _a",
++   ".`❤️`\\ :b",
++   "#~~o:`:b:`athumbsup:",
++   "\\*thumbsup`:a:`m",
++   "`🔥`",
++   "`🔥`:skin-tone-1",
++   "`<:x:123>`o:#:100",
++   ":o~~ok`:ok:`:100",
++   "`❤️`:up",
++   "ok: *:ok`<:x:123>`#:up\\",
++   "~~:up`<:x:123>`",
++   ".`👍🏻`",
++   "`:ok:`x:cool",
++   "`👍🏻`o:_:ok.~~",
++   "*_`:m:`x# ",
++   ":cool`🙂`:",
++   "~~`❤️`:",
++   "`:b:`a:b~~",
++   "`<:x:123>`ok:",
++   ":b~~`:up:`x:100_",
++   "`👍🏻`",
++   "`<:x:123>`",
++   "a`:a:`a ",
++   "`:m:`upao:*",
++   "`❤️`:ok",
++   "`🔥`:",
++   ":ba_.`❤️`",
++   ":id*:skin-tone-1thumbsup`:ok:`*",
++   ":id.`👍🏻`\\:oa",
++   "`:ok:`_\\:b:mthumbsup::a",
++   "`:ok:`#:xa~~",
++   "`:m:`ok::100",
++   "`🔥`a:x",
++   "`:ok:` :up",
++   ":ok_ok:_`:a:`100*:a",
++   "`<:x:123>`o:",
++   ":skin-tone-1`:b:`ok::m~~",
++   ":x#`:ok:`~~",
++   "ok:~~`:ok:`ok::o#",
++   "`🙂`ok:",
++   "`:ok:`ok:id",
++   "`❤️`:100#\\_",
++   "`<:x:123>`:cool",
++   "::100#`:ok:`",
++   "thumbsup:`:a:`id_..",
++   "ok:#o:~~`:a:`ok::\\",
++   "`:ok:`",
++   "~~~~.`👍🏻`o:",
++   "`❤️`:ok#",
++   " `:100:`ok::skin-tone-1:cool",
++   ".  :bthumbsup:`❤️`#",
++   ":skin-tone-1:ma`<:x:123>`ok:",
++   ":id__\\a`🔥`:100",
++   "`:ok:`ma#",
++   "`<:x:123>`*",
++   "`🔥`",
++   "#thumbsup:.:up`❤️`",
++   "# `:bo:`*a",
++   "a\\_`:ok:`",
++   ":skin-tone-1`❤️`",
++   ":100\\:skin-tone-1##thumbsup:`<:x:123>` ",
++   "`❤️`.:m#\\:::a",
++   "thumbsup:`❤️`",
++   "\\~~:`🔥`_",
++   ":`🔥`:b",
++   "*:cool`🔥`#a*",
++   "~~`:ok:`#:a\\:ok:",
++   "`👍🏻`",
++   ":up`👍🏻`o:",
++   "`❤️`",
++   "#o:#`❤️` ",
++   "~~:xthumbsup:`❤️`.",
++   " `:o:`oko:",
++   "o::100thumbsup:*~~ :o`👍🏻`",
++   "`:100:`ok::up",
++   "`<:x:123>`:a.ok::b",
++   "thumbsup:~~o`:o:`~~",
++   "*`:cool:`ok:",
++   "`:ok:`~~",
++   "*`:ok:`m",
++   "`🔥`",
++   "ok:.thumbsup:`:x:`x",
++   "`<:x:123>`_:x",
++   ":skin-tone-1.`:o:`ok:",
++   "`<:x:123>`",
++   "a`:ok:`",
++   "*thumbsup: `:ok:`a",
++   ":100~~*#`:ok:`_\\",
++   "`:ao:`",
++   " `🙂`",
++   ":o*`:m:`",
++   "`❤️`:upa",
++   "`:id:`skin-tone-1::a",
++   "`👍🏻`",
++   "`<:x:123>`:a",
++   "_`:id:`100",
++   "a:up`👍🏻`:o~~#",
++   "*:upa`🙂`",
++   "~~`🙂`*",
++   "`:a:`up",
++   "`<:x:123>`",
++   ".`🙂`",
++   "~~\\_`🙂`\\:x",
++   "#o`:o:`thumbsup:*:cool",
++   "`🙂`:x_:100",
++   "~~:a`🔥`_a",
++   ":cool `:b:`oo: :",
++   "thumbsup:`:cool:`m:id",
++   "`👍🏻`",
++   ":cool.`:ok:`bok::skin-tone-1\\",
++   ":ok`🔥`a",
++   "o:`🙂`*_",
++   ":ok`❤️`*:m \\",
++   "`🔥`~~",
++   ":cool`👍🏻`\\:ok",
++   ". :cool`👍🏻`",
++   "thumbsup:`👍🏻`:o~~",
++   "aaok::100ok`:o:`:m",
++   "`🔥`",
++   ":a`👍🏻`:x~~",
++   "thumbsup`:thumbsup:`:  :100",
++   "`:x:`up\\",
++   ":o`👍🏻`:a_",
++   "`:id:`skin-tone-1:100o::skin-tone-1:m ",
++   "`:100:`ok::othumbsup: ",
++   "`<:x:123>`",
++   "`:ok:`",
++   " :xok:`👍🏻`",
++   "~~_`<:x:123>`.: :up",
++   "thumbsup:_`:cool:`",
++   "`🙂`ok:.",
++   "#`<:x:123>`thumbsup:*_thumbsup:",
++   "o:*:ida`🔥`",
++   "`:ao:`::b.\\🙂",
++   " :x`🙂`##",
++   "`:a:`bo:",
++   "*:skin-tone-1:id`🙂`:100",
++   ":x`<:x:123>`",
++   "`:id:`id",
++   "`:x:`",
++   "`👍🏻`",
++   ":ok`<:x:123>`ok:",
++   "`:up:`:ok#:ok",
++   ".\\_ok::coolthumbsup:`🙂`",
++   ":cool\\\\\\ok:.`🔥`ok:",
++   "o:`👍🏻`",
++   ":100\\:x`👍🏻`:up",
++   "ok::a`❤️`thumbsup:",
++   "`:cool:`100:ok",
++   ":bthumbsup::ook:`:o:`ok",
++   "`:m:`xa:100",
++   "`:100:`xok::m",
++   "`❤️`:b",
++   "`:a:`m_:m",
++   "..#`:b:`o#:100",
++   ":skin-tone-1`👍🏻`",
++   "`:id:`skin-tone-1ok::up",
++   "a`<:x:123>`#o::ok",
++   ":id`👍🏻`:skin-tone-1",
++   ":m`<:x:123>`",
++   "\\🙂`:cool:`cool*",
++   "~~_:xo:`:b:`skin-tone-1",
++   "`:ok:`",
++   ":a `🙂`",
++   "ok:`:m:`ok",
++   "*ok:`:id:`up :up_:a",
++   ":ok`❤️`:skin-tone-1",
++   "ok:#_ `:ok:`.",
++   "thumbsup:`:a:`skin-tone-1*:id",
++   "o`:ok:`",
++   ":.thumbsup::o ~~`🔥`:id",
++   " :cool`<:x:123>`:cool",
++   ":~~`🔥`~~",
++   ":skin-tone-1a`:o:`",
++   ":skin-tone-1:100#:idok:`👍🏻`:id",
++   "`🙂`::a.",
++   "`:m:`b:",
++   "#:ok`🔥`:#",
++   "`<:x:123>`",
++   ":up.~~`:up:`ok::ok~~",
++   "ok:~~:`🔥`.",
++   ":~~:b`🙂`:cool",
++   "`:o:` :o",
++   ":oo`:ok:`",
++   ":`❤️`:cool#",
++   "..`:up:`ok\\❤️",
++   "::upa`👍🏻`::ok",
++   "`:a:`ok",
++   "o:`:id:`ok .\\❤️:up",
++   "a:id`<:x:123>`:oa",
++   "*o:a`🙂`:ok.",
++   ":o`❤️`:id",
++   "`❤️`",
++   "`<:x:123>`",
++   "~~`:x:`o:b",
++   ":a\\a:id`<:x:123>`*.thumbsup:",
++   ":100`<:x:123>`ok:. ",
++   "`👍🏻`\\*ok:",
++   "`🙂`o:.",
++   ":o`👍🏻`a.\\:\\",
++   " ~~`:ok:`thumbsup::b",
++   "`<:x:123>`thumbsup:",
++   " `👍🏻`_:m",
++   "`🔥`~~\\o::up_",
++   "ok::x_~~:skin-tone-1`:cool:`up_",
++   ":m\\❤️:o `<:x:123>` ",
++   ":100`👍🏻`ok:a",
++   "_`👍🏻`:upa",
++   "`:a:`id ",
++   ":`🔥`a",
++   ":100#`:a:`o",
++   "`<:x:123>`.",
++   ":`👍🏻`\\",
++   "`:o:`b~~#o:",
++   ":.`🔥`",
++   ".~~`:cool:`x",
++   ":a`🔥`",
++   "`:ok:`:up\\_",
++   ":skin-tone-1ok`:o:`",
++   "::`❤️`",
++   "`:o:`o~~:a",
++   "`:b:`a",
++   " `<:x:123>`",
++   "ok::skin-tone-1:o*`:ok:`",
++   "ok:`:o:`skin-tone-1a:b",
++   "`🔥`",
++   "*o:.a*:skin-tone-1.`👍🏻`",
++   "*`👍🏻`a.",
++   "`:x:`b_*thumbsup:",
++   "thumbsup`:a:`up*a:skin-tone-1thumbsup:",
++   "`:id:`ok::o",
++   ":m`<:x:123>`",
++   ":`:ok:`",
++   "`🔥`thumbsup:",
++   "`:cool:`x",
++   "`❤️`~~:up",
++   "ok:`🙂`:skin-tone-1:m.a*",
++   "`:up:`up",
++   "`:m:`okok:",
++   "o:`🙂`:skin-tone-1thumbsup::cool ",
++   ":id`🔥`:okok:",
++   "aok`:a:`cool#",
++   "a~~\\:ido:`:ok:`::b",
++   "`🔥`",
++   "`:ma:`ok::up\\~~o:",
++   "`:cool:`xa:o\\:a",
++   ":ao::skin-tone-1:idthumbsup:`:m:`skin-tone-1:b",
++   "`❤️`:b.",
++   "ok`:thumbsup:` ",
++   "_`:ok:`ok::b",
++   "`🔥`",
++   "`🔥`",
++   "`:ok:`a::",
++   "`:o:`thumbsup:",
++   ":cool`👍🏻`:a",
++   ":cool`🔥`aa:skin-tone-1",
++   "`:x:`b~~:o*~~:up",
++   "`🔥`",
++   "athumbsup:o::skin-tone-1`:ok:` \\❤️",
++   ":a#a`:ok:`a",
++   "`🔥`",
++   "`:up:`up :b",
++   "`🙂`",
++   "`:x:`skin-tone-1",
++   ":b`🙂`",
++   ".a`:ok:`#:a",
++   "`:ok:`ok:",
++   "o`:thumbsup:`",
++   "thumbsup:`:100:`100:idthumbsup::id",
++   "`:bo:`thumbsup:",
++   "_:100`🔥`::x",
++   ":id .`:o:`\\",
++   "`:ok:`\\:100 :b",
++   "`:up:`skin-tone-1~~:cool",
++   "a`<:x:123>`",
++   "`<:x:123>`",
++   "::a`<:x:123>`:coolthumbsup:.:up",
++   "`:b:`skin-tone-1\\:id",
++   "*`🔥`\\~~_:m\\",
++   "`🙂`",
++   ":bok:`❤️`",
++   ":100\\:x\\👍`🏻`a~~:x",
++   "`:cool:`a\\:o",
++   " `❤️`:cool",
++   "_ok:: `❤️`",
++   "`👍🏻`~~:b o:~~",
++   "`:o:`100\\\\ao:\\:x",
++   "`👍🏻`",
++   "`🙂`:id*",
++   "`:ok:`~~~~a:cool\\ok:",
++   ":a~~:100\\:a`🔥`:ok",
++   ":up`🔥`",
++   "`🙂`",
++   "`:x:`id:ok.~~:m  ",
++   "`:id:`",
++   "a:a`🔥`\\.:skin-tone-1:a",
++   ":a_`:ok:`:ok",
++   ":o.~~`:cool:`100",
++   "`🔥`:cool",
++   "#o:`👍🏻`",
++   " _#o:`:a:`a",
++   "`🔥`a#\\",
++   ":b`❤️`",
++   "\\:cool*`:o:`:o",
++   "`:bo:`::a",
++   "~~:id`🙂`:skin-tone-1~~:ok",
++   "~~._`:ok:`:b",
++   "`:ok:`skin-tone-1",
++   "`:a:`x",
++   ":x`❤️`",
++   "`🔥`:id ",
++   "`❤️`",
++   "`:ok:`a:b",
++   "`:b:`o",
++   "`:o:`b",
++   ":skin-tone-1:skin-tone-1thumbsup:`👍🏻`:x",
++   "`<:x:123>`:m",
++   "`:o:`oao: :id",
++   ":b`❤️`",
++   "`:cool:`id\\_thumbsup::o\\",
++   " `🙂`",
++   "`:ok:`:a\\ ",
++   "`:ok:`:",
++   "`👍🏻`*",
++   "`🔥`ok:",
++   "`:id:`ok::o a:m",
++   "`❤️`",
++   ":o`👍🏻`ok:",
++   "*`:up:`up:a_:skin-tone-1~~a",
++   "`:o:`b.",
++   ":\\:oko`:ok:`\\#",
++   "`🔥`:o#",
++   "`:ok:` #_:skin-tone-1",
++   "`🔥`",
++   "#:ok`❤️`_:100",
++   "`:cool:`100a.a",
++   "`❤️`*:.",
++   "`:ok:`",
++   " :o\\ `:x:`a_",
++   "`🔥`.:m.",
++   "_`:id:`o:o",
++   "`:ok:`:x~~",
++   ":id`❤️`:o~~",
++   "*\\<`:x:`123>_:skin-tone-1",
++   "#~~`:cool:`ok:a",
++   "\\.:bok:`:ok:`thumbsup::ok",
++   "\\thumbsup:\\:id.`🔥`:skin-tone-1",
++   "`:ok:`~~_",
++   "ok:`:100:`id:id ",
++   "thumbsup::skin-tone-1~~ #`❤️`ok:",
++   "thumbsup:`❤️`:oka#thumbsup:",
++   "a`🙂`\\",
++   "~~`❤️`",
++   "`:o:`cool~~:100thumbsup:",
++   " o`:a:`ok
++ ```js
++ :a:up:100a*
++ ```",
++   "`<:x:123>`:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "\\:skin-tone-1:a_:o`🔥`
++ ```js
++ :::a:othumbsup:
++ ```",
++   "`:b:`b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "thumbsup:`:up:`m
++ ```js
++ :*o:
++ ```",
++   "o`:thumbsup:`:a
++ ```js
++ :o❤️
++ ```",
++   "`:ok:`~~
++ ```js
++ #
++ ```",
++   "`:id:`.:100
++ ```js
++ :ok:🔥
++ ```",
++   "`:ok:`\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "#ok:`:m:`cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "`:ok:`up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "#`<:x:123>`
++ ```js
++ :id:up
++ ```",
++   "thumbsup:`:100:`ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "`<:x:123>`
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   ":#:upthumbsup:`:a:`ok:
++ ```js
++ ok:
++ ```",
++   ":m`🔥`a:idok:
++ ```js
++ ❤️:b
++ ```",
++   "`<:x:123>`:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   ":cool~~_#`:o:`100o:
++ ```js
++ :ok🙂_:
++ ```",
++   " a`:o:`ook::up.
++ ```js
++ :cool#
++ ```",
++   "`🔥`.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "`:thumbsup:`
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup`:a:`up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   "\\❤️`:ok:`
++ ```js
++ o:~~:b
++ ```",
++   ":b#`❤️`
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ".:x`<:x:123>`::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   "`:x:`o~~:x_
++ ```js
++ :up
++ ```",
++   ":ok`<:x:123>`:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ".`🔥`thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   "~~:aa:100`👍🏻`
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "`❤️`#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "o:`:a:`ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "`:cool:`a
++ ```js
++ 👍🏻
++ ```",
++   "*`🔥`:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "thumbsup:`:ok:`up
++ ```js
++ :ido:~~:a_
++ ```",
++   ".*`🙂`:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   "`:a:`id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":x~~`:100:`a:id.
++ ```js
++ :b:up🔥
++ ```",
++   "_:.`🔥`:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "`👍🏻`
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "`👍🏻`:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   ":a~~`:ok:`ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":skin-tone-1:o`❤️`
++ ```js
++ :skin-tone-1a
++ ```",
++   "`:100:`100
++ ```js
++ :o:id:100
++ ```",
++   ":skin-tone-1~~:ok_`👍🏻`
++ ```js
++ :a#thumbsup:
++ ```",
++   "`👍🏻`:b.# :o_\\
++ ```js
++ .
++ ```",
++   ":#`❤️`
++ ```js
++ <:x:123> 
++ ```",
++   "`❤️`\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "ok:`:ok:`\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "`👍🏻`:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "`:100:`100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   "`<:x:123>`\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "*`:ok:`
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "`:m:`xthumbsup::x
++ ```js
++ :b
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:106:23
+    104|       offending.push(...states.filter((state) => state !== null));
+    105|     }
+    106|     expect(offending).toEqual([]);
+       |                       ^
+    107|   }, 120_000);
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+AssertionError: expected [ Array(580) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "wow :o[🙂](https://x.y) hi",
++   "no :x[👍](https://x.y) ok",
++   "a :x[👍🏻](https://x.y) b",
++   ":skin-tone-1[🙂](https://x.y) a",
++   "\\👍[🏻](https://x.y)ok: a",
++   ":ok[🙂](https://x.y) a",
++   ":a[🙂](https://x.y) a",
++   "x[🙂](https://x.y) abcdefghijklmnopq",
++   "[🙂](https://x.y) *a*",
++   "[👍🏻](https://x.y) *a*",
++   " o[:a:](https://x.y)ok",
++   "[:a:](https://x.y)up:100a*",
++   "[<:x:123>](https://x.y):_:m",
++   "o:[:x:](https://x.y)xthumbsup:~~",
++   "\\:skin-tone-1:a_:o[🔥](https://x.y)",
++   "::[:a:](https://x.y)othumbsup:",
++   "[:b:](https://x.y)b:ok",
++   "thumbsup:[:up:](https://x.y)m",
++   "o[:thumbsup:](https://x.y):a",
++   ":o[❤️](https://x.y)",
++   ":skin-tone-1a:up*:100[<:x:123>](https://x.y)",
++   "[:ok:](https://x.y)~~",
++   "[:id:](https://x.y).:100",
++   "[:ok:](https://x.y)\\:o:",
++   "#ok:[:m:](https://x.y)cool_:m",
++   "[:ok:](https://x.y)up",
++   "thumbsup: :skin-tone-1[:id:](https://x.y)m.",
++   "#[<:x:123>](https://x.y)",
++   "[:id:](https://x.y)up",
++   "thumbsup:[:100:](https://x.y)ok:",
++   ":skin-tone-1\\:100[:id:](https://x.y)cool:a",
++   "[🙂](https://x.y)",
++   "[<:x:123>](https://x.y)",
++   ":#:upthumbsup:[:a:](https://x.y)ok:",
++   "[:100:](https://x.y)ok:",
++   "*[:x:](https://x.y)x*",
++   "a_~~:a_[👍🏻](https://x.y)ok:",
++   ":m[🔥](https://x.y)a:idok:",
++   "[❤️](https://x.y):b",
++   "[<:x:123>](https://x.y):skin-tone-1 _:100thumbsup:",
++   ":cool~~_#[:o:](https://x.y)100o:",
++   ":ok[🙂](https://x.y)_:",
++   " a[:o:](https://x.y)ook::up.",
++   "[:x:](https://x.y)id",
++   "[🔥](https://x.y).:",
++   ":a[👍🏻](https://x.y):x_thumbsup::id",
++   "[:thumbsup:](https://x.y)",
++   ":skin-tone-1:skin-tone-1 o: thumbsup[:a:](https://x.y)up",
++   "##thumbsup:.:[:cool:](https://x.y)o",
++   "\\❤️[:ok:](https://x.y)",
++   "[👍🏻](https://x.y):x",
++   ":b#[❤️](https://x.y)",
++   ".:x[<:x:123>](https://x.y)::ok athumbsup:",
++   "\\:okathumbsup[:o:](https://x.y)o:",
++   "[🙂](https://x.y):b_ ",
++   "[:x:](https://x.y)o~~:x_",
++   "[❤️](https://x.y).::id",
++   ":ok[<:x:123>](https://x.y):id",
++   "#_:x#[:m:](https://x.y)id",
++   ".[🔥](https://x.y)thumbsup: ",
++   ":100.[❤️](https://x.y):ok",
++   "~~:aa:100[👍🏻](https://x.y)",
++   "[❤️](https://x.y)#",
++   "o:[:a:](https://x.y)ok: ",
++   ":okok:[🔥](https://x.y)",
++   "ok:a [❤️](https://x.y)\\:100ok:",
++   "[🙂](https://x.y):skin-tone-1:_",
++   "[:cool:](https://x.y)a",
++   "[👍🏻](https://x.y)",
++   "*[🔥](https://x.y):100# ",
++   "thumbsup:[:ok:](https://x.y)up",
++   ".*[🙂](https://x.y):cool_",
++   ":m [:a:](https://x.y)100a~~.:x",
++   "[:a:](https://x.y)id:m",
++   ":ok[🔥](https://x.y)ao::ok",
++   ":x~~[:100:](https://x.y)a:id.",
++   "thumbsup:[:up:](https://x.y)ok:",
++   "_:.[🔥](https://x.y):",
++   "[:bo:](https://x.y):cool",
++   ":o[🙂](https://x.y):up",
++   "[👍🏻](https://x.y)",
++   "[👍🏻](https://x.y):athumbsup::100\\",
++   "[:a:](https://x.y)skin-tone-1.",
++   ":a[👍🏻](https://x.y):up",
++   "[🙂](https://x.y):x",
++   ":skin-tone-1[❤️](https://x.y):x",
++   ":a~~[:ok:](https://x.y)ok:#a#thumbsup:",
++   "[🙂](https://x.y):ok",
++   ".o:[🔥](https://x.y)",
++   ":skin-tone-1:o[❤️](https://x.y)",
++   "o:#[:up:](https://x.y)",
++   ":m[🙂](https://x.y):a",
++   "[:b:](https://x.y)skin-tone-1\\",
++   "[:ok:](https://x.y)*",
++   "o:*:coolo:a.[:id:](https://x.y)",
++   "[:100:](https://x.y)100",
++   "[:o:](https://x.y)id:100",
++   "[:ok:](https://x.y)bthumbsup:#",
++   ":skin-tone-1~~:ok_[👍🏻](https://x.y)",
++   "[👍🏻](https://x.y):b.# :o_\\",
++   ":#[❤️](https://x.y)",
++   "[<:x:123>](https://x.y) ",
++   "[❤️](https://x.y)\\",
++   "[❤️](https://x.y):",
++   "_[:up:](https://x.y)ok:*",
++   "[❤️](https://x.y)",
++   ":x[❤️](https://x.y)",
++   "ok:[:ok:](https://x.y)\\",
++   "[👍🏻](https://x.y):#:upo::o",
++   "[:100:](https://x.y)100:a",
++   "[<:x:123>](https://x.y)\\:cool",
++   "*:a*:up[❤️](https://x.y):m",
++   ":b.[<:x:123>](https://x.y)",
++   "*[:ok:](https://x.y)",
++   "[:id:](https://x.y)ok",
++   "#:[:m:](https://x.y)cool",
++   "[:m:](https://x.y)xthumbsup::x",
++   "[:100:](https://x.y)oo:",
++   "__ok:[:100:](https://x.y)skin-tone-1",
++   ".[:100:](https://x.y)100:ok.:x",
++   ":xok:[:o:](https://x.y)cool",
++   "._.[👍🏻](https://x.y)",
++   ":xthumbsup::100~~[❤️](https://x.y)o::skin-tone-1",
++   "[🙂](https://x.y)",
++   "[:ok:](https://x.y)x:skin-tone-1",
++   ":upok:[🙂](https://x.y)",
++   "a~~[👍🏻](https://x.y)::x~~",
++   "[👍🏻](https://x.y):a",
++   ":id[🔥](https://x.y):",
++   "[:cool:](https://x.y)100:\\#",
++   ".[:up:](https://x.y)100o:_",
++   "[🔥](https://x.y)*:skin-tone-1",
++   ":id[🔥](https://x.y):coolthumbsup:",
++   "[❤️](https://x.y)",
++   ":100thumbsup:[🙂](https://x.y)",
++   "a.[👍🏻](https://x.y)#ok:",
++   "[:up:](https://x.y)skin-tone-1 :100~~ ",
++   "[:ok:](https://x.y)o:",
++   "o:[<:x:123>](https://x.y).#:up",
++   "o:[:ok:](https://x.y).:up",
++   "#:oka:#:m[🔥](https://x.y):o",
++   "[👍🏻](https://x.y):100*",
++   "[👍🏻](https://x.y):",
++   "~~[:x:](https://x.y)ok:",
++   "[👍🏻](https://x.y)",
++   "[🔥](https://x.y) a",
++   "[<:x:123>](https://x.y).:b_:o.a:m",
++   "[:100:](https://x.y)skin-tone-1",
++   ".[👍🏻](https://x.y). :",
++   "[:100:](https://x.y)ok:",
++   "#a_o:[🔥](https://x.y)\\:",
++   "_:id[🔥](https://x.y)*",
++   "_:upa [:ok:](https://x.y)id",
++   "o:[🔥](https://x.y)",
++   ":m[<:x:123>](https://x.y):ok ",
++   "ok:_[:up:](https://x.y)x#:o",
++   "[<:x:123>](https://x.y)",
++   "~~:x[🙂](https://x.y):skin-tone-1",
++   "o:[:cool:](https://x.y)coola_:o",
++   "[:ok:](https://x.y)x\\:ok:m",
++   ":id[👍🏻](https://x.y)",
++   ":[:up:](https://x.y)b\\",
++   "thumbsup[:o:](https://x.y) :m#\\",
++   "thumbsup:\\ [:a:](https://x.y)x~~",
++   ":upa.[🙂](https://x.y):cool .",
++   "[❤️](https://x.y)",
++   ":o_:a[<:x:123>](https://x.y)a:up_",
++   "*~~[:ok:](https://x.y):b#",
++   "ok:[🙂](https://x.y):x ",
++   "[🔥](https://x.y)** :a",
++   ":cool*[:cool:](https://x.y)x*a:m~~",
++   "thumbsup:[:id:](https://x.y)skin-tone-1",
++   "[:ok:](https://x.y):b",
++   "[<:x:123>](https://x.y):skin-tone-1:x _a",
++   ".[❤️](https://x.y)\\ :b",
++   "#~~o:[:b:](https://x.y)athumbsup:",
++   "\\*thumbsup[:a:](https://x.y)m",
++   "[🔥](https://x.y)",
++   "[🔥](https://x.y):skin-tone-1",
++   "[<:x:123>](https://x.y)o:#:100",
++   ":o~~ok[:ok:](https://x.y):100",
++   "[❤️](https://x.y):up",
++   "ok: *:ok[<:x:123>](https://x.y)#:up\\",
++   "~~:up[<:x:123>](https://x.y)",
++   ".[👍🏻](https://x.y)",
++   "[:ok:](https://x.y)x:cool",
++   "[👍🏻](https://x.y)o:_:ok.~~",
++   "*_[:m:](https://x.y)x# ",
++   ":cool[🙂](https://x.y):",
++   "~~[❤️](https://x.y):",
++   "[:b:](https://x.y)a:b~~",
++   "[<:x:123>](https://x.y)ok:",
++   ":b~~[:up:](https://x.y)x:100_",
++   "[👍🏻](https://x.y)",
++   "[<:x:123>](https://x.y)",
++   "a[:a:](https://x.y)a ",
++   "[:m:](https://x.y)upao:*",
++   "[❤️](https://x.y):ok",
++   "[🔥](https://x.y):",
++   ":ba_.[❤️](https://x.y)",
++   ":id*:skin-tone-1thumbsup[:ok:](https://x.y)*",
++   ":id.[👍🏻](https://x.y)\\:oa",
++   "[:ok:](https://x.y)_\\:b:mthumbsup::a",
++   "[:ok:](https://x.y)#:xa~~",
++   "[:m:](https://x.y)ok::100",
++   "[🔥](https://x.y)a:x",
++   "[:ok:](https://x.y) :up",
++   ":ok_ok:_[:a:](https://x.y)100*:a",
++   "[<:x:123>](https://x.y)o:",
++   ":skin-tone-1[:b:](https://x.y)ok::m~~",
++   ":x#[:ok:](https://x.y)~~",
++   "ok:~~[:ok:](https://x.y)ok::o#",
++   "[🙂](https://x.y)ok:",
++   "[:ok:](https://x.y)ok:id",
++   "[❤️](https://x.y):100#\\_",
++   "[<:x:123>](https://x.y):cool",
++   "::100#[:ok:](https://x.y)",
++   "thumbsup:[:a:](https://x.y)id_..",
++   "ok:#o:~~[:a:](https://x.y)ok::\\",
++   "[:ok:](https://x.y)",
++   "~~~~.[👍🏻](https://x.y)o:",
++   "[❤️](https://x.y):ok#",
++   " [:100:](https://x.y)ok::skin-tone-1:cool",
++   ".  :bthumbsup:[❤️](https://x.y)#",
++   ":skin-tone-1:ma[<:x:123>](https://x.y)ok:",
++   ":id__\\a[🔥](https://x.y):100",
++   "[:ok:](https://x.y)ma#",
++   "[<:x:123>](https://x.y)*",
++   "[🔥](https://x.y)",
++   "#thumbsup:.:up[❤️](https://x.y)",
++   "# [:bo:](https://x.y)*a",
++   "a\\_[:ok:](https://x.y)",
++   ":skin-tone-1[❤️](https://x.y)",
++   ":100\\:skin-tone-1##thumbsup:[<:x:123>](https://x.y) ",
++   "[❤️](https://x.y).:m#\\:::a",
++   "thumbsup:[❤️](https://x.y)",
++   "\\~~:[🔥](https://x.y)_",
++   ":[🔥](https://x.y):b",
++   "*:cool[🔥](https://x.y)#a*",
++   "~~[:ok:](https://x.y)#:a\\:ok:",
++   "[👍🏻](https://x.y)",
++   ":up[👍🏻](https://x.y)o:",
++   "[❤️](https://x.y)",
++   "#o:#[❤️](https://x.y) ",
++   "~~:xthumbsup:[❤️](https://x.y).",
++   " [:o:](https://x.y)oko:",
++   "o::100thumbsup:*~~ :o[👍🏻](https://x.y)",
++   "[:100:](https://x.y)ok::up",
++   "[<:x:123>](https://x.y):a.ok::b",
++   "thumbsup:~~o[:o:](https://x.y)~~",
++   "*[:cool:](https://x.y)ok:",
++   "[:ok:](https://x.y)~~",
++   "*[:ok:](https://x.y)m",
++   "[🔥](https://x.y)",
++   "ok:.thumbsup:[:x:](https://x.y)x",
++   "[<:x:123>](https://x.y)_:x",
++   ":skin-tone-1.[:o:](https://x.y)ok:",
++   "[<:x:123>](https://x.y)",
++   "a[:ok:](https://x.y)",
++   "*thumbsup: [:ok:](https://x.y)a",
++   ":100~~*#[:ok:](https://x.y)_\\",
++   "[:ao:](https://x.y)",
++   " [🙂](https://x.y)",
++   ":o*[:m:](https://x.y)",
++   "[❤️](https://x.y):upa",
++   "[:id:](https://x.y)skin-tone-1::a",
++   "[👍🏻](https://x.y)",
++   "[<:x:123>](https://x.y):a",
++   "_[:id:](https://x.y)100",
++   "a:up[👍🏻](https://x.y):o~~#",
++   "*:upa[🙂](https://x.y)",
++   "~~[🙂](https://x.y)*",
++   "[:a:](https://x.y)up",
++   "[<:x:123>](https://x.y)",
++   ".[🙂](https://x.y)",
++   "~~\\_[🙂](https://x.y)\\:x",
++   "#o[:o:](https://x.y)thumbsup:*:cool",
++   "[🙂](https://x.y):x_:100",
++   "~~:a[🔥](https://x.y)_a",
++   ":cool [:b:](https://x.y)oo: :",
++   "thumbsup:[:cool:](https://x.y)m:id",
++   "[👍🏻](https://x.y)",
++   ":cool.[:ok:](https://x.y)bok::skin-tone-1\\",
++   ":ok[🔥](https://x.y)a",
++   "o:[🙂](https://x.y)*_",
++   ":ok[❤️](https://x.y)*:m \\",
++   "[🔥](https://x.y)~~",
++   ":cool[👍🏻](https://x.y)\\:ok",
++   ". :cool[👍🏻](https://x.y)",
++   "thumbsup:[👍🏻](https://x.y):o~~",
++   "aaok::100ok[:o:](https://x.y):m",
++   "[🔥](https://x.y)",
++   ":a[👍🏻](https://x.y):x~~",
++   "thumbsup[:thumbsup:](https://x.y):  :100",
++   "[:x:](https://x.y)up\\",
++   ":o[👍🏻](https://x.y):a_",
++   "[:id:](https://x.y)skin-tone-1:100o::skin-tone-1:m ",
++   "[:100:](https://x.y)ok::othumbsup: ",
++   "[<:x:123>](https://x.y)",
++   "[:ok:](https://x.y)",
++   " :xok:[👍🏻](https://x.y)",
++   "~~_[<:x:123>](https://x.y).: :up",
++   "thumbsup:_[:cool:](https://x.y)",
++   "[🙂](https://x.y)ok:.",
++   "#[<:x:123>](https://x.y)thumbsup:*_thumbsup:",
++   "o:*:ida[🔥](https://x.y)",
++   "[:ao:](https://x.y)::b.\\🙂",
++   " :x[🙂](https://x.y)##",
++   "[:a:](https://x.y)bo:",
++   "*:skin-tone-1:id[🙂](https://x.y):100",
++   ":x[<:x:123>](https://x.y)",
++   "[:id:](https://x.y)id",
++   "[:x:](https://x.y)",
++   "[👍🏻](https://x.y)",
++   ":ok[<:x:123>](https://x.y)ok:",
++   "[:up:](https://x.y):ok#:ok",
++   ".\\_ok::coolthumbsup:[🙂](https://x.y)",
++   ":cool\\\\\\ok:.[🔥](https://x.y)ok:",
++   "o:[👍🏻](https://x.y)",
++   ":100\\:x[👍🏻](https://x.y):up",
++   "ok::a[❤️](https://x.y)thumbsup:",
++   "[:cool:](https://x.y)100:ok",
++   ":bthumbsup::ook:[:o:](https://x.y)ok",
++   "[:m:](https://x.y)xa:100",
++   "[:100:](https://x.y)xok::m",
++   "[❤️](https://x.y):b",
++   "[:a:](https://x.y)m_:m",
++   "..#[:b:](https://x.y)o#:100",
++   ":skin-tone-1[👍🏻](https://x.y)",
++   "[:id:](https://x.y)skin-tone-1ok::up",
++   "a[<:x:123>](https://x.y)#o::ok",
++   ":id[👍🏻](https://x.y):skin-tone-1",
++   ":m[<:x:123>](https://x.y)",
++   "\\🙂[:cool:](https://x.y)cool*",
++   "~~_:xo:[:b:](https://x.y)skin-tone-1",
++   "[:ok:](https://x.y)",
++   ":a [🙂](https://x.y)",
++   "ok:[:m:](https://x.y)ok",
++   "*ok:[:id:](https://x.y)up :up_:a",
++   ":ok[❤️](https://x.y):skin-tone-1",
++   "ok:#_ [:ok:](https://x.y).",
++   "thumbsup:[:a:](https://x.y)skin-tone-1*:id",
++   "o[:ok:](https://x.y)",
++   ":.thumbsup::o ~~[🔥](https://x.y):id",
++   " :cool[<:x:123>](https://x.y):cool",
++   ":~~[🔥](https://x.y)~~",
++   ":skin-tone-1a[:o:](https://x.y)",
++   ":skin-tone-1:100#:idok:[👍🏻](https://x.y):id",
++   "[🙂](https://x.y)::a.",
++   "[:m:](https://x.y)b:",
++   "#:ok[🔥](https://x.y):#",
++   "[<:x:123>](https://x.y)",
++   ":up.~~[:up:](https://x.y)ok::ok~~",
++   "ok:~~:[🔥](https://x.y).",
++   ":~~:b[🙂](https://x.y):cool",
++   "[:o:](https://x.y) :o",
++   ":oo[:ok:](https://x.y)",
++   ":[❤️](https://x.y):cool#",
++   "..[:up:](https://x.y)ok\\❤️",
++   "::upa[👍🏻](https://x.y)::ok",
++   "[:a:](https://x.y)ok",
++   "o:[:id:](https://x.y)ok .\\❤️:up",
++   "a:id[<:x:123>](https://x.y):oa",
++   "*o:a[🙂](https://x.y):ok.",
++   ":o[❤️](https://x.y):id",
++   "[❤️](https://x.y)",
++   "[<:x:123>](https://x.y)",
++   "~~[:x:](https://x.y)o:b",
++   ":a\\a:id[<:x:123>](https://x.y)*.thumbsup:",
++   ":100[<:x:123>](https://x.y)ok:. ",
++   "[👍🏻](https://x.y)\\*ok:",
++   "[🙂](https://x.y)o:.",
++   ":o[👍🏻](https://x.y)a.\\:\\",
++   " ~~[:ok:](https://x.y)thumbsup::b",
++   "[<:x:123>](https://x.y)thumbsup:",
++   " [👍🏻](https://x.y)_:m",
++   "[🔥](https://x.y)~~\\o::up_",
++   "ok::x_~~:skin-tone-1[:cool:](https://x.y)up_",
++   ":m\\❤️:o [<:x:123>](https://x.y) ",
++   ":100[👍🏻](https://x.y)ok:a",
++   "_[👍🏻](https://x.y):upa",
++   "[:a:](https://x.y)id ",
++   ":[🔥](https://x.y)a",
++   ":100#[:a:](https://x.y)o",
++   "[<:x:123>](https://x.y).",
++   ":[👍🏻](https://x.y)\\",
++   "[:o:](https://x.y)b~~#o:",
++   ":.[🔥](https://x.y)",
++   ".~~[:cool:](https://x.y)x",
++   ":a[🔥](https://x.y)",
++   "[:ok:](https://x.y):up\\_",
++   ":skin-tone-1ok[:o:](https://x.y)",
++   "::[❤️](https://x.y)",
++   "[:o:](https://x.y)o~~:a",
++   "[:b:](https://x.y)a",
++   " [<:x:123>](https://x.y)",
++   "ok::skin-tone-1:o*[:ok:](https://x.y)",
++   "ok:[:o:](https://x.y)skin-tone-1a:b",
++   "[🔥](https://x.y)",
++   "*o:.a*:skin-tone-1.[👍🏻](https://x.y)",
++   "*[👍🏻](https://x.y)a.",
++   "[:x:](https://x.y)b_*thumbsup:",
++   "thumbsup[:a:](https://x.y)up*a:skin-tone-1thumbsup:",
++   "[:id:](https://x.y)ok::o",
++   ":m[<:x:123>](https://x.y)",
++   ":[:ok:](https://x.y)",
++   "[🔥](https://x.y)thumbsup:",
++   "[:cool:](https://x.y)x",
++   "[❤️](https://x.y)~~:up",
++   "ok:[🙂](https://x.y):skin-tone-1:m.a*",
++   "[:up:](https://x.y)up",
++   "[:m:](https://x.y)okok:",
++   "o:[🙂](https://x.y):skin-tone-1thumbsup::cool ",
++   ":id[🔥](https://x.y):okok:",
++   "aok[:a:](https://x.y)cool#",
++   "a~~\\:ido:[:ok:](https://x.y)::b",
++   "[🔥](https://x.y)",
++   "[:ma:](https://x.y)ok::up\\~~o:",
++   "[:cool:](https://x.y)xa:o\\:a",
++   ":ao::skin-tone-1:idthumbsup:[:m:](https://x.y)skin-tone-1:b",
++   "[❤️](https://x.y):b.",
++   "ok[:thumbsup:](https://x.y) ",
++   "_[:ok:](https://x.y)ok::b",
++   "[🔥](https://x.y)",
++   "[🔥](https://x.y)",
++   "[:ok:](https://x.y)a::",
++   "[:o:](https://x.y)thumbsup:",
++   ":cool[👍🏻](https://x.y):a",
++   ":cool[🔥](https://x.y)aa:skin-tone-1",
++   "[:x:](https://x.y)b~~:o*~~:up",
++   "[🔥](https://x.y)",
++   "athumbsup:o::skin-tone-1[:ok:](https://x.y) \\❤️",
++   ":a#a[:ok:](https://x.y)a",
++   "[🔥](https://x.y)",
++   "[:up:](https://x.y)up :b",
++   "[🙂](https://x.y)",
++   "[:x:](https://x.y)skin-tone-1",
++   ":b[🙂](https://x.y)",
++   ".a[:ok:](https://x.y)#:a",
++   "[:ok:](https://x.y)ok:",
++   "o[:thumbsup:](https://x.y)",
++   "thumbsup:[:100:](https://x.y)100:idthumbsup::id",
++   "[:bo:](https://x.y)thumbsup:",
++   "_:100[🔥](https://x.y)::x",
++   ":id .[:o:](https://x.y)\\",
++   "[:ok:](https://x.y)\\:100 :b",
++   "[:up:](https://x.y)skin-tone-1~~:cool",
++   "a[<:x:123>](https://x.y)",
++   "[<:x:123>](https://x.y)",
++   "::a[<:x:123>](https://x.y):coolthumbsup:.:up",
++   "[:b:](https://x.y)skin-tone-1\\:id",
++   "*[🔥](https://x.y)\\~~_:m\\",
++   "[🙂](https://x.y)",
++   ":bok:[❤️](https://x.y)",
++   ":100\\:x\\👍[🏻](https://x.y)a~~:x",
++   "[:cool:](https://x.y)a\\:o",
++   " [❤️](https://x.y):cool",
++   "_ok:: [❤️](https://x.y)",
++   "[👍🏻](https://x.y)~~:b o:~~",
++   "[:o:](https://x.y)100\\\\ao:\\:x",
++   "[👍🏻](https://x.y)",
++   "[🙂](https://x.y):id*",
++   "[:ok:](https://x.y)~~~~a:cool\\ok:",
++   ":a~~:100\\:a[🔥](https://x.y):ok",
++   ":up[🔥](https://x.y)",
++   "[🙂](https://x.y)",
++   "[:x:](https://x.y)id:ok.~~:m  ",
++   "[:id:](https://x.y)",
++   "a:a[🔥](https://x.y)\\.:skin-tone-1:a",
++   ":a_[:ok:](https://x.y):ok",
++   ":o.~~[:cool:](https://x.y)100",
++   "[🔥](https://x.y):cool",
++   "#o:[👍🏻](https://x.y)",
++   " _#o:[:a:](https://x.y)a",
++   "[🔥](https://x.y)a#\\",
++   ":b[❤️](https://x.y)",
++   "\\:cool*[:o:](https://x.y):o",
++   "[:bo:](https://x.y)::a",
++   "~~:id[🙂](https://x.y):skin-tone-1~~:ok",
++   "~~._[:ok:](https://x.y):b",
++   "[:ok:](https://x.y)skin-tone-1",
++   "[:a:](https://x.y)x",
++   ":x[❤️](https://x.y)",
++   "[🔥](https://x.y):id ",
++   "[❤️](https://x.y)",
++   "[:ok:](https://x.y)a:b",
++   "[:b:](https://x.y)o",
++   "[:o:](https://x.y)b",
++   ":skin-tone-1:skin-tone-1thumbsup:[👍🏻](https://x.y):x",
++   "[<:x:123>](https://x.y):m",
++   "[:o:](https://x.y)oao: :id",
++   ":b[❤️](https://x.y)",
++   "[:cool:](https://x.y)id\\_thumbsup::o\\",
++   " [🙂](https://x.y)",
++   "[:ok:](https://x.y):a\\ ",
++   "[:ok:](https://x.y):",
++   "[👍🏻](https://x.y)*",
++   "[🔥](https://x.y)ok:",
++   "[:id:](https://x.y)ok::o a:m",
++   "[❤️](https://x.y)",
++   ":o[👍🏻](https://x.y)ok:",
++   "*[:up:](https://x.y)up:a_:skin-tone-1~~a",
++   "[:o:](https://x.y)b.",
++   ":\\:oko[:ok:](https://x.y)\\#",
++   "[🔥](https://x.y):o#",
++   "[:ok:](https://x.y) #_:skin-tone-1",
++   "[🔥](https://x.y)",
++   "#:ok[❤️](https://x.y)_:100",
++   "[:cool:](https://x.y)100a.a",
++   "[❤️](https://x.y)*:.",
++   "[:ok:](https://x.y)",
++   " :o\\ [:x:](https://x.y)a_",
++   "[🔥](https://x.y).:m.",
++   "_[:id:](https://x.y)o:o",
++   "[:ok:](https://x.y):x~~",
++   ":id[❤️](https://x.y):o~~",
++   "*\\<[:x:](https://x.y)123>_:skin-tone-1",
++   "#~~[:cool:](https://x.y)ok:a",
++   "\\.:bok:[:ok:](https://x.y)thumbsup::ok",
++   "\\thumbsup:\\:id.[🔥](https://x.y):skin-tone-1",
++   "[:ok:](https://x.y)~~_",
++   "ok:[:100:](https://x.y)id:id ",
++   "thumbsup::skin-tone-1~~ #[❤️](https://x.y)ok:",
++   "thumbsup:[❤️](https://x.y):oka#thumbsup:",
++   "a[🙂](https://x.y)\\",
++   "~~[❤️](https://x.y)",
++   "[:o:](https://x.y)cool~~:100thumbsup:",
++   " o[:a:](https://x.y)ok
++ ```js
++ :a:up:100a*
++ ```",
++   "[<:x:123>](https://x.y):_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "\\:skin-tone-1:a_:o[🔥](https://x.y)
++ ```js
++ :::a:othumbsup:
++ ```",
++   "[:b:](https://x.y)b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "thumbsup:[:up:](https://x.y)m
++ ```js
++ :*o:
++ ```",
++   "o[:thumbsup:](https://x.y):a
++ ```js
++ :o❤️
++ ```",
++   "[:ok:](https://x.y)~~
++ ```js
++ #
++ ```",
++   "[:id:](https://x.y).:100
++ ```js
++ :ok:🔥
++ ```",
++   "[:ok:](https://x.y)\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "#ok:[:m:](https://x.y)cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "[:ok:](https://x.y)up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "#[<:x:123>](https://x.y)
++ ```js
++ :id:up
++ ```",
++   "thumbsup:[:100:](https://x.y)ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "[<:x:123>](https://x.y)
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   ":#:upthumbsup:[:a:](https://x.y)ok:
++ ```js
++ ok:
++ ```",
++   ":m[🔥](https://x.y)a:idok:
++ ```js
++ ❤️:b
++ ```",
++   "[<:x:123>](https://x.y):skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   ":cool~~_#[:o:](https://x.y)100o:
++ ```js
++ :ok🙂_:
++ ```",
++   " a[:o:](https://x.y)ook::up.
++ ```js
++ :cool#
++ ```",
++   "[🔥](https://x.y).:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "[:thumbsup:](https://x.y)
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup[:a:](https://x.y)up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   "\\❤️[:ok:](https://x.y)
++ ```js
++ o:~~:b
++ ```",
++   ":b#[❤️](https://x.y)
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ".:x[<:x:123>](https://x.y)::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   "[:x:](https://x.y)o~~:x_
++ ```js
++ :up
++ ```",
++   ":ok[<:x:123>](https://x.y):id
++ ```js
++ #_:x#:m:id
++ ```",
++   ".[🔥](https://x.y)thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   "~~:aa:100[👍🏻](https://x.y)
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "[❤️](https://x.y)#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "o:[:a:](https://x.y)ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "[:cool:](https://x.y)a
++ ```js
++ 👍🏻
++ ```",
++   "*[🔥](https://x.y):100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "thumbsup:[:ok:](https://x.y)up
++ ```js
++ :ido:~~:a_
++ ```",
++   ".*[🙂](https://x.y):cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   "[:a:](https://x.y)id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":x~~[:100:](https://x.y)a:id.
++ ```js
++ :b:up🔥
++ ```",
++   "_:.[🔥](https://x.y):
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "[👍🏻](https://x.y)
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "[👍🏻](https://x.y):athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   ":a~~[:ok:](https://x.y)ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":skin-tone-1:o[❤️](https://x.y)
++ ```js
++ :skin-tone-1a
++ ```",
++   "[:100:](https://x.y)100
++ ```js
++ :o:id:100
++ ```",
++   ":skin-tone-1~~:ok_[👍🏻](https://x.y)
++ ```js
++ :a#thumbsup:
++ ```",
++   "[👍🏻](https://x.y):b.# :o_\\
++ ```js
++ .
++ ```",
++   ":#[❤️](https://x.y)
++ ```js
++ <:x:123> 
++ ```",
++   "[❤️](https://x.y)\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "ok:[:ok:](https://x.y)\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "[👍🏻](https://x.y):#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "[:100:](https://x.y)100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   "[<:x:123>](https://x.y)\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "*[:ok:](https://x.y)
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "[:m:](https://x.y)xthumbsup::x
++ ```js
++ :b
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:128:23
+    126|       offending.push(...states.filter((state) => state !== null));
+    127|     }
+    128|     expect(offending).toEqual([]);
+       |                       ^
+    129|   }, 120_000);
+    130|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '\ at the start of line 4: line 4: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ \ at the start of line 4: line 4: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+AssertionError: expected '` at the end of line 1: line 1: [[["c…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the end of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+

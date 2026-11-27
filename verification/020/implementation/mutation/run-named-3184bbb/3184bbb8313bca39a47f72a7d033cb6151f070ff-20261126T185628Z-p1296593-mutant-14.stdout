@@ -1,0 +1,35 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-14
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1087 tests | 25 failed) 6822ms
+       × raises no error 5ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 0ms
+       × raises no error 0ms
+       × raises no error 0ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × raises no error 1ms
+       × puts the next typed character where the edit leaves the caret 2ms
+       × puts the next typed character where the edit leaves the caret 2ms
+
+ Test Files  1 failed (1)
+      Tests  25 failed | 1062 passed (1087)
+   Start at  19:03:05
+   Duration  7.91s (transform 150ms, setup 24ms, import 234ms, tests 6.82s, environment 659ms)
+

@@ -1,0 +1,17 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-survivors-full-3184bbb/20261126T193537Z-p1799662/mutant-76
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (10 tests | 7 failed) 337ms
+     × writes as plain text the text a copy of the range writes, an emoji element by its source 159ms
+     × of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds 41ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 44ms
+     × on a plain line writes nothing to the clipboard and leaves the text 9ms
+     × on a quote line writes nothing to the clipboard and leaves the text 8ms
+     × on a plain line writes nothing to the clipboard and leaves the text 7ms
+     × on a quote line writes nothing to the clipboard and leaves the text 8ms
+
+ Test Files  1 failed | 244 passed (245)
+      Tests  7 failed | 5283 passed (5290)
+   Start at  00:34:45
+   Duration  230.97s (transform 6.37s, setup 593ms, import 107.41s, tests 239.54s, environment 75.51s)
+

@@ -1,0 +1,1422 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 56 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed
+AssertionError: expected [ '`', '[🙂]', 'b' ] to deeply equal [ 'a`', '[🙂]', 'b' ]
+
+- Expected
++ Received
+
+  [
+-   "a`",
++   "`",
+    "[🙂]",
+    "b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:73:30
+     71|     Transforms.insertText(editor, '`', { at: at([0, 0], 1) });
+     72|     await settle();
+     73|     expect(shown(editor, 0)).toEqual(['a`', '[🙂]', 'b']);
+       |                              ^
+     74|     Transforms.insertText(editor, '`', { at: at([0, 2], 0) });
+     75|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji into an element when it arrives as a text node in a line that was already settled
+AssertionError: expected [ '[:smile:]' ] to deeply equal [ 'a', '[:smile:]' ]
+
+- Expected
++ Received
+
+  [
+-   "a",
+    "[:smile:]",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:88:46
+     86|     Transforms.insertNodes(editor, { type: 'span', text: ':smile:' }, …
+     87|     await settle();
+     88|     expect(shown(editor, 0).filter(Boolean)).toEqual(['a', '[:smile:]'…
+       |                                              ^
+     89|   });
+     90|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](https://x.y)" is typed after it
+AssertionError: expected [ '', '[🙂]', '](https://x.y)' ] to deeply equal [ '[🙂](https://x.y)' ]
+
+- Expected
++ Received
+
+  [
+-   "[🙂](https://x.y)",
++   "",
++   "[🙂]",
++   "](https://x.y)",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:117:30
+    115|     Transforms.insertText(editor, typed, { at: at([0, 2], 0) });
+    116|     await settle();
+    117|     expect(shown(editor, 0)).toEqual(children);
+       |                              ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](" is typed after it
+AssertionError: expected [ '', '[🙂]', '](' ] to deeply equal [ '[', '[🙂]', '](' ]
+
+- Expected
++ Received
+
+  [
+-   "[",
++   "",
+    "[🙂]",
+    "](",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:117:30
+    115|     Transforms.insertText(editor, typed, { at: at([0, 2], 0) });
+    116|     await settle();
+    117|     expect(shown(editor, 0)).toEqual(children);
+       |                              ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element back to text once a web address is typed in front of it
+AssertionError: expected [ 'ttps://x.y/🙂' ] to deeply equal [ 'https://x.y/a🙂' ]
+
+- Expected
++ Received
+
+  [
+-   "https://x.y/a🙂",
++   "ttps://x.y/🙂",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:124:30
+    122|     Transforms.insertText(editor, 'https://x.y/', { at: at([0, 0], 0) …
+    123|     await settle();
+    124|     expect(shown(editor, 0)).toEqual(['https://x.y/a🙂']);
+       |                              ^
+    125|   });
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ '🙂' ], '```\nb\n🙂\n`' ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "c🙂d",
++     "🙂",
+    ],
+    "```
+- ab
+- c🙂d
+- ```",
++ b
++ 🙂
++ `",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ '🙂' ], '```\n🙂\n`' ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "🙂",
+    ],
+    "```
+- a🙂b
+- ```",
++ 🙂
++ `",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 4,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 5,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 5,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 6,
++     "offset": 5,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 6,
++     "offset": 5,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+Error: no point at 6
+ ❯ pointAt src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:46:9
+     44|     lineStart += length + 1;
+     45|   }
+     46|   throw new Error(`no point at ${textOffset}`);
+       |         ^
+     47| }
+     48|
+ ❯ insert src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:50:45
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:93:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+Error: no point at 6
+ ❯ pointAt src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:46:9
+     44|     lineStart += length + 1;
+     45|   }
+     46|   throw new Error(`no point at ${textOffset}`);
+       |         ^
+     47| }
+     48|
+ ❯ insert src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:50:45
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:115:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed after a backslash
+AssertionError: expected [ '👍🏻', '<:x:123>' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "👍🏻",
++   "<:x:123>",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:147:23
+    145|       if (wrong(editor) !== null) offending.push(token);
+    146|     }
+    147|     expect(offending).toEqual([]);
+       |                       ^
+    148|   });
+    149| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+AssertionError: expected '```\n\n```\n> q\n> ' to be '```\nx\n```\n> q\n> ' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- x
++
+  ```
+  > q
+  > 
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:49:28
+     47|     editor.insertBreak();
+     48|     await settle();
+     49|     expect(textOf(editor)).toBe('```\nx\n```\n> q\n> ');
+       |                            ^
+     50|   });
+     51| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a plain line saves what the table says
+AssertionError: expected '```\n x\n\n`' to be '```\n> x\n\n```' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- > x
++  x
+
+- ```
++ `
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says
+AssertionError: expected '```\n x\n\n' to be '```\n> x\n\ny' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- > x
++  x
+
+- y
++
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+AssertionError: expected '> ```\n x\n\n ```' to be '> ```\n> x\n> \n> ```' // Object.is equality
+
+- Expected
++ Received
+
+  > ```
+- > x
++  x
+- > 
+- > ```
++
++  ```
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says
+AssertionError: expected '```\n x\n y\n' to be '```\n> x\n> y\n' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- > x
++  x
+- > y
++  y
+
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into a code line inside a fence opened on a plain line saves exactly what was pasted, adding no marker
+AssertionError: expected '```\n ax\ny\n`' to be '```\n> ax\ny\n```' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- > ax
++  ax
+  y
+- ```
++ `
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:86:28
+     84|     pasteAtSelection(editor, 'x\ny');
+     85|     await settle();
+     86|     expect(textOf(editor)).toBe(expected);
+       |                            ^
+     87|   });
+     88|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a code line inside a fence opened on a plain line does what the table says
+AssertionError: expected [ '```\n`', [ 'div', 'code' ] ] to deeply equal [ '```x\n```', [ 'div', 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "```x
+- ```",
++   "```
++ `",
+    [
+      "div",
+-     "div",
++     "code",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:110:47
+    108|     Transforms.select(editor, Editor.start(editor, [line]));
+    109|     await pressBackspace(editor);
+    110|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+AssertionError: expected [ '> ```\n x', …(1) ] to deeply equal [ '> ```\n> x\n', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "> ```
+- > x
+- ",
++  x",
+    [
+      "blockQuote",
+-     "code",
+      "code",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:138:47
+    136|     const editor = await enterAt('> ```\n> x', 1, 'end');
+    137|     await pressBackspace(editor);
+    138|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> ```\n> x\n',…
+       |                                               ^
+    139|   });
+    140|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line
+AssertionError: expected '> ```a\n> \n' to be '> ```a\n> \nb' // Object.is equality
+
+- Expected
++ Received
+
+  > ```a
+  > 
+- b
++
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:154:28
+    152|     Transforms.select(editor, Editor.end(editor, [1]));
+    153|     await typeKeys(editor, '> ');
+    154|     expect(textOf(editor)).toBe('> ```a\n> \nb');
+       |                            ^
+    155|   });
+    156| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a code line inside a fence opened on a quote line
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:167:60
+    165|     ['a code line inside a fence opened on a quote line', '> ```\n> x'…
+    166|   ] as const)('is set on the line Enter makes from %s', async (_name, …
+    167|     expect(carriedLines(await enterAt(text, line, 'end'))).toEqual(exp…
+       |                                                            ^
+    168|   });
+    169|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+AssertionError: expected [] to deeply equal [ 2 ]
+
+- Expected
++ Received
+
+- [
+-   2,
+- ]
++ []
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:178:34
+    176|     const editor = await enterAt(text, line, 'end');
+    177|     await typeKeys(editor, typed);
+    178|     expect(carriedLines(editor)).toEqual(expected);
+       |                                  ^
+    179|   });
+    180|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared when the marker of a carried code line is deleted by hand
+AssertionError: expected [ '> ```\n x\n', [] ] to deeply equal [ '> ```\n> x\n', [] ]
+
+- Expected
++ Received
+
+  [
+    "> ```
+- > x
++  x
+  ",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:186:52
+    184|     Transforms.delete(editor, { at: marker });
+    185|     await settle();
+    186|     expect([textOf(editor), carriedLines(editor)]).toEqual(['> ```\n> …
+       |                                                    ^
+    187|   });
+    188|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes the marker only with the caret right after it, as the first text of a collapsed selection
+AssertionError: expected '> ```\n x' to be '> ```\n> x\n ' // Object.is equality
+
+- Expected
++ Received
+
+  > ```
+- > x
++  x
+-  
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:212:28
+    210|     Transforms.select(editor, { path: [2, 0], offset: 1 });
+    211|     await pressBackspace(editor);
+    212|     expect(textOf(editor)).toBe('> ```\n> x\n ');
+       |                            ^
+    213|   });
+    214|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/56]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes one character, not the marker, with the caret at the end of a second text node of the line
+AssertionError: expected [ 1, { path: [ 2, +0 ], offset: 1 } ] to deeply equal [ 2, { path: [ 2, 1 ], offset: 2 } ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   1,
+    {
+-     "offset": 2,
++     "offset": 1,
+      "path": [
+        2,
+-       1,
++       0,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:227:89
+    225|     await settle();
+    226|     Transforms.select(editor, Editor.end(editor, [2]));
+    227|     expect([(editor.children[2] as Element).children.length, editor.se…
+       |                                                                                         ^
+    228|     await pressBackspace(editor);
+    229|     expect(textOf(editor)).toBe('> ```\n> x\n> ');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -8,20 +8,20 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "x",
++       "",
+      ],
+      "code": true,
+      "lang": "js",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "```",
++       "``",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(2) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -9,23 +9,22 @@
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+    {
+      "children": [
+-       "> x",
++       " x",
+      ],
+      "code": true,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "```",
++       " ```",
+      ],
+      "code": false,
+      "lang": "",
+-     "quotePrefix": "> ",
+      "startCodeBlock": true,
+-     "type": "blockQuote",
++     "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:79:41
+     77|
+     78|   it('keeps a quote marker as text on a code line inside a fence opene…
+     79|     expect(loaded('> ```\n> x\n> ```')).toEqual([
+       |                                         ^
+     80|       {
+     81|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    {
+      "children": [
+-       "a",
++       "",
+        "[🙂]",
+        "",
+      ],
+      "code": false,
+      "lang": "",
+@@ -19,20 +19,20 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "🙂",
++       "�",
+      ],
+      "code": true,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "```",
++       "``",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after the third backtick of a fence
+AssertionError: expected { collapsed: true, text: '```z\n' } to deeply equal { collapsed: true, text: '```z\na' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+    "text": "```z
+- a",
++ ",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Backspace that removes an emoji element
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete that removes an emoji element
+AssertionError: expected { collapsed: true, text: 'zb' } to deeply equal { collapsed: true, text: 'azb' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": "azb",
++   "text": "zb",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+AssertionError: expected 'x undone on line 0: line 2: [[["code"…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+AssertionError: expected 'x undone on line 0: line 2: [[["code"…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || x undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || > undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || * undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] || | undone on line 3: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected 'x undone on line 0: line 3: [[["code"…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 4: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo
+AssertionError: expected 'x undone on line 0: line 2: [[["code"…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+AssertionError: expected 'x undone on line 0: [:smile:](https:/…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || x undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ` undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ` undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || \ undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || \ undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || > undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || > undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || * undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || * undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || _ undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || _ undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ~ undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ~ undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || | undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || | undone on line 0: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || x undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || x undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ` undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ` undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || \ undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || \ undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || > undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || > undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || * undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || * undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || _ undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || _ undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ~ undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || ~ undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || | undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b || | undone on line 1: [:smile:](https://x.y/a*b*c) \`x\```_[text](<https://example.com>)_``
++  [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo
+AssertionError: expected 'x undone on line 0: line 2: [[["code"…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 0: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || x undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ` undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || \ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || > undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || * undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || _ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || ~ undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] || | undone on line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+AssertionError: expected 'x undone on line 0: # *``**word ❤️``*…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || x undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ` undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ` undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || \ undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || \ undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || > undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || > undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || * undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || * undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || _ undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || _ undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ~ undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ~ undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || | undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || | undone on line 0: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || x undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || x undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ` undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ` undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || \ undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || \ undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || > undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || > undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || * undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || * undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || _ undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || _ undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ~ undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ~ undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || | undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || | undone on line 1: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || x undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || x undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ` undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ` undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || \ undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || \ undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || > undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || > undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || * undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || * undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || _ undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || _ undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ~ undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || ~ undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || | undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile: || | undone on line 2: # *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>```
++ __||\(x\(|| 🙂 https://x.y__` 👍🏽 :smile:
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+AssertionError: expected 'x undone on line 0: - `**🙂 https://x…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || x undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ` undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ` undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || \ undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || \ undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || > undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || > undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || * undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || * undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || _ undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || _ undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ~ undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ~ undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || | undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || | undone on line 0: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || x undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || x undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ` undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ` undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || \ undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || \ undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || > undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || > undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || * undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || * undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || _ undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || _ undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ~ undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || ~ undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || | undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__ || | undone on line 1: - `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``
++  ___<id:guide> 🪿__
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+AssertionError: expected 'x undone on line 0:  https://x.y/a*b*…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || x undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 0:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || x undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || x undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 1:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || x undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || x undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 2:  https://x.y/a*b*c 🙂 [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ## `_\:x\: <:hooks:1558266761101447248>_`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+AssertionError: expected 'x undone on line 0:  - 🙂 https://x.y…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || x undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ` undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ` undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || \ undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || \ undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || > undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || > undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || * undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || * undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || _ undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || _ undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ~ undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ~ undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || | undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || | undone on line 0:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || x undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || x undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ` undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ` undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || \ undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || \ undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || > undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || > undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || * undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || * undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || _ undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || _ undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ~ undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || ~ undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || | undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z> || | undone on line 1:  - 🙂 https://x.y [text](https://example.com)
++  - ```🙂 https://x.y<t:1700000000:Z>
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\n‘b\n`y\nbx', [] ] to deeply equal [ '```\na‘b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a‘b
+- ```y
++ ‘b
++ `y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\n’b\n`y\nbx', [] ] to deeply equal [ '```\na’b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a’b
+- ```y
++ ’b
++ `y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\n“b\n`y\nbx', [] ] to deeply equal [ '```\na“b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a“b
+- ```y
++ “b
++ `y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/56]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\n”b\n`y\nbx', [] ] to deeply equal [ '```\na”b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a”b
+- ```y
++ ”b
++ `y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/56]⎯
+

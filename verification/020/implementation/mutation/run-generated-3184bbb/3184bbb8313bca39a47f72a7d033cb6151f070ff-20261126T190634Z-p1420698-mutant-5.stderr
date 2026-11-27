@@ -1,0 +1,399 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+Error: no point at 6
+ ❯ pointAt src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:46:9
+     44|     lineStart += length + 1;
+     45|   }
+     46|   throw new Error(`no point at ${textOffset}`);
+       |         ^
+     47| }
+     48|
+ ❯ insert src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:50:45
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:93:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+Error: no point at 6
+ ❯ pointAt src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:46:9
+     44|     lineStart += length + 1;
+     45|   }
+     46|   throw new Error(`no point at ${textOffset}`);
+       |         ^
+     47| }
+     48|
+ ❯ insert src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:50:45
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:115:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed inside a link address
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed inside a bare address
+AssertionError: expected [ '<:x:123>' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "<:x:123>",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:147:23
+    145|       if (wrong(editor) !== null) offending.push(token);
+    146|     }
+    147|     expect(offending).toEqual([]);
+       |                       ^
+    148|   });
+    149| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed after a backslash
+AssertionError: expected [ '👍🏻', '<:x:123>' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "👍🏻",
++   "<:x:123>",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:147:23
+    145|       if (wrong(editor) !== null) offending.push(token);
+    146|     }
+    147|     expect(offending).toEqual([]);
+       |                       ^
+    148|   });
+    149| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed between two characters of plain text
+AssertionError: expected [ '🙂', '👍', '👍🏻', '🏻', …(19) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "🙂",
++   "👍",
++   "👍🏻",
++   "🏻",
++   ":thumbsup:",
++   ":a:",
++   "<:x:123>",
++   "❤️",
++   ":b:",
++   ":ao:",
++   ":ok:",
++   ":up:",
++   ":o:",
++   ":x:",
++   "🔥",
++   ":m:",
++   ":id:",
++   ":cool:",
++   ":100:",
++   ":bo:",
++   ":mo:",
++   ":ba:",
++   ":ma:",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:147:23
+    145|       if (wrong(editor) !== null) offending.push(token);
+    146|     }
+    147|     expect(offending).toEqual([]);
+       |                       ^
+    148|   });
+    149| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > lists a unicode emoji with its source span and image
+AssertionError: expected [ { start: -1, end: 1, …(5) } ] to deeply equal [ { start: +0, end: 2, …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "alt": "🙂",
+      "custom": false,
+-     "end": 2,
+-     "source": "🙂",
++     "end": 1,
++     "source": "",
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg",
+-     "start": 0,
++     "start": -1,
+      "title": "",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:35:50
+     33|     }]],
+     34|   ] as const)('lists %s with its source span and image', (_name, text,…
+     35|     expect(emojiLayout('content', text)?.emojis).toEqual(expected);
+       |                                                  ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > lists an emoji typed as a name, with the characters around it with its source span and image
+AssertionError: expected [ { start: +0, end: 7, …(5) } ] to deeply equal [ { start: 1, end: 8, …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "alt": "😄",
+      "custom": false,
+-     "end": 8,
+-     "source": ":smile:",
++     "end": 7,
++     "source": "a:smile",
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg",
+-     "start": 1,
++     "start": 0,
+      "title": "",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:35:50
+     33|     }]],
+     34|   ] as const)('lists %s with its source span and image', (_name, text,…
+     35|     expect(emojiLayout('content', text)?.emojis).toEqual(expected);
+       |                                                  ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > lists a skin-tone sequence with its source span and image
+AssertionError: expected [ { start: -1, end: 3, …(5) } ] to deeply equal [ { start: +0, end: 4, …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "alt": "👍🏽",
+      "custom": false,
+-     "end": 4,
+-     "source": "👍🏽",
++     "end": 3,
++     "source": "",
+      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f44d-1f3fd.svg",
+-     "start": 0,
++     "start": -1,
+      "title": "",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:35:50
+     33|     }]],
+     34|   ] as const)('lists %s with its source span and image', (_name, text,…
+     35|     expect(emojiLayout('content', text)?.emojis).toEqual(expected);
+       |                                                  ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > lists a still custom emoji with its source span and image
+AssertionError: expected [ { start: 1, end: 9, …(5) } ] to deeply equal [ { start: 2, end: 10, …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "alt": "<:n:123>",
++     "alt": " <:n:123",
+      "custom": true,
+-     "end": 10,
+-     "source": "<:n:123>",
++     "end": 9,
++     "source": " <:n:123",
+      "src": "https://cdn.discordapp.com/emojis/123.png",
+-     "start": 2,
++     "start": 1,
+      "title": "n",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:35:50
+     33|     }]],
+     34|   ] as const)('lists %s with its source span and image', (_name, text,…
+     35|     expect(emojiLayout('content', text)?.emojis).toEqual(expected);
+       |                                                  ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > lists an animated custom emoji with its source span and image
+AssertionError: expected [ { start: -1, end: 8, …(5) } ] to deeply equal [ { start: +0, end: 9, …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "alt": "<a:n:456>",
++     "alt": "",
+      "custom": true,
+-     "end": 9,
+-     "source": "<a:n:456>",
++     "end": 8,
++     "source": "",
+      "src": "https://cdn.discordapp.com/emojis/456.gif",
+-     "start": 0,
++     "start": -1,
+      "title": "n",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:35:50
+     33|     }]],
+     34|   ] as const)('lists %s with its source span and image', (_name, text,…
+     35|     expect(emojiLayout('content', text)?.emojis).toEqual(expected);
+       |                                                  ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > lists the emoji outside a code span and none inside it
+AssertionError: expected [ -1, 7 ] to deeply equal [ +0, 8 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+-   8,
++   -1,
++   7,
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:63:56
+     61|   it('lists the emoji outside a code span and none inside it', () => {
+     62|     const layout = emojiLayout('content', '🙂 `🙂` 🙂');
+     63|     expect(layout?.emojis.map((emoji) => emoji.start)).toEqual([0, 8]);
+       |                                                        ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > builds the element of a span with the span's own image, alt and title and no line fields set
+AssertionError: expected { type: 'emoji', code: false, …(8) } to deeply equal { type: 'emoji', code: false, …(8) }
+
+- Expected
++ Received
+
+  {
+-   "alt": "<:n:123>",
++   "alt": " <:n:123",
+    "children": [
+      {
+        "text": "",
+        "type": "span",
+      },
+    ],
+    "code": false,
+    "custom": true,
+    "lang": "",
+-   "source": "<:n:123>",
++   "source": " <:n:123",
+    "src": "https://cdn.discordapp.com/emojis/123.png",
+    "startCodeBlock": false,
+    "title": "n",
+    "type": "emoji",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:68:34
+     66|   it('builds the element of a span with the span\'s own image, alt and…
+     67|     const [span] = emojiLayout('content', 'x <:n:123>')?.emojis ?? [];
+     68|     expect(emojiElementOf(span)).toEqual({
+       |                                  ^
+     69|       type: 'emoji',
+     70|       code: false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  [
+    {
+      "children": [
+-       "a",
+-       "[🙂]",
+        "",
++       "[a�]",
++       "�",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > decides an emoji on its own line, so inline code broken across lines does not hide it
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -8,13 +8,13 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "",
+-       "[🙂]",
+-       "`",
++       "🙂",
++       "[]",
++       "�`",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:106:31
+    104|
+    105|   it('decides an emoji on its own line, so inline code broken across l…
+    106|     expect(loaded('`a\n🙂`')).toEqual([
+       |                               ^
+    107|       plain('`a'),
+    108|       { ...plain(''), children: ['', '[🙂]', '`'] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+

@@ -1,0 +1,31 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-67
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 9 failed) 133ms
+     × on a quote line does what the table says 9ms
+     × on the opening line of a multi-line quote does what the table says 2ms
+     × on a code line inside a fence opened on a plain line does what the table says 3ms
+     × on a plain line does what the table says 3ms
+     × leaves an empty line when the carried marker is removed with Backspace 2ms
+     × is cleared when the marker of a carried code line is deleted by hand 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 3ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 4ms
+     × then Delete leaves one empty plain line, and the next character is plain 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 83ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 13ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 21ms
+     × still keep a fence and a quote line, which take no engine input 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 7 failed) 69ms
+     × is one plain line for an empty message 17ms
+     × marks the lines inside a fence as code lines with the fence language 5ms
+     × hides a quote marker and stores it beside the line text 5ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 3ms
+     × makes an emoji element from the line text, and none on a code line 6ms
+     × decides an emoji on its own line, so inline code broken across lines does not hide it 2ms
+     × keeps every curly quote as stored 1ms
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  18 failed | 235 passed (253)
+   Start at  19:13:52
+   Duration  9.00s (transform 585ms, setup 44ms, import 1.17s, tests 9.43s, environment 2.67s)
+

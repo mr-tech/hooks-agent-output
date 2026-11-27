@@ -1,0 +1,261 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-170
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 7 failed) 19ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 5ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a code span 1ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a link address 1ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a bare address 1ms
+     × are the engine's emoji after each emoji token of the probe is typed after a backslash 1ms
+     × are the engine's emoji after each emoji token of the probe is typed between two characters of plain text 1ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 65 failed) 65ms
+     × at the end of a quote line saves what the table says 12ms
+     × in the middle of a quote line saves what the table says 1ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 1ms
+     × in the middle of the first line of a multi-line quote saves what the table says 1ms
+     × at the end of a line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 1ms
+     × at the end of a plain line saves what the table says 0ms
+     × at the end of a plain line followed by a line saves what the table says 0ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 6ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 0ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 0ms
+     × at the end of a quote line saves what the table says 1ms
+     × in the middle of a quote line saves what the table says 0ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 1ms
+     × in the middle of the first line of a multi-line quote saves what the table says 0ms
+     × at the end of a line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 1ms
+     × at the end of a plain line saves what the table says 0ms
+     × at the end of a plain line followed by a line saves what the table says 0ms
+     × at the end of a quote line followed by a line saves what the table says 0ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 0ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 0ms
+     × into a quote line saves exactly what was pasted, adding no marker 1ms
+     × into the opening line of a multi-line quote saves exactly what was pasted, adding no marker 0ms
+     × into a line inside a multi-line quote saves exactly what was pasted, adding no marker 1ms
+     × into a code line inside a fence opened on a plain line saves exactly what was pasted, adding no marker 0ms
+     × into a plain line saves exactly what was pasted, adding no marker 0ms
+     × at the start of a quote line lands after the stored marker 1ms
+     × on a quote line does what the table says 1ms
+     × on the opening line of a multi-line quote does what the table says 1ms
+     × on a line inside a multi-line quote does what the table says 0ms
+     × on a code line inside a fence opened on a plain line does what the table says 0ms
+     × on a plain line does what the table says 0ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 1ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 1ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 0ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 1ms
+     × leaves an empty line when the carried marker is removed with Backspace 1ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 1ms
+     × takes in a typed quote marker inside a fence opened on a quote line 1ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 1ms
+     × is set on the line Enter makes from a quote line 1ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 1ms
+     × on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket 0ms
+     × on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 1ms
+     × on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket 0ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 1ms
+     × is cleared when the marker of a carried code line is deleted by hand 1ms
+     × is cleared by Backspace after the carried marker of a code line 1ms
+     × is resolved on the first line of the editor too 1ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 1ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 1ms
+     × then Delete leaves one empty plain line, and the next character is plain 0ms
+     × then Delete, then a paste of a quote line, saves the pasted line once 1ms
+     × then a paste of a quote line keeps the quote line, the pasted marker saved as text 1ms
+     × restores both lines' markers after Delete at the end of a quote line 2ms
+     × restores both lines' markers after deleting a range across two quote lines 1ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 17 failed) 48ms
+     × turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed 4ms
+     × turns an emoji into an element when it arrives as a text node in a line that was already settled 1ms
+     × turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it 1ms
+     × keeps an emoji element on the first line when a backtick pairing across the line break is typed on the second, deciding each line on its own text 0ms
+     × keeps an emoji element on the second line when a backtick pairing across the line break is typed on the third, deciding each line on its own text 0ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 0ms
+     × puts an emoji in a link label back to text once "](" is typed after it 0ms
+     × puts an emoji element back to text once a web address is typed in front of it 0ms
+     × puts an emoji element of the second line of a code block back to text 1ms
+     × puts each emoji element of a fenced code line back to text 0ms
+     × puts a caret in front of the element at the same place in the text 0ms
+     × puts a caret right in front of the element at the same place in the text 0ms
+     × puts a caret on the element at the same place in the text 0ms
+     × puts a caret right after the element at the same place in the text 0ms
+     × puts a caret after the element and a typed backtick at the same place in the text 0ms
+     × puts a caret on a second element at the same place in the text 0ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 0ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 120 failed) 143ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 16ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo 2ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo 0ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo 0ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo 1ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo 0ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 0ms
+     × "> q" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 6ms
+     × "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> > nested" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> **b**" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × ">  two spaces" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> - item" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> quoted" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://example.com/a_b🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> @here \\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\:x\\:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 0ms
+     × "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × in "‘" is kept when its line and another line are edited 0ms
+     × in "it‘s" is kept when its line and another line are edited 0ms
+     × in "‘a" is kept when its line and another line are edited 0ms
+     × in "a‘" is kept when its line and another line are edited 0ms
+     × in "`a‘b`" is kept when its line and another line are edited 1ms
+     × in "```\na‘b\n```" is kept when its line and another line are edited 0ms
+     × in "’" is kept when its line and another line are edited 0ms
+     × in "it’s" is kept when its line and another line are edited 0ms
+     × in "’a" is kept when its line and another line are edited 0ms
+     × in "a’" is kept when its line and another line are edited 0ms
+     × in "`a’b`" is kept when its line and another line are edited 0ms
+     × in "```\na’b\n```" is kept when its line and another line are edited 0ms
+     × in "“" is kept when its line and another line are edited 0ms
+     × in "it“s" is kept when its line and another line are edited 0ms
+     × in "“a" is kept when its line and another line are edited 0ms
+     × in "a“" is kept when its line and another line are edited 0ms
+     × in "`a“b`" is kept when its line and another line are edited 0ms
+     × in "```\na“b\n```" is kept when its line and another line are edited 0ms
+     × in "”" is kept when its line and another line are edited 0ms
+     × in "it”s" is kept when its line and another line are edited 0ms
+     × in "”a" is kept when its line and another line are edited 0ms
+     × in "a”" is kept when its line and another line are edited 0ms
+     × in "`a”b`" is kept when its line and another line are edited 0ms
+     × in "```\na”b\n```" is kept when its line and another line are edited 0ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 3 failed) 15ms
+     × keep an emoji element where it is and change no text when a character is typed on its line 6ms
+     × make no emoji element from a typed emoji, keeping its text 1ms
+     × still keep a fence and a quote line, which take no engine input 7ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 24 failed) 53ms
+     × after a character that completes no fence, emoji or quote 8ms
+     × after the third backtick of a fence 1ms
+     × after a backtick 1ms
+     × after a backslash 1ms
+     × after Backspace of a plain character 1ms
+     × after Delete of a plain character 0ms
+     × after Backspace that removes an emoji element 1ms
+     × after Delete that removes an emoji element 0ms
+     × after Backspace that joins two lines 1ms
+     × after Delete that joins two lines 0ms
+     × after making a multi-line quote 0ms
+     × after making a quote 0ms
+     × after unmaking a quote with Backspace at the start of its text 5ms
+     × after an emoji element made from the characters just typed 0ms
+     × after Delete of a backslash escaping an emoji at a line's start 0ms
+     × after Enter in the middle of a plain line 0ms
+     × after Enter at the end of a quote line 2ms
+     × after Shift+Enter at the end of a quote line 1ms
+     × after a paste 2ms
+     × after a paste at a quote line's start 1ms
+     × after cut 0ms
+     × after select-all then Delete 1ms
+     × after select-all then a paste 0ms
+     × after an emoji inserted as by the picker 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 9 failed) 50ms
+     × is one plain line for an empty message 7ms
+     × marks the lines inside a fence as code lines with the fence language 8ms
+     × hides a quote marker and stores it beside the line text 5ms
+     × quotes every line after a block quote opening, the opening marker stored on the first 1ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 2ms
+     × makes an emoji element from the line text, and none on a code line 1ms
+     × decides an emoji on its own line, so inline code broken across lines does not hide it 1ms
+     × keeps every curly quote as stored 0ms
+     × recognises no fence and no quote in a field without line structure 1ms
+
+ Test Files  7 failed (7)
+      Tests  245 failed | 8 passed (253)
+   Start at  19:25:24
+   Duration  6.99s (transform 589ms, setup 57ms, import 4.26s, tests 392ms, environment 2.67s)
+

@@ -1,0 +1,48 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line inside a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line inside a multi-line quote saves what the table says
+AssertionError: expected '>>> a\n> b\n> ' to be '>>> a\n> b\n' // Object.is equality
+
+- Expected
++ Received
+
+  >>> a
+  > b
+-
++ > 
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line inside a multi-line quote, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line inside a multi-line quote, followed by a line saves what the table says
+AssertionError: expected '>>> a\n> b\n> \nc' to be '>>> a\n> b\n\nc' // Object.is equality
+
+- Expected
++ Received
+
+  >>> a
+  > b
+-
++ > 
+  c
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+

@@ -1,0 +1,2355 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 102 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ { type: 'div', code: false, …(3) } ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -6,33 +6,6 @@
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+-   {
+-     "children": [
+-       "x",
+-     ],
+-     "code": true,
+-     "lang": "js",
+-     "startCodeBlock": true,
+-     "type": "div",
+-   },
+-   {
+-     "children": [
+-       "```",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "startCodeBlock": true,
+-     "type": "div",
+-   },
+-   {
+-     "children": [
+-       "y",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "startCodeBlock": false,
+-     "type": "div",
+-   },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > hides a quote marker and stores it beside the line text
+AssertionError: expected [ { type: 'blockQuote', …(5) } ] to deeply equal [ { type: 'blockQuote', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -7,15 +7,6 @@
+      "lang": "",
+      "quotePrefix": "> ",
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+-   {
+-     "children": [
+-       "b",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "startCodeBlock": false,
+-     "type": "div",
+-   },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:59:30
+     57|
+     58|   it('hides a quote marker and stores it beside the line text', () => {
+     59|     expect(loaded('> a\nb')).toEqual([
+       |                              ^
+     60|       {
+     61|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > quotes every line after a block quote opening, the opening marker stored on the first
+AssertionError: expected [ { type: 'blockQuote', …(5) } ] to deeply equal [ { type: 'blockQuote', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -7,16 +7,6 @@
+      "lang": "",
+      "quotePrefix": ">>> ",
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+-   {
+-     "children": [
+-       "b",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "quotePrefix": "",
+-     "startCodeBlock": false,
+-     "type": "blockQuote",
+-   },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:68:32
+     66|
+     67|   it('quotes every line after a block quote opening, the opening marke…
+     68|     expect(loaded('>>> a\nb')).toEqual([
+       |                                ^
+     69|       {
+     70|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+AssertionError: expected [ { type: 'blockQuote', …(5) } ] to deeply equal [ { type: 'blockQuote', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -7,25 +7,6 @@
+      "lang": "",
+      "quotePrefix": "> ",
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+-   {
+-     "children": [
+-       "> x",
+-     ],
+-     "code": true,
+-     "lang": "",
+-     "startCodeBlock": true,
+-     "type": "div",
+-   },
+-   {
+-     "children": [
+-       "```",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "quotePrefix": "> ",
+-     "startCodeBlock": true,
+-     "type": "blockQuote",
+-   },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:79:41
+     77|
+     78|   it('keeps a quote marker as text on a code line inside a fence opene…
+     79|     expect(loaded('> ```\n> x\n> ```')).toEqual([
+       |                                         ^
+     80|       {
+     81|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ { type: 'div', code: false, …(3) } ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -8,33 +8,6 @@
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+-   {
+-     "children": [
+-       "```",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "startCodeBlock": false,
+-     "type": "div",
+-   },
+-   {
+-     "children": [
+-       "🙂",
+-     ],
+-     "code": true,
+-     "lang": "",
+-     "startCodeBlock": true,
+-     "type": "div",
+-   },
+-   {
+-     "children": [
+-       "```",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "startCodeBlock": true,
+-     "type": "div",
+-   },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > decides an emoji on its own line, so inline code broken across lines does not hide it
+AssertionError: expected [ { type: 'div', code: false, …(3) } ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -6,17 +6,6 @@
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+-   {
+-     "children": [
+-       "",
+-       "[🙂]",
+-       "`",
+-     ],
+-     "code": false,
+-     "lang": "",
+-     "startCodeBlock": false,
+-     "type": "div",
+-   },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:106:31
+    104|
+    105|   it('decides an emoji on its own line, so inline code broken across l…
+    106|     expect(loaded('`a\n🙂`')).toEqual([
+       |                               ^
+    107|       plain('`a'),
+    108|       { ...plain(''), children: ['', '[🙂]', '`'] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\```"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`q"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q`"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\```py"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\```ts"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"# *``**word ❤️``* https://x.y/a*b*c🙂"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"# https://x.y/a*b*c "},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":" [text](https://example.com)"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"  - "},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":" https://x.y [text](https://example.com)"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:16:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > a\nba', …(1) ] to deeply equal [ '>>> > a\nba', [] ]
+
+- Expected
++ Received
+
+  [
+    ">>> > a
+  ba",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > a\n>>> ba', …(1) ] to deeply equal [ '>>> > a\n>>> ba', [] ]
+
+- Expected
++ Received
+
+  [
+    ">>> > a
+  >>> ba",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __\\[x\\[__
+    - **https://x.y/a(b)ca",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > <t:1700000000:d>
+  1. ||__https://x.y/a*b*c 🙂 https://x.y.__
+  ````[a](https://x.y/🙂)a",
+-   [],
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
+  __<t:1700000000:t>
+  ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")a",
+-   [],
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __**~~\\>x\\>~~ https://x.y🙂**__
+  __*🇬🇧 <id:customize>*__a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > [text](<https://example.com>)
+  👨‍👩‍👧
+  - [<:hooks:1558266761101447248>](https://example.com/a_b)a",
+-   [],
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ~~[a](https://x.y/🙂)~~
+  -# __||\\<x\\<||__ \\)x\\) snake_case
+  # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a",
+-   [],
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > x_y
+  1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
+    - \\[x\\[a",
+-   [],
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > https://x.y/a(b)c<t:1700000000:T>
+  -# `**[🙂](https://x.y) <t:1700000000:x>**
+    - ||🙂 https://example.com/a_b||a",
+-   [],
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~
+  - _~~❤ [🙂](https://x.y)~~_a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > _`<t:1700000000:F><id:browse>`_
+  -# ~~__`日本`~~a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __`a` a*b__
+  1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ``__\\(x\\(
+  ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > `||_tail _||
+  <id:home> <t:1700000000:S>a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ``_<t:1700000000:t>_ \\`x\\`日本
+  1. [a 🙂 b](https://x.y)a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __[dev](dev://branch/main)__ \\>x\\>
+  -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)a",
+-   [],
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > qa', [] ] to deeply equal [ '>>> > qa\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > qa
+- b",
++   ">>> > qa",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > a\nba', …(1) ] to deeply equal [ '>>> > a\nba\nb', [] ]
+
+- Expected
++ Received
+
+  [
+    ">>> > a
+- ba
+- b",
+-   [],
++ ba",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > > nesteda', [] ] to deeply equal [ '>>> > > nesteda\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > > nesteda
+- b",
++   ">>> > > nesteda",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > **b**a', [] ] to deeply equal [ '>>> > **b**a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > **b**a
+- b",
++   ">>> > **b**a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> >  two spacesa', [] ] to deeply equal [ '>>> >  two spacesa\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> >  two spacesa
+- b",
++   ">>> >  two spacesa",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>>  > leading spacea', [] ] to deeply equal [ '>>>  > leading spacea\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>>  > leading spacea
+- b",
++   ">>>  > leading spacea",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > # heada', [] ] to deeply equal [ '>>> > # heada\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > # heada
+- b",
++   ">>> > # heada",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > - itema', [] ] to deeply equal [ '>>> > - itema\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > - itema
+- b",
++   ">>> > - itema",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > a', [] ] to deeply equal [ '>>> > a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a
+- b",
++   ">>> > a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > a\n>>> ba', …(1) ] to deeply equal [ '>>> > a\n>>> ba\nb', [] ]
+
+- Expected
++ Received
+
+  [
+    ">>> > a
+- >>> ba
+- b",
+-   [],
++ >>> ba",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > quoteda', [] ] to deeply equal [ '>>> > quoteda\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > quoteda
+- b",
++   ">>> > quoteda",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __\\[x\\[__
+-   - **https://x.y/a(b)ca
+- b",
+-   [],
++   - **https://x.y/a(b)ca",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > <t:1700000000:d>
+  1. ||__https://x.y/a*b*c 🙂 https://x.y.__
+- ````[a](https://x.y/🙂)a
+- b",
+-   [],
++ ````[a](https://x.y/🙂)a",
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > `*_<t:1700000000:T> <id:customize>_*` aa
+- b",
++   ">>> > `*_<t:1700000000:T> <id:customize>_*` aa",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <game:1558266761101447248>:smile:a
+- b",
++   ">>> > <game:1558266761101447248>:smile:a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
+  __<t:1700000000:t>
+- ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")a
+- b",
+-   [],
++ ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")a",
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __**~~\\>x\\>~~ https://x.y🙂**__
+- __*🇬🇧 <id:customize>*__a
+- b",
+-   [],
++ __*🇬🇧 <id:customize>*__a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://example.com/a_b🙂a
+- b",
++   ">>> > https://example.com/a_b🙂a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [🙂](https://x.y) https://x.y 🙂a
+- b",
++   ">>> > [🙂](https://x.y) https://x.y 🙂a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > [text](<https://example.com>)
+  👨‍👩‍👧
+- - [<:hooks:1558266761101447248>](https://example.com/a_b)a
+- b",
+-   [],
++ - [<:hooks:1558266761101447248>](https://example.com/a_b)a",
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [a 🙂 b](https://x.y/a*b*c)\\_x\\_a
+- b",
++   ">>> > [a 🙂 b](https://x.y/a*b*c)\\_x\\_a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ~~[a](https://x.y/🙂)~~
+  -# __||\\<x\\<||__ \\)x\\) snake_case
+- # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a
+- b",
+-   [],
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a",
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > x_y
+  1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
+-   - \\[x\\[a
+- b",
+-   [],
++   - \\[x\\[a",
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > @here \_x\_a', [] ] to deeply equal [ '>>> > @here \_x\_a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > @here \\_x\\_a
+- b",
++   ">>> > @here \\_x\\_a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [<:hooks:1558266761101447248>](https://x.y)a
+- b",
++   ">>> > [<:hooks:1558266761101447248>](https://x.y)a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||a
+- b",
++   ">>> > ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > https://x.y/a(b)c<t:1700000000:T>
+  -# `**[🙂](https://x.y) <t:1700000000:x>**
+-   - ||🙂 https://example.com/a_b||a
+- b",
+-   [],
++   - ||🙂 https://example.com/a_b||a",
++   [
++     "3 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a*b*c 🙂<@&1558266761101447248>a
+- b",
++   ">>> > https://x.y/a*b*c 🙂<@&1558266761101447248>a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > <t:1700000000:R>1️⃣a', [] ] to deeply equal [ '>>> > <t:1700000000:R>1️⃣a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:R>1️⃣a
+- b",
++   ">>> > <t:1700000000:R>1️⃣a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```a
+- b",
++   ">>> > ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~
+- - _~~❤ [🙂](https://x.y)~~_a
+- b",
+-   [],
++ - _~~❤ [🙂](https://x.y)~~_a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > _`<t:1700000000:F><id:browse>`_
+- -# ~~__`日本`~~a
+- b",
+-   [],
++ -# ~~__`日本`~~a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _https://example.com/a_b 🙂a
+- b",
++   ">>> > _https://example.com/a_b 🙂a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>a
+- b",
++   ">>> > ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __`a` a*b__
+- 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a
+- b",
+-   [],
++ 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ``__\\(x\\(
+- ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)a
+- b",
+-   [],
++ ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > `||_tail _||
+- <id:home> <t:1700000000:S>a
+- b",
+-   [],
++ <id:home> <t:1700000000:S>a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > ``*1️⃣*``a', [] ] to deeply equal [ '>>> > ``*1️⃣*``a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``*1️⃣*``a
+- b",
++   ">>> > ``*1️⃣*``a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ``_<t:1700000000:t>_ \\`x\\`日本
+- 1. [a 🙂 b](https://x.y)a
+- b",
+-   [],
++ 1. [a 🙂 b](https://x.y)a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>>> > __\:x\:a', [] ] to deeply equal [ '>>> > __\:x\:a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __\\:x\\:a
+- b",
++   ">>> > __\\:x\\:a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __[dev](dev://branch/main)__ \\>x\\>
+- -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)a
+- b",
+-   [],
++ -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)a",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"‘"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "it‘s" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"it‘s"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘a" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"‘a"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "a‘" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a‘"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "`a‘b`" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`a‘b`"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [3] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"’"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "it’s" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"it’s"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’a" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"’a"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "a’" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a’"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[85/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "`a’b`" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`a’b`"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[86/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "“" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"“"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[87/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "it“s" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"it“s"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[88/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "“a" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"“a"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[89/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "a“" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a“"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[90/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "`a“b`" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`a“b`"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[91/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "”" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"”"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[92/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "it”s" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"it”s"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[93/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "”a" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"”a"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[94/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "a”" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a”"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[95/102]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "`a”b`" is kept when its line and another line are edited
+Error: Cannot find a descendant at path [1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`a”b`"}]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:497:17
+ ❯ last node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:13:32
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:83:38
+     81|     const last = text.split('\n').length - 1;
+     82|     const editor = editorHolding(`${text}\nb`, SURFACE);
+     83|     Transforms.select(editor, Editor.end(editor, [last + 1]));
+       |                                      ^
+     84|     editor.insertText('x');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[96/102]⎯
+

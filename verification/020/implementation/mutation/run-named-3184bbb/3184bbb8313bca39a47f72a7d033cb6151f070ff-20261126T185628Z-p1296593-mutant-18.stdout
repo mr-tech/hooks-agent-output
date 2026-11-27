@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-18
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (10 tests | 2 failed) 294ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 43ms
+     × of data carrying a Slate fragment from elsewhere inserts its plain text alone 10ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  19:04:07
+   Duration  2.22s (transform 331ms, setup 22ms, import 1.08s, tests 294ms, environment 689ms)
+

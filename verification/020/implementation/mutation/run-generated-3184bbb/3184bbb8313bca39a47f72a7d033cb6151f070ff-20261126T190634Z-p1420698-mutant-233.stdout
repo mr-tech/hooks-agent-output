@@ -1,0 +1,35 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-233
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 20 failed) 127ms
+     × at the end of a quote line saves what the table says 22ms
+     × in the middle of a quote line saves what the table says 3ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 2ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × at the end of a quote line saves what the table says 1ms
+     × in the middle of a quote line saves what the table says 1ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 2ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 3ms
+     × leaves an empty line when the carried marker is removed with Backspace 5ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 2ms
+     × is set on the line Enter makes from a quote line 2ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 1ms
+     × on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket 2ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 2ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 3ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 19ms
+     × still keep a fence and a quote line, which take no engine input 10ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 2 failed) 102ms
+     × after Enter at the end of a quote line 8ms
+     × after Shift+Enter at the end of a quote line 3ms
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  23 failed | 230 passed (253)
+   Start at  19:32:21
+   Duration  5.34s (transform 572ms, setup 48ms, import 1.11s, tests 5.24s, environment 2.65s)
+

@@ -1,0 +1,129 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitle, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds
+AssertionError: expected [ '👍🏽', …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "👍🏽",
++   ":thumbsup::skin-tone-3:",
++   "**:smile:**",
++   "`:smile:`",
++   ":smile: :smile:",
++   "a:smile:b",
++   "<:a:1><:b:2>",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit made at a point while the selection is elsewhere > a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+        0,
+      ],
+    },
+    "classNames": [],
+    "focus": {
+-     "offset": 1,
++     "offset": 3,
+      "path": [
+        8,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:331:30
+    329|     expect(error).toBe('');
+    330|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+    331|     expect(editor.selection).toEqual(selection);
+       |                              ^
+    332|   });
+    333| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > a paste of lines of a🙂 into an empty description > of 200 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ 'line 199: az🙂 but expected a🙂z' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 199: az🙂 but expected a🙂z",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > a paste of lines of a🙂 into an empty description > of 1000 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ 'line 999: az🙂 but expected a🙂z' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 999: az🙂 but expected a🙂z",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after an emoji element made from the characters just typed
+AssertionError: expected { collapsed: true, text: 'z:smile:' } to deeply equal { collapsed: true, text: ':smile:z' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": ":smile:z",
++   "text": "z:smile:",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+

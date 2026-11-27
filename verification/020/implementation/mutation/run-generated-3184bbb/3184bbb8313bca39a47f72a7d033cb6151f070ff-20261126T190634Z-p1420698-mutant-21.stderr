@@ -1,0 +1,129 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts > the content editor colours each character as the native box does > matches the frozen box on every input, an emoji element's source characters left out
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:60:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:58:19
+ ❯ siteLines src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:55:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:96:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts > the content editor colours each character as the native box does > marks the fence that closes and opens again on one line as syntax, by the Slate layer's fence parity
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:60:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:58:19
+ ❯ siteLines src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:55:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:118:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses a unit of 51 text nodes once
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:49:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses a unit of three lines once, and a unit after a code block once more
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:58:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses only the edited element's unit on the next pass, with its new text
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:68:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > keeps the styles of the last 512 units it parsed > parses none again when 512 units are drawn twice
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:88:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > keeps the styles of the last 512 units it parsed > keeps the second unit and parses the oldest again, when 513 units have been drawn
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:99:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

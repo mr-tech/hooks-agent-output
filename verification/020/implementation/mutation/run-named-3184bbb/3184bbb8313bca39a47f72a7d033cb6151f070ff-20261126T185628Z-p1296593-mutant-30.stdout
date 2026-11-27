@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-30
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 6 failed) 3177ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content 751ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription 567ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue 579ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedTitle 388ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedTitleWithUrl 327ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text 504ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 12 passed (18)
+   Start at  19:05:59
+   Duration  4.98s (transform 400ms, setup 12ms, import 570ms, tests 7.07s, environment 639ms)
+

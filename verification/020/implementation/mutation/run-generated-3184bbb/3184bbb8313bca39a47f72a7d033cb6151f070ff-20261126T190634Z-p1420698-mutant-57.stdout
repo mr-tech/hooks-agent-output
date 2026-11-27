@@ -1,0 +1,20 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-57
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 10 failed) 137ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 9ms
+     × at the end of a quote line that opens a fence saves what the table says 3ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 2ms
+     × at the end of a quote line that opens a fence saves what the table says 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 4ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 4ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 4ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 3ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 3ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 4ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  10 failed | 243 passed (253)
+   Start at  19:12:40
+   Duration  5.34s (transform 611ms, setup 59ms, import 1.19s, tests 5.14s, environment 2.66s)
+

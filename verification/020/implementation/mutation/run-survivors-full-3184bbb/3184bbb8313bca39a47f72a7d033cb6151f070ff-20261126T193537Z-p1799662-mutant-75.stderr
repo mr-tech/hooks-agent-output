@@ -1,0 +1,60 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy with a caret and no selection > on a plain line writes nothing to the clipboard and leaves the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with a caret and no selection > on a plain line writes nothing to the clipboard and leaves the text
+AssertionError: expected [ 1, 'ab' ] to deeply equal [ +0, 'ab' ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    "ab",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:116:64
+    114|     await act(async () => { mounted.element.dispatchEvent(event); });
+    115|     await act(async () => { await Promise.resolve(); });
+    116|     expect([setData.mock.calls.length, mounted.writes.at(-1)]).toEqual…
+       |                                                                ^
+    117|   });
+    118| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy with a caret and no selection > on a quote line writes nothing to the clipboard and leaves the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with a caret and no selection > on a quote line writes nothing to the clipboard and leaves the text
+AssertionError: expected [ 1, '> ab' ] to deeply equal [ +0, '> ab' ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    "> ab",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:116:64
+    114|     await act(async () => { mounted.element.dispatchEvent(event); });
+    115|     await act(async () => { await Promise.resolve(); });
+    116|     expect([setData.mock.calls.length, mounted.writes.at(-1)]).toEqual…
+       |                                                                ^
+    117|   });
+    118| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+

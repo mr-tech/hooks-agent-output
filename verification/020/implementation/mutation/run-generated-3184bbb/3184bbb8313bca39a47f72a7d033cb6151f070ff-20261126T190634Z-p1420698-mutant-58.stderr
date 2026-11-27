@@ -1,0 +1,2437 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 101 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](https://x.y)" is typed after it
+AssertionError: expected [ '[🙂', '](https://x.y)' ] to deeply equal [ '[🙂](https://x.y)' ]
+
+- Expected
++ Received
+
+  [
+-   "[🙂](https://x.y)",
++   "[🙂",
++   "](https://x.y)",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:117:30
+    115|     Transforms.insertText(editor, typed, { at: at([0, 2], 0) });
+    116|     await settle();
+    117|     expect(shown(editor, 0)).toEqual(children);
+       |                              ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+AssertionError: expected [ 'blockQuote', 'code', …(2) ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+-   "div",
++   "blockQuote",
+    "code",
+-   "div",
++   "blockQuote",
+    "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:45:92
+     43|   it('still keep a fence and a quote line, which take no engine input'…
+     44|     const editor = editorHolding('```\nx\n```\n> q', 'content');
+     45|     expect((editor.children as Element[]).map((line) => (line.code ? '…
+       |                                                                                            ^
+     46|     Transforms.select(editor, Editor.end(editor, [3]));
+     47|     editor.insertBreak();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of the first line of a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of the first line of a multi-line quote saves what the table says
+AssertionError: expected '>\n>> ab' to be '>>> a\nb' // Object.is equality
+
+- Expected
++ Received
+
+- >>> a
+- b
++ >
++ >> ab
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a quote line does what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a plain line does what the table says
+AssertionError: expected [ 'ab', [ 'blockQuote' ] ] to deeply equal [ 'ab', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+    "ab",
+    [
+-     "div",
++     "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:110:47
+    108|     Transforms.select(editor, Editor.start(editor, [line]));
+    109|     await pressBackspace(editor);
+    110|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on the opening line of a multi-line quote does what the table says
+AssertionError: expected [ '>>> a\nb', …(1) ] to deeply equal [ 'a\nb', [ 'div', 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "a
++   ">>> a
+  b",
+    [
+-     "div",
+-     "div",
++     "blockQuote",
++     "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:110:47
+    108|     Transforms.select(editor, Editor.start(editor, [line]));
+    109|     await pressBackspace(editor);
+    110|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a code line inside a fence opened on a plain line does what the table says
+AssertionError: expected [ '```x\n```', …(1) ] to deeply equal [ '```x\n```', [ 'div', 'div' ] ]
+
+- Expected
++ Received
+
+  [
+    "```x
+  ```",
+    [
+-     "div",
+-     "div",
++     "blockQuote",
++     "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:110:47
+    108|     Transforms.select(editor, Editor.start(editor, [line]));
+    109|     await pressBackspace(editor);
+    110|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    111|   });
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker is removed with Backspace
+AssertionError: expected [ '> a\n', …(1) ] to deeply equal [ '> a\n', [ 'blockQuote', 'div' ] ]
+
+- Expected
++ Received
+
+  [
+    "> a
+  ",
+    [
+      "blockQuote",
+-     "div",
++     "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:132:47
+    130|     const editor = await enterAt('> a', 0, 'end');
+    131|     await pressBackspace(editor);
+    132|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> a\n', ['bloc…
+       |                                               ^
+    133|   });
+    134|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete leaves one empty plain line, and the next character is plain
+AssertionError: expected [ '', [ 'blockQuote' ] ] to deeply equal [ '', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+    "",
+    [
+-     "div",
++     "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:239:47
+    237|     editor.deleteFragment();
+    238|     await settle();
+    239|     expect([textOf(editor), kindsOf(editor)]).toEqual(['', ['div']]);
+       |                                               ^
+    240|     await typeKeys(editor, 'z');
+    241|     expect(textOf(editor)).toBe('z');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/101]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+AssertionError: expected '>d' to be '>>> ad' // Object.is equality
+
+Expected: ">>> ad"
+Received: ">d"
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:280:28
+    278|     editor.deleteFragment();
+    279|     await settle();
+    280|     expect(textOf(editor)).toBe('>>> ad');
+       |                            ^
+    281|     editor.undo();
+    282|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > is one plain line for an empty message
+AssertionError: expected [ { type: 'blockQuote', …(5) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+@@ -3,9 +3,10 @@
+      "children": [
+        "",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:42:24
+     40| describe('a stored message loaded into the editor', () => {
+     41|   it('is one plain line for an empty message', () => {
+     42|     expect(loaded('')).toEqual([plain('')]);
+       |                        ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(3) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -3,12 +3,13 @@
+      "children": [
+        "```js",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "x",
+      ],
+@@ -21,18 +22,20 @@
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": true,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "y",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > hides a quote marker and stores it beside the line text
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(1) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -13,9 +13,10 @@
+      "children": [
+        "b",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:59:30
+     57|
+     58|   it('hides a quote marker and stores it beside the line text', () => {
+     59|     expect(loaded('> a\nb')).toEqual([
+       |                              ^
+     60|       {
+     61|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > quotes every line after a block quote opening, the opening marker stored on the first
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(1) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,13 @@
+  [
+    {
+      "children": [
+-       "a",
++       ">>> a",
+      ],
+      "code": false,
+      "lang": "",
+-     "quotePrefix": ">>> ",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+    {
+      "children": [
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:68:32
+     66|
+     67|   it('quotes every line after a block quote opening, the opening marke…
+     68|     expect(loaded('>>> a\nb')).toEqual([
+       |                                ^
+     69|       {
+     70|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(3) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -5,21 +5,23 @@
+        "[🙂]",
+        "",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "🙂",
+      ],
+@@ -32,9 +34,10 @@
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": true,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > decides an emoji on its own line, so inline code broken across lines does not hide it
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -3,20 +3,22 @@
+      "children": [
+        "`a",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "",
+        "[🙂]",
+        "`",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:106:31
+    104|
+    105|   it('decides an emoji on its own line, so inline code broken across l…
+    106|     expect(loaded('`a\n🙂`')).toEqual([
+       |                               ^
+    107|       plain('`a'),
+    108|       { ...plain(''), children: ['', '[🙂]', '`'] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps every curly quote as stored
+AssertionError: expected [ { type: 'blockQuote', …(5) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+@@ -3,9 +3,10 @@
+      "children": [
+        "it’s “quoted” ‘x’",
+      ],
+      "code": false,
+      "lang": "",
++     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "div",
++     "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:113:41
+    111|
+    112|   it('keeps every curly quote as stored', () => {
+    113|     expect(loaded('it’s “quoted” ‘x’')).toEqual([plain('it’s “quoted” …
+       |                                         ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after making a multi-line quote
+AssertionError: expected { collapsed: true, text: '>>>z a' } to deeply equal { collapsed: true, text: '>>> za' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": ">>> za",
++   "text": ">>>z a",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> q" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> q>>> a', [] ] to deeply equal [ '>>> > qa', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > qa",
++   "> q>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> a\nb>>> a', [] ] to deeply equal [ '>>> > a\nba', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a
+- ba",
++   "> a
++ b>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> > nested" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> > nested>>> a', [] ] to deeply equal [ '>>> > > nesteda', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > > nesteda",
++   "> > nested>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> **b**" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> **b**>>> a', [] ] to deeply equal [ '>>> > **b**a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > **b**a",
++   "> **b**>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > ">  two spaces" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>  two spaces>>> a', [] ] to deeply equal [ '>>> >  two spacesa', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> >  two spacesa",
++   ">  two spaces>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > " > leading space" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ ' > leading space>>> a', [] ] to deeply equal [ '>>>  > leading spacea', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>>  > leading spacea",
++   " > leading space>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> # head" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> # head>>> a', [] ] to deeply equal [ '>>> > # heada', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > # heada",
++   "> # head>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> - item" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> - item>>> a', [] ] to deeply equal [ '>>> > - itema', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > - itema",
++   "> - item>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> " into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> >>> a', [] ] to deeply equal [ '>>> > a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a",
++   "> >>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> a\n>>> b>>> a', [] ] to deeply equal [ '>>> > a\n>>> ba', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a
+- >>> ba",
++   "> a
++ >>> b>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> quoted" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> quoted>>> a', [] ] to deeply equal [ '>>> > quoteda', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > quoteda",
++   "> quoted>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __\\[x\\[__
+-   - **https://x.y/a(b)ca",
++   "> __\\[x\\[__
++   - **https://x.y/a(b)c>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:d>
++   "> <t:1700000000:d>
+  1. ||__https://x.y/a*b*c 🙂 https://x.y.__
+- ````[a](https://x.y/🙂)a",
++ ````[a](https://x.y/🙂)>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > `*_<t:1700000000:T> <id:customize>_*` aa",
++   "> `*_<t:1700000000:T> <id:customize>_*` a>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <game:1558266761101447248>:smile:a",
++   "> <game:1558266761101447248>:smile:>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
++   "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
+  __<t:1700000000:t>
+- ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")a",
++ ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __**~~\\>x\\>~~ https://x.y🙂**__
+- __*🇬🇧 <id:customize>*__a",
++   "> __**~~\\>x\\>~~ https://x.y🙂**__
++ __*🇬🇧 <id:customize>*__>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://example.com/a_b🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://example.com/a_b🙂a",
++   "> https://example.com/a_b🙂>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [🙂](https://x.y) https://x.y 🙂a",
++   "> [🙂](https://x.y) https://x.y 🙂>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [text](<https://example.com>)
++   "> [text](<https://example.com>)
+  👨‍👩‍👧
+- - [<:hooks:1558266761101447248>](https://example.com/a_b)a",
++ - [<:hooks:1558266761101447248>](https://example.com/a_b)>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [a 🙂 b](https://x.y/a*b*c)\\_x\\_a",
++   "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~[a](https://x.y/🙂)~~
++   "> ~~[a](https://x.y/🙂)~~
+  -# __||\\<x\\<||__ \\)x\\) snake_case
+- # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a",
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > x_y
++   "> x_y
+  1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
+-   - \\[x\\[a",
++   - \\[x\\[>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> @here \\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> @here \_x\_>>> a', [] ] to deeply equal [ '>>> > @here \_x\_a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > @here \\_x\\_a",
++   "> @here \\_x\\_>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [<:hooks:1558266761101447248>](https://x.y)a",
++   "> [<:hooks:1558266761101447248>](https://x.y)>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||a",
++   "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a(b)c<t:1700000000:T>
++   "> https://x.y/a(b)c<t:1700000000:T>
+  -# `**[🙂](https://x.y) <t:1700000000:x>**
+-   - ||🙂 https://example.com/a_b||a",
++   - ||🙂 https://example.com/a_b||>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a*b*c 🙂<@&1558266761101447248>a",
++   "> https://x.y/a*b*c 🙂<@&1558266761101447248>>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> <t:1700000000:R>1️⃣>>> a', [] ] to deeply equal [ '>>> > <t:1700000000:R>1️⃣a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:R>1️⃣a",
++   "> <t:1700000000:R>1️⃣>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```a",
++   "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~
+- - _~~❤ [🙂](https://x.y)~~_a",
++   "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~
++ - _~~❤ [🙂](https://x.y)~~_>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _`<t:1700000000:F><id:browse>`_
+- -# ~~__`日本`~~a",
++   "> _`<t:1700000000:F><id:browse>`_
++ -# ~~__`日本`~~>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _https://example.com/a_b 🙂a",
++   "> _https://example.com/a_b 🙂>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>a",
++   "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __`a` a*b__
+- 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a",
++   "> __`a` a*b__
++ 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``__\\(x\\(
+- ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)a",
++   "> ``__\\(x\\(
++ ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > `||_tail _||
+- <id:home> <t:1700000000:S>a",
++   "> `||_tail _||
++ <id:home> <t:1700000000:S>>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``*1️⃣*``" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> ``*1️⃣*``>>> a', [] ] to deeply equal [ '>>> > ``*1️⃣*``a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``*1️⃣*``a",
++   "> ``*1️⃣*``>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``_<t:1700000000:t>_ \\`x\\`日本
+- 1. [a 🙂 b](https://x.y)a",
++   "> ``_<t:1700000000:t>_ \\`x\\`日本
++ 1. [a 🙂 b](https://x.y)>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\:x\\:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> __\:x\:>>> a', [] ] to deeply equal [ '>>> > __\:x\:a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __\\:x\\:a",
++   "> __\\:x\\:>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __[dev](dev://branch/main)__ \\>x\\>
+- -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)a",
++   "> __[dev](dev://branch/main)__ \\>x\\>
++ -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)>>> a",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> q>>> a\nb', [] ] to deeply equal [ '>>> > qa\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > qa
++   "> q>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> a\nb>>> a\nb', [] ] to deeply equal [ '>>> > a\nba\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a
+- ba
++   "> a
++ b>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> > nested>>> a\nb', [] ] to deeply equal [ '>>> > > nesteda\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > > nesteda
++   "> > nested>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> **b**>>> a\nb', [] ] to deeply equal [ '>>> > **b**a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > **b**a
++   "> **b**>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '>  two spaces>>> a\nb', [] ] to deeply equal [ '>>> >  two spacesa\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> >  two spacesa
++   ">  two spaces>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ ' > leading space>>> a\nb', [] ] to deeply equal [ '>>>  > leading spacea\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>>  > leading spacea
++   " > leading space>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> # head>>> a\nb', [] ] to deeply equal [ '>>> > # heada\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > # heada
++   "> # head>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> - item>>> a\nb', [] ] to deeply equal [ '>>> > - itema\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > - itema
++   "> - item>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> >>> a\nb', [] ] to deeply equal [ '>>> > a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a
++   "> >>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> a\n>>> b>>> a\nb', [] ] to deeply equal [ '>>> > a\n>>> ba\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > a
+- >>> ba
++   "> a
++ >>> b>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> quoted>>> a\nb', [] ] to deeply equal [ '>>> > quoteda\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > quoteda
++   "> quoted>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __\\[x\\[__
+-   - **https://x.y/a(b)ca
++   "> __\\[x\\[__
++   - **https://x.y/a(b)c>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:d>
++   "> <t:1700000000:d>
+  1. ||__https://x.y/a*b*c 🙂 https://x.y.__
+- ````[a](https://x.y/🙂)a
++ ````[a](https://x.y/🙂)>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > `*_<t:1700000000:T> <id:customize>_*` aa
++   "> `*_<t:1700000000:T> <id:customize>_*` a>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <game:1558266761101447248>:smile:a
++   "> <game:1558266761101447248>:smile:>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
++   "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
+  __<t:1700000000:t>
+- ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")a
++ ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __**~~\\>x\\>~~ https://x.y🙂**__
+- __*🇬🇧 <id:customize>*__a
++   "> __**~~\\>x\\>~~ https://x.y🙂**__
++ __*🇬🇧 <id:customize>*__>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://example.com/a_b🙂a
++   "> https://example.com/a_b🙂>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [🙂](https://x.y) https://x.y 🙂a
++   "> [🙂](https://x.y) https://x.y 🙂>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [text](<https://example.com>)
++   "> [text](<https://example.com>)
+  👨‍👩‍👧
+- - [<:hooks:1558266761101447248>](https://example.com/a_b)a
++ - [<:hooks:1558266761101447248>](https://example.com/a_b)>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [a 🙂 b](https://x.y/a*b*c)\\_x\\_a
++   "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~[a](https://x.y/🙂)~~
++   "> ~~[a](https://x.y/🙂)~~
+  -# __||\\<x\\<||__ \\)x\\) snake_case
+- # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > x_y
++   "> x_y
+  1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
+-   - \\[x\\[a
++   - \\[x\\[>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> @here \_x\_>>> a\nb', [] ] to deeply equal [ '>>> > @here \_x\_a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > @here \\_x\\_a
++   "> @here \\_x\\_>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [<:hooks:1558266761101447248>](https://x.y)a
++   "> [<:hooks:1558266761101447248>](https://x.y)>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||a
++   "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a(b)c<t:1700000000:T>
++   "> https://x.y/a(b)c<t:1700000000:T>
+  -# `**[🙂](https://x.y) <t:1700000000:x>**
+-   - ||🙂 https://example.com/a_b||a
++   - ||🙂 https://example.com/a_b||>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[85/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a*b*c 🙂<@&1558266761101447248>a
++   "> https://x.y/a*b*c 🙂<@&1558266761101447248>>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[86/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> <t:1700000000:R>1️⃣>>> a\nb', [] ] to deeply equal [ '>>> > <t:1700000000:R>1️⃣a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:R>1️⃣a
++   "> <t:1700000000:R>1️⃣>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[87/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```a
++   "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[88/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~
+- - _~~❤ [🙂](https://x.y)~~_a
++   "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~
++ - _~~❤ [🙂](https://x.y)~~_>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[89/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _`<t:1700000000:F><id:browse>`_
+- -# ~~__`日本`~~a
++   "> _`<t:1700000000:F><id:browse>`_
++ -# ~~__`日本`~~>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[90/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _https://example.com/a_b 🙂a
++   "> _https://example.com/a_b 🙂>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[91/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>a
++   "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[92/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __`a` a*b__
+- 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a
++   "> __`a` a*b__
++ 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[93/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``__\\(x\\(
+- ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)a
++   "> ``__\\(x\\(
++ ### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[94/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > `||_tail _||
+- <id:home> <t:1700000000:S>a
++   "> `||_tail _||
++ <id:home> <t:1700000000:S>>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[95/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> ``*1️⃣*``>>> a\nb', [] ] to deeply equal [ '>>> > ``*1️⃣*``a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``*1️⃣*``a
++   "> ``*1️⃣*``>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[96/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > ``_<t:1700000000:t>_ \\`x\\`日本
+- 1. [a 🙂 b](https://x.y)a
++   "> ``_<t:1700000000:t>_ \\`x\\`日本
++ 1. [a 🙂 b](https://x.y)>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[97/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ '> __\:x\:>>> a\nb', [] ] to deeply equal [ '>>> > __\:x\:a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __\\:x\\:a
++   "> __\\:x\\:>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[98/101]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > __[dev](dev://branch/main)__ \\>x\\>
+- -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)a
++   "> __[dev](dev://branch/main)__ \\>x\\>
++ -# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)>>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[99/101]⎯
+

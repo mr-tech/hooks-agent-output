@@ -1,0 +1,19 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+AssertionError: expected 'ad' to be '>>> ad' // Object.is equality
+
+Expected: ">>> ad"
+Received: "ad"
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:280:28
+    278|     editor.deleteFragment();
+    279|     await settle();
+    280|     expect(textOf(editor)).toBe('>>> ad');
+       |                            ^
+    281|     editor.undo();
+    282|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

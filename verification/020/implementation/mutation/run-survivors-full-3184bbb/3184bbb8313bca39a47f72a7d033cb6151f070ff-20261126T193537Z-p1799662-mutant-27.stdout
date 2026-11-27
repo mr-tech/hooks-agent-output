@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-survivors-full-3184bbb/20261126T193537Z-p1799662/mutant-27
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 6 failed) 10145ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 89ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 393ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 348ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 25ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 209ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 323ms
+
+ Test Files  1 failed | 244 passed (245)
+      Tests  6 failed | 5284 passed (5290)
+   Start at  21:22:34
+   Duration  248.25s (transform 7.39s, setup 672ms, import 116.87s, tests 256.44s, environment 79.47s)
+

@@ -1,0 +1,15 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-11
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 97ms
+     × after Backspace that joins two lines 8ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 3 failed) 118ms
+     × on a line inside a multi-line quote does what the table says 7ms
+     × on a code line inside a fence opened on a plain line does what the table says 1ms
+     × on a plain line does what the table says 1ms
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 85 passed (89)
+   Start at  19:08:28
+   Duration  1.21s (transform 260ms, setup 12ms, import 490ms, tests 215ms, environment 634ms)
+

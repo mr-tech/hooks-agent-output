@@ -1,0 +1,211 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 34 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+Error: Cannot find a descendant at path [5] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"x"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[3,0],"offset":1},"focus":{"path":[3,0],"offset":1}}},{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[3,0],"offset":1},"focus":{"path":[3,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line saves what the table says
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"ab"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}}},{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of a quote line saves what the table says
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":"b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}},{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of a quote line, in front of text that starts with a quote marker saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of a quote line, in front of text that starts with a quote marker saves what the table says
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a  "}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":"> b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}},{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line followed by a line saves what the table says
+AssertionError: expected '> a\n> \n> b' to be '> a\n> \nb' // Object.is equality
+
+- Expected
++ Received
+
+  > a
+  > 
+- b
++ > b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+AssertionError: expected '> ```\n> x\n\n> ```' to be '> ```\n> x\n> \n> ```' // Object.is equality
+
+- Expected
++ Received
+
+  > ```
+  > x
+- > 
++
+  > ```
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:62
+     68|     ['at the end of a quoted code line that follows another one in a f…
+     69|   ] as const)('%s saves what the table says', async (_name, text, line…
+     70|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line that opens a fence saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line that opens a fence saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker inside a fence opened on a quote line
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}},{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a plain line types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a quote marker types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two quote markers types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two angle brackets with no space types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is resolved on the first line of the editor too
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}},{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a code line inside a fence opened on a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared when the marker of a carried code line is deleted by hand
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared by Backspace after the carried marker of a code line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes the marker only with the caret right after it, as the first text of a collapsed selection
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes one character, not the marker, with the caret at the end of a second text node of the line
+Error: Cannot find a descendant at path [3] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}],"quotePrefix":"> "},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"> x"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[1,0],"offset":3},"focus":{"path":[1,0],"offset":3}}},{"type":"split_node","path":[1,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":true,"lang":"","startCodeBlock":true}}],"selection":{"anchor":{"path":[2,0],"offset":0},"focus":{"path":[2,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[1,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":true,"lang":"","startCodeBlock":true}}],"selectionBefore":{"anchor":{"path":[1,0],"offset":3},"focus":{"path":[1,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/34]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line
+AssertionError: expected '> ```a\n> > \n> b' to be '> ```a\n> \nb' // Object.is equality
+
+- Expected
++ Received
+
+  > ```a
+- > 
+- b
++ > > 
++ > b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:154:28
+    152|     Transforms.select(editor, Editor.end(editor, [1]));
+    153|     await typeKeys(editor, '> ');
+    154|     expect(textOf(editor)).toBe('> ```a\n> \nb');
+       |                            ^
+    155|   });
+    156| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/34]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Enter at the end of a quote line
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Shift+Enter at the end of a quote line
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"ab"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/34]⎯
+

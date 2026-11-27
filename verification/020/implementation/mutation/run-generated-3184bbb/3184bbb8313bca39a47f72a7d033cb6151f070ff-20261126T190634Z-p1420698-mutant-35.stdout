@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-35
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 2 failed) 66ms
+     × puts a caret on a second element at the same place in the text 8ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 2 failed) 4072ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 2102ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1945ms
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  4 failed | 249 passed (253)
+     Errors  1 error
+   Start at  19:10:12
+   Duration  5.19s (transform 558ms, setup 53ms, import 1.11s, tests 5.03s, environment 2.52s)
+

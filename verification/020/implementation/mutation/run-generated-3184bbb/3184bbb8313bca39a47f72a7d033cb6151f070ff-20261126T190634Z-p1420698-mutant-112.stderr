@@ -1,0 +1,30 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it
+AssertionError: expected [ [ '', '[👍]', '🏽' ], '👍🏽' ] to deeply equal [ [ '', '[👍🏽]', '' ], '👍🏽' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "",
+-     "[👍🏽]",
+-     "",
++     "[👍]",
++     "🏽",
+    ],
+    "👍🏽",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:95:66
+     93|     Transforms.insertText(editor, '🏽', { at: at([0, 2], 0) });
+     94|     await settle();
+     95|     expect([shown(editor, 0), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+     96|   });
+     97|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

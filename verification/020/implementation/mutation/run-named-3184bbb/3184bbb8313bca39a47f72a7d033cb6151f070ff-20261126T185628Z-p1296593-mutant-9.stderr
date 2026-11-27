@@ -1,0 +1,44 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after Delete at the end of a quote line
+AssertionError: expected '> a\nb\n> c' to be '> a\n> b\n> c' // Object.is equality
+
+- Expected
++ Received
+
+  > a
+- > b
++ b
+  > c
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:272:28
+    270|     editor.undo();
+    271|     await settle();
+    272|     expect(textOf(editor)).toBe('> a\n> b\n> c');
+       |                            ^
+    273|   });
+    274|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+AssertionError: expected '>>> ab\ncd' to be '>>> ab\n> cd' // Object.is equality
+
+- Expected
++ Received
+
+  >>> ab
+- > cd
++ cd
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:283:28
+    281|     editor.undo();
+    282|     await settle();
+    283|     expect(textOf(editor)).toBe('>>> ab\n> cd');
+       |                            ^
+    284|   });
+    285| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-6
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts (16 tests | 1 failed) 48ms
+     × builds the element of a span with the span's own image, alt and title and no line fields set 7ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 34 passed (35)
+   Start at  19:08:09
+   Duration  4.88s (transform 310ms, setup 12ms, import 502ms, tests 3.95s, environment 614ms)
+

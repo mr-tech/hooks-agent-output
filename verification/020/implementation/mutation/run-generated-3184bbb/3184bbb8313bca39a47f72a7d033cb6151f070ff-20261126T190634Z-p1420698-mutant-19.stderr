@@ -1,0 +1,148 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a quote line in the quote container, with its divider
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a plain line with no code or quote class
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a quote line in the quote container, with its divider
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a plain line with no code or quote class
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a quote line in the quote container, with its divider
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a plain line with no code or quote class
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a quote line in the quote container, with its divider
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a plain line with no code or quote class
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a quote line in the quote container, with its divider
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a quote line in the quote container, with its divider
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a quote line in the quote container, with its divider
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a quote line in the quote container, with its divider
+AssertionError: expected [ 'codeBlock', false, false ] to deeply equal [ 'blockQuoteContainer', true, true ]
+
+- Expected
++ Received
+
+  [
+-   "blockQuoteContainer",
+-   true,
+-   true,
++   "codeBlock",
++   false,
++   false,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx:27:8
+     25|     const quote = lineElements(element)[0];
+     26|     expect([quote.className, quote.querySelector('.blockQuoteDivider')…
+     27|       .toEqual(['blockQuoteContainer', true, true]);
+       |        ^
+     28|   });
+     29|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a plain line with no code or quote class
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a plain line with no code or quote class
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a plain line with no code or quote class
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a plain line with no code or quote class
+AssertionError: expected 'codeBlock' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ codeBlock
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx:38:48
+     36|   it('renders a plain line with no code or quote class', () => {
+     37|     const { element } = mountEditor('a', false, surface);
+     38|     expect(lineElements(element)[0].className).toBe('');
+       |                                                ^
+     39|   });
+     40| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+

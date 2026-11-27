@@ -1,0 +1,248 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+AssertionError: expected [ '```block```', …(15) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```block```",
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```js let a```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "a ```b``` c",
++   "```unclosed
++ x",
++   "````x````",
++   "```
++ ```",
++   "```js
++ ```",
++   "> ```
++ > x
++ > ```",
++   "```a
++ b```c```",
++   "```**b**```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitle, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds
+AssertionError: expected [ '```block```', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```block```",
++   "```js let a```",
++   "a ```b``` c",
++   "````x````",
++   "```**b**```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  [
+    {
+      "children": [
+        "```js",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+@@ -19,11 +19,11 @@
+    },
+    {
+      "children": [
+        "```",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+    {
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(2) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  [
+    {
+      "children": [
+        "```",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "quotePrefix": "> ",
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+@@ -20,11 +20,11 @@
+    },
+    {
+      "children": [
+        "```",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "quotePrefix": "> ",
+      "startCodeBlock": true,
+      "type": "blockQuote",
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:79:41
+     77|
+     78|   it('keeps a quote marker as text on a code line inside a fence opene…
+     79|     expect(loaded('> ```\n> x\n> ```')).toEqual([
+       |                                         ^
+     80|       {
+     81|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -12,11 +12,11 @@
+    },
+    {
+      "children": [
+        "```",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+@@ -30,11 +30,11 @@
+    },
+    {
+      "children": [
+        "```",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > recognises no fence and no quote in a field without line structure
+AssertionError: expected [ { type: 'div', code: true, …(3) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "children": [
+        "```",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:118:33
+    116|   it('recognises no fence and no quote in a field without line structu…
+    117|     expect(loaded('> a', true)).toEqual([plain('> a')]);
+    118|     expect(loaded('```', true)).toEqual([plain('```')]);
+       |                                 ^
+    119|   });
+    120| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+

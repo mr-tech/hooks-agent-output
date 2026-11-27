@@ -1,0 +1,1003 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a full-markdown editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a single-line editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a full-markdown editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a single-line editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 49 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > loaded is kept when another character of its line is typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > loaded is kept when another character of its line is typed
+AssertionError: expected 'it\'sx' to be 'it‘sx' // Object.is equality
+
+Expected: "it‘sx"
+Received: "it'sx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:50:37
+     48|       const mounted = mountEditor(`it${quote}s`, partial, surface);
+     49|       await typeAtEndOf(mounted, 0, 'x');
+     50|       expect(mounted.writes.at(-1)).toBe(`it${quote}sx`);
+       |                                     ^
+     51|     });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > loaded alone writes only the stored text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > loaded alone writes only the stored text
+AssertionError: expected Set{ 'a\'b' } to deeply equal Set{ 'a‘b' }
+
+- Expected
++ Received
+
+  Set {
+-   "a‘b",
++   "a'b",
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:55:39
+     53|     it('loaded alone writes only the stored text', () => {
+     54|       const mounted = mountEditor(`a${quote}b`, partial, surface);
+     55|       expect(new Set(mounted.writes)).toEqual(new Set([`a${quote}b`]));
+       |                                       ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a character is typed on another line
+AssertionError: expected 'it\'s\nbx' to be 'it‘s\nbx' // Object.is equality
+
+- Expected
++ Received
+
+- it‘s
++ it's
+  bx
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:62:35
+     60|     const mounted = mountEditor(`it${quote}s\nb`, false, 'content');
+     61|     await typeAtEndOf(mounted, 1, 'x');
+     62|     expect(mounted.writes.at(-1)).toBe(`it${quote}s\nbx`);
+       |                                   ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n\'' to be '```\n‘' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- ‘
++ '
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:68:35
+     66|     const mounted = mountEditor(`\n${quote}`, false, 'content');
+     67|     await typeAtEndOf(mounted, 0, '```');
+     68|     expect(mounted.writes.at(-1)).toBe(`\`\`\`\n${quote}`);
+       |                                   ^
+     69|     await act(async () => { mounted.editor.deleteBackward('character')…
+     70|     await act(async () => { await Promise.resolve(); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > loaded is kept when another character of its line is typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > loaded is kept when another character of its line is typed
+AssertionError: expected 'it\'sx' to be 'it’sx' // Object.is equality
+
+Expected: "it’sx"
+Received: "it'sx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:50:37
+     48|       const mounted = mountEditor(`it${quote}s`, partial, surface);
+     49|       await typeAtEndOf(mounted, 0, 'x');
+     50|       expect(mounted.writes.at(-1)).toBe(`it${quote}sx`);
+       |                                     ^
+     51|     });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > loaded alone writes only the stored text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > loaded alone writes only the stored text
+AssertionError: expected Set{ 'a\'b' } to deeply equal Set{ 'a’b' }
+
+- Expected
++ Received
+
+  Set {
+-   "a’b",
++   "a'b",
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:55:39
+     53|     it('loaded alone writes only the stored text', () => {
+     54|       const mounted = mountEditor(`a${quote}b`, partial, surface);
+     55|       expect(new Set(mounted.writes)).toEqual(new Set([`a${quote}b`]));
+       |                                       ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a character is typed on another line
+AssertionError: expected 'it\'s\nbx' to be 'it’s\nbx' // Object.is equality
+
+- Expected
++ Received
+
+- it’s
++ it's
+  bx
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:62:35
+     60|     const mounted = mountEditor(`it${quote}s\nb`, false, 'content');
+     61|     await typeAtEndOf(mounted, 1, 'x');
+     62|     expect(mounted.writes.at(-1)).toBe(`it${quote}s\nbx`);
+       |                                   ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n\'' to be '```\n’' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- ’
++ '
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:68:35
+     66|     const mounted = mountEditor(`\n${quote}`, false, 'content');
+     67|     await typeAtEndOf(mounted, 0, '```');
+     68|     expect(mounted.writes.at(-1)).toBe(`\`\`\`\n${quote}`);
+       |                                   ^
+     69|     await act(async () => { mounted.editor.deleteBackward('character')…
+     70|     await act(async () => { await Promise.resolve(); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a full-markdown editor > loaded is kept when another character of its line is typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a single-line editor > loaded is kept when another character of its line is typed
+AssertionError: expected 'it"sx' to be 'it“sx' // Object.is equality
+
+Expected: "it“sx"
+Received: "it"sx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:50:37
+     48|       const mounted = mountEditor(`it${quote}s`, partial, surface);
+     49|       await typeAtEndOf(mounted, 0, 'x');
+     50|       expect(mounted.writes.at(-1)).toBe(`it${quote}sx`);
+       |                                     ^
+     51|     });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a full-markdown editor > loaded alone writes only the stored text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a single-line editor > loaded alone writes only the stored text
+AssertionError: expected Set{ 'a"b' } to deeply equal Set{ 'a“b' }
+
+- Expected
++ Received
+
+  Set {
+-   "a“b",
++   "a\"b",
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:55:39
+     53|     it('loaded alone writes only the stored text', () => {
+     54|       const mounted = mountEditor(`a${quote}b`, partial, surface);
+     55|       expect(new Set(mounted.writes)).toEqual(new Set([`a${quote}b`]));
+       |                                       ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > loaded is kept when a character is typed on another line
+AssertionError: expected 'it"s\nbx' to be 'it“s\nbx' // Object.is equality
+
+- Expected
++ Received
+
+- it“s
++ it"s
+  bx
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:62:35
+     60|     const mounted = mountEditor(`it${quote}s\nb`, false, 'content');
+     61|     await typeAtEndOf(mounted, 1, 'x');
+     62|     expect(mounted.writes.at(-1)).toBe(`it${quote}s\nbx`);
+       |                                   ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n"' to be '```\n“' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- “
++ "
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:68:35
+     66|     const mounted = mountEditor(`\n${quote}`, false, 'content');
+     67|     await typeAtEndOf(mounted, 0, '```');
+     68|     expect(mounted.writes.at(-1)).toBe(`\`\`\`\n${quote}`);
+       |                                   ^
+     69|     await act(async () => { mounted.editor.deleteBackward('character')…
+     70|     await act(async () => { await Promise.resolve(); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a full-markdown editor > loaded is kept when another character of its line is typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a single-line editor > loaded is kept when another character of its line is typed
+AssertionError: expected 'it"sx' to be 'it”sx' // Object.is equality
+
+Expected: "it”sx"
+Received: "it"sx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:50:37
+     48|       const mounted = mountEditor(`it${quote}s`, partial, surface);
+     49|       await typeAtEndOf(mounted, 0, 'x');
+     50|       expect(mounted.writes.at(-1)).toBe(`it${quote}sx`);
+       |                                     ^
+     51|     });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a full-markdown editor > loaded alone writes only the stored text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a single-line editor > loaded alone writes only the stored text
+AssertionError: expected Set{ 'a"b' } to deeply equal Set{ 'a”b' }
+
+- Expected
++ Received
+
+  Set {
+-   "a”b",
++   "a\"b",
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:55:39
+     53|     it('loaded alone writes only the stored text', () => {
+     54|       const mounted = mountEditor(`a${quote}b`, partial, surface);
+     55|       expect(new Set(mounted.writes)).toEqual(new Set([`a${quote}b`]));
+       |                                       ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > loaded is kept when a character is typed on another line
+AssertionError: expected 'it"s\nbx' to be 'it”s\nbx' // Object.is equality
+
+- Expected
++ Received
+
+- it”s
++ it"s
+  bx
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:62:35
+     60|     const mounted = mountEditor(`it${quote}s\nb`, false, 'content');
+     61|     await typeAtEndOf(mounted, 1, 'x');
+     62|     expect(mounted.writes.at(-1)).toBe(`it${quote}s\nbx`);
+       |                                   ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/49]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n"' to be '```\n”' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- ”
++ "
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:68:35
+     66|     const mounted = mountEditor(`\n${quote}`, false, 'content');
+     67|     await typeAtEndOf(mounted, 0, '```');
+     68|     expect(mounted.writes.at(-1)).toBe(`\`\`\`\n${quote}`);
+       |                                   ^
+     69|     await act(async () => { mounted.editor.deleteBackward('character')…
+     70|     await act(async () => { await Promise.resolve(); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps every curly quote as stored
+AssertionError: expected [ { type: 'div', code: false, …(3) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    {
+      "children": [
+-       "it’s “quoted” ‘x’",
++       "it's \"quoted\" 'x'",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:113:41
+    111|
+    112|   it('keeps every curly quote as stored', () => {
+    113|     expect(loaded('it’s “quoted” ‘x’')).toEqual([plain('it’s “quoted” …
+       |                                         ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘" is kept when its line and another line are edited
+AssertionError: expected [ '\'y\nbx', [] ] to deeply equal [ '‘y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "‘y
++   "'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "it‘s" is kept when its line and another line are edited
+AssertionError: expected [ 'it\'sy\nbx', [] ] to deeply equal [ 'it‘sy\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "it‘sy
++   "it'sy
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘a" is kept when its line and another line are edited
+AssertionError: expected [ '\'ay\nbx', [] ] to deeply equal [ '‘ay\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "‘ay
++   "'ay
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "a‘" is kept when its line and another line are edited
+AssertionError: expected [ 'a\'y\nbx', [] ] to deeply equal [ 'a‘y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a‘y
++   "a'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "`a‘b`" is kept when its line and another line are edited
+AssertionError: expected [ '`a\'b`y\nbx', [] ] to deeply equal [ '`a‘b`y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "`a‘b`y
++   "`a'b`y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na\'b\n```y\nbx', [] ] to deeply equal [ '```\na‘b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a‘b
++ a'b
+  ```y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’" is kept when its line and another line are edited
+AssertionError: expected [ '\'y\nbx', [] ] to deeply equal [ '’y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "’y
++   "'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "it’s" is kept when its line and another line are edited
+AssertionError: expected [ 'it\'sy\nbx', [] ] to deeply equal [ 'it’sy\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "it’sy
++   "it'sy
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’a" is kept when its line and another line are edited
+AssertionError: expected [ '\'ay\nbx', [] ] to deeply equal [ '’ay\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "’ay
++   "'ay
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "a’" is kept when its line and another line are edited
+AssertionError: expected [ 'a\'y\nbx', [] ] to deeply equal [ 'a’y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a’y
++   "a'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "`a’b`" is kept when its line and another line are edited
+AssertionError: expected [ '`a\'b`y\nbx', [] ] to deeply equal [ '`a’b`y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "`a’b`y
++   "`a'b`y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na\'b\n```y\nbx', [] ] to deeply equal [ '```\na’b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a’b
++ a'b
+  ```y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "“" is kept when its line and another line are edited
+AssertionError: expected [ '"y\nbx', [] ] to deeply equal [ '“y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "“y
++   "\"y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "it“s" is kept when its line and another line are edited
+AssertionError: expected [ 'it"sy\nbx', [] ] to deeply equal [ 'it“sy\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "it“sy
++   "it\"sy
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "“a" is kept when its line and another line are edited
+AssertionError: expected [ '"ay\nbx', [] ] to deeply equal [ '“ay\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "“ay
++   "\"ay
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "a“" is kept when its line and another line are edited
+AssertionError: expected [ 'a"y\nbx', [] ] to deeply equal [ 'a“y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a“y
++   "a\"y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "`a“b`" is kept when its line and another line are edited
+AssertionError: expected [ '`a"b`y\nbx', [] ] to deeply equal [ '`a“b`y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "`a“b`y
++   "`a\"b`y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na"b\n```y\nbx', [] ] to deeply equal [ '```\na“b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a“b
++ a\"b
+  ```y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "”" is kept when its line and another line are edited
+AssertionError: expected [ '"y\nbx', [] ] to deeply equal [ '”y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "”y
++   "\"y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "it”s" is kept when its line and another line are edited
+AssertionError: expected [ 'it"sy\nbx', [] ] to deeply equal [ 'it”sy\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "it”sy
++   "it\"sy
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "”a" is kept when its line and another line are edited
+AssertionError: expected [ '"ay\nbx', [] ] to deeply equal [ '”ay\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "”ay
++   "\"ay
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "a”" is kept when its line and another line are edited
+AssertionError: expected [ 'a"y\nbx', [] ] to deeply equal [ 'a”y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a”y
++   "a\"y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "`a”b`" is kept when its line and another line are edited
+AssertionError: expected [ '`a"b`y\nbx', [] ] to deeply equal [ '`a”b`y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "`a”b`y
++   "`a\"b`y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/49]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na"b\n```y\nbx', [] ] to deeply equal [ '```\na”b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a”b
++ a\"b
+  ```y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:89:56
+     87|     editor.insertText('y');
+     88|     await settle();
+     89|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     90|   });
+     91| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/49]⎯
+

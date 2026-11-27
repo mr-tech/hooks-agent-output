@@ -1,0 +1,23 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-38
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 4 failed) 132ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 8ms
+     × is cleared when the marker of a carried code line is deleted by hand 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 4ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 4ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 2 failed) 79ms
+     × puts an emoji element of the second line of a code block back to text 8ms
+     × puts each emoji element of a fenced code line back to text 3ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 23ms
+     × still keep a fence and a quote line, which take no engine input 10ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 3 failed) 59ms
+     × marks the lines inside a fence as code lines with the fence language 11ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 4ms
+     × makes an emoji element from the line text, and none on a code line 3ms
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  10 failed | 243 passed (253)
+   Start at  19:10:32
+   Duration  5.25s (transform 584ms, setup 53ms, import 1.18s, tests 5.13s, environment 2.54s)
+

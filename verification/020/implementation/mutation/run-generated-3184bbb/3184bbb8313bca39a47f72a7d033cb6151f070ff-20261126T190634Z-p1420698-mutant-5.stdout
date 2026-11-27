@@ -1,0 +1,27 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-5
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts (16 tests | 7 failed) 56ms
+     × lists a unicode emoji with its source span and image 15ms
+     × lists an emoji typed as a name, with the characters around it with its source span and image 2ms
+     × lists a skin-tone sequence with its source span and image 1ms
+     × lists a still custom emoji with its source span and image 1ms
+     × lists an animated custom emoji with its source span and image 1ms
+     × lists the emoji outside a code span and none inside it 1ms
+     × builds the element of a span with the span's own image, alt and title and no line fields set 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 2 failed) 53ms
+     × makes an emoji element from the line text, and none on a code line 9ms
+     × decides an emoji on its own line, so inline code broken across lines does not hide it 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 6 failed) 73ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 11ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a link address 18ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a bare address 7ms
+     × are the engine's emoji after each emoji token of the probe is typed after a backslash 7ms
+     × are the engine's emoji after each emoji token of the probe is typed between two characters of plain text 8ms
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  15 failed | 20 passed (35)
+   Start at  19:08:07
+   Duration  1.15s (transform 318ms, setup 12ms, import 510ms, tests 224ms, environment 633ms)
+

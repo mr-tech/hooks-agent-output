@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-20
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx (16 tests | 4 failed) 205ms
+     × renders a code line with the code block class and spellcheck off 64ms
+     × renders a code line with the code block class and spellcheck off 14ms
+     × renders a code line with the code block class and spellcheck off 10ms
+     × renders a code line with the code block class and spellcheck off 17ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 15 passed (19)
+   Start at  19:08:53
+   Duration  2.11s (transform 389ms, setup 46ms, import 1.15s, tests 235ms, environment 1.32s)
+

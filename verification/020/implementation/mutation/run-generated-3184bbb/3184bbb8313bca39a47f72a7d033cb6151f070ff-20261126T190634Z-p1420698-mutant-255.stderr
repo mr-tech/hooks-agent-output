@@ -1,0 +1,44 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete leaves one empty plain line, and the next character is plain
+AssertionError: expected [ '> ', [ 'blockQuote' ] ] to deeply equal [ '', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "",
++   "> ",
+    [
+-     "div",
++     "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:239:47
+    237|     editor.deleteFragment();
+    238|     await settle();
+    239|     expect([textOf(editor), kindsOf(editor)]).toEqual(['', ['div']]);
+       |                                               ^
+    240|     await typeKeys(editor, 'z');
+    241|     expect(textOf(editor)).toBe('z');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete, then a paste of a quote line, saves the pasted line once
+AssertionError: expected '> > pq' to be '> pq' // Object.is equality
+
+Expected: "> pq"
+Received: "> > pq"
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:251:28
+    249|     pasteAtSelection(editor, '> pq');
+    250|     await settle();
+    251|     expect(textOf(editor)).toBe('> pq');
+       |                            ^
+    252|   });
+    253|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

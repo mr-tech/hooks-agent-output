@@ -1,0 +1,57 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > keep an emoji element where it is and change no text when a character is typed on its line
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ sameSpans src/components/SlateEditor/utils/withPasses.ts:192:25
+    190|
+    191| const sameSpans = (held: readonly Bounds[], spans: readonly EmojiSpan[…
+    192|   held.length === spans.length && held.every((span, i) => sameBounds(s…
+       |                         ^
+    193| );
+    194|
+ ❯ src/components/SlateEditor/utils/withPasses.ts:253:28
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:249:19
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:24:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > make no emoji element from a typed emoji, keeping its text
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ sameSpans src/components/SlateEditor/utils/withPasses.ts:192:25
+    190|
+    191| const sameSpans = (held: readonly Bounds[], spans: readonly EmojiSpan[…
+    192|   held.length === spans.length && held.every((span, i) => sameBounds(s…
+       |                         ^
+    193| );
+    194|
+ ❯ src/components/SlateEditor/utils/withPasses.ts:253:28
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:249:19
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:33:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ sameSpans src/components/SlateEditor/utils/withPasses.ts:192:25
+    190|
+    191| const sameSpans = (held: readonly Bounds[], spans: readonly EmojiSpan[…
+    192|   held.length === spans.length && held.every((span, i) => sameBounds(s…
+       |                         ^
+    193| );
+    194|
+ ❯ src/components/SlateEditor/utils/withPasses.ts:253:28
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:249:19
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:44:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

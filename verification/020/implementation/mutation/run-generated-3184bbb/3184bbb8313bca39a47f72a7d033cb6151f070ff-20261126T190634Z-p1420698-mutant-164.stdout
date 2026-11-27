@@ -1,0 +1,13 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-164
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 3 failed) 15ms
+     × keep an emoji element where it is and change no text when a character is typed on its line 6ms
+     × make no emoji element from a typed emoji, keeping its text 1ms
+     × still keep a fence and a quote line, which take no engine input 6ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 250 passed (253)
+   Start at  19:24:41
+   Duration  5.40s (transform 531ms, setup 49ms, import 1.12s, tests 5.43s, environment 2.58s)
+

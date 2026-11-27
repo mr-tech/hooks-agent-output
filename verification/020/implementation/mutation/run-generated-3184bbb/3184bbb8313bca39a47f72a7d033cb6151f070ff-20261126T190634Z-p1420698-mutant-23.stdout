@@ -1,0 +1,15 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-23
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts (2 tests | 1 failed) 126ms
+     × matches the frozen box on every input, an emoji element's source characters left out 102ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts (5 tests | 3 failed) 111ms
+     × parses a unit of three lines once, and a unit after a code block once more 7ms
+     × parses only the edited element's unit on the next pass, with its new text 3ms
+       × keeps the second unit and parses the oldest again, when 513 units have been drawn 26ms
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 10 passed (14)
+   Start at  19:09:03
+   Duration  2.27s (transform 252ms, setup 11ms, import 644ms, tests 1.57s, environment 641ms)
+

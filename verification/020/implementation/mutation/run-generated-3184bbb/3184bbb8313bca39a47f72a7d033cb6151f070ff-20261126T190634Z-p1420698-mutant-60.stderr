@@ -1,0 +1,1219 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 250 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'x🙂 abcdefghijklmnopq' ] to deeply equal [ 'x', '[🙂]', ' abcdefghijklmnopq' ]
+
+- Expected
++ Received
+
+  [
+-   "x",
+-   "[🙂]",
+-   " abcdefghijklmnopq",
++   "x🙂 abcdefghijklmnopq",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements
+AssertionError: expected [ '\*🙂abc' ] to deeply equal [ '\*', '[🙂]', 'abc' ]
+
+- Expected
++ Received
+
+  [
+-   "\\*",
+-   "[🙂]",
+-   "abc",
++   "\\*🙂abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements
+AssertionError: expected [ '\🙂🙂 abc' ] to deeply equal [ '\🙂', '[🙂]', ' abc' ]
+
+- Expected
++ Received
+
+  [
+-   "\\🙂",
+-   "[🙂]",
+-   " abc",
++   "\\🙂🙂 abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a :ok🙂 🙂 b' ] to deeply equal [ 'a :ok', '[🙂]', ' ', '[🙂]', ' b' ]
+
+- Expected
++ Received
+
+  [
+-   "a :ok",
+-   "[🙂]",
+-   " ",
+-   "[🙂]",
+-   " b",
++   "a :ok🙂 🙂 b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a:smile:b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a:smile:b' ] to deeply equal [ 'a', '[:smile:]', 'b' ]
+
+- Expected
++ Received
+
+  [
+-   "a",
+-   "[:smile:]",
+-   "b",
++   "a:smile:b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements
+AssertionError: expected [ '<:n:123>x' ] to deeply equal [ '', '[<:n:123>]', 'x' ]
+
+- Expected
++ Received
+
+  [
+-   "",
+-   "[<:n:123>]",
+-   "x",
++   "<:n:123>x",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:66:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:70:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji into an element when it arrives as a text node in a line that was already settled
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:66:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:84:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:66:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:92:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > keeps an emoji element on the first line when a backtick pairing across the line break is typed on the second, deciding each line on its own text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > keeps an emoji element on the second line when a backtick pairing across the line break is typed on the third, deciding each line on its own text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:66:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:102:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](https://x.y)" is typed after it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](" is typed after it
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:66:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:114:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element back to text once a web address is typed in front of it
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:66:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:121:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:128:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:137:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret in front of the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right in front of the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:160:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ editorHolding src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:24:41
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:90:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ editorHolding src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:24:41
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:112:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed inside a code span
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed inside a link address
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed inside a bare address
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed after a backslash
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each emoji token of the probe is typed between two characters of plain text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ editorHolding src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:24:41
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:142:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > keep an emoji element where it is and change no text when a character is typed on its line
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:24:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > make no emoji element from a typed emoji, keeping its text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:33:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:44:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of a quote line, in front of text that starts with a quote marker saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of the first line of a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a line inside a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line inside a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line inside a multi-line quote, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a plain line followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line that opens a fence saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of a quote line, in front of text that starts with a quote marker saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of the first line of a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a line inside a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line inside a multi-line quote saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line inside a multi-line quote, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a plain line followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line that opens a fence saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a code line inside a fence opened on a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared when the marker of a carried code line is deleted by hand
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared by Backspace after the carried marker of a code line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is resolved on the first line of the editor too
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes the marker only with the caret right after it, as the first text of a collapsed selection
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes one character, not the marker, with the caret at the end of a second text node of the line
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ enterAt src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:25:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into a quote line saves exactly what was pasted, adding no marker
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into the opening line of a multi-line quote saves exactly what was pasted, adding no marker
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into a line inside a multi-line quote saves exactly what was pasted, adding no marker
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into a code line inside a fence opened on a plain line saves exactly what was pasted, adding no marker
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into a plain line saves exactly what was pasted, adding no marker
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:82:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > at the start of a quote line lands after the stored marker
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:90:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a quote line does what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on the opening line of a multi-line quote does what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a line inside a multi-line quote does what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a code line inside a fence opened on a plain line does what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a plain line does what the table says
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:107:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a plain line types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a quote marker types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two quote markers types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two angle brackets with no space types the line as typed once the carried marker is taken in or removed
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:121:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker inside a fence opened on a quote line
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:142:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete leaves one empty plain line, and the next character is plain
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:235:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete, then a paste of a quote line, saves the pasted line once
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:245:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then a paste of a quote line keeps the quote line, the pasted marker saved as text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:255:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after Delete at the end of a quote line
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:265:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/250]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ holding src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:22:35
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:276:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > is one plain line for an empty message
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:42:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > hides a quote marker and stores it beside the line text
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:59:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > quotes every line after a block quote opening, the opening marker stored on the first
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:68:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:79:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > decides an emoji on its own line, so inline code broken across lines does not hide it
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:106:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps every curly quote as stored
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ loaded src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:34:52
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:113:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after a character that completes no fence, emoji or quote
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after the third backtick of a fence
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after a backtick
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after a backslash
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Backspace of a plain character
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete of a plain character
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Backspace that removes an emoji element
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete that removes an emoji element
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Backspace that joins two lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete that joins two lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after making a multi-line quote
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after making a quote
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after unmaking a quote with Backspace at the start of its text
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after an emoji element made from the characters just typed
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete of a backslash escaping an emoji at a line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Enter in the middle of a plain line
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Enter at the end of a quote line
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Shift+Enter at the end of a quote line
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after a paste
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after a paste at a quote line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after cut
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after select-all then Delete
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after select-all then a paste
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after an emoji inserted as by the picker
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ run src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:46:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:39:24
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> q" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> > nested" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> **b**" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > ">  two spaces" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > " > leading space" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> # head" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> - item" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> " into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> quoted" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://example.com/a_b🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> @here \\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``*1️⃣*``" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\:x\\:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:70:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/250]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "it‘s" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘a" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "a‘" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "`a‘b`" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "it’s" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’a" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "a’" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "`a’b`" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "“" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "it“s" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "“a" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "a“" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "`a“b`" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "”" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "it”s" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "”a" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "a”" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "`a”b`" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+    118|   for (let index = 0; index <= editor.children.length; index += 1) {
+    119|     const line = lineAt(editor, index);
+    120|     const current = line.type === 'blockQuote' ? line.quotePrefix ?? '…
+       |                          ^
+    121|     const split = splitQuote(current + lineText(line), continued);
+    122|     if (!line.code) continued = continued || split.opens;
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ Module.editorHolding src/components/SlateEditor/__tests__/helpers/keystrokes.ts:23:21
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:82:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/250]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 7 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ quotePass src/components/SlateEditor/utils/withPasses.ts:120:26
+ ❯ src/components/SlateEditor/utils/withPasses.ts:273:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:2793:14
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

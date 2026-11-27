@@ -1,0 +1,19 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-survivors-full-3184bbb/20261126T193537Z-p1799662/mutant-26
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (16 tests | 6 failed) 26700ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 5391ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 4534ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4741ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 4519ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 3529ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 3770ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx (2 tests | 2 failed) 39636ms
+     × hands the message that text in a full-markdown editor 33477ms
+     × hands the message that text in a single-line editor 6157ms
+
+ Test Files  2 failed | 243 passed (245)
+      Tests  8 failed | 5282 passed (5290)
+   Start at  21:18:34
+   Duration  238.36s (transform 6.80s, setup 625ms, import 110.70s, tests 248.77s, environment 76.50s)
+

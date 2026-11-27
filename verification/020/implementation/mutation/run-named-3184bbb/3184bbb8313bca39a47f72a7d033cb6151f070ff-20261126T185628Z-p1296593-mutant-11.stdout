@@ -1,0 +1,22 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-11
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1087 tests | 3 failed) 6564ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 20ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 104ms
+     × after an emoji element made from the characters just typed 11ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (16 tests | 6 failed) 24217ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 4791ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 4326ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4067ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 4075ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 3201ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 3556ms
+
+ Test Files  3 failed (3)
+      Tests  10 failed | 1117 passed (1127)
+   Start at  19:02:03
+   Duration  26.29s (transform 613ms, setup 37ms, import 1.62s, tests 30.88s, environment 1.33s)
+

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-78
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 2 failed) 135ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 8ms
+     × then a paste of a quote line keeps the quote line, the pasted marker saved as text 2ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 251 passed (253)
+   Start at  19:15:12
+   Duration  5.68s (transform 663ms, setup 63ms, import 1.24s, tests 5.68s, environment 2.51s)
+

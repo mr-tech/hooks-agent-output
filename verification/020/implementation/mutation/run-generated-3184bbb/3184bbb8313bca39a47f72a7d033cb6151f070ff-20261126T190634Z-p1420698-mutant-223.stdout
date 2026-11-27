@@ -1,0 +1,30 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-223
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 18 failed) 135ms
+     × in the middle of the first line of a multi-line quote saves what the table says 7ms
+     × at the end of a line inside a multi-line quote saves what the table says 5ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 3ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 3ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 2ms
+     × in the middle of the first line of a multi-line quote saves what the table says 1ms
+     × at the end of a line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 1ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 101ms
+     × after Enter in the middle of a plain line 9ms
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  19 failed | 234 passed (253)
+   Start at  19:31:13
+   Duration  5.26s (transform 687ms, setup 74ms, import 1.27s, tests 5.02s, environment 2.65s)
+

@@ -1,0 +1,373 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 5,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 5,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+AssertionError: expected [ { path: [ +0, 1, +0 ], …(1) }, …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "offset": 0,
+      "path": [
+        0,
+-       2,
++       1,
++       0,
+      ],
+    },
+    {
+      "offset": 0,
+      "path": [
++       0,
++       1,
+        0,
+-       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 6,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 6,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`q"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"insert_node","path":[4,1],"node":{"type":"span","text":""}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"},{"type":"remove_node","path":[4,1],"node":{"type":"span","text":""}}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q`"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"insert_node","path":[4,1],"node":{"type":"span","text":""}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"},{"type":"remove_node","path":[4,1],"node":{"type":"span","text":""}}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"insert_node","path":[4,1],"node":{"type":"span","text":""}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"},{"type":"remove_node","path":[4,1],"node":{"type":"span","text":""}}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+Error: Cannot find a descendant at path [1,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"  - "},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":" https://x.y [text](https://example.com)"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"  - ```"},{"type":"span","text":" https://x.y<t:1700000000:Z>`"}]}],"operations":[{"type":"split_node","path":[1,0],"position":7,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[1,1],"offset":29},"focus":{"path":[1,1],"offset":29}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[1,2],"offset":28,"text":"`"},{"type":"remove_node","path":[1,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[1,-1],"offset":7,"text":"🙂"},{"type":"merge_node","path":[1,1],"position":7,"properties":{"type":"span"}}],"selectionBefore":{"anchor":{"path":[1,2],"offset":28},"focus":{"path":[1,2],"offset":28}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"insert_node","path":[4,1],"node":{"type":"span","text":""}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"},{"type":"remove_node","path":[4,1],"node":{"type":"span","text":""}}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 12 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,1],"offset":0},"focus":{"path":[0,1],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,1],"offset":1},"focus":{"path":[0,1],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"b`"},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":"c"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,3,0],"offset":0},"focus":{"path":[0,3,0],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":1,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,2,0],"offset":0},"focus":{"path":[0,2,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":1,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,3,0],"offset":0},"focus":{"path":[0,3,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`"},{"type":"span","text":"b`"},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":"c"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,2],"offset":1},"focus":{"path":[0,2],"offset":1}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":1,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[0,1],"offset":2},"focus":{"path":[0,1],"offset":2}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,2],"offset":1,"text":"`"},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[0,-1],"offset":2,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[0,2],"offset":1},"focus":{"path":[0,2],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"`q"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}},{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q`"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}},{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}},{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [1,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"  - "},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":" https://x.y [text](https://example.com)"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"  - ```"},{"type":"span","text":" https://x.y<t:1700000000:Z>`"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[1,2],"offset":28},"focus":{"path":[1,2],"offset":28}}},{"type":"insert_text","path":[1,2],"offset":28,"text":"`"},{"type":"remove_node","path":[1,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[1,1],"offset":29},"focus":{"path":[1,1],"offset":29}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[1,2],"offset":28,"text":"`"},{"type":"remove_node","path":[1,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[1,-1],"offset":7,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[1,2],"offset":28},"focus":{"path":[1,2],"offset":28}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [4,-1] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```ts"}]},{"type":"div","code":true,"lang":"ts","startCodeBlock":true,"children":[{"type":"span","text":"``a 🙂"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"\\"},{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}},{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}}],"selection":{"anchor":{"path":[4,0],"offset":1},"focus":{"path":[4,0],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[4,0],"offset":0,"text":"\\"},{"type":"remove_node","path":[4,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"insert_text","path":[4,-1],"offset":1,"text":"🙂"}],"selectionBefore":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1050:24
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3407:47
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:2015:48
+ ❯ e.apply node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1794:58
+ ❯ e.apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4530:5
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

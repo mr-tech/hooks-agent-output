@@ -28,14 +28,30 @@ read whole by this stage.
 |---|---|---|
 | 2026-11-26T17:25 | implementer-hooks-020 | Opened: entry conditions, flows, design decisions. Plan Status set to In Progress (R-25, record `0ad1c85f`). Disclosed: the record's stamp gate refused this row's first, typed stamp; it was replaced by the `date -u` minute. |
 | 2026-11-26T18:55 | implementer-hooks-020 | Checkpoint at website `3184bbb` (commits `8de3c54`, `3e92c58`, `3184bbb`): TDD rows to date, test-file dispositions, the driver's correction, two deviations for code review (AC-2.19's instrument; the line shape), owed tests named. Red evidence and the self-check sweep handed to a helper (mutants files under `verification/020/implementation/mutation/`). |
+| 2026-11-27T00:50 | implementer-hooks-020 | The sweep at `3184bbb` read: named 28 of 31 killed narrowed; generated 186 of 259; 76 survivors against the whole suite, 24 killed, 52 survived, each dispositioned (§ Mutation). Tests for the real gaps and AC-2.8 and AC-2.6's history row added at website `e7034bc`; suite 5,335 of 5,335, exit 0; convention check 0 FAIL; AC-2.17 held. Re-run of 18 mutants and AC-2.21's build handed to a helper. |
 
 ## Implementation Summary
 
-(Written at hand-off.)
+The editor's Slate layer now follows Discord's model.
+- The document is a flat list of lines: a code line carries `code`, a quote line is `blockQuote` with its marker stored in
+  `quotePrefix`, and emoji are inline void elements decided from each line's own text.
+- Structure is kept up by the passes in `utils/withPasses.ts`: code state from the fence count, the quote marker, the carried
+  marker, and emoji per line. They run from the plugin's `editor.onChange`, before the inner `onChange`, so one flush carries the
+  edit and its passes. They never run inside Slate's `normalizeNode`, which the editor no longer overrides.
+- A line whose code state or emoji set changes is written as one replacement, marking no dirty path. The selection lines and quote
+  lines are written in place.
+- After an undo or a redo the passes apply nothing.
+- The carry, and the strip of a split line's marker, sit on the input path: the two break wrappers and the paste wrapper.
+- Every paste and drop goes through `insertTextData`; a drag writes the site's copy text.
+- A loaded message is split into plain lines and built by the same passes (`getInitialValue.ts`, one builder).
+- Curly quotes are kept on every route. Select-all then Delete leaves one plain line.
+
+This delivers the value statement. The designs behind the iteration error and the fresh-load differences are gone: no structure
+upkeep runs in normalisation, and a load and a typed text are built by one path, compared attribute for attribute on six surfaces.
 
 ## Milestones Completed
 
-(None yet.)
+M2, at website `e7034bc` (hand-off pending the re-run and the build below).
 
 ## Entry Conditions
 
@@ -90,15 +106,14 @@ Kept current at each checkpoint; the latest only.
   offline suite at `3e92c58`'s parent state was 5,047 of 5,047, exit 0 (`green/suite-2.json`); at the lint-fixed tree 5,289 of
   5,290 (`green/suite-3.json`), the one failure the confinement guard my test tripped, fixed and re-run green
   (`green/unavailable.json`, 21 of 21 with the guard). A whole-suite run at `3184bbb` is owed before hand-off.
-- **Running at this checkpoint:** a `general-purpose` helper runs the red evidence and the self-check sweep in exports of
-  `3184bbb`: `verification/020/implementation/mutation/mutants-3184bbb.json` (31 hand-made mutants, each one guard, the stub tree
-  first) and `generated-3184bbb.json` (259 operator mutants from `mutant-gen.js --range 48eb60a..3184bbb`), each run first against
-  its narrowed `tests`, survivors then against the whole offline suite; kill tables under `mutation/run-*/`.
-- **Next, in order:** (1) read the kill tables; fill the TDD rows' red cells from the named mutants; disposition each survivor of
-  the full run (a fix with its red, or an equivalence call with the case that drives its input); (2) a whole-suite run at the tip,
-  exit code beside the counters; (3) `convention-check.js` over `--since=48eb60a`; AC-2.17's `git diff --quiet` exit and the three
-  blob identities; (4) AC-2.21: `next build` then `pnpm run typecheck` in one export with its own install; AC-2.22 read; (5) the
-  owed tests below (Outstanding Items) or their stated deferral; (6) `Handoff-At`, then hand-off to `code-reviewer-hooks-020`.
+- **Fourth commit:** `e7034bc` (the sweep's test gaps closed; AC-2.8; the history selections; the test files' lint).
+- **Done since:** the sweep at `3184bbb` read and dispositioned (§ Mutation); the whole suite at `e7034bc`'s tree 5,335 of 5,335,
+  exit 0; convention check 0 FAIL; AC-2.17 and the blobs; an inbox entry on `mutant-gen.js`'s `if-false` precedence.
+- **Running at this checkpoint:** a helper re-runs 18 mutants (`mutation/rerun-e7034bc.json`) against the whole suite at
+  `e7034bc`, then AC-2.21's build and typecheck in its own export (`build/`).
+- **Next, in order:** (1) read the re-run's kill table and the build's exits; fill the red cells; any survivor gets a fix or stays
+  named; (2) the owed AC-2.7 controls, or their deferral put to the planner; (3) `Handoff-At` and the hand-off to
+  `code-reviewer-hooks-020`.
 
 ## Test files: dispositions
 
@@ -133,15 +148,47 @@ Kept current at each checkpoint; the latest only.
 
 ## Files Modified
 
-(At hand-off.)
+Counts by `git diff --numstat 48eb60a e7034bc` (added/removed).
+
+| Path | Change |
+|---|---|
+| `src/@types/slate.d.ts` | `CustomElement`: `type: 'div' \| 'blockQuote'`, `code` added, `empty` removed |
+| `src/components/SlateEditor/index.tsx` | composes `withPasses`; the backtick-count effect (P-8) removed; the handlers' lint errors fixed |
+| `utils/getInitialValue.ts` | the one builder: split into plain lines, `runPasses` over all |
+| `utils/emojiLift.ts` | `emojiLayout(surface, text)` parses the line as it is; the run-unit lifting removed |
+| `utils/onKeyDown.ts` | Backspace per AC-2.9's last column |
+| `utils/runUnit.ts`, `utils/decorator.tsx`, `utils/renderElementFactory.tsx` | read `code` |
+| `utils/onChange.ts` | one line wrapped (the `max-len` warning) |
+| `utils/index.tsx` | exports `withPasses`; `withEmojis` and the commented debugging removed |
+| Tests and helpers under `__tests__/` | per the dispositions table above |
 
 ## Files Created
 
-(At hand-off.)
+| Path | Purpose |
+|---|---|
+| `src/components/SlateEditor/utils/withPasses.ts` | the passes, the plugin, `withLineModel` |
+| `utils/__tests__/getInitialValue.line-shape.test.ts` | the loaded line shape |
+| `utils/__tests__/withPasses.operation-counts.test.ts` | AC-2.10's count, AC-2.11's work per line and operations per changed line, AC-2.24's history |
+| `utils/__tests__/withPasses.caret-after-edit.test.ts` | AC-2.6's rows |
+| `utils/__tests__/withPasses.named-members-fresh-load.test.ts` | AC-2.2's named members; AC-2.15's typographic texts |
+| `utils/__tests__/withPasses.history-selection.test.ts` | AC-2.6's undo and redo row (AN-1's 28 cells) |
+| `utils/__tests__/withPasses.code-state-reading.test.ts` | AC-2.8 |
+| `__tests__/SlateEditor.curly-quotes-kept.test.tsx` | AC-2.15 |
+| `__tests__/SlateEditor.engine-unavailable.test.tsx` | AC-2.19 (the deviation in Outstanding Items) |
+| `__tests__/SlateEditor.class-contract.test.tsx` | AC-2.23 |
+| `__tests__/SlateEditor.drag-drop-and-copy.test.tsx` | the drag, the drop, a foreign fragment, the caret copy and cut, a mounted cut |
+| `__tests__/helpers/namedMembers.ts`, `__tests__/helpers/data/historySelections.json` | literals (QAF-5); AN-1's base selections |
+| `utils/__tests__/withPasses.keystroke-time.bench.ts`, `withPasses.fence-and-quote-time.bench.ts` | the timed limbs, outside `pnpm test` |
 
 ## Patterns Extended
 
-(At hand-off.)
+| Surface | Pattern extended |
+|---|---|
+| the editor plugin | 48eb60a's wrapper-composition (`withNormalizeNode(withEmojis(withHistory(withReact(…))))`), now `withPasses(withHistory(withReact(…)))`; the `rebuilding` + `getDirtyPaths` clean write and the `splitCarrying` carry, kept in form |
+| the line model | 48eb60a's `CustomElement` stored attributes (`type`, `lang`, `startCodeBlock`, `quotePrefix`, `carried`) |
+| the builder | `getInitialValue`'s signature and default export, unchanged |
+| tests | 019's helpers (`keystrokes.ts`, `mountedEditor.tsx`, `fenceAndQuoteKeystrokes.ts`) extended rather than duplicated; the mount through `createRoot` and `act` |
+| user-visible flows | the lines in § User-visible flows: every flow on this surface's own rung |
 
 ## TDD Compliance
 
@@ -155,7 +202,50 @@ Kept current at each checkpoint; the latest only.
 | `onKeyDown` `normalizeBackspace` (AC-2.9's Backspace column) | `withPasses.quote-continues-on-enter.test.tsx` "Backspace at the start of a line's text" | **No** | Owed: named mutants "a line inside a multi-line quote unquoted (48eb60a form)" and "a quote line not unquoted" | — | Yes (65 of 65) |
 | `runUnit.unitAround`, `decorator`, `renderElementFactory` reading `code` | `decorator.native-box-classes.test.ts`, `decorator.preview-equals.test.tsx`, `SlateEditor.class-contract.test.tsx` | Yes for the decorator files (red at the builder-only state); No for the class contract | Yes for the decorator (`red/suite-after-builder.json`: `decorator.native-box-classes` 1, `decorator.preview-equals` 5); the class contract owed under NM-19's two mutants | AssertionError: code lines coloured as run text while `type: 'codeBlock'` no longer existed | Yes (`green/suite-2.json`) |
 | The two benches (`withPasses.keystroke-time.bench.ts`, `withPasses.fence-and-quote-time.bench.ts`) | themselves (timed, outside `pnpm test`) | Not owed (an instrument) | The miss path seen: an assertion in `teardown` idled the run to its cap (`bench/other-lines-smoke3.log`), so misses are now collected and asserted in `afterAll` | — | Smoke cells below |
+| The self-check sweep's gaps (Enter before a quote line; a split with no selection; an edit and a selection change in one change; a deletion inside a one-line quote; Backspace over a range from a quote line's text; a mounted cut; AN-1's undo, type, undo and redo sequence) | `withPasses.quote-continues-on-enter.test.tsx`, `withPasses.fence-and-quote-keystrokes-settle.test.tsx`, `withPasses.operation-counts.test.ts`, `SlateEditor.drag-drop-and-copy.test.tsx` | Not owed as new code: these test the code above | Red owed under each survivor mutant (re-run `mutation/run-rerun-e7034bc`) | — | Yes (`green/survivor-tests-2.json`, `green/wrapped.json`, `green/suite-4.json`) |
+| AC-2.8 property and the history selections | `withPasses.code-state-reading.test.ts`, `withPasses.history-selection.test.ts` | Not owed as new code | Red owed: the second-reader mutant and NM-15 (re-run) | — | Yes (`green/survivor-tests-2.json`, `green/history-sel.json`) |
 | `index.tsx` lint fixes (handlers in `useMemo` with inline factories, `RenderLeaf` passed directly, the unused parameter) | the mounted suite | Not owed: a behaviour-preserving change, shown by both trees' runs over the mounted files: `green/suite-2.json` before (5,047 of 5,047) and `green/suite-3.json` after (every `SlateEditor.*` file passing) | — | — | Yes |
+
+## Mutation: red evidence and the self-check sweep at `3184bbb`
+
+Runs by a `general-purpose` helper with `mutation-run.py` in exports of `3184bbb` (bwrap inside `unshare -rn`, 2 vitest workers,
+`MemoryMax` from `free -m`); kill tables under `verification/020/implementation/mutation/run-*/`, every control passing (the
+whole-suite control: 245 files, 5,290 of 5,290). Counts read from each table's `mutants[].outcome`:
+- **Named** (`mutants-3184bbb.json`, 31 hand-made, one guard each, the stub tree first), narrowed: 28 KILLED, 3 SURVIVED.
+- **Generated** (`generated-3184bbb.json`, 259 operator mutants from `mutant-gen.js --range 48eb60a..3184bbb` over the production
+  files the range changed; test files excluded by the tool), narrowed: 186 KILLED, 73 SURVIVED.
+- **Survivors against the whole offline suite** (76): 24 KILLED (among them the AC-2.5 hook-order mutant), 52 SURVIVED.
+
+The stub tree reddened every row whose "Test Written First?" is No (the `withPasses` row; the class-contract row through NM-19's
+two mutants; `normalizeBackspace` through the two Backspace-column mutants), so those rows' red cells are filled by the named
+mutants' KILLED rows, each mutant naming its guard.
+
+**Instrument finding (to the tools' owner):** `mutant-gen.js`'s `if-false` operator writes `if (false && A || B)` for `if (A || B)`,
+which parses as `if (B)`: the mutant drops the first disjunct rather than the branch. Four survivors are of that form (128, 235, 254,
+354 below), and each is dispositioned as the mutant it is.
+
+| Survivor (id at `3184bbb`) | What the mutant does | Disposition |
+|---|---|---|
+| NM-21; `withPasses.ts:334:&&`, `:342:if-false`, `:342:>`, `:342:true`, `:347:if-false`, `:347:>`, `:347:true` | the passes run after an undo or redo | Test added: AN-1's AF-1 sequence 2 (fence keystroke, undo, `z` typed on line 100, undo, redo) in `withPasses.operation-counts.test.ts`; to be re-run |
+| codeFence second reader (indented lines) | code state from a second reader | Test added: `withPasses.code-state-reading.test.ts` (the engine's whole-text reading as the oracle, over corpus texts whose fences pair on their own lines; an indented-text control); to be re-run |
+| `withPasses.ts:302:<`, `:302:<:2`, `:356:num:2` | the strip reaches one line past those a split created | Test added: Enter before a quote line, and in the middle of a line before two quote lines; to be re-run |
+| `withPasses.ts:354:if-false` (drops `lineIndex < 0`) | a split with no selection strips line 0 | Test added: a split with no selection changes no line; to be re-run |
+| `withPasses.ts:331:walk-last` | the hook reads only the flush's last operation | Test added: an edit and a selection change in one change; to be re-run |
+| `withPasses.ts:382:&&` | "whole message" read as start or end | Test added: a deletion inside a one-line quote from the message's start keeps the marker; to be re-run |
+| `onKeyDown.ts:50:if-false` | Backspace over a range from a quote line's text start unquotes without deleting | Test added; to be re-run |
+| `index.tsx:126:true` | cut wired as copy | Test added: a mounted cut of a range; to be re-run |
+| `withPasses.ts:39:if-false` | `writeLines`'s empty-list return removed | Structural: the return is removed (an empty list writes nothing) |
+| `withPasses.ts:104:if-false`, `:106:>`, `:106:num` | `setMarker`'s first branch skipped, or its zero- or one-character delete | Residue (argument, not run): the general branch yields the same text when `desired` extends `current`; an extension of 0 or 1 does not arise (`setMarker` runs only when `desired !== current`, and the markers `splitQuote` returns differ by `> ` or `>> ` or leading spaces) |
+| `withPasses.ts:128:if-false` (drops the type clause) | the quote pass writes on a marker change only | Residue (argument): every write path that changes a line's type changes its `quotePrefix` with it (the quote pass, `PLAIN`, `CARRIED`, `normalizeBackspace`) |
+| `withPasses.ts:235:if-false` (drops `!editor.selection`) | | Residue (argument): with no selection, `anchor` and `focus` are both undefined, so the second clause returns |
+| `withPasses.ts:254:if-false` (drops `line.type !== 'div'`) | quote lines rebuilt in the batch | Residue: the resulting lines are equal; the plan's form keeps quote lines in place (X-18, a cost limit); no test reads the operation form on a quote line |
+| `withPasses.ts:282:false`, `:295:false` | `carriesMarker`'s initial `fenceQuoted`; its unreachable final return | Residue (argument): `fenceQuoted` is assigned on entering a fence before any line inside it is read; the loop returns at `i === lineIndex` |
+| `withPasses.ts:351:num:2`, `:367:num:2`, `:369:false`, `:372:&&`, `:384:num:3` | a no-selection sentinel of -2; `inserted` starting true; the select-all strip over two lines | Residue (argument): every use is behind `lineIndex >= 0` or `< 0`; a paste with no text has no line break to strip; the select-all strip runs only on a one-line message |
+| `withPasses.ts:159:num:2`, `:166:<` | offsets of a point inside a void; one loop step past the children | Residue: a point inside a void with the void not first on its line, and a source offset past the line's width, are not driven by any case |
+| `withPasses.ts:196:*`, `:198:*`, `:201:*`, `:215:*`, `:237:*` | the in-place emoji writer's span lookup and loop bounds | Residue: the outcomes match on every driven case (a reverted wanted element is re-inserted; the first and last children of a normal line are text); they differ in operations, not in the lines or the text |
+
+Residues are named, not dismissed: none is removed or called equivalent on the strength of these arguments, and each goes to code
+review as stated.
 
 ## Class Sweep
 
@@ -163,7 +253,23 @@ Not owed before a fix round.
 
 ## Test Execution Results
 
-(At hand-off.)
+| Command | Result | Exit | Capture |
+|---|---|---|---|
+| offline suite, `vitest run --project node --project dom` (driver `run-vitest.sh`: `unshare -rn`, 4 workers, capped) at the tree committed as `e7034bc` | 247 files, 5,335 of 5,335 passed, 0 pending, 0 todo | 0 | `green/suite-4.json`, `.exit` |
+| the same suite as the mutation runner's control at `3184bbb` (2 workers, bwrap) | 245 files, 5,290 of 5,290 | passed | `mutation/run-survivors-full-3184bbb/*control-1.stdout` |
+| `pnpm run typecheck` (both programs) at the tree committed as `e7034bc` | no error | 0 | `typecheck-4.log` |
+| `eslint --max-warnings=0` (no `--fix`) over the 19 production files under `src/components/SlateEditor/` | 0 errors, 0 warnings | 0 | `eslint-3.json` |
+| `convention-check.js website --since=48eb60a` | 45 files examined, 0 FAIL, 0 CANDIDATE, 25 SKIP | 0 | `convention-6.txt` |
+| AC-2.17: `git diff --quiet 48eb60a e7034bc -- . ':(exclude)src/components/SlateEditor' ':(exclude)src/@types/slate.d.ts'` | no path outside the scope changed; the same predicate over the editor's directory exits 1 (control) | 0 | this row |
+| AC-2.17 blob identity, `git rev-parse 48eb60a:<p>` against `e7034bc:<p>` | `emojiInputs.ts` `845189e9…`, `data/emojiSpans.json` `f90998b5…`, `discordEmojiSpans.frozen-literals.test.ts` `c0948ff3…`, `roundTripInputs.ts` `53fa535b…`: each equal (the first three match QA Phase 1's anchors) | — | this row |
+| AC-2.20: `grep -rn "catch(() => undefined)\|\.fails\|\.skip\|\.todo\|it\.only"` over the editor's test folders | no hit; the swallowed `settle().catch` is absent at `48eb60a` too (`grep -c catch` 0 at both) | — | this row |
+| AC-2.22 | `simpleMarkdown.absent-from-product.test.ts` passes in the suite above | 0 | `green/suite-4.json` |
+| AC-2.21: `next build`, then `pnpm run typecheck`, in one export with its own install | owed: running in a helper's export of `e7034bc` | — | `build/` |
+
+**The convention check's SKIPs, unchecked:** 17 images under the untracked `.playwright-mcp/` (not this chain's); 6 files deleted
+in the range (`withNormalizeNode.*`); and the ID-token and basename checks, which the checker did not run. Those last two were
+run instead by `verification/020/implementation/id-token-check.txt` over the 32 changed test files: no hit. Its controls fire on
+a planted `QAF-8` title, a `020` token and a basename carrying `m2`, and stay quiet on plain wording.
 
 ## Outstanding Items
 
@@ -177,9 +283,13 @@ Not owed before a fix round.
   test would not see it.
 - **Deviation for code review: the line shape.** The element type `codeBlock` is retired for a `code` attribute on `div` and
   `blockQuote` lines (plan § Objective's words). `empty` is dropped (its one reader acted on it nowhere).
-- **Owed tests, not yet written:** AC-2.6's undo and redo row (the selection literals frozen from AN-1's and AN-9's base captures);
-  AC-2.8's property (a line holds code state exactly when the colouring styles it as code-block text, over the corpus and sized
-  classes; its mutant, a second code-state reader, is in the mutants file); AC-2.7's controls carried from 019's AC-6.5 (each emoji
+- **AC-2.6's undo and redo row** covers AN-1's 28 cells (`withPasses.history-selection.test.ts`, the base selections frozen in
+  `helpers/data/historySelections.json` from `verification/020/analysis/prototype/an1.jsonl`'s `base` rows). AN-9's four fence
+  members at 30 points are not frozen yet.
+- **AC-2.8** is read against the engine's whole-message parse over corpus texts whose fences pair on their own lines; an unclosed
+  fence is code to the fence count and to the colouring (`parseUnit` closes it) but not to the engine. That stated class is outside
+  the comparison by its property, not by a list.
+- **Owed tests, not yet written:** AC-2.7's controls carried from 019's AC-6.5 (each emoji
   form in bold, inline code, a code block and a link label; the side-by-side and escape members; the url-variant and the 22 link
   members) beyond the per-line live oracle and the divergence control now in place; AC-2.12's emoji forms typed, pasted and loaded
   (the mounted `SlateEditor.emoji-forms-reach-the-message.test.tsx` passes unchanged; its line-attribute limb is not added).

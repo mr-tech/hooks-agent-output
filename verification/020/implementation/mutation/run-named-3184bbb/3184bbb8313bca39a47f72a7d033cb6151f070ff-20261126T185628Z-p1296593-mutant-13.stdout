@@ -1,0 +1,70 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-13
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (155 tests | 60 failed) 19464ms
+       × are equal at 200 lines and at the top size for insert at the line's start 189ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 165ms
+       × are equal at 200 lines and at the top size for insert at the line's end 149ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 167ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 138ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 138ms
+       × are equal at 200 lines and at the top size for delete at the line's start 129ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 131ms
+       × are equal at 200 lines and at the top size for delete at the line's end 129ms
+       × are equal at 200 lines and at the top size for enter at the line's start 142ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 141ms
+       × are equal at 200 lines and at the top size for enter at the line's end 139ms
+       × are equal at 200 lines and at the top size for insert at the line's start 305ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 274ms
+       × are equal at 200 lines and at the top size for insert at the line's end 318ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 323ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 281ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 273ms
+       × are equal at 200 lines and at the top size for delete at the line's start 297ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 289ms
+       × are equal at 200 lines and at the top size for delete at the line's end 285ms
+       × are equal at 200 lines and at the top size for enter at the line's start 275ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 281ms
+       × are equal at 200 lines and at the top size for enter at the line's end 284ms
+       × are equal at 200 lines and at the top size for insert at the line's start 84ms
+       × are equal at 200 lines and at the top size for insert at the line's end 79ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 82ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 79ms
+       × are equal at 200 lines and at the top size for delete at the line's start 76ms
+       × are equal at 200 lines and at the top size for delete at the line's end 72ms
+       × are equal at 200 lines and at the top size for enter at the line's start 75ms
+       × are equal at 200 lines and at the top size for enter at the line's end 76ms
+       × are equal at 200 lines and at the top size for insert at the line's start 393ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 392ms
+       × are equal at 200 lines and at the top size for delete at the line's start 402ms
+       × are equal at 200 lines and at the top size for enter at the line's start 387ms
+       × are equal at 200 lines and at the top size for insert at the line's start 69ms
+       × are equal at 200 lines and at the top size for insert at the line's end 62ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 68ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 64ms
+       × are equal at 200 lines and at the top size for delete at the line's start 61ms
+       × are equal at 200 lines and at the top size for delete at the line's end 61ms
+       × are equal at 200 lines and at the top size for enter at the line's start 67ms
+       × are equal at 200 lines and at the top size for enter at the line's end 65ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 123ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 127ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 120ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 130ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 8ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 8ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 7ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 10ms
+     × for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes 6ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 8ms
+     × for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes 8ms
+     × for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes 7ms
+     × for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes 10ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 6ms
+     × for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes 7ms
+     × for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes 7ms
+
+ Test Files  1 failed (1)
+      Tests  60 failed | 95 passed (155)
+   Start at  19:02:44
+   Duration  19.81s (transform 140ms, setup 0ms, import 217ms, tests 19.46s, environment 0ms)
+

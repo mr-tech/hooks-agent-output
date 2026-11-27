@@ -1,0 +1,1862 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 61 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'x' ] to deeply equal [ 'x', '[🙂]', ' abcdefghijklmnopq' ]
+
+- Expected
++ Received
+
+  [
+    "x",
+-   "[🙂]",
+-   " abcdefghijklmnopq",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements
+AssertionError: expected [ '\*' ] to deeply equal [ '\*', '[🙂]', 'abc' ]
+
+- Expected
++ Received
+
+  [
+    "\\*",
+-   "[🙂]",
+-   "abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements
+AssertionError: expected [ '\🙂' ] to deeply equal [ '\🙂', '[🙂]', ' abc' ]
+
+- Expected
++ Received
+
+  [
+    "\\🙂",
+-   "[🙂]",
+-   " abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a :ok' ] to deeply equal [ 'a :ok', '[🙂]', ' ', '[🙂]', ' b' ]
+
+- Expected
++ Received
+
+  [
+    "a :ok",
+-   "[🙂]",
+-   " ",
+-   "[🙂]",
+-   " b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a:smile:b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a' ] to deeply equal [ 'a', '[:smile:]', 'b' ]
+
+- Expected
++ Received
+
+  [
+    "a",
+-   "[:smile:]",
+-   "b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements
+AssertionError: expected [ '' ] to deeply equal [ '', '[<:n:123>]', 'x' ]
+
+- Expected
++ Received
+
+  [
+    "",
+-   "[<:n:123>]",
+-   "x",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed
+AssertionError: expected [ 'a`b' ] to deeply equal [ 'a`', '[🙂]', 'b' ]
+
+- Expected
++ Received
+
+  [
+-   "a`",
+-   "[🙂]",
+-   "b",
++   "a`b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:73:30
+     71|     Transforms.insertText(editor, '`', { at: at([0, 0], 1) });
+     72|     await settle();
+     73|     expect(shown(editor, 0)).toEqual(['a`', '[🙂]', 'b']);
+       |                              ^
+     74|     Transforms.insertText(editor, '`', { at: at([0, 2], 0) });
+     75|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it
+AssertionError: expected [ [ '', '[🏽]', '' ], '🏽' ] to deeply equal [ [ '', '[👍🏽]', '' ], '👍🏽' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "",
+-     "[👍🏽]",
++     "[🏽]",
+      "",
+    ],
+-   "👍🏽",
++   "🏽",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:95:66
+     93|     Transforms.insertText(editor, '🏽', { at: at([0, 2], 0) });
+     94|     await settle();
+     95|     expect([shown(editor, 0), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+     96|   });
+     97|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](https://x.y)" is typed after it
+AssertionError: expected [ '[](https://x.y)' ] to deeply equal [ '[🙂](https://x.y)' ]
+
+- Expected
++ Received
+
+  [
+-   "[🙂](https://x.y)",
++   "[](https://x.y)",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:117:30
+    115|     Transforms.insertText(editor, typed, { at: at([0, 2], 0) });
+    116|     await settle();
+    117|     expect(shown(editor, 0)).toEqual(children);
+       |                              ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji in a link label back to text once "](" is typed after it
+AssertionError: expected [ '[](' ] to deeply equal [ '[', '[🙂]', '](' ]
+
+- Expected
++ Received
+
+  [
+-   "[",
+-   "[🙂]",
+-   "](",
++   "[](",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:117:30
+    115|     Transforms.insertText(editor, typed, { at: at([0, 2], 0) });
+    116|     await settle();
+    117|     expect(shown(editor, 0)).toEqual(children);
+       |                              ^
+    118|   });
+    119|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element back to text once a web address is typed in front of it
+AssertionError: expected [ 'https://x.y/a' ] to deeply equal [ 'https://x.y/a🙂' ]
+
+- Expected
++ Received
+
+  [
+-   "https://x.y/a🙂",
++   "https://x.y/a",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:124:30
+    122|     Transforms.insertText(editor, 'https://x.y/', { at: at([0, 0], 0) …
+    123|     await settle();
+    124|     expect(shown(editor, 0)).toEqual(['https://x.y/a🙂']);
+       |                              ^
+    125|   });
+    126|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ 'c' ], '```\nab\nc\n\nd\n```' ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "c🙂d",
++     "c",
+    ],
+    "```
+  ab
+- c🙂d
++ c
++
++ d
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ 'a' ], '```\na\n\nb\n```' ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "a",
+    ],
+    "```
+- a🙂b
++ a
++
++ b
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret in front of the element at the same place in the text
+Error: Cannot find a descendant at path [0,2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right in front of the element at the same place in the text
+Error: Cannot find a descendant at path [0,2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+Error: Cannot find a descendant at path [0,2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+Error: Cannot find a descendant at path [0,2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"insert_text","path":[0,2],"offset":0,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+Error: Cannot find a descendant at path [0,2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`bc"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,3,0],"offset":0},"focus":{"path":[0,3,0],"offset":0}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":3,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":3,"properties":{"type":"span"}},{"type":"insert_text","path":[0,2],"offset":1,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,3,0],"offset":0},"focus":{"path":[0,3,0],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+Error: Cannot find a descendant at path [0,2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a`bc"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,2],"offset":1},"focus":{"path":[0,2],"offset":1}}},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":3,"properties":{"type":"span"}}],"selection":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":2,"properties":{"type":"span"}},{"type":"move_node","path":[0,1,0],"newPath":[0,2]},{"type":"remove_node","path":[0,1],"node":{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false}},{"type":"remove_node","path":[0,1],"node":{"type":"span","text":""}},{"type":"merge_node","path":[0,1],"position":3,"properties":{"type":"span"}},{"type":"insert_text","path":[0,2],"offset":1,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,2],"offset":1},"focus":{"path":[0,2],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:532:21
+ ❯ Object.n node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3381:775
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/levels.ts:22:2
+ ❯ Object.n node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/dist/index.js:1696:775
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:381:2
+ ❯ getMatches node_modules/.pnpm/slate-dom@0.123.0_slate@0.123.0/node_modules/slate-dom/src/plugin/with-dom.ts:157:24
+ ❯ apply node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/src/plugin/with-react.ts:74:4
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+Error: no point at 9
+ ❯ pointAt src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:46:9
+     44|     lineStart += length + 1;
+     45|   }
+     46|   throw new Error(`no point at ${textOffset}`);
+       |         ^
+     47| }
+     48|
+ ❯ insert src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:50:45
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:96:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+Error: no point at 9
+ ❯ pointAt src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:46:9
+     44|     lineStart += length + 1;
+     45|   }
+     46|   throw new Error(`no point at ${textOffset}`);
+       |         ^
+     47| }
+     48|
+ ❯ insert src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:50:45
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:118:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/61]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > keep an emoji element where it is and change no text when a character is typed on its line
+AssertionError: expected [ 'abc' ] to deeply equal [ 'a', '[🙂]', 'bc' ]
+
+- Expected
++ Received
+
+  [
+-   "a",
+-   "[🙂]",
+-   "bc",
++   "abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:29:32
+     27|     editor.insertText('c');
+     28|     await settle();
+     29|     expect(kindsOf(editor, 0)).toEqual(['a', '[🙂]', 'bc']);
+       |                                ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after an emoji element made from the characters just typed
+AssertionError: expected { collapsed: true, text: 'z\n' } to deeply equal { collapsed: true, text: ':smile:z' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": ":smile:z",
++   "text": "z
++ ",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete of a backslash escaping an emoji at a line's start
+AssertionError: expected { collapsed: true, text: 'z\n' } to deeply equal { collapsed: true, text: 'z🙂' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": "z🙂",
++   "text": "z
++ ",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after an emoji inserted as by the picker
+AssertionError: expected { collapsed: true, text: 'az\n\nb' } to deeply equal { collapsed: true, text: 'a🙂zb' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": "a🙂zb",
++   "text": "az
++
++ b",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+AssertionError: expected '` at the start of line 1: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 1: line 2: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+AssertionError: expected '` at the start of line 1: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 1: line 2: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` undone on line 1: \```
++ ``a 🙂
++ ```
++ b  || x undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || x undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || ` undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || ` undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || \ undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || \ undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || > undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || > undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || * undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || * undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || _ undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || _ undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || ~ undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || ~ undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || | undone on line 3: \```
++ ``a 🙂
++ ```
++ b  || | undone on line 3: \```
++ ``a 🙂
++ ```
++ b 
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '` at the start of line 2: line 3: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 2: line 3: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` undone on line 2: `q
++ ```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: `q
++ ```ts
++ ``a 🙂
++ ```
++
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '` at the start of line 2: line 3: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 2: line 3: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` undone on line 2: q`
++ ```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: q`
++ ```ts
++ ``a 🙂
++ ```
++
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '` at the start of line 2: line 3: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 2: line 3: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` undone on line 2: q
++ \```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: q
++ \```ts
++ ``a 🙂
++ ```
++
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+AssertionError: expected '\ at the start of line 0: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ \ at the start of line 0: line 1: [[["alt","😄"],["code",false],["custom",false],["lang",""],["source",":smile:"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[":smile:"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+AssertionError: expected '\ at the end of line 0: line 1: [[["a…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ \ at the end of line 0: line 1: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+AssertionError: expected '` at the start of line 0: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 0: line 1: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+AssertionError: expected 'x undone on line 0: # https://x.y/a*b…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || x undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || ` undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || \ undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || > undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || * undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || _ undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || ~ undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_` || | undone on line 0: # https://x.y/a*b*c  [text](https://example.com)
++ - ``*🙂 https://x.y <t:-1:f>*```
++ ### `_\:x\: <:hooks:1558266761101447248>_`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+AssertionError: expected 'x undone on line 0:   -  https://x.y …' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || x undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || ` undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || ` undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || \ undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || \ undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || > undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || > undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || * undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || * undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || _ undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || _ undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || ~ undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || ~ undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || | undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || | undone on line 0:   -  https://x.y [text](https://example.com)
++   - ```🙂 https://x.y<t:1700000000:Z> || x undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || x undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || ` undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || ` undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || \ undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || \ undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || > undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || > undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || * undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || * undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || _ undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || _ undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || ~ undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || ~ undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || | undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z> || | undone on line 1:   - 🙂 https://x.y [text](https://example.com)
++   - ``` https://x.y<t:1700000000:Z>
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '` at the start of line 2: line 3: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 2: line 3: [[["alt","🙂"],["code",false],["custom",false],["lang",""],["source","🙂"],["src","https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg"],["startCodeBlock",false],["title",""],["type","emoji"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` undone on line 2: q
++ ```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || x undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || ` undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || \ undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || > undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || * undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || _ undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || ~ undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++  || | undone on line 4: q
++ ```ts
++ ``a 🙂
++ ```
++
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:56
+     62|     [UNCLEAN_FENCE] as const,
+     63|   ])('leaves every line as a fresh load builds it after each pairing c…
+     64|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     65|   }, 120_000);
+     66| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > <t:1700000000:d>
+- 1. ||__https://x.y/a*b*c 🙂 https://x.y.__
++ 1. ||__https://x.y/a*b*c 
++ 🙂
++  https://x.y.__
+  ````[a](https://x.y/🙂)a",
+-   [],
++   [
++     "5 lines, expected 6",
++     "line 2: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <game:1558266761101447248>:smile:a",
+-   [],
++   ">>> > <game:1558266761101447248>
++ :smile:
++ >>> > a",
++   [
++     "3 lines, expected 4",
++     "line 1: [[[\"alt\",\"😄\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\":smile:\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"😄\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\":smile:\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __**~~\\>x\\>~~ https://x.y🙂**__
+- __*🇬🇧 <id:customize>*__a",
+-   [],
++ __*
++ 🇬🇧
++  <id:customize>*__a",
++   [
++     "4 lines, expected 5",
++     "line 2: [[[\"alt\",\"🇬🇧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🇬🇧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🇬🇧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🇬🇧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [🙂](https://x.y) https://x.y 🙂a",
+-   [],
++   ">>> > [🙂](https://x.y) https://x.y 
++ 🙂
++ >>> > a",
++   [
++     "3 lines, expected 4",
++     "line 1: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > [text](<https://example.com>)
++
+  👨‍👩‍👧
+  - [<:hooks:1558266761101447248>](https://example.com/a_b)a",
+-   [],
++   [
++     "4 lines, expected 5",
++     "line 2: [[[\"alt\",\"👨‍👩‍👧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"👨‍👩‍👧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f468-200d-1f469-200d-1f467.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"👨‍👩‍👧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"👨‍👩‍👧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f468-200d-1f469-200d-1f467.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ~~[a](https://x.y/🙂)~~
+  -# __||\\<x\\<||__ \\)x\\) snake_case
+- # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a",
+-   [],
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 
++ 🙂
++  
++ 🪿
++ __ <t:1700000000:t>a",
++   [
++     "7 lines, expected 9",
++     "line 3: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > x_y
+- 1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
++ 1. ~~~~
++ 1️⃣
++ ~~ hello world~~ <t:1700000000:f>
+    - \\[x\\[a",
+-   [],
++   [
++     "5 lines, expected 6",
++     "line 2: [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > https://x.y/a(b)c<t:1700000000:T>
+  -# `**[🙂](https://x.y) <t:1700000000:x>**
+-   - ||🙂 https://example.com/a_b||a",
+-   [],
++   - ||
++ 🙂
++  https://example.com/a_b||a",
++   [
++     "5 lines, expected 6",
++     "line 3: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a*b*c 🙂<@&1558266761101447248>a",
+-   [],
++   ">>> > https://x.y/a*b*c 
++ 🙂
++ >>> > <@&1558266761101447248>a",
++   [
++     "3 lines, expected 4",
++     "line 1: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ '>>> > <t:1700000000:R>1️⃣a', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:R>1️⃣a",
+-   [],
++   ">>> > <t:1700000000:R>
++ 1️⃣
++ >>> > a",
++   [
++     "3 lines, expected 4",
++     "line 1: [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _https://example.com/a_b 🙂a",
+-   [],
++   ">>> > _https://example.com/a_b 
++ 🙂
++ >>> > a",
++   [
++     "3 lines, expected 4",
++     "line 1: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __`a` a*b__
+- 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a",
+-   [],
++ 1. ||||
++ 🪿
++  [<:hooks:1558266761101447248>](https://example.com/a_b)||||a",
++   [
++     "4 lines, expected 5",
++     "line 2: [[[\"alt\",\"🪿\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🪿\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1fabf.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🪿\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🪿\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1fabf.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > <t:1700000000:d>
+- 1. ||__https://x.y/a*b*c 🙂 https://x.y.__
++ 1. ||__https://x.y/a*b*c 
++ 🙂
++  https://x.y.__
+  ````[a](https://x.y/🙂)a
+  b",
+-   [],
++   [
++     "6 lines, expected 7",
++     "line 2: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <game:1558266761101447248>:smile:a
++   ">>> > <game:1558266761101447248>
++ :smile:
++ >>> > a
+  b",
+-   [],
++   [
++     "4 lines, expected 5",
++     "line 1: [[[\"alt\",\"😄\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\":smile:\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"😄\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\":smile:\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __**~~\\>x\\>~~ https://x.y🙂**__
+- __*🇬🇧 <id:customize>*__a
++ __*
++ 🇬🇧
++  <id:customize>*__a
+  b",
+-   [],
++   [
++     "5 lines, expected 6",
++     "line 2: [[[\"alt\",\"🇬🇧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🇬🇧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🇬🇧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🇬🇧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ec-1f1e7.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > [🙂](https://x.y) https://x.y 🙂a
++   ">>> > [🙂](https://x.y) https://x.y 
++ 🙂
++ >>> > a
+  b",
+-   [],
++   [
++     "4 lines, expected 5",
++     "line 1: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > [text](<https://example.com>)
++
+  👨‍👩‍👧
+  - [<:hooks:1558266761101447248>](https://example.com/a_b)a
+  b",
+-   [],
++   [
++     "5 lines, expected 6",
++     "line 2: [[[\"alt\",\"👨‍👩‍👧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"👨‍👩‍👧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f468-200d-1f469-200d-1f467.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"👨‍👩‍👧\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"👨‍👩‍👧\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f468-200d-1f469-200d-1f467.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > ~~[a](https://x.y/🙂)~~
+  -# __||\\<x\\<||__ \\)x\\) snake_case
+- # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>a
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 
++ 🙂
++  
++ 🪿
++ __ <t:1700000000:t>a
+  b",
+-   [],
++   [
++     "8 lines, expected 10",
++     "line 3: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > x_y
+- 1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
++ 1. ~~~~
++ 1️⃣
++ ~~ hello world~~ <t:1700000000:f>
+    - \\[x\\[a
+  b",
+-   [],
++   [
++     "6 lines, expected 7",
++     "line 2: [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > https://x.y/a(b)c<t:1700000000:T>
+  -# `**[🙂](https://x.y) <t:1700000000:x>**
+-   - ||🙂 https://example.com/a_b||a
++   - ||
++ 🙂
++  https://example.com/a_b||a
+  b",
+-   [],
++   [
++     "6 lines, expected 7",
++     "line 3: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > https://x.y/a*b*c 🙂<@&1558266761101447248>a
++   ">>> > https://x.y/a*b*c 
++ 🙂
++ >>> > <@&1558266761101447248>a
+  b",
+-   [],
++   [
++     "4 lines, expected 5",
++     "line 1: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ '>>> > <t:1700000000:R>1️⃣a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > <t:1700000000:R>1️⃣a
++   ">>> > <t:1700000000:R>
++ 1️⃣
++ >>> > a
+  b",
+-   [],
++   [
++     "4 lines, expected 5",
++     "line 1: [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"1️⃣\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"1️⃣\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/31-fe0f-20e3.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ">>> > _https://example.com/a_b 🙂a
++   ">>> > _https://example.com/a_b 
++ 🙂
++ >>> > a
+  b",
+-   [],
++   [
++     "4 lines, expected 5",
++     "line 1: [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> > \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🙂\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🙂\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/61]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    ">>> > __`a` a*b__
+- 1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||a
++ 1. ||||
++ 🪿
++  [<:hooks:1558266761101447248>](https://example.com/a_b)||||a
+  b",
+-   [],
++   [
++     "5 lines, expected 6",
++     "line 2: [[[\"alt\",\"🪿\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🪿\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1fabf.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++     "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"alt\",\"🪿\"],[\"code\",false],[\"custom\",false],[\"lang\",\"\"],[\"source\",\"🪿\"],[\"src\",\"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1fabf.svg\"],[\"startCodeBlock\",false],[\"title\",\"\"],[\"type\",\"emoji\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:75:56
+     73|     await settle();
+     74|     const expected = `>>> ${pasted}${base.slice('>>> '.length)}`;
+     75|     expect([textOf(editor), freshDifferences(editor)]).toEqual([expect…
+       |                                                        ^
+     76|   });
+     77| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/61]⎯
+

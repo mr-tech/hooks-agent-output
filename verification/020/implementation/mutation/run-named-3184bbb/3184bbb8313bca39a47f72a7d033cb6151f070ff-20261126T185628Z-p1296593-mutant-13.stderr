@@ -1,0 +1,425 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for insert at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for insert at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for insert at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for backspace at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for backspace at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for backspace at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for delete at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for delete at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for delete at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'code lines in a fence' > are equal at 200 lines and at the top size for insert at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'code lines in a fence' > are equal at 200 lines and at the top size for backspace at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'code lines in a fence' > are equal at 200 lines and at the top size for delete at the line's middle
+AssertionError: expected { total: 4095 } to deeply equal { total: 399 }
+
+- Expected
++ Received
+
+  {
+-   "total": 399,
++   "total": 4095,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for enter at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for enter at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'plain lines' > are equal at 200 lines and at the top size for enter at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'code lines in a fence' > are equal at 200 lines and at the top size for enter at the line's middle
+AssertionError: expected { total: 4098 } to deeply equal { total: 402 }
+
+- Expected
++ Received
+
+  {
+-   "total": 402,
++   "total": 4098,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for insert at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for insert at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for insert at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for backspace at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for backspace at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for delete at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for delete at the line's middle
+AssertionError: expected { total: 1023 } to deeply equal { total: 99 }
+
+- Expected
++ Received
+
+  {
+-   "total": 99,
++   "total": 1023,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for backspace at the line's start
+AssertionError: expected { total: 1025 } to deeply equal { total: 101 }
+
+- Expected
++ Received
+
+  {
+-   "total": 101,
++   "total": 1025,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for delete at the line's end
+AssertionError: expected { total: 1028 } to deeply equal { total: 104 }
+
+- Expected
++ Received
+
+  {
+-   "total": 104,
++   "total": 1028,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for enter at the line's start
+AssertionError: expected { total: 1031 } to deeply equal { total: 107 }
+
+- Expected
++ Received
+
+  {
+-   "total": 107,
++   "total": 1031,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for enter at the line's middle
+AssertionError: expected { total: 1030 } to deeply equal { total: 106 }
+
+- Expected
++ Received
+
+  {
+-   "total": 106,
++   "total": 1030,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 1029 } to deeply equal { total: 105 }
+
+- Expected
++ Received
+
+  {
+-   "total": 105,
++   "total": 1029,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for insert at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for insert at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for backspace at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for backspace at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for delete at the line's start
+AssertionError: expected { total: 2729 } to deeply equal { total: 401 }
+
+- Expected
++ Received
+
+  {
+-   "total": 401,
++   "total": 2729,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for delete at the line's end
+AssertionError: expected { total: 2730 } to deeply equal { total: 402 }
+
+- Expected
++ Received
+
+  {
+-   "total": 402,
++   "total": 2730,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for enter at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the many-unit text' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 2732 } to deeply equal { total: 404 }
+
+- Expected
++ Received
+
+  {
+-   "total": 404,
++   "total": 2732,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'empty lines' > are equal at 200 lines and at the top size for insert at the line's start
+AssertionError: expected { total: 8193 } to deeply equal { total: 399 }
+
+- Expected
++ Received
+
+  {
+-   "total": 399,
++   "total": 8193,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'empty lines' > are equal at 200 lines and at the top size for backspace at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'empty lines' > are equal at 200 lines and at the top size for delete at the line's start
+AssertionError: expected { total: 8191 } to deeply equal { total: 397 }
+
+- Expected
++ Received
+
+  {
+-   "total": 397,
++   "total": 8191,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'empty lines' > are equal at 200 lines and at the top size for enter at the line's start
+AssertionError: expected { total: 8196 } to deeply equal { total: 402 }
+
+- Expected
++ Received
+
+  {
+-   "total": 402,
++   "total": 8196,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for insert at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for insert at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for backspace at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for delete at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for delete at the line's end
+AssertionError: expected { total: 1999 } to deeply equal { total: 399 }
+
+- Expected
++ Received
+
+  {
+-   "total": 399,
++   "total": 1999,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for backspace at the line's end
+AssertionError: expected { total: 2001 } to deeply equal { total: 401 }
+
+- Expected
++ Received
+
+  {
+-   "total": 401,
++   "total": 2001,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for enter at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines holding an emoji' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 2002 } to deeply equal { total: 402 }
+
+- Expected
++ Received
+
+  {
+-   "total": 402,
++   "total": 2002,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes
+AssertionError: expected 398 to be less than or equal to 394
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:214:28
+    212|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    213|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+    214|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+       |                            ^
+    215|   }, 120_000);
+    216| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/60]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes
+AssertionError: expected 399 to be less than or equal to 200
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:214:28
+    212|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    213|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+    214|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+       |                            ^
+    215|   }, 120_000);
+    216| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/60]⎯
+

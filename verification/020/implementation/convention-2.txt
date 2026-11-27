@@ -1,0 +1,31 @@
+FAIL eslint src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:15 — import/order: There should be no empty line within import group
+FAIL eslint src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:15 — import/no-duplicates: '/usr/local/bin/hooks/website/src/utils/markdown/engine.ts' imported multiple times.
+FAIL eslint src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:17 — import/no-duplicates: '/usr/local/bin/hooks/website/src/utils/markdown/engine.ts' imported multiple times.
+FAIL eslint src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:54 — max-len: This line has a length of 101. Maximum allowed is 100.
+FAIL eslint src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:12 — max-len: This line has a length of 103. Maximum allowed is 100.
+FAIL eslint src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:278 — max-len: This line has a length of 111. Maximum allowed is 100.
+SKIP src/components/SlateEditor/utils/__tests__/withNormalizeNode.engine-not-ready.test.tsx: not examined — missing file
+SKIP src/components/SlateEditor/utils/__tests__/withNormalizeNode.fence-and-quote-time.bench.ts: not examined — missing file
+SKIP src/components/SlateEditor/utils/__tests__/withNormalizeNode.keystroke-run-unit-builds.test.tsx: not examined — missing file
+SKIP src/components/SlateEditor/utils/__tests__/withNormalizeNode.keystroke-time.bench.ts: not examined — missing file
+SKIP src/components/SlateEditor/utils/__tests__/withNormalizeNode.quote-continues-on-enter.test.tsx: not examined — missing file
+SKIP src/components/SlateEditor/utils/withNormalizeNode.ts: not examined — missing file
+SKIP .playwright-mcp/a2-empty-textdisplay.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/a2-v2b.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/a4-send-empty.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/a6-state.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/a7-send-filled.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/b1-section.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/b2-thumb.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/b3-gallery-alt.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/b3-gallery.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-41-text-displays-base.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-41-text-displays-tip.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-content-2100-tip.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-control-valid-v2-tip.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-embed-description-4097-tip.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-empty-username-base.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-empty-username-tip.png: not examined — extension .png is outside the examined set
+SKIP .playwright-mcp/c-fresh-text-display-tip.png: not examined — extension .png is outside the examined set
+SKIP id-token, basename: /usr/local/bin/hooks/agent-output/CLAUDE.md states an ID-token class this checker does not implement verbatim (the hooks line at cca22fd) — the checks did not run
+convention-check: 43 file(s) examined, 23 not examined, 32 test file(s); 6 FAIL, 0 CANDIDATE, 24 SKIP

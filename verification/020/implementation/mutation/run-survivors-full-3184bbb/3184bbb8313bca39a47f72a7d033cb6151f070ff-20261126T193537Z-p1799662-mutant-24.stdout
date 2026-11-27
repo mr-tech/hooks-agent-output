@@ -1,0 +1,91 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-survivors-full-3184bbb/20261126T193537Z-p1799662/mutant-24
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 10 failed) 9017ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 72ms
+     × keeps the text of each text of the 106 link inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 22ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 496ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 346ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 92ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 25ms
+     × keeps the text of each text of the 106 link inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 10ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 301ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 290ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 33ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1087 tests | 66 failed) 8746ms
+       × leaves nothing for the passes run again over every line to change 6ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (155 tests | 3 failed) 14570ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 13ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 16ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 9ms
+
+ Test Files  3 failed | 242 passed (245)
+      Tests  79 failed | 5211 passed (5290)
+   Start at  21:10:09
+   Duration  250.26s (transform 6.65s, setup 595ms, import 109.62s, tests 275.23s, environment 74.94s)
+

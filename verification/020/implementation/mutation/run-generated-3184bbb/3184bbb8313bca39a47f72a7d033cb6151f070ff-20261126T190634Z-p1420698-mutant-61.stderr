@@ -1,0 +1,92 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+AssertionError: expected [ 'div', 'code', 'div', 'div' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+    "code",
+    "div",
+-   "blockQuote",
++   "div",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:45:92
+     43|   it('still keep a fence and a quote line, which take no engine input'…
+     44|     const editor = editorHolding('```\nx\n```\n> q', 'content');
+     45|     expect((editor.children as Element[]).map((line) => (line.code ? '…
+       |                                                                                            ^
+     46|     Transforms.select(editor, Editor.end(editor, [3]));
+     47|     editor.insertBreak();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after Delete at the end of a quote line
+AssertionError: expected '> a> b\n> c' to be '> ab\n> c' // Object.is equality
+
+- Expected
++ Received
+
+- > ab
++ > a> b
+  > c
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:269:28
+    267|     editor.deleteForward('character');
+    268|     await settle();
+    269|     expect(textOf(editor)).toBe('> ab\n> c');
+       |                            ^
+    270|     editor.undo();
+    271|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+AssertionError: expected '>>> a cd' to be '>>> ad' // Object.is equality
+
+Expected: ">>> ad"
+Received: ">>> a cd"
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:280:28
+    278|     editor.deleteFragment();
+    279|     await settle();
+    280|     expect(textOf(editor)).toBe('>>> ad');
+       |                            ^
+    281|     editor.undo();
+    282|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > quotes every line after a block quote opening, the opening marker stored on the first
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(1) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -13,10 +13,9 @@
+      "children": [
+        "b",
+      ],
+      "code": false,
+      "lang": "",
+-     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "blockQuote",
++     "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:68:32
+     66|
+     67|   it('quotes every line after a block quote opening, the opening marke…
+     68|     expect(loaded('>>> a\nb')).toEqual([
+       |                                ^
+     69|       {
+     70|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

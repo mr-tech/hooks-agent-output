@@ -1,0 +1,32 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-21
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx (46 tests | 22 failed) 626ms
+       × typed is saved as typed 93ms
+       × pasted is saved as pasted 26ms
+       × typed is saved as typed 18ms
+       × pasted is saved as pasted 11ms
+       × typed is saved as typed 13ms
+       × pasted is saved as pasted 10ms
+       × typed is saved as typed 12ms
+       × pasted is saved as pasted 7ms
+       × typed is saved as typed 13ms
+       × pasted is saved as pasted 8ms
+       × typed is saved as typed 11ms
+       × pasted is saved as pasted 8ms
+       × typed is saved as typed 11ms
+       × pasted is saved as pasted 6ms
+       × typed is saved as typed 11ms
+       × pasted is saved as pasted 7ms
+     × is saved as inserted on content 19ms
+     × is saved as inserted on embedDescription 17ms
+     × is saved as inserted on fieldValue 19ms
+     × is saved as inserted on v2Text 21ms
+     × is saved as inserted on embedTitle 17ms
+     × is saved as inserted on embedTitleWithUrl 17ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  22 failed | 1111 passed (1133)
+   Start at  19:04:17
+   Duration  7.26s (transform 436ms, setup 43ms, import 1.37s, tests 6.86s, environment 1.24s)
+

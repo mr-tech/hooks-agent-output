@@ -1,0 +1,320 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 5,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 5,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+AssertionError: expected [ { path: [ +0, 1, +0 ], …(1) }, …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "offset": 0,
+      "path": [
+        0,
+-       2,
++       1,
++       0,
+      ],
+    },
+    {
+      "offset": 0,
+      "path": [
++       0,
++       1,
+        0,
+-       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 6,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 6,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 12 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:205:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:197:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:233:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:258:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:258:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:277:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

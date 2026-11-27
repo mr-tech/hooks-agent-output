@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-96
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 2 failed) 77ms
+     × puts a caret on the element at the same place in the text 10ms
+     × puts a caret on a second element at the same place in the text 3ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 251 passed (253)
+   Start at  19:17:11
+   Duration  5.38s (transform 562ms, setup 48ms, import 1.15s, tests 5.20s, environment 2.76s)
+

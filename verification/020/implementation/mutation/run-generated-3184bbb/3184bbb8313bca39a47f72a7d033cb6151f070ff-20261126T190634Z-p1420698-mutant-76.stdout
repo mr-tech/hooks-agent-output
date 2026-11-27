@@ -1,0 +1,17 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-76
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 7 failed) 132ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 7ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 1ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 2ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 5ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 3ms
+     × on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket 4ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  7 failed | 246 passed (253)
+   Start at  19:14:59
+   Duration  5.23s (transform 535ms, setup 50ms, import 1.13s, tests 5.05s, environment 2.59s)
+

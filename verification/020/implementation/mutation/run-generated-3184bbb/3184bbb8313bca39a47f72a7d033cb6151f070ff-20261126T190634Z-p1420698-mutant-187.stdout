@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-187
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 14 failed) 148ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 8ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 2ms
+     × at the end of a plain line saves what the table says 3ms
+     × at the end of a plain line followed by a line saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 3ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 1ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 2ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 98ms
+     × after Enter in the middle of a plain line 8ms
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  15 failed | 238 passed (253)
+   Start at  19:27:17
+   Duration  5.41s (transform 586ms, setup 58ms, import 1.17s, tests 5.28s, environment 2.67s)
+

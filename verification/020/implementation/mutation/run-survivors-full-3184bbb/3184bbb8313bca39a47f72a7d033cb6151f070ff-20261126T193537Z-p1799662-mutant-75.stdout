@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-survivors-full-3184bbb/20261126T193537Z-p1799662/mutant-75
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (10 tests | 4 failed) 324ms
+     × on a plain line writes nothing to the clipboard and leaves the text 13ms
+     × on a quote line writes nothing to the clipboard and leaves the text 8ms
+     × on a plain line writes nothing to the clipboard and leaves the text 8ms
+     × on a quote line writes nothing to the clipboard and leaves the text 11ms
+
+ Test Files  1 failed | 244 passed (245)
+      Tests  4 failed | 5286 passed (5290)
+   Start at  00:30:42
+   Duration  241.41s (transform 6.81s, setup 627ms, import 110.39s, tests 255.27s, environment 74.94s)
+

@@ -1,0 +1,18 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-21
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts (2 tests | 2 failed) 41ms
+     × matches the frozen box on every input, an emoji element's source characters left out 12ms
+     × marks the fence that closes and opens again on one line as syntax, by the Slate layer's fence parity 3ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts (5 tests | 5 failed) 31ms
+     × parses a unit of 51 text nodes once 4ms
+     × parses a unit of three lines once, and a unit after a code block once more 1ms
+     × parses only the edited element's unit on the next pass, with its new text 1ms
+       × parses none again when 512 units are drawn twice 1ms
+       × keeps the second unit and parses the oldest again, when 513 units have been drawn 1ms
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  7 failed | 7 passed (14)
+   Start at  19:08:56
+   Duration  2.21s (transform 247ms, setup 14ms, import 629ms, tests 1.37s, environment 630ms)
+

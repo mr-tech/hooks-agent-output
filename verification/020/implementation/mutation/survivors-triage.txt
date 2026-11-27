@@ -1,0 +1,52 @@
+NM-21: the passes apply after an undo
+codeFence reader: a second reader of code state (indented lines)
+index.tsx:126:true :: true)  =>  false)
+onKeyDown.ts:50:if-false :: if (!  =>  if (false && !
+withPasses.ts:39:if-false :: if (!w  =>  if (false && !w
+withPasses.ts:104:if-false :: if (des  =>  if (false && des
+withPasses.ts:106:> :: a > 0  =>  a >= 0
+withPasses.ts:106:num :: > 0)  =>  > 1)
+withPasses.ts:128:if-false :: if (af  =>  if (false && af
+withPasses.ts:128:!== :: e !== t  =>  e === t
+withPasses.ts:159:num:2 :: h[1]]  =>  h[2]]
+withPasses.ts:166:< :: i < l  =>  i <= l
+withPasses.ts:196:walk-first :: > spans.s  =>  > (Array.isArray(spans) ? spans.slice(0, 1) : spans).s
+withPasses.ts:196:walk-last :: > spans.s  =>  > (Array.isArray(spans) ? spans.slice(-1) : spans).s
+withPasses.ts:198:num :: - 1; k  =>  - 2; k
+withPasses.ts:198:>= :: k >= 0  =>  k > 0
+withPasses.ts:198:num:2 :: >= 0; k  =>  >= 1; k
+withPasses.ts:201:walk-last :: children.slice(0, k)  =>  (Array.isArray(children.slice(0, k)) ? children.slice(0, k).slice(-1) : children.slice(0, k))
+withPasses.ts:201:num :: ce(0, k  =>  ce(1, k
+withPasses.ts:201:num:2 :: ngth, 0);  =>  ngth, 1);
+withPasses.ts:215:walk-first :: emojiSpansHeld(lineAt(editor, index))  =>  (Array.isArray(emojiSpansHeld(lineAt(editor, index))) ? emojiSpansHeld(lineAt(editor, index)).slice(0, 1) : em
+withPasses.ts:215:walk-last :: emojiSpansHeld(lineAt(editor, index))  =>  (Array.isArray(emojiSpansHeld(lineAt(editor, index))) ? emojiSpansHeld(lineAt(editor, index)).slice(-1) : emoj
+withPasses.ts:235:if-false :: if (!e  =>  if (false && !e
+withPasses.ts:235:|| :: n || (  =>  n && (
+withPasses.ts:235:=== :: r === u  =>  r !== u
+withPasses.ts:237:walk-first :: spans.fi  =>  (Array.isArray(spans) ? spans.slice(0, 1) : spans).fi
+withPasses.ts:237:walk-last :: spans.fi  =>  (Array.isArray(spans) ? spans.slice(-1) : spans).fi
+withPasses.ts:237:<= :: t <= s  =>  t < s
+withPasses.ts:251:if-false :: if (!c  =>  if (false && !c
+withPasses.ts:254:if-false :: ; if (line.t  =>  ; if (false && line.t
+withPasses.ts:282:false :: ed = false; l  =>  ed = true; l
+withPasses.ts:295:false :: n false;  =>  n true;
+withPasses.ts:302:< :: x < f  =>  x <= f
+withPasses.ts:302:<:2 :: & index < editor.  =>  & index <= editor.
+withPasses.ts:331:walk-last :: = editor.operations.s  =>  = (Array.isArray(editor.operations) ? editor.operations.slice(-1) : editor.operations).s
+withPasses.ts:334:&& :: d && !  =>  d || !
+withPasses.ts:342:if-false :: ndo(); if (editor.oper  =>  ndo(); if (false && editor.oper
+withPasses.ts:342:> :: ); if (editor.operations.length > before) afterHistory = true; };  =>  ); if (editor.operations.length >= before) afterHistory = true; };
+withPasses.ts:342:true :: story = true; };  =>  story = false; };
+withPasses.ts:347:if-false :: edo(); if (editor.oper  =>  edo(); if (false && editor.oper
+withPasses.ts:347:> :: ); if (editor.operations.length > before) afterHistory = true; };  =>  ); if (editor.operations.length >= before) afterHistory = true; };
+withPasses.ts:347:true :: story = true; };  =>  story = false; };
+withPasses.ts:351:num:2 :: [0] : -1; c  =>  [0] : -2; c
+withPasses.ts:354:if-false :: if (lineI  =>  if (false && lineI
+withPasses.ts:354:|| :: 0 || l  =>  0 && l
+withPasses.ts:354:>= :: 1 >= e  =>  1 > e
+withPasses.ts:356:num:2 :: 1, 1);  =>  1, 2);
+withPasses.ts:367:num:2 :: [0] : -1;  =>  [0] : -2;
+withPasses.ts:369:false :: ed = false;  =>  ed = true;
+withPasses.ts:372:&& :: d && l  =>  d || l
+withPasses.ts:382:&& :: )) && Point.eq  =>  )) || Point.eq
+withPasses.ts:384:num:3 :: 0, 1);  =>  0, 2);

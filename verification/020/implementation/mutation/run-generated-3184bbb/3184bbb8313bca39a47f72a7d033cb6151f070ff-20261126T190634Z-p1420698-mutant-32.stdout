@@ -1,0 +1,18 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-32
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 3 failed) 71ms
+     × keeps an emoji typed into a fenced code line as text 8ms
+     × puts an emoji element of the second line of a code block back to text 2ms
+     × puts each emoji element of a fenced code line back to text 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 56ms
+     × makes an emoji element from the line text, and none on a code line 9ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 2 failed) 4063ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 2082ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1954ms
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  6 failed | 247 passed (253)
+   Start at  19:09:55
+   Duration  5.17s (transform 566ms, setup 54ms, import 1.11s, tests 5.06s, environment 2.52s)
+

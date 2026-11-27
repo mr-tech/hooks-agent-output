@@ -1,0 +1,160 @@
+[
+ {
+  "id": "NM-21: the passes apply after an undo",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    undo();\n    if (editor.operations.length > before) afterHistory = true;",
+  "new": "    undo();"
+ },
+ {
+  "id": "codeFence reader: a second reader of code state (indented lines)",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      code: isCodeLine(fence, text), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+  "new": "      code: isCodeLine(fence, text) || text.startsWith('    '), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,"
+ },
+ {
+  "id": "withPasses.ts:334:&&",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "d && !",
+  "new": "d || !",
+  "op": "&&",
+  "line": 334,
+  "text": "if (edited && !skip) runPasses(editor, options, known);"
+ },
+ {
+  "id": "withPasses.ts:342:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "ndo();\n    if (editor.oper",
+  "new": "ndo();\n    if (false && editor.oper",
+  "op": "if-false",
+  "line": 342,
+  "text": "if (editor.operations.length > before) afterHistory = true;"
+ },
+ {
+  "id": "withPasses.ts:342:>",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": ");\n    if (editor.operations.length > before) afterHistory = true;\n  };\n ",
+  "new": ");\n    if (editor.operations.length >= before) afterHistory = true;\n  };\n ",
+  "op": ">",
+  "line": 342,
+  "text": "if (editor.operations.length > before) afterHistory = true;"
+ },
+ {
+  "id": "withPasses.ts:342:true",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "story = true;\n  };\n ",
+  "new": "story = false;\n  };\n ",
+  "op": "true",
+  "line": 342,
+  "text": "if (editor.operations.length > before) afterHistory = true;"
+ },
+ {
+  "id": "withPasses.ts:347:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "edo();\n    if (editor.oper",
+  "new": "edo();\n    if (false && editor.oper",
+  "op": "if-false",
+  "line": 347,
+  "text": "if (editor.operations.length > before) afterHistory = true;"
+ },
+ {
+  "id": "withPasses.ts:347:>",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": ");\n    if (editor.operations.length > before) afterHistory = true;\n  };\n\n",
+  "new": ");\n    if (editor.operations.length >= before) afterHistory = true;\n  };\n\n",
+  "op": ">",
+  "line": 347,
+  "text": "if (editor.operations.length > before) afterHistory = true;"
+ },
+ {
+  "id": "withPasses.ts:347:true",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "story = true;\n  };\n\n",
+  "new": "story = false;\n  };\n\n",
+  "op": "true",
+  "line": 347,
+  "text": "if (editor.operations.length > before) afterHistory = true;"
+ },
+ {
+  "id": "withPasses.ts:302:<",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "x < f",
+  "new": "x <= f",
+  "op": "<",
+  "line": 302,
+  "text": "for (let index = first; index < first + count && index < editor.children.length; index += 1) {"
+ },
+ {
+  "id": "withPasses.ts:302:<:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "& index < editor.",
+  "new": "& index <= editor.",
+  "op": "<",
+  "line": 302,
+  "text": "for (let index = first; index < first + count && index < editor.children.length; index += 1) {"
+ },
+ {
+  "id": "withPasses.ts:356:num:2",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "1, 1);\n",
+  "new": "1, 2);\n",
+  "op": "num",
+  "line": 356,
+  "text": "else stripCreated(editor, lineIndex + 1, 1);"
+ },
+ {
+  "id": "withPasses.ts:354:if-false",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "\n    if (lineI",
+  "new": "\n    if (false && lineI",
+  "op": "if-false",
+  "line": 354,
+  "text": "if (lineIndex < 0 || lineIndex + 1 >= editor.children.length) return;"
+ },
+ {
+  "id": "withPasses.ts:331:walk-last",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "= editor.operations.s",
+  "new": "= (Array.isArray(editor.operations) ? editor.operations.slice(-1) : editor.operations).s",
+  "op": "walk-last",
+  "line": 331,
+  "text": "const edited = editor.operations.some((op) => op.type !== 'set_selection');"
+ },
+ {
+  "id": "withPasses.ts:382:&&",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "))\n      && Point.eq",
+  "new": "))\n      || Point.eq",
+  "op": "&&",
+  "line": 382,
+  "text": "&& Point.equals(Range.end(selection), Editor.end(editor, []));"
+ },
+ {
+  "id": "onKeyDown.ts:50:if-false",
+  "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+  "old": " if (!",
+  "new": " if (false && !",
+  "op": "if-false",
+  "line": 50,
+  "text": "if (!collapsed && editor.selection) Transforms.delete(editor, { at: editor.selection });"
+ },
+ {
+  "id": "index.tsx:126:true",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": " true)",
+  "new": " false)",
+  "op": "true",
+  "line": 126,
+  "text": "onCut={useMemo(() => onCopy(editor, true), [])}"
+ },
+ {
+  "id": "NM-15 against the history selections",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  Transforms.select(editor, next);",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts",
+   "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ }
+]

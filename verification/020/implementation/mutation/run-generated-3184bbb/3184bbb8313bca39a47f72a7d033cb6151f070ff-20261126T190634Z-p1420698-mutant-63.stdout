@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-63
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 57ms
+     × quotes every line after a block quote opening, the opening marker stored on the first 8ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 252 passed (253)
+   Start at  19:13:25
+   Duration  5.30s (transform 590ms, setup 59ms, import 1.17s, tests 5.12s, environment 2.66s)
+

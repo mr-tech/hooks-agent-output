@@ -1,0 +1,21 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-23
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 4 failed) 55ms
+     × marks the lines inside a fence as code lines with the fence language 10ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 4ms
+     × makes an emoji element from the line text, and none on a code line 3ms
+     × recognises no fence and no quote in a field without line structure 1ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (16 tests | 6 failed) 21912ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 4212ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 3669ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4477ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 3452ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 2937ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 3000ms
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 15 passed (25)
+   Start at  19:04:29
+   Duration  23.84s (transform 473ms, setup 10ms, import 1.31s, tests 21.97s, environment 620ms)
+

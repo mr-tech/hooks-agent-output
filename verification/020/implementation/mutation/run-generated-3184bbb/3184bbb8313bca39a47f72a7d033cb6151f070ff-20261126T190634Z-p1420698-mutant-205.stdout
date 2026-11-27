@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-205
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 2 failed) 113ms
+     × after Backspace that removes an emoji element 13ms
+     × after Delete that removes an emoji element 4ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 251 passed (253)
+   Start at  19:29:15
+   Duration  5.18s (transform 575ms, setup 53ms, import 1.14s, tests 5.01s, environment 2.57s)
+

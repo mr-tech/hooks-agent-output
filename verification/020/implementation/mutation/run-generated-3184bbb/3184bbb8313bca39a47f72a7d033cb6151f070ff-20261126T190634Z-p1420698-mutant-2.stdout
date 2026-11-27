@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-2
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts (5 tests | 2 failed) 114ms
+     × parses only the edited element's unit on the next pass, with its new text 8ms
+       × keeps the second unit and parses the oldest again, when 513 units have been drawn 29ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 12 passed (14)
+   Start at  19:07:51
+   Duration  2.27s (transform 259ms, setup 13ms, import 657ms, tests 1.55s, environment 664ms)
+

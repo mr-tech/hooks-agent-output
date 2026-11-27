@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-83
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 1 failed) 122ms
+     × is cleared when the marker of a carried code line is deleted by hand 8ms
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 252 passed (253)
+   Start at  19:15:45
+   Duration  5.22s (transform 580ms, setup 58ms, import 1.19s, tests 5.10s, environment 2.55s)
+

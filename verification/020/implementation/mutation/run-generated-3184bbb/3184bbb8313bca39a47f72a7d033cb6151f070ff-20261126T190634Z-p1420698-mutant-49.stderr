@@ -1,0 +1,722 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 47 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+Error: Cannot find a descendant at path [2,0] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/path.ts:8:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:159:27
+ ❯ path node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:905:18
+ ❯ path node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/nodes.ts:35:25
+ ❯ _iterableToArrayLimit .yarn/berry/cache/@babel-runtime-npm-7.23.2-d013d6cf7e-10.zip/node_modules/@babel/runtime/helpers/iterableToArrayLimit.js:15:33
+ ❯ _slicedToArray .yarn/berry/cache/@babel-runtime-npm-7.23.2-d013d6cf7e-10.zip/node_modules/@babel/runtime/helpers/slicedToArray.js:6:32
+ ❯ _slicedToArray node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/insert-nodes.ts:78:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+Error: Cannot find a descendant at path [1,0] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[]}],"operations":[],"selection":null,"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:365:17
+ ❯ first node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/path.ts:8:33
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:159:27
+ ❯ path node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:905:18
+ ❯ path node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/nodes.ts:35:25
+ ❯ _iterableToArrayLimit .yarn/berry/cache/@babel-runtime-npm-7.23.2-d013d6cf7e-10.zip/node_modules/@babel/runtime/helpers/iterableToArrayLimit.js:15:33
+ ❯ _slicedToArray .yarn/berry/cache/@babel-runtime-npm-7.23.2-d013d6cf7e-10.zip/node_modules/@babel/runtime/helpers/slicedToArray.js:6:32
+ ❯ _slicedToArray node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/insert-nodes.ts:78:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a code line inside a fence opened on a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared when the marker of a carried code line is deleted by hand
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared by Backspace after the carried marker of a code line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes the marker only with the caret right after it, as the first text of a collapsed selection
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes one character, not the marker, with the caret at the end of a second text node of the line
+Error: Cannot get the end point in the node at path [] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-text/delete-text.ts:57:30
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+     57|   const children: Line['children'] = [];
+     58|   let at = 0;
+     59|   spans.forEach((span) => {
+       |         ^
+     60|     children.push({ type: 'span', text: text.slice(at, span.start) });
+     61|     children.push(emojiElementOf(span));
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says
+Error: Cannot get the end point in the node at path [1] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ enterAt src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:26:55
+     24| const enterAt = async (text: string, line: number, offset: number | 'e…
+     25|   const editor = holding(text);
+     26|   Transforms.select(editor, offset === 'end' ? Editor.end(editor, [lin…
+       |                                                       ^
+     27|   editor[split]();
+     28|   await settle();
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says
+Error: Cannot get the end point in the node at path [2] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ enterAt src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:26:55
+     24| const enterAt = async (text: string, line: number, offset: number | 'e…
+     25|   const editor = holding(text);
+     26|   Transforms.select(editor, offset === 'end' ? Editor.end(editor, [lin…
+       |                                                       ^
+     27|   editor[split]();
+     28|   await settle();
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:70:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A paste holding a line break > into a code line inside a fence opened on a plain line saves exactly what was pasted, adding no marker
+Error: Cannot get the end point in the node at path [1] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:83:38
+     81|   ] as const)('%s saves exactly what was pasted, adding no marker', as…
+     82|     const editor = holding(text);
+     83|     Transforms.select(editor, Editor.end(editor, [line]));
+       |                                      ^
+     84|     pasteAtSelection(editor, 'x\ny');
+     85|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a code line inside a fence opened on a plain line does what the table says
+Error: Cannot get the start point in the node at path [1] because it has no start text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:108:38
+    106|   ] as const)('on %s does what the table says', async (_name, text, li…
+    107|     const editor = holding(text);
+    108|     Transforms.select(editor, Editor.start(editor, [line]));
+       |                                      ^
+    109|     await pressBackspace(editor);
+    110|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker inside a fence opened on a quote line
+AssertionError: expected '> ```\n> > x\n> > ```' to be '> ```\n> x\n> ```' // Object.is equality
+
+- Expected
++ Received
+
+  > ```
+- > x
+- > ```
++ > > x
++ > > ```
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:145:28
+    143|     Transforms.select(editor, Editor.end(editor, [0]));
+    144|     await typeKeys(editor, '\n> x\n> ```');
+    145|     expect(textOf(editor)).toBe('> ```\n> x\n> ```');
+       |                            ^
+    146|   });
+    147|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/47]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line
+AssertionError: expected '> ```a\n> > \nb' to be '> ```a\n> \nb' // Object.is equality
+
+- Expected
++ Received
+
+  > ```a
+- > 
++ > > 
+  b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:154:28
+    152|     Transforms.select(editor, Editor.end(editor, [1]));
+    153|     await typeKeys(editor, '> ');
+    154|     expect(textOf(editor)).toBe('> ```a\n> \nb');
+       |                            ^
+    155|   });
+    156| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -7,22 +7,18 @@
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+-     "children": [
+-       "x",
+-     ],
++     "children": [],
+      "code": true,
+      "lang": "js",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+    {
+-     "children": [
+-       "```",
+-     ],
++     "children": [],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a quote-led text pasted at the start of a multi-line quote > "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds
+Error: Cannot get the end point in the node at path [] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-text/delete-text.ts:57:30
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -18,22 +18,18 @@
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+-     "children": [
+-       "🙂",
+-     ],
++     "children": [],
+      "code": true,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+    {
+-     "children": [
+-       "```",
+-     ],
++     "children": [],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after the third backtick of a fence
+AssertionError: expected { collapsed: true, text: '```z\n' } to deeply equal { collapsed: true, text: '```z\na' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+    "text": "```z
+- a",
++ ",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:87:42
+     85|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     86|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     87|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     88|   });
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo
+Error: Cannot get the start point in the node at path [1] because it has no start text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+Error: Cannot get the start point in the node at path [2] because it has no start text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/start.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:177:29
+ ❯ start node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:957:18
+ ❯ editsOnEachLine src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:40:50
+     38|       for (const place of ['start', 'end'] as const) {
+     39|         const editor = editorHolding(text, SURFACE);
+     40|         const point = place === 'start' ? Editor.start(editor, [line])…
+       |                                                  ^
+     41|         Transforms.select(editor, point);
+     42|         editor.insertText(key);
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:64:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/47]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+Error: Cannot get the end point in the node at path [2] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/point.ts:23:12
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:162:29
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:917:18
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/end.ts:4:16
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:132:25
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:776:18
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:86:38
+     84|     editor.insertText('x');
+     85|     await settle();
+     86|     Transforms.select(editor, Editor.end(editor, [last]));
+       |                                      ^
+     87|     editor.insertText('y');
+     88|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/47]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 23 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot get the end point in the node at path [] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3909:13
+ ❯ Object.point$1 [as point] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6435:20
+ ❯ Object.point node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1796:19
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3245:17
+ ❯ Object.end$1 [as end] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6255:18
+ ❯ Object.end node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1693:19
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4487:29
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot get the end point in the node at path [] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3909:13
+ ❯ Object.point$1 [as point] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6435:20
+ ❯ Object.point node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1796:19
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3245:17
+ ❯ Object.end$1 [as end] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6255:18
+ ❯ Object.end node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1693:19
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4487:29
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: Cannot get the end point in the node at path [] because it has no end text node.
+ ❯ point node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3909:13
+ ❯ Object.point$1 [as point] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6435:20
+ ❯ Object.point node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1796:19
+ ❯ end node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3245:17
+ ❯ Object.end$1 [as end] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6255:18
+ ❯ Object.end node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1693:19
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4487:29
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'forEach')
+ ❯ childrenOf src/components/SlateEditor/utils/withPasses.ts:59:9
+ ❯ src/components/SlateEditor/utils/withPasses.ts:90:31
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:78:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:272:7
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:271:12
+ ❯ Object.editor.onChange src/components/SlateEditor/utils/withPasses.ts:334:26
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

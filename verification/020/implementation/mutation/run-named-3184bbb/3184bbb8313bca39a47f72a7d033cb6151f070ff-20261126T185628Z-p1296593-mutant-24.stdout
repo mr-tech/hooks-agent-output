@@ -1,0 +1,35 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-24
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 18 failed) 59ms
+     × keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements 14ms
+     × keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "a:smile:b" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements 1ms
+     × turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed 9ms
+     × turns an emoji into an element when it arrives as a text node in a line that was already settled 5ms
+     × turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it 2ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 1ms
+     × puts an emoji element back to text once a web address is typed in front of it 1ms
+     × puts an emoji element of the second line of a code block back to text 3ms
+     × puts each emoji element of a fenced code line back to text 1ms
+     × puts a caret on the element at the same place in the text 2ms
+     × puts a caret right after the element at the same place in the text 1ms
+     × puts a caret after the element and a typed backtick at the same place in the text 1ms
+     × puts a caret on a second element at the same place in the text 1ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 1ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (16 tests | 6 failed) 22102ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 4071ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 3725ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 3876ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 3810ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 3307ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 3128ms
+
+ Test Files  2 failed (2)
+      Tests  24 failed | 16 passed (40)
+   Start at  19:04:55
+   Duration  24.02s (transform 482ms, setup 49ms, import 1.31s, tests 22.16s, environment 1.23s)
+

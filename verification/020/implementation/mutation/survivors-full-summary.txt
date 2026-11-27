@@ -1,0 +1,54 @@
+76 {'SURVIVED': 52, 'KILLED': 24}
+24 of 76 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; survivors-3184bbb.json (blob ab4e743818135dcd0837c9a53b773c324bf14424))
+SURVIVED | NM-21: the passes apply after an undo
+SURVIVED | codeFence reader: a second reader of code state (indented lines)
+SURVIVED | index.tsx:126:true
+SURVIVED | onKeyDown.ts:50:if-false
+SURVIVED | withPasses.ts:39:if-false
+SURVIVED | withPasses.ts:104:if-false
+SURVIVED | withPasses.ts:106:>
+SURVIVED | withPasses.ts:106:num
+SURVIVED | withPasses.ts:128:if-false
+SURVIVED | withPasses.ts:128:!==
+SURVIVED | withPasses.ts:159:num:2
+SURVIVED | withPasses.ts:166:<
+SURVIVED | withPasses.ts:196:walk-first
+SURVIVED | withPasses.ts:196:walk-last
+SURVIVED | withPasses.ts:198:num
+SURVIVED | withPasses.ts:198:>=
+SURVIVED | withPasses.ts:198:num:2
+SURVIVED | withPasses.ts:201:walk-last
+SURVIVED | withPasses.ts:201:num
+SURVIVED | withPasses.ts:201:num:2
+SURVIVED | withPasses.ts:215:walk-first
+SURVIVED | withPasses.ts:215:walk-last
+SURVIVED | withPasses.ts:235:if-false
+SURVIVED | withPasses.ts:235:||
+SURVIVED | withPasses.ts:235:===
+SURVIVED | withPasses.ts:237:walk-first
+SURVIVED | withPasses.ts:237:walk-last
+SURVIVED | withPasses.ts:237:<=
+SURVIVED | withPasses.ts:251:if-false
+SURVIVED | withPasses.ts:254:if-false
+SURVIVED | withPasses.ts:282:false
+SURVIVED | withPasses.ts:295:false
+SURVIVED | withPasses.ts:302:<
+SURVIVED | withPasses.ts:302:<:2
+SURVIVED | withPasses.ts:331:walk-last
+SURVIVED | withPasses.ts:334:&&
+SURVIVED | withPasses.ts:342:if-false
+SURVIVED | withPasses.ts:342:>
+SURVIVED | withPasses.ts:342:true
+SURVIVED | withPasses.ts:347:if-false
+SURVIVED | withPasses.ts:347:>
+SURVIVED | withPasses.ts:347:true
+SURVIVED | withPasses.ts:351:num:2
+SURVIVED | withPasses.ts:354:if-false
+SURVIVED | withPasses.ts:354:||
+SURVIVED | withPasses.ts:354:>=
+SURVIVED | withPasses.ts:356:num:2
+SURVIVED | withPasses.ts:367:num:2
+SURVIVED | withPasses.ts:369:false
+SURVIVED | withPasses.ts:372:&&
+SURVIVED | withPasses.ts:382:&&
+SURVIVED | withPasses.ts:384:num:3

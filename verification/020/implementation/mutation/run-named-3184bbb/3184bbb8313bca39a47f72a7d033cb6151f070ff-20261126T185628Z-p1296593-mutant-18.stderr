@@ -1,0 +1,49 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds
+AssertionError: expected [ '> \nza\n> >', [] ] to deeply equal [ '> \nz> a\n> >', [] ]
+
+- Expected
++ Received
+
+  [
+    "> 
+- z> a
++ za
+  > >",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:92:98
+     90|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+     91|     const expected = '> \nz> a\n> >';
+     92|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of data carrying a Slate fragment from elsewhere inserts its plain text alone
+AssertionError: expected [ 'zq', [] ] to deeply equal [ 'zp', [] ]
+
+- Expected
++ Received
+
+  [
+-   "zp",
++   "zq",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:103:94
+    101|     const { data } = dataTransfer({ 'text/plain': 'p', [FRAGMENT]: enc…
+    102|     await drop(mounted, range([[0, 0], 1], [[0, 0], 1]), (editor) => E…
+    103|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, 'zp…
+       |                                                                                              ^
+    104|   });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

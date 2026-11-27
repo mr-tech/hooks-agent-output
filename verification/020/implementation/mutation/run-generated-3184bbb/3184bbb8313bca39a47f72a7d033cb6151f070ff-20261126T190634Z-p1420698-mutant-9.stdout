@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-generated-3184bbb/20261126T190634Z-p1420698/mutant-9
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 86ms
+     × after Backspace that removes an emoji element 4ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (65 tests | 4 failed) 118ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 7ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 3ms
+     × leaves an empty line when the carried marker is removed with Backspace 5ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 3ms
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 84 passed (89)
+   Start at  19:08:23
+   Duration  1.18s (transform 251ms, setup 13ms, import 477ms, tests 204ms, environment 632ms)
+

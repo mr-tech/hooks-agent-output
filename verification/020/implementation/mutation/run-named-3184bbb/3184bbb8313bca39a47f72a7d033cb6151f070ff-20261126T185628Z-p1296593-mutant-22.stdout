@@ -1,0 +1,61 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-22
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 24 failed) 663ms
+     × in "‘" is kept when its line and another line are edited 7ms
+     × in "it‘s" is kept when its line and another line are edited 1ms
+     × in "‘a" is kept when its line and another line are edited 1ms
+     × in "a‘" is kept when its line and another line are edited 1ms
+     × in "`a‘b`" is kept when its line and another line are edited 2ms
+     × in "```\na‘b\n```" is kept when its line and another line are edited 1ms
+     × in "’" is kept when its line and another line are edited 1ms
+     × in "it’s" is kept when its line and another line are edited 1ms
+     × in "’a" is kept when its line and another line are edited 1ms
+     × in "a’" is kept when its line and another line are edited 1ms
+     × in "`a’b`" is kept when its line and another line are edited 1ms
+     × in "```\na’b\n```" is kept when its line and another line are edited 1ms
+     × in "“" is kept when its line and another line are edited 1ms
+     × in "it“s" is kept when its line and another line are edited 1ms
+     × in "“a" is kept when its line and another line are edited 1ms
+     × in "a“" is kept when its line and another line are edited 1ms
+     × in "`a“b`" is kept when its line and another line are edited 1ms
+     × in "```\na“b\n```" is kept when its line and another line are edited 1ms
+     × in "”" is kept when its line and another line are edited 1ms
+     × in "it”s" is kept when its line and another line are edited 1ms
+     × in "”a" is kept when its line and another line are edited 1ms
+     × in "a”" is kept when its line and another line are edited 1ms
+     × in "`a”b`" is kept when its line and another line are edited 1ms
+     × in "```\na”b\n```" is kept when its line and another line are edited 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 55ms
+     × keeps every curly quote as stored 8ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx (46 tests | 24 failed) 517ms
+       × loaded is kept when another character of its line is typed 15ms
+       × loaded alone writes only the stored text 10ms
+       × loaded is kept when another character of its line is typed 9ms
+       × loaded alone writes only the stored text 6ms
+     × loaded is kept when a character is typed on another line 10ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 15ms
+       × loaded is kept when another character of its line is typed 8ms
+       × loaded alone writes only the stored text 4ms
+       × loaded is kept when another character of its line is typed 7ms
+       × loaded alone writes only the stored text 5ms
+     × loaded is kept when a character is typed on another line 8ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 15ms
+       × loaded is kept when another character of its line is typed 7ms
+       × loaded alone writes only the stored text 5ms
+       × loaded is kept when another character of its line is typed 8ms
+       × loaded alone writes only the stored text 5ms
+     × loaded is kept when a character is typed on another line 8ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 17ms
+       × loaded is kept when another character of its line is typed 6ms
+       × loaded alone writes only the stored text 4ms
+       × loaded is kept when another character of its line is typed 6ms
+       × loaded alone writes only the stored text 4ms
+     × loaded is kept when a character is typed on another line 7ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 11ms
+
+ Test Files  3 failed (3)
+      Tests  49 failed | 126 passed (175)
+   Start at  19:04:26
+   Duration  2.43s (transform 457ms, setup 12ms, import 1.34s, tests 1.23s, environment 681ms)
+

@@ -1,0 +1,37 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for enter at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for enter at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 4096 } to deeply equal { total: 400 }
+
+- Expected
++ Received
+
+  {
+-   "total": 400,
++   "total": 4096,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:108:36
+    106|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    107|       expect(small.total).toBeGreaterThanOrEqual(1);
+    108|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    109|     }, 120_000);
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+

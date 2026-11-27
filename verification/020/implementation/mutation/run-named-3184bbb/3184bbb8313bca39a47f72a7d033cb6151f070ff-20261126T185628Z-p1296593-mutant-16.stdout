@@ -1,0 +1,22 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mutwork/run-named-3184bbb/20261126T185628Z-p1296593/mutant-16
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (155 tests | 12 failed) 12223ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 17ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 14ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 13ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 9ms
+     × for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes 10ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 15ms
+     × for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes 10ms
+     × for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes 12ms
+     × for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes 10ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 14ms
+     × for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes 11ms
+     × for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes 12ms
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 143 passed (155)
+   Start at  19:03:27
+   Duration  12.57s (transform 132ms, setup 0ms, import 205ms, tests 12.22s, environment 0ms)
+

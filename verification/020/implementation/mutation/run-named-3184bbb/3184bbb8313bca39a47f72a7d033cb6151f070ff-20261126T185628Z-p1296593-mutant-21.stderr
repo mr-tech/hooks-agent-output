@@ -1,0 +1,160 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > typed is saved as typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > typed is saved as typed
+AssertionError: expected 'it\'s' to be 'it‘s' // Object.is equality
+
+Expected: "it‘s"
+Received: "it's"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:38:37
+     36|       const mounted = mountEditor('', partial, surface);
+     37|       await typeText(mounted, `it${quote}s`);
+     38|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     39|     });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > pasted is saved as pasted
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > pasted is saved as pasted
+AssertionError: expected 'it\'s' to be 'it‘s' // Object.is equality
+
+Expected: "it‘s"
+Received: "it's"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:44:37
+     42|       const mounted = mountEditor('', partial, surface);
+     43|       await pasteText(mounted, `it${quote}s`);
+     44|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     45|     });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > typed is saved as typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > typed is saved as typed
+AssertionError: expected 'it\'s' to be 'it’s' // Object.is equality
+
+Expected: "it’s"
+Received: "it's"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:38:37
+     36|       const mounted = mountEditor('', partial, surface);
+     37|       await typeText(mounted, `it${quote}s`);
+     38|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     39|     });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > pasted is saved as pasted
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > pasted is saved as pasted
+AssertionError: expected 'it\'s' to be 'it’s' // Object.is equality
+
+Expected: "it’s"
+Received: "it's"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:44:37
+     42|       const mounted = mountEditor('', partial, surface);
+     43|       await pasteText(mounted, `it${quote}s`);
+     44|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     45|     });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a full-markdown editor > typed is saved as typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a single-line editor > typed is saved as typed
+AssertionError: expected 'it"s' to be 'it“s' // Object.is equality
+
+Expected: "it“s"
+Received: "it"s"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:38:37
+     36|       const mounted = mountEditor('', partial, surface);
+     37|       await typeText(mounted, `it${quote}s`);
+     38|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     39|     });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a full-markdown editor > pasted is saved as pasted
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > in a single-line editor > pasted is saved as pasted
+AssertionError: expected 'it"s' to be 'it“s' // Object.is equality
+
+Expected: "it“s"
+Received: "it"s"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:44:37
+     42|       const mounted = mountEditor('', partial, surface);
+     43|       await pasteText(mounted, `it${quote}s`);
+     44|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     45|     });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a full-markdown editor > typed is saved as typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a single-line editor > typed is saved as typed
+AssertionError: expected 'it"s' to be 'it”s' // Object.is equality
+
+Expected: "it”s"
+Received: "it"s"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:38:37
+     36|       const mounted = mountEditor('', partial, surface);
+     37|       await typeText(mounted, `it${quote}s`);
+     38|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     39|     });
+     40|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a full-markdown editor > pasted is saved as pasted
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > in a single-line editor > pasted is saved as pasted
+AssertionError: expected 'it"s' to be 'it”s' // Object.is equality
+
+Expected: "it”s"
+Received: "it"s"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:44:37
+     42|       const mounted = mountEditor('', partial, surface);
+     43|       await pasteText(mounted, `it${quote}s`);
+     44|       expect(mounted.writes.at(-1)).toBe(`it${quote}s`);
+       |                                     ^
+     45|     });
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a curly quote inserted as text where the keyboard turned a typed straight quote into it > is saved as inserted on content
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a curly quote inserted as text where the keyboard turned a typed straight quote into it > is saved as inserted on embedDescription
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a curly quote inserted as text where the keyboard turned a typed straight quote into it > is saved as inserted on fieldValue
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a curly quote inserted as text where the keyboard turned a typed straight quote into it > is saved as inserted on v2Text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a curly quote inserted as text where the keyboard turned a typed straight quote into it > is saved as inserted on embedTitle
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a curly quote inserted as text where the keyboard turned a typed straight quote into it > is saved as inserted on embedTitleWithUrl
+AssertionError: expected 'it\'s "ok"' to be 'it’s “ok”' // Object.is equality
+
+Expected: "it’s “ok”"
+Received: "it's "ok""
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:79:35
+     77|     const mounted = mountEditor('', partial, surface);
+     78|     await typeText(mounted, 'it’s “ok”');
+     79|     expect(mounted.writes.at(-1)).toBe('it’s “ok”');
+       |                                   ^
+     80|   });
+     81| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
