@@ -1,0 +1,49 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, as hand-written literals under content's mask > for an escaped emoji, then an emoji, loaded
+AssertionError: expected [ [ '🙂', '🙂' ] ] to deeply equal [ [ '🙂' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "🙂",
++     "🙂",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:48:78
+     46| describe('the emoji elements of a line, as hand-written literals under…
+     47|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     48|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     49|   });
+     50|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, as hand-written literals under content's mask > for an escaped emoji, then an emoji, typed one character at a time
+AssertionError: expected [ [ '🙂', '🙂' ] ] to deeply equal [ [ '🙂' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "🙂",
++     "🙂",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:52:31
+     50|
+     51|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     52|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     53|   });
+     54| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CR probe AC-2.19: the engine called with no check of its state",
+    "file": "src/utils/markdown/engine.ts",
+    "old": "  return state === 'resolved' ? parseWasm(text, SURFACE_MASKS[surface]) : undefined;",
+    "new": "  return parseWasm(text, SURFACE_MASKS[surface]);"
+  },
+  {
+    "id": "CR probe AC-2.24 (NM-21 as the plan names it): a pass that applies an operation after an undo or redo",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "    if (edited && !skip) runPasses(editor, options, known);",
+    "new": "    if (edited && !skip) runPasses(editor, options, known);\n    if (edited && skip) Transforms.setNodes(editor, { lang: 'x' }, { at: [0] });"
+  },
+  {
+    "id": "CR probe AC-2.7 controls: only a line's first emoji span made an element",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line))?.emojis.slice(0, 1);"
+  },
+  {
+    "id": "CR probe AC-2.7 controls: the emoji decision reads the line with its backslashes dropped",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line).replace(/\\\\/g, ''))?.emojis;"
+  }
+]

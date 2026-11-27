@@ -1,0 +1,92 @@
+{
+ "sha": "5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/handler-wiring-mutants.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 900.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/handler-wiring-mutants.json",
+   "blob": "97c1d75a2fd947d956fcd7d9dbd3c56b3eef246a"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/run-handler-wiring/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T021448Z-p2691999-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/run-handler-wiring/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T021448Z-p2691999-control-1.stderr",
+   "seconds": 277.98,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 5357,
+   "tests": [],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "CR probe: the editable's key-down handler not wired (Backspace column, carried marker, partial-mode Enter refusal)",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5357,
+   "control_tests_run": 5357,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 289.59,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/run-handler-wiring/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T021448Z-p2691999-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/run-handler-wiring/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T021448Z-p2691999-mutant-1.stderr"
+  },
+  {
+   "id": "CR probe: the editable's copy handler not wired (a range copy falls to slate-dom's own write)",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5357,
+   "control_tests_run": 5357,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 285.82,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/run-handler-wiring/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T021448Z-p2691999-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/run-handler-wiring/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T021448Z-p2691999-mutant-2.stderr"
+  }
+ ],
+ "score": "0 of 2 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; handler-wiring-mutants.json (blob 97c1d75a2fd947d956fcd7d9dbd3c56b3eef246a))"
+}

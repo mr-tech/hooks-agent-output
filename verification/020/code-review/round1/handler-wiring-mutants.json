@@ -1,0 +1,14 @@
+[
+  {
+    "id": "CR probe: the editable's key-down handler not wired (Backspace column, carried marker, partial-mode Enter refusal)",
+    "file": "src/components/SlateEditor/index.tsx",
+    "old": "          onKeyDown={useMemo(() => onKeyDown(editor, partialMarkdown, propsOnKeyDown), [])}",
+    "new": "          onKeyDown={propsOnKeyDown}"
+  },
+  {
+    "id": "CR probe: the editable's copy handler not wired (a range copy falls to slate-dom's own write)",
+    "file": "src/components/SlateEditor/index.tsx",
+    "old": "          onCopy={useMemo(() => onCopy(editor), [])}",
+    "new": "          onCopy={undefined}"
+  }
+]

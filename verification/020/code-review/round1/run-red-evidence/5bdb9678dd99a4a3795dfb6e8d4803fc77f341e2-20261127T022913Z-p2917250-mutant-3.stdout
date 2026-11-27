@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/017e1e33-3725-4c7f-a52f-2aac70a156d8/scratchpad/mwork2/20261127T022913Z-p2917250/mutant-3
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 6 failed) 112ms
+     × for a character emoji then a name, loaded 18ms
+     × for a name then a character emoji, loaded 2ms
+     × for two character emoji side by side, loaded 2ms
+     × for a character emoji then a name, typed one character at a time 16ms
+     × for a name then a character emoji, typed one character at a time 6ms
+     × for two character emoji side by side, typed one character at a time 3ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  6 failed | 218 passed (224)
+   Start at  02:30:07
+   Duration  16.28s (transform 804ms, setup 17ms, import 2.09s, tests 28.40s, environment 835ms)
+
