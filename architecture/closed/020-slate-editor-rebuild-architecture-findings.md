@@ -2,34 +2,22 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Active
-Status-Detail: "Delta pass on plan 020 revision 8 (record 2db817c6): APPROVED, no new finding. AF-1 to AF-10 resolved. Open for any further delta and this chain's closing pass (A-11)."
+Status: Resolved
+Status-Detail: "Closing pass on plan 020 revisions 9 and 10 (record cba39e48) and the release tree website e97cc3b: APPROVED, no new finding. AF-1 to AF-10 resolved. A-11 restated and the Header notes' Problem Areas landed. Owed: the release reconciliation, carried by handoff/plan-020-release-architecture-reconciliation-2026-11-27.md."
 ---
 
 # 020 — architecture conformance: the editor rebuild
 
 ## Resumption State
 
-Written 2026-11-26T13:43, after the delta pass on revision 8 (record `2db817c6`).
-
-- **Done.** Conformance pass on revision 1 and delta passes on revisions 2 to 8. AF-1 to AF-10 are resolved, and revision 8 is
-  APPROVED. Record updates landed: `system-architecture.md` (019 limbs; the Problem Areas "Editor exceptions in production leave no
-  signal" and "Editor undo and redo replay grows faster than the document") and `website.md` A-12 (rows 23, 24).
-- **Next.** Any further delta the planner names, read from `2db817c6`. A Planner batch fold after implementation approval gets the
-  closing-pass read described in the definition.
-- **Later.** This chain's closing pass, no later than devops Stage 1. Restate or retire A-11 from the implemented tree: the whole-line
-  replacement, the `getDirtyPaths` suppression, and the `insertFragmentData` and `setFragmentData` overrides. Then close this
-  document. Plan M3 "Record updates" carries it.
-- **Open elsewhere.** `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4), and its entries from
-  2026-11-18 to 2026-11-23.
-- **Trees.** Website `master` `48eb60a`, untouched by this session. Nothing of mine is uncommitted at writing. Scratchpad: two
-  diffs, not kept.
-- **Questions out.** None.
+Closed 2026-11-27T13:31 as `Resolved` after the closing pass; open items and their carriers are in § Closing pass.
 
 ## Changelog
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-27T13:31 | architect-hooks-020 | Document closed | Status: Resolved |
+| 2026-11-27T13:30 | architect-hooks-020 | Closing pass on plan 020 revisions 9 and 10 (record `cba39e48`) and the release tree website `e97cc3b`; § Closing pass. APPROVED, no new finding. `website.md` A-11 restated in place; `system-architecture.md` Problem Areas restated and one added. Closed `Resolved` | Commissioned by `steering/020-brief-architect-closing.md`. Read as `git diff 2db817c6 cba39e48` on the plan, and website `e97cc3b` through `git show` and exit-code checks. Nothing was run in the shared tree. |
 | 2026-11-26T13:43 | architect-hooks-020 | Delta pass on plan 020 revision 8 (record `2db817c6`); § Delta pass, revision 8. APPROVED, no new finding | From `planner-hooks-020`'s message, under steering's block 13:41Z. Read as `git diff 058fac70 2db817c6` on the plan. Nothing was run. |
 | 2026-11-26T13:33 | architect-hooks-020 | Delta pass on plan 020 revision 7 (record `058fac70`); § Delta pass, revision 7. APPROVED, no new finding. AF-9 gets a reconcile note: its form wrote on the original's no-write paths (my error, caught by critique F-23) | From `planner-hooks-020`'s message. Read as `git diff 517ac1f1 058fac70` on the plan, with `slate-dom` 0.123.0 `setFragmentData`'s returns re-read. Nothing was run. |
 | 2026-11-26T13:26 | architect-hooks-020 | Delta pass on plan 020 revision 6 (record `517ac1f1`); § Delta pass, revision 6. APPROVED; AF-9 and AF-10 resolved; no new finding. `system-architecture.md` gains the Problem Area "Editor undo and redo replay grows faster than the document" | From `planner-hooks-020`'s message. Read as `git diff 3e03c7ea 517ac1f1` on the plan, with steering's refutation report (record `363c4197`) and its `own/summary.txt`. Nothing was run. |
@@ -470,6 +458,73 @@ quotes them. Nothing was run.
   - That note now has a member at QA Phase 2 to decide it. It stays a note for the implementer and code review.
 
 **Verdict on revision 8:** APPROVED. No new finding.
+
+## Closing pass (revisions 9 and 10; release tree website `e97cc3b`)
+
+Read as `git diff 2db817c6 cba39e48 -- planning/020-slate-editor-rebuild.md` (revision 8 to revision 10 with R-30). Website read at
+`e97cc3b` through `git show`, `git diff 48eb60a e97cc3b` over `src`, and exit-code checks: `withPasses.ts` whole, `codeFence.ts`,
+`quoteMarker.ts`, `getInitialValue.ts`, `onKeyDown.ts`, `index.tsx`, `slate.d.ts`. Nothing was run in the shared tree, and no
+timing was taken.
+
+**The delta.**
+- **M2's Re-derivation gate and M3's "Premise against M2's behaviour".** This conforms. I re-read the premises the closing pass leans
+  on at `e97cc3b`.
+  - `withNormalizeNode.ts` is absent (`git cat-file -e`, exit 128).
+  - `package.json` and `pnpm-lock.yaml` are unchanged from `48eb60a` (`git diff --quiet`, exit 0), so Slate stays 0.123.0, and so
+    does the missing error reporter.
+  - `48eb60a` is an ancestor of `e97cc3b`.
+  - No Slate import sits outside `SlateEditor/` and `slate.d.ts`, tests aside (`git grep -c`, exit 1).
+  - The new line shape (`code` in place of the `codeBlock` type; `empty` dropped) is in memory only: `getInitialValue.ts` builds it
+    from the string, and `flattenNodeText` writes the string back. The rollback's "no stored representation changed" holds on that read.
+- **M3's curly-quote limb (D-8).** This conforms. It follows the record's post-deploy pattern: a QA register row (B-8), read as the
+  test account with nothing saved, beside devops's platform read, which governs serving state. The base reading before the release act
+  and the stated limit where the base already shows U+2019 are the right shape for an instrument whose premise rests on a mounted-editor
+  read rather than a browser `beforeinput`.
+  - Neither reading carries message text beyond the typed probe, and nothing is saved. It adds no telemetry.
+  - **A "could be better" observation, lodged as a Problem Area.** The limb exists because nothing on the served page names its
+    tree. A behaviour-based identity has to be found again for each release, and a release that changes nothing visible has none. That
+    is now `system-architecture.md` Problem Area "Production pages carry no build identity of their own". It is no finding against this
+    plan: devops's `vercel ls --prod` read already governs, and the limb only adds a second instrument.
+- **D-8, the Reading Order rows, the Base note and the Resumption State.** These are registrations and process, with no form.
+
+**Verdict on revisions 9 and 10:** APPROVED. No new finding, and nothing for the planner.
+
+**Record updates, from the implemented tree.**
+- `website.md` **A-11 restated in place** (row 25), not retired. Its title still holds: one plugin wraps the editor's methods, and key
+  gestures live in `onKeyDown.ts`. The plugin is now `withPasses.ts` `withPasses`. It keeps the two parts of the old mechanism that the
+  revision 5 note named: the whole-line replacement (`writeLines`) and the `getDirtyPaths` suppression while it runs. The `insertFragmentData` and
+  `setFragmentData` overrides join the wrapped methods, as that note said they would. The consequence keeps its two sentences and gains
+  two: structure is rebuilt in the passes, never in `normalizeNode`, and pass operations are saved with their edit, with nothing applied
+  after an undo or redo (AF-1, AF-7).
+  - On the `setFragmentData` form: the wrapper keys its write on whether the original wrote `application/x-slate-fragment`, not on the
+    original's return value, as my revision 7 note put it. On slate-dom 0.123.0 the original's write path sets that format, and its two
+    no-write paths set nothing, on a data transfer a fresh copy, cut or drag event hands it. So the two keys agree there. QA's X-19 members,
+    seen red under NM-29, pass at the tip (QA changelog 03:47). It is recorded as built.
+  - On the history form: the passes skip the flush after an undo or redo through a flag (`afterHistory`). That makes "the passes after
+    an undo or redo apply nothing" true by construction rather than as an observed property. It holds because every pass operation lands
+    in its edit's batch. QA's sweep names 7 history-flag residue mutants (QA changelog 11:30). It is recorded as built.
+- `system-architecture.md`, the Problem Areas the plan's Header notes name:
+  - "Slate block structure is recognised by hand regexes": **stays open, restated from `e97cc3b`**. One builder for load and edit; the
+    same fence count and quote regexes; the AC-2.8 residue on handoff b8d8f875's 12 texts. It gains one observation: the fence-and-quote
+    walk is written twice over the same helpers, in `codePass` and `quotePass` and again in `carriesMarker`, which re-walks from line 0 on
+    each Enter. That is a second route to structure, of the kind this plan removed elsewhere. A lossless-parse fix would feed both.
+  - "The editor reads highlight.js's private emitter tree": stays in the resolved record, where this document's conformance pass put it
+    (§ Record updates this pass). This chain changes nothing there.
+  - "Editor exceptions in production leave no signal": **stays open**, re-read at `e97cc3b`.
+  - "Editor undo and redo replay grows faster than the document": **stays open**, and gains QA Phase 2's reading at `e97cc3b` (undo and
+    redo worst 1.11 against the base, ABBA).
+  - W-3 and A-12 hold, as the Header notes say. A-12 was not re-read beyond `renderElementFactory.tsx`'s diff, which keeps `codeBlock`
+    on a code line.
+- Handoff b8d8f875's description and trigger name functions that are gone at `e97cc3b`. That is lodged in `INBOX.md` for its owner,
+  because the handoff is not this domain's document.
+
+**Open items at close, each with its carrier.**
+- `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limbs (2) and (4), and its entries before 2026-11-25: that
+  handoff.
+- The release reconciliation when `master` moves to the tip is owed, and plan 020's devops closure names it as owed. The rows above say
+  "release tree `e97cc3b`" and name production's `48eb60a` until then. A tip moved by M3's housekeeping commit is read there. Carrier:
+  `handoff/plan-020-release-architecture-reconciliation-2026-11-27.md` (Owning-Stage architect).
+- Handoff b8d8f875's re-aim: `INBOX.md`, entry 2026-11-27 by architect-hooks-020.
 
 ## Verdict
 

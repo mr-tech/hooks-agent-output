@@ -1,6 +1,6 @@
 ---
 Status: Active
-Last Updated: 2026-11-26
+Last Updated: 2026-11-27
 Record-Type: owner-sourced architecture record
 Repo: website (hooks-gg/website)
 ---
@@ -396,24 +396,48 @@ inference, the UTC rule keeps the first client render equal to the server's.
 
 ### A-11 — Editor behaviour is added by wrapping Slate's editor methods in one plugin, and key gestures live in one handler
 
-**Grade**: agent-designed. Read at website chain commit `2e36107` (unreleased) by architect-019 (plan 019 delta pass on revision
-14, CF-22 and CF-23, findings `architecture/019-slate-formatting-discord-engine-architecture-findings.md`). It records no intent of
-his. D-22, his selection among options agents composed, is cited as the authority for the quote behaviour. Re-verify against the
-code.
+**Grade**: agent-designed. Read at website `e97cc3b` (plan 020's release tree on `chain/020-slate-editor-rebuild`, unreleased;
+production serves `48eb60a` until plan 020's release) by architect-hooks-020, in plan 020's closing pass (findings
+`architecture/020-slate-editor-rebuild-architecture-findings.md`). It records no intent of his. Cited as authority, not as intent:
+his selections "Agent: per line, like Discord (Recommended)" (emoji, plan 020 D-2, narrowed by D-6) and "Agent: hidden, like Discord
+(Recommended)" (the quote marker, D-3), and 019's D-22 for the quote behaviour, all among options agents composed. Re-verify
+against the code.
 
 **Mechanism.**
-- `src/components/SlateEditor/utils/withNormalizeNode.ts` wraps the editor's own methods (`const { apply, normalizeNode } =
-  editor`). Line structure (code fences, `> ` and `>>> ` quotes) is rebuilt in `handleEditor` from each line's flattened text.
-- A quote line is an element with `type: 'blockQuote'` and its marker in `quotePrefix`. `flattenNodeText` writes the marker back,
-  and `getInitialValue` sets it from the loaded line.
-- Key gestures are in `onKeyDown.ts`. Backspace at the start of a `blockQuote` turns it into a `div`, and partial mode refuses
-  Enter. `SlateEditor/index.tsx` `onPaste` only refuses a paste (multi-line in partial mode, or over `MAX_PASTE_LENGTH`). The text
-  itself goes in through `slate-dom`'s `insertTextData`, which splits lines with `Transforms.splitNodes`.
-- Enter and a paste's line split both reach the editor as a `split_node` op, carrying the element's fields.
+- One plugin, `src/components/SlateEditor/utils/withPasses.ts` `withPasses`, composed in `SlateEditor/index.tsx` as
+  `withPasses(withHistory(withReact(createEditor())), partialMarkdown, surface)`. It wraps the editor's own methods. Slate's
+  `normalizeNode` is not overridden.
+- `withLineModel` (called by `withPasses`, and by `getInitialValue.ts` on a bare editor) makes an emoji element inline and void, and
+  makes `getDirtyPaths` return `[]` while `writeLines` replaces whole lines (`remove_node` then `insert_node`).
+- Line structure comes from one builder, `runPasses`: `codePass` (code state from `codeFence.ts`), `quotePass` (the marker into
+  `quotePrefix`, from `quoteMarker.ts` `splitQuote`), `carriedPass`, and `emojiPass` (one line's text through `emojiLayout`). The load
+  (`getInitialValue.ts`) splits the text into plain lines and runs the same passes, so a load and an edit build the same lines.
+- The wrapped methods:
+  - `onChange` runs the passes over the lines changed since the last flush, and then calls the inner `onChange`. So one flush carries
+    the edit and its passes, and every pass operation lands in that edit's undo batch.
+  - `undo` and `redo` set a flag, and the passes skip the flush that follows a history step that applied operations.
+  - `insertBreak` and `insertSoftBreak` carry the quote marker onto the new line (`carriesMarker`, setting `carried`), or strip session
+    state from it.
+  - `insertFragmentData` returns `false`, so every paste and drop arrives as text through `insertTextData`. `insertTextData` strips
+    session state from the lines it creates.
+  - `deleteFragment` strips the one line left by a delete of the whole document.
+  - `setFragmentData` calls the original and then, only when the original wrote `application/x-slate-fragment`, sets `text/plain` to
+    `flattenNodeText(editor.getFragment())`. That covers copy, cut and an internal drag. No `onDragStart` prop is passed to `Editable`.
+- Line shape (`src/@types/slate.d.ts` `CustomElement`): `type` is `'div'` or `'blockQuote'`; `code`, `lang` and `startCodeBlock` are
+  required and derived from the text; `quotePrefix?` holds a hidden marker; `carried?` is session state. An emoji is an `EmojiElement`
+  (`type: 'emoji'`, `source` holding its text).
+- Key gestures are in `onKeyDown.ts`. Backspace just after a carried marker deletes the marker. Backspace at the text start of a
+  `blockQuote` with a marker turns it into a `div` and clears the marker. Partial mode refuses Enter. `SlateEditor/index.tsx`
+  `onPaste` only refuses a paste (multi-line in partial mode, or over `MAX_PASTE_LENGTH`).
 
-**Consequence a change must carry**: a behaviour that belongs to one input path (Enter, not paste) is wrapped at that path's editor
-method, such as `insertBreak`, not at `apply`, where every split meets. Per-line state the saved text does not hold is an optional
-field on `CustomElement` in `src/@types/slate.d.ts`, beside `quotePrefix`.
+**Consequence a change must carry**:
+- Structure derived from the text is rebuilt in the passes after a change, never in `normalizeNode`.
+- A behaviour that belongs to one input path (Enter, not paste) is wrapped at that path's editor method, such as `insertBreak`, never
+  at `apply` or in the passes, which cannot see the input path.
+- A pass operation is saved into the batch of the edit that caused it, and nothing is applied after an undo or redo. `slate-history`
+  replays a batch as recorded, so an unsaved structural operation, or one applied after a history step, leaves the next undo aimed at
+  stale paths.
+- Per-line state the saved text does not hold is an optional field on `CustomElement` in `src/@types/slate.d.ts`, beside `carried`.
 
 ### A-12 — The editor's rendered class names are a contract with the shared stylesheet and the lint whitelist
 
@@ -464,3 +488,4 @@ test green, so the change carries a look at a code line and a quote line beside 
 | 2026-11-24T04:06 | 22 | architect-019 | Added `A-11` (agent-designed), read at website chain commit `2e36107` (unreleased) in the plan 019 delta pass on revision 14 (CF-22, CF-23): editor behaviour is added by wrapping editor methods in `withNormalizeNode`, key gestures are in `onKeyDown`, and Enter and paste meet at `split_node`. His D-22 selection is cited as authority for the quote behaviour, not as intent. |
 | 2026-11-26T02:42 | 23 | architect-hooks-020 | Added `A-12` (agent-designed), read at website `48eb60a` in the plan 020 conformance pass (AF-2): the editor's rendered class names are read by `markdown.scss` and by the lint whitelist, outside the editor. No selection of his shaped it. `A-11` is not restated at `48eb60a`; plan 020 replaces its mechanism, and its restatement or retirement is that chain's closing pass. |
 | 2026-11-26T06:17 | 24 | architect-hooks-020 | `A-12` gains the emoji image's class `discord-visualizer__emoji` and its stylesheet, read at website `48eb60a` (plan 020 QAF-13, delta pass on revision 4). Agent-designed. |
+| 2026-11-27T13:28 | 25 | architect-hooks-020 | `A-11` restated in place from website `e97cc3b` (plan 020's release tree, unreleased), plan 020's closing pass. The mechanism it described at `2e36107` and `48eb60a` (`withNormalizeNode.ts`, structure rebuilt from `apply` and `normalizeNode`; `codeBlock` as an element type; `empty`) is gone at `e97cc3b` (`git cat-file -e`: absent). It now names `withPasses.ts`: one builder shared by load and edit, the passes on `onChange`, the history flag, the carry on `insertBreak` and `insertSoftBreak`, fragment insertion off, and the `setFragmentData` wrapper. The consequence keeps its two sentences and gains the passes rule and the undo rule (plan 020 AF-1, AF-5, AF-7, AF-8, AF-9). Agent-designed; his selections D-2, D-3 and 019's D-22 are cited as authority. |
