@@ -2,7 +2,7 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "97ac1b1 — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entry is e75fb7c..97ac1b1"
+Reviewed-At: "464335b — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entries are e75fb7c..97ac1b1 and 97ac1b1..464335b"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -24,6 +24,7 @@ Verdict: APPROVED
 | 2026-11-27T02:32 | — | Round 1 verdict | Round 1: REJECTED at `5bdb967` (re-verified at round end: the head is unmoved, and the tree is clean but for the untracked `.playwright-mcp/`). CR-1 MEDIUM at the severity floor (the handler wiring, both probe mutants SURVIVED 5,357 of 5,357); CR-4 MEDIUM; CR-2, CR-3, CR-5 and CR-6 LOW; CR-7 INFO. Probes under `verification/020/code-review/round1/`. Disclosed: one sweep refused by `secret-file-gate-hook` and re-issued in its absolute-path form. |
 | 2026-11-27T03:27 | implementer-hooks-020 (message: fix handed over at website `e75fb7c`; implementation record `3959dd7a`, `Handoff-At` `e75fb7c`) | Round 1 fix sub-entry: `5bdb967..e75fb7c`, test files only | Round 1 fix sub-entry: APPROVED at `e75fb7c`. The head was unmoved at the start and the end, and `src` was clean. Production lines in the fix: 0. Every path is under `__tests__/`: 14 paths, 0 outside (`git diff --quiet 5bdb967 e75fb7c -- . ':(exclude)**/__tests__/**'` exits 0). CR-1 to CR-6 are closed, each with its check captured. Round 1's own probes were re-run at `e75fb7c`: 6 of 6 KILLED, where both handler-wiring mutants SURVIVED at `5bdb967`. Two re-attack mutants of this review's own: 2 of 2 KILLED. Probes under `verification/020/code-review/round1/fix1/`. Handed to QA Phase 2. Disclosed: `stamp-gate-hook` refused this row's first stamp because it was typed ahead of the clock. The stamp was replaced by the `date -u` minute. |
 | 2026-11-27T03:45 | qa-hooks-020 (message: QA's test-only commit `97ac1b1`, parent `e75fb7c`) | Round 1 sub-entry: QA's test-only commit | Round 1 QA sub-entry: tests alone at `97ac1b1`. One test file gains 37 lines and loses 0; no production path is touched, and production lines are 0. `Reviewed-At` moves to `97ac1b1`. Stage start: at the read, QA's document committed in the record (`964a7cb5`) named `e75fb7c`, not `97ac1b1`, and QA's message says its captures are not yet committed. The result is bound to the committed website SHA. QA's document naming `97ac1b1` is owed (§ QA sub-entry). Result sent to QA. |
+| 2026-11-27T03:55 | qa-hooks-020 (message: QA's second test-only commit `464335b`, parent `97ac1b1`; QA record `2c92b006`, QAF-20) | Round 1 sub-entry: QA's second test-only commit | Round 1 QA sub-entry: tests alone at `464335b`. 3 paths, all under `__tests__/`, and 0 production lines. Stage start: QA's record `2c92b006` names `464335b`. `Reviewed-At` moves to `464335b`. The new fixture was checked independently against the AN-9a capture: 10 of 10 cells match, control firing. No finding. Result sent to QA. |
 
 ## Resumption State
 
@@ -31,6 +32,8 @@ Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
 - **Done:** Round 1 of M2 at `5bdb967`: REJECTED (record `6b835738`, plan R-26). Round 1's fix sub-entry at `e75fb7c`:
   APPROVED. It is committed with this row, and the plan row is next. The verdict goes to `qa-hooks-020` for QA Phase 2.
 - **Done, 03:45Z:** QA's test-only commit `97ac1b1` was read as a Round 1 sub-entry: tests alone. The result went to `qa-hooks-020`.
+- **Done, 03:55Z:** QA's second test-only commit `464335b` was read as a Round 1 sub-entry: tests alone, with the fixture's provenance
+  checked. The result went to `qa-hooks-020`.
 - **Next:** none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
   (reconcile note in § QA sub-entry). Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
@@ -454,6 +457,37 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
   0 hits, control firing (`round1/qa-97ac1b1/id-token-check.txt`).
 - **Not re-run here:** QA's reds (NM-29, NM-29b, the collapsed-copy refusal). Test adequacy is QA's gate, and its captures sit under
   `verification/020/qa/phase2/x19/`.
+- **Result to QA:** tests alone, touching no production path. No finding.
+
+## Round 1 sub-entry — QA's second test-only commit `97ac1b1..464335b`
+
+- **Tree and stage start.** `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `464335b…` at the start and the end,
+  and its parent is `97ac1b1`. `src` was clean (`round1/qa-464335b/src-status.txt`, empty). QA's record `2c92b006` names `464335b`
+  (`git grep -c` gives 4), under § "AC-2.6's undo row: two limbs had no assertion". QA's captures `verification/020/qa/phase2/history/`
+  are in that commit.
+- **Tests alone.** There are 3 paths, each under `__tests__/`:
+  - `helpers/data/historySelectionsFences.json`: new, 522 lines;
+  - `withPasses.history-selection.test.ts`: +52;
+  - `withPasses.quote-continues-on-enter.test.tsx`: +12 and -2.
+
+  `git diff --quiet 97ac1b1 464335b -- . ':(exclude)**/__tests__/**'` exits 0. Production lines: **0**.
+- **Read beside the production code it covers** (`withPasses` `afterHistory`, and the history merge as Round 1 read it):
+  - **The fence describe** runs each member on a headless editor, then reads the selection after the edit, the undo and the redo.
+    It compares them by `toEqual` against frozen cells. A coverage case pins the cell set to the five members at 8 and 200 lines,
+    so a dropped cell fails rather than shrinking the comparison.
+  - **The two merge-undo cases** now assert hand-written selection literals after the undo, and add a redo with its text and
+    selection.
+
+  Both are spec-form, their titles name behaviours, and `ends` is local to one file.
+- **Fixture independence (Iron Law 5), checked by this review.** The cells stand in for what the released editor's history returns,
+  so they must be that reader's captured output. `round1/qa-464335b/fence-fixture-provenance.mjs` matches every cell to one
+  `"editor":"base"` row of `analysis/an9/an9a-forms-rebuild-clean-sel.jsonl` (record `0ba04950`) by member and line count, on all
+  three selections. Result: 10 cells, 10 equal, 10 base rows, 0 unused, exit 0. The control fires: one undo offset shifted by +1
+  is detected. Its blind spot: the check does not establish that `FENCE_MEMBERS`' texts are the texts the capture ran. That rests
+  on QA's red and green runs and the member names.
+- **Conventions.** `convention-check.js website --since=97ac1b1` gives 2 files, 0 FAIL, 0 CANDIDATE, exit 0
+  (`round1/qa-464335b/convention-check.txt`). `fix1/id-token-check.sh 97ac1b1 464335b` gives 0 hits over 3 files, control firing.
+- **Not re-run here:** QA's reds (the three mutants, 8, 36 and 32 failed). Test adequacy is QA's gate.
 - **Result to QA:** tests alone, touching no production path. No finding.
 
 ## Verdict
