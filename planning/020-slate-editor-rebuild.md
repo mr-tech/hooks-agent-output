@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: QA Complete
-Status-Detail: "QA Phase 2 complete for M2 at website e97cc3b (code review's approved e75fb7c plus QA's six reviewed test-only commits; production unchanged), record 95d3309e. Next: UAT, whose walks are the register's blocking release conditions (qa/020-slate-editor-rebuild-qa.md, register B-1 to B-7 and B-10 to B-14)."
-Revision: 8
+Status-Detail: "QA Phase 2 complete for M2 at website e97cc3b (record 95d3309e). Revision 9 re-argues M3 under M2's re-derivation gate and adds a post-deploy limb. M3 is PREMISE-STALE until the critic approves revision 9. No M2 criterion moved. UAT is walking the register's blocking release conditions (qa/020-slate-editor-rebuild-qa.md, B-1 to B-7 and B-10 to B-14)."
+Revision: 9
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
 Lane: full
@@ -53,23 +53,18 @@ Lane: full
 | 2026-11-27T02:32 | R-26 | code-reviewer-hooks-020 | Code review Round 1 of M2 at website `5bdb967`: REJECTED (`code-review/020-slate-editor-rebuild-code-review.md`). CR-1 MEDIUM, at the severity floor: the mounted editor's key-down and copy wiring is reached by no test. CR-4 MEDIUM: AC-2.7's controls cannot see a shifted range. Four LOW and one INFO. Milestone-scoped: Status unmoved. The fix is expected to be test-only, checked as a sub-entry of Round 1. |
 | 2026-11-27T03:28 | R-27 | code-reviewer-hooks-020 | Code review Round 1 fix sub-entry for M2 at website `e75fb7c` (`5bdb967..e75fb7c`, test files only, 0 production lines): APPROVED (`code-review/020-slate-editor-rebuild-code-review.md`, record `8e2603a`). CR-1 to CR-6 are closed. Round 1's probes re-run at `e75fb7c`: 6 of 6 KILLED, where both handler-wiring mutants SURVIVED at `5bdb967`. Re-attack: 2 of 2 KILLED. Milestone-scoped, so Status is unmoved. Handed to QA Phase 2. |
 | 2026-11-27T13:02 | R-28 | qa-hooks-020 | QA Phase 2 on M2: **QA Complete** at website `e97cc3b`, plan revision 8 (`qa/020-slate-editor-rebuild-qa.md` § Verdict, record `95d3309e`). All release commands exit 0, the offline suite reads 5,557 of 5,557 at `e97cc3b`, and the effort-final sweep is dispositioned. The timed limbs hold on an ABBA reading with the base on the bench's own probe. QAF-20 and QAF-21 (MEDIUM) are closed by QA's test-only commits, as are X-19's members. The walks go to UAT as blocking release conditions. |
+| 2026-11-27T13:08 | 9 | planner-hooks-020 | Triggered by QA Phase 2's verdict on M2, the last code milestone (R-28, record `95d3309e`). It holds M2's Re-derivation gate and the Planner batch fold of that seam (brief `steering/020-brief-planner-m3.md`). The batch held no undischarged row. AC-2.19's instrument deviation was not folded, since the engine-rejected table already states that `pending` and `rejected` take one path, and code review and QA both accepted it on that text. M3 is re-argued against M2's behaviour, with reads in `verification/020/planning/m3-rederivation/README.md`. Its rollback was run on a clone. QA's B-8 prediction showed the backtick limb cannot tell the rebuild from `48eb60a`. Gate rounds: the critic, a new cycle; QA adds the limb to B-8 at Phase 3; the architect reads this in its closing pass. Stated-limit alternative: drop the limb and state that no post-deploy observation shows the rebuild serving. Scope delta: M3 gains a post-deploy curly-quote limb that discriminates the rebuild from `48eb60a`, with a base reading on production before the release act; no M2 criterion moves. Size against the ask: unchanged; one more post-deploy read. |
 
 ## Resumption State
 
-Checkpointed 2026-11-26T13:48Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 8 approved by every pre-code gate, R-24
-committed (record `e83952b4`). Nothing uncommitted in the plan; no scratchpad entry kept; no process running. Website not touched
-(read only): on `chain/020-slate-editor-rebuild` at `48eb60a`, read at checkpoint. The record repository is on `master`.
+Written 2026-11-27 by `planner-hooks-020` (spawned fresh, brief `steering/020-brief-planner-m3.md`), at the seam after M2's QA
+Phase 2. Website read only, on `chain/020-slate-editor-rebuild` at `e97cc3b`. The record repository is on `master`.
 
-- **Done:** revisions 5 to 8 folded every gate's findings since revision 4. No owner question is open. The 13:33Z constraint is
-  spent, applied as X-19. The 13:41Z constraint expires with revision 8's reads, all three folded with no finding (R-22 to R-24).
-- **Next:** nothing is owed from the planner. Implementation starts on steering's word (blocks 13:45Z, 13:46Z), and waits on his
-  choice of implementer launch (V-123). After approval, a finding or ruling that changes no code, test or pre-release verifier is
-  parked as a Planner batch row and folded at the seam after the last milestone's QA Phase 2. A finding that changes a criterion
-  of M2 while it is open is a milestone-level scope delta, which goes to him through steering.
-- **Approach notes:** the planner's choices are agent-authored and argued in the Design constraints: `slate-history`; the fence
-  count with 019's run; the strip on the input path; the passes' line write (`48eb60a`'s `rebuildLines` form with code state folded
-  in); Fragments option (a) with the `setFragmentData` wrapper. A later finding against any of them is answered from AN-9's and
-  steering's figures.
+- **Done:** revision 9. It holds M2's re-derivation gate (M3 re-argued) and the Planner batch fold. The batch held no row parked
+  since approval, so the fold adds nothing from it. No owner question is open.
+- **Next:** the critic reads revision 9. On REQUEST REVISION, fold. On APPROVED, M3's marking lifts on its own terms, and the verdict is registered as an R-row.
+  QA adds the curly-quote limb to B-8 at Phase 3. A UAT finding that reaches the plan arrives through the record.
+- **Approach notes:** the planner's design choices stand as argued in M2's Design constraints. Revision 9 changes no M2 criterion.
 
 ## Reading Order
 
@@ -95,6 +90,7 @@ Each role reads these sections, in order; everything else is reference, reached 
 | Revision 6's delta from revision 5 (OQ-9's stop line; Design constraints, The passes' line write (AF-10's reading) and Fragments (AF-9's form); the edit class's drop member (two halves); AC-2.2's drop red-lines; AC-2.11's fence-member note and its undo and redo figures and walk; RK-2; X-18) | revision 6's commit | critic (cycle 3 pass 1, the critic's numbering); architect (conformance, delta); QA Phase 1 (re-key) | Closed: architect APPROVED (`cd1e6ce8`, R-13); QA re-keyed, QAF-17 and QAF-18 (`a16c67c0`, R-14); critic REQUEST REVISION, F-23 and F-24 (`bff5892b`, R-15); all folded at revision 7 |
 | Revision 7's delta from revision 6 (Design constraints, Fragments: the wrapper's no-write paths and the copy sentence; the edit class's drag and drop halves and the caret copy and cut member; AC-2.2's drop red-lines and the caret copy and cut member; AC-2.11's operations-per-changed-line limb; X-17; X-18's carrier) | revision 7's commit | critic (cycle 3 pass 2); architect (conformance, delta); QA Phase 1 (re-key) | Closed: critic APPROVED for implementation, cycle 3 closed (`1499a9ab`, R-19); architect APPROVED (`5a14272d`, R-16); QA re-keyed, QAF-19 recorded as X-19 under block 13:33Z (`10cfd2c2`, R-18) |
 | Revision 8's delta from revision 7 (AC-2.11's operations-per-changed-line limb; the 13:41Z constraint) | revision 8's commit | critic (narrow re-read); architect (delta); QA Phase 1 (re-key of the limb) | Closed: critic APPROVED for implementation, cycle 4 closed (`057392ad`, R-24); architect APPROVED (`dbd0f2a0`, R-22); QA re-keyed, no finding (`489678f3`, R-23) |
+| Revision 9's delta from revision 8 (M2's Re-derivation gate paragraph; M3: its marking, "Premise against M2's behaviour", the backtick limb's sentence, the curly-quote limb, the rollback's run; Header notes, Base) | revision 9's commit | critic (the fold's gate read, a new cycle); QA (adds the curly-quote limb to B-8 at Phase 3, a registration, with no re-key of M2); architect (reads the fold in its closing pass) | Open: critic |
 ## Header notes
 
 - **Plan ID** 020, minted from `.next-id` (20 → 21, record `a99c8e01`). Session `planner-hooks-new`, renamed `planner-hooks-020` by
@@ -109,9 +105,9 @@ Each role reads these sections, in order; everything else is reference, reached 
     A dry run to the current SHA shows no split, so devops re-runs both at the release tip.
   - No other chain shares the website branch. The push is devops's act and needs his approval (production).
   - The package has no `version` field, so no version or CHANGELOG milestone is written (§ Version Management).
-- **Base.** Website `48eb60a`, plan 019's released tree, equal to `origin/master` (read this pass). The chain branch is not cut yet;
-  steering cuts it before implementation, on the coordinator's go. If `master` has moved by then, the implementer runs `git -C website
-  diff --stat 48eb60a <base> -- src` and records, before M2's first commit, every criterion citing a file the diff touches.
+- **Base.** Website `48eb60a`, plan 019's released tree. Steering cut `chain/020-slate-editor-rebuild` from it at
+  2026-11-26T13:46:37Z (common brief). `origin/master` was still `48eb60a` on 2026-11-27, and the branch is 13 commits on it with no
+  merge (`verification/020/planning/m3-rederivation/README.md`).
 - **Lane: full.** The change reaches every surface that mounts the editor (content, embed description, title, field name, field
   value, the V2 text display) and the text the site saves. That is a shared surface, so it is not small.
 - **Architectural surface: rewrites a core path.** The editor's structure upkeep moves out of Slate's normalisation into passes after
@@ -1017,13 +1013,29 @@ against `48eb60a` (D-1).
   `verification/019/qa/phase1-rev24/walk/`, M6's `walk/run-paste.js`, `run-drag.js` and `fix/browser/gt-caret-walk.js`, UAT's
   `walk/b1-firefox.js`), through the record's pinned browser runner if one exists by then, with `tools/uat-local-stack.sh`.
 
-**Re-derivation gate.** M2 changes product behaviour (the changes § Objective lists). When it ships on the
-chain branch, M3 is marked `PREMISE-STALE` until re-argued.
+**Re-derivation gate.** M2 changes product behaviour (the changes § Objective lists). It shipped on the chain branch at website
+`e97cc3b` (QA Phase 2 QA Complete, R-28), which marked M3 `PREMISE-STALE`. M3's premise is re-argued at revision 9 (M3, "Premise
+against M2's behaviour"), and the marking lifts when the critic approves that revision.
 
 **Rollback.** Before release: revert M2's commits on the chain branch (`git -C /usr/local/bin/hooks/website revert --no-edit
 <first>^..<last>`), by the implementer. After release: M3's rollback.
 
 ### M3 — Release
+
+`PREMISE-STALE` until the critic approves revision 9 (M2's Re-derivation gate).
+
+**Premise against M2's behaviour** (revision 9; reads in `verification/020/planning/m3-rederivation/README.md`, run 2026-11-27).
+M2 changed what the editor does: emoji decided per line, the quote marker hidden and stored beside the text, curly quotes kept, the
+caret after Delete of an emoji's escape, a drop inserting the copy's text, and the named defects fixed (§ Objective). M3 still does
+what that behaviour does not do for itself: it moves `master` and names the move. Origin's `master` is still `48eb60a`, the branch
+is 13 commits on it with no merge, and the dry run to `e97cc3b` passes. The record updates are still owed: `withNormalizeNode.ts`
+is gone at `e97cc3b`, so A-11's mechanism is superseded, and code state still keeps the fence count (implementation document,
+AC-2.8), so the hand-regex Problem Area stays open. The rollback's claim holds: no stored representation changed. M2's new line shape
+(`codeBlock` retired for a `code` attribute; `empty` dropped; accepted by code review) is the editor's in-memory value only. The
+mounts still pass a string in and take a string out (AC-2.17), and no storage API appears in the editor or its mounts at `e97cc3b`.
+One premise did not hold. The backtick observation below was meant to tell the rebuild apart. QA's register row B-8 predicts it reads
+the same at `48eb60a`, so it is a health check only, and nothing in M3 showed production serving M2's behaviour. The curly-quote
+limb below supplies that.
 
 - Name what the deploy moves: website `master` from `48eb60a` to the chain tip; Vercel deploys it to production.
 - The tip-moving housekeeping (any record or comment sweep) lands in one commit before QA Phase 3.
@@ -1034,10 +1046,19 @@ chain branch, M3 is marked `PREMISE-STALE` until re-argued.
   embed description of 200 `a🙂` lines whose last line ends in a backtick and type a backtick at the end of the first line: no console
   error, and the JSON view holds the backtick. QA registers it. Its instrument is the browser's page-error event in the test-account
   browser, the instrument QA's 019 walk K4 read this error class through as a page error in Chrome (record `5a9af9be`, quoted in 019's
-  AC-6.9). It distinguishes the rebuild from a regression of 019's D-28 class.
+  AC-6.9). It is a health check against a regression of 019's D-28 class. It reads the same at `48eb60a` (QA's B-8 prediction), so
+  it cannot show which editor production serves.
+- **Post-deploy observable, the deploy moved (curly quotes kept; AC-2.15).** On production hooks.gg, as the test account in the
+  test-account browser, compose without saving an embed description and type `it’s` (U+2019). The JSON view's description holds
+  U+2019 under the rebuild. Under `48eb60a` it holds `'` (U+0027), because a typed curly quote there is rewritten at once (P-6, run on
+  the mounted editor). The instrument is the JSON view's text, read by code point. QA takes the base reading on production before the
+  release act. That reading must show `'`, which shows the instrument reads the defect where it exists. The post-deploy reading must
+  show U+2019. It is walked before release on UAT's local build (AC-2.15's `it’s`, § Testing Strategy). QA adds this limb to B-8 at
+  Phase 3, before devops Stage 1 writes B-8's handoff.
 - **Rollback.** Revert the release push: `git -C /usr/local/bin/hooks/website revert --no-edit 48eb60a..<tip>` on `master`, then a
-  push, by devops on his approval (a production push). The rebuild changes no stored representation (emoji stay saved as typed, the
-  quote marker as stored), so a revert returns 019's editor and leaves every saved message readable by it. Curly quotes the rebuild
+  push, by devops on his approval (a production push). It was run on a clone at `e97cc3b`: exit 0, 13 revert commits, and the
+  tree is `48eb60a`'s exactly (`f50f8aa`; `verification/020/planning/m3-rederivation/README.md`). The rebuild changes no stored
+  representation (emoji stay saved as typed, the quote marker as stored), so a revert returns 019's editor and leaves every saved message readable by it. Curly quotes the rebuild
   saved stay curly after a revert; 019's editor straightens a line's quotes the next time that line is edited (P-6), as it does for
   any curly quote today. AN-8 found Discord's box keeps them, so the rebuild re-saves no straightened quote and no stored text is
   lost to a revert.
