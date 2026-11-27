@@ -620,3 +620,18 @@ statbot and paracord handoffs, read 11:48Z. The flagged set is read from those f
 Changing the hook or that flag belongs to the agents domain, not to this thread. It was lodged in `~/.claude/agents/INBOX.md` with his
 words. The host `.env` and pm2 dump flags (`handoff/preview-image-generator-host-security-posture-2026-11-08.md`) are not workflow
 files, and his words do not reach them.
+
+## 2026-11-27T13:04Z — QA Complete for M2; UAT and the planner spawned; the implementer stopped; QA asked to checkpoint
+
+Spawn cue from `qa-hooks-020` (SendMessage, 13:0xZ). Read this turn: `qa/020-slate-editor-rebuild-qa.md` Status QA Complete,
+`Verified-At: "e97cc3b — …"` (`95d3309e` 13:02:20Z); plan row R-28 (`db74215e`), plan `Revision: 8`; website
+`chain/020-slate-editor-rebuild` HEAD `e97cc3b98e02…` = `Verified-At`, the tree clean but the carried `.playwright-mcp/`. No UAT
+document existed and no `uat-`/`planner-` session of this chain was registered.
+- `uat-hooks-020` spawned 13:04:29Z (`tmux-agent spawn`, exit 0, effort medium, its pin), brief `steering/020-brief-uat.md`.
+- `planner-hooks-020` spawned 13:04:29Z (fresh, effort medium), brief `steering/020-brief-planner-m3.md`: M2's re-derivation gate
+  (plan line ~1020, M3 `PREMISE-STALE` until re-argued) and the Planner batch fold its § Resumption State sets at this seam. The
+  fold's critic read and the architect's closing pass follow before devops Stage 1. Both briefs `666da6e7`. Panes read 13:0xZ: both
+  working, no start prompt.
+- `implementer-hooks-020` stopped 13:04:33Z (exit 0, pid 51890), as block 11:39Z set. A fix round is now an Opus respawn, his launch.
+- `qa-hooks-020` idle at 657K (threshold 325K): asked to `/checkpoint` 13:0xZ with an idle subscription; cleared once committed.
+Nothing went to him.
