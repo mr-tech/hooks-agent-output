@@ -1,0 +1,6 @@
+{"build":"production https://hooks.gg/message/m/new (signed out)","lineCount":2000,"caret":{"line":998,"off":1},
+"keydownToPaintMs":[73.8,80.2,76.8,70.7,73.6,83,70.4,61,61.7,60],
+"eventTimingDuration_keydown_keypress_beforeinput_perKey":[[72,72,72],[88,88,88],[80,80,80],[72,72,72],[72,72,72],[88,88,88],[72,72,72],[64,64,64],[64,64,64],[64,64,64]],
+"loaf_start_duration_blocking":[[8998,71.9,21.8],[10277,77.6,27.5],[11562,74.4,24.3],[12842,68.9,18.8],[14117,71.6,21.6],[15398,82.5,32.4],[16685,68.8,18.8],[17958,59.3,9.2],[19223,60.1,10],[20488,58.2,8.1]],
+"line999":"a0123456789","pageerrors":[],"consoleErrors":[],
+"note":"two earlier prod attempts discarded: a beforeunload modal detached the script and it ran concurrently, doubling keys (line999 'a00112233445566778899'); this is the clean third run in a fresh tab. Local per-key event durations per entry (keydown,keypress,beforeinput) were 56,64,64,56,64,64,56,56,56,48 (all three equal per key except key 6: 64/64/56)"}

@@ -1,0 +1,23 @@
+const oldPage=page; page=await page.context().newPage(); await page.bringToFront(); page.on('pageerror',e=>pe.push(String(e.message).slice(0,300))); page.on('console',m=>{if(m.type()==='error')ce.push(m.text().slice(0,300))}); await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:'http://127.0.0.1:3000'});
+const msgs=[]; page.on('console',m=>msgs.push(m.type()+' | '+m.text().slice(0,300))); const failed=[]; page.on('requestfailed',r=>failed.push(r.url().slice(0,140)+' | '+(r.failure()&&r.failure().errorText)));
+await page.route('**/*.wasm',r=>r.abort());
+await page.goto('http://127.0.0.1:3000/message/m/new'); await sleep(3000);
+await page.getByText("I'll do it later").click().catch(()=>{});
+await openEd(); await ed().click(); await page.keyboard.press('Control+a'); await sleep(300); await page.keyboard.press('Delete'); await sleep(500);
+await page.keyboard.type('a\u{1F642}'); await sleep(1500);
+const o={};
+o.editorImgs=await ed().locator('img').count(); o.edText=await edText();
+await page.screenshot({path:W+'A11-editor.png'});
+o.json=await readJson(); o.savedEscaped=JSON.stringify(o.json.content);
+o.msgs=msgs.slice(); o.failed=failed.slice(); o.errs=errsNow();
+await page.unroute('**/*.wasm');
+await page.goto('http://127.0.0.1:3000/message/m/new'); await sleep(3000);
+await page.getByText("I'll do it later").click().catch(()=>{});
+await openEd(); await ed().click(); await page.keyboard.press('Control+a'); await sleep(300); await page.keyboard.press('Delete'); await sleep(500);
+await page.keyboard.type('a\u{1F642}'); await sleep(1500);
+o.controlImgs=await ed().locator('img').count();
+await page.screenshot({path:W+'A11-control-editor.png'});
+o.controlErrs=errsNow();
+await page.close({runBeforeUnload:false}); await oldPage.bringToFront();
+return o;
+}

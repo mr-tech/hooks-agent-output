@@ -1,0 +1,5 @@
+{"build":"local e97cc3b content editor, content a🙂b c (drag started at the picture's centre)","selection":{"text":"a﻿b (U+FEFF between, picture inside)","imgsInRange":1,"anchor":"text 'a' offset 0","focus":"text 'b c' offset 1","collapsed":false},
+"mouse":{"from":{"x":462.8,"y":341},"to":{"x":491.5,"y":340.5}},"dragEvents":["dragstart:text/html|text/plain","dragover:text/plain|text/html|application/x-slate-fragment","drop:text/plain|text/html|application/x-slate-fragment"],"nativeDragstartFired":true,
+"run1":{"afterDropEditorText":"ab c [IMG]","imgs":1,"savedContent":"ab c🙂","expected":" ca🙂b"},
+"run2":{"afterZEditorText":"ab c [IMG] z","savedContent":"ab c🙂z","expected":" ca🙂bz"},
+"errors":{"pageerrors":[],"consoleErrors":[]},"screenshots":["B8-drop-editor.png","B8-z-editor.png"]}

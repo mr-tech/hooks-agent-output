@@ -1,0 +1,5 @@
+{"K1a-A":{"expected":">>> za","zLine":["za"],"json":">>> za","afterReloadFirst3":[">>> za","a","a"],"lines":2000,"errs":[],"result":"PASS"},
+"K1b-A":{"expected":">>> zabc","zLine":["zabc"],"json":">>> zabc","afterReloadFirst3":[">>> zabc","a","a"],"lines":2000,"errs":[],"result":"PASS"},
+"K2-A":{"expected":"```z","zLine":["```z"],"caretAfterZ":{"line":2,"offset":4,"atEnd":true},"json":"```z","afterReloadFirst3":["a","a","```z"],"lines":2000,"errs":[],"result":"PASS"},
+"K3-A":{"expected":"``z","zLine":["``z"],"json":"``z","afterReloadFirst3":["a","a","``z"],"lines":2000,"errs":[],"result":"PASS"},
+"K4-A":{"expected":"a🙂`z","zLine":["a\\n\\uFEFF\\n`z"],"caretAfterZ":{"line":0,"offset":3,"atEnd":true},"json":"a🙂`z","afterReloadFirst3":["a🙂`z","a🙂","a🙂"],"lines":200,"pageerrors":0,"errs":[],"result":"PASS"}}

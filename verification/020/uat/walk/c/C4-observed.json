@@ -1,0 +1,9 @@
+{"page":"https://hooks.gg/message/m/new redirected to https://hooks.gg/message/m/0/edit (signed out; walk B's leftover draft present, replaced by JSON load of content a🙂b c); nothing saved",
+"selection_before_drag":"text 'a<U+FEFF>b', 1 img in range, anchor text a offset 0, focus text 'b c' offset 1",
+"img_mousedown":{"script":"scripts/c4a.js (walk B b8.js, only screenshot names and origin changed)","from":{"x":462.83,"y":341},"to":{"x":491.48,"y":340.5},
+ "run1":{"dragEvents":["dragstart:text/html|text/plain","dragover:text/plain|text/html|application/x-slate-fragment","drop:text/plain|text/html|application/x-slate-fragment"],"dragstartFired":true,"editorAfterDrop":"ab c[IMG]","saved":"ab c🙂"},
+ "run2_with_z":{"dragstartFired":true,"editorAfterZ":"ab c (no z shown)","saved":"ab c🙂 (z not in saved text)"},"errors":0},
+"letter_b_mousedown":{"script":"scripts/c4b.js (b8b.js variant)","from":{"x":477.05,"y":340.5},
+ "run1":{"dragEvents":["dragstart:text/html|text/plain","dragover:text/plain|text/html|application/x-slate-fragment","drop:text/plain|text/html|application/x-slate-fragment"],"dragstartFired":true,"editorAfterDrop":" ca[IMG]b","saved":" ca🙂b"},
+ "run2_with_z":{"dragstartFired":true,"saved":" ca🙂bz"},"errors":0},
+"cleanup":"localStorage keys message and messageDrafts removed on hooks.gg after leaving the editor (keys left: nextauth.message, theme, pusherTransportTLS)"}

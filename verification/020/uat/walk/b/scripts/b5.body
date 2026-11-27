@@ -1,0 +1,19 @@
+await page.keyboard.press('Escape');
+const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();
+const K=async(k)=>{await page.keyboard.press(k); await sleep(400);};
+const clr=async()=>{ for(let i=0;i<4;i++){ await ed().click(); await sleep(400); await page.keyboard.press('Control+a'); await sleep(400); await page.keyboard.press('Delete'); await sleep(500); if((await edText()).join('').trim()==='') return i+1; } return -1; };
+const run=async(withZ)=>{
+  const o={withZ};
+  await reset(); o.clearAttempts=await clr();
+  await page.keyboard.type('\\🙂x'); await sleep(900);
+  o.afterTyping={imgs:await ed().evaluate(e=>e.querySelectorAll('img').length),text:(await edText()).join('|')};
+  await K('Home'); o.caretBeforeDelete=await page.evaluate(()=>{const s=getSelection();return {off:s.anchorOffset,node:s.anchorNode&&s.anchorNode.nodeName}});
+  await K('Delete'); await sleep(500);
+  o.afterDelete={imgs:await ed().evaluate(e=>e.querySelectorAll('img').length),text:(await edText()).join('|')};
+  if(withZ){ await page.keyboard.type('z'); await sleep(700);
+    o.afterZ={imgs:await ed().evaluate(e=>e.querySelectorAll('img').length),text:(await edText()).join('|'),sel:await page.evaluate(()=>{const s=getSelection();return {off:s.anchorOffset,anchor:s.anchorNode&&s.anchorNode.textContent.slice(0,10)}})}; }
+  await page.screenshot({path:W+'B5-'+(withZ?'z':'delete')+'-editor.png'});
+  const j=await readJson(); o.savedContent=j&&j.content; o.errs=errsNow(); return o; };
+out.r1=await run(false); out.r2=await run(true);
+return out;
+}

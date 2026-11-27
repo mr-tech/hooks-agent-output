@@ -1,0 +1,12 @@
+{"build":"local e97cc3b, embed description, 1000 lines of a🙂","imgsAtLoad":1000,"caret":"line index 1 offset 0 (start of line 2)",
+"textFilesNote":"full text of each step is the 1000 lines with line 2 as given and all others 'a🙂'; sha256 over lines joined by \\n with img alt as 🙂, computed in page; JSON text read only at the end because opening Edit>JSON unmounts the editor and its history",
+"steps":[
+{"step":"before","lines":1000,"len":3999,"sha256":"db0daf5d06143e6baeb772362d8d37b693745e956467a3fa829983fbf0fd71cf","line2":"a🙂","imgs":1000},
+{"step":"type ` #1","settleMs":45.6,"paintMs":53.8,"lines":1000,"len":4000,"sha256":"b89f7608f01494d61beaba91961a4b884383aacbd8a66aee24e32e5e01889a64","line2":"`a🙂","othersChanged":0,"imgs":1000},
+{"step":"type ` #2","settleMs":44.2,"paintMs":51.4,"lines":1000,"len":4001,"sha256":"ffc37b2ff29d67e8de25acff4a973d2d2f7c5a611a62fac871f8d3d3042236f4","line2":"``a🙂","othersChanged":0,"imgs":1000},
+{"step":"type ` #3","settleMs":148,"paintMs":155,"lines":1000,"len":4002,"sha256":"81030080c01a71825bb3bcd24a3191bcbca7b529450b9575e7b5a07d2668c6a0","line2":"```a🙂","othersChanged":0,"imgs":2},
+{"step":"Ctrl+Z #1 (back to 1000 a🙂 after 1 press)","settleMs":1675.8,"paintMs":1697.2,"lines":1000,"len":3999,"sha256":"db0daf5d06143e6baeb772362d8d37b693745e956467a3fa829983fbf0fd71cf","nonDefault":0,"imgs":1000},
+{"step":"Ctrl+Shift+Z #1 (worked, Ctrl+Y not needed)","settleMs":540,"paintMs":546.1,"lines":1000,"len":4002,"sha256":"81030080c01a71825bb3bcd24a3191bcbca7b529450b9575e7b5a07d2668c6a0","line2":"```a🙂","othersChanged":0,"imgs":2}],
+"undoPresses":1,"redoPresses":1,
+"jsonAfterRedo":{"len":4002,"lines":1000,"line2":"```a🙂","othersAllDefault":true},
+"pageerrors":[],"consoleErrors":[],"screenshot":"B3-final.png"}

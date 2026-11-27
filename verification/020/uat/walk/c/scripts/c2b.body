@@ -1,0 +1,23 @@
+await page.keyboard.press('Escape');
+const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();
+const caretInfo=()=>page.evaluate(()=>{const s=getSelection();return {coll:s.isCollapsed,anchorText:s.anchorNode&&s.anchorNode.textContent.replace(/﻿/g,''),off:s.anchorOffset,before:s.anchorNode&&s.anchorNode.textContent.slice(0,s.anchorOffset),after:s.anchorNode&&s.anchorNode.textContent.slice(s.anchorOffset)}});
+const pick=async(o,tag)=>{
+  await page.locator('button.font-twemoji').first().click(); await sleep(1000);
+  o.pickerSection=await page.evaluate(()=>{const b=document.querySelector('button[aria-label="slate_oracle emoji"]'); if(!b) return null; let e=b; for(let i=0;i<6&&e;i++){const prev=e.previousElementSibling; if(prev&&/\S/.test(prev.innerText||'')&&prev.querySelector&&!prev.querySelector('img')) return (prev.innerText||'').slice(0,60); e=e.parentElement;} return '(heading not found)';});
+  o.pickerHasSlateOracle=await page.locator('button[aria-label="slate_oracle emoji"]').count();
+  await page.screenshot({path:W+'C2-'+tag+'-picker.png'});
+  await page.locator('button[aria-label="slate_oracle emoji"]').first().click(); await sleep(900);
+  o.pickerOpenAfterPick=await page.locator('button[aria-label="slate_oracle emoji"]').count();
+  await page.screenshot({path:W+'C2-'+tag+'-after.png'});
+  const j=await readJson(); o.saved=(j&&'content' in j)?j.content:j; o.errs=errsNow(); };
+const E='<:slate_oracle:1574460051593240606>';
+out.b={expected:'```\nx'+E+'y\n```',attempts:[]}; await reset(); await paste('```\nxy\n```'); await sleep(500);
+const r=await rectOf('xy'); out.b.rect=r;
+await page.mouse.click(r.l+(r.r-r.l)/2, r.cy); await sleep(300);
+out.b.attempts.push(['click-mid-xy',await caretInfo()]);
+if(!(out.b.attempts[0][1].before==='x')){ await page.keyboard.press('Home'); await sleep(150); out.b.attempts.push(['home',await caretInfo()]); await page.keyboard.press('ArrowRight'); await sleep(250); out.b.attempts.push(['right',await caretInfo()]); }
+out.b.caret=await caretInfo(); out.b.editorLines=await edText();
+if(out.b.caret.before==='x' && out.b.caret.after==='y') await pick(out.b,'b'); else out.b.skipped='caret not between x and y';
+out.errsEnd=errsNow();
+return out;
+}

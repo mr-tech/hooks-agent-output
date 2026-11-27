@@ -1,0 +1,4 @@
+{"probe1":{"source":"the message preview's timestamp (TIME 'Today at 2:02 PM', non-editable), content xy, content editor open","mousedown":"content editor count 1 before, 0 right after mousedown (editor closed)","selection_after_drag":"Today at 2:02 PM","screenshot":"C5-explore-after-select.png"},
+"probe2":"a second probe over text nodes (c5y.js) hit the menu/page buttons and then could not reopen the editor (waitFor timeout); not usable",
+"probe3":"c5z.js (time, error text, Components V2 label, blank area) did not complete: a beforeunload dialog on its page.goto stopped it; no result returned",
+"result":"no source found that keeps the editor open on mousedown; drop not performed"}

@@ -1,0 +1,7 @@
+{"url":"http://127.0.0.1:3000/message/m/900000000000001/edit",
+"picker":{"button":"button.font-twemoji","slate_oracle_matches":2,"sections":["FREQUENTLY USED","CLAUDE"],"guild_section_lists_slate_oracle":true,"after_pick_picker_closed":true},
+"a":{"caret":"anchor text abcd offset 2 (before 'ab', after 'cd'), collapsed","saved":"ab<:slate_oracle:1574460051593240606>cd","expected":"ab<:slate_oracle:1574460051593240606>cd"},
+"b":{"content":"```\\nxy\\n```","caret":"anchor text xy offset 1 (before 'x', after 'y'), set by a click at the middle of the xy text, collapsed","saved":"```\nx<:slate_oracle:1574460051593240606>y\n```","expected":"```\nx<:slate_oracle:1574460051593240606>y\n```"},
+"c":{"typed":"> pq","editor_line_text":"pq (quote rendered)","caret":"anchor text pq offset 1 (before 'p', after 'q'), after one ArrowLeft, collapsed","saved":"> p<:slate_oracle:1574460051593240606>q","expected":"> p<:slate_oracle:1574460051593240606>q"},
+"discarded":["case b first attempt (c2.js): Control+Home, ArrowDown, Home, ArrowRight left the caret at anchor '```' offset 1 (line 0), not between x and y; the script skipped the pick; redone in c2b.js with a click, caret verified at xy offset 1. Also in c2b.js debugging run 1 (Control+Home, ArrowDown, ArrowRight) same misplacement; skipped, nothing picked."],
+"pageerrors":0,"consoleErrors":0}

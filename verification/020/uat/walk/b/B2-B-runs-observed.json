@@ -1,0 +1,6 @@
+{"K1a-B":{"expected":">>> a","jsonLine":">>> a","lines":2000,"caretBeforeKey":"line0 off0","errs":[],"result":"PASS"},
+"K1b-B":{"expected":">>> abc","jsonLine":">>> abc","lines":2000,"errs":[],"result":"PASS"},
+"K2-B":{"expected":"```","jsonLine":"```","lines":2000,"caret":"line2 end","errs":[],"result":"PASS"},
+"K3-B":{"expected":"``","jsonLine":"``","lines":2000,"caret":"line2 off3 end","errs":[],"result":"PASS"},
+"K4-B":{"expected":"a🙂`","jsonLine":"a🙂`","lines":200,"errs":[],"result":"PASS"},
+"note":"scripts do not measure time-to-settle"}

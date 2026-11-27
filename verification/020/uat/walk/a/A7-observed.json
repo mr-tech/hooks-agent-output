@@ -1,0 +1,6 @@
+{"i":{"nativeDrag":"yes (dragstart/dragover/drop with text/plain, text/html, application/x-slate-fragment)","selectedByDoubleClick":"abc","savedAfterDrop":" defabc","savedEscaped":"\" defabc\"","thenZ":" defabcz"},
+"ii":{"afterClick":{"collapsed":true,"anchor":"#text zero-width (U+FEFF) inside SPAN, offset 1"},"nativeDrag":"NOT started (0 dragstart events; mouse down on img, 12 moves, up)","savedAfterDrag":"a🙂b c","thenZ":"z not inserted, saved a🙂b c",
+  "variantSelectWithShiftArrowLeft":{"selectionAfterShift":"collapsed, empty string","nativeDrag":"not started","saved":"a🙂b c"}},
+"iii":{"sourceWords":"access more (from banner text 'Log in to access more features', set as selection by script)","result":"cannot be performed: mouse down on the non-editable text closed the editor (editor count 1 -> 0 at mousedown) and cleared the selection, no drag events at all; content stayed xy","saved":"not read (editor closed)"},
+"iv":{"contentPasted":"x\\n> q\\ny","mouseSelected":"q\\ny","nativeDrag":"yes","savedAfterDrop":"x> q\\ny\\n","savedEscaped":"\"x> q\\ny\\n\"","editorLines":["x> q","y",""],"zLandsAt":"end of the y line: saved \"x> q\\nyz\\n\"","notes":"moved text appears once, one '> ' marker present (now mid-line after x, not at line start), source q and y lines removed, one extra empty trailing line remains"},
+"pageerrors":[],"consoleErrors":[]}

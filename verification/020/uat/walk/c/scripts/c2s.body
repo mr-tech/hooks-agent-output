@@ -1,0 +1,12 @@
+await page.keyboard.press('Escape');
+const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();
+await openEd(); await ed().click();
+await page.locator('button.font-twemoji').first().click(); await sleep(1000);
+const secs=await page.evaluate(()=>{const root=document.querySelector('.discord-visualizer__emoji-picker');
+ const hits=[...root.querySelectorAll('button[aria-label="slate_oracle emoji"]')].map(b=>{const chain=[];let e=b.parentElement;while(e&&e!==root){chain.push((e.innerText||'').split('\n')[0].slice(0,40));e=e.parentElement;}return chain;});
+ const sectionLabels=[...root.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.trim().length>2&&e.textContent.trim().length<30&&!e.closest('button')).map(e=>e.textContent.trim());
+ return {hits,sectionLabels};});
+await page.screenshot({path:W+'C2-sections-picker.png'});
+await page.keyboard.press('Escape');
+return {secs,errs:errsNow()};
+}
