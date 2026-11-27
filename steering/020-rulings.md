@@ -928,3 +928,15 @@ disposition; `/checkpoint` at the seam after UAT-2's hand-off to code review, pr
 residue for the Planner batch).
 This thread's error: the planner's message cited this block as "being written" before it was committed, which breaks the rule that
 a block a relay cites is committed first. This block was committed at 22:14Z, minutes after the send.
+
+## 2026-11-27T22:58Z — his command, relayed by the coordinator: the 98% weekly close lifted
+
+His words, typed in `steering-coordinator`'s session at 22:57Z and relayed verbatim (its block "2026-11-27T22:57:22Z" in statbot
+`steering/coordinator-rulings.md`, commit `c4ee60cde`, read this turn): "Lift the 98% limit", then "Lift the 98% gate". A coordinator
+relay of his words is acted on as his word here (steering.md, Approvals). Read this turn: `plan-usage.py --json` at 22:57:50Z,
+`source` live, weekly_all 98% (resets 2026-12-02T09:00Z), session 36%.
+Effect: this chain does not checkpoint and close at 98% weekly; it keeps working. The 90% session hold still stands (his words did
+not name it), and the 100% hard limit stops requests when reached, possibly mid-act. Standing until he says otherwise or the 12-02
+reset (the coordinator's reading, adopted).
+Disclosed: this block's first write went through the shell and `record-write-gate-hook` refused it; re-issued with the Edit tool, as
+the hook names.
