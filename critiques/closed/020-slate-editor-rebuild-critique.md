@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Open
-Status-Detail: "Cycle 7 pass 1 on plan revision 13: APPROVED, as the critic's gate alone, for the click and arrow limbs of the fix round (D-12, D-13; AC-2.6's three rows). F-30 LOW is open: M3's fix-round condition names code review as its reader and no routing surface carries it. It takes no round under M2's cap; this document stays Open until its Planner batch row is read in the plan. F-1 to F-29 are resolved. No open question. QA's re-key of revision 13 is the other pre-code gate."
+Status: Resolved
+Status-Detail: "Cycle 7 closed at pass 1 on plan revision 13: APPROVED, as the critic's gate alone, for the click and arrow limbs of the fix round (D-12, D-13; AC-2.6's three rows). F-30 LOW is deferred to the plan's Planner batch (R-37, b7260638), folding after the fix round's QA Phase 2. F-1 to F-29 are resolved, each verified landed. One stated limit under the edit-class property. No open question."
 Artifact-Revision: 13 — the delta from revision 12, read as git diff fe796902..223080f5
 Reviewed-At: "223080f5 — repos=agent-output; website read only through the implementer's captured probe at e97cc3b"
 Verdict: APPROVED
@@ -110,6 +110,7 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-27T17:24 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption, at RK-1's member line (whether the tip's error and production's are one defect, settled by the fix round's reproduction). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 7. |
 | 2026-11-27T17:53 | steering-020 (message asking for `/checkpoint`) | checkpoint, no pass | Resumption State written at a seam, with cycle 6 closed at `0adaea16`. No verdict or finding moved. The cache-warm wake is deleted. |
 | 2026-11-27T22:05 | steering-020 (message after the clear, naming `223080f5`) | resume, then cycle 7 pass 1: plan revision 13, delta-bounded | Resumed from this document's Resumption State at `e8219e02`; the cache-warm wake is armed again, and the state is discharged and removed, which also removes the unresolved link the record check failed on. Re-read: the session-start reads and this document whole. Nothing written before the resume was re-verified. Document reopened from `closed/`: Status Open. Artifact: revision 13 folds his 21:59Z selections as D-12 (an arrow crosses an emoji in one press) and D-13 (a click on the picture selects the emoji), splits AC-2.6's row "a caret placed inside an emoji element" into a click row, an arrow row and a row for every other route, re-aims D-10's consequence, adds the Objective's behaviour line and argues M3's premise for the fix round. Findings addressed: none were open. New finding: F-30 LOW (M3's condition names code review as its reader, and nothing routes code review to it), for the Planner batch. One stated limit under the edit-class property. Verdict APPROVED, as this gate alone. No open question, so no selection is put. Nothing for the owner. |
+| 2026-11-27T22:07 | planner-hooks-020 (message naming `b7260638`) | Document closed | Status: Resolved. Read at `b7260638`: the plan's changelog row R-37, the Owed re-verdicts row for revision 13 and the Planner batch row for F-30 (`git diff --numstat 28ec0155 b7260638` on the plan: 4 added, 2 removed, all registrations). F-30's landing stage is recorded in the plan, so it closes as landed by the planner at that fold. Carried by the plan: the stated limit, in the same batch row. A revision that changes a criterion, a milestone's scope or an instrument opens cycle 8. |
 
 ## Verdict
 
@@ -662,23 +663,7 @@ Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, whic
 
 ### Cycle 7
 
-F-30 LOW cycle 7 pass 1
-- **Title**: M3's fix-round condition names code review as its reader, and no routing surface carries it there.
-- **State**: OPEN. For the Planner batch under M2's cap; no round.
-- **Location**: the plan at `223080f5`, M3, the paragraph opening "The fix round (D-10, D-11) changes product behaviour
-  again"; the Reading Order's code-reviewer row; the Owed re-verdicts row for revision 13.
-- **Description**: The paragraph makes M3's premise hold "if the fix's diff stays inside `src/components/SlateEditor/**` and
-  adds no storage call", and says "Code review reads that at the fix's SHA". The code-reviewer's Reading Order row does not
-  name M3, and revision 13's owed re-verdicts row names the critic, QA, UAT and the architect. So the 1 reader the
-  condition has is routed to it by 0 surfaces. The condition's path set is also narrower than AC-2.17's, which admits
-  `src/@types/slate.d.ts` as well, and the paragraph gives no reason. A fix that touches that file passes AC-2.17 and, by
-  the paragraph's wording, marks M3 `PREMISE-STALE` again.
-- **Impact**: If code review does not make the read, nobody records whether M3's premise holds for the fix, and devops
-  meets a paragraph conditional on a read that left no trace. The confinement half is covered by AC-2.17 in any case, and
-  a storage call in a selection fix is unlikely, so this is LOW.
-- **Recommendation**: The owed re-verdicts row for revision 13 names code review's read at the fix's SHA and where its
-  result is recorded, before the fix round's code review opens. The condition states AC-2.17's path set, or says why it is
-  narrower.
+F-30 LOW cycle 7 pass 1 DEFERRED — by the planner under M2's cap (rulings block 14:09Z): parked as a Planner batch row in `planning/020-slate-editor-rebuild.md` (R-37, `b7260638`), to fold at the seam after the fix round's QA Phase 2. It closes as landed by the planner when that row is discharged, not as verified by this critic. That seam follows the fix round's code review, so until the fold the batch row is the only text that sends code review to M3's condition. The argument is in this document at `2570ba0`.
 
 ### Cycle 6
 
