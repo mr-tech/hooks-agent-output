@@ -10,7 +10,7 @@ Phase: 2
 
 # QA Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
 
-**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 12 (record `fe796902`), re-keyed 2026-11-27T17:28 (§ Phase 1 re-key on revision 12). The M2 verdict read revision 8 (record `2db817c6`). Read as diffs from revision 1 (`37b92171`, read in full), through revisions 2 (`1bbb25cd`), 3 (`13acaa44`), 4 (`b544dab`), 5 (`3e03c7ea`), 6 (`517ac1f1`) and 7 (`058fac70`). Analysis: `analysis/020-slate-editor-rebuild-analysis.md` (record `a8ab8798`), read where the plan cites it.
+**Plan Reference**: `agent-output/planning/020-slate-editor-rebuild.md`, revision 13 (record `223080f5`), re-keyed 2026-11-27T22:04 (§ Phase 1 re-key on revision 13); revision 12 (record `fe796902`) re-keyed 2026-11-27T17:28. The M2 verdict read revision 8 (record `2db817c6`). Read as diffs from revision 1 (`37b92171`, read in full), through revisions 2 (`1bbb25cd`), 3 (`13acaa44`), 4 (`b544dab`), 5 (`3e03c7ea`), 6 (`517ac1f1`) and 7 (`058fac70`). Analysis: `analysis/020-slate-editor-rebuild-analysis.md` (record `a8ab8798`), read where the plan cites it.
 **Brief**: `steering/020-brief-qa.md` and `steering/020-brief-common.md`, both read in full.
 **Captures**: `verification/020/qa/phase1/` (README there).
 
@@ -35,6 +35,7 @@ Phase: 2
 | 2026-11-27T13:02 | qa-hooks-020 | Phase 2 verdict | The timed limbs hold on an ABBA reading with the base on the bench's own probe: ceiling worst 1.056, growth at most 17.7, undo and redo worst 1.11. AC-2.10 worst 6.72 ms. NM-27a is killed by time; NM-27b is equivalent on its driving input. Suite at `e97cc3b`: 5,557 of 5,557, exit 0. **QA Complete** at `e97cc3b`. |
 | 2026-11-27T14:10 | planner-hooks-020 (revision 10, record `7942a664`); critic `195b6aa4` | B-8 amendment, M3's curly-quote limb (D-8) | B-8 gains the curly-quote limb in its own cells. Base reading on production with origin `master` at `48eb60a`: the JSON view's description holds U+0027 at 14:08:39Z after a typed `it’s`. The same-run control shows U+2019 delivered into the JSON CodeMirror. Capture: `verification/020/qa/phase2/b8-curly-quote-base/README.md`. The limb discriminates. The reading waited from 13:23Z, while UAT's walk held the browser profile, for UAT's idle notice. No M2 criterion moved, so this is no re-key, and the M2 verdict stands at `e97cc3b`. |
 | 2026-11-27T17:28 | planner-hooks-020 (revision 12, record `fe796902`) | Phase 1 re-key, AC-2.4's update-depth member, before the fix round's red | Phase 1 re-key (§ Phase 1 re-key on revision 12), folding revisions 9 to 12. Production #185 counts re-derived (0, 0, 5, 2, 0, 0). The walk is pinned to blob `51f7a110…`. #185 is thrown from the editor's `onChange`, outside the `ErrorBoundary`. Coverage obligations set for the update-depth red (a settle limb beside no-#185) and for UAT-1's red (the browser's click selection). B-15 minted. B-3 and B-13 closed as stated limits X-21 and X-22, and B-14 rides D-10. New findings QAF-22 (LOW, the hiding forms) and QAF-23 (LOW, the ten-run sufficiency). Neither holds the red. The M2 verdict at `e97cc3b` stands until the fix round's first production commit. |
+| 2026-11-27T22:04 | planner-hooks-020 (revision 13, record `223080f5`) | Phase 1 re-key, AC-2.6's click and arrow rows (D-12, D-13), before they are coded | Phase 1 re-key (§ Phase 1 re-key on revision 13). The oracle is read: Discord crosses an emoji in one press and replaces it on click, and `48eb60a` drops the key in each case. No test at `e97cc3b` drives a click or an arrow, so none is superseded. Obligations set: drive slate-react's real click and keydown handlers, read each press, with controls in both directions. B-14 re-specified to the click and arrow rows with an oracle limb. The revision 12 UAT-1 obligation is superseded. Register swept (B-9 to B-11 cleared; B-13's re-read trigger noted). QAF-24 LOW: the click's Backspace and Delete limbs have no captured Discord reading. |
 
 ## Method, and what this pass ran
 
@@ -332,7 +333,7 @@ deployment record) are authoritative on each row's execution state. This table i
 | B-1 | observable pre-release | AC-2.9's human form (019's B-9): `> a`, Enter, `b` draws `b` inside the quote; a paste of `> a⏎b` draws `b` outside it; the same with Shift+Enter. Reconciled 2026-11-26T03:10: plus revision 2's limb, a quote line and a code line look as they do at `48eb60a` (the class contract) | Test-account browser on UAT's local build (`uat-local-stack.sh up`) | UAT, signed in to the local build. Fallback: a `browser-walker` run of 019's `run-K*.js` adapted | M2 on the chain branch; local stack up | Inside, outside, inside (Shift+Enter) | A paste carries the marker, or Shift+Enter does not: the user's message renders quoted where they did not quote | uat | UAT document for 020 (not yet written; named by the next UAT brief) | Open |
 | B-2 | observable pre-release | UAT-1's cell: `> pq`, select all, Delete, then paste `> pq`, saves per AC-2.9's OQ-6 cell and never `> > pq` | Same as B-1 | UAT; fallback `browser-walker` | AN-6 has set the cell (OQ-6), and M2 has landed | Per AN-6 (not yet read). Reconciled 2026-11-26T06:18 from revision 4's AC-2.9: select all then Delete leaves one empty plain line and saves empty; the paste of `> pq` then saves `> pq`. Without the Delete, select all then a paste of `> pq` saves `> > pq`, as Discord's box does | The user's quote doubles on paste | uat | UAT document for 020 | Open; depends on AN-6 |
 | B-13 | observable pre-release | AC-2.6's drop row (revision 4), walked only: a drag of selected text within the editor and a drop of text from outside it; the content lands at the drop point, an internal drag's source range is removed, the caret is collapsed after the inserted content, and a `z` typed next lands there | Test-account browser on UAT's local build | UAT; fallback `browser-walker` | M2 landed | As the row states (slate-react 0.123.0 `Editable` `onDrop`, read from code by AN-6 point 2). Reconciled 2026-11-26T10:16 from revision 5 (AF-8, Fragments): the caret is after the inserted text. A drag of a range holding an emoji picture shows the picture at the drop point. A range holding a quote line arrives with the stored marker its text gives and no other. This is the real browser's `dragstart` path, which node cannot drive (QAF-15) | A drop duplicates or loses the dragged text, or the next character lands elsewhere. Or a dragged emoji arrives as nothing, since the browser's own drag text holds no text for an image. Reconciled 2026-11-26T13:29 from revision 6 (QAF-15's fold; this register's probe in `verification/020/qa/phase1/rev6/`): the drag write itself runs in jsdom, so the walk's own part is the drop point, the move (the dragged source removed, not copied: NM-28 shows as a copy) and the browser's native drag. Reconciled 2026-11-26T13:35 from revision 7 (QAF-19): a drag of one emoji picture alone moves the emoji, and does not drop a line break or nothing | uat | UAT document for 020 | Open. Reconciled 2026-11-27T17:28 (revision 12 re-key, § Phase 1 re-key on revision 12): executed by UAT. The text-drag limbs passed. The single-picture limb failed (UAT-4 (a) and (b); both read the same on `48eb60a`). Dispositioned as stated limit X-22 under M2's cap. Closed, and re-read at Phase 2 only if the D-10 fix moves the void's pointer handling |
-| B-14 | observable pre-release | AC-2.6's row "a caret placed inside an emoji element": in the content editor holding `a🙂b`, click the emoji picture, then type `z`. The saved text, read in the JSON view, is `a🙂zb`, and the caret sits after the picture | Test-account browser on UAT's local build, the JSON view | UAT; fallback `browser-walker` | M2 landed; local stack up | `a🙂zb` (research P1-9, Discord's box). Not runnable at minting: no local build is up. The node drive cannot settle it: at `48eb60a` and at `d6593c8` a headless `insertText` with the caret inside the void drops the keystroke (`verification/020/qa/phase2/caret/probe-base-48eb60a.out.txt`), a path the browser does not take | The keystroke is dropped, or lands before the picture: the user clicks an emoji and their typing goes nowhere | uat | UAT document for 020 | Open. Reconciled 2026-11-27T17:28 (revision 12 re-key, § Phase 1 re-key on revision 12): UAT-1 rides the D-10 fix round. Its red must express the selection slate-react places after a pointer click on the picture, read from the browser, and not `insertText` alone |
+| B-14 | observable pre-release | AC-2.6's row "a caret placed inside an emoji element": in the content editor holding `a🙂b`, click the emoji picture, then type `z`. The saved text, read in the JSON view, is `a🙂zb`, and the caret sits after the picture. Reconciled 2026-11-27T22:04 (revision 13, D-12 and D-13; § Phase 1 re-key on revision 13): the row reads AC-2.6's click row (D-13) and arrow row (D-12). In the content editor, each from a fresh `a🙂b`: (i) click the picture, `v`; (ii) click, Backspace; (iii) click, Delete; (iv) End, Left, Left, `y`; (v) Home, Right, Right, `w`; and after (i) to (iii) a `z`. Each is read in the JSON view. Oracle limb: (ii) and (iii) are also walked in Discord's box on the test server, and the values are captured to a file (QAF-24) | Test-account browser on UAT's local build, the JSON view | UAT; fallback `browser-walker` | M2 landed; local stack up. Reconciled 2026-11-27T22:04 (revision 13, D-12 and D-13; § Phase 1 re-key on revision 13): the fix round's production commit is reviewed and its local build is up | `a🙂zb` (research P1-9, Discord's box). Reconciled 2026-11-27T22:04 (revision 13, D-12 and D-13; § Phase 1 re-key on revision 13): (i) `avb`, then `avzb`; (ii) and (iii) `ab`, then `azb`; (iv) `ay🙂b`; (v) `a🙂wb` (Discord's box: A3, A1', A2 in `verification/020/steering/arrow-oracle/README.md`; (ii) and (iii) from D-13's wording until the oracle limb reads them). Under `48eb60a` the same oracle walk shows (i), (iv) and (v) dropping the typed key, so one run discriminates. The text after this reconcile is the original minting note. Not runnable at minting: no local build is up. The node drive cannot settle it: at `48eb60a` and at `d6593c8` a headless `insertText` with the caret inside the void drops the keystroke (`verification/020/qa/phase2/caret/probe-base-48eb60a.out.txt`), a path the browser does not take | The keystroke is dropped, or lands before the picture: the user clicks an emoji and their typing goes nowhere. Reconciled 2026-11-27T22:04 (revision 13, D-12 and D-13; § Phase 1 re-key on revision 13): or the user arrows past an emoji and needs an extra press, with the key typed at the stop lost; or a click leaves the emoji in place beside the typed key | uat | UAT document for 020 | Open. Reconciled 2026-11-27T17:28 (revision 12 re-key, § Phase 1 re-key on revision 12): UAT-1 rides the D-10 fix round. Its red must express the selection slate-react places after a pointer click on the picture, read from the browser, and not `insertText` alone |
 | B-3 | observable pre-release | AC-2.10's human form (019's B-10): typing in a 2,000-line embed description shows no visible lag | Test-account browser on the local build, with Performance timing read | UAT; fallback `browser-walker` | M2 landed | No frame over 16 ms per keystroke visible; timing read beside it | Typing stutters on long descriptions | uat | UAT document for 020 | Open. Reconciled 2026-11-27T17:28 (revision 12 re-key, § Phase 1 re-key on revision 12): executed by UAT. The prediction failed (UAT-3: 46 to 63 ms keydown to paint at 2,000 lines, against production's 60 to 83 ms). Dispositioned by the plan as stated limit X-21 under M2's cap (D-9 states the browser figure). Closed as a stated limit |
 | B-4 | observable pre-release | AC-2.11's human form (019's B-11): opening and closing a fence near the top of a 2,000-line description, and making `>>> abc` at its top, give no console error; the next character lands at the caret; a reload of the saved draft shows the keystroke | Test-account browser, console read (control shown firing at 02:38Z on hooks.gg) | UAT; fallback `browser-walker` | M2 landed | 0 console errors; caret and reload as stated | An error freezes the box, or the keystroke is lost on reload. Reconciled 2026-11-26T10:16 from revision 5: AC-2.11's undo and redo human form joins this row. The plan calls it "B-11's walk", meaning 019's B-11, which is this row (QAF-16). In a 1,000-line `a🙂` embed description, open a code block on line 2, then press undo and redo. The text is kept at each step, and the console shows no error | uat | UAT document for 020 | Open |
 | B-5 | observable pre-release | AC-2.13, the picker (019's B-4): a guild emoji picked into a content line, a code line and a quote line keeps every character and inserts the text form | Test-account browser on the local build, **signed in to hooks** through Discord OAuth | UAT. If sign-in cannot be completed, the limit quotes the attempt and handoff 5b19c3e4 item 1 stays the carrier (the plan's own fallback) | M2 landed; local stack; OAuth landing per the browser procedure | Text form inserted, nothing else changed | A picked emoji eats characters around the cursor | uat | UAT document for 020 | Open |
@@ -688,7 +689,7 @@ plan's Reading Order rows for revisions 11 and 12 name QA's part: B-3 against X-
   that restores the loop under a deferral is in the round's sweep.
 - **The preserved rows.** The walk's own rows (caret before and after `>`, line and quote-line counts, the line holding `z`) must pass in
   every one of the ten runs. A run whose rows fail is a failed run, not a clean one.
-- **UAT-1's red (D-10, under AC-2.6's unchanged row; B-14).** This register's Phase 2 probe found that a headless `insertText` with the
+- **UAT-1's red (D-10, under AC-2.6's unchanged row; B-14).** *Superseded 2026-11-27T22:04 by § Phase 1 re-key on revision 13: AC-2.6's row became the click, arrow and other-route rows (D-12, D-13), and that section's obligations replace this one.* This register's Phase 2 probe found that a headless `insertText` with the
   caret inside the void drops the key at both `48eb60a` and `d6593c8`. That is a path the browser does not take after a click on the
   picture (`verification/020/qa/phase2/caret/probe-base-48eb60a.out.txt`). So a red over `insertText` alone does not show the browser's
   defect. The red's fixture has to express the selection slate-react places after a pointer click on the picture, read from the browser
@@ -731,6 +732,91 @@ The member's sufficiency figure ("under 2%" for ten clean runs) is computed from
 This pass assumes that jsdom with React 19 in development mode can reproduce the update loop UAT saw in a minified production build, and
 does not test it. If it is false, the implementer's DOM spec stays green at `e97cc3b` under every sequence tried. The implementer owns
 closing it at the fix round's red, under the fallback form stated above. No production instrument is involved.
+
+
+## Phase 1 re-key on revision 13 (AC-2.6's click and arrow rows)
+
+Written 2026-11-27T22:04. The planner (planner-hooks-020) named this re-key for revision 13 (record `223080f5`), before the click and arrow limbs
+are coded. Its delta: AC-2.6's single row "a caret placed inside an emoji element" becomes three. A click on an emoji picture (D-13).
+ArrowLeft or ArrowRight beside an emoji element (D-12). A caret placed inside an emoji element by any other route. D-10's consequence
+cell, the Objective's behaviour line and M3's fix-round paragraph move with them. The ruling is steering's 21:59Z block (record
+`ad24b693`). The oracle is `verification/020/steering/arrow-oracle/README.md`.
+
+What the oracle shows (read, not re-run):
+- In Discord's box, one press crosses an emoji either way (A1', A2), and a click then `v` gives `avb` (A3).
+- On production `48eb60a` the same keys drop the typed key: A1' and A2 fail, A2'' needs a third press, and A3's `v` is dropped. So
+  each new row discriminates the fix from the base on the browser path.
+- Each Discord reading is one run, read by page evaluation and returned inline. Only screenshots are on file. Backspace or Delete after
+  a click was not walked in Discord's box (D-13's own cell says so). See QAF-24.
+
+Tests at `e97cc3b` that bear on the change, read by `git grep` over the editor's and the markdown region's `__tests__`:
+- No editor test drives a click or an arrow key. The only `.click()` and `click` dispatches are in two `MarkdownSpoiler` tests.
+- `withPasses.caret-after-edit.test.ts` sets every emoji-inside caret directly by selection: its "after %s" rows for completions with
+  the caret inside the source, and the edit-away row. Those are the "any other route" row and the edit-away row, and they stand.
+- So no test is superseded, and none needs retitling.
+
+### Coverage obligations for the fix round
+
+**The click row (D-13).**
+- **Drive the real handler.** The click goes through slate-react's own handler, as a DOM `mousedown` and `click` dispatched on the
+  rendered picture inside the mounted `Editable`. It is never a selection the test builds with `Transforms.select`: a fixture that
+  writes the selection a click "would" make invents what the framework returns. The row leaves the selection's form to the
+  implementer (collapsed on the void or expanded over it), so the test asserts the effect alone. If jsdom cannot route the click to a
+  selection, the implementation document says so, the click limbs are walked only (B-14), and the suite gap is an outstanding item.
+- **Members**, each read by where a following `z` lands:
+  - `a🙂b`, click the picture, `v`: text `avb`, then `z` gives `avzb`.
+  - Click, Backspace: `ab`, then `azb`.
+  - Click, Delete: `ab`, then `azb`.
+- **Discriminating members.**
+  - `a🙂🙂b`, click the first picture, `v`: `av🙂b`. Click the second instead: `a🙂vb`. Only the clicked element is replaced.
+  - `🙂b`, click, `v`: `vb` (the element at the line's start).
+  - Each emoji element kind the editor draws as a picture, where AC-2.12's forms render one.
+- **Control in the other direction.** With no click, a caret collapsed after the element (the other-route row's result) and `v` gives
+  `a🙂vb`: the element stays. This catches a fix that makes any key typed beside an emoji replace it.
+
+**The arrow row (D-12).**
+- **Drive the keys.** The arrow presses are `keydown` events through the mounted `Editable`, so slate-react's own move handling runs.
+  The start caret, at the line's end or start, is set by selection. That stands in for End and Home, which jsdom does not perform
+  natively; End and Home themselves are walked in B-14.
+- **Read each press.** After End and one Left, `z` gives `a🙂zb`. After a second Left, `y` gives `ay🙂b`. From the start, one Right and
+  `x` gives `ax🙂b`; a second Right and `w` gives `a🙂wb`. A test that reads only the last press cannot see a press that stops inside
+  the void. This register's Phase 2 probe showed that a key typed with the caret inside the void is dropped in node, at both `48eb60a`
+  and `d6593c8` (`verification/020/qa/phase2/caret/probe-base-48eb60a.out.txt`). So a stop inside the void is observable in node, and
+  the red is expected to be reproducible there.
+- **Controls.**
+  - `ab`, from the end, one Left and `y`: `ayb`. A plain letter costs one press, which kills a move-by-two.
+  - `a🙂🙂b`, from the end: two Lefts and `y` give `a🙂y🙂b`; three give `ay🙂🙂b`. One press per element.
+  - Line boundary: `a🙂⏎b` with the caret at line 1's start. One Left and `z` gives `a🙂z⏎b`; two give `az🙂⏎b`.
+- **Seen red.** Every click and arrow member is seen red at `e97cc3b`, and the red run's output is recorded.
+
+**What stays outside the rows (residue, not findings).** Shift+Arrow extension across an emoji, Up and Down, and word moves
+(Ctrl+Arrow). The undo of a click replacement: AC-2.6's undo row is over its captured domain only.
+
+**Other effects.** B-13 (closed as X-22) is re-read at Phase 2 if the click fix changes the void's pointer handling (`mousedown`,
+`click` or `draggable` on the picture). The revision 12 UAT-1 obligation is superseded by this section, and a reconcile line marks it
+there.
+
+### Findings
+
+QAF-24 LOW Phase 1
+The click row's Backspace and Delete limbs have no oracle reading. D-13 names Backspace, from the option text, and was not walked in
+Discord's box; the row adds Delete. The Discord readings the click and arrow rows rest on are one run each, captured as screenshots
+with the values returned inline. Property wanted: a captured reading from Discord's box (test server) of click then Backspace and click
+then Delete on `a🙂b`, beside the A1', A2 and A3 values. B-14's oracle limb carries it. Until then the two limbs' expectation is the
+ruling's wording. It does not hold the red.
+
+### Register
+
+- **B-14 re-specified** in its own cells, by dated reconcile lines.
+- **Swept**: every row whose text names a click, an arrow, a picture or an emoji caret (B-9, B-10, B-11, B-13, B-14). B-9 to B-11 read
+  whether a picture is drawn, not where a caret goes, so they are cleared. B-13's re-read trigger is above.
+- Rows inherited and not discharged by this pass: B-1, B-2, B-4 to B-8, B-10 to B-12, B-14, B-15 (B-9 withdrawn).
+
+### Assumption Not Checked
+
+This pass assumes slate-react 0.123's click handling on a void can be driven in jsdom by dispatched mouse events, and does not test
+it. If it is false, a dispatched click on the picture leaves the editor's selection unchanged at both trees. The implementer owns
+closing it at the click limb's red, under the walk-only fallback above.
 
 
 ## Phase 2 — M2 at website `e75fb7c`
