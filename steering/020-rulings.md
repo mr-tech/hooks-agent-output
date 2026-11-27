@@ -940,3 +940,14 @@ not name it), and the 100% hard limit stops requests when reached, possibly mid-
 reset (the coordinator's reading, adopted).
 Disclosed: this block's first write went through the shell and `record-write-gate-hook` refused it; re-issued with the Edit tool, as
 the hook names.
+
+## 2026-11-27T23:30Z — standing check: out-of-memory kills 17 → 34, none from this chain's runs
+
+`grep -c 'invoked oom-killer' /var/log/kern.log` 34 at 23:29Z (docket 17). The 17 new `Killed process` lines, 23:01:18Z-23:18:38Z, are
+each `CONSTRAINT_MEMCG` in its own `run-r….scope` (the `oom-kill:` lines' `oom_memcg`), task `MainThread`, anon-rss ≈ 985 MB: capped
+runs killed at their cap, near 1 GiB. Read this turn: transcripts changed in the last 40 min that name `MemoryMax=1G`/`1024M`/`1000M`
+are statbot sessions and `steering-coordinator`'s; `fixer-fix-token-in-error-logs-b`'s (`aa4aeff5`, 38 hits) were issued at 23:06,
+23:08, 23:11 and 23:14Z, matching the kills. This chain's transcripts (hooks and hooks-website cwds) name 1500M and larger only.
+Attribution is a candidate (the scopes' journals hold no command). So no chain-020 session is told to stop a run; that chain's own
+steering thread reads the count. Also read: `plan-usage.py --json` live, session 2%, weekly_all 0% (a reset; the 98% lift is moot
+for now).
