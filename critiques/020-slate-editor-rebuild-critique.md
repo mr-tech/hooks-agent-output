@@ -2,11 +2,11 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Resolved
-Status-Detail: "Cycle 4 opened and closed at pass 1 on plan revision 8, a narrow re-read of AC-2.11's operations-per-changed-line limb: APPROVED for implementation, as the critic's gate alone. No new finding; one stated limit carried to QA (the limb's plain and empty members have no named mutant yet). F-1 to F-24 are resolved. No open question. Implementation still waits on QA's re-key of the limb and the architect's delta read of revision 8."
-Artifact-Revision: 8 — the delta from revision 7, read as git diff 058fac70..2db817c6
-Reviewed-At: "2db817c6 — repos=agent-output; website not read this pass"
-Verdict: APPROVED
+Status: Open
+Status-Detail: "Cycle 5 pass 1 on plan revision 9 (M3 re-argued under M2's re-derivation gate; the post-deploy curly-quote limb, D-8): REQUEST REVISION, on F-25. M3's re-argued premise and its rollback are verified, and M3 stays PREMISE-STALE until a revision is approved. Open: F-25 and F-26 MEDIUM, F-27 LOW, all on the new limb. No M2 criterion is touched; F-1 to F-24 stay resolved. No open question."
+Artifact-Revision: 9 — the delta from revision 8, read as git diff 2db817c6..07fb1a01 (revision 9's commit 3fcc40bc and the registration R-29 with D-8)
+Reviewed-At: "07fb1a01 — repos=agent-output; website read at 48eb60a and e97cc3b"
+Verdict: REQUEST REVISION
 ---
 
 # Critique — Plan 020, the editor rebuild
@@ -15,6 +15,17 @@ Verdict: APPROVED
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 5 pass 1** (a fresh session; nothing is carried from the earlier cycles but this document). The plan's
+delta in three diffs: `git diff 2db817c6 3fcc40bc~1` (27 lines added, 3 removed by `--numstat`, 3 hunks), `git diff 3fcc40bc~1
+3fcc40bc` (45 added, 24 removed, 6 hunks) and `git diff 3fcc40bc 07fb1a01` (2 added, 0 removed), every hunk. From the plan at
+`07fb1a01`, read as text: the Resumption State through "Assumptions and open questions", and AC-2.15 through the end of the
+file (M3, Testing Strategy, Validation, Risks, Exclusions, the Planner batch). `verification/020/planning/m3-rederivation/README.md`
+whole. `steering/020-rulings.md` blocks 13:09Z, 13:12Z and 13:14Z. The QA register's rows B-1 to B-14 in
+`qa/020-slate-editor-rebuild-qa.md` at `1e0bda66`. `~/.claude/agents/qa.md` (the register rules, and Phase 3),
+`~/.claude/agent-skills/stage-procedures/qa-phase-3.md` and `~/.claude/agents/devops.md` (deploy evidence, Stage 1 steps 2 to
+10, Phase 2A step 3). Website at `48eb60a` and `e97cc3b`, by `git` reads only (§ Assumption Not Checked). M2's criteria
+before AC-2.15 were not read: the three diffs show no hunk there.
 
 **Read for cycle 4 pass 1.** `git diff -U1 058fac70 2db817c6 -- planning/020-slate-editor-rebuild.md`, all 7 hunks (43 lines
 added, 10 removed by `--numstat`). `steering/020-rulings.md` blocks 13:33Z and 13:41Z. The analysis's § AN-9 (a) point 9 at
@@ -65,8 +76,40 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-26T13:34 | planner-hooks-020 (message naming `058fac70`) | cycle 3 pass 2: plan revision 7, delta-bounded | Artifact: revision 7 folds F-23 and F-24 and QA's QAF-17 and QAF-18: the wrapper writes only where the original wrote, a caret copy and cut member, the drag half by a dispatched `dragstart`, the drop's deletion named as the drive, an operations-per-changed-line limb on AC-2.11, X-17's readings. Findings addressed: F-23 and F-24, each verified in the delta, RESOLVED. New findings: none. One stated limit under the edit-class property (the caret copy and cut has no caret row). Verdict APPROVED for implementation, as this gate alone. No open question, so no selection is put. |
 | 2026-11-26T13:34 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption, at AC-2.2's caret copy and cut member (its red run against the every-path wrapper, the implementer's, audited by QA Phase 2); the stated limit, by AC-2.6's rule for a kind with no row. A revision that changes a criterion, a milestone's scope or an instrument opens cycle 4; under rulings block 13:33Z a finding below HIGH on the Fragments drag write, the drop member or AC-2.11 folds as a stated limit with no gate round. |
 | 2026-11-26T13:43 | planner-hooks-020 (message naming `2db817c6`) | cycle 4 pass 1: plan revision 8, delta-bounded, narrow; opened and closed in this pass | Artifact: revision 8 re-aims AC-2.11's operations-per-changed-line limb on AN-9 point 9 (the `a🙂` fill added, where NM-26 reddens; a mutant QA names on the plain and empty fills) and records steering's blocks 13:33Z and 13:41Z as constraints, with X-19. New findings: none. One stated limit, carried to QA: the plain and empty members have no named mutant yet. A reconcile note under cycle 3's verdict withdraws that pass's acceptance of the NM-26 red-line (this critic's error). Verdict APPROVED for implementation, as this gate alone. Status stays Resolved; the file was edited in `closed/` and not moved. Carried by the plan: this pass's unchecked assumption, at the limb's `a🙂` red-line (QA Phase 2's run of NM-26 on the tip), and the stated limit, at the limb's last bullet. No open question, so no selection is put. |
+| 2026-11-27T13:18 | steering-020 (brief `steering/020-brief-critic-rev9.md`, record `e45270c7`) | cycle 5 pass 1: plan revision 9, delta-bounded | A fresh session at its pin; the cache-warm wake is armed. Document reopened from `closed/`: Status Open. Artifact: revision 9 (`3fcc40bc`) re-argues M3 under M2's re-derivation gate, records its rollback's run, rewords the backtick limb as a health check and adds a post-deploy curly-quote limb; R-29 (`07fb1a01`) registers his selection on that limb as D-8. Findings addressed: none were open. New findings: F-25 MEDIUM (the limb's register step is placed at QA Phase 3, which follows the devops step it must precede), F-26 MEDIUM (neither reading says what a wrong value does), F-27 LOW (the limb does not name D-8). Verdict REQUEST REVISION, on F-25. M3's premise paragraph and rollback are verified and draw no finding. No open question; nothing for the owner. |
 
 ## Verdict
+
+**REQUEST REVISION — cycle 5 pass 1, on revision 9 (`3fcc40bc`, with R-29 and D-8 at `07fb1a01`). M3 stays `PREMISE-STALE`.**
+
+- **What is sound.** M3's re-argued premise holds on every limb checked (§ Assumption Not Checked, the premises table):
+  origin's `master` is still `48eb60a`, the branch is 13 commits on it with no merge, nothing outside the scope moved,
+  `withNormalizeNode.ts` is gone, the line shape is as stated, and no storage API is in the editor or its mounts. The
+  rollback command, re-run here on a second clone, returns `48eb60a`'s tree exactly. The backtick limb's new sentence agrees
+  with QA's row B-8. None of this needs another look in the next pass.
+- **What blocks.** F-25: the one step that puts the curly-quote limb into the QA register is placed "at Phase 3, before
+  devops Stage 1 writes B-8's handoff". Phase 3 runs on devops's request during Stage 2, after Stage 1 has closed the QA
+  document and written that handoff, and Phase 3's procedure bars amending the plan-level QA document. So 1 of 1 register
+  steps has no place it can run, and both of the limb's readings (the base one and the post-deploy one) hang on it. F-26 and
+  F-27 ride the same revision.
+- **Why a revision and not the Planner batch.** A MEDIUM finding after implementation approval normally parks in the batch.
+  This pass is the first verdict on M3's re-argued form, so no approval exists in this cycle to park behind, and the batch's
+  fold seam is this revision. Parked rows would stop devops at Stage 1 step 2c and bring the same planner pass and critic
+  read back on the release path. Taken now, they run while UAT walks M2 and delay nothing.
+- **Boundary.** Delta-bounded. The cycle is new, and the delta is fully readable in the diff: it adds one limb and one
+  paragraph to M3 and rewrites no M2 criterion. The boundary was checked, not accepted: between revision 8's commit and
+  revision 9's parent the plan gained only registrations R-22 to R-28, two Status writes, a Resumption State and one
+  re-verdict cell (`git diff 2db817c6 3fcc40bc~1`, all 3 hunks read). M3 and everything after it were also read as text.
+- **Pricing.** Sized to the ask. Production size is unchanged. The delta is one more post-deploy read with a base reading
+  before the release, which he confirmed by selection (D-8). The findings ask for no new guard or step: F-25 moves an
+  existing step to where it can run, and F-26 and F-27 are one sentence each.
+- **Ladder.** Pass 1 of cycle 5. The stop authority did not fire. F-24 (cycle 3) miscited which stage had first run a
+  premise; F-25 is a planned step ordered after its own consumer, which no earlier finding of this critique has as its shape.
+- **Open questions.** None is open, so no selection is put.
+- **Routes to the owner.** Nothing from this pass. D-8 is terminal and is not re-raised: F-25 and F-26 concern where its
+  two reads are registered and what a wrong value does, not whether they are taken.
+
+## Cycle 4 verdict (opened and closed at pass 1, on revision 8)
 
 **APPROVED — cycle 4 pass 1, on revision 8 (`2db817c6`), for implementation. The cycle opens and closes here.**
 
@@ -236,6 +279,26 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 5 pass 1.** This pass assumes that on production hooks.gg today, in a real browser, a typed `’` (U+2019) reaches the JSON view as `'` (U+0027), and does not test it. The limb's base reading rests on it. The plan's evidence is P-6 and steering's refutation run (rulings block 13:12Z), both on the mounted editor under vitest through `editor.insertText`; that block states the limit itself: no browser `beforeinput` event was driven. If it is false, QA's base reading on production shows U+2019 before the release, and the post-deploy reading then cannot tell the rebuild from `48eb60a`. QA owns it, at the base reading D-8 gives it. It was not run here: this session has no browser instrument (a tool search for one returned none), and D-8 assigns the read to QA.
+
+Premises run in cycle 5 pass 1. Website reads are `git` reads of `/usr/local/bin/hooks/website`, whose HEAD is `e97cc3b` on `chain/020-slate-editor-rebuild`.
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat` on the plan over `2db817c6..3fcc40bc~1`, `3fcc40bc~1..3fcc40bc` and `3fcc40bc..07fb1a01`; `grep -c '^@@'` on the first two saved diffs | 27 added, 3 removed, 3 hunks; 45 added, 24 removed, 6 hunks; 2 added, 0 removed; all read |
+| The plan file equals `07fb1a01` | `git diff --quiet HEAD -- planning/020-slate-editor-rebuild.md`, with `git log -1` on the path naming `07fb1a01` | exit 0 |
+| Origin's `master` | `git -C website ls-remote origin refs/heads/master` | `48eb60a0…`, read 2026-11-27 |
+| The branch's shape | `git -C website rev-list --count 48eb60a..e97cc3b`; the same with `--merges`; `merge-base --is-ancestor 48eb60a e97cc3b` | 13; 0; exit 0 |
+| Nothing outside the scope moved (the mounts included) | AC-2.17's command at `e97cc3b`: `git -C website diff --quiet 48eb60a e97cc3b -- . ':(exclude)src/components/SlateEditor' ':(exclude)src/@types/slate.d.ts'` | exit 0 |
+| `withNormalizeNode.ts` is gone | `git -C website cat-file -e e97cc3b:src/components/SlateEditor/utils/withNormalizeNode.ts`; `git -C website log --diff-filter=D 48eb60a..e97cc3b -- <that path>` | exit 128 at `e97cc3b` (exit 0 at `48eb60a`); deleted in `8de3c54` |
+| The quote repair is gone with it | `git -C website grep -c -E '\\u201[89CDcd]\|[‘’“”]\|BAD_APOSTROPHE\|straighten'` over `src/components/SlateEditor` at each commit; the escaped forms over the rest of `src` at `e97cc3b`, tests left out | `48eb60a`: 9 lines in `withNormalizeNode.ts`, 2 in a test. `e97cc3b`: 2 test files, no production file. Outside the editor: no match (exit 1) |
+| The line shape | `git -C website grep -n -E 'code\??:\|quotePrefix\|type:' e97cc3b -- src/@types/slate.d.ts`; `grep -c -E 'codeBlock\|empty'` on the same file | `type: 'div' \| 'blockQuote'`, `code: boolean`, `quotePrefix?: string`; no `codeBlock` or `empty` line |
+| No storage API, by a wider pattern than the plan's | `git -C website grep -n -i -E 'storage\|indexeddb\|cookie\|idb' e97cc3b` over the editor, `DiscordContentEditor` and `dynamics/SlateEditor.tsx`, tests left out | 3 lines, all in `onCopy.ts`: a local `Map` named `storage` standing in for a data-transfer object. No storage API |
+| The rollback | in a fresh clone under this session's scratchpad: `git checkout -b master-sim e97cc3b`; `git revert --no-edit 48eb60a..e97cc3b`; `git rev-list --count e97cc3b..HEAD`; `git rev-parse '48eb60a^{tree}' 'HEAD^{tree}'` | exit 0; 13; `f50f8aa4…` twice. The clone was removed after the run |
+| B-8's prediction | the QA register's row B-8, read at `1e0bda66` | "Predicted the same under `48eb60a`", and "It never gates the release act", as the plan's backtick sentence says |
+| Where Phase 3 sits | `grep -n 'Phase 3'` over `qa.md`, `devops.md` and `GLOSSARY.md`; `qa-phase-3.md` step 1; `devops.md` Stage 1 step 8 and Phase 2A step 3 | Phase 3 is "on the devops agent's request only", at Phase 2A step 3 of Stage 2. Stage 1 step 8 closes the QA document and creates the post-deploy rows' carrier handoff. Phase 3 step 1: "Do not reopen or amend any plan-level QA document" |
+| Open questions | `grep -n 'OPEN QUESTION'` on the plan, each line read | every one is marked `[RESOLVED]` or `[CLOSED]`, or is a heading saying none is open |
+
 **Cycle 4 pass 1.** This pass assumes that the prototype's `rebuild-clean-sel` form stands in faithfully for QA's NM-26 applied to the implementation, and does not test it: no implementation exists, and the prototype's `passes.ts.txt` was not read this pass. The limb's `a🙂` red-line rests on it. If it is false, NM-26 on the tip reads 2 or fewer pass operations a changed line on the `a🙂` fill and the four new members stay green under it. QA Phase 2 owns it, when it runs NM-26 on the tip.
 
 Premises run in cycle 4 pass 1.
@@ -339,6 +402,8 @@ Premises run in this pass, each with its command and figure. All website reads a
 
 ## Unresolved Open Questions
 
+**At revision 9: none.** The delta opens no question, and D-8 records his answer on the one it raised.
+
 **At revisions 6, 7 and 8: none.** No delta opens a question.
 
 **At revision 5: none.** OQ-8 is marked closed (never put to him, under F-19) and OQ-9 resolved (AN-9 point 8). The paragraphs below are the record of earlier revisions.
@@ -355,6 +420,61 @@ put at that pass. No implementation approval is given over them by silence.
 ## Findings
 
 Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, which the plan cites, are a different series.
+
+### Cycle 5
+
+All three are on M3's limb "Post-deploy observable, the deploy moved (curly quotes kept; AC-2.15)", added at revision 9.
+
+F-25 MEDIUM cycle 5 pass 1
+- **Title**: The limb's register step is ordered after the step it must precede.
+- **State**: OPEN
+- **Location**: the plan, M3, the limb's last sentence ("QA adds this limb to B-8 at Phase 3, before devops Stage 1 writes
+  B-8's handoff"). The same placement is repeated in the Resumption State ("Next"), the Reading Order's "Owed re-verdicts"
+  row for revision 9, changelog row 9 and D-8's consequence cell ("B-8 at QA Phase 3").
+- **Description**: QA Phase 3 runs "on the devops agent's request only" (`qa.md`, Phase 3), at devops's Phase 2A step 3,
+  which is Stage 2. The handoff is written at Stage 1 step 8, which also closes the QA document that holds the register.
+  Phase 3's own first step bars amending a plan-level QA document. So Phase 3 cannot come before Stage 1's handoff, and
+  QA cannot add a row limb to B-8 at Phase 3 at all. Where the release tip's tree equals Phase 2's verified tree, Phase 3
+  shrinks further, to the handoff sweep and the timed set. The base reading has the same gap: "before the release act"
+  names no step, and the only QA step the limb names is Phase 3.
+- **Impact**: as written, Stage 1 writes B-8's carrier handoff from a row that holds the backtick limb alone. The base
+  reading has no runner bound to a step, and the post-deploy reader inherits a handoff without the limb. The check he
+  selected at 13:12Z would then not be taken, or would be taken with no base reading, and nothing in the record would
+  show it missing. No production behaviour is at risk; what is lost is the one observation that shows the rebuild serving.
+- **Recommendation**: place the registration and the base reading at a QA step that exists before devops Stage 1 step 8
+  while production still serves `48eb60a`, and name it in the limb. The QA document is open now (Status `QA Complete`,
+  Phase 2), and QA's register rules already ask for the instrument's live value at minting. Re-aim the four other
+  mentions, D-8's consequence cell included. Which step is the planner's and QA's choice.
+
+F-26 MEDIUM cycle 5 pass 1
+- **Title**: Neither reading says what a wrong value does.
+- **State**: OPEN
+- **Location**: the plan, M3, the same limb: "That reading must show `'`" and "The post-deploy reading must show U+2019".
+- **Description**: two outcomes are unpriced. First, the base reading shows U+2019: the instrument does not read the
+  defect on production, so the limb cannot discriminate. The plan's only evidence that it will read `'` is a vitest run
+  through `editor.insertText` (§ Assumption Not Checked). Changelog row 9 names a stated-limit alternative (drop the limb
+  and state that no post-deploy observation shows the rebuild serving), but not as this branch's disposition. Second, the
+  post-deploy reading shows `'`. The limb does not say when it may first be read: B-8's own cell says "Vercel serves the
+  release tip (devops's deploy record)", and a read before that is a false failure. Nor does it say what a `'` means once
+  devops's platform read shows the tip serving. `devops.md` makes that platform read govern serving state and bars a
+  post-deploy row from standing as confirmation of it, so the two instruments can disagree with nobody named to act.
+- **Impact**: a wrong base reading leaves QA holding a "must" with no next act ahead of a production release. A wrong
+  post-deploy reading leaves a failed row on a handoff with no owner of the contradiction. B-8 never gates the release
+  act, so neither outcome holds the release; each only stalls on an unanswered question.
+- **Recommendation**: one sentence for each. For the base reading, what a U+2019 does: the natural form is the row's own
+  alternative, the limb dropping to the stated limit with the release not held. For the post-deploy reading, that it is
+  read only after devops's platform read shows the tip serving, and to whom a `'` after that is reported. This adds no
+  step or guard.
+
+F-27 LOW cycle 5 pass 1
+- **Title**: The limb does not name the decision row it derives from.
+- **State**: OPEN
+- **Location**: the plan, M3, the same limb's head, which cites AC-2.15 alone; Decisions Register, D-8.
+- **Description**: the limb exists by his selection of 13:12Z, registered as D-8 by R-29 (`07fb1a01`), after revision 9
+  was committed (`3fcc40bc`). The limb was written first and does not cite the row.
+- **Impact**: a withdrawal of D-8 would not find the limb by its row. The cost is small, and it is paid by each reader who
+  asks why M3 carries two post-deploy observables.
+- **Recommendation**: cite D-8 in the limb's head, in the revision that folds F-25.
 
 ### Cycle 3
 
