@@ -851,3 +851,17 @@ implementer-hooks-020 --effort high --model opus Read /usr/local/bin/hooks/agent
 follow it.`, cwd `/usr/local/bin/hooks`; transcript `e4ba4099-….jsonl`, 53 assistant entries, every `message.model` `claude-opus-5-5`.
 V-123 runs as approved. The brief it reads is `a19ca07e`'s (revision 12, QA's Phase 1 re-key). owner-wait `implementer-launch`
 resolved. Between 17:53Z and 21:29Z every next act waited on him; no park (under six hours).
+
+## 2026-11-27T21:43Z — the implementer's arrow-key flow question; Discord's box read first (D-7)
+
+From `implementer-hooks-020` (SendMessage 21:4xZ), a flow question in the fix round: at `e97cc3b` (its DOM probe,
+`verification/020/implementation/fix-uat/red/probe-arrows-e97cc3b.txt`) one ArrowLeft from after `🙂`, or ArrowRight from before
+it, leaves the caret inside the emoji element and a key typed there is dropped (UAT-1's class by a second route). Options it put:
+arrows cross an emoji in one press (Recommended, `isSelectable`) / fix the click only (arrow limb a stated limit) / the AC-2.6 row
+literally (ArrowLeft can no longer cross). It codes UAT-2 meanwhile and holds the arrow limb.
+This thread's reading: D-7's words "In all cases, do what Discord does, if able" answer a flow question once Discord's behaviour is
+observed; research P1-9 says only that Discord moves a caret out of an inline object after every operation, direction unrecorded.
+So a `browser-walker` helper (test account, the test server's #slate-oracle-walk, nothing sent; grant file present) walks Discord's
+box and production hooks.gg (signed out, nothing saved): one arrow press each way across `a🙂b`, a key at each stop, and a click on
+the picture. Evidence `verification/020/steering/arrow-oracle/`. Where Discord crosses in one press, D-7 answers it and the
+implementer is told, citing this block; otherwise it goes to him as a selection.
