@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
 Status: Testing In Progress
-Status-Detail: "Phase 2 on M2 at website e75fb7c (code review APPROVED, record 8e2603a6). The TDD gate passes. Suites, the effort-final mutation sweep over 48eb60a..e75fb7c, the timed limbs and X-19's members are running. No verdict yet."
+Status-Detail: "Phase 2 on M2 at website 97ac1b1 (e75fb7c plus QA's test-only commit, reviewed at record aa883f1). The TDD gate passes. Offline suite, knob, lint, build, typecheck and pnpm test:discord all exit 0 at the tip. X-19's members committed, red under their mutants. The mutation sweep and timed limbs are running. No verdict yet."
 Phase: 2
 ---
 
@@ -27,6 +27,7 @@ Phase: 2
 | 2026-11-26T13:35 | planner-hooks-020 (revision 7, record `058fac70`) | Phase 1 re-key on revision 7's delta | Phase 1 re-key (§ Phase 1 re-key on revision 7). QAF-17 and QAF-18 are folded and closed. The caret probe ran at `48eb60a` (`verification/020/qa/phase1/rev7/`): plain and quote carets write nothing; a caret on an emoji copies `🙂`; a dragged emoji picture writes `\n`. NM-29 added. SE-3 and B-13 reconciled. New finding QAF-19 (MEDIUM), a stated limit under steering's ruling of 13:33Z. |
 | 2026-11-26T13:43 | planner-hooks-020 (revision 8, record `2db817c6`) | Re-key of AC-2.11's operations-per-changed-line limb | Phase 1 re-key (§ Phase 1 re-key on revision 8). AN-9 point 9's counts are re-derived from the captures. My QAF-17 note's claim that NM-26 reddens on the plain and empty fills is corrected, as my error. NM-30 is named as the limb's red-line there. No finding. |
 | 2026-11-27T03:30 | code-reviewer-hooks-020 (APPROVED at `e75fb7c`, record `8e2603a6`) | Phase 2 on M2 | Phase 2 opened (§ Phase 2 — M2 at website `e75fb7c`). Steering sent no Phase 2 brief: the QA brief names the later phases, and the predecessor's Assumption Not Checked and § Residues were read here. The TDD gate passes: the three No rows are closed by the stub remedy, checked at the kill table. The criteria list is recorded before any run. Status `Testing In Progress`. |
+| 2026-11-27T03:47 | qa-hooks-020 | Phase 2, the tip's runs and X-19 | Phase 2 (§ Suites, build and lint; § X-19's members; § The effort-final mutation sweep). All the release commands exit 0 at `e75fb7c`. X-19's members were written, seen red under NM-29, the collapsed-copy refusal and NM-29b, and committed as website `97ac1b1`, tests alone. Code review read it, with no finding (record `aa883f1`). The sweep is running at `97ac1b1`. |
 
 ## Method, and what this pass ran
 
@@ -666,6 +667,51 @@ So each No is closed by the prescribed remedy. Every other row is Yes, or "not o
 - The release commands the plan names: `pnpm test` offline, with its exit code; `pnpm test:discord`; `pnpm run typecheck`; eslint over the directory; `next build`.
 
 Walks are UAT's (register rows B-1 to B-13).
+
+### Suites, build and lint at the tip (website `e75fb7c`)
+
+Run by a helper in one `git archive` export with its own install, one heavy job at a time, each in a capped scope sized from `free -m` (`verification/020/qa/phase2/suites/box.txt`). The figures are re-read by this stage from the reports, not taken from the helper's reply:
+- **Offline suite** (projects `node` and `dom`, under `unshare -rn` with `lo` up): exit 0. 5,368 of 5,368 passed, 0 failed, 0 pending, 0 todo, 248 files (`offline.json`, `offline.exit`).
+- **Generator knob at 1,000** (AC-2.3; the two files that read `MOUNTED_GENERATOR_COUNT`, `knob-files.txt`): exit 0, 19 of 19 passed (`knob1000.json`). The knob took effect: `SlateEditor.typed-generated-text-reaches-the-message.test.tsx` ran 135.1 s against 44.9 s at the default 400, and `roundTripInputs.ts` reads `Number(process.env.MOUNTED_GENERATOR_COUNT ?? 400)`.
+- **AC-2.18, eslint without `--fix`**: over the directory, 73 files, 0 errors, 0 warnings, exit 0. Over the 19 production files, 0 and 0, exit 0 (`eslint-dir.json`, `eslint-prod.json`). The base read 8 errors.
+- **AC-2.21, `next build` then `pnpm run typecheck`** in the same export: both exit 0 (`build.log.txt`, `typecheck.log.txt`). `SKIP_ENV_VALIDATION=1` was set, and no `.env` file was read or copied.
+- **`pnpm test:discord`** (the formatting region; network available): exit 0, 41 of 41, 6 files (`discord.json`).
+- **AC-2.17, confinement**: `git diff --quiet 48eb60a e75fb7c -- . ':(exclude)src/components/SlateEditor' ':(exclude)src/@types/slate.d.ts'` exits 0 (`confinement.exit`).
+- **AC-2.20, the skipped-case limb**: 0 cases under `src/components/SlateEditor/` are pending, skipped or todo in each of the three reports.
+
+### X-19's members, written by this stage (website `97ac1b1`)
+
+QAF-19 was carried here as X-19 (steering's 13:33Z block), and the tip had neither member. This stage tightened the existing file, `src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx`, rather than adding one:
+- "a drag of one emoji picture in the mounted editor" › "writes the emoji's source as plain text" (expected `🙂`, by hand);
+- the same block › "dropped at the end moves the emoji there, leaving lines a fresh load builds" (expected `ab🙂`);
+- "a copy with the caret on an emoji element" and "a cut with the caret on an emoji element" › "hands the clipboard the emoji's source and leaves the text the key leaves" (`🙂`; `a🙂b` and `ab`).
+
+The red and green runs were taken in an export of `e75fb7c` with the file in place, under `unshare -rn`, each mutant applied alone and restored (`verification/020/qa/phase2/x19/`, `x19-runs.json`, driver `x19-run.py.txt`):
+- the tip: 17 of 17 pass;
+- NM-29 (the wrapper keyed on an expanded selection): both picture cases fail, with `expected '\n' to be '🙂'` and `ab\n`;
+- `onCopy` refusing a collapsed copy: both caret-on-emoji cases fail (an empty clipboard list);
+- NM-29b (the wrapper writing on every return path): the plan's four caret members fail.
+
+Gates on the file at its path: eslint `--max-warnings=0`, `tsc -p tsconfig.test.json` and `convention-check.js` all exit 0 (`gates.txt`). The ID-token class was checked by hand over the 37 added lines: 0 hits, with the control firing.
+
+The file was committed by pathspec on `chain/020-slate-editor-rebuild` as website **`97ac1b1`**, tests alone: `git diff --quiet e75fb7c 97ac1b1 -- . ':(exclude)**/__tests__/**'` exits 0, and the blob's sha256 `a6ea0fd6…` equals the file the runs used. Code review read it as a sub-entry, with no finding (`code-review/020-slate-editor-rebuild-code-review.md`, record `aa883f1`, Reviewed-At `97ac1b1`). This pass's tree is therefore `97ac1b1`. Its production code is byte-identical to `e75fb7c`, so the runs above stand for it, and the sweep below runs at `97ac1b1`.
+
+### The effort-final mutation sweep (running)
+
+- **Scope:** production paths of `git diff 48eb60a..e75fb7c`, identical at `97ac1b1`. These are 9 files with candidates: `withPasses.ts` 232, `onKeyDown.ts` 8, `emojiLift.ts` 4, `renderElementFactory.tsx` 4, `runUnit.ts` 3, `getInitialValue.ts` 2, `index.tsx` 1, `decorator.tsx` 1. `withNormalizeNode.ts` is deleted, and `slate.d.ts` holds types only.
+- **Sets:** 255 generated by `mutant-gen.js --range 48eb60a..e75fb7c` (`sweep/generated-48eb60a..e75fb7c.json`, `mutant-gen.out.txt`), and 22 named at the tip (`sweep/named-e75fb7c.json`).
+- **Stages:**
+  - (A) the named set against the whole offline suite;
+  - (B) the generated set, each mutant narrowed to a per-file set (`sweep/narrowed-sets.json`). A narrowed run can only produce false survivors, never false kills;
+  - (C) every survivor of (B) against the whole offline suite.
+- **Driver:** `sweep/run-sweep.sh`.
+- **Not one replacement at the tip, with what covers each:**
+  - NM-4 (emoji over a run of lines): code review's "the line read inside a bold run opened before it", KILLED 19 at `e75fb7c`;
+  - NM-5 (a pass in `normalizeNode`): no `normalizeNode` exists at the tip;
+  - NM-6 and NM-21: the review's "one pass write applied only after an undo or redo", KILLED 86 at `e75fb7c`;
+  - NM-23: the review's "AC-2.19's state check removed", KILLED 13 at `e75fb7c`;
+  - NM-12: NM-1 at the load;
+  - NM-9, NM-13, NM-14 and NM-19: dispositioned with the sweep's results.
 
 ## Implementation Review (Post-Implementation)
 
