@@ -111,7 +111,19 @@ Kept current at each checkpoint; the latest only.
 - **Done since:** the sweep at `3184bbb` read and dispositioned (§ Mutation); the whole suite at `e7034bc`'s tree 5,335 of 5,335,
   exit 0; convention check 0 FAIL; AC-2.17 and the blobs; an inbox entry on `mutant-gen.js`'s `if-false` precedence.
 - **Fifth commit:** `5bdb967` (AC-2.7's controls; `stripCreated`'s redundant bound removed). Handed to code review at `5bdb967`.
-- **Next:** code review's verdict; a fix round if it asks for one.
+- **Checkpoint (2026-11-27, at steering-020's ask, at the hand-off seam):** website on `chain/020-slate-editor-rebuild`, HEAD
+  `5bdb967`, nothing uncommitted under `src` (one untracked `.playwright-mcp/`, not this chain's). Record committed. Nothing
+  locally mutated; no process running; the scratchpad is empty and none of its entries is kept. Every run cited here is captured
+  under `verification/020/implementation/`. Messages sent: the spawn cue to `steering-020` (msg `b41c47b7`), which spawned
+  `code-reviewer-hooks-020` at 02:06Z. The tools-inbox FYI on `mutant-gen.js` is appended to `~/.claude/agents/INBOX.md`, left
+  uncommitted for its owner per the inbox rule.
+- **Next:** code review's verdict on `5bdb967`. On a fix round, read the review document. Each finding's fix starts red, with
+  the Fix Round Class Sweep table. Re-run the named mutants whose guard the round touches, and the self-check over the round's
+  diff (`mutant-gen.js --range 5bdb967..<tip>`, narrowed `tests` per file as in `mutation/generated-3184bbb.json`). Run the
+  suite with `run-vitest.sh` (one heavy job at a time, its caps), then the convention check, then move `Handoff-At`.
+- **Open for review, owed to QA Phase 2:** the timed limbs' full runs (`EDITOR_BENCH_BASE=verification/020/implementation/bench-base.json`);
+  red for `withPasses.emoji-controls.test.ts`; AN-9's fence members in the history row; the link-URL, url-variant and 22 link
+  emoji members.
 
 ## Test files: dispositions
 
