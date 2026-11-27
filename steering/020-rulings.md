@@ -572,3 +572,16 @@ Swap 4,086 of 4,095 MB used, `free -m` available 4,599 MB: the implementer was s
 dropped them from its context.
 Hook refusals told him in chat, his ruling asked: the reviewer's `git grep` after `cd website` (02:1xZ; its document § Round 1,
 Disclosure, `6b835738`), and this thread's at 20:24Z (block 20:24Z). Both were re-issued in a form naming the true target. Unanswered.
+
+## 2026-11-27T04:54Z — Round 1 fix APPROVED; QA Phase 2 under way; a record-write-gate-hook refusal disclosed
+
+Code review approved the Round 1 fix sub-entry at website `e75fb7c` at 03:28Z (`8e2603a6`; plan row R-27 `a1ee2e98`; Revision 8
+unchanged). It was delivered to `qa-hooks-020`, which is running Phase 2. QA committed three test-only website commits: `97ac1b1`
+(X-19's members), `464335b` and `d6593c8`. The last of these raised and closed QAF-21 MEDIUM (`2557a263`). qa.md lets QA create test
+files. The reviewer read each as a sub-entry and moved `Reviewed-At` to `d6593c8` (`db872323`). At 04:54Z QA is busy at 529K, past its
+325K threshold, running its named-mutant sweep in a capped scope. This thread holds an idle subscription on it; at its seam it asks
+`/checkpoint` and clears it once that is committed. The re-put question (block 02:54Z) is still unanswered.
+**Disclosed:** at 04:54Z record-write-gate-hook refused this thread's `sed -i` on its own docket
+(`~/.claude/projects/-usr-local-bin-hooks/memory/docket-020.md`, not a record document). The hook read the shell variable assignment
+`f=<path>` as a path under agent-output. Its remedy, the Edit tool, was taken. This satisfies a gate and does not route around a
+control: the change, a docket line, went through the hook's named form.
