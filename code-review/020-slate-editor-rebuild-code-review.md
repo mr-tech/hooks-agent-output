@@ -2,7 +2,7 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "d6593c8 — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entries are e75fb7c..97ac1b1, 97ac1b1..464335b and 464335b..d6593c8"
+Reviewed-At: "5a440e4 — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entries are e75fb7c..97ac1b1, 97ac1b1..464335b, 464335b..d6593c8 and d6593c8..5a440e4"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -26,6 +26,7 @@ Verdict: APPROVED
 | 2026-11-27T03:45 | qa-hooks-020 (message: QA's test-only commit `97ac1b1`, parent `e75fb7c`) | Round 1 sub-entry: QA's test-only commit | Round 1 QA sub-entry: tests alone at `97ac1b1`. One test file gains 37 lines and loses 0; no production path is touched, and production lines are 0. `Reviewed-At` moves to `97ac1b1`. Stage start: at the read, QA's document committed in the record (`964a7cb5`) named `e75fb7c`, not `97ac1b1`, and QA's message says its captures are not yet committed. The result is bound to the committed website SHA. QA's document naming `97ac1b1` is owed (§ QA sub-entry). Result sent to QA. |
 | 2026-11-27T03:55 | qa-hooks-020 (message: QA's second test-only commit `464335b`, parent `97ac1b1`; QA record `2c92b006`, QAF-20) | Round 1 sub-entry: QA's second test-only commit | Round 1 QA sub-entry: tests alone at `464335b`. 3 paths, all under `__tests__/`, and 0 production lines. Stage start: QA's record `2c92b006` names `464335b`. `Reviewed-At` moves to `464335b`. The new fixture was checked independently against the AN-9a capture: 10 of 10 cells match, control firing. No finding. Result sent to QA. |
 | 2026-11-27T04:03 | qa-hooks-020 (message: QA's third test-only commit `d6593c8`, parent `464335b`; QA record `2557a263`, QAF-21) | Round 1 sub-entry: QA's third test-only commit | Round 1 QA sub-entry: tests alone at `d6593c8`. 2 paths, both under `__tests__/`, and 0 production lines. Stage start: QA's record `2557a263` names `d6593c8`. `Reviewed-At` moves to `d6593c8`. The frozen expectations were checked independently against the oracle side of QA's probe: 84 of 84 match, control firing. The oracle reads Discord's wasm with its own mask literals and no editor module. No finding. Result sent to QA. |
+| 2026-11-27T09:08 | qa-hooks-020 (message: QA's fourth test-only commit `5a440e4`, parent `d6593c8`; QA record `f83120cf`, NM-15) | Round 1 sub-entry: QA's fourth test-only commit | Round 1 QA sub-entry: tests alone at `5a440e4`. One table row is added to `withPasses.caret-after-edit.test.ts`, and production lines are 0. Stage start: QA's record `f83120cf` names `5a440e4`. `Reviewed-At` moves to `5a440e4`. No finding. Result sent to QA. |
 
 ## Resumption State
 
@@ -37,6 +38,8 @@ Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
   checked. The result went to `qa-hooks-020`.
 - **Done, 04:03Z:** QA's third test-only commit `d6593c8` was read as a Round 1 sub-entry: tests alone, with the frozen values
   checked against the oracle. The result went to `qa-hooks-020`.
+- **Done, 09:08Z:** QA's fourth test-only commit `5a440e4` (NM-15's row) was read as a Round 1 sub-entry: tests alone. The result
+  went to `qa-hooks-020`.
 - **Next:** none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
   (reconcile note in § QA sub-entry). Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
@@ -530,6 +533,28 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
     gives 0 of 84.
 - **Not re-run here:** QA's reds (backslashes dropped 30, mask ignored 16, lifting 112, link address 50). Test adequacy is QA's
   gate.
+- **Result to QA:** tests alone, touching no production path. No finding.
+
+## Round 1 sub-entry — QA's fourth test-only commit `d6593c8..5a440e4`
+
+- **Tree and stage start.** `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `5a440e4…` at the start and the end,
+  and its parent is `d6593c8`. `src` was clean (`round1/qa-5a440e4/src-status.txt`, empty). QA's record `f83120cf` names `5a440e4`
+  (`git grep -c` gives 3), under § "Stage A, the named set: three survivors, and NM-15 closed".
+- **Tests alone.** One path, `withPasses.caret-after-edit.test.ts`, +1 and -0. `git diff --quiet d6593c8 5a440e4 -- .
+  ':(exclude)**/__tests__/**'` exits 0. Production lines: **0**.
+- **Read.** The commit adds one row to the existing `it.each` table "the caret after an edit, read by where a typed z lands". It
+  extends the found pattern rather than adding a new test. The row's text is `x:smie:y`, with the caret at offset 5 (between `i` and
+  `e`). It types `l`, then the table's `z`.
+  - The expected `x:smile:zy` is a hand-written literal: the caret lands after the completed element, not inside its source. That
+    is AC-2.6's caret property.
+  - The title names a behaviour.
+- **Conventions.** `convention-check.js website --since=d6593c8` gives 1 file, 0 FAIL, 0 CANDIDATE, exit 0
+  (`round1/qa-5a440e4/convention-check.txt`).
+  - `fix1/id-token-check.sh d6593c8 5a440e4`: 0 hits, control firing.
+  - The row is a table entry, not an `it(` line, so it sits in that instrument's stated blind spot. Read by eye instead: its title
+    holds no ID token.
+- **Not re-run here:** QA's reds (NM-15 fails this row only; the inline-element mutant fails it and three others). Test adequacy is
+  QA's gate.
 - **Result to QA:** tests alone, touching no production path. No finding.
 
 ## Verdict
