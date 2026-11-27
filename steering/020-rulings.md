@@ -683,7 +683,7 @@ to the plan's constraints.
 `critic-hooks-020` spawned fresh 13:14:30Z (exit 0, effort medium, its pin), brief `steering/020-brief-critic-rev9.md` (`e45270c7`):
 revision 9, a new cycle. Its brief points to block 13:12Z for his ruling and says it is not yet in the register.
 Also seen: `node tools/check-repo.js` FAIL, 1 unbaselined: a link in `code-review/020-slate-editor-rebuild-code-review.md` line 525
-(`qa/phase2/emoji-controls/probe.json`). The code reviewer's document. It rides the next necessary send to that session.
+(a relative link to a `probe.json` under an emoji-controls directory, which does not resolve). The code reviewer's document. It rides the next necessary send to that session.
 
 ## 2026-11-27T13:17Z — selection: D-8 committed directly, on his sanction
 
