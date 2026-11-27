@@ -3,9 +3,9 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
-Status: Awaiting Implementation
-Status-Detail: "Phase 1 re-keyed on plan 020 revision 8 (record 2db817c6), AC-2.11's operations-per-changed-line limb only. NM-30 is named as its red-line on the plain and empty fills. My earlier claim that NM-26 reddens there is corrected. No new finding. QAF-19 is carried to Phase 2 as X-19. Phase 2 starts at the code review's committed verdict."
-Phase: 1
+Status: Testing In Progress
+Status-Detail: "Phase 2 on M2 at website e75fb7c (code review APPROVED, record 8e2603a6). The TDD gate passes. Suites, the effort-final mutation sweep over 48eb60a..e75fb7c, the timed limbs and X-19's members are running. No verdict yet."
+Phase: 2
 ---
 
 # QA Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
@@ -26,6 +26,7 @@ Phase: 1
 | 2026-11-26T13:29 | planner-hooks-020 (revision 6, record `517ac1f1`) | Phase 1 re-key on revision 6's delta | Phase 1 re-key (§ Phase 1 re-key on revision 6). QAF-15 and QAF-16 are folded and closed. The jsdom drag probe ran at `48eb60a` in an export (`verification/020/qa/phase1/rev6/`): the drag write runs, and the DOM clone turns `a🙂b` into `a⏎b`. This closes revision 5's assumption. slate-react's `onDrop` move is read. NM-28 is added. B-13 is reconciled. New findings: QAF-17 (LOW) and QAF-18 (LOW). |
 | 2026-11-26T13:35 | planner-hooks-020 (revision 7, record `058fac70`) | Phase 1 re-key on revision 7's delta | Phase 1 re-key (§ Phase 1 re-key on revision 7). QAF-17 and QAF-18 are folded and closed. The caret probe ran at `48eb60a` (`verification/020/qa/phase1/rev7/`): plain and quote carets write nothing; a caret on an emoji copies `🙂`; a dragged emoji picture writes `\n`. NM-29 added. SE-3 and B-13 reconciled. New finding QAF-19 (MEDIUM), a stated limit under steering's ruling of 13:33Z. |
 | 2026-11-26T13:43 | planner-hooks-020 (revision 8, record `2db817c6`) | Re-key of AC-2.11's operations-per-changed-line limb | Phase 1 re-key (§ Phase 1 re-key on revision 8). AN-9 point 9's counts are re-derived from the captures. My QAF-17 note's claim that NM-26 reddens on the plain and empty fills is corrected, as my error. NM-30 is named as the limb's red-line there. No finding. |
+| 2026-11-27T03:30 | code-reviewer-hooks-020 (APPROVED at `e75fb7c`, record `8e2603a6`) | Phase 2 on M2 | Phase 2 opened (§ Phase 2 — M2 at website `e75fb7c`). Steering sent no Phase 2 brief: the QA brief names the later phases, and the predecessor's Assumption Not Checked and § Residues were read here. The TDD gate passes: the three No rows are closed by the stub remedy, checked at the kill table. The criteria list is recorded before any run. Status `Testing In Progress`. |
 
 ## Method, and what this pass ran
 
@@ -632,6 +633,39 @@ Read: the plan's diff `058fac70..2db817c6`, every hunk, and analysis § AN-9 (a)
 **Strategy for the limb at Phase 2.** NM-26 is the red-line on `a🙂` and NM-30 on plain and empty. Each is read from its recorded red run, with the cases each reddened named. The positive control stays as stated at revision 7: a keystroke that changes no code state applies 0 pass operations under the same spy. A count under the bound (the 1-operation `set_node` form on plain lines) passes the limb, by design: the limb is an upper bound, and the cheaper form replays less.
 
 No finding. No register row is touched: B-4 is a walk, and this limb is a count in `pnpm test`.
+
+## Phase 2 — M2 at website `e75fb7c`
+
+**Stage start.** Code review's committed verdict: `code-review/020-slate-editor-rebuild-code-review.md` at record `8e2603a6`, `Verdict: APPROVED`, `Round: 1`, `Reviewed-At: e75fb7c` (its Round 1 fix sub-entry, `5bdb967..e75fb7c`, test files only). The plan's R-27 (record `a1ee2e98`) registers it. Re-derived at the record this pass: `git -C website rev-parse --short HEAD` and `chain/020-slate-editor-rebuild` both read `e75fb7c`, and the plan reads `Revision: 8`. The reviewer's message is the handoff, not the start. Steering sent no Phase 2 brief: `steering/020-brief-qa.md` names Phases 2 and 3 as "later in the stage set". So this pass read the predecessor's Assumption Not Checked (code review § Assumption Not Checked, both lines, each routed to UAT) and its § Residues and § Next Steps. Every run is in an export of `e75fb7c`. The shared tree is read with `git show` and never moved.
+
+**TDD compliance gate: passes.** The implementation document (`implementation/020-slate-editor-rebuild-m2-implementation.md` § TDD Compliance, record `3959dd7a`) carries the table:
+- Three rows answer "Test Written First? No": `withPasses`, `onKeyDown` `normalizeBackspace`, and the class contract in the `runUnit`/`decorator`/`renderElementFactory` row.
+- implementer.md closes a No by "an assertion-level red against a stub-tree copy whose function holds no body, then a green at the real code, both recorded".
+- Checked at the kill table, not at either document's prose: `verification/020/implementation/mutation/run-named-3184bbb/mutation-table-…p1296593.json` holds "stub: withPasses holds no body beyond withLineModel" KILLED over 7 files. Its output reads `Tests 403 failed | 1074 passed (1477)`, with 191 `AssertionError` lines in stderr and no `TypeError`, `ReferenceError` or `RangeError`.
+- The two Backspace-column mutants and NM-19's two mutants are KILLED in the same table. The control (the real code) passes.
+
+So each No is closed by the prescribed remedy. Every other row is Yes, or "not owed as new code" with its red cited. The stub red was taken at `3184bbb`. This pass's sweep re-runs the stub at the tip.
+
+**Criteria this pass assesses** (the plan at revision 8, `2db817c6`, listed before anything runs; a limb added after this list is growth):
+- AC-2.1 to AC-2.24, each limb the plan states, timed limbs included: AC-2.10's 16 ms limb; AC-2.11's growth, ceiling, undo and redo, work per line, and operations per changed line.
+- The engine-rejected table, row by row.
+- The Design constraints that carry criteria: Undo, the carry, Engine state, the passes' line write, Fragments, Session state.
+- X-19 (QAF-19, the stated limit under steering's 13:33Z block): the dragged emoji picture, and the caret-on-emoji copy and cut.
+- The obligations this document's Phase 1 set for Phase 2:
+  - AC-2.6's frozen literals, spot-checked against the captures;
+  - AC-2.19's three controls;
+  - the foreign fragment with no `text/plain`;
+  - a copy with the wrapper installed;
+  - NM-1 to NM-30, less the retired NM-11 and NM-18;
+  - the instrument note on base restores (revision 4).
+- Routed here by code review:
+  - the 14 named survivor-group residues;
+  - AC-2.7's three unadded control groups;
+  - CR-7's extra render, where a React-mounted timing exists;
+  - `withPasses.named-members-fresh-load`'s red.
+- The release commands the plan names: `pnpm test` offline, with its exit code; `pnpm test:discord`; `pnpm run typecheck`; eslint over the directory; `next build`.
+
+Walks are UAT's (register rows B-1 to B-13).
 
 ## Implementation Review (Post-Implementation)
 
