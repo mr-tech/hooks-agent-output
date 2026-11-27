@@ -903,3 +903,12 @@ the plan's line and UAT's check — so it is not re-put to him (this thread's re
 SendMessage 22:01Z, naming its Resumption State `e8219e02` and its LINKS failure at line 122. `tmux-agent effort-level
 critic-hooks-020 medium` refused (busy), retried at its next idle. Implementer prefix 345K at 22:00Z, past 225K: its checkpoint
 and clear wait on its next idle seam (subscription held).
+
+## 2026-11-27T22:07Z — revision 13 approved; QA re-keyed; the click and arrow limbs released to the implementer
+
+Read this turn: critique cycle 7 pass 1 APPROVED on revision 13 (`7f64be47`; Status-Detail: the critic's gate for the click and
+arrow limbs; F-30 LOW to the Planner batch, no round under the cap); QA Phase 1 re-key on revision 13 (`d9a52874`, § Phase 1 re-key on
+revision 13; QAF-24 LOW, plan R-36 `28ec0155`); plan `Revision: 13`. Both gates the planner named for the limbs have passed, so the
+implementer may code them. The release goes to `implementer-hooks-020` as a non-blocking send at its next idle, with its due
+`/checkpoint` (prefix 345K at 22:00Z) — or in its re-brief after the clear. `tmux-agent effort-level critic-hooks-020 medium` set
+22:07Z (exit 0).
