@@ -2,10 +2,10 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Resolved
-Status-Detail: "Cycle 6 closed at pass 2 on plan revision 12: APPROVED, as the critic's gate alone. By his 17:21Z selection (D-11) the React error UAT-2 joins the fix round under a new AC-2.4 member, read over 10 runs of the caret walk; RK-1 records it, X-20 is withdrawn, and the cap is a recorded constraint. F-1 to F-29 are resolved, each verified landed. No open question. The fix round's red still waits on QA's re-key of the new member."
-Artifact-Revision: 12 — the delta from revision 11, read as git diff 0a8c9ce4..fe796902
-Reviewed-At: "fe796902 — repos=agent-output; website not read this pass"
+Status: Open
+Status-Detail: "Cycle 7 pass 1 on plan revision 13: APPROVED, as the critic's gate alone, for the click and arrow limbs of the fix round (D-12, D-13; AC-2.6's three rows). F-30 LOW is open: M3's fix-round condition names code review as its reader and no routing surface carries it. It takes no round under M2's cap; this document stays Open until its Planner batch row is read in the plan. F-1 to F-29 are resolved. No open question. QA's re-key of revision 13 is the other pre-code gate."
+Artifact-Revision: 13 — the delta from revision 12, read as git diff fe796902..223080f5
+Reviewed-At: "223080f5 — repos=agent-output; website read only through the implementer's captured probe at e97cc3b"
 Verdict: APPROVED
 ---
 
@@ -15,6 +15,16 @@ Verdict: APPROVED
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 7 pass 1** (after a `/clear`; nothing is carried but this document). `git diff -U0 fe796902 223080f5 --
+planning/020-slate-editor-rebuild.md`, all 10 hunks (34 lines added, 11 removed by `--numstat`; the range holds R-33 to R-35 and
+revision 13, whose own commit is 27 added, 9 removed). From the plan at `223080f5`, as text: the Value Statement, AC-2.6 whole,
+M3 from its head through the Rollback bullet, the Reading Order's role table, X-19. `steering/020-rulings.md` blocks 21:29Z to
+22:01Z. The ledger `steering/selection-ledger/2026-11-27.md`, block "2026-11-27T21:59Z — steering-020", whole.
+`verification/020/steering/arrow-oracle/README.md` and `repeat/README.md`, whole; no screenshot was opened. The implementer's
+probe `verification/020/implementation/fix-uat/red/SlateEditor.probe-arrows.test.tsx.txt` with its output
+`probe-arrows-e97cc3b.txt`. The B-14 rows of the QA and UAT documents as they stood before QA's re-key. `planner.md` from
+Boundaries through Version Management. Nothing in the website tree was read or run.
 
 **Read for cycle 6 pass 2.** `git diff -U0 0a8c9ce4 fe796902 -- planning/020-slate-editor-rebuild.md`, all 11 hunks (38 lines
 added, 15 removed by `--numstat`; the range holds R-32 and revision 12). `steering/020-rulings.md` blocks 16:39Z and 17:21Z.
@@ -99,29 +109,52 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-27T17:24 | planner-hooks-020 (message naming `fe796902`) | cycle 6 pass 2: plan revision 12, delta-bounded | Artifact: revision 12 folds F-28 and F-29 with his 17:21Z selection, registered as D-11: UAT-2 joins the fix round under a new AC-2.4 member (no React error #185 over 10 runs of the caret walk at the fix's SHA), RK-1 records the member, X-20 is withdrawn, the cap becomes a constraint entry, and D-9 names UAT's B-3 probe. Findings addressed: F-28 and F-29, each verified in the delta, RESOLVED. New findings: none. Verdict APPROVED, as this gate alone; QA's re-key of the new member is still owed before the round's red. No open question, so no selection is put. |
 | 2026-11-27T17:24 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption, at RK-1's member line (whether the tip's error and production's are one defect, settled by the fix round's reproduction). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 7. |
 | 2026-11-27T17:53 | steering-020 (message asking for `/checkpoint`) | checkpoint, no pass | Resumption State written at a seam, with cycle 6 closed at `0adaea16`. No verdict or finding moved. The cache-warm wake is deleted. |
-
-## Resumption State
-
-Checkpointed 2026-11-27T17:53Z by `critic-hooks-020` at steering-020's ask, at a seam. This session was spawned fresh at 13:14Z for
-cycle 5 and ran cycles 5 and 6.
-
-- **Done.** Cycle 5: revision 9 REQUEST REVISION (`84f9b5f8`), revision 10 APPROVED (`195b6aa4`). Cycle 6: revision 11 REQUEST
-  REVISION (`371590e8`), revision 12 APPROVED and the document closed Resolved (`0adaea16`). F-1 to F-29 are resolved.
-- **Next.** Nothing is owed from the critic. A revision that changes a criterion, a milestone's scope or an instrument opens
-  cycle 7, as pass 1. It is read as `git diff fe796902 <new>` on the plan: `fe796902` is the last plan commit this critique
-  read. The plan's tip at this checkpoint is `2e8d193b`, a later commit not read here, so that diff starts by showing what
-  it added.
-- **Carried, not mine to close.** The fix round's reproduction settles both cycle 6 assumptions (§ Assumption Not Checked).
-  QA's re-key of AC-2.4's update-depth member on revision 12 was not committed when pass 2 closed (QA's last commit was
-  `dacc399e`).
-- **Trees.** The record repository is on `master`. The website is on `chain/020-slate-editor-rebuild` at `e97cc3b`, read only.
-- **Uncommitted, running, kept.** Nothing uncommitted in this document. No process of this session is running. The scratchpad is
-  empty, and no entry is kept.
-- **Questions out.** None. The one owner item (F-28) was answered at 17:21Z.
-- **Seen and not mine.** `node tools/check-repo.js` fails on one link in `code-review/020-slate-editor-rebuild-code-review.md`
-  (`qa/phase2/emoji-controls/probe.json`), which steering recorded in rulings block 13:14Z.
+| 2026-11-27T22:05 | steering-020 (message after the clear, naming `223080f5`) | resume, then cycle 7 pass 1: plan revision 13, delta-bounded | Resumed from this document's Resumption State at `e8219e02`; the cache-warm wake is armed again, and the state is discharged and removed, which also removes the unresolved link the record check failed on. Re-read: the session-start reads and this document whole. Nothing written before the resume was re-verified. Document reopened from `closed/`: Status Open. Artifact: revision 13 folds his 21:59Z selections as D-12 (an arrow crosses an emoji in one press) and D-13 (a click on the picture selects the emoji), splits AC-2.6's row "a caret placed inside an emoji element" into a click row, an arrow row and a row for every other route, re-aims D-10's consequence, adds the Objective's behaviour line and argues M3's premise for the fix round. Findings addressed: none were open. New finding: F-30 LOW (M3's condition names code review as its reader, and nothing routes code review to it), for the Planner batch. One stated limit under the edit-class property. Verdict APPROVED, as this gate alone. No open question, so no selection is put. Nothing for the owner. |
 
 ## Verdict
+
+**APPROVED — cycle 7 pass 1, on revision 13 (`223080f5`), as the critic's gate alone, for the click and arrow limbs to be coded once QA's re-key has also passed this revision.**
+
+- **What this approves.** AC-2.6's three rows in place of the one, D-12 and D-13, D-10's re-aimed consequence, the
+  Objective's line and M3's fix-round paragraph. Everything else is as approved at revision 12.
+- **The rows are his selection.** The ledger block was read whole. He chose "Agent: one press, like Discord (Recommended)"
+  and "Agent: select it, like Discord (Recommended)". D-12 and D-13 quote those options, mark the wording as steering's and
+  give each a reopening class with its instrument, a walk of Discord's box.
+- **The rows are properties with hand-written values.** The arrow row states both directions and gives one sequence each.
+  The click row states an effect (the typed key replaces the element; Backspace or Delete removes it) and leaves the
+  selection's form to the implementer, in so many words. Delete is not in the option text; it follows from "selected" and
+  draws no finding. The third row keeps the old value for every route the first two do not name.
+- **The evidence is thin, and the plan says so.** Discord's behaviour rests on one walk. The repeat ran nothing. D-12 and
+  D-13 both state that, and D-13 states that Backspace after a click was never walked in Discord's box. He was told "one
+  walk, not repeated" in the question itself. Nothing more is asked here.
+- **The arrow row has an instrument that sees the defect.** The implementer's probe on the mounted editor at `e97cc3b`
+  shows one ArrowLeft or ArrowRight stopping inside the element and the next key dropped. Production in a browser reads
+  the same at both stops (the walk's hooks.gg rows). So the node drive and the browser agree on this defect.
+- **The input does not travel.** A caret on an emoji is also what X-19's copy and cut clause and AC-2.2's caret copy and
+  cut member are functions of. X-19's values (copy sends the emoji, cut removes it) are what a selected emoji gives under
+  either selection form the click row admits. AC-2.2's member is a caret on a non-void line and is untouched. M3's two
+  post-deploy limbs read text the click cannot change: a backtick typed over a selected emoji is still in the JSON view.
+- **M3's paragraph holds**, with F-30 against its routing. The fix moves a selection and stores nothing. The rollback is a
+  range revert whose run at `e97cc3b` does not cover the fix, and the paragraph gives devops the re-run at the release tip.
+- **The scope delta was not put to him again**, rightly. It is a criterion change on an open milestone that makes the
+  criterion meet his selection of the same hour, and the changelog row names that selection.
+- **Boundary.** Delta-bounded. A new cycle whose delta is fully readable in the diff: all 10 hunks read. The diff is git's,
+  so a section absent from it is unchanged. A sweep for the old row's wording found no body line still placing a click
+  after the element (§ Assumption Not Checked, the premises table).
+- **Pricing.** Sized to the ask. The fix round's UAT-1 limb grows from one route to two, the click and the arrows, and
+  both are his selection. Nothing else is added.
+- **Stated limit, under the edit-class property** (§ Findings, "### LOW"). Two kinds have no row: an arrow press with a
+  modifier (Shift extending a selection onto an emoji, a word move across one), and anything after a click on the picture
+  other than a character, Backspace or Delete (Enter, a paste, an arrow). AC-2.6's own rule puts them outside the limb. The
+  stop authority fired on this shape at cycle 1, so no revision is requested. QA keys no case for them. A user report of a
+  key lost after such a press is a report against AC-2.6.
+- **Open finding.** F-30 LOW. It takes no round under M2's cap and does not hold this approval.
+- **Ladder.** Pass 1 of cycle 7. The stop authority's standing property met two more members with no row, recorded above.
+  F-30 is a different shape and routes normally.
+- **Open questions.** None is open, so no selection is put.
+- **Routes to the owner.** Nothing from this pass.
+
+## Cycle 6 verdict (closed at pass 2, on revision 12)
 
 **APPROVED — cycle 6 pass 2, on revision 12 (`fe796902`), as the critic's gate alone. The cycle closes here.**
 
@@ -411,6 +444,24 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 7 pass 1.** This pass assumes that QA's re-key of revision 13 writes B-14 with the arrow sequences beside the click, and does not test it: the re-key was not read before this pass's commit, and B-14 as read here still holds the click alone with `a🙂zb`. D-12's consequence cell names B-14, but the arrow row itself names no place where it is walked in a browser before release. If it is false, B-14 after the re-key holds the click alone, and the arrow row's first browser read is production after the deploy. QA owns it, at the re-key; UAT meets it at B-14's re-walk at the fix's SHA.
+
+Premises run in cycle 7 pass 1.
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat fe796902 223080f5 -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff; the same over `223080f5~1..223080f5` | 34 added, 11 removed, 10 hunks, all read; revision 13's own commit is 27 added, 9 removed, 9 hunks, as the brief says |
+| The plan file equals `223080f5` | `git diff --quiet HEAD -- planning/020-slate-editor-rebuild.md`; `git log -1 --format=%h` on the path, at the start of the pass | exit 0; `223080f5`. At the write the path's tip was `28ec0155`, a later commit not read in this pass |
+| His selection | the ledger block "2026-11-27T21:59Z — steering-020", read whole | two questions; answers "Agent: one press, like Discord (Recommended)" and "Agent: select it, like Discord (Recommended)". The click option's text: "typing replaces it and Backspace deletes it"; Delete is not in it |
+| Discord's box | `arrow-oracle/README.md`, the Discord rows | End, Left, Left, `y` gives `ay🙂b`; Home, Right, `x`, Right, `w` gives `ax🙂wb`; a click on the picture then `v` gives `avb`. One run |
+| The repeat | `arrow-oracle/repeat/README.md` | "NOT RUN": the helper had no browser tools |
+| The arrow defect is visible on the mounted editor | the implementer's `probe-arrows-e97cc3b.txt` and its test text, four cases | one press from either side leaves the caret at `[0,1,0]` offset 0 and `z` gives `a🙂b`; two presses cross. The walk's hooks.gg rows read the same in a browser |
+| No body line still places a click after the element | `grep -n -i -E 'caret placed inside\|P1-9\|click\|inside an emoji\|picture'` on the plan, written to a file, each of its 25 lines read | the old row's name survives only in changelog rows 11 and 13 and in D-10's cell, each as history or as the re-aim; the other-route row keeps P1-9 |
+| Who is routed to M3 | the Reading Order's role table; the Owed re-verdicts row for revision 13 | devops alone reads M3; the row names the critic, QA, UAT and the architect |
+| AC-2.17's path set | `grep -n 'AC-2.17'` on the plan, the criterion's head | the predicate excludes `src/components/SlateEditor` and `src/@types/slate.d.ts`; M3's paragraph names the first alone |
+| Open questions | `grep -n 'OPEN QUESTION'` on the plan, lines marked resolved or closed left out, counted with `grep -v -c` | 2, both heading lines ("none open" and the resolved list) |
+| The release target | the diff | no hunk touches `Target-Release` or the Header notes |
+
 **Cycle 6 pass 2.** This pass assumes that the error at the tip and the error on production are one defect, and does not test it: both are minified, neither capture names the loop, and no development build was made. RK-1's new line ("it predates the rebuild, and it is not a class 019 lacked") rests on it. If it is false, the fix round's reproduction at `e97cc3b` names a loop in code that `48eb60a` does not have, and the rebuild has a member of its own beside production's. The implementer owns it, at the reproduction AC-2.4's new member requires; RK-1's outcome is written from that.
 
 Pass 1's assumption is carried by the same reproduction.
@@ -580,6 +631,8 @@ Premises run in this pass, each with its command and figure. All website reads a
 
 ## Unresolved Open Questions
 
+**At revision 13: none.** The delta opens no question; D-12 and D-13 record his answers on the two it turned on.
+
 **At revision 12: none.** His 17:21Z selection (D-11) answers the one F-28 raised.
 
 **At revision 11: none marked open.** F-28 holds that one should be: UAT-2's disposition, which goes to him through steering.
@@ -604,6 +657,26 @@ put at that pass. No implementation approval is given over them by silence.
 ## Findings
 
 Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, which the plan cites, are a different series.
+
+### Cycle 7
+
+F-30 LOW cycle 7 pass 1
+- **Title**: M3's fix-round condition names code review as its reader, and no routing surface carries it there.
+- **State**: OPEN. For the Planner batch under M2's cap; no round.
+- **Location**: the plan at `223080f5`, M3, the paragraph opening "The fix round (D-10, D-11) changes product behaviour
+  again"; the Reading Order's code-reviewer row; the Owed re-verdicts row for revision 13.
+- **Description**: The paragraph makes M3's premise hold "if the fix's diff stays inside `src/components/SlateEditor/**` and
+  adds no storage call", and says "Code review reads that at the fix's SHA". The code-reviewer's Reading Order row does not
+  name M3, and revision 13's owed re-verdicts row names the critic, QA, UAT and the architect. So the 1 reader the
+  condition has is routed to it by 0 surfaces. The condition's path set is also narrower than AC-2.17's, which admits
+  `src/@types/slate.d.ts` as well, and the paragraph gives no reason. A fix that touches that file passes AC-2.17 and, by
+  the paragraph's wording, marks M3 `PREMISE-STALE` again.
+- **Impact**: If code review does not make the read, nobody records whether M3's premise holds for the fix, and devops
+  meets a paragraph conditional on a read that left no trace. The confinement half is covered by AC-2.17 in any case, and
+  a storage call in a selection fix is unlikely, so this is LOW.
+- **Recommendation**: The owed re-verdicts row for revision 13 names code review's read at the fix's SHA and where its
+  result is recorded, before the fix round's code review opens. The condition states AC-2.17's path set, or says why it is
+  narrower.
 
 ### Cycle 6
 
@@ -685,6 +758,11 @@ member, so the class is stated once here and not sent back.
   Fresh load and write hold for it (AC-2.2: the text is unchanged). The caret limb has no row for it. It applies no operation,
   so the caret is the one before it, and AC-2.6's rule puts a kind with no row outside the limb. QA keys no caret case for it;
   a user report of a moved caret after such a copy is a report against AC-2.6.
+- **Stated limit, cycle 7 pass 1.** Revision 13 gives AC-2.6 a click row and an arrow row. Two kinds beside them have no
+  row: an ArrowLeft or ArrowRight with a modifier (Shift extending a selection onto an emoji, a word move across one), and
+  what follows a click on the picture other than a character, Backspace or Delete (Enter, a paste, an arrow). AC-2.6's rule
+  puts a kind with no row outside the limb. QA keys no case for them, UAT's walk sees them as a user would, and a user
+  report of a key lost after such a press is a report against AC-2.6.
 
 Resolved in revision 3, each verified in the delta at `13acaa44`. The arguments are in this document at `b3e26ae1`.
 
@@ -748,3 +826,4 @@ Two hotfix routes that no finding states, both already named by the plan or the 
 - **Cycle 2.** No helper was spawned in either pass. Nothing was built or run in the website tree; it was read at `origin/master` by `git`, and the installed `slate-dom` under `website/node_modules` was read with `awk`. At the close (`f5ca8735`) the record check failed on three items in other stages' documents, none in this one: two citations of `verification/020/steering/an7-stop-refutation.md`, which did not exist yet (`steering/020-rulings.md`, the architect's findings), and a `.gitignore` under `verification/020/steering/an7-refutation/ex/`. They were left for their authors.
 - **Cycle 3 pass 1.** No helper was spawned. Nothing was built or written in the website tree; it was read at `origin/master` by `git`, the installed `slate`, `slate-dom` and `slate-react` under `website/node_modules` were read with `awk` and `grep`, and one `node -e` call ran `editor.getFragment()` in memory. The refutation's run files were re-summed by an inline script, not saved. Record check during the pass: PASS, 256 baselined; its one warning is the plan's "Engine state" line, unchanged by revision 6. Seen and not this document's: the refutation report says 11 counted runs and `an7-refutation/own/` holds 12 `.exit` files, all `exit=0`; no plan line carries the count.
 - **Cycle 3 pass 2.** No helper was spawned and nothing was run in the website tree. While this pass was being written, `steering-020` sent word of rulings block 13:33Z (findings below HIGH on the drag and drop limb or AC-2.11 fold as stated limits with no gate round). This pass raises no finding, so the block moved nothing in it; the block's presence was read at the seam.
+- **Cycle 7 pass 1.** No helper was spawned and nothing was run in the website tree. The saved diffs are in this session's scratchpad and are removed at the seam. Record check at the start of the pass: FAIL on 2 links, 256 baselined; the one in this document was a backticked probe path in the Resumption State, removed with that section.
