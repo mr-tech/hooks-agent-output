@@ -1,0 +1,36 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit and a selection change made in the same change > still has the passes build the edited lines
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]]",
++   "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:245:57
+    243|     const fresh = getInitialValue('a\n```\nb\nc', 'embedDescription', …
+    244|     const shapes = lineShapes(editor.children as Element[]);
+    245|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+       |                                                         ^
+    246|   });
+    247| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

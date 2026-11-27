@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mut2/run/20261127T004856Z-p1534281/mutant-10
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 4 failed) 142ms
+     × at the end of a plain line followed by a quote line saves what the table says 9ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 3ms
+     × at the end of a plain line followed by a quote line saves what the table says 1ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 1ms
+
+ Test Files  1 failed | 246 passed (247)
+      Tests  4 failed | 5331 passed (5335)
+   Start at  01:27:25
+   Duration  229.36s (transform 6.42s, setup 628ms, import 106.94s, tests 240.31s, environment 73.74s)
+

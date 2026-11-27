@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0517b96a-d4d3-4191-95a5-2e2a2df0d25f/scratchpad/mut2/run/20261127T004856Z-p1534281/mutant-17
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (11 tests | 1 failed) 343ms
+     × copies the range's text and removes it from the message 19ms
+
+ Test Files  1 failed | 246 passed (247)
+      Tests  1 failed | 5334 passed (5335)
+   Start at  01:54:20
+   Duration  228.27s (transform 6.59s, setup 609ms, import 107.00s, tests 238.35s, environment 73.54s)
+

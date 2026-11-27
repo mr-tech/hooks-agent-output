@@ -1,0 +1,64 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > is the engine's reading of indented text, which is no code block
+AssertionError: expected [ [ false, false, false ], …(1) ] to deeply equal [ [ false, false, false ], …(1) ]
+
+- Expected
++ Received
+
+@@ -4,9 +4,9 @@
+      false,
+      false,
+    ],
+    [
+      false,
+-     false,
++     true,
+      false,
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:49:54
+     47|     ['indented text, which is no code block', 'a\n    b\nc', [false, f…
+     48|   ])('is the engine\'s reading of %s', (_name, text, expected) => {
+     49|     expect([engineCodeLines(text), codeLines(text)]).toEqual([expected…
+       |                                                      ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > is the engine's reading of the whole message, over the corpus texts whose fences open and close in pairs on their own lines
+AssertionError: expected [ '- a\n    - b' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "- a
++     - b",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:61:23
+     59|     expect(clean.length).toBeGreaterThan(200);
+     60|     const differing = clean.filter((text) => JSON.stringify(codeLines(…
+     61|     expect(differing).toEqual([]);
+       |                       ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

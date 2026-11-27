@@ -1,0 +1,38 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut of a selected range in the mounted editor > copies the range's text and removes it from the message
+AssertionError: expected [ [ 'bc' ], 'abcd' ] to deeply equal [ [ 'bc' ], 'ad' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bc",
+    ],
+-   "ad",
++   "abcd",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:123:88
+    121|     await act(async () => { mounted.element.dispatchEvent(event); });
+    122|     await act(async () => { await Promise.resolve(); });
+    123|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    124|   });
+    125| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Handoff-At: "48eb60a — repos=website; no hand-off yet: M2 in progress, nothing committed on the chain branch"
+Handoff-At: "5bdb967 — repos=website; M2 handed to code review (chain/020-slate-editor-rebuild, from 48eb60a)"
 ---
 
 # Implementation: 020 M2 — The Slate layer on Discord's model
@@ -29,6 +29,7 @@ read whole by this stage.
 | 2026-11-26T17:25 | implementer-hooks-020 | Opened: entry conditions, flows, design decisions. Plan Status set to In Progress (R-25, record `0ad1c85f`). Disclosed: the record's stamp gate refused this row's first, typed stamp; it was replaced by the `date -u` minute. |
 | 2026-11-26T18:55 | implementer-hooks-020 | Checkpoint at website `3184bbb` (commits `8de3c54`, `3e92c58`, `3184bbb`): TDD rows to date, test-file dispositions, the driver's correction, two deviations for code review (AC-2.19's instrument; the line shape), owed tests named. Red evidence and the self-check sweep handed to a helper (mutants files under `verification/020/implementation/mutation/`). |
 | 2026-11-27T00:50 | implementer-hooks-020 | The sweep at `3184bbb` read: named 28 of 31 killed narrowed; generated 186 of 259; 76 survivors against the whole suite, 24 killed, 52 survived, each dispositioned (§ Mutation). Tests for the real gaps and AC-2.8 and AC-2.6's history row added at website `e7034bc`; suite 5,335 of 5,335, exit 0; convention check 0 FAIL; AC-2.17 held. Re-run of 18 mutants and AC-2.21's build handed to a helper. |
+| 2026-11-27T02:04 | implementer-hooks-020 | Re-run at `e7034bc`: 9 of 18 killed; the NM-21 family is an equivalence carried by its run, and `302:<:2` is removed structurally. AC-2.21's build exits 0 with env validation skipped (1 without, on env alone); typecheck 0. AC-2.7 controls added. Website `5bdb967`: suite 5,357 of 5,357, exit 0; typecheck, eslint and convention check clean. `Handoff-At` set; handed to code review. |
 
 ## Implementation Summary
 
@@ -109,11 +110,8 @@ Kept current at each checkpoint; the latest only.
 - **Fourth commit:** `e7034bc` (the sweep's test gaps closed; AC-2.8; the history selections; the test files' lint).
 - **Done since:** the sweep at `3184bbb` read and dispositioned (§ Mutation); the whole suite at `e7034bc`'s tree 5,335 of 5,335,
   exit 0; convention check 0 FAIL; AC-2.17 and the blobs; an inbox entry on `mutant-gen.js`'s `if-false` precedence.
-- **Running at this checkpoint:** a helper re-runs 18 mutants (`mutation/rerun-e7034bc.json`) against the whole suite at
-  `e7034bc`, then AC-2.21's build and typecheck in its own export (`build/`).
-- **Next, in order:** (1) read the re-run's kill table and the build's exits; fill the red cells; any survivor gets a fix or stays
-  named; (2) the owed AC-2.7 controls, or their deferral put to the planner; (3) `Handoff-At` and the hand-off to
-  `code-reviewer-hooks-020`.
+- **Fifth commit:** `5bdb967` (AC-2.7's controls; `stripCreated`'s redundant bound removed). Handed to code review at `5bdb967`.
+- **Next:** code review's verdict; a fix round if it asks for one.
 
 ## Test files: dispositions
 
@@ -203,6 +201,7 @@ Counts by `git diff --numstat 48eb60a e7034bc` (added/removed).
 | `runUnit.unitAround`, `decorator`, `renderElementFactory` reading `code` | `decorator.native-box-classes.test.ts`, `decorator.preview-equals.test.tsx`, `SlateEditor.class-contract.test.tsx` | Yes for the decorator files (red at the builder-only state); No for the class contract | Yes for the decorator (`red/suite-after-builder.json`: `decorator.native-box-classes` 1, `decorator.preview-equals` 5); the class contract owed under NM-19's two mutants | AssertionError: code lines coloured as run text while `type: 'codeBlock'` no longer existed | Yes (`green/suite-2.json`) |
 | The two benches (`withPasses.keystroke-time.bench.ts`, `withPasses.fence-and-quote-time.bench.ts`) | themselves (timed, outside `pnpm test`) | Not owed (an instrument) | The miss path seen: an assertion in `teardown` idled the run to its cap (`bench/other-lines-smoke3.log`), so misses are now collected and asserted in `afterAll` | — | Smoke cells below |
 | The self-check sweep's gaps (Enter before a quote line; a split with no selection; an edit and a selection change in one change; a deletion inside a one-line quote; Backspace over a range from a quote line's text; a mounted cut; AN-1's undo, type, undo and redo sequence) | `withPasses.quote-continues-on-enter.test.tsx`, `withPasses.fence-and-quote-keystrokes-settle.test.tsx`, `withPasses.operation-counts.test.ts`, `SlateEditor.drag-drop-and-copy.test.tsx` | Not owed as new code: these test the code above | Red owed under each survivor mutant (re-run `mutation/run-rerun-e7034bc`) | — | Yes (`green/survivor-tests-2.json`, `green/wrapped.json`, `green/suite-4.json`) |
+| AC-2.7's controls as literals | `withPasses.emoji-controls.test.ts` (22 cases, loaded and typed) | Not owed as new code | **Owed**: no named mutant was run against this file; it passed on its first run (`green/suite-5.json`). Its red rests on QA Phase 2's sweep over the emoji pass | — | Yes |
 | AC-2.8 property and the history selections | `withPasses.code-state-reading.test.ts`, `withPasses.history-selection.test.ts` | Not owed as new code | Red owed: the second-reader mutant and NM-15 (re-run) | — | Yes (`green/survivor-tests-2.json`, `green/history-sel.json`) |
 | `index.tsx` lint fixes (handlers in `useMemo` with inline factories, `RenderLeaf` passed directly, the unused parameter) | the mounted suite | Not owed: a behaviour-preserving change, shown by both trees' runs over the mounted files: `green/suite-2.json` before (5,047 of 5,047) and `green/suite-3.json` after (every `SlateEditor.*` file passing) | — | — | Yes |
 
@@ -247,6 +246,21 @@ which parses as `if (B)`: the mutant drops the first disjunct rather than the br
 Residues are named, not dismissed: none is removed or called equivalent on the strength of these arguments, and each goes to code
 review as stated.
 
+**Re-run at `e7034bc`** (`mutation/run-rerun-e7034bc/`, 18 mutants, the whole offline suite each, controls passing): 9 KILLED, 9
+SURVIVED.
+- **Killed by the added tests:** the second code-state reader (`withPasses.code-state-reading.test.ts`), `302:<`, `356:num:2`,
+  `354:if-false`, `331:walk-last`, `382:&&`, `onKeyDown.ts:50:if-false` and `index.tsx:126:true`, each by the case written for it.
+  NM-15 was also killed, by the typed corpus (`SlateEditor.typed-text-reaches-the-message.test.tsx`).
+- **Survived:**
+  - NM-21, `334:&&`, `342:*` and `347:*`. Equivalence call, carried by the run: on AN-1's sequence 2 (fence keystroke, undo, `z` on
+    line 100, undo, redo; `withPasses.operation-counts.test.ts`) and the 28 history cells, the passes run after an undo or redo and
+    apply 0 operations, which the case asserts (`undone.passes === 0`). Every state the history restores was saved as the passes'
+    fixed point. The guard stays as the plan's constraint (Design constraints, Undo), so the property holds by construction and not
+    only by that fixed point.
+  - `302:<:2`. Structural: the bound `index < editor.children.length` is removed (`stripCreated` covers exactly the lines a split or
+    a paste created, which exist), so the mutant has no site.
+- **Red cells:** each test added for a survivor is seen red under the mutant named beside it above (Axiom A).
+
 ## Class Sweep
 
 Not owed before a fix round.
@@ -264,7 +278,9 @@ Not owed before a fix round.
 | AC-2.17 blob identity, `git rev-parse 48eb60a:<p>` against `e7034bc:<p>` | `emojiInputs.ts` `845189e9…`, `data/emojiSpans.json` `f90998b5…`, `discordEmojiSpans.frozen-literals.test.ts` `c0948ff3…`, `roundTripInputs.ts` `53fa535b…`: each equal (the first three match QA Phase 1's anchors) | — | this row |
 | AC-2.20: `grep -rn "catch(() => undefined)\|\.fails\|\.skip\|\.todo\|it\.only"` over the editor's test folders | no hit; the swallowed `settle().catch` is absent at `48eb60a` too (`grep -c catch` 0 at both) | — | this row |
 | AC-2.22 | `simpleMarkdown.absent-from-product.test.ts` passes in the suite above | 0 | `green/suite-4.json` |
-| AC-2.21: `next build`, then `pnpm run typecheck`, in one export with its own install | owed: running in a helper's export of `e7034bc` | — | `build/` |
+| AC-2.21, in one export of `e7034bc` with its own install: `pnpm install --frozen-lockfile --prefer-offline`, then `next build`, then `pnpm run typecheck` | install 0. `next build` exits 1 on environment validation alone (`src/env.mjs:115`, 23 required variables absent from a bare export), after compile (9.7 s) and TypeScript (11.0 s) passed. `SKIP_ENV_VALIDATION=1 next build` exits 0. Typecheck 0. For review: the build is green only with env validation skipped, which no editor file touches. `e7034bc` to `5bdb967` changes one test file and one loop bound | 0 / 1 / 0 / 0 | `build/*.log`, `*.exit` |
+| offline suite at the tree committed as `5bdb967` | 248 files, 5,357 of 5,357, 0 pending, 0 todo | 0 | `green/suite-5.json` |
+| `pnpm run typecheck`, eslint over production, convention check at `5bdb967` | no error; 0 errors and 0 warnings; 46 files, 0 FAIL, 0 CANDIDATE | 0 / 0 / 0 | `typecheck-5.log`, `eslint-4.log`, `convention-7.txt` |
 
 **The convention check's SKIPs, unchecked:** 17 images under the untracked `.playwright-mcp/` (not this chain's); 6 files deleted
 in the range (`withNormalizeNode.*`); and the ID-token and basename checks, which the checker did not run. Those last two were
@@ -289,10 +305,13 @@ a planted `QAF-8` title, a `020` token and a basename carrying `m2`, and stay qu
 - **AC-2.8** is read against the engine's whole-message parse over corpus texts whose fences pair on their own lines; an unclosed
   fence is code to the fence count and to the colouring (`parseUnit` closes it) but not to the engine. That stated class is outside
   the comparison by its property, not by a list.
-- **Owed tests, not yet written:** AC-2.7's controls carried from 019's AC-6.5 (each emoji
-  form in bold, inline code, a code block and a link label; the side-by-side and escape members; the url-variant and the 22 link
-  members) beyond the per-line live oracle and the divergence control now in place; AC-2.12's emoji forms typed, pasted and loaded
-  (the mounted `SlateEditor.emoji-forms-reach-the-message.test.tsx` passes unchanged; its line-attribute limb is not added).
+- **AC-2.7's controls now in the suite** (`withPasses.emoji-controls.test.ts`): the side-by-side and escape members, the newer emoji,
+  bold, inline code, a code block, an escaped emoji, and a bold run across lines. Their values are the oracle test's frozen
+  literals (`src/utils/markdown/__tests__/discordOracle.emoji-spans.test.ts`) and the editor's established cases. Still not added:
+  each form in a link URL, the url-variant mask members (019's QAF-24) and the 22 link members.
+- **AC-2.12's emoji forms**, typed, pasted and loaded: the mounted `SlateEditor.emoji-forms-reach-the-message.test.tsx` passes
+  unchanged on the text. Its line-attribute limb is not added; the typed and pasted corpus drives carry that limb for the corpus's
+  own emoji.
 - **Not run in this round:** the timed limbs beyond smoke cells (QA Phase 2's, per the plan's Testing Strategy). Smoke readings:
   keystroke 0.68 ms (200 plain), 3.49 ms (1,000 `a🙂`), 6.48 ms (4,097 empty), each the median of five round medians at a 1-minute
   load of 4.5 to 4.7 (`bench/keystroke-smoke.log`); edits that change other lines on 200 plain lines, ratio to `48eb60a` 0.73 to
