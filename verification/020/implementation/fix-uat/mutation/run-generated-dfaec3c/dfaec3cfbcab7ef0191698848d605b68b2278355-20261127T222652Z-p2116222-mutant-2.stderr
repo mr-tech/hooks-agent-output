@@ -1,0 +1,1025 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending
+AssertionError: expected { updateDepth: +0, text: '', …(1) } to deeply equal { updateDepth: +0, …(2) }
+
+- Expected
++ Received
+
+  {
+    "pending": {
+      "changes": 0,
+      "commits": 0,
+    },
+-   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++   "text": "",
+    "updateDepth": 0,
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx:88:8
+     86|         commits: counts.commits - settled.commits,
+     87|       },
+     88|     }).toEqual({ updateDepth: 0, text: expected, pending: { changes: 0…
+       |        ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending
+AssertionError: expected { updateDepth: +0, text: '', …(1) } to deeply equal { updateDepth: +0, …(2) }
+
+- Expected
++ Received
+
+  {
+    "pending": {
+      "changes": 0,
+      "commits": 0,
+    },
+-   "text": "
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a
+- a",
++   "text": "",
+    "updateDepth": 0,
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx:88:8
+     86|         commits: counts.commits - settled.commits,
+     87|       },
+     88|     }).toEqual({ updateDepth: 0, text: expected, pending: { changes: 0…
+       |        ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a write of a after a is typed into an empty full-markdown editor
+AssertionError: expected '' to be 'a' // Object.is equality
+
+- Expected
++ Received
+
+- a
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:18:35
+     16|     const mounted = mountEditor('', false);
+     17|     await typeText(mounted, 'a');
+     18|     expect(mounted.writes.at(-1)).toBe('a');
+       |                                   ^
+     19|   });
+     20|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a write of a after a is typed into an empty single-line editor
+AssertionError: expected '' to be 'a' // Object.is equality
+
+- Expected
++ Received
+
+- a
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:24:35
+     22|     const mounted = mountEditor('', true);
+     23|     await typeText(mounted, 'a');
+     24|     expect(mounted.writes.at(-1)).toBe('a');
+       |                                   ^
+     25|   });
+     26|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message one write per typed character, each the text so far
+AssertionError: expected [ '' ] to deeply equal [ '', 'a', 'ab' ]
+
+- Expected
++ Received
+
+  [
+    "",
+-   "a",
+-   "ab",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:30:28
+     28|     const mounted = mountEditor('', false);
+     29|     await typeText(mounted, 'ab');
+     30|     expect(mounted.writes).toEqual(['', 'a', 'ab']);
+       |                            ^
+     31|   });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a line break typed as a new line
+AssertionError: expected [ '', 2 ] to deeply equal [ 'a\nb', 2 ]
+
+- Expected
++ Received
+
+  [
+-   "a
+- b",
++   "",
+    2,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:36:69
+     34|     const mounted = mountEditor('', false);
+     35|     await typeText(mounted, 'a\nb');
+     36|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+     37|   });
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns
+AssertionError: expected '' to be 'a' // Object.is equality
+
+- Expected
++ Received
+
+- a
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:45:35
+     43|     expect(mounted.writes).toEqual(['']);
+     44|     await act(async () => { await Promise.resolve(); });
+     45|     expect(mounted.writes.at(-1)).toBe('a');
+       |                                   ^
+     46|   });
+     47| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+AssertionError: expected [ '# one', '## two', …(270) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "# one",
++   "## two",
++   "### three",
++   "#### four",
++   "#nospace",
++   " # leading space",
++   "# trailing hashes ##",
++   "text
++ # after text",
++   "text # mid line",
++   "# **bold** head",
++   "# # nested",
++   "#  two spaces",
++   "# a
++ # b",
++   "#	Tab",
++   "-# sub",
++   "-#nospace",
++   " -# leading space",
++   "-# -# nested",
++   "text
++ -# after",
++   "-# **b** *i*",
++   "# -# head then sub",
++   "-# # sub then head",
++   "a -# mid",
++   "[text](https://example.com)",
++   "[text](http://example.com/a_b)",
++   "[text](example.com)",
++   "[text](<https://example.com>)",
++   "[text](https://example.com \"title\")",
++   "[**bold**](https://example.com)",
++   "[a [b] c](https://example.com)",
++   "[https://evil.com](https://example.com)",
++   "[text](https://example.com/a(b)c)",
++   "[](https://example.com)",
++   "[ ](https://example.com)",
++   "[text]( https://example.com )",
++   "**[text](https://example.com)**",
++   "[text](https://example.com)[two](https://example.org)",
++   "[text] (https://example.com)",
++   "[`code`](https://example.com)",
++   "[||sp||](https://example.com)",
++   "[text](ftp://example.com)",
++   "[text](discord://-/channels/1/2)",
++   "[te
++ xt](https://example.com)",
++   "https://example.com",
++   "http://example.com/path?q=1#h",
++   "https://example.com.",
++   "https://example.com)",
++   "(https://example.com)",
++   "https://example.com/a(b)",
++   "<https://example.com>",
++   "<http://example.com/a b>",
++   "<example.com>",
++   "www.example.com",
++   "https://example.com/**bold**",
++   "**https://example.com**",
++   "https://example.com/a_b_c",
++   "_https://example.com_",
++   "steam://run/440",
++   "mailto:a@b.co",
++   "<a@b.co>",
++   "https://example.com,",
++   "https://exa mple.com",
++   "x https://example.com y",
++   "https://example.com's",
++   "HTTPS://EXAMPLE.COM",
++   "||sp||",
++   "||a
++ b||",
++   "|| ||",
++   "||||",
++   "||**b**||",
++   "**||b||**",
++   "||a||b||c||",
++   "|||a|||",
++   "||`code`||",
++   "`||x||`",
++   "||https://example.com||",
++   "||unclosed",
++   "*i*",
++   "_i_",
++   "**b**",
++   "__u__",
++   "~~s~~",
++   "***bi***",
++   "___ui___",
++   "__*ui*__",
++   "**__bu__**",
++   "*__iu__*",
++   "***__biu__***",
++   "**b *bi* b**",
++   "*i **ib** i*",
++   "* not italic*",
++   "*loose *",
++   "*a * b*",
++   "snake_case_word",
++   "_a_b_",
++   "a*b*c",
++   "**a*",
++   "*a**",
++   "****",
++   "** b **",
++   "__ u __",
++   "~~a~~~",
++   "~~ s ~~",
++   "*a
++ b*",
++   "**a
++
++ b**",
++   "_a_ _b_",
++   "*a**b**c*",
++   "**a*b*c**",
++   "~~**a**~~",
++   "**~~a~~**",
++   "_**a**_",
++   "__a_",
++   "_a__",
++   "*a*b*",
++   "\\*a*",
++   "`code`",
++   "``co`de``",
++   "` code `",
++   "`unclosed",
++   "``",
++   "`a``b`",
++   "`**b**`",
++   "**`b`**",
++   "```block```",
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```js let a```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "a ```b``` c",
++   "```unclosed
++ x",
++   "````x````",
++   "```
++ ```",
++   "```js
++ ```",
++   "> ```
++ > x
++ > ```",
++   "```a
++ b```c```",
++   "`a
++ b`",
++   "```**b**```",
++   "> q",
++   ">q",
++   "> a
++ > b",
++   "> a
++ b",
++   ">>> a
++ b
++ c",
++   ">>>a",
++   "x > q",
++   "x
++ > q",
++   "> > nested",
++   "> **b**",
++   ">  two spaces",
++   " > leading space",
++   "> a
++
++ > b",
++   "> # head",
++   "> - item",
++   ">>> # head
++ - item",
++   "> ",
++   ">>> ",
++   "> a
++ >>> b",
++   ">> a",
++   "- a",
++   "* a",
++   "+ a",
++   "- a
++ - b",
++   "1. a
++ 2. b",
++   "5. a
++ 6. b",
++   "1) a",
++   "-a",
++   "- a
++   - b",
++   "- a
++  - b",
++   "- a
++     - b",
++   "- a
++
++ - b",
++   "text
++ - a",
++   "text - a",
++   "- **b**",
++   "- a
++ text",
++   "1. a
++ - b",
++   "- # head",
++   "0. a",
++   "1000000000000. a",
++   "- a
++   continued",
++   "-  two spaces",
++   "1. a
++ 1. b",
++   "- [x] task",
++   "- ",
++   "<t:1700000000>",
++   "<t:1700000000:R>",
++   "<t:1700000000:F>",
++   "<t:1700000000:x>",
++   "<t:-1>",
++   "<t:99999999999999999>",
++   "<t:abc>",
++   "<t:1700000000:s>",
++   "<t:1700000000:S>",
++   "**<t:1700000000>**",
++   "`<t:1700000000>`",
++   "<t:1700000000:>",
++   "<@123456789012345678>",
++   "<@!123456789012345678>",
++   "<@&123456789012345678>",
++   "<#123456789012345678>",
++   "@everyone",
++   "@here",
++   "@Everyone",
++   "</ping:123456789012345678>",
++   "</a b c:123456789012345678>",
++   "<@abc>",
++   "**<@123456789012345678>**",
++   "`<@123456789012345678>`",
++   "<id:customize>",
++   "<id:browse>",
++   "x@everyone",
++   "<@123>",
++   "@silent hi",
++   "<:name:123456789012345678>",
++   "<a:name:123456789012345678>",
++   ":smile:",
++   ":notanemoji:",
++   "😀",
++   "👍🏽",
++   ":thumbsup::skin-tone-3:",
++   "<:name:abc>",
++   "**:smile:**",
++   "`:smile:`",
++   "\\:smile:",
++   "\\😀",
++   ":smile: :smile:",
++   "a:smile:b",
++   "<:a:1><:b:2>",
++   "© ™",
++   ":+1:",
++   "\\*a\\*",
++   "\\**a**",
++   "\\_a\\_",
++   "\\# head",
++   "\\> q",
++   "\\- item",
++   "\\`code\\`",
++   "\\||sp\\||",
++   "\\\\",
++   "\\a",
++   "\\1",
++   "\\",
++   "\\[t](https://example.com)",
++   "[t\\](https://example.com)",
++   "\\https://example.com",
++   "\\<@123456789012345678>",
++   "\\<t:1700000000>",
++   "\\-# sub",
++   "\\~~s~~",
++   "a\\
++ b",
++   "a
++ b",
++   "a
++
++ b",
++   "a
++
++
++ b",
++   "a  
++ b",
++   "  leading",
++   "trailing  ",
++   "# h
++ text
++ - a
++ > q
++ -# s",
++   "**# not head**",
++   "*- not list*",
++   "||> q||",
++   "> ||sp||
++ > **b**",
++   "- [t](https://example.com)
++ - `c`",
++   "# [t](https://example.com)",
++   "-# https://example.com",
++   "***a** b*",
++   "__**a__**",
++   "<https://example.com> **b**",
++   "1. a
++    - b
++ 2. c",
++   "¯\\_(ツ)_/¯",
++   "a​b",
++   "		tabs",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitle, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds
+AssertionError: expected [ '# one', '## two', …(223) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "# one",
++   "## two",
++   "### three",
++   "#### four",
++   "#nospace",
++   " # leading space",
++   "# trailing hashes ##",
++   "text # mid line",
++   "# **bold** head",
++   "# # nested",
++   "#  two spaces",
++   "#	Tab",
++   "-# sub",
++   "-#nospace",
++   " -# leading space",
++   "-# -# nested",
++   "-# **b** *i*",
++   "# -# head then sub",
++   "-# # sub then head",
++   "a -# mid",
++   "[text](https://example.com)",
++   "[text](http://example.com/a_b)",
++   "[text](example.com)",
++   "[text](<https://example.com>)",
++   "[text](https://example.com \"title\")",
++   "[**bold**](https://example.com)",
++   "[a [b] c](https://example.com)",
++   "[https://evil.com](https://example.com)",
++   "[text](https://example.com/a(b)c)",
++   "[](https://example.com)",
++   "[ ](https://example.com)",
++   "[text]( https://example.com )",
++   "**[text](https://example.com)**",
++   "[text](https://example.com)[two](https://example.org)",
++   "[text] (https://example.com)",
++   "[`code`](https://example.com)",
++   "[||sp||](https://example.com)",
++   "[text](ftp://example.com)",
++   "[text](discord://-/channels/1/2)",
++   "https://example.com",
++   "http://example.com/path?q=1#h",
++   "https://example.com.",
++   "https://example.com)",
++   "(https://example.com)",
++   "https://example.com/a(b)",
++   "<https://example.com>",
++   "<http://example.com/a b>",
++   "<example.com>",
++   "www.example.com",
++   "https://example.com/**bold**",
++   "**https://example.com**",
++   "https://example.com/a_b_c",
++   "_https://example.com_",
++   "steam://run/440",
++   "mailto:a@b.co",
++   "<a@b.co>",
++   "https://example.com,",
++   "https://exa mple.com",
++   "x https://example.com y",
++   "https://example.com's",
++   "HTTPS://EXAMPLE.COM",
++   "||sp||",
++   "|| ||",
++   "||||",
++   "||**b**||",
++   "**||b||**",
++   "||a||b||c||",
++   "|||a|||",
++   "||`code`||",
++   "`||x||`",
++   "||https://example.com||",
++   "||unclosed",
++   "*i*",
++   "_i_",
++   "**b**",
++   "__u__",
++   "~~s~~",
++   "***bi***",
++   "___ui___",
++   "__*ui*__",
++   "**__bu__**",
++   "*__iu__*",
++   "***__biu__***",
++   "**b *bi* b**",
++   "*i **ib** i*",
++   "* not italic*",
++   "*loose *",
++   "*a * b*",
++   "snake_case_word",
++   "_a_b_",
++   "a*b*c",
++   "**a*",
++   "*a**",
++   "****",
++   "** b **",
++   "__ u __",
++   "~~a~~~",
++   "~~ s ~~",
++   "_a_ _b_",
++   "*a**b**c*",
++   "**a*b*c**",
++   "~~**a**~~",
++   "**~~a~~**",
++   "_**a**_",
++   "__a_",
++   "_a__",
++   "*a*b*",
++   "\\*a*",
++   "`code`",
++   "``co`de``",
++   "` code `",
++   "`unclosed",
++   "``",
++   "`a``b`",
++   "`**b**`",
++   "**`b`**",
++   "```block```",
++   "```js let a```",
++   "a ```b``` c",
++   "````x````",
++   "```**b**```",
++   "> q",
++   ">q",
++   ">>>a",
++   "x > q",
++   "> > nested",
++   "> **b**",
++   ">  two spaces",
++   " > leading space",
++   "> # head",
++   "> - item",
++   "> ",
++   ">>> ",
++   ">> a",
++   "- a",
++   "* a",
++   "+ a",
++   "1) a",
++   "-a",
++   "text - a",
++   "- **b**",
++   "- # head",
++   "0. a",
++   "1000000000000. a",
++   "-  two spaces",
++   "- [x] task",
++   "- ",
++   "<t:1700000000>",
++   "<t:1700000000:R>",
++   "<t:1700000000:F>",
++   "<t:1700000000:x>",
++   "<t:-1>",
++   "<t:99999999999999999>",
++   "<t:abc>",
++   "<t:1700000000:s>",
++   "<t:1700000000:S>",
++   "**<t:1700000000>**",
++   "`<t:1700000000>`",
++   "<t:1700000000:>",
++   "<@123456789012345678>",
++   "<@!123456789012345678>",
++   "<@&123456789012345678>",
++   "<#123456789012345678>",
++   "@everyone",
++   "@here",
++   "@Everyone",
++   "</ping:123456789012345678>",
++   "</a b c:123456789012345678>",
++   "<@abc>",
++   "**<@123456789012345678>**",
++   "`<@123456789012345678>`",
++   "<id:customize>",
++   "<id:browse>",
++   "x@everyone",
++   "<@123>",
++   "@silent hi",
++   "<:name:123456789012345678>",
++   "<a:name:123456789012345678>",
++   ":smile:",
++   ":notanemoji:",
++   "😀",
++   "👍🏽",
++   ":thumbsup::skin-tone-3:",
++   "<:name:abc>",
++   "**:smile:**",
++   "`:smile:`",
++   "\\:smile:",
++   "\\😀",
++   ":smile: :smile:",
++   "a:smile:b",
++   "<:a:1><:b:2>",
++   "© ™",
++   ":+1:",
++   "\\*a\\*",
++   "\\**a**",
++   "\\_a\\_",
++   "\\# head",
++   "\\> q",
++   "\\- item",
++   "\\`code\\`",
++   "\\||sp\\||",
++   "\\\\",
++   "\\a",
++   "\\1",
++   "\\",
++   "\\[t](https://example.com)",
++   "[t\\](https://example.com)",
++   "\\https://example.com",
++   "\\<@123456789012345678>",
++   "\\<t:1700000000>",
++   "\\-# sub",
++   "\\~~s~~",
++   "  leading",
++   "trailing  ",
++   "**# not head**",
++   "*- not list*",
++   "||> q||",
++   "# [t](https://example.com)",
++   "-# https://example.com",
++   "***a** b*",
++   "__**a__**",
++   "<https://example.com> **b**",
++   "¯\\_(ツ)_/¯",
++   "a​b",
++   "		tabs",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '> ab', [] ] to deeply equal [ 'ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
++   "> ab",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '>>> a\nb', [] ] to deeply equal [ 'a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a
++   ">>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '>>> a\nb', [] ] to deeply equal [ '>>> ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> ab",
++   ">>> a
++ b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '```\nx\n```', [] ] to deeply equal [ '```x\n```', [] ]
+
+- Expected
++ Received
+
+  [
+-   "```x
++   "```
++ x
+  ```",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ 'a\nb', [] ] to deeply equal [ 'ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
++   "a
++ b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it
+AssertionError: expected [ '', [] ] to deeply equal [ '> a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "> a
+- b",
++   "",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:90:98
+     88|     const mounted = mountEditor('', false);
+     89|     await typeText(mounted, '> a\nb');
+     90|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, '> …
+       |                                                                                                  ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a full-markdown editor adds a line at the caret
+AssertionError: expected [ 'ab', 2 ] to deeply equal [ 'a\nb', 2 ]
+
+- Expected
++ Received
+
+  [
+-   "a
+- b",
++   "ab",
+    2,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:106:69
+    104|     await pressKey(mounted, 'Enter');
+    105|     await act(async () => { await Promise.resolve(); });
+    106|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+    107|   });
+    108| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+

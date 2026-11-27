@@ -1,0 +1,62 @@
+[
+ {
+  "id": "the text reported from a passive effect, as at e97cc3b",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    latestOnChange.current(text);\n  }, []);",
+  "new": "  }, []);\n  const shown = flattenNodeText(descendants);\n  useEffect(() => { latestOnChange.current(shown); }, [shown]);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "the report deferred to a timer",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    latestOnChange.current(text);\n  }, []);",
+  "new": "    setTimeout(() => { latestOnChange.current(text); }, 0);\n  }, []);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "the report deferred to a microtask",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    latestOnChange.current(text);\n  }, []);",
+  "new": "    queueMicrotask(() => { latestOnChange.current(text); });\n  }, []);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "a change that leaves the text as reported is reported again",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    if (text === reported.current) return;\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "the loaded text not reported at mount",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "  useEffect(() => { latestOnChange.current(reported.current); }, []);\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "the reported text not remembered",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    reported.current = text;\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ }
+]

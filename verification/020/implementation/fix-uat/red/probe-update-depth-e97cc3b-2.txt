@@ -1,0 +1,9 @@
+act per keystroke: errors 0, update-depth 0; text length 200; first: 
+key events, microtasks between: errors 400, update-depth 0; text length 200; first: An update to %s inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /
+key events, a macrotask between: errors 1002, update-depth 3; text length 200; first: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of
+key events, Enter and a, macrotask between: errors 996, update-depth 3; text length 100; first: Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of

@@ -1,0 +1,31 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/e4ba4099-8a11-416b-90cd-96baba53c3a4/scratchpad/mut-work/gen/20261127T222652Z-p2116222/mutant-2
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx (2 tests | 2 failed) 1635ms
+     × 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending 611ms
+     × 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending 1023ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 18 failed) 25797ms
+     × hands the message a write of a after a is typed into an empty full-markdown editor 75ms
+     × hands the message a write of a after a is typed into an empty single-line editor 16ms
+     × hands the message one write per typed character, each the text so far 31ms
+     × hands the message a line break typed as a new line 28ms
+     × hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns 10ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 4844ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 4583ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4893ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 4306ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 3468ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 3428ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 7ms
+     × Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 9ms
+     × Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds 7ms
+     × Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it 13ms
+     × Enter in a full-markdown editor adds a line at the caret 7ms
+
+ Test Files  2 failed (2)
+      Tests  20 failed | 7 passed (27)
+   Start at  22:27:52
+   Duration  28.00s (transform 812ms, setup 79ms, import 2.52s, tests 27.43s, environment 1.34s)
+

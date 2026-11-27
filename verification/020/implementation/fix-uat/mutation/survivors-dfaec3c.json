@@ -1,0 +1,23 @@
+[
+ {
+  "id": "the report deferred to a microtask",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    latestOnChange.current(text);\n  }, []);",
+  "new": "    queueMicrotask(() => { latestOnChange.current(text); });\n  }, []);"
+ },
+ {
+  "id": "a change that leaves the text as reported is reported again",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    if (text === reported.current) return;\n",
+  "new": ""
+ },
+ {
+  "id": "index.tsx:68:if-false",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": " if (t",
+  "new": " if (false && t",
+  "op": "if-false",
+  "line": 68,
+  "text": "if (text === reported.current) return;"
+ }
+]

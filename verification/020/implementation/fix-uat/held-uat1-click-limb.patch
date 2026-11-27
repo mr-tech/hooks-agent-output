@@ -1,0 +1,106 @@
+diff --git a/src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx b/src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx
+index 5ddb271..ae62355 100644
+--- a/src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx
++++ b/src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx
+@@ -5,7 +5,7 @@ import {
+ } from 'vitest';
+ 
+ import {
+-  loadedShapeDifferences, mountEditor, pressKey, typedMismatches, typeText, unmountEditor,
++  loadedShapeDifferences, mountEditor, placeDomCaret, pressCharacter, pressKey, typedMismatches, typeText, unmountEditor,
+ } from './helpers/mountedEditor';
+ import { mountedInputs } from './helpers/roundTripInputs';
+ 
+@@ -98,6 +98,32 @@ describe('keys pressed on the mounted editable, read as the message receives the
+     expect([mounted.writes.at(-1), mounted.editor.children.length]).toEqual(['ab', 1]);
+   });
+ 
++  it.each(['content', 'embedDescription'] as const)('a caret the browser places on an emoji picture is moved after the element, and a key pressed next lands there, on %s', async (surface) => {
++    const mounted = mountEditor('a\u{1F642}b', false, surface);
++    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [])); });
++    const zeroWidth = mounted.element.querySelector('[data-slate-void="true"] [data-slate-zero-width]')?.firstChild;
++    await placeDomCaret(zeroWidth as Node, 1);
++    const placed = mounted.editor.selection;
++    await pressCharacter(mounted, 'z');
++    expect([placed, mounted.writes.at(-1)]).toEqual([
++      { anchor: { path: [0, 2], offset: 0 }, focus: { path: [0, 2], offset: 0 } },
++      'a\u{1F642}zb',
++    ]);
++  });
++
++  it.each(['content', 'embedDescription'] as const)('a caret the browser places in the empty text after an emoji picture at the line end stays there, and a key pressed next lands there, on %s', async (surface) => {
++    const mounted = mountEditor('a\u{1F642}b\u{1F642}', false, surface);
++    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [])); });
++    const lineEnd = mounted.element.querySelector('[data-slate-node="element"] > [data-slate-node="text"]:last-child [data-slate-zero-width]')?.firstChild;
++    await placeDomCaret(lineEnd as Node, 1);
++    const placed = mounted.editor.selection;
++    await pressCharacter(mounted, 'z');
++    expect([placed, mounted.writes.at(-1)]).toEqual([
++      { anchor: { path: [0, 4], offset: 0 }, focus: { path: [0, 4], offset: 0 } },
++      'a\u{1F642}b\u{1F642}z',
++    ]);
++  });
++
+   it('Enter in a full-markdown editor adds a line at the caret', async () => {
+     const mounted = mountEditor('ab', false);
+     await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+diff --git a/src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx b/src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx
+index d61ad6f..7c9c8cf 100644
+--- a/src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx
++++ b/src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx
+@@ -59,6 +59,28 @@ export async function pressKey(
+   await act(async () => { element.dispatchEvent(event); });
+ }
+ 
++export async function placeDomCaret(node: Node, offset: number): Promise<void> {
++  await act(async () => {
++    document.getSelection()?.collapse(node, offset);
++    document.dispatchEvent(new Event('selectionchange'));
++    vi.advanceTimersByTime(1);
++    await Promise.resolve();
++  });
++  await act(async () => { await Promise.resolve(); });
++}
++
++export async function pressCharacter({ element }: Mounted, character: string): Promise<void> {
++  const code = character.charCodeAt(0);
++  const init = {
++    key: character, charCode: code, keyCode: code, which: code, bubbles: true, cancelable: true,
++  };
++  await act(async () => {
++    element.dispatchEvent(new KeyboardEvent('keydown', init));
++    element.dispatchEvent(new KeyboardEvent('keypress', init));
++  });
++  await act(async () => { vi.runOnlyPendingTimers(); });
++}
++
+ export async function typeText(mounted: Mounted, text: string): Promise<void> {
+   const { editor } = mounted;
+   const lines = text.split('\n');
+diff --git a/src/components/SlateEditor/utils/withPasses.ts b/src/components/SlateEditor/utils/withPasses.ts
+index 5f8e8b0..a9a79b6 100644
+--- a/src/components/SlateEditor/utils/withPasses.ts
++++ b/src/components/SlateEditor/utils/withPasses.ts
+@@ -294,6 +294,14 @@ function carriesMarker(editor: Editor, lineIndex: number): boolean {
+   return false;
+ }
+ 
++function caretOutOfEmoji(editor: Editor): void {
++  const { selection } = editor;
++  if (!selection || !Range.isCollapsed(selection) || selection.anchor.path.length < 3) return;
++  const [index, child] = selection.anchor.path;
++  if (!isEmojiElement(lineAt(editor, index).children[child])) return;
++  Transforms.select(editor, { path: [index, child + 1], offset: 0 });
++}
++
+ const PLAIN = { type: 'div', quotePrefix: undefined, carried: undefined } as const;
+ const CARRIED = { type: 'blockQuote', quotePrefix: QUOTE_MARKER, carried: true } as const;
+ 
+@@ -331,6 +339,7 @@ export default function withPasses(
+     const skip = afterHistory;
+     afterHistory = false;
+     if (edited && !skip) runPasses(editor, options, known);
++    caretOutOfEmoji(editor);
+     known = new Set(editor.children);
+     onChange(change);
+   };

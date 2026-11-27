@@ -1,0 +1,8 @@
+== e97cc3b
+e97cc3b:src/components/SlateEditor/index.tsx:59:  useEffect(() => { onChange(string); }, [string]);
+e97cc3b:src/components/SlateEditor/index.tsx:89:  useEffect(() => { if (mounted) handleFocus(); }, [mounted]);
+e97cc3b:src/components/SlateEditor/index.tsx:92:  useEffect(() => {
+== dfaec3c
+dfaec3c:src/components/SlateEditor/index.tsx:61:  useEffect(() => { latestOnChange.current(reported.current); }, []);
+dfaec3c:src/components/SlateEditor/index.tsx:99:  useEffect(() => { if (mounted) handleFocus(); }, [mounted]);
+dfaec3c:src/components/SlateEditor/index.tsx:102:  useEffect(() => {

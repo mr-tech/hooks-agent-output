@@ -1,0 +1,27 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no further write when a paste over the whole text leaves the text as it was
+AssertionError: expected [ [ 'ab', 'ab' ], 'ab' ] to deeply equal [ [ 'ab' ], 'ab' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "ab",
++     "ab",
+    ],
+    "ab",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:53:65
+     51|     await act(async () => { Transforms.select(mounted.editor, Editor.r…
+     52|     await pasteText(mounted, 'ab');
+     53|     expect([mounted.writes, Editor.string(mounted.editor, [])]).toEqua…
+       |                                                                 ^
+     54|   });
+     55| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

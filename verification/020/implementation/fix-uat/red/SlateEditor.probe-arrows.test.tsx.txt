@@ -1,0 +1,33 @@
+import { appendFileSync } from 'node:fs';
+import { act } from 'react';
+import { Transforms } from 'slate';
+import { afterEach, it } from 'vitest';
+
+import { mountEditor, pressCharacter, unmountEditor } from './helpers/mountedEditor';
+
+const OUT = process.env.PROBE_OUT as string;
+const log = (...a: unknown[]) => appendFileSync(OUT, `${a.map(String).join(' ')}\n`);
+
+afterEach(() => { unmountEditor(); });
+
+const arrow = async (element: HTMLElement, key: 'ArrowLeft' | 'ArrowRight') => {
+  const code = key === 'ArrowLeft' ? 37 : 39;
+  await act(async () => {
+    element.dispatchEvent(new KeyboardEvent('keydown', { key, keyCode: code, which: code, bubbles: true, cancelable: true }));
+  });
+  await act(async () => { await Promise.resolve(); });
+};
+
+it.each([
+  ['ArrowLeft once from after the emoji', { path: [0, 2], offset: 0 }, ['ArrowLeft']],
+  ['ArrowLeft twice from after the emoji', { path: [0, 2], offset: 0 }, ['ArrowLeft', 'ArrowLeft']],
+  ['ArrowRight once from before the emoji', { path: [0, 0], offset: 1 }, ['ArrowRight']],
+  ['ArrowRight twice from before the emoji', { path: [0, 0], offset: 1 }, ['ArrowRight', 'ArrowRight']],
+] as const)('%s', async (name, start, keys) => {
+  const mounted = mountEditor('a\u{1F642}b', false, 'content');
+  await act(async () => { Transforms.select(mounted.editor, { anchor: start, focus: start }); });
+  for (const key of keys) await arrow(mounted.element, key); // eslint-disable-line no-await-in-loop
+  const after = JSON.stringify(mounted.editor.selection?.anchor);
+  await pressCharacter(mounted, 'z');
+  log(`${name}: caret ${after}; z gives ${JSON.stringify(mounted.writes.at(-1))}`);
+});

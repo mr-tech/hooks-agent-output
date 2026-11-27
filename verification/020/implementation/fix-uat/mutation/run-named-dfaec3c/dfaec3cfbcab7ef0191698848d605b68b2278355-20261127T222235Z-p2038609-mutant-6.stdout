@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/e4ba4099-8a11-416b-90cd-96baba53c3a4/scratchpad/mut-work/named/20261127T222235Z-p2038609/mutant-6
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 4 failed) 31098ms
+     × hands the message the loaded text of a plain line after a character is typed and deleted 19ms
+     × hands the message the loaded text of a quote line after a character is typed and deleted 11ms
+     × hands the message the loaded text of a line holding an emoji after a character is typed and deleted 14ms
+     × hands the message the loaded text of a code line after a character is typed and deleted 14ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 23 passed (27)
+   Start at  22:26:01
+   Duration  38.47s (transform 1.36s, setup 369ms, import 8.56s, tests 32.98s, environment 5.16s)
+

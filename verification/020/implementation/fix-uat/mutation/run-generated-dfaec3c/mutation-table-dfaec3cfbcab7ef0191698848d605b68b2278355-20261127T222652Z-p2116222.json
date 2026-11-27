@@ -1,0 +1,132 @@
+{
+ "sha": "dfaec3cfbcab7ef0191698848d605b68b2278355",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/generated-dfaec3c-narrowed.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/generated-dfaec3c-narrowed.json",
+   "blob": "aff0727c4331a398be88654de8596ee116b459e6"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[\"src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx\", \"src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx\"]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/run-generated-dfaec3c/dfaec3cfbcab7ef0191698848d605b68b2278355-20261127T222652Z-p2116222-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/run-generated-dfaec3c/dfaec3cfbcab7ef0191698848d605b68b2278355-20261127T222652Z-p2116222-control-1.stderr",
+   "seconds": 29.85,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 27,
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "index.tsx:68:if-false",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 68,
+    "text": "if (text === reported.current) return;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 27,
+   "control_tests_run": 27,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 28.26,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/run-generated-dfaec3c/dfaec3cfbcab7ef0191698848d605b68b2278355-20261127T222652Z-p2116222-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/run-generated-dfaec3c/dfaec3cfbcab7ef0191698848d605b68b2278355-20261127T222652Z-p2116222-mutant-1.stderr"
+  },
+  {
+   "id": "index.tsx:68:===",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 68,
+    "text": "if (text === reported.current) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 27,
+   "control_tests_run": 27,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a write of a after a is typed into an empty full-markdown editor",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a write of a after a is typed into an empty single-line editor",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message one write per typed character, each the text so far",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a line break typed as a new line",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitle, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a full-markdown editor adds a line at the caret"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 29.33,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/run-generated-dfaec3c/dfaec3cfbcab7ef0191698848d605b68b2278355-20261127T222652Z-p2116222-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/mutation/run-generated-dfaec3c/dfaec3cfbcab7ef0191698848d605b68b2278355-20261127T222652Z-p2116222-mutant-2.stderr"
+  }
+ ],
+ "score": "1 of 2 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; generated-dfaec3c-narrowed.json (blob aff0727c4331a398be88654de8596ee116b459e6))"
+}

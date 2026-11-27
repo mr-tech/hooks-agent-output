@@ -1,0 +1,72 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a plain line after a character is typed and deleted
+AssertionError: expected 'abx' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "abx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:69:35
+     67|     await pressKey(mounted, 'Backspace');
+     68|     await act(async () => { await Promise.resolve(); });
+     69|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a quote line after a character is typed and deleted
+AssertionError: expected '> abx' to be '> ab' // Object.is equality
+
+Expected: "> ab"
+Received: "> abx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:69:35
+     67|     await pressKey(mounted, 'Backspace');
+     68|     await act(async () => { await Promise.resolve(); });
+     69|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a line holding an emoji after a character is typed and deleted
+AssertionError: expected 'a🙂x' to be 'a🙂' // Object.is equality
+
+Expected: "a🙂"
+Received: "a🙂x"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:69:35
+     67|     await pressKey(mounted, 'Backspace');
+     68|     await act(async () => { await Promise.resolve(); });
+     69|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a code line after a character is typed and deleted
+AssertionError: expected '```\nab\n```x' to be '```\nab\n```' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+  ab
+- ```
++ ```x
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:69:35
+     67|     await pressKey(mounted, 'Backspace');
+     68|     await act(async () => { await Promise.resolve(); });
+     69|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+

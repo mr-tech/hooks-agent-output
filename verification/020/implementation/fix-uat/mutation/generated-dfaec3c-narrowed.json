@@ -1,0 +1,28 @@
+[
+ {
+  "id": "index.tsx:68:if-false",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": " if (t",
+  "new": " if (false && t",
+  "op": "if-false",
+  "line": 68,
+  "text": "if (text === reported.current) return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "index.tsx:68:===",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "===",
+  "new": "!==",
+  "op": "===",
+  "line": 68,
+  "text": "if (text === reported.current) return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ }
+]

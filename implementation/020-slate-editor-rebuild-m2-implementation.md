@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Handoff-At: "e75fb7c — repos=website; M2's Round 1 fix (test files only, 5bdb967..e75fb7c) handed to code review (chain/020-slate-editor-rebuild, from 48eb60a)"
+Handoff-At: "5b06c2e — repos=website; the UAT fix round's UAT-2 limb (e97cc3b..5b06c2e) handed to code review; UAT-1's limbs follow in the next unit (chain/020-slate-editor-rebuild, from 48eb60a)"
 ---
 
 # Implementation: 020 M2 — The Slate layer on Discord's model
@@ -31,6 +31,7 @@ read whole by this stage.
 | 2026-11-27T00:50 | implementer-hooks-020 | The sweep at `3184bbb` read: named 28 of 31 killed narrowed; generated 186 of 259; 76 survivors against the whole suite, 24 killed, 52 survived, each dispositioned (§ Mutation). Tests for the real gaps and AC-2.8 and AC-2.6's history row added at website `e7034bc`; suite 5,335 of 5,335, exit 0; convention check 0 FAIL; AC-2.17 held. Re-run of 18 mutants and AC-2.21's build handed to a helper. |
 | 2026-11-27T02:04 | implementer-hooks-020 | Re-run at `e7034bc`: 9 of 18 killed; the NM-21 family is an equivalence carried by its run, and `302:<:2` is removed structurally. AC-2.21's build exits 0 with env validation skipped (1 without, on env alone); typecheck 0. AC-2.7 controls added. Website `5bdb967`: suite 5,357 of 5,357, exit 0; typecheck, eslint and convention check clean. `Handoff-At` set; handed to code review. |
 | 2026-11-27T03:07 | implementer-hooks-020 | Resumed after a `/clear`, from the Resumption State at `386b1c33`; re-verified the tree (chain branch, HEAD `5bdb967`, clean but `.playwright-mcp/`), the review, and that the plan stays at revision 8. Round 1's fix for code review REJECTED (CR-1 to CR-6), test files only: website `6d30cf3` and `e75fb7c`. Mutants at the tip: 14 of 14 killed. Suite at `e75fb7c`: 5,368 of 5,368, exit 0. `6d30cf3` alone exited 1, two files not loading, and `e75fb7c` fixes it (self-diagnosis in Outstanding Items). Class Sweep, TDD rows and a reconcile note on NM-21 written. `Handoff-At` moved to `e75fb7c`. Disclosed: the Resumption State was replaced by an ad-hoc python write, against the rule that a record document is written with the file-editing tools or `record-edit.js`. Its text was read back whole after the write (§ Resumption State) and is as intended. Every other write this round used the Edit tool. |
+| 2026-11-27T23:09 | implementer-hooks-020 | The UAT fix round (a fresh session on Opus), first limb. UAT-2 (React #185) was reproduced on a development build of `e97cc3b` and the loop named: effect-scheduled updates per keystroke, with keys one per task. Fixed in `SlateEditor/index.tsx` at website `1879fb1`, with tests at `dfaec3c` and `5b06c2e`. Red 4 of 4 at the base and green 4 of 4 at the fix; browser 0 warnings in 6 of 6 dev runs at the fix, against 8 of 8 at the base; suite 5,560 of 5,560, exit 0. The desktop path's `usePassedProp` hop is a stated limit (steering 22:07Z). UAT-1 was held, then re-aimed by D-12 and D-13 (revision 13); its limbs open the next unit. Two gate refusals are disclosed in § The UAT fix round. `Handoff-At` set to `5b06c2e`. |
 
 ## Implementation Summary
 
@@ -53,7 +54,8 @@ upkeep runs in normalisation, and a load and a typed text are built by one path,
 
 ## Milestones Completed
 
-M2, at website `5bdb967`, with Round 1's fix at `e75fb7c` (test files only). Code review's sub-entry is pending.
+M2, at website `5bdb967`, with Round 1's fix at `e75fb7c` (test files only). The UAT fix round's UAT-2 limb is at `5b06c2e`, with
+code review pending; its UAT-1 limbs (D-12, D-13) are the next unit.
 
 ## Entry Conditions
 
@@ -335,9 +337,150 @@ Round 1's fix (code review `code-review/020-slate-editor-rebuild-code-review.md`
 | CR-5: an exclusion from an oracle comparison whose membership is computed by the production code it would catch | The reviewer's three filters. After the fix: `git show <sha>:…/decorator.preview-equals.test.tsx \| awk '/^function (codeBlockSpans\|engineCodeLines\|emojiDivergesPerLine)/,/^}/' \| grep -c -E 'getInitialValue\|withPasses\|editorHolding\|decorator\|flattenNodeText'` | 3 filters; of them, `emojiDivergesPerLine` read production. Editor reads in the exclusion: 2 at `5bdb967` (control), 0 at `6d30cf3`. `implementation/fix1/class-sweep-cr5.txt` | `emojiDivergesPerLine`: **fixed.** Code state comes from the engine's whole-text parse (`engineCodeLines`, the form `withPasses.code-state-reading.test.ts` uses) and lines from the raw text. The count left out is a per-surface literal from the run `fix1/changed-1` (12, 12, 39, 66 and 12), its sources in the failure message. `withPasses.code-state-reading.test.ts` and `roundTripInputs.ts` `mountedInputs`: not applicable, filtering by a text or mode property, as the review reads them. |
 | CR-6: a test helper duplicated past the Helper policy's third copy | The reviewer's, `git grep -c -F "key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }" <sha> -- src`. Variant for reformatted copies: `git grep -n -E 'defaultPrevented *: *false' <sha> -- src`. Clipboard dispatch in the copy test: `git grep -c -F "Object.defineProperty(event, 'clipboardData'"` | Stub: 7 files at `5bdb967`, 1 at `6d30cf3` (`keystrokes.ts` `backspace`). At `e75fb7c`, 1 (`helpers/backspace.ts`, by both predicates, read 03:03Z). The variant: the same 7, then 1. Clipboard dispatch: 2 sites (three cases) at `5bdb967`, 1 (`clipboardEvent`) at `6d30cf3`. `implementation/fix1/class-sweep-cr6.txt` | Fixed. One `backspace` in `__tests__/helpers/backspace.ts` (moved there from `keystrokes.ts` in `e75fb7c`, which re-exports it; Outstanding Items) serves the six headless sites. The mounted one is `pressKey`. The copy test's three dispatches, plus the new range copy, use one local `clipboardEvent`. Residual: 1, the helper itself. |
 
-## Test Execution Results
+## The UAT fix round: UAT-2 (React #185), with UAT-1 held
+
+Brief `steering/020-brief-implementer-uat1.md`; plan revision 12 (`fe796902`, critic R-33, QA re-key R-34, `94ad70b1`), then
+revision 13 (`223080f5`; D-12, D-13) for UAT-1's limbs. Captures under `verification/020/implementation/fix-uat/`.
+
+### Entry conditions (this round)
+
+| Condition | Where satisfied | Pinned by |
+|---|---|---|
+| Stage start | Rulings blocks 2026-11-27T16:32Z (UAT-1, his selection) and 17:21Z (UAT-2 joins, his selection); this session's brief; plan R-35 (`f0ff33ec`) sets In Progress | not owed (a record fact) |
+| Revision 12 passed every pre-code gate | Critic cycle 6 APPROVED (R-33, `0adaea16`); QA Phase 1 re-key on revision 12 (`94ad70b1`, R-34), no `OPEN QUESTION` open | not owed |
+| Tree | `git -C website branch --show-current` read `chain/020-slate-editor-rebuild` at `e97cc3b`, only the carried `.playwright-mcp/` untracked (21:27Z) | not owed |
+| UAT-1's click and arrow limbs | Held by steering at 21:4xZ (Discord's box selects the emoji on click), then his 21:59Z selections (D-12, D-13), revision 13, critic APPROVED (`7f64be47`), QA re-key (`d9a52874`); steering's go at 22:07Z. Not coded this round: they open the next unit | `held-uat1-click-limb.patch` (uncommitted, superseded by D-13) |
+| M2's cap | Rulings block 14:09Z; the out-of-fence residue below is a stated limit under it (steering, block 22:07Z) | not owed |
+
+User-visible flows: UAT-2's fix changes no flow. The editor reports the same texts in the same order; only the update path to the
+message changes. UAT-1's flows are D-12 and D-13, decided by him and held for the next unit.
+
+### UAT-2: the loop, named on a development build
+
+- **Reproduction.** I took an isolated export of `e97cc3b` with its own install and served it with `next dev` on 127.0.0.1:3120
+  (user unit `impl020-dev-base`, `MemoryMax=3G`, `DATABASE_URL` set to a dead port, `.env.local` symlinked and never read, nothing
+  saved). On it I ran 019's caret walk in headless Chromium (`scripts/walk-dev*.js`, UAT's `gt-caret-walk.js` logic with page-error,
+  console and stack capture). In 8 of 8 runs at the base, React raised "Maximum update depth exceeded. This can happen when a
+  component calls setState inside useEffect…" during the build phase, typing and Enter (`base/walk-*.json`, 2 to 7 per run). The
+  walk's Control+Home rows also failed in every base run. No page error occurred: development counts passive nested updates and
+  warns, where production throws #185.
+- **The setter is not the loop.** The deep stacks (`base/walk-deep-1.json`) show three setters tripping the same warning: the
+  editor's own update (`Slate onContextChange` under the passes' `editor.onChange`, UAT's production frames), Floating UI's
+  `useFloating` `update`, and react-aria's hover. Each is whichever update arrives while React's counter is high.
+- **Not a runaway effect.** Instrumented (`fx/walk-1.json`), the editor's `useEffect(() => onChange(string), [string])` fired
+  1,126 times for 1,125 value changes, with no A-B-A alternation.
+- **Named.** React increments its nested-update counters on each passive flush or commit that leaves an update scheduled, and
+  resets them only on a clean one (read in `react-dom-client.development.js` 19.2.4, `getRootForUpdatedFiber` and the two bookkeeping
+  sites). The editor reported its text from a passive effect, so each keystroke reached the message through effect-scheduled
+  updates. With keys arriving one per task, the next key comes before a clean flush, and the counter climbs past 50. A further
+  effect hop sits on the desktop path: `DiscordContentEditor/Desktop.tsx` stores the value through the shared `usePassedProp`
+  effect.
+- **Elimination, browser** (dev build, the walk as above):
+
+  | Editor | `usePassedProp` effect | Runs | Update-depth | Walk rows |
+  |---|---|---|---|---|
+  | `e97cc3b` | kept | 8 | in 8 of 8 | fail (Control+Home) |
+  | the fix (E1, then the tree's file) | kept | 6 (`e1/`, `fix-only/`) | 0 in 6 | all pass |
+  | `e97cc3b` | removed in the export (diagnostic) | 2 (`passed-prop-only/`) | 0 in 2 | fail |
+
+- **Elimination, jsdom** (200 key events, one task per key, act environment off; probe `red/SlateEditor.probe-update-depth.test.tsx.txt`,
+  diagnostic `red/SlateEditor.diag-no-passed-prop-effect.test.tsx.txt`), mounted in the real desktop content editor:
+
+  | Editor | `usePassedProp` effect | Update-depth messages |
+  |---|---|---|
+  | `e97cc3b` | kept | 3 |
+  | `e97cc3b` | removed (a test double) | 3 |
+  | the fix | kept | 3 |
+  | the fix | removed (a test double) | 0 |
+
+  jsdom is stricter than the browser here: either hop alone sustains the climb. The red is therefore mounted with the editor under a
+  message that stores each report directly, the mobile content editor's wiring (`Mobile.tsx` passes `onChange` straight through),
+  which carries the editor's hop alone.
+- **The fix** (website `1879fb1`, `SlateEditor/index.tsx`): the text is reported from the editor's own value-change handler
+  (`changeValue`), with `react-use`'s `useLatest` for the latest `onChange`, the codebase's existing pattern (rung "anywhere":
+  `WebhookMenu`, `ActionRowEditor`, `ComponentEditor`). Kept: the one report at mount and one report per change of the text (the
+  effect's `[string]` rule). This is not a deferral: no timer, microtask or transition is added, so the report runs in the same
+  change handling as the editor's own state update.
+
+### TDD (this round)
+
+| Function/Class | Test File | Test Written First? | Failure Verified? | Failure Reason | Pass After Impl? |
+|----------------|-----------|---------------------|-------------------|----------------|------------------|
+| `SlateEditor` `changeValue` (the text reported from the value-change handler; the mount report and one report per text change kept) | `__tests__/SlateEditor.typed-keys-settle.test.tsx` (200 letters; 100 Enter-and-letter pairs; one key per task; limb (a) no update-depth message, limb (b) zero `onChange` calls and zero commits over 20 further task turns; the message's last text) | Yes | Yes, at `e97cc3b` in the isolated export, 4 of 4 runs (`red/uat2-keys-settle-base-1..3.json`, `red/uat2-typed-keys-settle-base-final.json`, exit 1 each) | AssertionError: `expected { updateDepth: 3, …(2) } to deeply equal { updateDepth: +0, …(2) }` (2 or 3 per case) | Yes, 4 of 4 (`green/uat2-keys-settle-fix-1..3.json`, `green/uat2-typed-keys-settle-fix-final.json`, exit 0) |
+| UAT-1's click and arrow limbs | the mounted red (`held-uat1-click-limb.patch`: a DOM caret slate-react maps from the void's zero-width text to `[0,1,0]@0`, then a key; red at `e97cc3b` on `content` and `embedDescription`, write `a🙂b`, control green, `red/uat1-caret-on-picture-e97cc3b-3.json`) | Yes | Yes, for the revision 12 row | AssertionError: write `a🙂b` where `a🙂zb` was expected | not owed this round: held, then re-aimed by D-13 (the click selects the emoji) and D-12 (arrows cross in one press; base probe `red/probe-arrows-e97cc3b.txt`). The next unit re-writes it against QA's revision 13 obligations |
+
+The covering test for the mount report and one report per change is `SlateEditor.typed-text-reaches-the-message.test.tsx`, "hands
+the message one write per typed character, each the text so far" (`['', 'a', 'ab']`), green at the fix.
+
+### Class Sweep (this round)
+
+| Finding | Enumeration command | Hit count and the output's path under `verification/020/` | Disposition of every hit |
+|---------|---------------------|----------------------------------|--------------------------|
+| UAT-2: a state change the editor hands its parent through a passive effect, so each keystroke reaches the message through effect-scheduled updates (derived; UAT gives none). Text predicate | `git grep -n -E 'use(Layout)?Effect\(' <sha> -- 'src/components/SlateEditor/**' ':(exclude)src/components/SlateEditor/**/__tests__/**'` at `e97cc3b` and `dfaec3c` | 3 at each tree, `implementation/fix-uat/class-sweep-uat2.txt` | `onChange(string)` on `[string]`: **fixed** (moved to `changeValue`); the residual hit at `dfaec3c` is the mount report on `[]`, which runs once and never per keystroke. `handleFocus` on `[mounted]`: not applicable, it runs once when the mount flag turns true and sets a timer, not state. The picker's `setOnInsert` on `[setOnInsert]`: not applicable, a context setter whose identity is stable, so it runs once. Residual: 0 per-keystroke effects |
+| The same class, reference instrument: the consumers of `SlateEditor`'s `onChange` | `git grep -n 'dynamics/SlateEditor\|usePassedProp(' -- src ':(exclude)**/__tests__/**'` (references; Serena not used) | the two mounts (`DiscordContentEditor/Desktop.tsx`, `Mobile.tsx`); `usePassedProp` at 4 call sites in 4 files | `Mobile.tsx`: passes `onChange` straight through, no hop. `Desktop.tsx`: a second hop through the shared `usePassedProp` effect, outside the scope fence. **Stated limit** (steering, rulings block 22:07Z, under M2's cap): in jsdom that hop alone still drives 3 update-depth messages per 200 keys at the fix; in the browser at the fix, 0 in 6 of 6 runs. The shared hook is not touched; the planner's batch carries it and QA's ten-run read (B-15) is the check |
+
+### Gate refusals this round (disclosed)
+
+- **secret-file-gate-hook** refused a `cat -n …; grep -rn … src/components/SlateEditor/utils/*.tsx` run from `website/`, naming
+  `preview-image-generator/.github/workflows/prod.yml`, a file the call never aimed at. I re-issued it as a `cat -n` of the one
+  literal absolute path. That is the form that shows the gate its true target (his ruling on workflow-file refusals, block
+  2026-11-27T11:48Z).
+- **record-write-gate-hook** refused a python in-place write of the plan's Status lines. It was re-issued with the Edit tool (the
+  gate's stated standard) and committed through `plan-row-commit.js` (`f0ff33ec`).
+
+### Mutation self-check over `e97cc3b..5b06c2e`
+
+The runs used a `general-purpose` helper with `fix1/run-mutants.sh` (`mutation-run.py`, exports with `node_modules` bound
+read-only, `unshare -rn`, 2 workers, capped). Kill tables are under `fix-uat/mutation/`, and every control passed. Counts below are
+read from each table's `mutants[].outcome`.
+- **Named** (`mutants-1879fb1.json`, 6 hand-made, one guard each), narrowed to `SlateEditor.typed-keys-settle` and
+  `SlateEditor.typed-text-reaches-the-message`, at `dfaec3c` (`run-named-dfaec3c/`): "4 of 6 killed".
+  - "the text reported from a passive effect, as at `e97cc3b`": KILLED (both settle cases, and two write cases).
+  - "the report deferred to a timer": KILLED (11 cases).
+  - "the loaded text not reported at mount": KILLED (4).
+  - "the reported text not remembered": KILLED (4).
+  - "the report deferred to a microtask": SURVIVED.
+  - "a change that leaves the text as reported is reported again": SURVIVED.
+- **Generated** (`mutant-gen.js --range e97cc3b..dfaec3c`, 2 operator mutants, both in `index.tsx`, test files excluded by the
+  tool), narrowed (`run-generated-dfaec3c/`): "1 of 2 killed". `68:===` was KILLED and `68:if-false` SURVIVED.
+- **Survivors against the whole offline suite at `dfaec3c`** (`run-survivors-dfaec3c/`, control 5,559): "0 of 3 killed". A case
+  was added for the dedupe guard (website `5b06c2e`): "hands the message no further write when a paste over the whole text leaves
+  the text as it was". Re-run at `5b06c2e`, narrowed (`run-survivors-narrowed-5b06c2e/`, control 28) and against the whole suite
+  (`run-survivors-full-5b06c2e/`, control 5,560): "2 of 3 killed" each. Both dedupe mutants are killed by that case alone.
+
+| Survivor (at `5b06c2e`) | What the mutant does | Disposition |
+|---|---|---|
+| "the report deferred to a microtask" | the text is handed to the message one microtask after the editor's change handling | Equivalence for AC-2.4's update-depth member, carried by the run. The red, the input this member is about (200 keys and 100 Enter-and-letter pairs, one per task), passes under the mutant (`run-named-dfaec3c/`, the settle cases green). It adds no effect hop, so React's nested-update counters see the same clean flushes as at the fix. It is not QA's hiding form ("deferring the update out of React's nested-update count … while the loop keeps scheduling"): that form is the effect restored and then deferred. Its effect half is the killed named mutant "the text reported from a passive effect". Residue: the two forms differ in timing alone, which no criterion names. QA's own deferral mutants run in its Phase 2 sweep |
+
+QA's `Named mutants` lines whose guard this round builds: the revision 12 re-key names a "mutation of the fix that restores the
+loop under a deferral" for QA's sweep. Its parts are this round's "passive effect" mutant (KILLED) and the timer and microtask
+deferrals above. QA's own construction is not run here.
+
+### Test execution (this round)
 
 | Command | Result | Exit | Capture |
+|---|---|---|---|
+| offline suite at `1879fb1` (`run-vitest.sh`, 4 workers, capped, offline) | 249 files, 5,559 of 5,559, 0 pending, 0 failed suites | 0 | `fix-uat/green/suite-1879fb1.json`, `.exit` |
+| offline suite at `5b06c2e`, as the mutation runner's control (2 workers) | 5,560 of 5,560 (one case added since `1879fb1`) | 0 | `fix-uat/mutation/run-survivors-full-5b06c2e/*control*` |
+| `pnpm run typecheck` (both programs) at `1879fb1` and at `5b06c2e` | no error | 0, 0 | `green/typecheck-1879fb1.log`, `green/typecheck-5b06c2e.log` |
+| `eslint --max-warnings=0` (no `--fix`) over `index.tsx` and the two test files | after a `react-hooks/refs` error (the ref-reading callback passed into a function run during render; restructured) and two `max-len` warnings, wrapped: 0 | 0 | `green/eslint-uat2-fix-2.log`, `green/eslint-test-2.log`, `green/eslint-same-text-2.log` |
+| `convention-check.js website --since=48eb60a` at `5b06c2e` | 48 files examined, 0 FAIL, 1 CANDIDATE, 27 SKIP | 0 | `green/convention-5b06c2e.txt` |
+| AC-2.17: `git diff --quiet 48eb60a 5b06c2e -- . ':(exclude)src/components/SlateEditor' ':(exclude)src/@types/slate.d.ts'` | no path outside the scope changed. The round's diff, `e97cc3b..5b06c2e`, is `index.tsx` +13 −3 and two test files | 0 | this row |
+| the red's cases, 4 runs at the base export and 4 at the fix | as the TDD row | 1 / 0 | `red/`, `green/` |
+| 019's caret walk on the dev build, base and fix | as the elimination table | — | `base/`, `e1/`, `fix-only/`, `passed-prop-only/` |
+
+**The CANDIDATE, dispositioned:** `SlateEditor.typed-keys-settle.test.tsx:52`, `setTimeout(resolve, 0)`. It is the task boundary the
+drive exists to express: a browser delivers one key per task, and the defect needs that interleaving. No duration is waited on or
+asserted. The idle window that was a 100 ms wait is now 20 task turns (`dfaec3c`). The SKIPs are the classes recorded above
+(images, deleted files, JSON data), unchecked.
+
+**Infrastructure this round set up and removed:** the export `scratchpad/ex-base` of `e97cc3b` with its own install. The user
+unit `impl020-dev-base` (`next dev -H 127.0.0.1 -p 3120`) was stopped at 22:2xZ: `is-active` reads inactive, and no listener is on
+3120. The export is removed at the checkpoint. Restart for the next unit: a fresh `git archive` export, `pnpm install
+--frozen-lockfile --prefer-offline`, then `systemd-run --user --unit=impl020-dev-base -p MemoryMax=3G …
+--setenv=DATABASE_URL=postgres://none:none@127.0.0.1:1/none … next dev -H 127.0.0.1 -p 3120`.
+
+
 |---|---|---|---|
 | offline suite, `vitest run --project node --project dom` (driver `run-vitest.sh`: `unshare -rn`, 4 workers, capped) at the tree committed as `e7034bc` | 247 files, 5,335 of 5,335 passed, 0 pending, 0 todo | 0 | `green/suite-4.json`, `.exit` |
 | the same suite as the mutation runner's control at `3184bbb` (2 workers, bwrap) | 245 files, 5,290 of 5,290 | passed | `mutation/run-survivors-full-3184bbb/*control-1.stdout` |
@@ -432,6 +575,33 @@ a planted `QAF-8` title, a `020` token and a basename carrying `m2`, and stay qu
   `editor.children` after the plugin wraps it), so the first edit after a load parses every line once. The cost is inside AC-2.10's
   bound on the smoke cells; the bench's first keystroke of each round includes it.
 
+- **The UAT fix round: the desktop path's second effect hop is a stated limit** (steering, rulings block 22:07Z, under M2's cap).
+  `DiscordContentEditor/Desktop.tsx` stores the value through the shared `usePassedProp` effect (`src/utils/hooks`, 4 call sites
+  in 4 files), outside the scope fence. In jsdom at the fix, that hop alone still drives 3 update-depth messages per 200 keys
+  delivered one per task. With the hook's effect also removed (a test double, never production), the count is 0. In the browser at
+  the fix it did not reproduce: 0 in 6 of 6 dev runs. The hook is not touched. QA's ten-run read (B-15) is the check, and a #185
+  there goes back to steering.
+- **The UAT fix round: the browser evidence is a development build, not the production build.** The elimination reads React's
+  development warning, the passive-update counter. Production throws #185 on the commit counter. Both count consecutive
+  effect-scheduled updates, but the production build was not walked at the fix by this stage. AC-2.4's ten-run read on UAT's local
+  build is QA's and UAT's.
+- **The UAT fix round: the red's environment.** jsdom has no `beforeinput` support. The keys enter through keydown and keypress
+  (React's `onBeforeInput` fallback, discrete priority), with `setTimeout(0)` between keys to give one key per task. The red mounts
+  the editor under a message that stores each report, the mobile content editor's wiring, not the desktop mount (whose second hop is
+  the stated limit above). Falsity signature: a loop that needs the desktop's `usePassedProp` hop, or a browser-only scheduler
+  ordering, passes this red.
+- **The UAT fix round: the walk's Control+Home rows.** On the development build they failed in every base run, with the caret left
+  on the last line. They passed in every run at the fix. They are a symptom of the same update chain, read on a development build
+  only.
+- **The UAT fix round: UAT-1 is not delivered in this hand-off.** Its click and arrow limbs (D-12, D-13, revision 13) have
+  steering's go (block 22:07Z) and open the next unit. `held-uat1-click-limb.patch` is the superseded revision 12 form (caret after
+  the element) and is not to be applied as is. QA's revision 13 re-key (`d9a52874`) sets the red's obligations: mousedown and click
+  on the rendered picture, never `Transforms.select`; arrow presses read one by one; the controls it lists.
+- **Self-diagnosis, the first red's control.** I first wrote it placing the caret where the mount already held it, so it could not
+  discriminate. The method fault: I tested that the control passed, not that it could fail. It was caught by reading the selection
+  before placement, and rewritten to start the caret elsewhere.
+
 ## Next Steps
 
-Code review (`code-reviewer-hooks-020`), then QA Phase 2, then UAT.
+Code review (`code-reviewer-hooks-020`) of the UAT-2 limb, `e97cc3b..5b06c2e`. Then the UAT-1 limbs (the next unit), QA Phase
+2's refresh, and UAT's B-14 and B-15.

@@ -1,0 +1,21 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/e4ba4099-8a11-416b-90cd-96baba53c3a4/scratchpad/mut-work/named/20261127T222235Z-p2038609/mutant-2
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 11 failed) 27900ms
+     × hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns 14ms
+     × hands the message the loaded text of a plain line after a character is typed and deleted 15ms
+     × hands the message the loaded text of a quote line after a character is typed and deleted 9ms
+     × hands the message the loaded text of a line holding an emoji after a character is typed and deleted 13ms
+     × hands the message the loaded text of a code line after a character is typed and deleted 13ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 11ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 10ms
+     × Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 10ms
+     × Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Enter in a full-markdown editor adds a line at the caret 8ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  11 failed | 16 passed (27)
+   Start at  22:23:40
+   Duration  30.49s (transform 806ms, setup 46ms, import 2.92s, tests 29.44s, environment 1.81s)
+

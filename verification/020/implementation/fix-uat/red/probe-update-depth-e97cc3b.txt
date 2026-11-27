@@ -1,0 +1,7 @@
+act per keystroke: errors 0, update-depth 0; text length 200; first: 
+no act between keystrokes: errors 400, update-depth 0; text length 200; first: An update to %s inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /

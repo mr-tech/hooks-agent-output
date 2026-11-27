@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/e4ba4099-8a11-416b-90cd-96baba53c3a4/scratchpad/mut-work/full/20261127T224937Z-p2531660/mutant-2
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (26 tests | 1 failed) 28078ms
+     × hands the message no further write when a paste over the whole text leaves the text as it was 21ms
+
+ Test Files  1 failed | 248 passed (249)
+      Tests  1 failed | 5559 passed (5560)
+   Start at  22:59:03
+   Duration  247.29s (transform 6.53s, setup 672ms, import 115.73s, tests 255.63s, environment 78.44s)
+

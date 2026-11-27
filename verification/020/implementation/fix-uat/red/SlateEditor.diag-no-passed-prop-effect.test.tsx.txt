@@ -1,0 +1,91 @@
+import { act, Profiler, useState } from 'react';
+import { Editor, Transforms } from 'slate';
+import { ELEMENT_TO_NODE } from 'slate-dom';
+import {
+  afterEach, describe, expect, it, vi,
+} from 'vitest';
+
+import DiscordContentEditor from '~/components/DiscordContentEditor';
+import { mountDom, unmountDom } from '~/components/__tests__/helpers/dom';
+
+vi.mock('~/env.mjs', () => ({ env: { NEXT_PUBLIC_DISCORD_CLIENT_ID: 'test' } }));
+vi.mock('~/providers/MarkdownProvider', async () => (await import('./helpers/markdownProviderMock')).default(true));
+vi.mock('~/components/dynamics/SlateEditor', async () => ({ default: (await import('..')).default }));
+vi.mock('~/components/dynamics/Markdown', () => ({ default: ({ value }: { value: string }) => <span>{value}</span> }));
+vi.mock('~/components/DiscordContentEditor/useCustomEmojis', () => ({ default: () => [] }));
+vi.mock('~/providers/IsMobileProvider', () => ({ useIsMobile: () => false }));
+vi.mock('~/utils/hooks', async (orig) => { const real = await orig<Record<string, unknown>>(); const { useState } = await import('react'); return { ...real, usePassedProp: (prop: unknown) => useState(prop) }; });
+vi.mock('~/components/EmojiPicker', async () => {
+  const { EmojiPickerContext } = await import('~/components/EmojiPicker/utils');
+  const closed = {
+    setOnInsert: () => {}, setShowPicker: () => {}, showPicker: false, insertEmoji: () => {},
+  };
+  return { default: ({ children }: { children: React.ReactNode }) => <EmojiPickerContext value={closed}>{children}</EmojiPickerContext> };
+});
+
+type ActGlobal = typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean };
+
+const counts = { changes: 0, commits: 0, last: '' };
+
+const Message = () => {
+  const [value, setValue] = useState('');
+  const onChange = (next: string) => {
+    counts.changes += 1;
+    counts.last = next;
+    setValue(next);
+  };
+  return (
+    <Profiler id='message' onRender={() => { counts.commits += 1; }}>
+      <DiscordContentEditor className='' showEdit forceOpen value={value} onChange={onChange} limit={6000} staticParser={() => []} surface='content' />
+    </Profiler>
+  );
+};
+
+const KEY_CODES = { a: 97, Enter: 13 } as const;
+
+function press(element: HTMLElement, key: keyof typeof KEY_CODES): void {
+  const code = KEY_CODES[key];
+  const init = {
+    key, charCode: code, keyCode: code, which: code, bubbles: true, cancelable: true,
+  };
+  element.dispatchEvent(new KeyboardEvent('keydown', init));
+  if (key !== 'Enter') element.dispatchEvent(new KeyboardEvent('keypress', init));
+  element.dispatchEvent(new KeyboardEvent('keyup', init));
+}
+
+const nextTask = () => new Promise((resolve) => { setTimeout(resolve, 0); });
+
+afterEach(() => {
+  unmountDom();
+  vi.restoreAllMocks();
+  (globalThis as ActGlobal).IS_REACT_ACT_ENVIRONMENT = true;
+});
+
+describe('keys typed into the content editor, each in its own task as a browser delivers them', () => {
+  it.each([
+    ['200 letters', Array<keyof typeof KEY_CODES>(200).fill('a'), 'a'.repeat(200)],
+    ['100 line breaks, each followed by a letter', Array.from({ length: 100 }, () => ['Enter', 'a'] as const).flat(), '\na'.repeat(100)],
+  ] as const)('%s reach the message with no update past React\'s nested-update limit, and leave no change or commit pending', async (_name, keys, expected) => {
+    const errors: string[] = [];
+    vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => { errors.push(args.map(String).join(' ')); });
+    const host = mountDom(<Message />);
+    await act(async () => { await Promise.resolve(); });
+    const element = host.querySelector('[data-slate-editor]') as HTMLElement;
+    Object.defineProperty(element, 'isContentEditable', { value: true });
+    const editor = ELEMENT_TO_NODE.get(element) as unknown as Editor;
+    await act(async () => { Transforms.select(editor, Editor.end(editor, [])); });
+    (globalThis as ActGlobal).IS_REACT_ACT_ENVIRONMENT = false;
+    for (const key of keys) {
+      press(element, key);
+      await nextTask(); // eslint-disable-line no-await-in-loop
+    }
+    await nextTask();
+    const settled = { ...counts };
+    await new Promise((resolve) => { setTimeout(resolve, 100); });
+    expect({
+      updateDepth: errors.filter((message) => message.includes('Maximum update depth')).length,
+      text: counts.last,
+      pending: { changes: counts.changes - settled.changes, commits: counts.commits - settled.commits },
+    }).toEqual({ updateDepth: 0, text: expected, pending: { changes: 0, commits: 0 } });
+  });
+});
