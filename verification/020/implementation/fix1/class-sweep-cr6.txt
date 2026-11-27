@@ -1,0 +1,27 @@
+== reviewer's predicate at 5bdb967: git grep -c -F "key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }" 5bdb967 -- src
+5bdb967:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:1
+5bdb967:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:1
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:1
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts:1
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:1
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:1
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:1
+== variant (any spacing or order): git grep -n -E 'defaultPrevented *: *false' 5bdb967 -- src
+5bdb967:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:25:  const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+5bdb967:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:51:const backspaceEvent = () => ({ key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } });
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:27:  const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts:78:      const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:197:      const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:32:  const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+5bdb967:src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:33:  const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+== reviewer's predicate at 6d30cf3: git grep -c -F "key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }" 6d30cf3 -- src
+6d30cf3:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:1
+== variant (any spacing or order): git grep -n -E 'defaultPrevented *: *false' 6d30cf3 -- src
+6d30cf3:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:75:  const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+== clipboard dispatch copies in drag-drop-and-copy (Object.defineProperty(event, 'clipboardData')):
+5bdb967: 5bdb967:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:2
+6d30cf3: 6d30cf3:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:1
+== variant at e75fb7c (read 03:03Z): git grep -n -E 'defaultPrevented *: *false' e75fb7c -- src
+e75fb7c:src/components/SlateEditor/__tests__/helpers/backspace.ts:7:  const event = { key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } };
+== reviewer's predicate at e75fb7c
+e75fb7c:src/components/SlateEditor/__tests__/helpers/backspace.ts:1

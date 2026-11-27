@@ -1,0 +1,17 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/86760c6f-8899-4f0d-af97-c6a72d0d465c/scratchpad/mwork-b/20261127T025054Z-p3248963/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 7 failed) 28141ms
+     × hands the message a line break typed as a new line 27ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 5603ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 5658ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4498ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 4545ms
+     × Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it 19ms
+     × Enter in a full-markdown editor adds a line at the caret 6ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 18 passed (25)
+   Start at  02:51:53
+   Duration  30.67s (transform 558ms, setup 35ms, import 1.45s, tests 28.14s, environment 837ms)
+

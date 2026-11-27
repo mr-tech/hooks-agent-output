@@ -1,0 +1,20 @@
+[
+  {
+    "id": "mounted Enter: every Enter refused (the partialMarkdown conjunct dropped)",
+    "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+    "old": "  } else if (partialMarkdown && event.key === 'Enter') {",
+    "new": "  } else if (event.key === 'Enter') {",
+    "tests": [
+      "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+    ]
+  },
+  {
+    "id": "preview comparison's exclusion: a second reader of code state (indented lines) in the builder",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "      code: isCodeLine(fence, text), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+    "new": "      code: isCodeLine(fence, text) || text.startsWith('    '), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx"
+    ]
+  }
+]

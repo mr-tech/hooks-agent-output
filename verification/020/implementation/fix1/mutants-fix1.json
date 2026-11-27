@@ -1,0 +1,120 @@
+[
+  {
+    "id": "CR probe: the editable's key-down handler not wired (Backspace column, carried marker, partial-mode Enter refusal)",
+    "file": "src/components/SlateEditor/index.tsx",
+    "old": "          onKeyDown={useMemo(() => onKeyDown(editor, partialMarkdown, propsOnKeyDown), [])}",
+    "new": "          onKeyDown={propsOnKeyDown}",
+    "tests": [
+      "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+    ]
+  },
+  {
+    "id": "CR probe: the editable's copy handler not wired (a range copy falls to slate-dom's own write)",
+    "file": "src/components/SlateEditor/index.tsx",
+    "old": "          onCopy={useMemo(() => onCopy(editor), [])}",
+    "new": "          onCopy={undefined}",
+    "tests": [
+      "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx"
+    ]
+  },
+  {
+    "id": "CR probe AC-2.19: the engine called with no check of its state",
+    "file": "src/utils/markdown/engine.ts",
+    "old": "  return state === 'resolved' ? parseWasm(text, SURFACE_MASKS[surface]) : undefined;",
+    "new": "  return parseWasm(text, SURFACE_MASKS[surface]);",
+    "tests": [
+      "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx"
+    ]
+  },
+  {
+    "id": "CR probe AC-2.24 (NM-21 as the plan names it): a pass that applies an operation after an undo or redo",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "    if (edited && !skip) runPasses(editor, options, known);",
+    "new": "    if (edited && !skip) runPasses(editor, options, known);\n    if (edited && skip) Transforms.setNodes(editor, { lang: 'x' }, { at: [0] });",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts",
+      "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts"
+    ]
+  },
+  {
+    "id": "CR probe AC-2.7 controls: only a line's first emoji span made an element",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line))?.emojis.slice(0, 1);",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "CR probe AC-2.7 controls: the emoji decision reads the line with its backslashes dropped",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line).replace(/\\\\/g, ''))?.emojis;",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "emoji controls, bold: the emoji decision reads the line with its asterisks dropped",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line).replace(/\\*/g, ''))?.emojis;",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "emoji controls, a bold run across lines: the emoji decision reads the line as inside a bold run opened before it",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, `**${lineText(line)}`)?.emojis;",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "emoji controls, inline code: the emoji decision reads the line with its backticks dropped",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line).replace(/`/g, ''))?.emojis;",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "emoji controls, a code block: a code line's emoji decided as on any line",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  if (code) return [];",
+    "new": "  if (false) return [];",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "emoji controls, the newer emoji: an emoji past the site's table made no element",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "  return emojiLayout(surface, lineText(line))?.emojis;",
+    "new": "  return emojiLayout(surface, lineText(line))?.emojis.filter((span) => (span.source.codePointAt(0) ?? 0) < 0x1FAE0);",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+    ]
+  },
+  {
+    "id": "mounted Backspace column: a blockQuote line with no stored marker unquoted too (the quotePrefix conjunct dropped)",
+    "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+    "old": "  if (atTextStart && line.type === 'blockQuote' && line.quotePrefix) {",
+    "new": "  if (atTextStart && line.type === 'blockQuote') {",
+    "tests": [
+      "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+    ]
+  },
+  {
+    "id": "mounted Backspace column: the key handler marks every Backspace handled, so Slate's own delete never runs",
+    "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+    "old": "    if (!collapsed && editor.selection) Transforms.delete(editor, { at: editor.selection });\n    event.preventDefault();\n  }\n}",
+    "new": "    if (!collapsed && editor.selection) Transforms.delete(editor, { at: editor.selection });\n    event.preventDefault();\n  }\n  event.preventDefault();\n}",
+    "tests": [
+      "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+    ]
+  }
+]

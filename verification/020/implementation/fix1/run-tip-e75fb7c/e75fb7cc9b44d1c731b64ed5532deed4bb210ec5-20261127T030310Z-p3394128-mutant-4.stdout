@@ -1,0 +1,97 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/86760c6f-8899-4f0d-af97-c6a72d0d465c/scratchpad/mwork-f/20261127T030310Z-p3394128/mutant-4
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts (29 tests | 24 failed) 462ms
+     × after a character typed at 5 lines of "a" 24ms
+     × after Backspace at 5 lines of "a" 7ms
+     × after Enter on a "> " line at 5 lines of "a" 6ms
+     × after fence keystroke on line 2 at 5 lines of "a" 4ms
+     × after a multi-line paste at 5 lines of "a" 8ms
+     × after select-all then Delete at 5 lines of "a" 6ms
+     × after a character typed at 5 lines of "a🙂" 3ms
+     × after Backspace at 5 lines of "a🙂" 3ms
+     × after Enter on a "> " line at 5 lines of "a🙂" 3ms
+     × after fence keystroke on line 2 at 5 lines of "a🙂" 3ms
+     × after a multi-line paste at 5 lines of "a🙂" 6ms
+     × after select-all then Delete at 5 lines of "a🙂" 4ms
+     × after a character typed at 200 lines of "a" 11ms
+     × after Backspace at 200 lines of "a" 5ms
+     × after Enter on a "> " line at 200 lines of "a" 5ms
+     × after fence keystroke on line 2 at 200 lines of "a" 62ms
+     × after a multi-line paste at 200 lines of "a" 19ms
+     × after select-all then Delete at 200 lines of "a" 28ms
+     × after a character typed at 200 lines of "a🙂" 6ms
+     × after Backspace at 200 lines of "a🙂" 6ms
+     × after Enter on a "> " line at 200 lines of "a🙂" 5ms
+     × after fence keystroke on line 2 at 200 lines of "a🙂" 79ms
+     × after a multi-line paste at 200 lines of "a🙂" 30ms
+     × after select-all then Delete at 200 lines of "a🙂" 54ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 62 failed) 11833ms
+     × of plain lines keeps the history: the passes apply nothing after an undo, and redo brings the typed character back 72ms
+     × of lines holding an emoji keeps the history: the passes apply nothing after an undo, and redo brings the typed character back 85ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 4ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 38ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 37ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 19ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 19ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 21ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 20ms
+       × for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 7ms
+       × for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 39ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 25ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 25ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 92ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 73ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 25ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 33ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 69ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 78ms
+       × for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+       × for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 10ms
+       × for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 10ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 88ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 59ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 53ms
+
+ Test Files  2 failed (2)
+      Tests  86 failed | 100 passed (186)
+   Start at  03:05:13
+   Duration  12.25s (transform 299ms, setup 0ms, import 479ms, tests 12.30s, environment 0ms)
+

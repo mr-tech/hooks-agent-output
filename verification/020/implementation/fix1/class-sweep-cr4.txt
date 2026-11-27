@@ -1,0 +1,18 @@
+predicate: git -C website grep -n -E '\.source\b' 6d30cf3 -- ':(glob)src/components/SlateEditor/**/__tests__/**'
+(an earlier form without :(glob) missed src/components/SlateEditor/__tests__/; superseded)
+6d30cf3:src/components/SlateEditor/__tests__/helpers/emojiInputs.ts:38:        ranges.push([offset, offset + child.source.length]);
+6d30cf3:src/components/SlateEditor/__tests__/helpers/emojiInputs.ts:39:        offset += child.source.length;
+6d30cf3:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:196:  line.children.filter((child) => (child as { type: string }).type === 'emoji').map((child) => (child as { source: string }).source),
+6d30cf3:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:37:  isEmojiElement(child) ? child.source.length : (child as { text: string }).text.length
+6d30cf3:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:95:  const sources = line.children.filter(isEmojiElement).map((child) => child.source);
+6d30cf3:src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:76:    const width = isEmojiElement(child) ? child.source.length : (child as Text).text.length;
+6d30cf3:src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:31:  children: line.children.map((child) => (isEmojiElement(child) ? `[${child.source}]` : (child as { text: string }).text)),
+6d30cf3:src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts:22:  .map((child) => (isEmojiElement(child) ? `[${child.source}]` : (child as { text: string }).text)));
+6d30cf3:src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts:82:    expect([flattenNodeText(loaded(form)), first.children.filter(isEmojiElement).map((child) => child.source)]).toEqual([form, [form]]);
+6d30cf3:src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:25:    if (isEmojiElement(child)) elements.push([from, from + child.source.length, child.source]);
+6d30cf3:src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:26:    from += isEmojiElement(child) ? child.source.length : (child as { text: string }).text.length;
+6d30cf3:src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:33:  .map((child) => (isEmojiElement(child) ? `[${child.source}]` : (child as { text: string }).text));
+6d30cf3:src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:37:        const width = isText ? (child as { text: string }).text.length : child.source.length;
+6d30cf3:src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:66:      ? child.source.length
+6d30cf3:src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:14:  .map((child) => (isEmojiElement(child) ? `[${child.source}]` : (child as Text).text));
+count: 15

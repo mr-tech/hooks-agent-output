@@ -1,0 +1,17 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/86760c6f-8899-4f0d-af97-c6a72d0d465c/scratchpad/mwork-narrowed/20261127T024619Z-p3176980/mutant-13
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 7 failed) 27734ms
+     × hands the message the loaded text of a plain line after a character is typed and deleted 12ms
+     × hands the message the loaded text of a quote line after a character is typed and deleted 7ms
+     × hands the message the loaded text of a line holding an emoji after a character is typed and deleted 8ms
+     × hands the message the loaded text of a code line after a character is typed and deleted 8ms
+     × Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds 7ms
+     × Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds 6ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 18 passed (25)
+   Start at  02:49:22
+   Duration  30.62s (transform 1.04s, setup 30ms, import 1.97s, tests 27.73s, environment 721ms)
+

@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Handoff-At: "5bdb967 — repos=website; M2 handed to code review (chain/020-slate-editor-rebuild, from 48eb60a)"
+Handoff-At: "e75fb7c — repos=website; M2's Round 1 fix (test files only, 5bdb967..e75fb7c) handed to code review (chain/020-slate-editor-rebuild, from 48eb60a)"
 ---
 
 # Implementation: 020 M2 — The Slate layer on Discord's model
@@ -30,6 +30,7 @@ read whole by this stage.
 | 2026-11-26T18:55 | implementer-hooks-020 | Checkpoint at website `3184bbb` (commits `8de3c54`, `3e92c58`, `3184bbb`): TDD rows to date, test-file dispositions, the driver's correction, two deviations for code review (AC-2.19's instrument; the line shape), owed tests named. Red evidence and the self-check sweep handed to a helper (mutants files under `verification/020/implementation/mutation/`). |
 | 2026-11-27T00:50 | implementer-hooks-020 | The sweep at `3184bbb` read: named 28 of 31 killed narrowed; generated 186 of 259; 76 survivors against the whole suite, 24 killed, 52 survived, each dispositioned (§ Mutation). Tests for the real gaps and AC-2.8 and AC-2.6's history row added at website `e7034bc`; suite 5,335 of 5,335, exit 0; convention check 0 FAIL; AC-2.17 held. Re-run of 18 mutants and AC-2.21's build handed to a helper. |
 | 2026-11-27T02:04 | implementer-hooks-020 | Re-run at `e7034bc`: 9 of 18 killed; the NM-21 family is an equivalence carried by its run, and `302:<:2` is removed structurally. AC-2.21's build exits 0 with env validation skipped (1 without, on env alone); typecheck 0. AC-2.7 controls added. Website `5bdb967`: suite 5,357 of 5,357, exit 0; typecheck, eslint and convention check clean. `Handoff-At` set; handed to code review. |
+| 2026-11-27T03:07 | implementer-hooks-020 | Resumed after a `/clear`, from the Resumption State at `386b1c33`; re-verified the tree (chain branch, HEAD `5bdb967`, clean but `.playwright-mcp/`), the review, and that the plan stays at revision 8. Round 1's fix for code review REJECTED (CR-1 to CR-6), test files only: website `6d30cf3` and `e75fb7c`. Mutants at the tip: 14 of 14 killed. Suite at `e75fb7c`: 5,368 of 5,368, exit 0. `6d30cf3` alone exited 1, two files not loading, and `e75fb7c` fixes it (self-diagnosis in Outstanding Items). Class Sweep, TDD rows and a reconcile note on NM-21 written. `Handoff-At` moved to `e75fb7c`. Disclosed: the Resumption State was replaced by an ad-hoc python write, against the rule that a record document is written with the file-editing tools or `record-edit.js`. Its text was read back whole after the write (§ Resumption State) and is as intended. Every other write this round used the Edit tool. |
 
 ## Implementation Summary
 
@@ -52,7 +53,7 @@ upkeep runs in normalisation, and a load and a typed text are built by one path,
 
 ## Milestones Completed
 
-M2, at website `e7034bc` (hand-off pending the re-run and the build below).
+M2, at website `5bdb967`, with Round 1's fix at `e75fb7c` (test files only). Code review's sub-entry is pending.
 
 ## Entry Conditions
 
@@ -86,6 +87,8 @@ decision the plan leaves open, so no flow question goes to the owner.
 Minimal change: the editor's own modules under `src/components/SlateEditor/**` and the line type in `src/@types/slate.d.ts`; no
 mount, no dependency.
 
+Round 1's fix touches no user-visible surface: it changes test files only.
+
 ## Design decisions inside the plan's constraints
 
 - **Line shape.** `type: 'div' | 'blockQuote'`, `code: boolean`, `lang`, `startCodeBlock`, `quotePrefix?`, `carried?`. The plan's
@@ -102,28 +105,18 @@ mount, no dependency.
 
 Kept current at each checkpoint; the latest only.
 
-- **Commits on `chain/020-slate-editor-rebuild`:** `8de3c54` (the layer and the moved tests), `3e92c58` (the mounted and headless
-  edit-class tests; a span placed by its source points), `3184bbb` (lint at zero; the benches; the unavailable-engine mount). The
-  offline suite at `3e92c58`'s parent state was 5,047 of 5,047, exit 0 (`green/suite-2.json`); at the lint-fixed tree 5,289 of
-  5,290 (`green/suite-3.json`), the one failure the confinement guard my test tripped, fixed and re-run green
-  (`green/unavailable.json`, 21 of 21 with the guard). A whole-suite run at `3184bbb` is owed before hand-off.
-- **Fourth commit:** `e7034bc` (the sweep's test gaps closed; AC-2.8; the history selections; the test files' lint).
-- **Done since:** the sweep at `3184bbb` read and dispositioned (§ Mutation); the whole suite at `e7034bc`'s tree 5,335 of 5,335,
-  exit 0; convention check 0 FAIL; AC-2.17 and the blobs; an inbox entry on `mutant-gen.js`'s `if-false` precedence.
-- **Fifth commit:** `5bdb967` (AC-2.7's controls; `stripCreated`'s redundant bound removed). Handed to code review at `5bdb967`.
-- **Checkpoint (2026-11-27, at steering-020's ask, at the hand-off seam):** website on `chain/020-slate-editor-rebuild`, HEAD
-  `5bdb967`, nothing uncommitted under `src` (one untracked `.playwright-mcp/`, not this chain's). Record committed. Nothing
-  locally mutated; no process running; the scratchpad is empty and none of its entries is kept. Every run cited here is captured
-  under `verification/020/implementation/`. Messages sent: the spawn cue to `steering-020` (msg `b41c47b7`), which spawned
-  `code-reviewer-hooks-020` at 02:06Z. The tools-inbox FYI on `mutant-gen.js` is appended to `~/.claude/agents/INBOX.md`, left
-  uncommitted for its owner per the inbox rule.
-- **Next:** code review's verdict on `5bdb967`. On a fix round, read the review document. Each finding's fix starts red, with
-  the Fix Round Class Sweep table. Re-run the named mutants whose guard the round touches, and the self-check over the round's
-  diff (`mutant-gen.js --range 5bdb967..<tip>`, narrowed `tests` per file as in `mutation/generated-3184bbb.json`). Run the
-  suite with `run-vitest.sh` (one heavy job at a time, its caps), then the convention check, then move `Handoff-At`.
+- **Commits on `chain/020-slate-editor-rebuild`:** M2 at `8de3c54`, `3e92c58`, `3184bbb`, `e7034bc` and `5bdb967` (handed to code
+  review, which REJECTED it in Round 1, record `6b835738`). Round 1's fix, test files only: `6d30cf3` (CR-1 to CR-6) and `e75fb7c`
+  (the Backspace helper in its own module, so the fence keystroke fixtures load no editor modules).
+- **State at 03:07Z:** website HEAD `e75fb7c`, nothing uncommitted under `src` (the untracked `.playwright-mcp/` is not this
+  chain's). Every run cited is under `verification/020/implementation/fix1/`. No process of mine is running. The scratchpad's
+  clone and mutation work folders are emptied at run end; none is kept. Messages: steering-020's 02:54Z caps message needed no
+  reply (recorded under § Runs and the box).
+- **Next:** code review's sub-entry of Round 1 on `5bdb967..e75fb7c`. On a further finding, the same form: red first, the Class
+  Sweep table re-run, the narrowed mutants (`fix1/mutants-fix1-tip.json`) re-run at the new tip, the whole suite read by its exit
+  code, then the convention check.
 - **Open for review, owed to QA Phase 2:** the timed limbs' full runs (`EDITOR_BENCH_BASE=verification/020/implementation/bench-base.json`);
-  red for `withPasses.emoji-controls.test.ts`; AN-9's fence members in the history row; the link-URL, url-variant and 22 link
-  emoji members.
+  AN-9's fence members in the history row; the link-URL, url-variant and 22 link emoji members of AC-2.7 (not added).
 
 ## Test files: dispositions
 
@@ -155,6 +148,12 @@ Kept current at each checkpoint; the latest only.
 - Correction, 18:2xZ: the wait was my misreading. Steering's message names the load and swap condition as the time the caps
   apply, not as a gate. Swap stayed near full (111 MB free) at a 1-minute load of 4.9, so the driver's gate refused the probe
   `probe/typed` after 20 minutes (exit 75; no run took place). The driver now runs one job at a time with the caps and no wait.
+
+- Round 1's fix, 02:41Z on: under rulings block 17:35Z's caps, restated by steering-020 at 02:54Z (swap full, 9 MB free).
+  - Runs: one heavy job at a time; `--maxWorkers` set on every vitest run (4 under `run-vitest.sh`, 2 under
+    `fix1/run-mutants.sh`); `MemoryMax` sized at launch to `free -m` available less 1 GB, each run's `.box` or `box.txt` recording
+    it.
+  - Results so far: every run wrote its report and exit code, and none was cut short by the kernel.
 
 ## Files Modified
 
@@ -189,6 +188,13 @@ Counts by `git diff --numstat 48eb60a e7034bc` (added/removed).
 | `__tests__/SlateEditor.drag-drop-and-copy.test.tsx` | the drag, the drop, a foreign fragment, the caret copy and cut, a mounted cut |
 | `__tests__/helpers/namedMembers.ts`, `__tests__/helpers/data/historySelections.json` | literals (QAF-5); AN-1's base selections |
 | `utils/__tests__/withPasses.keystroke-time.bench.ts`, `withPasses.fence-and-quote-time.bench.ts` | the timed limbs, outside `pnpm test` |
+| `__tests__/helpers/backspace.ts` (Round 1's fix, `e75fb7c`) | the headless Backspace driver: the key handler, then Slate's own delete where the handler leaves the key unhandled (CR-6's lift) |
+
+Round 1's fix modifies, in `5bdb967..e75fb7c` (test files only): `helpers/mountedEditor.tsx` (`pressKey`; `typeText` through it),
+`helpers/keystrokes.ts` (re-exports `backspace`), `helpers/fenceAndQuoteKeystrokes.ts`, `SlateEditor.typed-text-reaches-the-message`,
+`SlateEditor.drag-drop-and-copy`, `SlateEditor.curly-quotes-kept`, `withPasses.emoji-controls`, `decorator.preview-equals`,
+`withPasses.caret-after-edit`, `withPasses.operation-counts`, `withPasses.quote-and-fence-lines-settle`,
+`withPasses.quote-continues-on-enter` and `withPasses.fence-and-quote-time.bench`.
 
 ## Patterns Extended
 
@@ -215,7 +221,14 @@ Counts by `git diff --numstat 48eb60a e7034bc` (added/removed).
 | The self-check sweep's gaps (Enter before a quote line; a split with no selection; an edit and a selection change in one change; a deletion inside a one-line quote; Backspace over a range from a quote line's text; a mounted cut; AN-1's undo, type, undo and redo sequence) | `withPasses.quote-continues-on-enter.test.tsx`, `withPasses.fence-and-quote-keystrokes-settle.test.tsx`, `withPasses.operation-counts.test.ts`, `SlateEditor.drag-drop-and-copy.test.tsx` | Not owed as new code: these test the code above | Red owed under each survivor mutant (re-run `mutation/run-rerun-e7034bc`) | — | Yes (`green/survivor-tests-2.json`, `green/wrapped.json`, `green/suite-4.json`) |
 | AC-2.7's controls as literals | `withPasses.emoji-controls.test.ts` (22 cases, loaded and typed) | Not owed as new code | **Owed**: no named mutant was run against this file; it passed on its first run (`green/suite-5.json`). Its red rests on QA Phase 2's sweep over the emoji pass | — | Yes |
 | AC-2.8 property and the history selections | `withPasses.code-state-reading.test.ts`, `withPasses.history-selection.test.ts` | Not owed as new code | Red owed: the second-reader mutant and NM-15 (re-run) | — | Yes (`green/survivor-tests-2.json`, `green/history-sel.json`) |
-| `index.tsx` lint fixes (handlers in `useMemo` with inline factories, `RenderLeaf` passed directly, the unused parameter) | the mounted suite | Not owed: a behaviour-preserving change, shown by both trees' runs over the mounted files: `green/suite-2.json` before (5,047 of 5,047) and `green/suite-3.json` after (every `SlateEditor.*` file passing) | — | — | Yes |
+| `index.tsx` lint fixes (handlers in `useMemo` with inline factories, `RenderLeaf` passed directly, the unused parameter) | the mounted suite | Not owed as new code. **Corrected in Round 1's fix (CR-1):** the evidence first named here (`green/suite-2.json` before, `green/suite-3.json` after) could not fail for `onKeyDown` or a range `onCopy`. The review's probe left the whole suite green with either handler unwired. The wiring rows below now carry it. | Yes, through the rows below | — | Yes |
+| `index.tsx` `onKeyDown` wired into `Editable` (AC-2.9's Backspace column; the carried marker; partial mode's Enter refusal, AC-2.3's P-7) | `SlateEditor.typed-text-reaches-the-message.test.tsx`, describe "keys pressed on the mounted editable": five Backspace rows, the carried marker, Enter and Shift+Enter in a single-line editor, Enter in a full-markdown one. The corpus drives and "typing back to the loaded text" now press their keys through `pressKey` | Not owed as new code (the cases test the wiring at `5bdb967`) | Yes, at website `6d30cf3` in an export (`fix1/run-narrowed-6d30cf3/`, mutation table `…T024619Z-p3176980.json`, control 25 of 25). Under the review's first mutant (`onKeyDown={propsOnKeyDown}`), KILLED 9 of 25: the corpus on four full-markdown surfaces, Backspace rows 1 and 2, the carried marker, and both single-line Enter refusals. Under "the `quotePrefix` conjunct dropped", KILLED 1: row 3. Under "the handler marks every Backspace handled", KILLED 7: rows 3, 4 and 5 and the four typing-back cases. "Enter in a full-markdown editor" is red under "every Enter refused" (the `partialMarkdown` conjunct dropped; `fix1/run-b-6d30cf3/`, KILLED 7 of 25) | AssertionError on `toEqual` (an assertion outcome; no run timed out, each count checked) | Yes, 25 of 25 (`fix1/changed-2.json`, exit 0) |
+| `index.tsx` `onCopy` wired for a range | `SlateEditor.drag-drop-and-copy.test.tsx`, "a copy of a selected range": a range holding an emoji element; a range across two lines | Not owed as new code | Yes, `fix1/run-narrowed-6d30cf3/`: under the review's second mutant (`onCopy={undefined}`), KILLED 2 of 13, exactly those two | AssertionError: the `copy-to-clipboard` call list is empty where the range's text is expected | Yes, 13 of 13 (`fix1/changed-2.json`) |
+| AC-2.7's controls with ranges and line text (CR-4) | `withPasses.emoji-controls.test.ts`: 11 controls, loaded and typed (22 cases), each line's `{ text, elements: [start, end, source][] }` by hand | Not owed as new code | Yes, `fix1/run-narrowed-6d30cf3/`, control 22 of 22, one KILLED mutant per member: first span only, 6 (the three side-by-side members); backslashes dropped, 6 (`\*a😄`, `a\_b😄` and the escaped emoji: the review's falsity signature); asterisks dropped, 4 (bold, `\*a😄`); the line read inside a bold run opened before it, 19 (the bold run across lines among them); backticks dropped, 2 (inline code); a code line's emoji decided as on any line, 2 (the code block); an emoji past the site's table dropped, 2 (the newer emoji) | AssertionError on `toEqual` | Yes, 22 of 22 (`fix1/changed-1.json`) |
+| AC-2.19, `SlateEditor.engine-unavailable.test.tsx` (CR-3) | itself (16 cases) | Not owed as new code | Yes: the review's run (`code-review/round1/run-red-evidence/`, its first mutant, 13 cases), re-run at `6d30cf3` (`fix1/run-narrowed-6d30cf3/`, "the engine called with no check of its state", KILLED 13 of 16) | AssertionError (read in `mutant-3.stdout`/`.stderr`): the parse returns a tree where `undefined` is expected (`[ false, { …(3) } ]` against `[ false, undefined ]`), and emoji elements are built where none are expected (`[ 'a🙂b', [ { type: 'emoji', … } ] ]` against `[ 'a🙂b', [] ]`) | Yes, 16 of 16 |
+| AC-2.24, no pass after an undo or redo (CR-2) | `withPasses.operation-counts.test.ts`, `withPasses.history-selection.test.ts` | Not owed as new code | Yes: the review's run (`code-review/round1/run-red-evidence/`, the second mutant: one pass write applied only after an undo or redo), re-run at `6d30cf3` (`fix1/run-narrowed-6d30cf3/`, KILLED 86 of 186). This replaces the NM-21 line in § Mutation, which cited the `afterHistory` flag's removal (that survived and could not redden the case) | AssertionError (read in `mutant-4.stdout`/`.stderr`): an undo applies a pass operation (`{ undoPasses: 1, redoPasses: +0 }` against `{ undoPasses: +0, redoPasses: +0 }`), and 19 history members' compared states differ | Yes |
+| The preview comparison's per-line exclusion read from the engine (CR-5) | `decorator.preview-equals.test.tsx`: `codeBlockSpans`, `engineCodeLines`, `emojiDivergesPerLine`; the left-out count a per-surface literal | Not owed as new code (the comparison's filter, not production) | Yes. Mutant "the builder marks a line holding an emoji as code", run at both trees (`fix1/run-cr5b-5bdb967/`, `fix1/run-cr5b-6d30cf3/`, controls 5 of 5 each). At `5bdb967` it was KILLED only by the loose bound: the old filter moved the affected inputs out of the comparison, and `expected 673 to be less than 157` was its one failure. At `6d30cf3` it is KILLED by the comparison: `differing` holds more than 1,000 inputs on `embedDescription`, `fieldValue` and `v2Text`. That is the class closed. The partial-mode surfaces run no code pass, so the mutant does not reach them. A first probe, the second code-state reader for indented lines, SURVIVED at both trees (`fix1/run-b-6d30cf3/`, `fix1/run-cr5-5bdb967/`): no input in the comparison has an indented line whose colouring the comparison reads | AssertionError on `toEqual([])` over `differing` | Yes, 5 of 5 (`fix1/changed-2.json`) |
+| The headless Backspace stub lifted to `helpers/backspace.ts` (re-exported by `keystrokes.ts`); the copy test's clipboard dispatch lifted to `clipboardEvent` (CR-6) | the six headless sites; `SlateEditor.drag-drop-and-copy.test.tsx` | Not owed: a pure lift. Evidence, by both trees' runs: the per-file case count and pass set before (`green/suite-5.json` at `5bdb967`) and after (`fix1/suite-e75fb7c.json`) are identical for every lifted file (`fix1/pass-set-5bdb967-e75fb7c.txt`; the copy test moved only by its two added cases) | — | — | Yes |
 
 ## Mutation: red evidence and the self-check sweep at `3184bbb`
 
@@ -269,13 +282,56 @@ SURVIVED.
     apply 0 operations, which the case asserts (`undone.passes === 0`). Every state the history restores was saved as the passes'
     fixed point. The guard stays as the plan's constraint (Design constraints, Undo), so the property holds by construction and not
     only by that fixed point.
+    - **Reconcile note, 2026-11-27, Round 1's fix (CR-2).** The bullet above recorded the flag's removal as AC-2.24's mutant, with
+      the equivalence "carried by the run". It was defensible when written: the run did show 0 pass operations after every driven
+      undo and redo. But the bullet answered the wrong question. The plan's NM-21 is "a pass that applies an operation after an undo
+      or redo". The flag's removal cannot redden AC-2.24's assertion, because the passes find the fixed point and apply nothing. So
+      that survival says nothing about whether the assertion discriminates. AC-2.24's red is now the review's mutant, one pass write
+      applied only after an undo or redo. It KILLED 86 cases at `5bdb967` (`code-review/round1/run-red-evidence/`) and 86 of 186 at
+      `6d30cf3` (`fix1/run-narrowed-6d30cf3/`); see its TDD row. `afterHistory` is defence with no driven effect: no history state
+      this suite reaches is outside the passes' fixed point. It stays as the plan's Undo constraint written by construction, never as
+      evidence. The flag mutants' survival is recorded as that, and is not an equivalence.
   - `302:<:2`. Structural: the bound `index < editor.children.length` is removed (`stripCreated` covers exactly the lines a split or
     a paste created, which exist), so the mutant has no site.
 - **Red cells:** each test added for a survivor is seen red under the mutant named beside it above (Axiom A).
 
+## Round 1 fix: mutation and the self-check
+
+Code review Round 1 REJECTED `5bdb967` (`code-review/020-slate-editor-rebuild-code-review.md`, record `6b835738`). The fix is
+website `6d30cf3`: test files only, 13 paths, 0 production lines (`git diff --name-only 5bdb967 6d30cf3 -- src`, every path under
+`__tests__/`).
+
+- **The review's six mutants and seven of this round's**, at `6d30cf3`, each narrowed to the files exercising its guard
+  (`fix1/mutants-fix1.json`; run `fix1/run-narrowed-6d30cf3/`, 02:46:19Z to 02:49:53Z, by a `general-purpose` helper, runner exit
+  0). "13 of 13 mutants killed", the runner's denominator (mutants whose suite started under a passing control; stillborn 0,
+  aborted 0). The kills by case are in the TDD rows. No survivor, so no whole-suite re-run is owed.
+- **Second batch** (`fix1/mutants-fix1-b.json`, run `fix1/run-b-6d30cf3/`): "every Enter refused" KILLED 7 of 25. Among them is
+  "Enter in a full-markdown editor adds a line", that case's red, plus the corpus drives and the carried marker. The indented-lines
+  code reader SURVIVED against the preview comparison (CR-5's row). CR-5's mutants at `5bdb967`: `fix1/run-cr5-5bdb967/` and
+  `fix1/run-cr5b-5bdb967/`. At `6d30cf3`: `fix1/run-cr5b-6d30cf3/`.
+- **Re-run at the hand-off tip `e75fb7c`**, after the helper move (`fix1/mutants-fix1-tip.json`: the 13 above plus "every Enter
+  refused"; run `fix1/run-tip-e75fb7c/`, 03:03:10Z to 03:07:13Z, runner exit 0). "14 of 14 mutants killed", the runner's
+  denominator (stillborn 0, aborted 0, every control passing). The per-mutant kill counts equal those at `6d30cf3` (9, 2, 13, 86,
+  6, 6, 4, 19, 2, 2, 2, 1, 7, 7), read from the table. The red cells above therefore stand at the tip.
+- **Self-check over the round's diff**: `mutant-gen.js --repo <clone of the tip> --range 5bdb967..e75fb7c` wrote 0 mutants: all 14
+  changed files are test files (`fix1/mutant-gen-e75fb7c.log`). The same over `5bdb967..6d30cf3`, before the move, also wrote 0. All 13
+  changed files are test files (`fix1/mutant-gen.log`, `fix1/generated-5bdb967..6d30cf3.json`).
+- **QA's named-mutant lines whose guard this round touches**: none. The round changes no production guard.
+
 ## Class Sweep
 
-Not owed before a fix round.
+Round 1's fix (code review `code-review/020-slate-editor-rebuild-code-review.md`, record `6b835738`). Outputs under
+`verification/020/implementation/fix1/`. Each enumeration ran at `5bdb967` (before) and `6d30cf3` (after).
+
+| Finding | Enumeration command | Hit count and the output's path under `verification/020/` | Disposition of every hit |
+|---------|---------------------|----------------------------------|--------------------------|
+| CR-1: a handler `index.tsx` wires into `Editable` that no test reaches through the mounted editable's DOM event | The reviewer's. Handler props: `git show <sha>:src/components/SlateEditor/index.tsx \| grep -n -E '^\s+(on[A-Z]\w+\|renderElement\|renderLeaf\|decorate)='`. Events the editor's tests build: `git grep -n -E "new [A-Za-z]*Event\(" <sha> -- 'src/components/SlateEditor/**'` | 11 handler props at both SHAs. Events: 4 sites at `5bdb967` (`dragstart`, `cut`, caret `copy`/`cut`, `paste`), no `keydown`. 4 at `6d30cf3`: `dragstart`, one clipboard dispatcher (`copy` and `cut`), `keydown` (`pressKey`) and `paste`. `implementation/fix1/class-sweep-cr1.txt` | `onValueChange`, `renderElement`, `renderLeaf`, `decorate`, `onCut` and `onPaste`: reached at `5bdb967`, as the review reads them; unchanged. **`onKeyDown`: fixed.** `pressKey` dispatches a `keydown` on the editable, so `Editable`'s handler runs the editor's key handler first and Slate's own delete or break only where the event is left unhandled (slate-react 0.123.0's no-`beforeinput` branch, live in jsdom). `typeText`'s breaks and carried-marker Backspace use it. So do the mounted Backspace in "typing back to the loaded text" and the one in `SlateEditor.curly-quotes-kept.test.tsx`. New cases: AC-2.9's Backspace column, five rows; the carried marker; Enter and Shift+Enter refused in a single-line editor; Enter adding a line in a full-markdown one. **`onCopy`: fixed for a range**: two range copies whose `copy-to-clipboard` call is asserted. `onTouchStart`, `onTouchMove`, `onTouchEnd`: not applicable, a stated limit (Outstanding Items). Residual at `6d30cf3`: the three touch props. |
+| CR-1, the same class over mounted key drives: a keystroke on a mounted editor sent to the editor's method, not through the editable | `git grep -n -E "\.(insertBreak\|insertSoftBreak\|deleteBackward\|deleteForward\|deleteFragment)\(\|onKeyDown\(" -- 'src/components/SlateEditor/__tests__/*.tsx' 'src/components/SlateEditor/__tests__/helpers/*' 'src/components/SlateEditor/utils/__tests__/*.tsx'` (derived; the review gives none), read in the working tree before the commit | 16 hits; 1 on a mount (`SlateEditor.curly-quotes-kept.test.tsx`, a mounted `deleteBackward`) | The mounted hit: fixed (`pressKey`). `keystrokes.ts` (`press`, `backspace`) and every `utils/__tests__/*.tsx` hit drive a headless editor (`editorHolding`; no mount exists), so they keep the direct call, as the review's structural form states. `SlateEditor.fence-and-quote-keystrokes-reach-the-message.test.tsx` and `SlateEditor.inline-code-keystrokes-reach-the-message.test.tsx` call `keystroke.press(mounted.editor, …)`, the headless fixtures shared with the settle tests. Not applicable: the class is a handler no DOM event reaches, and `onKeyDown` is now reached by the cases above; those files test the passes' output on the mount, not the wiring. |
+| CR-4: an emoji control whose expected value records which sources became elements but not where | Derived from the class: `git grep -n -E '\.source\b' 6d30cf3 -- ':(glob)src/components/SlateEditor/**/__tests__/**'`. A first form without `:(glob)` missed `src/components/SlateEditor/__tests__/` (plain-pathspec `**/` needs a directory between) and is superseded | 15 hits, `implementation/fix1/class-sweep-cr4.txt` | `withPasses.emoji-controls.test.ts:25-26`: **fixed.** `elementsOf` returns each element's `[start, end, source]` and the line's text, and all 11 `CONTROLS` rows are hand-written literals. Not applicable, each holding position: `decorator.native-box-classes:76`, `withPasses.emoji-set-equals-the-engines:37,66`, `emojiInputs.ts:38-39` and `keystrokes.ts:37` compute ranges or widths. `getInitialValue.line-shape:31`, `getInitialValue.stored-text-loads-unchanged:22`, `withPasses.emoji-keeps-line-text:33` and `withPasses.engine-not-ready:14` assert the children in order with the text between, so a shifted range changes the text beside it. `getInitialValue.stored-text-loads-unchanged:82` asserts the line's text equal to the form and one element of that source, which fixes the range at the whole line. `fenceAndQuoteKeystrokes.ts:196` (`lineShapes`) and `keystrokes.ts:95` (`signatureOf`) compare two editor states, typed against loaded and before against after: they are differentials, not oracle expectations. Residual: 0 controls without ranges. |
+| CR-2: a criterion's "seen red under mutant M" line backed by a mutant that cannot redden it | The reviewer's (the M2 red lines against `mutation/run-named-3184bbb`, `run-rerun-e7034bc`, `run-survivors-full-3184bbb`) | 1 hit, AC-2.24 | Fixed in the record: AC-2.24's red is the review's run (`code-review/round1/run-red-evidence/`, its second mutant), re-run at `6d30cf3` (§ Round 1 fix). `afterHistory` is described as what it is (Outstanding Items). Residual: 0. |
+| CR-3: a test file added for a criterion with no recorded red | The reviewer's, `git diff --name-only --diff-filter=A 48eb60a <tip> -- 'src/**/__tests__/**'` | 17 paths (13 test files) at both SHAs: this round adds no file | `SlateEditor.engine-unavailable.test.tsx`: fixed, a TDD row citing the review's kill and this round's re-run. `withPasses.emoji-controls.test.ts`: fixed, under CR-4's mutants. `withPasses.named-members-fresh-load.test.ts`: QA Phase 2's, as the review routes it. The other 10 have reds, as the review reads them. Residual: 0 without a red or a route. |
+| CR-5: an exclusion from an oracle comparison whose membership is computed by the production code it would catch | The reviewer's three filters. After the fix: `git show <sha>:…/decorator.preview-equals.test.tsx \| awk '/^function (codeBlockSpans\|engineCodeLines\|emojiDivergesPerLine)/,/^}/' \| grep -c -E 'getInitialValue\|withPasses\|editorHolding\|decorator\|flattenNodeText'` | 3 filters; of them, `emojiDivergesPerLine` read production. Editor reads in the exclusion: 2 at `5bdb967` (control), 0 at `6d30cf3`. `implementation/fix1/class-sweep-cr5.txt` | `emojiDivergesPerLine`: **fixed.** Code state comes from the engine's whole-text parse (`engineCodeLines`, the form `withPasses.code-state-reading.test.ts` uses) and lines from the raw text. The count left out is a per-surface literal from the run `fix1/changed-1` (12, 12, 39, 66 and 12), its sources in the failure message. `withPasses.code-state-reading.test.ts` and `roundTripInputs.ts` `mountedInputs`: not applicable, filtering by a text or mode property, as the review reads them. |
+| CR-6: a test helper duplicated past the Helper policy's third copy | The reviewer's, `git grep -c -F "key: 'Backspace', defaultPrevented: false, preventDefault() { this.defaultPrevented = true; }" <sha> -- src`. Variant for reformatted copies: `git grep -n -E 'defaultPrevented *: *false' <sha> -- src`. Clipboard dispatch in the copy test: `git grep -c -F "Object.defineProperty(event, 'clipboardData'"` | Stub: 7 files at `5bdb967`, 1 at `6d30cf3` (`keystrokes.ts` `backspace`). At `e75fb7c`, 1 (`helpers/backspace.ts`, by both predicates, read 03:03Z). The variant: the same 7, then 1. Clipboard dispatch: 2 sites (three cases) at `5bdb967`, 1 (`clipboardEvent`) at `6d30cf3`. `implementation/fix1/class-sweep-cr6.txt` | Fixed. One `backspace` in `__tests__/helpers/backspace.ts` (moved there from `keystrokes.ts` in `e75fb7c`, which re-exports it; Outstanding Items) serves the six headless sites. The mounted one is `pressKey`. The copy test's three dispatches, plus the new range copy, use one local `clipboardEvent`. Residual: 1, the helper itself. |
 
 ## Test Execution Results
 
@@ -293,6 +349,21 @@ Not owed before a fix round.
 | AC-2.21, in one export of `e7034bc` with its own install: `pnpm install --frozen-lockfile --prefer-offline`, then `next build`, then `pnpm run typecheck` | install 0. `next build` exits 1 on environment validation alone (`src/env.mjs:115`, 23 required variables absent from a bare export), after compile (9.7 s) and TypeScript (11.0 s) passed. `SKIP_ENV_VALIDATION=1 next build` exits 0. Typecheck 0. For review: the build is green only with env validation skipped, which no editor file touches. `e7034bc` to `5bdb967` changes one test file and one loop bound | 0 / 1 / 0 / 0 | `build/*.log`, `*.exit` |
 | offline suite at the tree committed as `5bdb967` | 248 files, 5,357 of 5,357, 0 pending, 0 todo | 0 | `green/suite-5.json` |
 | `pnpm run typecheck`, eslint over production, convention check at `5bdb967` | no error; 0 errors and 0 warnings; 46 files, 0 FAIL, 0 CANDIDATE | 0 / 0 / 0 | `typecheck-5.log`, `eslint-4.log`, `convention-7.txt` |
+
+**Round 1's fix** (captures under `verification/020/implementation/fix1/`):
+
+| Command | Result | Exit | Capture |
+|---|---|---|---|
+| the changed test files, `run-vitest.sh` (4 workers, capped, offline), working tree before the first commit | 373 cases, 353 passed. 14 failures in the typed-text file: the key driver's first form, `key` without `which`, which slate-dom's hotkeys do not match. 5 failures in the preview comparison: the `-1` placeholder literals, which printed the left-out counts. 1 in the drag test (the same driver cause) | 1 | `changed-1.json`, `.exit`, `.box` |
+| the three files re-run after the driver's key codes and the frozen counts | 43 of 43 | 0 | `changed-2.json` |
+| `pnpm run typecheck` (both programs) | no error, at the tree committed as `6d30cf3`, and again at `e75fb7c` | 0, 0 | `typecheck-2.log`, `typecheck-3.log` |
+| `eslint --max-warnings=0` (no `--fix`) over the 13 changed files, then over the three helpers `e75fb7c` touches | 3 `max-len` warnings in lines this round wrote, wrapped, then 0 and 0 | 1, 0, 0 | `eslint-1.log`, `eslint-2.log`, `eslint-3.log` |
+| offline suite at `6d30cf3` | 5,270 of 5,270 cases passed, 248 files. **Exit 1**: two files did not load ("Invalid environment variables"), `SlateEditor.fence-and-quote-keystrokes-reach-the-message` and `SlateEditor.inline-code-keystrokes-reach-the-message`. Fixed in `e75fb7c` (Outstanding Items) | 1 | `suite-6d30cf3.json`, `.exit` |
+| offline suite at `e75fb7c` | 248 files, 5,368 of 5,368, 0 pending, 0 todo, 0 failed suites | 0 | `suite-e75fb7c.json`, `.exit`, `.box` |
+| per-file case count and pass set, `pass-set-compare.js green/suite-5.json suite-e75fb7c.json` (controls: a self-comparison moves 0 files; a planted failure moves 1) | 245 files identical, the pure-lift files among them (`caret-after-edit`, `operation-counts`, `quote-and-fence-lines-settle`, `quote-continues-on-enter`, the fence and inline-code keystroke files). 3 moved, as intended: the copy test +2 (the range copies), the typed-text file +9 (the key cases), the controls 22 to 22 (the describe retitled, the same 22 members). 5,357 + 11 = 5,368 | 0 | `pass-set-5bdb967-e75fb7c.txt` |
+| `convention-check.js website --since=48eb60a` at `e75fb7c` | 47 files examined, 0 FAIL, 0 CANDIDATE, 25 SKIP (the same classes as below) | 0 | `convention-2.txt` |
+| ID-token and basename checks (`id-token-check.sh`, the review's instrument copied with the range as arguments), `5bdb967..e75fb7c` and `48eb60a..6d30cf3` | no basename hit, every basename of the positive form, and 3 title hits, each the `000` of "1,000", as the review read them. The control fires on `QAF-8` and `020` | — | `id-token-check-round-e75fb7c.txt`, `id-token-check-chain.txt` |
+| AC-2.17's scope: `git diff --name-only 5bdb967 e75fb7c` | 14 paths, every one under `src/components/SlateEditor/**/__tests__/`; 0 production lines | — | this row |
 
 **The convention check's SKIPs, unchecked:** 17 images under the untracked `.playwright-mcp/` (not this chain's); 6 files deleted
 in the range (`withNormalizeNode.*`); and the ID-token and basename checks, which the checker did not run. Those last two were
@@ -330,6 +401,31 @@ a planted `QAF-8` title, a `020` token and a basename carrying `m2`, and stay qu
   1.05 against a bound of 1.25, load 1.6 to 1.8 (`bench/other-lines-plain200.log`). The base readings are
   `verification/020/implementation/bench-base.json`, built by `bench-base.py` from AN-7's and AN-9's summaries; a run sets
   `EDITOR_BENCH_BASE` to that file.
+- **Round 1's fix: the key cases run slate-react's no-`beforeinput` branch.** jsdom has no `InputEvent.prototype.getTargetRanges`
+  (read at jsdom 30.0.1), so slate-dom's `HAS_BEFORE_INPUT_SUPPORT` is false in the DOM project. A dispatched keydown that the
+  editor's handler leaves unhandled therefore reaches Slate's keydown fallback (`Editor.deleteBackward`, `insertBreak`,
+  `insertSoftBreak`). In Chrome, the same Backspace or Enter reaches Slate through the `beforeinput` that follows the unhandled
+  keydown. The cases show the handler is wired and that its `preventDefault` decides whether Slate acts; they do not drive the
+  `beforeinput` route. Falsity signature: a defect only on that route, such as a `beforeinput` path that ignores the keydown's
+  prevent, passes here. Its walk is UAT's, at AC-2.9's Backspace and the single-line Enter in the browser. The driver sets
+  `keyCode` and `which` (8 for Backspace, 13 for Enter), as a real keystroke carries them: slate-dom's hotkeys match by `which`
+  (`is-hotkey`), and the first form, `key` alone, matched none (`fix1/changed-1.json`, 14 failures in the typed-text file).
+- **Round 1's fix: a load failure I shipped in `6d30cf3` and fixed in `e75fb7c`. Self-diagnosis, at the level of method: I
+  re-ran the files I edited, not the files that import the modules I edited.** Lifting `backspace` into `keystrokes.ts` gave
+  `fenceAndQuoteKeystrokes.ts` an import of `withPasses` and the emoji modules. Through them came `~/env.mjs`, ahead of the mount
+  helper's `vi.mock('~/env.mjs')` in the two mounted files that import the fixture first, and both failed to load. Their cases
+  never ran, and the JSON counters showed no failed case (5,270 of 5,270); only the exit code and `numFailedTestSuites` showed it.
+  The fix is `__tests__/helpers/backspace.ts`, which imports only `onKeyDown`; `keystrokes.ts` re-exports it. The whole suite is now
+  the gate for any helper change, and a run is read by its exit code beside its counters.
+- **Round 1's fix: CR-5's falsity signature, as built.** The review asked for the count assertion to fail under a builder
+  code-state mutant. Once the exclusion reads only the engine and the raw text, no editor mutant can move the count: it is fixed by
+  the inputs and the pinned engine. So the comparison itself fails instead (`differing`; TDD row). The count literals (12, 12, 39,
+  66 and 12) are read from the run `fix1/changed-1`. They move only with the inputs or the `@discord/markdown-wasm` pin, and a pin
+  change re-derives frozen counts by the workspace's rule. Unmeasured: how many inputs the old filter removed at `5bdb967` unmutated.
+  The new filter's set is the one frozen.
+- **Round 1's fix: the touch handlers stay unreached** (`onTouchStart`, `onTouchMove`, `onTouchEnd`). This is a stated limit, not
+  a test owed (the review's ruling). Their only behaviour is closing the emoji picker and focusing, and jsdom's touch events drive
+  no focus a test can read. Their only change in this chain is `handleFocus`'s dropped unused parameter.
 - **Assumption, unverified:** `withPasses`'s `known` set starts empty for the mounted editor (the `Slate` component sets
   `editor.children` after the plugin wraps it), so the first edit after a load parses every line once. The cost is inside AC-2.10's
   bound on the smoke cells; the bench's first keystroke of each round includes it.

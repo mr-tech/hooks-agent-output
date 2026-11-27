@@ -1,0 +1,63 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, loaded
+AssertionError: expected [ { text: '🫩', elements: [] } ] to deeply equal [ { text: '🫩', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         0,
+-         2,
+-         "🫩",
+-       ],
+-     ],
++     "elements": [],
+      "text": "🫩",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, typed one character at a time
+AssertionError: expected [ { text: '🫩', elements: [] } ] to deeply equal [ { text: '🫩', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         0,
+-         2,
+-         "🫩",
+-       ],
+-     ],
++     "elements": [],
+      "text": "🫩",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

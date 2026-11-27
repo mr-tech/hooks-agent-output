@@ -1,0 +1,11 @@
+[
+  {
+    "id": "preview comparison's exclusion: a second reader of code state (indented lines) in the builder",
+    "file": "src/components/SlateEditor/utils/withPasses.ts",
+    "old": "      code: isCodeLine(fence, text), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+    "new": "      code: isCodeLine(fence, text) || text.startsWith('    '), lang: lineLang(fence, text), startCodeBlock: fence.inCodeBlock,",
+    "tests": [
+      "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/86760c6f-8899-4f0d-af97-c6a72d0d465c/scratchpad/mwork-d/20261127T025445Z-p3300220/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx (5 tests | 3 failed) 19764ms
+     × on embedDescription, every content character carries the style set its preview gives it 4597ms
+     × on fieldValue, every content character carries the style set its preview gives it 3765ms
+     × on v2Text, every content character carries the style set its preview gives it 3842ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  02:55:10
+   Duration  21.82s (transform 475ms, setup 33ms, import 1.24s, tests 19.76s, environment 635ms)
+

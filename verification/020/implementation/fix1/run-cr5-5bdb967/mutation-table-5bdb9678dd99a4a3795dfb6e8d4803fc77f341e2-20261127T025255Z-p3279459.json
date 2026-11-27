@@ -1,0 +1,78 @@
+{
+ "sha": "5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/mutants-fix1-cr5.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/mutants-fix1-cr5.json",
+   "blob": "cfecd17c69771afa5d969ef0223139568fa1dbbd"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[\"src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx\"]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-cr5-5bdb967/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T025255Z-p3279459-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-cr5-5bdb967/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T025255Z-p3279459-control-1.stderr",
+   "seconds": 24.37,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 5,
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "preview comparison's exclusion: a second reader of code state (indented lines) in the builder",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5,
+   "control_tests_run": 5,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 24.12,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-cr5-5bdb967/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T025255Z-p3279459-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-cr5-5bdb967/5bdb9678dd99a4a3795dfb6e8d4803fc77f341e2-20261127T025255Z-p3279459-mutant-1.stderr"
+  }
+ ],
+ "score": "0 of 1 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-fix1-cr5.json (blob cfecd17c69771afa5d969ef0223139568fa1dbbd))"
+}

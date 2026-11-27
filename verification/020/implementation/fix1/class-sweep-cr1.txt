@@ -1,0 +1,34 @@
+== 5bdb967 handler props: git show 5bdb967:src/components/SlateEditor/index.tsx | grep -n -E '^\s+(on[A-Z]\w+|renderElement|renderLeaf|decorate)='
+111:        onValueChange={useMemo(() => onChangeHandler(editor, setDescendants), [])}
+119:          renderElement={useMemo(() => renderElementFactory(isEmbed), [])}
+120:          renderLeaf={RenderLeaf}
+121:          decorate={useMemo(
+125:          onCopy={useMemo(() => onCopy(editor), [])}
+126:          onCut={useMemo(() => onCopy(editor, true), [])}
+127:          onPaste={useCallback<ClipboardEventHandler<HTMLDivElement>>((e) => {
+137:          onKeyDown={useMemo(() => onKeyDown(editor, partialMarkdown, propsOnKeyDown),
+138:          onTouchStart={useCallback(() => { moveRef.current = false; }, [])}
+139:          onTouchMove={useCallback(() => { moveRef.current = true; }, [])}
+140:          onTouchEnd={useCallback<TouchEventHandler<HTMLDivElement>>(() => {
+== 5bdb967 events constructed in the editor's tests: git grep -n -E "new [A-Za-z]*Event\(" 5bdb967 -- 'src/components/SlateEditor/**'
+5bdb967:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:42:  const event = new Event('dragstart', { bubbles: true, cancelable: true });
+5bdb967:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:119:    const event = new Event('cut', { bubbles: true, cancelable: true });
+5bdb967:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:132:    const event = new Event(kind, { bubbles: true, cancelable: true });
+5bdb967:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:74:  const event = new Event('paste', { bubbles: true, cancelable: true }) as Event & { clipboardData: unknown };
+== 6d30cf3 handler props: git show 6d30cf3:src/components/SlateEditor/index.tsx | grep -n -E '^\s+(on[A-Z]\w+|renderElement|renderLeaf|decorate)='
+111:        onValueChange={useMemo(() => onChangeHandler(editor, setDescendants), [])}
+119:          renderElement={useMemo(() => renderElementFactory(isEmbed), [])}
+120:          renderLeaf={RenderLeaf}
+121:          decorate={useMemo(
+125:          onCopy={useMemo(() => onCopy(editor), [])}
+126:          onCut={useMemo(() => onCopy(editor, true), [])}
+127:          onPaste={useCallback<ClipboardEventHandler<HTMLDivElement>>((e) => {
+137:          onKeyDown={useMemo(() => onKeyDown(editor, partialMarkdown, propsOnKeyDown),
+138:          onTouchStart={useCallback(() => { moveRef.current = false; }, [])}
+139:          onTouchMove={useCallback(() => { moveRef.current = true; }, [])}
+140:          onTouchEnd={useCallback<TouchEventHandler<HTMLDivElement>>(() => {
+== 6d30cf3 events constructed in the editor's tests: git grep -n -E "new [A-Za-z]*Event\(" 6d30cf3 -- 'src/components/SlateEditor/**'
+6d30cf3:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:42:  const event = new Event('dragstart', { bubbles: true, cancelable: true });
+6d30cf3:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:60:  const event = new Event(kind, { bubbles: true, cancelable: true });
+6d30cf3:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:56:  const event = new KeyboardEvent('keydown', {
+6d30cf3:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:84:  const event = new Event('paste', { bubbles: true, cancelable: true }) as Event & { clipboardData: unknown };

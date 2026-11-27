@@ -1,0 +1,216 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a line break typed as a new line
+AssertionError: expected [ 'ab', 1 ] to deeply equal [ 'a\nb', 2 ]
+
+- Expected
++ Received
+
+  [
+-   "a
+- b",
+-   2,
++   "ab",
++   1,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:36:69
+     34|     const mounted = mountEditor('', false);
+     35|     await typeText(mounted, 'a\nb');
+     36|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+     37|   });
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+AssertionError: expected [ 'text\n# after text', …(46) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "text
++ # after text",
++   "# a
++ # b",
++   "text
++ -# after",
++   "[te
++ xt](https://example.com)",
++   "||a
++ b||",
++   "*a
++ b*",
++   "**a
++
++ b**",
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "```unclosed
++ x",
++   "```
++ ```",
++   "```js
++ ```",
++   "> ```
++ > x
++ > ```",
++   "```a
++ b```c```",
++   "`a
++ b`",
++   "> a
++ > b",
++   "> a
++ b",
++   ">>> a
++ b
++ c",
++   "x
++ > q",
++   "> a
++
++ > b",
++   ">>> # head
++ - item",
++   "> a
++ >>> b",
++   "- a
++ - b",
++   "1. a
++ 2. b",
++   "5. a
++ 6. b",
++   "- a
++   - b",
++   "- a
++  - b",
++   "- a
++     - b",
++   "- a
++
++ - b",
++   "text
++ - a",
++   "- a
++ text",
++   "1. a
++ - b",
++   "- a
++   continued",
++   "1. a
++ 1. b",
++   "a\\
++ b",
++   "a
++ b",
++   "a
++
++ b",
++   "a
++
++
++ b",
++   "a  
++ b",
++   "# h
++ text
++ - a
++ > q
++ -# s",
++   "> ||sp||
++ > **b**",
++   "- [t](https://example.com)
++ - `c`",
++   "1. a
++    - b
++ 2. c",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it
+AssertionError: expected [ '> b', [ '1 lines, expected 2' ] ] to deeply equal [ '> a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "> a
+- b",
+-   [],
++   "> b",
++   [
++     "1 lines, expected 2",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:90:98
+     88|     const mounted = mountEditor('', false);
+     89|     await typeText(mounted, '> a\nb');
+     90|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, '> …
+       |                                                                                                  ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a full-markdown editor adds a line at the caret
+AssertionError: expected [ 'ab', 1 ] to deeply equal [ 'a\nb', 2 ]
+
+- Expected
++ Received
+
+  [
+-   "a
+- b",
+-   2,
++   "ab",
++   1,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:106:69
+    104|     await pressKey(mounted, 'Enter');
+    105|     await act(async () => { await Promise.resolve(); });
+    106|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+    107|   });
+    108| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+

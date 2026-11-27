@@ -1,0 +1,570 @@
+{
+ "sha": "6d30cf317e97bbde9a6007c62761a16d0c2c4d97",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/mutants-fix1.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/mutants-fix1.json",
+   "blob": "e3759783da63064f72dc289e27734165103fd524"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[\"src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx\"]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-1.stderr",
+   "seconds": 37.02,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 25,
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "passed": true
+  },
+  "[\"src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx\"]": {
+   "id": "control-2",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-2.stderr",
+   "seconds": 4.39,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 13,
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx"
+   ],
+   "passed": true
+  },
+  "[\"src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx\"]": {
+   "id": "control-3",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-3.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-3.stderr",
+   "seconds": 13.65,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 16,
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx"
+   ],
+   "passed": true
+  },
+  "[\"src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts\", \"src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts\"]": {
+   "id": "control-4",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-4.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-4.stderr",
+   "seconds": 14.47,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 186,
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts",
+    "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts"
+   ],
+   "passed": true
+  },
+  "[\"src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts\"]": {
+   "id": "control-5",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-5.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-control-5.stderr",
+   "seconds": 1.65,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 22,
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "CR probe: the editable's key-down handler not wired (Backspace column, carried marker, partial-mode Enter refusal)",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 25,
+   "control_tests_run": 25,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a single-line editor adds no line and leaves the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Shift+Enter in a single-line editor adds no line and leaves the text"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 31.67,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-1.stderr"
+  },
+  {
+   "id": "CR probe: the editable's copy handler not wired (a range copy falls to slate-dom's own write)",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 13,
+   "control_tests_run": 13,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy of a selected range in the mounted editor > of a range holding an emoji element hands the clipboard the range's text, an emoji element by its source, and leaves the message",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy of a selected range in the mounted editor > of a range across two lines hands the clipboard the range's text, an emoji element by its source, and leaves the message"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 3.69,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-2.stderr"
+  },
+  {
+   "id": "CR probe AC-2.19: the engine called with no check of its state",
+   "run": "mutant-3",
+   "file": "src/utils/markdown/engine.ts",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 16,
+   "control_tests_run": 16,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > sees an engine that is not resolved and a parse that returns nothing",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content keeps a typed emoji as text, makes no emoji element, and hands the message the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content loads a stored emoji as text and makes no element when its line is edited",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription loads a stored emoji as text and makes no element when its line is edited",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue loads a stored emoji as text and makes no element when its line is edited",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text loads a stored emoji as text and makes no element when its line is edited",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle loads a stored emoji as text and makes no element when its line is edited",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 13.79,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-3.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-3.stderr"
+  },
+  {
+   "id": "CR probe AC-2.24 (NM-21 as the plan names it): a pass that applies an operation after an undo or redo",
+   "run": "mutant-4",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts",
+    "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 186,
+   "control_tests_run": 186,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a character typed at 5 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 5 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Enter on a \"> \" line at 5 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Enter on a \"> \" line at 5 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after fence keystroke on line 2 at 5 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after fence keystroke on line 2 at 5 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after fence keystroke on line 2 at 200 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after fence keystroke on line 2 at 200 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 5 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 5 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a character typed at 5 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 5 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 5 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 5 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a character typed at 200 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 200 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Enter on a \"> \" line at 200 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Enter on a \"> \" line at 200 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 200 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 200 lines of \"a\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a character typed at 200 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 200 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 200 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 200 lines of \"a\ud83d\ude42\"",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > undo, then a character typed elsewhere, then undo and redo, over 200 lines > of plain lines keeps the history: the passes apply nothing after an undo, and redo brings the typed character back",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > undo, then a character typed elsewhere, then undo and redo, over 200 lines > of lines holding an emoji keeps the history: the passes apply nothing after an undo, and redo brings the typed character back",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Enter in the middle of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Shift+Enter at the end of a quote line, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 14.12,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-4.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-4.stderr"
+  },
+  {
+   "id": "CR probe AC-2.7 controls: only a line's first emoji span made an element",
+   "run": "mutant-5",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a character emoji then a name, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a name then a character emoji, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for two character emoji side by side, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a character emoji then a name, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a name then a character emoji, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for two character emoji side by side, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.59,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-5.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-5.stderr"
+  },
+  {
+   "id": "CR probe AC-2.7 controls: the emoji decision reads the line with its backslashes dropped",
+   "run": "mutant-6",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped underscore, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an escaped emoji, then an emoji, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped underscore, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an escaped emoji, then an emoji, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.67,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-6.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-6.stderr"
+  },
+  {
+   "id": "emoji controls, bold: the emoji decision reads the line with its asterisks dropped",
+   "run": "mutant-7",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.59,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-7.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-7.stderr"
+  },
+  {
+   "id": "emoji controls, a bold run across lines: the emoji decision reads the line as inside a bold run opened before it",
+   "run": "mutant-8",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a character emoji then a name, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a name then a character emoji, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for two character emoji side by side, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped underscore, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an escaped emoji, then an emoji, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji on the second line of a bold run opened on the first, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a character emoji then a name, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a name then a character emoji, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for two character emoji side by side, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped underscore, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in inline code, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an escaped emoji, then an emoji, typed one character at a time",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji on the second line of a bold run opened on the first, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.61,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-8.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-8.stderr"
+  },
+  {
+   "id": "emoji controls, inline code: the emoji decision reads the line with its backticks dropped",
+   "run": "mutant-9",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in inline code, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in inline code, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.87,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-9.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-9.stderr"
+  },
+  {
+   "id": "emoji controls, a code block: a code line's emoji decided as on any line",
+   "run": "mutant-10",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.61,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-10.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-10.stderr"
+  },
+  {
+   "id": "emoji controls, the newer emoji: an emoji past the site's table made no element",
+   "run": "mutant-11",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 22,
+   "control_tests_run": 22,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, loaded",
+    "|node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, typed one character at a time"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.6,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-11.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-11.stderr"
+  },
+  {
+   "id": "mounted Backspace column: a blockQuote line with no stored marker unquoted too (the quotePrefix conjunct dropped)",
+   "run": "mutant-12",
+   "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 25,
+   "control_tests_run": 25,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 32.51,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-12.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-12.stderr"
+  },
+  {
+   "id": "mounted Backspace column: the key handler marks every Backspace handled, so Slate's own delete never runs",
+   "run": "mutant-13",
+   "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 25,
+   "control_tests_run": 25,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a plain line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a quote line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a line holding an emoji after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a code line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 31.9,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-13.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix1/run-narrowed-6d30cf3/6d30cf317e97bbde9a6007c62761a16d0c2c4d97-20261127T024619Z-p3176980-mutant-13.stderr"
+  }
+ ],
+ "score": "13 of 13 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-fix1.json (blob e3759783da63064f72dc289e27734165103fd524))"
+}

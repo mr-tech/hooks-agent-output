@@ -1,0 +1,10 @@
+files: 13
+--- basename hits:
+--- .test basenames not of the positive form:
+--- title and comment lines with a token:
+src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts:139:describe.each(FENCE_MEMBERS)('the undo and the redo of $name over 1,000 lines holding an emoji', (member) => {
+src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:212:  it.each(OTHER_LINE_MEMBERS.map((member) => [member.name, member] as const))('for %s over lines holding an emoji, is at most ten times a
+src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:219:  it.each(['a', EMOJI])('for a paste of lines of %s into an empty editor, is at most ten times at 1,000 lines what it is at 200, and at l
+--- control (expect lines 1 and 2, not 3):
+1:it('QAF-8 case', () => {});
+2:// see 020

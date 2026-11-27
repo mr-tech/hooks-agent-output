@@ -1,0 +1,29 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/86760c6f-8899-4f0d-af97-c6a72d0d465c/scratchpad/mwork-narrowed/20261127T024619Z-p3176980/mutant-8
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 19 failed) 127ms
+     × for a character emoji then a name, loaded 17ms
+     × for a name then a character emoji, loaded 3ms
+     × for two character emoji side by side, loaded 2ms
+     × for an emoji after an escaped asterisk, loaded 2ms
+     × for an emoji after an escaped underscore, loaded 1ms
+     × for an emoji newer than the site's table, loaded 1ms
+     × for an emoji in bold, loaded 1ms
+     × for an escaped emoji, then an emoji, loaded 3ms
+     × for an emoji on the second line of a bold run opened on the first, loaded 2ms
+     × for a character emoji then a name, typed one character at a time 29ms
+     × for a name then a character emoji, typed one character at a time 6ms
+     × for two character emoji side by side, typed one character at a time 6ms
+     × for an emoji after an escaped asterisk, typed one character at a time 2ms
+     × for an emoji after an escaped underscore, typed one character at a time 2ms
+     × for an emoji newer than the site's table, typed one character at a time 1ms
+     × for an emoji in bold, typed one character at a time 4ms
+     × for an emoji in inline code, typed one character at a time 2ms
+     × for an escaped emoji, then an emoji, typed one character at a time 2ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 5ms
+
+ Test Files  1 failed (1)
+      Tests  19 failed | 3 passed (22)
+   Start at  02:48:42
+   Duration  482ms (transform 134ms, setup 0ms, import 206ms, tests 127ms, environment 0ms)
+

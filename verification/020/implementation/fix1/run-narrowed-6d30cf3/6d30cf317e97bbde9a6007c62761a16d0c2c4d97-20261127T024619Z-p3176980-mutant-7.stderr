@@ -1,0 +1,133 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, loaded
+AssertionError: expected [ { text: '\*😄�', …(1) } ] to deeply equal [ { text: '\*a😄', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "elements": [
+        [
+-         3,
+-         5,
++         2,
++         4,
+          "😄",
+        ],
+      ],
+-     "text": "\\*a😄",
++     "text": "\\*😄�",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, loaded
+AssertionError: expected [ { text: '🙂🙂**', …(1) } ] to deeply equal [ { text: '**🙂**', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "elements": [
+        [
++         0,
+          2,
+-         4,
+          "🙂",
+        ],
+      ],
+-     "text": "**🙂**",
++     "text": "🙂🙂**",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, typed one character at a time
+AssertionError: expected [ { text: '\*😄�', …(1) } ] to deeply equal [ { text: '\*a😄', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "elements": [
+        [
+-         3,
+-         5,
++         2,
++         4,
+          "😄",
+        ],
+      ],
+-     "text": "\\*a😄",
++     "text": "\\*😄�",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, typed one character at a time
+AssertionError: expected [ { text: '🙂🙂**', …(1) } ] to deeply equal [ { text: '**🙂**', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "elements": [
+        [
++         0,
+          2,
++         "🙂",
++       ],
++       [
++         2,
+          4,
+          "🙂",
+        ],
+      ],
+-     "text": "**🙂**",
++     "text": "🙂🙂**",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
