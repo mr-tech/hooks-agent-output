@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
 Status: Testing In Progress
-Status-Detail: "Phase 2 on M2 at website 464335b (e75fb7c plus QA's test-only commits 97ac1b1 and 464335b). The TDD gate passes, and the release commands exit 0 at the tip. X-19's members are committed. QAF-20 MEDIUM (AC-2.6's undo row) is closed by 464335b, which awaits code review's sub-entry. The mutation sweep and timed limbs are running. No verdict yet."
+Status-Detail: "Phase 2 on M2 at website d6593c8 (e75fb7c plus QA's test-only commits 97ac1b1, 464335b and d6593c8). The TDD gate passes, and the release commands exit 0 at the tip. QAF-20 and QAF-21 (both MEDIUM) are closed by QA's commits; d6593c8 awaits code review's sub-entry. The mutation sweep and timed limbs are running. No verdict yet."
 Phase: 2
 ---
 
@@ -29,6 +29,7 @@ Phase: 2
 | 2026-11-27T03:30 | code-reviewer-hooks-020 (APPROVED at `e75fb7c`, record `8e2603a6`) | Phase 2 on M2 | Phase 2 opened (§ Phase 2 — M2 at website `e75fb7c`). Steering sent no Phase 2 brief: the QA brief names the later phases, and the predecessor's Assumption Not Checked and § Residues were read here. The TDD gate passes: the three No rows are closed by the stub remedy, checked at the kill table. The criteria list is recorded before any run. Status `Testing In Progress`. |
 | 2026-11-27T03:47 | qa-hooks-020 | Phase 2, the tip's runs and X-19 | Phase 2 (§ Suites, build and lint; § X-19's members; § The effort-final mutation sweep). All the release commands exit 0 at `e75fb7c`. X-19's members were written, seen red under NM-29, the collapsed-copy refusal and NM-29b, and committed as website `97ac1b1`, tests alone. Code review read it, with no finding (record `aa883f1`). The sweep is running at `97ac1b1`. |
 | 2026-11-27T03:54 | qa-hooks-020 | Phase 2, AC-2.19 and AC-2.6 | AC-2.19's `pending` instrument accepted on a re-derived premise. QAF-20 MEDIUM raised: AC-2.6's undo row had no assertion for AN-9's 30 points or the merge-undo selections. Closed by this stage's test-only commit website `464335b`: 113 of 113 at the tip, and red under three mutants. Sent to code review. |
+| 2026-11-27T04:02 | qa-hooks-020 | Phase 2, AC-2.7's controls | QAF-21 MEDIUM raised: AC-2.7's link-URL, backslash, url-variant and link-label control groups had no assertion. Closed by this stage's test-only commit website `d6593c8`: 84 members frozen from Discord's engine, agreeing with the oracle helper on 84 of 84; 191 of 191 at the tip; 168 of 170 cases red under four mutants. Sent to code review. |
 
 ## Method, and what this pass ran
 
@@ -734,6 +735,34 @@ Runs in an export of `97ac1b1` with the three files in place, each mutant applie
 Every new case failed under at least one mutant. The line-2 fence cells and the control fail under both caret mutants, not under the selection-line one, because their edited line's code state does not change. Gates on the files at their paths: eslint `--max-warnings=0`, `tsc -p tsconfig.test.json` and `convention-check.js` all exit 0 (`gates.txt`). A first eslint run flagged two `max-len` warnings, which were fixed, and the runs were repeated on the final bytes. The ID-token class over the 63 added lines: 0 hits.
 
 This pass's tree moves to **`464335b`**. Production is byte-identical to `e75fb7c`. Code review is sent the SHA for a sub-entry.
+
+### AC-2.7's three control groups not added
+
+QAF-21 MEDIUM Phase 2
+AC-2.7 names, among its controls, each form in a link URL, each after a backslash, the url-variant mask members (019's QAF-24), and the 22 link members (019's batch row). The implementation document lists the link-URL, url-variant and 22 link groups as not added. Code review routed them here. At `464335b`, `withPasses.emoji-controls.test.ts` held 11 controls: one emoji form after a backslash, one in bold, inline code and a code block, and none in a link. Neither `48eb60a` nor the tip holds the others anywhere in the editor's suite (`git grep -l -i -E "url-variant|urlVariant|LINK_MEMBERS|link URL|linkUrl"` over both trees' tests finds only `engine.link-schemes.test.ts`, the engine's own). So nothing was dropped, but the criterion's named members had no assertion. That they are covered is a behaviour the plan relies on, from 019's AC-6.5, and nothing fails if it is lost. MEDIUM by the severity floor. The property wanted is the members, each asserted at its character range.
+
+**Closed by this stage, website `d6593c8`** (tests alone, parent `464335b`; `git diff --quiet 464335b d6593c8 -- . ':(exclude)**/__tests__/**'` exits 0):
+- **The members, 84**, built from 019's definitions:
+  - each of AC-2.12's 12 forms in three link addresses (`[x](https://x.y/F)`, `https://x.y/F`, `<https://x.y/F>`);
+  - each form after a backslash;
+  - each form as a link label;
+  - the url-variant fixtures (`[F](https://x.y)`, `https://x.y/F`, `<https://x.y/F>`, `https://x.yF`, with F a Unicode, a `:name:` and a custom emoji) on `embedTitleWithUrl` and on `embedTitle`.
+- **Expected values:** frozen from one run at `464335b` (`verification/020/qa/phase2/emoji-controls/probe.json`, probe source `qaprobe.emoji-controls.test.ts.txt`). For each member the run read the editor's loaded elements and the oracle helper's `nativeEmojiSpans` per line, which reads its own frozen masks (`SURFACE_MASK_LITERALS`). The two agree on all 84 (`probe-summary.txt`), and 33 members hold an element.
+- **What a literal is:** Discord-derived values frozen as literals, which the Test Conventions admit. They pin the editor to the engine, not the engine to what Discord's client draws. That is 019's own stated limit for these members, and it stays.
+- **The test:** `withPasses.emoji-controls.test.ts` § "the emoji elements of a line holding a link address, a backslash or a link label, as Discord's engine gives them, frozen". It has a count case, then each member loaded and typed one character at a time, on its own surface (the `typed` helper now takes the surface). The data file is `helpers/data/emojiEngineControls.json`.
+
+Runs in an export of `464335b` with the files in place (`verification/020/qa/phase2/emoji-controls/`, `controls-runs.json`, driver `controls-run.py.txt`, hashes `test-sha.txt`):
+- the tip: 191 of 191;
+- "the emoji decision reads the line with its backslashes dropped" (code review's probe): 30 failed;
+- "the emoji layout ignores the surface mask" (019's NM-44 in the editor): 16 failed;
+- "every emoji form the engine left as text is lifted too": 112 failed;
+- "an emoji after a link address is dropped": 50 failed.
+
+Of the 170 loaded and typed cases in the file, 168 fail under at least one of these (`discrimination.txt`). The 2 that pass every one are the existing "bold run opened on the first" cases, whose red is the implementer's "the line read inside a bold run opened before it" (KILLED 19). A first version of the lifting mutant took pictographic characters only and left 36 new cases green. It was widened to every form the members hold, and the record keeps that first result. Gates at path: eslint `--max-warnings=0`, after two `max-len` fixes and a re-run on the final bytes; `tsc -p tsconfig.test.json`; `convention-check.js`. All exit 0. The ID-token class over the added lines and the 84 names: 0 hits.
+
+This pass's tree moves to **`d6593c8`**. Production is byte-identical to `e75fb7c`. The SHA goes to code review for a sub-entry.
+
+Code review's blind spot on `464335b` (its fixture check could not establish that the member texts are the ones the capture ran): the four fence members and the control are copied from AN-9's harness (`an9a-forms.test.ts.txt`, `L(n, { 2: '``' })` and so on) with the same fill, caret and keystroke. The tip reproduces all 30 base points, which a different text would not.
 
 ### The effort-final mutation sweep (running)
 

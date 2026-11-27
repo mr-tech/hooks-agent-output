@@ -1,0 +1,1373 @@
+[
+ {
+  "group": "link address",
+  "name": "a Unicode character in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/🙂)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a Unicode character in a bare link",
+  "surface": "content",
+  "text": "https://x.y/🙂",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a Unicode character in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/🙂>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a Unicode character after a backslash",
+  "surface": "content",
+  "text": "\\🙂",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a Unicode character as a link's label",
+  "surface": "content",
+  "text": "[🙂](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a ZWJ sequence in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/👨‍👩‍👧)",
+  "editor": [
+   [
+    [
+     16,
+     24,
+     "👨‍👩‍👧"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     16,
+     24
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a ZWJ sequence in a bare link",
+  "surface": "content",
+  "text": "https://x.y/👨‍👩‍👧",
+  "editor": [
+   [
+    [
+     12,
+     20,
+     "👨‍👩‍👧"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a ZWJ sequence in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/👨‍👩‍👧>",
+  "editor": [
+   [
+    [
+     13,
+     21,
+     "👨‍👩‍👧"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a ZWJ sequence after a backslash",
+  "surface": "content",
+  "text": "\\👨‍👩‍👧",
+  "editor": [
+   [
+    [
+     4,
+     9,
+     "👩‍👧"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     4,
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a ZWJ sequence as a link's label",
+  "surface": "content",
+  "text": "[👨‍👩‍👧](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a skin-tone sequence in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/👍🏽)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a skin-tone sequence in a bare link",
+  "surface": "content",
+  "text": "https://x.y/👍🏽",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a skin-tone sequence in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/👍🏽>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a skin-tone sequence after a backslash",
+  "surface": "content",
+  "text": "\\👍🏽",
+  "editor": [
+   [
+    [
+     3,
+     5,
+     "🏽"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     3,
+     5
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a skin-tone sequence as a link's label",
+  "surface": "content",
+  "text": "[👍🏽](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a keycap in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/1️⃣)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a keycap in a bare link",
+  "surface": "content",
+  "text": "https://x.y/1️⃣",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a keycap in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/1️⃣>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a keycap after a backslash",
+  "surface": "content",
+  "text": "\\1️⃣",
+  "editor": [
+   [
+    [
+     1,
+     4,
+     "1️⃣"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     1,
+     4
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a keycap as a link's label",
+  "surface": "content",
+  "text": "[1️⃣](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a flag in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/🇬🇧)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a flag in a bare link",
+  "surface": "content",
+  "text": "https://x.y/🇬🇧",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a flag in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/🇬🇧>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a flag after a backslash",
+  "surface": "content",
+  "text": "\\🇬🇧",
+  "editor": [
+   [
+    [
+     3,
+     5,
+     "🇧"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     3,
+     5
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a flag as a link's label",
+  "surface": "content",
+  "text": "[🇬🇧](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a tag sequence in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/🏴󠁧󠁢󠁥󠁮󠁧󠁿)",
+  "editor": [
+   [
+    [
+     16,
+     30,
+     "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     16,
+     30
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a tag sequence in a bare link",
+  "surface": "content",
+  "text": "https://x.y/🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "editor": [
+   [
+    [
+     12,
+     26,
+     "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     26
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a tag sequence in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/🏴󠁧󠁢󠁥󠁮󠁧󠁿>",
+  "editor": [
+   [
+    [
+     13,
+     27,
+     "🏴󠁧󠁢󠁥󠁮󠁧󠁿"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     27
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a tag sequence after a backslash",
+  "surface": "content",
+  "text": "\\🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a tag sequence as a link's label",
+  "surface": "content",
+  "text": "[🏴󠁧󠁢󠁥󠁮󠁧󠁿](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "VS-16 presentation in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/❤️)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "VS-16 presentation in a bare link",
+  "surface": "content",
+  "text": "https://x.y/❤️",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "VS-16 presentation in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/❤️>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "VS-16 presentation after a backslash",
+  "surface": "content",
+  "text": "\\❤️",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "VS-16 presentation as a link's label",
+  "surface": "content",
+  "text": "[❤️](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "an emoji newer than the site's table in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/🫩)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "an emoji newer than the site's table in a bare link",
+  "surface": "content",
+  "text": "https://x.y/🫩",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "an emoji newer than the site's table in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/🫩>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "an emoji newer than the site's table after a backslash",
+  "surface": "content",
+  "text": "\\🫩",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "an emoji newer than the site's table as a link's label",
+  "surface": "content",
+  "text": "[🫩](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a name in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/:smile:)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a name in a bare link",
+  "surface": "content",
+  "text": "https://x.y/:smile:",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a name in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/:smile:>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a name after a backslash",
+  "surface": "content",
+  "text": "\\:smile:",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a name as a link's label",
+  "surface": "content",
+  "text": "[:smile:](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a name holding an emoji in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/:🙂:)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a name holding an emoji in a bare link",
+  "surface": "content",
+  "text": "https://x.y/:🙂:",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a name holding an emoji in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/:🙂:>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a name holding an emoji after a backslash",
+  "surface": "content",
+  "text": "\\:🙂:",
+  "editor": [
+   [
+    [
+     2,
+     4,
+     "🙂"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     2,
+     4
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a name holding an emoji as a link's label",
+  "surface": "content",
+  "text": "[:🙂:](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a custom emoji in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/<:n:123>)",
+  "editor": [
+   [
+    [
+     16,
+     24,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     16,
+     24
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a custom emoji in a bare link",
+  "surface": "content",
+  "text": "https://x.y/<:n:123>",
+  "editor": [
+   [
+    [
+     12,
+     20,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "a custom emoji in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/<:n:123>>",
+  "editor": [
+   [
+    [
+     13,
+     21,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "a custom emoji after a backslash",
+  "surface": "content",
+  "text": "\\<:n:123>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "a custom emoji as a link's label",
+  "surface": "content",
+  "text": "[<:n:123>](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "an animated custom emoji in a link's address",
+  "surface": "content",
+  "text": "[x](https://x.y/<a:n:123>)",
+  "editor": [
+   [
+    [
+     16,
+     25,
+     "<a:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     16,
+     25
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "an animated custom emoji in a bare link",
+  "surface": "content",
+  "text": "https://x.y/<a:n:123>",
+  "editor": [
+   [
+    [
+     12,
+     21,
+     "<a:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "link address",
+  "name": "an animated custom emoji in an angle-bracket link",
+  "surface": "content",
+  "text": "<https://x.y/<a:n:123>>",
+  "editor": [
+   [
+    [
+     13,
+     22,
+     "<a:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     22
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "backslash",
+  "name": "an animated custom emoji after a backslash",
+  "surface": "content",
+  "text": "\\<a:n:123>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "link label",
+  "name": "an animated custom emoji as a link's label",
+  "surface": "content",
+  "text": "[<a:n:123>](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character as a link's label",
+  "surface": "embedTitleWithUrl",
+  "text": "[🙂](https://x.y)",
+  "editor": [
+   [
+    [
+     1,
+     3,
+     "🙂"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     1,
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character in a bare link",
+  "surface": "embedTitleWithUrl",
+  "text": "https://x.y/🙂",
+  "editor": [
+   [
+    [
+     12,
+     14,
+     "🙂"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     14
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character in an angle-bracket link",
+  "surface": "embedTitleWithUrl",
+  "text": "<https://x.y/🙂>",
+  "editor": [
+   [
+    [
+     13,
+     15,
+     "🙂"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     15
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character right after a host",
+  "surface": "embedTitleWithUrl",
+  "text": "https://x.y🙂",
+  "editor": [
+   [
+    [
+     11,
+     13,
+     "🙂"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     11,
+     13
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name as a link's label",
+  "surface": "embedTitleWithUrl",
+  "text": "[:smile:](https://x.y)",
+  "editor": [
+   [
+    [
+     1,
+     8,
+     ":smile:"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     1,
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name in a bare link",
+  "surface": "embedTitleWithUrl",
+  "text": "https://x.y/:smile:",
+  "editor": [
+   [
+    [
+     12,
+     19,
+     ":smile:"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     19
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name in an angle-bracket link",
+  "surface": "embedTitleWithUrl",
+  "text": "<https://x.y/:smile:>",
+  "editor": [
+   [
+    [
+     13,
+     20,
+     ":smile:"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name right after a host",
+  "surface": "embedTitleWithUrl",
+  "text": "https://x.y:smile:",
+  "editor": [
+   [
+    [
+     11,
+     18,
+     ":smile:"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     11,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji as a link's label",
+  "surface": "embedTitleWithUrl",
+  "text": "[<:n:123>](https://x.y)",
+  "editor": [
+   [
+    [
+     1,
+     9,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     1,
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji in a bare link",
+  "surface": "embedTitleWithUrl",
+  "text": "https://x.y/<:n:123>",
+  "editor": [
+   [
+    [
+     12,
+     20,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji in an angle-bracket link",
+  "surface": "embedTitleWithUrl",
+  "text": "<https://x.y/<:n:123>>",
+  "editor": [
+   [
+    [
+     13,
+     21,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji right after a host",
+  "surface": "embedTitleWithUrl",
+  "text": "https://x.y<:n:123>",
+  "editor": [
+   [
+    [
+     11,
+     19,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     11,
+     19
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character as a link's label",
+  "surface": "embedTitle",
+  "text": "[🙂](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character in a bare link",
+  "surface": "embedTitle",
+  "text": "https://x.y/🙂",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character in an angle-bracket link",
+  "surface": "embedTitle",
+  "text": "<https://x.y/🙂>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a Unicode character right after a host",
+  "surface": "embedTitle",
+  "text": "https://x.y🙂",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name as a link's label",
+  "surface": "embedTitle",
+  "text": "[:smile:](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name in a bare link",
+  "surface": "embedTitle",
+  "text": "https://x.y/:smile:",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name in an angle-bracket link",
+  "surface": "embedTitle",
+  "text": "<https://x.y/:smile:>",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a name right after a host",
+  "surface": "embedTitle",
+  "text": "https://x.y:smile:",
+  "editor": [
+   [
+    [
+     11,
+     18,
+     ":smile:"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     11,
+     18
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji as a link's label",
+  "surface": "embedTitle",
+  "text": "[<:n:123>](https://x.y)",
+  "editor": [
+   []
+  ],
+  "oracle": [
+   []
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji in a bare link",
+  "surface": "embedTitle",
+  "text": "https://x.y/<:n:123>",
+  "editor": [
+   [
+    [
+     12,
+     20,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     12,
+     20
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji in an angle-bracket link",
+  "surface": "embedTitle",
+  "text": "<https://x.y/<:n:123>>",
+  "editor": [
+   [
+    [
+     13,
+     21,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     13,
+     21
+    ]
+   ]
+  ]
+ },
+ {
+  "group": "url variant",
+  "name": "a custom emoji right after a host",
+  "surface": "embedTitle",
+  "text": "https://x.y<:n:123>",
+  "editor": [
+   [
+    [
+     11,
+     19,
+     "<:n:123>"
+    ]
+   ]
+  ],
+  "oracle": [
+   [
+    [
+     11,
+     19
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,89 @@
+import { Editor, Transforms } from 'slate';
+import {
+  beforeAll, describe, expect, it, vi,
+} from 'vitest';
+
+import isEmojiElement from '../common';
+import flattenNodeText from '../flattenNodeText';
+import getInitialValue from '../getInitialValue';
+import { editorHolding, settle } from '../../__tests__/helpers/keystrokes';
+import engineControls from '../../__tests__/helpers/data/emojiEngineControls.json';
+
+import type { Element } from 'slate';
+import type { Surface } from '~/utils/markdown/engine';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+beforeAll(async () => { await startEngine(); });
+
+type LineElements = { text: string; elements: Array<[number, number, string]> };
+
+const elementsOf = (lines: Element[]): LineElements[] => lines.map((line) => {
+  const elements: Array<[number, number, string]> = [];
+  let from = line.type === 'blockQuote' ? (line.quotePrefix ?? '> ').length : 0;
+  line.children.forEach((child) => {
+    if (isEmojiElement(child)) elements.push([from, from + child.source.length, child.source]);
+    from += isEmojiElement(child) ? child.source.length : (child as { text: string }).text.length;
+  });
+  return { text: flattenNodeText(line), elements };
+});
+
+const partialOn = (surface: Surface) => surface === 'embedTitle' || surface === 'embedTitleWithUrl';
+
+async function typed(text: string, surface: Surface = 'content'): Promise<LineElements[]> {
+  const editor = editorHolding('', surface, partialOn(surface));
+  Transforms.select(editor, Editor.start(editor, []));
+  for (const key of Array.from(text)) {
+    if (key === '\n') editor.insertBreak();
+    else editor.insertText(key);
+    // eslint-disable-next-line no-await-in-loop
+    await settle();
+  }
+  return elementsOf(editor.children as Element[]);
+}
+
+const CONTROLS: Array<[string, string, LineElements[]]> = [
+  ['a character emoji then a name', '\u{1F604}:smile:', [{ text: '\u{1F604}:smile:', elements: [[0, 2, '\u{1F604}'], [2, 9, ':smile:']] }]],
+  ['a name then a character emoji', ':smile:\u{1F604}', [{ text: ':smile:\u{1F604}', elements: [[0, 7, ':smile:'], [7, 9, '\u{1F604}']] }]],
+  ['two character emoji side by side', '\u{1F604}\u{1F604}', [{ text: '\u{1F604}\u{1F604}', elements: [[0, 2, '\u{1F604}'], [2, 4, '\u{1F604}']] }]],
+  ['an emoji after an escaped asterisk', '\\*a\u{1F604}', [{ text: '\\*a\u{1F604}', elements: [[3, 5, '\u{1F604}']] }]],
+  ['an emoji after an escaped underscore', 'a\\_b\u{1F604}', [{ text: 'a\\_b\u{1F604}', elements: [[4, 6, '\u{1F604}']] }]],
+  ['an emoji newer than the site\'s table', '\u{1FAE9}', [{ text: '\u{1FAE9}', elements: [[0, 2, '\u{1FAE9}']] }]],
+  ['an emoji in bold', '**\u{1F642}**', [{ text: '**\u{1F642}**', elements: [[2, 4, '\u{1F642}']] }]],
+  ['an emoji in inline code', '`\u{1F642}`', [{ text: '`\u{1F642}`', elements: [] }]],
+  ['an emoji in a code block', '```\n\u{1F642}\n```', [{ text: '```', elements: [] }, { text: '\u{1F642}', elements: [] }, { text: '```', elements: [] }]],
+  ['an escaped emoji, then an emoji', '\\\u{1F642}\u{1F642}', [{ text: '\\\u{1F642}\u{1F642}', elements: [[3, 5, '\u{1F642}']] }]],
+  ['an emoji on the second line of a bold run opened on the first', '**a\n\u{1F604}**', [{ text: '**a', elements: [] }, { text: '\u{1F604}**', elements: [[0, 2, '\u{1F604}']] }]],
+];
+
+describe('the emoji elements of a line, each at its character range, and the line\'s text, as hand-written literals under content\'s mask', () => {
+  it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+    expect(elementsOf(getInitialValue(text, 'content', false) as Element[])).toEqual(expected);
+  });
+
+  it.each(CONTROLS)('for %s, typed one character at a time', async (_name, text, expected) => {
+    expect(await typed(text)).toEqual(expected);
+  });
+});
+
+type EngineControl = { name: string; surface: Surface; text: string; expected: LineElements[] };
+
+const ENGINE_CONTROLS = (engineControls as EngineControl[])
+  .map((c) => [c.name, c.surface, c.text, c.expected] as const);
+
+describe('the emoji elements of a line holding a link address, a backslash or a link label, as Discord\'s engine gives them, frozen', () => {
+  it('cover each form in three link addresses, after a backslash and as a label, and the url variant\'s link members', () => {
+    expect((engineControls as EngineControl[]).length).toBe(84);
+  });
+
+  it.each(ENGINE_CONTROLS)('for %s on %s, loaded', (_name, surface, text, expected) => {
+    const loaded = getInitialValue(text, surface, partialOn(surface)) as Element[];
+    expect(elementsOf(loaded)).toEqual(expected);
+  });
+
+  it.each(ENGINE_CONTROLS)('for %s on %s, typed one character at a time', async (_name, surface, text, expected) => {
+    expect(await typed(text, surface)).toEqual(expected);
+  });
+});

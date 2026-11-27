@@ -1,0 +1,46 @@
+import { writeFileSync } from 'fs';
+import { beforeAll, it, vi } from 'vitest';
+
+import isEmojiElement from '../common';
+import getInitialValue from '../getInitialValue';
+
+import type { Element } from 'slate';
+
+import { nativeEmojiSpans } from '~/utils/markdown/__tests__/helpers/discordOracle';
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+beforeAll(async () => { await startEngine(); });
+
+const FORMS: Array<[string, string]> = [
+  ['a Unicode character', '\u{1F642}'], ['a ZWJ sequence', '\u{1F468}‍\u{1F469}‍\u{1F467}'], ['a skin-tone sequence', '\u{1F44D}\u{1F3FD}'],
+  ['a keycap', '1️⃣'], ['a flag', '\u{1F1EC}\u{1F1E7}'], ['a tag sequence', '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}'],
+  ['VS-16 presentation', '❤️'], ['an emoji newer than the site\'s table', '\u{1FAE9}'], ['a name', ':smile:'], ['a name holding an emoji', ':\u{1F642}:'],
+  ['a custom emoji', '<:n:123>'], ['an animated custom emoji', '<a:n:123>'],
+];
+const URL_FORMS = FORMS.filter(([n]) => ['a Unicode character', 'a name', 'a custom emoji'].includes(n));
+type Row = { group: string; name: string; surface: string; text: string; editor: Array<Array<[number, number, string]>>; oracle: number[][][] };
+const rows: Row[] = [];
+const editorElements = (text: string, surface: any) => (getInitialValue(text, surface, surface === 'embedTitle' || surface === 'embedTitleWithUrl') as Element[]).map((line) => {
+  const out: Array<[number, number, string]> = []; let from = line.type === 'blockQuote' ? (line.quotePrefix ?? '').length : 0;
+  line.children.forEach((c: any) => { if (isEmojiElement(c)) out.push([from, from + c.source.length, c.source]); from += isEmojiElement(c) ? c.source.length : c.text.length; });
+  return out;
+});
+const add = (group: string, name: string, surface: any, text: string) => rows.push({ group, name, surface, text, editor: editorElements(text, surface), oracle: text.split('\n').map((l) => nativeEmojiSpans(surface, l)) });
+
+it('probe', () => {
+  for (const [n, f] of FORMS) {
+    add('link address', `${n} in a link's address`, 'content', `[x](https://x.y/${f})`);
+    add('link address', `${n} in a bare link`, 'content', `https://x.y/${f}`);
+    add('link address', `${n} in an angle-bracket link`, 'content', `<https://x.y/${f}>`);
+    add('backslash', `${n} after a backslash`, 'content', `\\${f}`);
+    add('link label', `${n} as a link's label`, 'content', `[${f}](https://x.y)`);
+  }
+  for (const surface of ['embedTitleWithUrl', 'embedTitle']) for (const [n, f] of URL_FORMS) {
+    add('url variant', `${n} as a link's label`, surface, `[${f}](https://x.y)`);
+    add('url variant', `${n} in a bare link`, surface, `https://x.y/${f}`);
+    add('url variant', `${n} in an angle-bracket link`, surface, `<https://x.y/${f}>`);
+    add('url variant', `${n} right after a host`, surface, `https://x.y${f}`);
+  }
+  writeFileSync(process.env.EC_OUT!, JSON.stringify(rows, null, 1));
+});

@@ -1,0 +1,26 @@
+import json,subprocess,sys,os
+X,V=sys.argv[1],sys.argv[2]
+T='src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts'
+WP='src/components/SlateEditor/utils/withPasses.ts'; EL='src/components/SlateEditor/utils/emojiLift.ts'
+runs=[('tip',None,None,None),
+ ('the emoji decision reads the line with its backslashes dropped',WP,"  return emojiLayout(surface, lineText(line))?.emojis;","  return emojiLayout(surface, lineText(line).replace(/\\\\/g, ''))?.emojis;"),
+ ('the emoji layout ignores the surface mask',EL,"  const tree = parseLossless(surface, text);","  const tree = parseLossless('content', text);"),
+ ('every emoji form the engine left as text is lifted too',EL,"  layout.emojis.sort((a, b) => a.start - b.start);","  [...text.matchAll(/<a?:\\w+:\\d+>|:[a-z_]+:|\\p{Regional_Indicator}{2}|[0-9#*]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}/gu)].forEach((m) => { if (!layout.emojis.some((e) => m.index >= e.start && m.index < e.end)) layout.emojis.push({ start: m.index, end: m.index + m[0].length, source: m[0], src: '', alt: m[0], title: '', custom: false }); });\n  layout.emojis.sort((a, b) => a.start - b.start);"),
+ ('an emoji after a link address is dropped',WP,"  return emojiLayout(surface, lineText(line))?.emojis;","  return emojiLayout(surface, lineText(line))?.emojis.filter((e) => !/https?:\\/\\//.test(lineText(line).slice(0, e.start)));"),
+]
+res=[]
+for i,(name,f,old,new) in enumerate(runs):
+    orig=None
+    if f:
+        p=os.path.join(X,f); orig=open(p).read(); assert orig.count(old)==1,name; open(p,'w').write(orig.replace(old,new))
+    free=int(subprocess.run(['sh','-c',"free -m | awk '/Mem:/{print $7}'"],capture_output=True,text=True).stdout.strip())
+    M=min(3072,free-1024); out=os.path.join(V,f'run-{i}.json')
+    cmd=['systemd-run','--user','--scope','-q','-p','MemoryMax=%dM'%M,'-p','RuntimeMaxSec=900','unshare','-rn','sh','-c',f"ip link set lo up; npx vitest run --project node --maxWorkers=1 --reporter=json --outputFile={out} {T}"]
+    with open(os.path.join(V,f'run-{i}.stdout.txt'),'w') as so, open(os.path.join(V,f'run-{i}.stderr.txt'),'w') as se:
+        rc=subprocess.run(cmd,cwd=X,stdout=so,stderr=se).returncode
+    if orig is not None: open(os.path.join(X,f),'w').write(orig)
+    t=json.load(open(out))
+    fails=[a['title'] for r in t['testResults'] for a in r['assertionResults'] if a['status']=='failed']
+    res.append({'run':name,'exit':rc,'total':t['numTotalTests'],'failed':len(fails),'failures':fails,'M':M})
+json.dump(res,open(os.path.join(V,'controls-runs.json'),'w'),ensure_ascii=False,indent=1)
+for r in res: print(r['run'],'| exit',r['exit'],'| total',r['total'],'| failed',r['failed'])
