@@ -1,4 +1,4 @@
-# Brief — implementer, plan 020, M2 fix round for UAT-1 (the lost keystroke)
+# Brief — implementer, plan 020, M2 fix round for UAT-1 (the lost keystroke) and UAT-2 (React error #185)
 
 Duties negated: none.
 
@@ -21,7 +21,13 @@ document `implementation/020-slate-editor-rebuild-m2-implementation.md` (last co
   path a real pointer click takes (the selection landing in the void's `data-slate-zero-width` text, then a typed key), is seen red
   at `e97cc3b`, and green at your fix. Where the DOM project cannot reproduce that path faithfully, say so in your document and
   record the browser run that is the red (Test Conventions, environment-fidelity convention).
-- **M2's cap** (block 14:09Z) holds. UAT-2, UAT-3 and UAT-4 are Planner batch stated limits (plan R-31), not this round's work. A
+- **UAT-2 MEDIUM joins this round, by his selection** (rulings block "2026-11-27T17:21Z"): React error #185 ("Maximum update depth
+  exceeded") raised as a page error during UAT's caret walk, its stack ending in an editor `onChange` (`uat/020-slate-editor-rebuild-uat.md`
+  lines 129-135; `verification/020/uat/walk/c/C3-run2-observed.json`). Production raises it too: 2 of 6 runs of the same walk on
+  hooks.gg, every error in the build phase (typing, Enter, Control+Home), `verification/020/steering/uat2-production-walk/`. Reproduce
+  it on a development build so the loop is named, fix it with a red that is seen to fail, and record the run at the base beside it.
+  The plan's X-20 is being re-folded by the planner to match.
+- **M2's cap** (block 14:09Z) holds otherwise. UAT-3 and UAT-4 are Planner batch stated limits (plan R-31), not this round's work. A
   further gap below HIGH you find goes to this thread as a candidate stated limit, not a fix. A class sweep for UAT-1's class is owed
   as on every fix round.
 - The flow is decided (AC-2.6, B-14: Discord's behaviour, D-7). A fix that would need a different flow decision comes to this thread

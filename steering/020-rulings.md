@@ -826,3 +826,19 @@ block 14:13Z told him the cap's limits but put no question on what a UAT-2 limit
 naming the loop; the fix brief line 24 now excludes it) or (b) it ships as a limit and "without an error" is restated to him.
 Before the prompt: a `general-purpose-sonnet` refutation helper runs UAT's walk on production (headless, not signed in, nothing
 saved, `MemoryMax=2G`), and at the tip only if a server already serves port 3000. The prompt is put on its result.
+
+## 2026-11-27T17:21Z — selection: UAT-2 joins the fix round (F-28)
+
+Ledger: hooks `steering/selection-ledger/2026-11-27.md`, block "2026-11-27T17:21Z — steering-020". Put 16:46Z, answered 17:21Z, by
+selection; wording this thread's. Options: *Agent: add it to the fix round (Recommended)* (the Opus builder also reproduces it on a
+dev build to name the loop and fixes it; review, QA and UAT re-check; the round and the release take longer) / *Agent: ship it as a
+known limit* (recorded as production's behaviour today; the planner restates "without an error" to him as its own question).
+**Chosen: "Agent: add it to the fix round (Recommended)"**.
+- Premise, run before the prompt (`general-purpose-sonnet`, UAT's walk ported faithfully, headless chromium, fresh signed-out context
+  per run, nothing saved, `MemoryMax=2G`): production hooks.gg raised #185 in 2 of 6 runs (`grep -c 'error #185'` per log: 0,0,5,2,0,0),
+  every error in the build phase, the same minified frames `rk ry ox oE` as the tip's; evidence copied to
+  `verification/020/steering/uat2-production-walk/`. Tip not run (port 3000 not serving, `000`); the tip's data is UAT's (2 of 4).
+  Limit: the commit hooks.gg serves was not read by the helper.
+- Words the prompt replaced: UAT-2, F-28, X-20, RK-1, React #185, `e97cc3b`, `48eb60a`.
+Effect: overrides M2's cap for UAT-2 alone. The fix brief (not yet launched) now carries UAT-2. Told: `planner-hooks-020` (X-20 out of
+the stated limits, D-10 widened; its next revision), `critic-hooks-020` (F-28's answer). UAT-3 and UAT-4 stay limits.
