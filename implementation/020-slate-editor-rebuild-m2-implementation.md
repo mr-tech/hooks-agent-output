@@ -107,20 +107,36 @@ Round 1's fix touches no user-visible surface: it changes test files only.
 
 Kept current at each checkpoint; the latest only.
 
-- **Commits on `chain/020-slate-editor-rebuild`:** M2 at `8de3c54`, `3e92c58`, `3184bbb`, `e7034bc` and `5bdb967` (handed to code
-  review, which REJECTED it in Round 1, record `6b835738`). Round 1's fix, test files only: `6d30cf3` (CR-1 to CR-6) and `e75fb7c`
-  (the Backspace helper in its own module, so the fence keystroke fixtures load no editor modules).
-- **State at 03:07Z:** website HEAD `e75fb7c`, nothing uncommitted under `src` (the untracked `.playwright-mcp/` is not this
-  chain's). Every run cited is under `verification/020/implementation/fix1/`. No process of mine is running. The scratchpad's
-  clone and mutation work folders are emptied at run end; none is kept. Messages: steering-020's 02:54Z caps message needed no
-  reply (recorded under § Runs and the box). The hand-off went to `code-reviewer-hooks-020` by SendMessage (msg `d946de0b`),
-  naming this document at record `3959dd7a` and `Handoff-At` `e75fb7c`. Checkpoint at steering-020's ask (prefix past the
-  threshold), at that seam; the scratchpad is empty and nothing is kept.
-- **Next:** code review's sub-entry of Round 1 on `5bdb967..e75fb7c`. On a further finding, the same form: red first, the Class
-  Sweep table re-run, the narrowed mutants (`fix1/mutants-fix1-tip.json`) re-run at the new tip, the whole suite read by its exit
-  code, then the convention check.
-- **Open for review, owed to QA Phase 2:** the timed limbs' full runs (`EDITOR_BENCH_BASE=verification/020/implementation/bench-base.json`);
-  AN-9's fence members in the history row; the link-URL, url-variant and 22 link emoji members of AC-2.7 (not added).
+Written 2026-11-27T23:1xZ at the checkpoint steering-020 asked for (block 22:07Z), at the UAT-2 hand-off seam.
+
+- **Done:** the UAT fix round's UAT-2 limb, website `1879fb1` (fix), `dfaec3c` and `5b06c2e` (tests), on
+  `chain/020-slate-editor-rebuild`, HEAD `5b06c2e`. The tree is clean but for the carried `.playwright-mcp/`. It was handed to
+  `code-reviewer-hooks-020` by SendMessage (msg `e0e6ea85`), naming this document at record `bb61f7da`. Plan Status In Progress
+  (R-35, `f0ff33ec`).
+- **Next, UAT-1 (steering's GO, block 22:07Z):** the click limb (D-13: a click on the picture selects the emoji; a typed key
+  replaces it; Backspace and Delete remove it) and the arrow limb (D-12: one press crosses an emoji each way), under revision 13's
+  AC-2.6 rows (`223080f5`; critic APPROVED `7f64be47`). Read QA's § Phase 1 re-key on revision 13 (`d9a52874`) before the reds. It
+  obliges mousedown and click on the rendered picture, never `Transforms.select`, arrow presses read one by one, and its listed
+  controls. B-14's expected values are (i) `avb` then `avzb`; (ii) and (iii) `ab` then `azb`; (iv) `ay🙂b`; (v) `a🙂wb`.
+- **Approach in flight for UAT-1:**
+  - Arrows: Slate's `isSelectable` set false for emoji elements in `withLineModel`. Slate 0.123 reads it only in
+    `Editor.positions`, which then yields the point before or after the element, never inside.
+  - Base reading, both arrows: one press stops inside the void and the next key is dropped (`fix-uat/red/probe-arrows-e97cc3b.txt`;
+    probe `red/SlateEditor.probe-arrows.test.tsx.txt`).
+  - Click: a DOM caret on the picture maps through slate-react's selectionchange handler to `[0,1,0]@0` (the browser's reading).
+    D-13 wants the element selected there, so a repair in the passes' `onChange` re-aimed to select the element. The form,
+    collapsed on the void or expanded over it, is the implementer's (AC-2.6 click row), so a typed key replaces it.
+  - Held, superseded: `fix-uat/held-uat1-click-limb.patch` (caret after the element, revision 12). Its helpers `placeDomCaret` and
+    `pressCharacter` and its jsdom notes still serve: the 0 ms debounce plus a microtask flush is needed, and a 150 ms advance trips
+    Slate's focus retry. The dead `isSelectionChange` branch of `utils/onChange.ts` is UAT-1's class (slate-react calls
+    `onValueChange` only with a non-selection op) and is dispositioned in that round's Class Sweep.
+- **Browser check for UAT-1:** the dev server is stopped. Its restart is the command in § The UAT fix round, Test execution.
+- **Nothing uncommitted, no evidence unrecorded.** Every run cited is under `verification/020/implementation/fix-uat/`, committed at
+  `bb61f7da`. No process of mine is running. The scratchpad is emptied at this checkpoint; nothing in it is kept.
+- **Messages:** steering-020 has the UAT-2 finding and the stated limit (msg `d7998406`, answered 22:07Z). The critic's revision 13
+  approval came direct. No question is open.
+- **Still owed to QA Phase 2 from M2:** the timed limbs' full runs; AN-9's fence members in the history row; AC-2.7's link-URL,
+  url-variant and 22 link emoji members (not added).
 
 ## Test files: dispositions
 
