@@ -111,7 +111,9 @@ Kept current at each checkpoint; the latest only.
 - **State at 03:07Z:** website HEAD `e75fb7c`, nothing uncommitted under `src` (the untracked `.playwright-mcp/` is not this
   chain's). Every run cited is under `verification/020/implementation/fix1/`. No process of mine is running. The scratchpad's
   clone and mutation work folders are emptied at run end; none is kept. Messages: steering-020's 02:54Z caps message needed no
-  reply (recorded under § Runs and the box).
+  reply (recorded under § Runs and the box). The hand-off went to `code-reviewer-hooks-020` by SendMessage (msg `d946de0b`),
+  naming this document at record `3959dd7a` and `Handoff-At` `e75fb7c`. Checkpoint at steering-020's ask (prefix past the
+  threshold), at that seam; the scratchpad is empty and nothing is kept.
 - **Next:** code review's sub-entry of Round 1 on `5bdb967..e75fb7c`. On a further finding, the same form: red first, the Class
   Sweep table re-run, the narrowed mutants (`fix1/mutants-fix1-tip.json`) re-run at the new tip, the whole suite read by its exit
   code, then the convention check.
