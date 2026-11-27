@@ -765,3 +765,12 @@ steering-coordinator)". Put in plain text instead, and the turn ends. His reply 
 - Told with Q1: the cap (block 14:09Z), with its hours and spend; UAT-2, UAT-3 and UAT-4 go as stated limits.
 Words his text replaced: UAT-1 to UAT-5, B-14, B-13, B-3, React #185, V-123, `implementer-hooks-020`, `rtk`, `e97cc3b`, `48eb60a`.
 owner-wait notice sent (key `uat-1-disposition`).
+
+## 2026-11-27T14:24Z — standing check: the planner briefed on the cap's three stated limits; a held act lodged
+
+No reply from him since 14:13Z. Prompts are still off (`ls -d ~/.claude/state/prompt-gate-off`: present). Every session of the
+chain is idle with its wake armed, and no prompt is open. Box: oom count 17; usage live, session 11%, weekly_all 85%.
+The brief to `planner-hooks-020` (SendMessage 14:24Z) had been due since block 14:09Z, and this thread had held it behind Q1.
+It asks the planner to register UAT-2, UAT-3 and UAT-4 as Planner batch stated limits under the cap, with UAT-1 held for his
+answer. Lodged in `~/.claude/agents/INBOX.md` (FYI, steering-020) under his command (block 11-26 17:40Z), with the cap missed
+since about 12:07Z as a related item. Check re-armed: `336f252e`, 14:54Z.
