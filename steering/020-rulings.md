@@ -865,3 +865,15 @@ So a `browser-walker` helper (test account, the test server's #slate-oracle-walk
 box and production hooks.gg (signed out, nothing saved): one arrow press each way across `a🙂b`, a key at each stop, and a click on
 the picture. Evidence `verification/020/steering/arrow-oracle/`. Where Discord crosses in one press, D-7 answers it and the
 implementer is told, citing this block; otherwise it goes to him as a selection.
+
+## 2026-11-27T21:51Z — Discord's box: arrows cross in one press; a click on the picture selects it; implementer holds both limbs
+
+The walk (`verification/020/steering/arrow-oracle/README.md`; screenshots kept untracked, captured media): Discord's box, `a🙂b`:
+End, Left, Left, `y` → `ay🙂b`; Home, Right, Right, `w` → `ax🙂wb` (one press crosses the emoji each way). A click on the picture
+then `v` → `avb`, the emoji replaced (read this turn on `walkA-A3.png`: the box shows `avb`). hooks.gg today: the first arrow press
+stops inside the emoji and drops the key (a third press is needed rightward), and a click then `v` drops `v`.
+This thread's reading: the click result departs from the plan's own row (AC-2.6 "a caret placed inside an emoji element → after the
+element", B-14 `a🙂zb`, both citing research P1-9), so D-7 would change a criterion, and the standing D-7 reading sends a question it
+would decide to him with his words quoted. Both limbs go to him as one selection after a repeat walk (`repeat/`, 3 runs a case,
+the selection read before typing) tries to refute the click result. `implementer-hooks-020` told to hold the click limb too and keep
+on UAT-2 (SendMessage 21:5xZ).
