@@ -792,3 +792,24 @@ value statement's text, so this is put. It goes in plain text (prompts still off
   browser figures against the released editor's) / *Agent: keep the sentence as written* (the plan states the frame claim with
   UAT-3 recorded beside it as a known limit).
 - The planner says a ship-as-limit answer to Q1 puts "without … a lost keystroke" through the same treatment, in a later prompt.
+
+## 2026-11-27T16:32Z — selection: UAT-1 fixed on Opus (his launch); UAT-5 not a workaround; the planner's sentence for UAT-3
+
+Prompts back on (coordinator, 15:3xZ; `ls -d ~/.claude/state/prompt-gate-off`: absent, 15:33Z), so blocks 14:13Z and 14:25Z were
+re-put as one selection of three questions. Ledger: hooks `steering/selection-ledger/2026-11-27.md`, block "2026-11-27T16:31Z —
+steering-020". Put 15:33Z, answered 16:31Z, by selection; question and option wording this thread's (ledger holds it whole).
+- Q1 lost key: *You: relaunch on Opus (Recommended)* / *Agent: fix on default model* / *Agent: ship as a known limit*. **Chosen:
+  "You: relaunch on Opus (Recommended)"**.
+- Q2 find re-run: *Agent: no, it followed the fix (Recommended)* / *Agent: yes, a workaround*. **Chosen: "Agent: no, it followed
+  the fix (Recommended)"**. UAT-5 is closed as not a workaround: rtk's own refusal names the remedy taken.
+- Q3 speed claim: *Agent: planner's wording (Recommended)* / *Agent: only 'faster than today'* / *Agent: keep it as written*.
+  **Chosen: "Agent: planner's wording (Recommended)"**, the wording quoted in block 14:25Z, `planner-hooks-020`'s.
+- Words the prompt replaced: UAT-1, UAT-3, UAT-5, B-14, V-123, `implementer-hooks-020`, `tlaunch`, `rtk find`, AC-2.10, plan line 164.
+- Premises, read this turn (15:33Z): UAT-1's text and its production reproduction, `uat/020-slate-editor-rebuild-uat.md` lines
+  122-126; the 46-63 ms and 60-83 ms figures, its lines 68 and 137; rtk's refusal text, `strings $(which rtk)`; `tlaunch`, a shell
+  function of his (`~/.bash_aliases` line 564), runnable from his shell only; chain branch HEAD `e97cc3b`, website tree clean but the
+  carried `.playwright-mcp/`.
+Effect: the implementer fix round waits on his launch, brief `steering/020-brief-implementer-uat1.md`; once live, this thread reads
+its transcript's model (a Sonnet reading goes back to him). Q1 and Q3 go to `planner-hooks-020` (the sentence folds at its next
+pass; a fix round is not a ship-as-limit, so no "lost keystroke" sentence is owed). Q2 and Q1 go to `uat-hooks-020`, whose UAT-5
+asked the ruling and whose walk re-runs at the fix's SHA. owner-wait `uat-1-disposition` resolved.
