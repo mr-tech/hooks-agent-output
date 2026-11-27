@@ -648,3 +648,25 @@ milestone-level, so it goes to him as a selection before the critic or any furth
 The prompt rests on the planner's conclusions (B-8's backtick read is the same at `48eb60a`; `48eb60a` rewrites U+2019 to `'`; the
 rebuild keeps U+2019). A `general-purpose-sonnet` refutation helper runs them in exports of both commits, capped (13:09Z). The prompt
 is put on its result. Revisions since approval: 1 (revision 9). Gate rounds since revision 8's approval: code review 2, QA Phase 2 1.
+
+## 2026-11-27T13:12Z — selection: revision 9's curly-quote deploy check added
+
+Ledger: hooks `steering/selection-ledger/2026-11-27.md`, block "2026-11-27T13:12Z — steering-020". Put 13:12Z, answered 13:12Z, by
+selection; question and option wording this thread's.
+- Options: *Agent: add the check (Recommended)* (QA reads production once before the release, expecting a straight `'`, and once
+  after the deploy, expecting the curly one, both as the test account with nothing saved; no code change and no new milestone; the
+  critic reads the release step's rewrite, owed either way) / *Agent: don't add it* (the planner removes the check and records that no
+  after-deploy browser check shows the new editor is live; devops still reads from Vercel which commit production deployed; one more
+  planner pass before the critic) / *Discuss first* (hold the critic and the release step; UAT continues).
+  **Chosen: "Agent: add the check (Recommended)"** (by selection).
+- Words his prompt replaced: revision 9 (`3fcc40bc`), M3's limb "Post-deploy observable, the deploy moved (curly quotes kept;
+  AC-2.15)", B-8, QA Phase 3, the JSON view, U+2019 / U+0027, `48eb60a` / `e97cc3b`; Vercel `vercel ls --prod` (devops.md line 18).
+- Premises, read this turn: the delta from `git diff 3fcc40bc^ 3fcc40bc` (plan +45/-24): M3 limbs changed 2 (the curly-quote limb
+  added; the backtick limb reworded to a health check), M2 criteria changed 0. Refutation (`general-purpose-sonnet`, run in exports of
+  `48eb60a` and `e97cc3b`, vitest `--maxWorkers=1` under `MemoryMax=3G`, exit 0 each, 4 of 4): HELD all three. At `48eb60a`, typing
+  `it’s` passes out `it'` (U+0027) at the quote's own write. At `e97cc3b` it passes out U+2019. The 200-line backtick probe at both
+  commits shows no throw and no window error, and line 0 is `a🙂` plus a backtick. Limit: typing went through `editor.insertText`, not
+  a browser `beforeinput` event, and an unhandled rejection would not be caught. Devops's Vercel instrument: `which vercel` →
+  `/usr/local/bin/vercel`; devops.md line 18.
+Effect: the delta is confirmed. Registered as D-8 (plan R-29). The critic opens a new cycle on revision 9. Its first read of a cycle
+runs on the pinned model (V-124, `~/.claude/agents/TODO.md` line 62), so this is a `tmux-agent spawn`.
