@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/678c8fb5-0433-4fb4-9e26-4bfc827ad5c4/scratchpad/mwork/20261127T031035Z-p3474210/mutant-2
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (13 tests | 2 failed) 417ms
+     × of a range holding an emoji element hands the clipboard the range's text, an emoji element by its source, and leaves the message 27ms
+     × of a range across two lines hands the clipboard the range's text, an emoji element by its source, and leaves the message 22ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  2 failed | 5366 passed (5368)
+   Start at  03:19:20
+   Duration  246.53s (transform 7.07s, setup 748ms, import 114.37s, tests 259.54s, environment 78.76s)
+

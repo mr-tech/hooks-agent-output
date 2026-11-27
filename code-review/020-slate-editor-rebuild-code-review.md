@@ -2,10 +2,10 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "5bdb967 — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967, five commits 8de3c54 to 5bdb967)"
+Reviewed-At: "e75fb7c — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c (6d30cf3, e75fb7c), test files only"
 Status: In Review
 Round: 1
-Verdict: REJECTED
+Verdict: APPROVED
 ---
 
 # Code Review: 020 — The editor rebuild: the website's Slate layer on Discord's model
@@ -22,21 +22,17 @@ Verdict: REJECTED
 |------|---------------|---------|---------|
 | 2026-11-27T02:18 | steering-020 (brief `steering/020-brief-code-reviewer.md`, record `cbaa604c`) | Round 1: M2 at the implementation document's `Handoff-At` | Opened. Stage start: the implementation document at `805bb498`, `Handoff-At` `5bdb967`, equal to the chain branch's head when read. |
 | 2026-11-27T02:32 | — | Round 1 verdict | Round 1: REJECTED at `5bdb967` (re-verified at round end: the head is unmoved, and the tree is clean but for the untracked `.playwright-mcp/`). CR-1 MEDIUM at the severity floor (the handler wiring, both probe mutants SURVIVED 5,357 of 5,357); CR-4 MEDIUM; CR-2, CR-3, CR-5 and CR-6 LOW; CR-7 INFO. Probes under `verification/020/code-review/round1/`. Disclosed: one sweep refused by `secret-file-gate-hook` and re-issued in its absolute-path form. |
+| 2026-11-27T03:27 | implementer-hooks-020 (message: fix handed over at website `e75fb7c`; implementation record `3959dd7a`, `Handoff-At` `e75fb7c`) | Round 1 fix sub-entry: `5bdb967..e75fb7c`, test files only | Round 1 fix sub-entry: APPROVED at `e75fb7c`. The head was unmoved at the start and the end, and `src` was clean. Production lines in the fix: 0. Every path is under `__tests__/`: 14 paths, 0 outside (`git diff --quiet 5bdb967 e75fb7c -- . ':(exclude)**/__tests__/**'` exits 0). CR-1 to CR-6 are closed, each with its check captured. Round 1's own probes were re-run at `e75fb7c`: 6 of 6 KILLED, where both handler-wiring mutants SURVIVED at `5bdb967`. Two re-attack mutants of this review's own: 2 of 2 KILLED. Probes under `verification/020/code-review/round1/fix1/`. Handed to QA Phase 2. Disclosed: `stamp-gate-hook` refused this row's first stamp because it was typed ahead of the clock. The stamp was replaced by the `date -u` minute. |
 
 ## Resumption State
 
-Checkpoint at 2026-11-27T02:3xZ, on steering-020's request (prefix past threshold).
-- **Done:** Round 1 of M2 at website `5bdb967` (chain `chain/020-slate-editor-rebuild`, head unmoved at round end): REJECTED,
-  committed at record `6b835738`, plan row R-26 at `7b04038a`. The verdict went to `implementer-hooks-020` (msg
-  `269b293b`), and the hook-block disclosure to `steering-020` (msg `f466f256`; steering has passed it to the owner).
-- **Next:** the implementer's fix-round handoff. Expected test-only, so it is a sub-entry of Round 1, scoped to the fix diff. Then:
-  - re-run CR-1's probe, `verification/020/code-review/round1/run-handler-wiring.sh`, on the fixed SHA (edit `--sha` in a
-    copy, never in place). Each new mounted case must be KILLED under both mutants;
-  - re-run CR-4's backslash probe (`red-evidence-mutants.json`, fourth mutant) against `withPasses.emoji-controls.test.ts`;
-  - re-run the convention check, `id-token-check.sh` (update its SHA in a copy) and `fixture-provenance.mjs`;
-  - confirm CR-2 and CR-3's TDD rows, and CR-5 and CR-6 if taken;
-  - count the fix's production lines (expected 0). On APPROVED, deliver to `qa-hooks-020`.
-- **Uncommitted or mutated:** nothing. The website tree was never written. The exports were removed. The scratchpad is empty.
+Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
+- **Done:** Round 1 of M2 at `5bdb967`: REJECTED (record `6b835738`, plan R-26). Round 1's fix sub-entry at `e75fb7c`:
+  APPROVED. It is committed with this row, and the plan row is next. The verdict goes to `qa-hooks-020` for QA Phase 2.
+- **Next:** none of mine on M2 unless QA routes something back. Per § Round 1 fix sub-entry, a test-only commit QA makes to close
+  a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
+- **Uncommitted or mutated:** nothing. The website tree was never written. The three mutation work folders are empty, because the
+  runner removed its exports.
 - **Questions out:** none.
 
 ## Round 1 — scope, tree and stage start
@@ -378,7 +374,64 @@ go to QA Phase 2's sweep as named residues, by the ids the document gives:
 One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (the bound was removed in `5bdb967`, read in
 `stripCreated`).
 
+## Round 1 fix sub-entry — `5bdb967..e75fb7c`
+
+- **Stage start.** The implementer's message named the implementation document at record `3959dd7a`, `Handoff-At` `e75fb7c`.
+  `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `e75fb7c…` at the start and again at the end, and
+  `git status --porcelain -- src` was empty both times. Every file was read by `git diff 5bdb967 e75fb7c` or `git show e75fb7c:<path>`.
+  Plan revision 8 still stands: the plan's commits since `2db817c6` are registration and Status rows only, so no criterion moved.
+- **Scope.** The fix's 14 paths are all under `src/components/SlateEditor/**/__tests__/`. Checked by
+  `git diff --quiet 5bdb967 e75fb7c -- . ':(exclude)**/__tests__/**'`, which exits 0, and by a file count: 14 paths, 0 outside.
+  An earlier count read from piped output said 3 outside; that was the rtk filter, and the file count supersedes it.
+  - Production lines in the fix: **0**.
+  - The largest count of any round is Round 1's, M2 itself, at well over 20.
+  - So QA Phase 2 is not skipped, and the verdict goes to QA.
+- **Process whose output is the evidence.** The kills cited here are from this review's own Round 1 mutants and two re-attack
+  mutants written in this sub-entry. Each was run by `mutation-run.py` in an export of `e75fb7c`. The implementer's narrowed runs
+  (`implementation/fix1/run-tip-e75fb7c/`) were read, and this review did not rely on them.
+- **Premises read** (each under a minute):
+  - **The wiring the new cases test is the browser's wiring.** slate-react 0.123.0 `Editable`'s `onKeyDown` checks
+    `isEventHandled(event, attributes.onKeyDown)` before it branches on `HAS_BEFORE_INPUT_SUPPORT` (`dist/index.js`). So the prop
+    runs first in jsdom and in a browser alike. Only the unhandled default differs: jsdom takes the `Hotkeys` branch, and a browser
+    takes `beforeinput`. That difference is this sub-entry's Assumption Not Checked.
+  - **The lifted `backspace` is not byte-equal at two sites, and the difference changes nothing.** The bench and the
+    operation-counts member used to call only `onKeyDown`. The helper adds `deleteBackward` where the event is left unhandled. Both
+    sites select `Editor.start(editor, [0])`, where `deleteBackward` is a no-op. The implementer's pass-set comparison
+    (`implementation/fix1/pass-set-5bdb967-e75fb7c.txt`) has `operation-counts` unchanged.
+  - **`engineCodeLines` (CR-5) reads only the engine and the raw text.** A one-line code span cannot mark a line, because its
+    opening newline lies after its closing one. A fence opened mid-line marks only the lines between its newlines.
+- **Dispositions** (each class gone, and the check that fails if it returns):
+
+  | Finding | Class gone? (sweep re-run at `e75fb7c`) | Check that fails if it returns |
+  |---|---|---|
+  | CR-1 | Yes. Events built under the editor: `keydown` (`pressKey`, `helpers/mountedEditor.tsx`) and the clipboard dispatcher (`clipboardEvent`) are new. **A second predicate**, the reference form: the 13 files that import or name `mountEditor`, searched for direct key-method calls. It finds 2 hits, `keystroke.press(mounted.editor, …)` in the fence and inline-code keystroke files. The implementer dispositions them as passes' output on the mount, not wiring, and that is accepted: the class is a handler no DOM event reaches, and `onKeyDown` is now reached. `typeText`'s Enter and carried-marker Backspace go through `pressKey`. Touch handlers: a stated limit, as ruled. | `round1/fix1/run-handler-wiring/`, the whole offline suite (control 5,368 of 5,368, 248 files). `onKeyDown={propsOnKeyDown}` **KILLED**, 13 cases in 4 files: the five-row Backspace column's rows 1 and 2, the carried marker, both single-line Enter refusals, and the corpus drives. `onCopy={undefined}` **KILLED**, exactly the two range copies. Every failure is an `AssertionError`, and no case timed out. The re-attack `round1/fix1/run-wiring-arguments/` also KILLED both of its mutants. Partial mode dropped from the key wiring killed both single-line refusals. Copy wired as cut killed both range copies, on the message text. |
+  | CR-4 | Yes. All 11 `CONTROLS` rows are `{ text, elements: [start, end, source][] }` literals. The ranges were checked by hand against UTF-16 offsets, for example `\*a😄` at `[3, 5]` and `a\_b😄` at `[4, 6]`. | `round1/fix1/run-red-evidence/` (control 224). Backslashes dropped **KILLED** 6 cases, among them `\*a😄` and `a\_b😄`, loaded and typed. Those two stayed green at `5bdb967`, so the falsity signature is met. First span only: KILLED 6. |
+  | CR-2 | Yes, in the record. AC-2.24's TDD row cites this review's second mutant, re-run. `afterHistory` is stated as defence with no driven effect (§ Mutation reconcile note). | `round1/fix1/run-red-evidence/`, the second mutant: KILLED 86 cases. |
+  | CR-3 | Yes. `SlateEditor.engine-unavailable.test.tsx` now has its TDD row. | `round1/fix1/run-red-evidence/`, the first mutant: KILLED 13 cases. |
+  | CR-5 | Yes. The exclusion reads `parseLossless` and `nodeRenderer` and no editor module. The `getInitialValue` and `flattenNodeText` imports are gone from the filter, and `getInitialValue` stays only as the editor under comparison. The bound is a per-surface literal, and the left-out sources are in the failure message. | The implementer's `implementation/fix1/run-cr5b-5bdb967/` and `run-cr5b-6d30cf3/`: the same mutant was caught only by the loose bound before, and by the comparison after. This review read those outputs and did not re-run them. `no test` of this review's own. |
+  | CR-6 | Yes. Both predicates find 1 file at `e75fb7c`, `helpers/backspace.ts`: the exact stub, and `defaultPrevented *: *false`. | No mutant applies (a lift). The implementer's pass-set comparison holds the case count and pass set. |
+
+- **Conventions.** `convention-check.js website --since=48eb60a` gives 47 files, 0 FAIL, 0 CANDIDATE and 25 SKIP, exit 0
+  (`round1/fix1/convention-check.txt`). The SKIP classes are as in Round 1: `.playwright-mcp` images, deleted files, a `.json` file,
+  and the ID-token and basename checks. Those last two were run by `round1/fix1/id-token-check.sh` over the fix (14 files) and the
+  chain (37 files):
+  - no basename hit;
+  - every `.test` basename of the positive form;
+  - 3 title hits, each the `000` of "1,000" (product wording);
+  - the control fires.
+
+  The new titles name surfaces and behaviours. No test in the fix is bug-form, and `pressKey` sits under `__tests__/helpers/`.
+- **Fixture provenance** re-run at `e75fb7c`: exit 0, control firing (`round1/fix1/fixture-provenance.out.txt`). The fix touched no
+  fixture.
+- **New findings: none.**
+
 ## Verdict
+
+**Round 1 fix sub-entry at `e75fb7c`: APPROVED.** CR-1 to CR-6 are closed with captured checks. The fix touches no production line,
+and the production code read in Round 1 is byte-identical at `e75fb7c`. Round 1's routed items stand: CR-7 to UAT, and the
+residues and AC-2.7's three unadded control groups to QA Phase 2.
+
+The Round 1 verdict below is kept as written at `5bdb967`.
 
 **Status**: REJECTED
 **Rationale**: The production code is sound at `5bdb967`, and no finding is a defect in what the editor does:
@@ -427,6 +480,19 @@ All under `agent-output/verification/020/code-review/round1/`, committed with th
   - the first emoji span only: 6 cases of `emoji-controls`, the side-by-side members;
   - backslashes dropped: 2 cases, the escaped emoji only, with `\*a😄` and `a\_b😄` green (CR-4).
 
+Round 1 fix sub-entry, under `round1/fix1/`, committed with that entry's record:
+- `run-handler-wiring.sh` and `run-red-evidence.sh`: copies of Round 1's drivers at `--sha e75fb7c`, reading the Round 1 mutants
+  files unchanged. `run-both.sh` runs them in sequence (`run-both.log`).
+  - `run-handler-wiring/`: 03:10:35Z to 03:23:27Z, MemoryMax 5,061 MB. The control passed, 248 files and 5,368 tests. "2 of 2
+    mutants killed", runner exit 0.
+  - `run-red-evidence/`: 03:23:27Z to 03:24:42Z. The control passed, 224 tests. "4 of 4 mutants killed", runner exit 0.
+- `wiring-arguments-mutants.json` and `run-wiring-arguments.sh`, output in `run-wiring-arguments/`: the re-attack. It covers partial
+  mode dropped from the key wiring, and copy wired as cut. It runs over the typed-text file and the copy file at `e75fb7c`, 03:24:50Z
+  to 03:26:24Z. The control passed, 38 tests. "2 of 2 mutants killed", runner exit 0.
+- `id-token-check.sh` (Round 1's instrument, with the range as arguments). Outputs: `id-token-check-fix.txt` (`5bdb967..e75fb7c`)
+  and `id-token-check-chain.txt` (`48eb60a..e75fb7c`).
+- `convention-check.txt`, `fixture-provenance.out.txt`, and `src-status.txt` (empty: `src` clean at `e75fb7c`).
+
 ## Assumption Not Checked
 
 - **Round 1**: This review assumes that, in a real browser, Ctrl+A over the whole editor yields a Slate selection whose ends equal
@@ -435,9 +501,20 @@ All under `agent-output/verification/020/code-review/round1/`, committed with th
   assumption is false, Ctrl+A then Delete over `> pq` in the browser still leaves an empty quote line saving `> ` (UAT-1's symptom),
   while the node test passes. Owner: UAT, on its local build, at AC-2.9's select-all walk. Also once with the message ending in an
   emoji (`> pq🙂`).
+- **Round 1 fix sub-entry**: This review assumes that, in a real browser, a key the editor's handler leaves unhandled behaves as it
+  does in jsdom. In jsdom, slate-react's `Hotkeys` branch takes it: Enter in a full-markdown editor adds a line at the caret, and
+  Backspace at a plain line's start merges it into the line above. The review does not test it. The mounted key cases prove the
+  wiring in both environments, but their expected text for rows 3 to 5 and for "Enter in a full-markdown editor" is what Slate's
+  default produces through the no-`beforeinput` branch. If the assumption is false, the browser saves a different text for one of
+  those keys while the suite stays green. Example: Backspace at the start of `b` in `>>> a\nb` saves something other than
+  `>>> ab`. Owner: UAT, on its local build at AC-2.9's Backspace walk and AC-2.3's Enter walk.
 
 ## Next Steps
 
+- **Round 1 fix sub-entry, APPROVED at `e75fb7c`. To QA Phase 2** (`qa-hooks-020`): M2 at `e75fb7c`. The production code is
+  byte-identical to `5bdb967`, so Round 1's residues, CR-7 and AC-2.7's three unadded groups carry as listed below.
+- **To UAT**, added: the sub-entry's Assumption Not Checked. In the browser, Backspace at rows 3 to 5 of the column and Enter in a
+  full-markdown editor must save the texts the mounted cases expect.
 - **To the implementer** (`implementer-hooks-020`): the Required Actions above. A fix touching only test files is checked as a
   sub-entry of Round 1 (scoped to the fix diff). The sweeps and probes re-run, `Reviewed-At` moves to the fixed SHA, and the record
   names the fix's production-line count, expected 0.

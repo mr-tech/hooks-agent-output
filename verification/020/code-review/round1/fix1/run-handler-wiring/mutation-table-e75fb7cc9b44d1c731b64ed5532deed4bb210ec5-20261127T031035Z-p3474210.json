@@ -1,0 +1,113 @@
+{
+ "sha": "e75fb7cc9b44d1c731b64ed5532deed4bb210ec5",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/handler-wiring-mutants.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 900.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/handler-wiring-mutants.json",
+   "blob": "97c1d75a2fd947d956fcd7d9dbd3c56b3eef246a"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/fix1/run-handler-wiring/e75fb7cc9b44d1c731b64ed5532deed4bb210ec5-20261127T031035Z-p3474210-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/fix1/run-handler-wiring/e75fb7cc9b44d1c731b64ed5532deed4bb210ec5-20261127T031035Z-p3474210-control-1.stderr",
+   "seconds": 267.05,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 5368,
+   "tests": [],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "CR probe: the editable's key-down handler not wired (Backspace column, carried marker, partial-mode Enter refusal)",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 5368,
+   "control_tests_run": 5368,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx > typing each text of the joins of up to two block atoms one character at a time > hands the message that text in a full-markdown editor",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx > typing each text of 300 seeded block-layer texts one character at a time > hands the message that text in a full-markdown editor",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx > typing each text of the first 400 generator inputs one character at a time > hands the message that text in a full-markdown editor",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a single-line editor adds no line and leaves the text",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Shift+Enter in a single-line editor adds no line and leaves the text"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 256.58,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/fix1/run-handler-wiring/e75fb7cc9b44d1c731b64ed5532deed4bb210ec5-20261127T031035Z-p3474210-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/fix1/run-handler-wiring/e75fb7cc9b44d1c731b64ed5532deed4bb210ec5-20261127T031035Z-p3474210-mutant-1.stderr"
+  },
+  {
+   "id": "CR probe: the editable's copy handler not wired (a range copy falls to slate-dom's own write)",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 5368,
+   "control_tests_run": 5368,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy of a selected range in the mounted editor > of a range holding an emoji element hands the clipboard the range's text, an emoji element by its source, and leaves the message",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy of a selected range in the mounted editor > of a range across two lines hands the clipboard the range's text, an emoji element by its source, and leaves the message"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 247.8,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/fix1/run-handler-wiring/e75fb7cc9b44d1c731b64ed5532deed4bb210ec5-20261127T031035Z-p3474210-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/code-review/round1/fix1/run-handler-wiring/e75fb7cc9b44d1c731b64ed5532deed4bb210ec5-20261127T031035Z-p3474210-mutant-2.stderr"
+  }
+ ],
+ "score": "2 of 2 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; handler-wiring-mutants.json (blob 97c1d75a2fd947d956fcd7d9dbd3c56b3eef246a))"
+}

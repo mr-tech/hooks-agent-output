@@ -1,0 +1,14 @@
+[
+  {
+    "id": "CR re-attack: the key-down handler wired with partial mode dropped (a single-line editor takes full-markdown keys)",
+    "file": "src/components/SlateEditor/index.tsx",
+    "old": "          onKeyDown={useMemo(() => onKeyDown(editor, partialMarkdown, propsOnKeyDown), [])}",
+    "new": "          onKeyDown={useMemo(() => onKeyDown(editor, false, propsOnKeyDown), [])}"
+  },
+  {
+    "id": "CR re-attack: the copy handler wired as the cut handler (a range copy removes the range)",
+    "file": "src/components/SlateEditor/index.tsx",
+    "old": "          onCopy={useMemo(() => onCopy(editor), [])}",
+    "new": "          onCopy={useMemo(() => onCopy(editor, true), [])}"
+  }
+]

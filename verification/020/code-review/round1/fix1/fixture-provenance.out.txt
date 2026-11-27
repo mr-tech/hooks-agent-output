@@ -1,0 +1,6 @@
+PASS historySelections.json cells equal an1.jsonl base rows — 28 cells, 28 equal, 34 base rows; 
+PASS B1_TEXTS equal b1-texts.json (text and line, in order) — 12 helper, 12 source
+PASS QUOTE_LED_PASTES count equals the distinct paste indices the keys name — 41 helper texts, 81 keys, 41 distinct indices; text identity against the probe's ALL list not checked
+PASS every QUOTE_LED_PASTES text starts with "> " or " > " — 41 texts
+PASS control: one shifted offset is detected — cell 3 undo anchor offset +1
+exit=0

@@ -1,0 +1,571 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content
+AssertionError: expected [ '> a\nb', '> a\n\n> b', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> a
++ b",
++   "> a
++
++ > b",
++   "> a
++ >>> b",
++   "# h
++ text
++ - a
++ > q
++ -# s",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:61:87
+     59|
+     60|   it.each([['content', false], ['embedTitle', true]] as const)('hands …
+     61|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     62|   }, 600_000);
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx > typing each text of the joins of up to two block atoms one character at a time > hands the message that text in a full-markdown editor
+AssertionError: expected [ '> a\na', '> a\n', …(62) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> a
++ a",
++   "> a
++ ",
++   "> a
++ >>> a",
++   "> a
++ >>> ",
++   "> a
++  > a",
++   "> a
++   >>> b",
++   "> a
++ >>> > a",
++   "> a
++ ```",
++   "> a
++ ```js",
++   "> a
++ ```c++",
++   "> a
++ ``` js",
++   "> a
++ ```js x",
++   "> a
++ a```",
++   "> a
++ ```a```",
++   "> a
++ foo",
++   "> a
++ 🙂 b",
++   "> 
++ a",
++   "> 
++ ",
++   "> 
++ >>> a",
++   "> 
++ >>> ",
++   "> 
++  > a",
++   "> 
++   >>> b",
++   "> 
++ >>> > a",
++   "> 
++ ```",
++   "> 
++ ```js",
++   "> 
++ ```c++",
++   "> 
++ ``` js",
++   "> 
++ ```js x",
++   "> 
++ a```",
++   "> 
++ ```a```",
++   "> 
++ foo",
++   "> 
++ 🙂 b",
++   "> > a
++ a",
++   "> > a
++ ",
++   "> > a
++ >>> a",
++   "> > a
++ >>> ",
++   "> > a
++  > a",
++   "> > a
++   >>> b",
++   "> > a
++ >>> > a",
++   "> > a
++ ```",
++   "> > a
++ ```js",
++   "> > a
++ ```c++",
++   "> > a
++ ``` js",
++   "> > a
++ ```js x",
++   "> > a
++ a```",
++   "> > a
++ ```a```",
++   "> > a
++ foo",
++   "> > a
++ 🙂 b",
++   "> >>> a
++ a",
++   "> >>> a
++ ",
++   "> >>> a
++ >>> a",
++   "> >>> a
++ >>> ",
++   "> >>> a
++  > a",
++   "> >>> a
++   >>> b",
++   "> >>> a
++ >>> > a",
++   "> >>> a
++ ```",
++   "> >>> a
++ ```js",
++   "> >>> a
++ ```c++",
++   "> >>> a
++ ``` js",
++   "> >>> a
++ ```js x",
++   "> >>> a
++ a```",
++   "> >>> a
++ ```a```",
++   "> >>> a
++ foo",
++   "> >>> a
++ 🙂 b",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx:18:74
+     16|     ['a single-line editor', true],
+     17|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     18|     expect(await typedMismatches(mountedInputs(name, partial), partial…
+       |                                                                          ^
+     19|   }, 300_000);
+     20| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx > typing each text of 300 seeded block-layer texts one character at a time > hands the message that text in a full-markdown editor
+AssertionError: expected [ '> ||#\n_`||\n > \', …(34) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> ||#
++ _`||
++  > \\",
++   ">> >>> ||
++ > ~~
++ >
++  a
++ >> 
++  > ",
++   ">
++ ```c++```>>> >>> 
++ > *>>> `
++ >> ",
++   "> >>> _
++  > `b
++ _
++ ```js
++ >a",
++   "> \\_b
++
++ >`
++ >```b\\",
++   "\\_
++ > 
++ ```c++jsb
++ > 
++ ```jsjsa ",
++   "> ~~
++ ```c++ a#
++ >>> _||",
++   "\\
++ > >  
++ ```js||
++  > __",
++   "> *
++  > *
++ > > _
++ a",
++   ">  
++ >> jsab
++ > jsa
++ ```a
++ ```c++##",
++   "> > 
++ ```js`_js
++ > ```
++
++ ```",
++   " 
++ > js~~
++ > 
++ js||\\",
++   "> *# 
++ >> ```
++ ",
++   "> > _*
++ > ||`\\
++ ```c++ _||
++ >> 
++ >_||",
++   "> 
++ ",
++   "> _a
++ >>> \\`
++ a ~~
++ ```js|| 
++  > > ",
++   "> >>> \\b
++  > a>>> b",
++   "> _||
++ ```js
++ ```
++ #>>> 
++ #
++ ```c++||",
++   ">b
++ > ||```
++  > > ",
++   ">  _
++ ```> 
++
++ >>> js",
++   "#
++ > >>> 
++ ||*
++ ```c++
++ *",
++   "> #js
++ ```~~
++ a
++ >>> >>> 
++ ``` b*#",
++   "> js~~
++ ``` #`
++ >> > *`
++ >>> 
++ >> ~~ ",
++   "> #
++ > js||
++ >>> ```",
++   "> ```>>> > 
++ ``` ",
++   "_
++
++ > 
++ js
++ ``` *",
++   "``` *`
++ ```
++ > 
++ ```a",
++   " > \\
++ > 
++ > `
++ ```c++*\\`
++ ```js||~~",
++   "> 
++ ||||
++ \\||_
++ > 
++ >>> ",
++   "_
++ a
++ > a
++ >> > a
++
++ ```c++#",
++   "> _ #
++ ```c++> ||js
++ > > ```
++  
++ >>> ~~`",
++   "> >>> #`
++ >>> ```> ~~
++ ``` a
++ ||js",
++   "```js_\\
++ ```c++
++ > \\_
++ ```js~~ 
++ ```js> ",
++   "> ~~`
++ ```||a
++ >",
++   "_#
++
++ > 
++ >>> _#||
++ ```c++
++ ",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx:18:74
+     16|     ['a single-line editor', true],
+     17|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     18|     expect(await typedMismatches(mountedInputs(name, partial), partial…
+       |                                                                          ^
+     19|   }, 300_000);
+     20| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx > typing each text of the first 400 generator inputs one character at a time > hands the message that text in a full-markdown editor
+AssertionError: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> __\\[x\\[__
++   - **https://x.y/a(b)c",
++   "> <t:1700000000:d>
++ 1. ||__https://x.y/a*b*c 🙂 https://x.y.__
++ ````[a](https://x.y/🙂)",
++   "-# <game:1558266761101447248> <a@b.co>
++ > 🙂 https://x.y
++ - `*\\<x\\< 2 < 3*`",
++   "> C++
++ > ~~https://x.y/a*b*c 🙂 \\(x\\(~~
++ ||https://x.y/a*b*c 🙂<@1558266761101447248>|| [:smile:](https://example.com/a_b) :🙂:",
++   "™
++ > *[a](https://x.y/🙂)*
++ - ||<id:guide> [<:hooks:1558266761101447248>](https://x.y/a*b*c)||",
++   "> `a*b` <t:1700000000:d> <t:1700000000:F>
++ > ||``\\`x\\` ©`` <id:browse>|| [<:hooks:1558266761101447248>](https://example.com/a_b)
++   - \\[x\\[ \\[x\\[",
++   "> **~~https://x.y/a*b*c🙂 <https://x.y/🙂>~~ <t:1700000000:D> 🪿 \\)x\\) snake_case
++ - _**https://x.y/a*b*c 🙂 ™ <t:1700000000:f>_
++ <id:home>",
++   "# _\\(x\\( snake_case_
++ > 2 < 3 \\:x\\:
++ *``<@&1558266761101447248> [text](https://example.com)",
++   "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``
++ __<t:1700000000:t>
++ ## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")",
++   "- https://x.y🙂
++ > ``[<:hooks:1558266761101447248>](https://x.y)`` https://example.com/a_b 🙂<t:1700000000:x>
++ ### `[<:hooks:1558266761101447248>](https://example.com/a_b)` [dev](dev://branch/main) <t:1700000000:S>",
++   "> __**~~\\>x\\>~~ https://x.y🙂**__
++ __*🇬🇧 <id:customize>*__",
++   "> [text](<https://example.com>)
++ 👨‍👩‍👧
++ - [<:hooks:1558266761101447248>](https://example.com/a_b)",
++   "tail  ™
++ > 🙂
++ - _*<t:1700000000:D>*_ <@1558266761101447248> <t:1700000000:Z>",
++   "> ~~[a](https://x.y/🙂)~~
++ -# __||\\<x\\<||__ \\)x\\) snake_case
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>",
++   "https://example.com/a_b 🙂 <game:1558266761101447248>
++ > ``<t:1700000000:R> [a 🙂 b](https://example.com/a_b)
++ -# <id:guide>https://x.y 🙂",
++   "> x_y
++ 1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>
++   - \\[x\\[",
++   "> https://x.y/a(b)c<t:1700000000:T>
++ -# `**[🙂](https://x.y) <t:1700000000:x>**
++   - ||🙂 https://example.com/a_b||",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx:17:74
+     15|     ['a single-line editor', true],
+     16|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     17|     expect(await typedMismatches(mountedInputs(name, partial), partial…
+       |                                                                          ^
+     18|   }, 300_000);
+     19| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+AssertionError: expected [ '> a\nb', '> a\n\n> b', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> a
++ b",
++   "> a
++
++ > b",
++   "> a
++ >>> b",
++   "# h
++ text
++ - a
++ > q
++ -# s",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '> ab', …(1) ] to deeply equal [ 'ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
+-   [],
++   "> ab",
++   [
++     "line 0: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"> \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '>>> a\nb', [ …(2) ] ] to deeply equal [ 'a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a
++   ">>> a
+  b",
+-   [],
++   [
++     "line 0: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\">>> \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++     "line 1: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it
+AssertionError: expected [ '> ab', [ '1 lines, expected 2' ] ] to deeply equal [ '> a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "> a
+- b",
+-   [],
++   "> ab",
++   [
++     "1 lines, expected 2",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:90:98
+     88|     const mounted = mountEditor('', false);
+     89|     await typeText(mounted, '> a\nb');
+     90|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, '> …
+       |                                                                                                  ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a single-line editor adds no line and leaves the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Shift+Enter in a single-line editor adds no line and leaves the text
+AssertionError: expected [ 'a\nb', 2 ] to deeply equal [ 'ab', 1 ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
+-   1,
++   "a
++ b",
++   2,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:98:69
+     96|     await pressKey(mounted, 'Enter', shiftKey);
+     97|     await act(async () => { await Promise.resolve(); });
+     98|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+

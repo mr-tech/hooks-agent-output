@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/678c8fb5-0433-4fb4-9e26-4bfc827ad5c4/scratchpad/mwork/20261127T031035Z-p3474210/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 9 failed) 34803ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 6318ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 6172ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 5552ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 7166ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 7ms
+     × Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it 13ms
+     × Enter in a single-line editor adds no line and leaves the text 10ms
+     × Shift+Enter in a single-line editor adds no line and leaves the text 8ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx (2 tests | 1 failed) 48550ms
+     × hands the message that text in a full-markdown editor 40786ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx (4 tests | 2 failed) 15973ms
+     × hands the message that text in a full-markdown editor 7852ms
+     × hands the message that text in a full-markdown editor 7657ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 8609ms
+     × hands the message each text of the corpus typed on content 4714ms
+
+ Test Files  4 failed | 244 passed (248)
+      Tests  13 failed | 5355 passed (5368)
+   Start at  03:15:03
+   Duration  255.28s (transform 7.04s, setup 799ms, import 116.09s, tests 275.56s, environment 78.28s)
+

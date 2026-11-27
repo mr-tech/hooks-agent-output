@@ -1,0 +1,28 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a single-line editor adds no line and leaves the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Shift+Enter in a single-line editor adds no line and leaves the text
+AssertionError: expected [ 'a\nb', 2 ] to deeply equal [ 'ab', 1 ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
+-   1,
++   "a
++ b",
++   2,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:98:69
+     96|     await pressKey(mounted, 'Enter', shiftKey);
+     97|     await act(async () => { await Promise.resolve(); });
+     98|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+     99|   });
+    100|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+

@@ -1,0 +1,23 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/678c8fb5-0433-4fb4-9e26-4bfc827ad5c4/scratchpad/mwork2/20261127T032327Z-p3597083/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 13 failed) 10733ms
+     × sees an engine that is not resolved and a parse that returns nothing 89ms
+     × on content keeps a typed emoji as text, makes no emoji element, and hands the message the text 117ms
+     × on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text 72ms
+     × on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text 63ms
+     × on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text 64ms
+     × on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text 44ms
+     × on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text 47ms
+     × on content loads a stored emoji as text and makes no element when its line is edited 23ms
+     × on embedDescription loads a stored emoji as text and makes no element when its line is edited 20ms
+     × on fieldValue loads a stored emoji as text and makes no element when its line is edited 27ms
+     × on v2Text loads a stored emoji as text and makes no element when its line is edited 30ms
+     × on embedTitle loads a stored emoji as text and makes no element when its line is edited 21ms
+     × on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited 17ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  13 failed | 211 passed (224)
+   Start at  03:23:43
+   Duration  14.02s (transform 736ms, setup 11ms, import 1.92s, tests 24.61s, environment 749ms)
+

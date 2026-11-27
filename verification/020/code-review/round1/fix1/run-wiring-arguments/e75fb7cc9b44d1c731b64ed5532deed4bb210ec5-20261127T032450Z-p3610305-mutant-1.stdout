@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/678c8fb5-0433-4fb4-9e26-4bfc827ad5c4/scratchpad/mwork3/20261127T032450Z-p3610305/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 2 failed) 25573ms
+     × Enter in a single-line editor adds no line and leaves the text 12ms
+     × Shift+Enter in a single-line editor adds no line and leaves the text 6ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 36 passed (38)
+   Start at  03:25:26
+   Duration  27.78s (transform 802ms, setup 44ms, import 2.55s, tests 26.05s, environment 1.39s)
+

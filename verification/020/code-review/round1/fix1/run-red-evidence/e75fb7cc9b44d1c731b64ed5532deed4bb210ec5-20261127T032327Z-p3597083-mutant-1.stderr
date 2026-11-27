@@ -1,0 +1,193 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > sees an engine that is not resolved and a parse that returns nothing
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > sees an engine that is not resolved and a parse that returns nothing
+AssertionError: expected [ false, { …(3) } ] to deeply equal [ false, undefined ]
+
+- Expected
++ Received
+
+  [
+    false,
+-   undefined,
++   {
++     "children": [
++       {
++         "children": [
++           {
++             "children": [
++               {
++                 "kind": {
++                   "type": "atom",
++                 },
++                 "span": {
++                   "end": 2,
++                   "start": 0,
++                 },
++                 "text": "🙂",
++                 "type": "token",
++               },
++             ],
++             "kind": {
++               "type": "emoji",
++               "value": {
++                 "type": "unicode",
++                 "value": "🙂",
++               },
++             },
++             "span": {
++               "end": 2,
++               "start": 0,
++             },
++             "type": "node",
++           },
++         ],
++         "kind": {
++           "type": "paragraph",
++         },
++         "span": {
++           "end": 2,
++           "start": 0,
++         },
++         "type": "node",
++       },
++     ],
++     "kind": {
++       "type": "document",
++     },
++     "span": {
++       "end": 2,
++       "start": 0,
++     },
++   },
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:36:83
+     34|   it('sees an engine that is not resolved and a parse that returns not…
+     35|     mountEditor('', false);
+     36|     expect([engineState() === 'resolved', parseLossless('content', '\u…
+       |                                                                                   ^
+     37|   });
+     38|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text
+AssertionError: expected [ 'a🙂 :smile:', …(1) ] to deeply equal [ 'a🙂 :smile:', [] ]
+
+- Expected
++ Received
+
+  [
+    "a🙂 :smile:",
+-   [],
++   [
++     {
++       "alt": "🙂",
++       "children": [
++         {
++           "text": "",
++           "type": "span",
++         },
++       ],
++       "code": false,
++       "custom": false,
++       "lang": "",
++       "source": "🙂",
++       "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg",
++       "startCodeBlock": false,
++       "title": "",
++       "type": "emoji",
++     },
++     {
++       "alt": "😄",
++       "children": [
++         {
++           "text": "",
++           "type": "span",
++         },
++       ],
++       "code": false,
++       "custom": false,
++       "lang": "",
++       "source": ":smile:",
++       "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg",
++       "startCodeBlock": false,
++       "title": "",
++       "type": "emoji",
++     },
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:42:68
+     40|     const mounted = mountEditor('', partial, surface);
+     41|     await typeText(mounted, 'a\u{1F642} :smile:');
+     42|     expect([mounted.writes.at(-1), emojiElements(mounted.editor)]).toE…
+       |                                                                    ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited
+AssertionError: expected [ 'a🙂b', [ { type: 'emoji', …(9) } ] ] to deeply equal [ 'a🙂b', [] ]
+
+- Expected
++ Received
+
+  [
+    "a🙂b",
+-   [],
++   [
++     {
++       "alt": "🙂",
++       "children": [
++         {
++           "text": "",
++           "type": "span",
++         },
++       ],
++       "code": false,
++       "custom": false,
++       "lang": "",
++       "source": "🙂",
++       "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg",
++       "startCodeBlock": false,
++       "title": "",
++       "type": "emoji",
++     },
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:49:68
+     47|     await act(async () => { Transforms.select(mounted.editor, Editor.e…
+     48|     await typeText(mounted, 'b');
+     49|     expect([mounted.writes.at(-1), emojiElements(mounted.editor)]).toE…
+       |                                                                    ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+

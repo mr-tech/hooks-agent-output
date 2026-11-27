@@ -1,0 +1,54 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy of a selected range in the mounted editor > of a range holding an emoji element hands the clipboard the range's text, an emoji element by its source, and leaves the message
+AssertionError: expected [ [ 'a🙂b' ], 'xy\nz' ] to deeply equal [ [ 'a🙂b' ], 'xa🙂by\nz' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "a🙂b",
+    ],
+-   "xa🙂by
++   "xy
+  z",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:138:88
+    136|     await act(async () => { Transforms.select(mounted.editor, selected…
+    137|     await clipboardEvent(mounted, 'copy', dataTransfer().data);
+    138|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    139|   });
+    140| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy of a selected range in the mounted editor > of a range across two lines hands the clipboard the range's text, an emoji element by its source, and leaves the message
+AssertionError: expected [ [ 'a🙂by\nz' ], 'x' ] to deeply equal [ [ 'a🙂by\nz' ], 'xa🙂by\nz' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "a🙂by
+  z",
+    ],
+-   "xa🙂by
+- z",
++   "x",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:138:88
+    136|     await act(async () => { Transforms.select(mounted.editor, selected…
+    137|     await clipboardEvent(mounted, 'copy', dataTransfer().data);
+    138|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    139|   });
+    140| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
