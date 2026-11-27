@@ -2,7 +2,7 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "464335b — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entries are e75fb7c..97ac1b1 and 97ac1b1..464335b"
+Reviewed-At: "d6593c8 — repos=website; Round 1 is M2 at 5bdb967 (48eb60a..5bdb967); its fix sub-entry is 5bdb967..e75fb7c, test files only; QA's test-only sub-entries are e75fb7c..97ac1b1, 97ac1b1..464335b and 464335b..d6593c8"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -25,6 +25,7 @@ Verdict: APPROVED
 | 2026-11-27T03:27 | implementer-hooks-020 (message: fix handed over at website `e75fb7c`; implementation record `3959dd7a`, `Handoff-At` `e75fb7c`) | Round 1 fix sub-entry: `5bdb967..e75fb7c`, test files only | Round 1 fix sub-entry: APPROVED at `e75fb7c`. The head was unmoved at the start and the end, and `src` was clean. Production lines in the fix: 0. Every path is under `__tests__/`: 14 paths, 0 outside (`git diff --quiet 5bdb967 e75fb7c -- . ':(exclude)**/__tests__/**'` exits 0). CR-1 to CR-6 are closed, each with its check captured. Round 1's own probes were re-run at `e75fb7c`: 6 of 6 KILLED, where both handler-wiring mutants SURVIVED at `5bdb967`. Two re-attack mutants of this review's own: 2 of 2 KILLED. Probes under `verification/020/code-review/round1/fix1/`. Handed to QA Phase 2. Disclosed: `stamp-gate-hook` refused this row's first stamp because it was typed ahead of the clock. The stamp was replaced by the `date -u` minute. |
 | 2026-11-27T03:45 | qa-hooks-020 (message: QA's test-only commit `97ac1b1`, parent `e75fb7c`) | Round 1 sub-entry: QA's test-only commit | Round 1 QA sub-entry: tests alone at `97ac1b1`. One test file gains 37 lines and loses 0; no production path is touched, and production lines are 0. `Reviewed-At` moves to `97ac1b1`. Stage start: at the read, QA's document committed in the record (`964a7cb5`) named `e75fb7c`, not `97ac1b1`, and QA's message says its captures are not yet committed. The result is bound to the committed website SHA. QA's document naming `97ac1b1` is owed (§ QA sub-entry). Result sent to QA. |
 | 2026-11-27T03:55 | qa-hooks-020 (message: QA's second test-only commit `464335b`, parent `97ac1b1`; QA record `2c92b006`, QAF-20) | Round 1 sub-entry: QA's second test-only commit | Round 1 QA sub-entry: tests alone at `464335b`. 3 paths, all under `__tests__/`, and 0 production lines. Stage start: QA's record `2c92b006` names `464335b`. `Reviewed-At` moves to `464335b`. The new fixture was checked independently against the AN-9a capture: 10 of 10 cells match, control firing. No finding. Result sent to QA. |
+| 2026-11-27T04:03 | qa-hooks-020 (message: QA's third test-only commit `d6593c8`, parent `464335b`; QA record `2557a263`, QAF-21) | Round 1 sub-entry: QA's third test-only commit | Round 1 QA sub-entry: tests alone at `d6593c8`. 2 paths, both under `__tests__/`, and 0 production lines. Stage start: QA's record `2557a263` names `d6593c8`. `Reviewed-At` moves to `d6593c8`. The frozen expectations were checked independently against the oracle side of QA's probe: 84 of 84 match, control firing. The oracle reads Discord's wasm with its own mask literals and no editor module. No finding. Result sent to QA. |
 
 ## Resumption State
 
@@ -34,6 +35,8 @@ Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
 - **Done, 03:45Z:** QA's test-only commit `97ac1b1` was read as a Round 1 sub-entry: tests alone. The result went to `qa-hooks-020`.
 - **Done, 03:55Z:** QA's second test-only commit `464335b` was read as a Round 1 sub-entry: tests alone, with the fixture's provenance
   checked. The result went to `qa-hooks-020`.
+- **Done, 04:03Z:** QA's third test-only commit `d6593c8` was read as a Round 1 sub-entry: tests alone, with the frozen values
+  checked against the oracle. The result went to `qa-hooks-020`.
 - **Next:** none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
   (reconcile note in § QA sub-entry). Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
@@ -488,6 +491,45 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
 - **Conventions.** `convention-check.js website --since=97ac1b1` gives 2 files, 0 FAIL, 0 CANDIDATE, exit 0
   (`round1/qa-464335b/convention-check.txt`). `fix1/id-token-check.sh 97ac1b1 464335b` gives 0 hits over 3 files, control firing.
 - **Not re-run here:** QA's reds (the three mutants, 8, 36 and 32 failed). Test adequacy is QA's gate.
+- **Result to QA:** tests alone, touching no production path. No finding.
+- **The blind spot, answered by QA** (`2557a263`): the member texts are copied from AN-9's harness with the same fill, caret and
+  keystroke. The tip reproduces all 30 base points, which a different text would not. Accepted, on QA's run.
+
+## Round 1 sub-entry — QA's third test-only commit `464335b..d6593c8`
+
+- **Tree and stage start.** `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `d6593c8…` at the start and the end,
+  and its parent is `464335b`. `src` was clean (`round1/qa-d6593c8/src-status.txt`, empty). QA's record `2557a263` names `d6593c8`
+  (`git grep -c` gives 4), under § "AC-2.7's three control groups not added" (QAF-21).
+- **Tests alone.** There are 2 paths, each under `__tests__/`:
+  - `helpers/data/emojiEngineControls.json`: new, 84 members;
+  - `withPasses.emoji-controls.test.ts`: +26 and -2.
+
+  `git diff --quiet 464335b d6593c8 -- . ':(exclude)**/__tests__/**'` exits 0. Production lines: **0**.
+- **Read beside the production code it covers** (`withPasses`' emoji pass and `getInitialValue`):
+  - **The new describe** has a count case, pinning 84. Then each member is loaded and typed on its own surface, against the frozen
+    `{ text, elements }` by `toEqual`.
+  - **`typed` gains a surface parameter**, defaulting to `content` with partial mode off, as `editorHolding`'s default was. So the
+    11 existing controls call it exactly as before.
+  - **`partialOn`** is a test-side literal of the two partial surfaces.
+- **Fixture independence (Axiom E, Iron Law 5), checked by this review.** The frozen values are the engine's, not the editor's. That
+  is what keeps them from being computed by the code under test:
+  - `src/utils/markdown/__tests__/helpers/discordOracle.ts` `nativeEmojiSpans` imports `@discord/markdown-wasm` directly with its
+    own `SURFACE_MASK_LITERALS`, and no editor or site engine module;
+  - `round1/qa-d6593c8/engine-controls-provenance.mjs` matches every frozen member to one row of
+    `qa/phase2/emoji-controls/probe.json` (record `2557a263`) by name and surface, with the same text;
+  - each line's text is the member split on newlines;
+  - each element's `[start, end]` equals the probe's **oracle** column, not its editor column, and its source is the line sliced
+    at that range.
+
+  Result: 84 of 84 equal, 33 members holding an element, exit 0. The control fires: one element start shifted by +1 is detected.
+  Stated limit, as QA's record says: the literals pin the editor to Discord's engine, not to Discord's client drawing (019's limit).
+- **Conventions.** `convention-check.js website --since=464335b` gives 1 file, 0 FAIL, 0 CANDIDATE, exit 0
+  (`round1/qa-d6593c8/convention-check.txt`).
+  - `fix1/id-token-check.sh 464335b d6593c8`: 0 hits over 2 files, control firing.
+  - The 84 member names, which become titles through `%s`: `grep -c` of the ID-token class over the data file's `"name"` lines
+    gives 0 of 84.
+- **Not re-run here:** QA's reds (backslashes dropped 30, mask ignored 16, lifting 112, link address 50). Test adequacy is QA's
+  gate.
 - **Result to QA:** tests alone, touching no production path. No finding.
 
 ## Verdict
