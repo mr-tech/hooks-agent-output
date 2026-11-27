@@ -687,7 +687,7 @@ Also seen: `node tools/check-repo.js` FAIL, 1 unbaselined: a link in `code-revie
 
 ## 2026-11-27T13:17Z — selection: D-8 committed directly, on his sanction
 
-Ledger: hooks `steering/selection-ledger/2026-11-27.md`, the second "steering-020" block of the day (put 13:15Z, answered 13:16Z, by
+Ledger: hooks `steering/selection-ledger/2026-11-27.md`, block "2026-11-27T13:16Z — steering-020" (put 13:15Z, answered 13:16Z, by
 selection; wording this thread's). Options: *Agent: commit it directly (Recommended)* (the row and its changelog line put back and
 committed with the plain commit-by-filename command, exactly those two lines; an earlier steering write landed in one commit the same
 way, its command unread) / *Agent: leave it out of the plan* (the decision lives in the rulings file and the day's selection record
