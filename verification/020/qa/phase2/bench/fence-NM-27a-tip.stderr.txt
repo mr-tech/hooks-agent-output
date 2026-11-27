@@ -1,0 +1,39 @@
+Benchmarking is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts [ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts ]
+AssertionError: expected [ …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "plain|200|> typed making \">>> a\" on line 0: 7.35 ms over 7.07",
++   "plain|200|Backspace unmaking \">>> a\" on line 0: 8.63 ms over 6.68",
++   "plain|2048|> typed making \">>> a\" on line 0: 250.75 ms over 108.71",
++   "plain|2048|> typed making \">>> a\" on line 0: growth 34.1 over 20",
++   "plain|2048|Backspace unmaking \">>> a\" on line 0: 289.40 ms over 104.92",
++   "plain|2048|Backspace unmaking \">>> a\" on line 0: growth 33.5 over 20",
++   "emoji|200|> typed making \">>> a\" on line 0: 9.31 ms over 9.24",
++   "emoji|200|Backspace unmaking \">>> a\" on line 0: 9.94 ms over 9.07",
++   "emoji|1000|> typed making \">>> a\" on line 0: 87.06 ms over 54.92",
++   "emoji|1000|Backspace unmaking \">>> a\" on line 0: 102.77 ms over 53.54",
++   "empty|200|> typed making \">>> a\" on line 0: 8.04 ms over 7.41",
++   "empty|200|Backspace unmaking \">>> a\" on line 0: 8.54 ms over 6.98",
++   "empty|4097|> typed making \">>> a\" on line 0: 867.23 ms over 307.38",
++   "empty|4097|Backspace unmaking \">>> a\" on line 0: 952.02 ms over 301.14",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts:85:33
+     83| const misses: string[] = [];
+     84|
+     85| afterAll(() => { expect(misses).toEqual([]); });
+       |                                 ^
+     86|
+     87| async function timed(member: Member, fill: string, lines: number): Pro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

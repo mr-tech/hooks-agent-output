@@ -2,9 +2,9 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
-Status: Testing In Progress
-Status-Detail: "Phase 2 on M2 at website e97cc3b (e75fb7c plus six QA test-only commits). The TDD gate passes, and the release commands exit 0 at the tip. QAF-20 and QAF-21 are closed. The sweep is complete: every survivor is closed by a test or dispositioned, and the residue is named. The timed limbs are running, ABBA, the base read on the bench's own probe. No verdict yet."
+Verified-At: "e97cc3b — repos=website; M2: code review's approved e75fb7c plus QA's six test-only commits (97ac1b1, 464335b, d6593c8, 5a440e4, bb20d5a, e97cc3b), each read by code review (Reviewed-At e97cc3b); production byte-identical to e75fb7c; plan revision 8"
+Status: QA Complete
+Status-Detail: "QA Complete for M2 at website e97cc3b (plan revision 8). The release commands, the sweep and the timed limbs all hold. QAF-20 and QAF-21 are closed by QA's reviewed test-only commits. The walks (register B-1 to B-7 and B-10 to B-14) are UAT's blocking release conditions. No UAT session exists yet; steering is cued."
 Phase: 2
 ---
 
@@ -32,6 +32,7 @@ Phase: 2
 | 2026-11-27T04:02 | qa-hooks-020 | Phase 2, AC-2.7's controls | QAF-21 MEDIUM raised: AC-2.7's link-URL, backslash, url-variant and link-label control groups had no assertion. Closed by this stage's test-only commit website `d6593c8`: 84 members frozen from Discord's engine, agreeing with the oracle helper on 84 of 84; 191 of 191 at the tip; 168 of 170 cases red under four mutants. Sent to code review. |
 | 2026-11-27T09:07 | qa-hooks-020 | Phase 2, sweep stage A | Stage A: 19 of 22 killed. NM-15 survived, and is closed by this stage's test-only commit website `5a440e4` (the caret inside a completed emoji with text after it). NM-27a and NM-27b are cost survivors, to be run on the bench. Register row B-14 minted (the caret placed inside an emoji, a walk). Stage B: 214 of 255 killed. Stage C is running. |
 | 2026-11-27T11:30 | qa-hooks-020 | Phase 2, sweep stages B to D | Stage C: 2 of 41 killed. Stage D, at `5a440e4`: 0 of 39. `236` (two forms) is closed by website `bb20d5a`, and `158` by `e97cc3b`, both test-only. The 36 remaining are dispositioned by class: 12 equivalent by argument, 1 equivalent on its driving case, and 23 named residue (8 same lines with other operations, 2 cost only, 7 the history flag, 6 unreachable by invariant), none bearing on a kept behaviour. The timed benches are started, ABBA. |
+| 2026-11-27T13:02 | qa-hooks-020 | Phase 2 verdict | The timed limbs hold on an ABBA reading with the base on the bench's own probe: ceiling worst 1.056, growth at most 17.7, undo and redo worst 1.11. AC-2.10 worst 6.72 ms. NM-27a is killed by time; NM-27b is equivalent on its driving input. Suite at `e97cc3b`: 5,557 of 5,557, exit 0. **QA Complete** at `e97cc3b`. |
 
 ## Method, and what this pass ran
 
@@ -802,6 +803,50 @@ The residue goes to the hand-off as named survivors. None bears on a behaviour t
 
 This pass's tree moves to **`e97cc3b`**. Production is byte-identical to `e75fb7c` (`git diff --quiet e75fb7c e97cc3b -- . ':(exclude)**/__tests__/**'` exits 0).
 
+### The timed limbs (AC-2.10, AC-2.11)
+
+The benches ran in exports of `e97cc3b` and `48eb60a`, one run at a time, each in a capped scope under `unshare -rn`, 11:30Z to 13:3xZ (`verification/020/qa/phase2/bench/`; driver `bench-run.py.txt`; per-run load in `box.txt`; bench file hashes in `bench-sha.txt`).
+
+**AC-2.10's time limb: met.** `withPasses.keystroke-time.bench.ts` at the tip, exit 0, 15 readings (`keystroke-tip.stdout.txt`):
+- the readings are the plain, `> ` and `>>> ` texts at 200, 400, 1,000 and 2,048 lines, plus `a🙂` at 1,000, empty at 4,097, and the fenced blocks at 1,364;
+- each reading is the median of five round medians of 50 keystrokes of the class; the worst is 6.72 ms on 4,097 empty lines, against 16 ms, at a one-minute load of 2.6 to 4.2. The base read 15 of 170 cells over 16 ms (AN-7 point 3).
+- Stated limit: the limb is a median over the class's eight-step cycle, as the plan defines it, so one slow kind inside the cycle is not separately bounded.
+
+**The base on the bench's own probe.** The bench's frozen base, `verification/020/implementation/bench-base.json`, comes from AN-7's and AN-9's harnesses, whose probes differ from the bench's:
+- the mid-text members open their fence on line 0 in the bench and on line 2 in AN-7 and AN-9;
+- AN-7 timed `deleteBackward` for "Backspace unmaking `>>> a`", where the bench presses through the key handler.
+
+The plan's rule is "a re-reading of the base on the bench's own probe replaces it where the probes differ". So the bench file ran at `48eb60a` too, as `fence-bench-base.bench.ts.txt`. That is the tip's file with its one import line replaced by `48eb60a`'s `editorHolding` (the released composition, read at `48eb60a`), a local four-microtask `settle`, and a `backspace` that calls the key handler and then Slate's delete, as the tip's helper does. The runs were ABBA: base, tip, tip, base. Each run produced 36 ceiling readings and 4 history readings, all present. The base runs exit 1 by construction, on their deliberately empty base file. The ABBA reading is `abba-summary.txt`, from `python3 -I abba-summary.py.txt bench/`. The tip runs also passed the bench's own assertion against the frozen base (exit 0).
+
+**AC-2.11's timed limbs: met.**
+- **Ceiling:** 36 of 36 cells within 1.25 of the base mean. No pair ratio is over 1.25, and the worst mean is 1.056 (Backspace unmaking `>>> a` on 200 empty lines). For example, the third backtick at the end of line 2 reads 0.84 on 1,000 `a🙂` lines, 0.87 on 2,048 plain and 0.94 on 4,097 empty. The load ranged from 1.6 to 5.3.
+- **Growth** (plain, 2,048 against 200, at the tip): 12.3 to 17.7, against 20. The base reads 13.2 to 15.2 on the same probe.
+- **Undo and redo** of the four fence members over 1,000 `a🙂` lines: all 8 within 1.25. The worst mean is 1.11 and the worst pair 1.15 (the third backtick's undo). The base on this probe reads, for example, undo 1,626 and 1,481 ms for that member.
+- The plan's miss rule (to steering) did not fire.
+
+**NM-27a and NM-27b, on the bench** (the tip with each mutant applied, read against the same base):
+- NM-27a, the code and quote passes outside `withoutNormalizing`: **KILLED by the timed limb.** It fails the bench's assertion at 14 entries. The quote members read 2.85 to 3.92 times the base at the top sizes (for example 952 ms on 4,097 empty lines), and plain growth reads 34.
+- NM-27b, the emoji pass's replacements outside `withoutNormalizing`: **equivalent on its driving input.** One cell misses, "> typed making `>>> a`" on 200 plain lines at 1.31 times the base mean. That edit makes no emoji write, so the mutant's change cannot reach it, and it is one unpaired run's noise. Every other cell reads at most 1.02, and undo and redo read 1.06 to 1.10. These include the `a🙂` fence members, whose emoji pass does replace lines, which is the input the argument concerns: while `rebuilding` holds, the replacements mark no dirty path, so a normalisation after them has nothing to do.
+
+### The tip's suite at the tree under verdict
+
+At website `e97cc3b`, in an export with its own install, under `unshare -rn` with `lo` up: `vitest run --project node --project dom` exits 0, with 5,557 of 5,557 passed, 0 failed, 0 pending and 0 todo, in 248 files (`verification/020/qa/phase2/suite-e97cc3b/`). The count is 5,368 at `e75fb7c` plus the 189 cases this stage's commits add. The other release commands ran at `e75fb7c` (§ Suites, build and lint). Production is byte-identical at `e97cc3b`, and only test files changed after them, so those results stand for this tree.
+- The test files that changed are not in the formatting region's `__tests__/discord/` set, so `pnpm test:discord` stands as run.
+- The typecheck of each changed file ran at its path (`tsc -p tsconfig.test.json`, exit 0, each commit's `gates.txt`).
+- Audit of the standing suite for time-based cells: `git grep` for `performance.now`, `Date.now` or `hrtime` under the editor's tests, outside `*.bench.ts`, finds none.
+
+A foreign fragment with no `text/plain` (Phase 1's open read): slate-dom 0.123.0 `withDOM` `e.insertData` tries `insertFragmentData` first, which at the tip returns false. Its `insertTextData` returns false when `text/plain` is empty. Read in `dist/index.js` this pass. So nothing is inserted and nothing throws, and the tip's wrapper strips nothing (`inserted` is false). Stage C's survivor `371:&&` rests on the same read.
+
+### Verdict
+
+**QA Complete** for M2 at website **`e97cc3b`**. That is the code review's approved `e75fb7c` plus this stage's six test-only commits (`97ac1b1`, `464335b`, `d6593c8`, `5a440e4`, `bb20d5a`, `e97cc3b`), each read by code review (Reviewed-At `e97cc3b`), with production byte-identical. The verdict reads plan revision 8 (`2db817c6`). Criteria, as listed at this phase's start:
+- **Met by the suite and its recorded reds:** AC-2.1 to AC-2.9, AC-2.12, AC-2.15, AC-2.16, AC-2.19 (instrument deviation accepted on a re-derived premise), AC-2.20, AC-2.23 and AC-2.24, and the engine-rejected table. The sweep backs them: named 19 of 22, generated 214 of 255 narrowed, then 2 of 41 against the whole suite; every survivor is closed by a test or dispositioned.
+- **Met by the release commands:** AC-2.17, AC-2.18, AC-2.21 and AC-2.22, and `pnpm test:discord`.
+- **Met by the benches:** AC-2.10's count and time limbs, and AC-2.11's work per line, operations per changed line (NM-26 and NM-30 killed in stage A), growth, ceiling, undo and redo.
+- **Closed by this stage's tests:** X-19's two members, QAF-20 and QAF-21 (both MEDIUM), and the survivors NM-15, `236` and `158`.
+- **Not this gate's:** the walks. Register rows B-1 to B-7 and B-10 to B-14 are UAT's blocking release conditions; B-8 is post-deploy and B-9 is withdrawn. AC-2.13 (the picker) and AC-2.14 (the colouring in Chrome) are walked only. So is the caret placed inside an emoji (B-14). Code review routed to UAT its two Assumption Not Checked lines (Ctrl+A over a quote line ending in an emoji, and the browser's unhandled-key defaults) and CR-7's extra render (B-3, B-4).
+- **Residue named, not accepted as equivalence:** the 23 survivors in the table above (same lines with other operations, cost only, the history flag, unreachable by an invariant).
+
 
 - **Scope:** production paths of `git diff 48eb60a..e75fb7c`, identical at `97ac1b1`. These are 9 files with candidates: `withPasses.ts` 232, `onKeyDown.ts` 8, `emojiLift.ts` 4, `renderElementFactory.tsx` 4, `runUnit.ts` 3, `getInitialValue.ts` 2, `index.tsx` 1, `decorator.tsx` 1. `withNormalizeNode.ts` is deleted, and `slate.d.ts` holds types only.
 - **Sets:** 255 generated by `mutant-gen.js --range 48eb60a..e75fb7c` (`sweep/generated-48eb60a..e75fb7c.json`, `mutant-gen.out.txt`), and 22 named at the tip (`sweep/named-e75fb7c.json`).
@@ -907,6 +952,8 @@ Re-key on revision 6: this pass assumes that a `dragstart` dispatched on a `[dat
 
 Re-key on revision 7: this pass assumes that a click on an emoji picture in a real browser leaves Slate's selection collapsed on the void, as `onDragStart`'s void branch makes it in jsdom, and it does not test a real click. If false, a real drag of one emoji picture carries an expanded range, and QAF-19's member tests a path users do not take. That shows as B-13's emoji-picture drag succeeding under NM-29. UAT owns closing it, at B-13. It is not a production observation.
 
+Phase 2: this pass assumes that the benches' node timings, with no React render, bound what a user waits for in the browser, and it does not measure a mounted render. That includes CR-7's extra render. If it is false, UAT's walks of B-3 (typing in a 2,000-line description) and B-4 (a fence near its top) show visible lag or a long frame while every bench cell is within. UAT owns closing it, at B-3 and B-4. It is not a production observation.
+
 ## Handoff
 
 - To the planner: QAF-1 to QAF-8 as one batch, for the revision that folds M1. QAF-1, QAF-2, QAF-3 and QAF-8 are MEDIUM. Nothing
@@ -917,6 +964,7 @@ Re-key on revision 7: this pass assumes that a click on an emoji picture in a re
 - Revision 5 (re-key 2026-11-26T10:16): to the planner, QAF-15 (MEDIUM) and QAF-16 (LOW), for the next revision. Nothing needs the owner. To the implementer, through the plan: NM-22 to NM-27; NM-11 and NM-18 are retired. Routed assumption: jsdom drives `setFragmentData` on a mounted editor. The implementer closes it at the drag case's red run, and QA Phase 2 audits it.
 - Revision 6 (re-key 2026-11-26T13:29): to the planner, QAF-17 (LOW) and QAF-18 (LOW). Nothing needs the owner. To the implementer, through the plan: NM-28. The drag half runs in jsdom (`verification/020/qa/phase1/rev6/`). Routed assumption: a dispatched `dragstart` stands for the browser's, to UAT at B-13.
 - Revision 7 (re-key 2026-11-26T13:35): to the planner, QAF-19 (MEDIUM), recorded as a stated limit under steering's ruling of 13:33Z and carried to code review and QA Phase 2. Nothing needs the owner. To the implementer, through the plan: NM-29. Routed assumption: a click on an emoji picture leaves a collapsed selection on the void, to UAT at B-13.
+- Phase 2 (2026-11-27T13:02): QA Complete for M2 at website `e97cc3b` (§ Verdict). To UAT, as blocking release conditions: register rows B-1 to B-7 and B-10 to B-14, code review's two Assumption Not Checked lines, CR-7 at B-3 and B-4, and this pass's assumption on node timing. No UAT session is listed, so steering (`steering-020`) is sent the spawn cue. Residue: the 23 named survivors and the AC-2.10 pooled-median limit.
 - Phase 2 starts at the code review's committed verdict. It runs `pnpm test:discord` (the formatting region), `MOUNTED_GENERATOR_COUNT=1000`,
   and the effort-final mutation sweep over M2's production diff.
 
@@ -925,7 +973,8 @@ Re-key on revision 7: this pass assumes that a click on an emoji picture in a re
 Written 2026-11-26T06:43 at steering's /checkpoint (steering-020), at a seam.
 
 - **Done.** Phase 1 on plan revisions 1 to 4, each committed: `e49f2bf1` (revision 1, with captures under `verification/020/qa/phase1/`), `38a0b453` (revision 2), `cee99732` (revision 3), `2a7cdcca` (revision 4, the M1 fold). Findings QAF-1 to QAF-14. QAF-1 to QAF-13 are folded. QAF-14 is parked in the plan's Planner batch (R-8, record `f25e4a52`) and folds at revision 5. Register B-1 to B-13 (B-9 withdrawn). Side-effect register SE-1 to SE-6. Named mutants NM-1 to NM-21.
-- **Superseded 2026-11-26T13:43.** Revision 8's re-key of AC-2.11's limb is done (§ Phase 1 re-key on revision 8). Next: Phase 2 at the code review's committed verdict, running X-19's two members and NM-26 and NM-30 on the limb. Mint from QAF-19, NM-30 and B-13.
+- **Superseded 2026-11-27T13:02.** Phase 2 is done: QA Complete at website `e97cc3b`. Next: Phase 3 at release readiness, when devops requests it. The register's rows are UAT's until then.
+- **Earlier.** Revision 8's re-key of AC-2.11's limb is done (§ Phase 1 re-key on revision 8). Next: Phase 2 at the code review's committed verdict, running X-19's two members and NM-26 and NM-30 on the limb. Mint from QAF-19, NM-30 and B-13.
 - **Earlier (revision 7).** Revision 7's re-key is done (§ Phase 1 re-key on revision 7). Next: Phase 2 at the code review's committed verdict. QAF-19's two members run on the tip there, whatever the plan writes. Mint from QAF-19, NM-29 and B-13.
 - **Earlier (revision 6).** Revision 6's re-key is done (§ Phase 1 re-key on revision 6). Next: the re-key on the revision that folds QAF-17 and QAF-18, read as `git diff 517ac1f1..<that revision>`, or Phase 2 at the code review's committed verdict. Mint from QAF-18, NM-28 and B-13.
 - **Earlier (revision 5).** Revision 5's re-key is done (§ Phase 1 re-key on revision 5). Next: the re-key on the revision that folds QAF-15 and QAF-16, read as `git diff 3e03c7ea..<that revision>`, or Phase 2 at the code review's committed verdict. Mint from QAF-16 and B-13.

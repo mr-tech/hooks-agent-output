@@ -1,0 +1,189 @@
+import { readFileSync } from 'node:fs';
+import { loadavg } from 'node:os';
+import { Editor, Transforms } from 'slate';
+import {
+  afterAll, bench, describe, expect, vi,
+} from 'vitest';
+
+import { backspace, editorHolding, settle } from '../../__tests__/helpers/keystrokes';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+type Base = {
+  ceiling: Record<string, number>;
+  history: Record<string, { undo: number; redo: number }>;
+};
+
+function readBase(): Base {
+  const path = process.env.EDITOR_BENCH_BASE;
+  if (!path) throw new Error('EDITOR_BENCH_BASE names no file of base readings');
+  return JSON.parse(readFileSync(path, 'utf8')) as Base;
+}
+
+const ROUNDS = Number(process.env.EDITOR_BENCH_ROUNDS ?? 5);
+const SAMPLES = Number(process.env.EDITOR_BENCH_SAMPLES ?? 25);
+const HISTORY_SAMPLES = 11;
+const CEILING = 1.25;
+const GROWTH = 20;
+
+const median = (values: number[]) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+};
+
+const withLine = (lines: number, fill: string, own: Record<number, string>) => (
+  Array.from({ length: lines }, (_, index) => own[index] ?? fill).join('\n')
+);
+const mid = (lines: number) => Math.floor(lines / 2);
+
+type Member = { name: string; text: (lines: number, fill: string) => string; edit: (editor: Editor, lines: number) => void };
+
+const typeAt = (editor: Editor, line: number, at: 'start' | 'end', typed: string) => {
+  Transforms.select(editor, at === 'start' ? Editor.start(editor, [line]) : Editor.end(editor, [line]));
+  editor.insertText(typed);
+};
+const backspaceAt = (editor: Editor, line: number) => {
+  Transforms.select(editor, Editor.end(editor, [line]));
+  editor.deleteBackward('character');
+};
+
+const FENCE_MEMBERS: Member[] = [
+  { name: 'third backtick at the end of line 2', text: (n, fill) => withLine(n, fill, { 2: '``' }), edit: (editor) => typeAt(editor, 2, 'end', '`') },
+  { name: 'Backspace at the end of ``` on line 2', text: (n, fill) => withLine(n, fill, { 2: '```' }), edit: (editor) => backspaceAt(editor, 2) },
+  {
+    name: 'third backtick closing a fence mid-text',
+    text: (n, fill) => withLine(n, fill, { 0: '```', [mid(n)]: '``' }),
+    edit: (editor, n) => typeAt(editor, mid(n), 'end', '`'),
+  },
+  {
+    name: 'Backspace at the end of the closing ``` mid-text',
+    text: (n, fill) => withLine(n, fill, { 0: '```', [mid(n)]: '```' }),
+    edit: (editor, n) => backspaceAt(editor, mid(n)),
+  },
+];
+
+const MEMBERS: Member[] = [
+  ...FENCE_MEMBERS,
+  { name: '> typed making ">>> a" on line 0', text: (n, fill) => withLine(n, fill, { 0: '>> a' }), edit: (editor) => typeAt(editor, 0, 'start', '>') },
+  {
+    name: 'Backspace unmaking ">>> a" on line 0',
+    text: (n, fill) => withLine(n, fill, { 0: '>>> a' }),
+    edit: (editor) => {
+      Transforms.select(editor, Editor.start(editor, [0]));
+      backspace(editor);
+    },
+  },
+];
+
+const FILLS = [['plain', 'a', [200, 2048]], ['emoji', 'a\u{1F642}', [200, 1000]], ['empty', '', [200, 4097]]] as const;
+
+const readings = new Map<string, number>();
+const misses: string[] = [];
+
+afterAll(() => { expect(misses).toEqual([]); });
+
+async function timed(member: Member, fill: string, lines: number): Promise<number> {
+  const editor = editorHolding(member.text(lines, fill), 'embedDescription');
+  await settle();
+  const started = performance.now();
+  member.edit(editor, lines);
+  await settle();
+  return performance.now() - started;
+}
+
+describe.each(FILLS.flatMap(([fillName, fill, sizes]) => sizes.map((lines) => [fillName, fill, lines] as const)))('an edit that changes other lines over %s lines, filled with %j, %i of them', (fillName, fill, lines) => {
+  describe.each(MEMBERS)('$name', (member) => {
+    const key = `${fillName}|${lines}|${member.name}`;
+    const rounds: number[] = [];
+    const loads: number[] = [];
+    bench('settles', async () => {
+      loads.push(loadavg()[0]);
+      const samples: number[] = [];
+      for (let i = 0; i < SAMPLES; i += 1) {
+        // eslint-disable-next-line no-await-in-loop
+        samples.push(await timed(member, fill, lines));
+      }
+      rounds.push(median(samples));
+    }, {
+      iterations: ROUNDS,
+      warmupIterations: 0,
+      time: 0,
+      warmupTime: 0,
+      setup: async () => { await startEngine(); rounds.length = 0; loads.length = 0; },
+      teardown: () => {
+        if (rounds.length < ROUNDS) return;
+        const reading = median(rounds);
+        readings.set(key, reading);
+        const base = readBase().ceiling[key];
+        const small = readings.get(`${fillName}|200|${member.name}`);
+        const growth = fillName === 'plain' && lines === 2048 && small ? reading / small : undefined;
+        process.stdout.write(`other-lines-time ${JSON.stringify({
+          key,
+          roundMediansMs: rounds,
+          medianOfRoundsMs: reading,
+          baseMs: base,
+          ratio: base ? reading / base : undefined,
+          growth,
+          roundLoads: loads,
+        })}\n`);
+        if (!(base > 0)) misses.push(`${key}: no base reading`);
+        else if (reading > base * CEILING) misses.push(`${key}: ${reading.toFixed(2)} ms over ${(base * CEILING).toFixed(2)}`);
+        if (growth !== undefined && growth > GROWTH) misses.push(`${key}: growth ${growth.toFixed(1)} over ${GROWTH}`);
+      },
+    });
+  });
+});
+
+describe.each(FENCE_MEMBERS)('the undo and the redo of $name over 1,000 lines holding an emoji', (member) => {
+  const key = `emoji|1000|${member.name}`;
+  const undos: number[] = [];
+  const redos: number[] = [];
+  const loads: number[] = [];
+  bench('settle', async () => {
+    loads.push(loadavg()[0]);
+    const undo: number[] = [];
+    const redo: number[] = [];
+    const editor = editorHolding(member.text(1000, 'a\u{1F642}'), 'embedDescription');
+    for (let i = 0; i < HISTORY_SAMPLES; i += 1) {
+      member.edit(editor, 1000);
+      // eslint-disable-next-line no-await-in-loop
+      await settle();
+      let started = performance.now();
+      editor.undo();
+      // eslint-disable-next-line no-await-in-loop
+      await settle();
+      undo.push(performance.now() - started);
+      started = performance.now();
+      editor.redo();
+      // eslint-disable-next-line no-await-in-loop
+      await settle();
+      redo.push(performance.now() - started);
+      editor.undo();
+      // eslint-disable-next-line no-await-in-loop
+      await settle();
+    }
+    undos.push(median(undo));
+    redos.push(median(redo));
+  }, {
+    iterations: ROUNDS,
+    warmupIterations: 0,
+    time: 0,
+    warmupTime: 0,
+    setup: async () => { await startEngine(); undos.length = 0; redos.length = 0; loads.length = 0; },
+    teardown: () => {
+      if (undos.length < ROUNDS) return;
+      const base = readBase().history[key];
+      const reading = { undo: median(undos), redo: median(redos) };
+      process.stdout.write(`history-time ${JSON.stringify({
+        key, undoRoundsMs: undos, redoRoundsMs: redos, reading, base, roundLoads: loads,
+      })}\n`);
+      if (!base) misses.push(`${key}: no base reading`);
+      else {
+        if (reading.undo > base.undo * CEILING) misses.push(`${key}: undo ${reading.undo.toFixed(1)} ms over ${(base.undo * CEILING).toFixed(1)}`);
+        if (reading.redo > base.redo * CEILING) misses.push(`${key}: redo ${reading.redo.toFixed(1)} ms over ${(base.redo * CEILING).toFixed(1)}`);
+      }
+    },
+  });
+});

@@ -1,0 +1,32 @@
+# QA Phase 2, plan 020: the timed limbs. Usage: python3 -I bench-run.py.txt <tip-export> <base-export> <out-dir>
+# Runs, one at a time: the keystroke bench at the tip; the fence bench ABBA (base, tip, tip, base), the base on the bench's own
+# probe (fence-bench-base.bench.ts.txt, imports adapted to 48eb60a's helpers); then the fence bench at the tip under NM-27a and NM-27b.
+# Each run: capped user scope, loopback-only namespace, stdout and stderr to files, load and memory in box.txt.
+import json,os,subprocess,sys,time
+TIP,BASE,OUT=sys.argv[1:4]
+K='src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts'
+F='src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts'
+WP='src/components/SlateEditor/utils/withPasses.ts'
+BASEFILE='/usr/local/bin/hooks/agent-output/verification/020/implementation/bench-base.json'
+M27={'NM-27a':("    Editor.withoutNormalizing(editor, () => {\n      codePass(editor, surface);\n      quotePass(editor);\n    });","    codePass(editor, surface);\n    quotePass(editor);"),
+     'NM-27b':("Editor.withoutNormalizing(editor, () => writeLines(editor, writes));","writeLines(editor, writes);")}
+def run(tag,cwd,bench,env_base):
+    avail=int(subprocess.run(['sh','-c',"free -m | awk '/Mem:/{print $7}'"],capture_output=True,text=True).stdout.strip())
+    mem=min(4096,avail-1024)
+    with open(os.path.join(OUT,'box.txt'),'a') as b: b.write(f"{tag} start {time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())} load={open('/proc/loadavg').read().split()[0]} available={avail} MemoryMax={mem}M\n")
+    cmd=['systemd-run','--user','--scope','-q','-p',f'MemoryMax={mem}M','-p','RuntimeMaxSec=7200','-E',f'EDITOR_BENCH_BASE={env_base}',
+         'unshare','-rn','sh','-c',f'ip link set lo up; exec npx vitest bench --run --project node --maxWorkers=1 {bench}']
+    with open(os.path.join(OUT,f'{tag}.stdout.txt'),'w') as so, open(os.path.join(OUT,f'{tag}.stderr.txt'),'w') as se:
+        rc=subprocess.run(cmd,cwd=cwd,stdout=so,stderr=se,env={**os.environ,'EDITOR_BENCH_BASE':env_base}).returncode
+    with open(os.path.join(OUT,'box.txt'),'a') as b: b.write(f"{tag} end {time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())} exit={rc}\n")
+    open(os.path.join(OUT,f'{tag}.exit'),'w').write(str(rc))
+run('keystroke-tip',TIP,K,BASEFILE)
+run('fence-A1-base',BASE,F,os.path.join(OUT,'empty-base.json'))
+run('fence-B1-tip',TIP,F,BASEFILE)
+run('fence-B2-tip',TIP,F,BASEFILE)
+run('fence-A2-base',BASE,F,os.path.join(OUT,'empty-base.json'))
+for tag,(old,new) in M27.items():
+    p=os.path.join(TIP,WP); orig=open(p).read(); assert orig.count(old)==1,tag
+    open(p,'w').write(orig.replace(old,new))
+    try: run(f'fence-{tag}-tip',TIP,F,BASEFILE)
+    finally: open(p,'w').write(orig)

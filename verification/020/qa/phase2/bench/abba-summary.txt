@@ -1,0 +1,73 @@
+# ceiling (median of round medians, ms): base A1 A2 | tip B1 B2 | ratio, pairs, outer-inner; loads
+emoji|200|> typed making ">>> a" on line 0                         7.87     7.10 |     6.66     6.38 |  0.87 (0.85 0.90; 0.81 0.94) load 1.77-4.06
+emoji|200|Backspace at the end of ``` on line 2                    7.57     7.16 |     5.17     4.80 |  0.68 (0.68 0.67; 0.63 0.72) load 1.75-4.06
+emoji|200|Backspace at the end of the closing ``` mid-text         3.81     3.59 |     2.69     2.71 |  0.73 (0.71 0.76; 0.71 0.75) load 1.75-4.06
+emoji|200|Backspace unmaking ">>> a" on line 0                     7.21     6.70 |     7.08     7.07 |  1.02 (0.98 1.06; 0.98 1.06) load 1.77-4.13
+emoji|200|third backtick at the end of line 2                      5.62     5.54 |     4.60     4.53 |  0.82 (0.82 0.82; 0.81 0.83) load 1.75-4.06
+emoji|200|third backtick closing a fence mid-text                  4.42     4.08 |     2.80     2.92 |  0.67 (0.63 0.72; 0.66 0.69) load 1.75-4.06
+emoji|1000|> typed making ">>> a" on line 0                       46.16    42.24 |    37.64    36.62 |  0.84 (0.82 0.87; 0.79 0.89) load 1.97-3.97
+emoji|1000|Backspace at the end of ``` on line 2                  43.62    40.78 |    31.66    30.26 |  0.73 (0.73 0.74; 0.69 0.78) load 1.80-4.05
+emoji|1000|Backspace at the end of the closing ``` mid-text       22.11    20.47 |    16.57    15.54 |  0.75 (0.75 0.76; 0.70 0.81) load 2.05-3.97
+emoji|1000|Backspace unmaking ">>> a" on line 0                   44.46    42.94 |    42.23    38.37 |  0.92 (0.95 0.89; 0.86 0.98) load 1.89-4.14
+emoji|1000|third backtick at the end of line 2                    33.65    32.77 |    27.94    27.82 |  0.84 (0.83 0.85; 0.83 0.85) load 1.77-3.97
+emoji|1000|third backtick closing a fence mid-text                25.55    23.93 |    17.10    16.23 |  0.67 (0.67 0.68; 0.64 0.71) load 1.80-4.05
+empty|200|> typed making ">>> a" on line 0                         5.75     5.51 |     5.92     5.42 |  1.01 (1.03 0.98; 0.94 1.07) load 1.90-3.97
+empty|200|Backspace at the end of ``` on line 2                    5.60     5.45 |     4.76     4.60 |  0.85 (0.85 0.84; 0.82 0.87) load 1.89-3.80
+empty|200|Backspace at the end of the closing ``` mid-text         3.48     3.15 |     2.70     2.44 |  0.78 (0.78 0.78; 0.70 0.86) load 1.90-3.97
+empty|200|Backspace unmaking ">>> a" on line 0                     5.63     5.35 |     5.87     5.72 |  1.06 (1.04 1.07; 1.02 1.10) load 1.90-3.97
+empty|200|third backtick at the end of line 2                      5.04     4.99 |     4.20     4.00 |  0.82 (0.83 0.80; 0.79 0.84) load 1.89-3.80
+empty|200|third backtick closing a fence mid-text                  3.43     3.64 |     2.56     2.48 |  0.71 (0.75 0.68; 0.72 0.70) load 1.90-3.80
+empty|4097|> typed making ">>> a" on line 0                      265.91   234.36 |   189.30   175.43 |  0.73 (0.71 0.75; 0.66 0.81) load 2.12-5.06
+empty|4097|Backspace at the end of ``` on line 2                 263.98   234.22 |   227.75   209.55 |  0.88 (0.86 0.89; 0.79 0.97) load 1.83-4.70
+empty|4097|Backspace at the end of the closing ``` mid-text      141.82   123.70 |   113.90   106.01 |  0.83 (0.80 0.86; 0.75 0.92) load 2.12-4.95
+empty|4097|Backspace unmaking ">>> a" on line 0                  257.90   227.68 |   195.15   179.92 |  0.77 (0.76 0.79; 0.70 0.86) load 2.10-5.26
+empty|4097|third backtick at the end of line 2                   233.10   222.94 |   223.95   205.19 |  0.94 (0.96 0.92; 0.88 1.00) load 1.90-3.97
+empty|4097|third backtick closing a fence mid-text               146.10   128.09 |   118.01   109.21 |  0.83 (0.81 0.85; 0.75 0.92) load 2.00-5.14
+plain|200|> typed making ">>> a" on line 0                         5.99     5.75 |     5.96     5.78 |  1.00 (1.00 1.00; 0.96 1.04) load 1.74-4.27
+plain|200|Backspace at the end of ``` on line 2                    6.15     6.12 |     4.36     4.53 |  0.73 (0.71 0.74; 0.74 0.71) load 1.81-4.27
+plain|200|Backspace at the end of the closing ``` mid-text         3.69     3.30 |     2.35     2.58 |  0.71 (0.64 0.78; 0.70 0.71) load 1.74-4.27
+plain|200|Backspace unmaking ">>> a" on line 0                     5.91     5.81 |     5.98     5.94 |  1.02 (1.01 1.02; 1.00 1.03) load 1.74-4.27
+plain|200|third backtick at the end of line 2                      5.61     5.57 |     4.56     4.68 |  0.83 (0.81 0.84; 0.83 0.82) load 1.81-4.27
+plain|200|third backtick closing a fence mid-text                  3.63     3.45 |     2.44     2.45 |  0.69 (0.67 0.71; 0.68 0.71) load 1.74-4.27
+plain|2048|> typed making ">>> a" on line 0                       91.19    84.92 |    76.26    71.05 |  0.84 (0.84 0.84; 0.78 0.90) load 1.61-4.21
+plain|2048|Backspace at the end of ``` on line 2                  88.71    84.93 |    77.43    73.24 |  0.87 (0.87 0.86; 0.83 0.91) load 1.61-4.11
+plain|2048|Backspace at the end of the closing ``` mid-text       48.64    45.62 |    38.35    37.78 |  0.81 (0.79 0.83; 0.78 0.84) load 1.66-4.32
+plain|2048|Backspace unmaking ">>> a" on line 0                   87.00    80.55 |    77.28    75.40 |  0.91 (0.89 0.94; 0.87 0.96) load 1.75-4.26
+plain|2048|third backtick at the end of line 2                    84.76    79.09 |    74.92    68.24 |  0.87 (0.88 0.86; 0.81 0.95) load 1.63-4.09
+plain|2048|third backtick closing a fence mid-text                52.93    48.19 |    40.52    37.64 |  0.77 (0.77 0.78; 0.71 0.84) load 1.61-4.17
+worst ratio 1.056 cells over 1.25 (mean or either pair): []
+# growth, tip, plain 2048 / 200
+  > typed making ">>> a" on line 0                   tip  12.8  12.3  base  15.2  14.8
+  Backspace at the end of ``` on line 2              tip  17.7  16.2  base  14.4  13.9
+  Backspace at the end of the closing ``` mid-text   tip  16.4  14.6  base  13.2  13.8
+  Backspace unmaking ">>> a" on line 0               tip  12.9  12.7  base  14.7  13.9
+  third backtick at the end of line 2                tip  16.4  14.6  base  15.1  14.2
+  third backtick closing a fence mid-text            tip  16.6  15.4  base  14.6  14.0
+# undo and redo, emoji 1000 (median of round medians, ms): base A1 A2 | tip B1 B2 | ratio
+  Backspace at the end of ``` on line 2              undo     542.0    511.4 |    577.4    566.2 |  1.09 (1.07 1.11)
+  Backspace at the end of ``` on line 2              redo    1637.2   1512.3 |   1675.4   1641.4 |  1.05 (1.02 1.09)
+  Backspace at the end of the closing ``` mid-text   undo     395.3    370.9 |    409.1    413.2 |  1.07 (1.03 1.11)
+  Backspace at the end of the closing ``` mid-text   redo     146.8    136.8 |    148.7    150.3 |  1.05 (1.01 1.10)
+  third backtick at the end of line 2                undo    1626.3   1480.5 |   1720.1   1704.0 |  1.10 (1.06 1.15)
+  third backtick at the end of line 2                redo     536.2    502.6 |    579.2    570.6 |  1.11 (1.08 1.14)
+  third backtick closing a fence mid-text            undo     146.7    137.1 |    149.9    144.0 |  1.04 (1.02 1.05)
+  third backtick closing a fence mid-text            redo     394.7    367.8 |    408.7    392.3 |  1.05 (1.04 1.07)
+# mutants on the bench, against the ABBA base mean (ratio = mutant tip / mean(A1, A2))
+fence-NM-27a-tip worst ceiling cells: [(3.92, 'empty|4097|Backspace unmaking ">>> a" on line 0'), (3.47, 'empty|4097|> typed making ">>> a" on line 0'), (3.45, 'plain|2048|Backspace unmaking ">>> a" on line 0'), (2.85, 'plain|2048|> typed making ">>> a" on line 0')] over 1.25: 11
+   fence-NM-27a-tip Backspace at the end of ``` on line 2 undo 1.08
+   fence-NM-27a-tip Backspace at the end of ``` on line 2 redo 1.07
+   fence-NM-27a-tip Backspace at the end of the closing ```  undo 1.07
+   fence-NM-27a-tip Backspace at the end of the closing ```  redo 1.06
+   fence-NM-27a-tip third backtick at the end of line 2 undo 1.09
+   fence-NM-27a-tip third backtick at the end of line 2 redo 1.1
+   fence-NM-27a-tip third backtick closing a fence mid-text undo 1.09
+   fence-NM-27a-tip third backtick closing a fence mid-text redo 1.09
+fence-NM-27b-tip worst ceiling cells: [(1.31, 'plain|200|> typed making ">>> a" on line 0'), (1.02, 'emoji|200|Backspace unmaking ">>> a" on line 0'), (1.02, 'empty|200|Backspace unmaking ">>> a" on line 0'), (1.02, 'plain|200|third backtick at the end of line 2')] over 1.25: 1
+   fence-NM-27b-tip Backspace at the end of ``` on line 2 undo 1.07
+   fence-NM-27b-tip Backspace at the end of ``` on line 2 redo 1.08
+   fence-NM-27b-tip Backspace at the end of the closing ```  undo 1.09
+   fence-NM-27b-tip Backspace at the end of the closing ```  redo 1.07
+   fence-NM-27b-tip third backtick at the end of line 2 undo 1.1
+   fence-NM-27b-tip third backtick at the end of line 2 redo 1.07
+   fence-NM-27b-tip third backtick closing a fence mid-text undo 1.06
+   fence-NM-27b-tip third backtick closing a fence mid-text redo 1.09

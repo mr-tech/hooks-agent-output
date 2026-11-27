@@ -1,0 +1,46 @@
+# QA Phase 2, plan 020: ABBA reading of the fence bench. Usage: python3 -I abba-summary.py.txt <bench dir>
+# Base = 48eb60a on the bench's own probe (A1, A2); tip = e97cc3b (B1, B2). Ratio = mean(tip medians) / mean(base medians);
+# pair ratios B1/A1 and B2/A2; outer-inner (B2/A1, B1/A2). Ceiling 1.25; growth (plain 2048 / 200, tip) at most 20.
+import json,sys,os
+D=sys.argv[1]
+def rd(tag,kind):
+    out={}
+    for l in open(os.path.join(D,f'{tag}.stdout.txt')):
+        if l.startswith(kind+' '):
+            r=json.loads(l.split(' ',1)[1]); out[r['key']]=r
+    return out
+A1,A2,B1,B2=[rd(t,'other-lines-time') for t in ('fence-A1-base','fence-A2-base','fence-B1-tip','fence-B2-tip')]
+keys=sorted(A1, key=lambda k:(k.split('|')[0],int(k.split('|')[1]),k.split('|')[2]))
+assert set(keys)==set(A2)==set(B1)==set(B2) and len(keys)==36
+worst=0; over=[]
+print('# ceiling (median of round medians, ms): base A1 A2 | tip B1 B2 | ratio, pairs, outer-inner; loads')
+for k in keys:
+    a1,a2,b1,b2=[x[k]['medianOfRoundsMs'] for x in (A1,A2,B1,B2)]
+    r=(b1+b2)/(a1+a2); worst=max(worst,r)
+    if r>1.25 or b1/a1>1.25 or b2/a2>1.25: over.append(k)
+    loads=[min(x[k]['roundLoads']) for x in (A1,B1,B2,A2)]+[max(x[k]['roundLoads']) for x in (A1,B1,B2,A2)]
+    print(f"{k:62} {a1:8.2f} {a2:8.2f} | {b1:8.2f} {b2:8.2f} | {r:5.2f} ({b1/a1:4.2f} {b2/a2:4.2f}; {b2/a1:4.2f} {b1/a2:4.2f}) load {min(loads):.2f}-{max(loads):.2f}")
+print('worst ratio', round(worst,3), 'cells over 1.25 (mean or either pair):', over)
+print('# growth, tip, plain 2048 / 200')
+for k in keys:
+    f,n,m=k.split('|')
+    if f=='plain' and n=='2048':
+        s=f'plain|200|{m}'; g=[x[k]['medianOfRoundsMs']/x[s]['medianOfRoundsMs'] for x in (B1,B2)]
+        gb=[x[k]['medianOfRoundsMs']/x[s]['medianOfRoundsMs'] for x in (A1,A2)]
+        print(f"  {m:50} tip {g[0]:5.1f} {g[1]:5.1f}  base {gb[0]:5.1f} {gb[1]:5.1f}")
+HA1,HA2,HB1,HB2=[rd(t,'history-time') for t in ('fence-A1-base','fence-A2-base','fence-B1-tip','fence-B2-tip')]
+print('# undo and redo, emoji 1000 (median of round medians, ms): base A1 A2 | tip B1 B2 | ratio')
+for k in sorted(HA1):
+    for w in ('undo','redo'):
+        a1,a2,b1,b2=[x[k]['reading'][w] for x in (HA1,HA2,HB1,HB2)]
+        r=(b1+b2)/(a1+a2)
+        print(f"  {k.split('|')[2]:50} {w}  {a1:8.1f} {a2:8.1f} | {b1:8.1f} {b2:8.1f} | {r:5.2f} ({b1/a1:4.2f} {b2/a2:4.2f})")
+print('# mutants on the bench, against the ABBA base mean (ratio = mutant tip / mean(A1, A2))')
+for tag in ('fence-NM-27a-tip','fence-NM-27b-tip'):
+    M=rd(tag,'other-lines-time'); H=rd(tag,'history-time')
+    rs=sorted(((M[k]['medianOfRoundsMs']/((A1[k]['medianOfRoundsMs']+A2[k]['medianOfRoundsMs'])/2),k) for k in keys),reverse=True)
+    print(tag,'worst ceiling cells:',[(round(r,2),k) for r,k in rs[:4]],'over 1.25:',sum(1 for r,k in rs if r>1.25))
+    for k in sorted(H):
+        for w in ('undo','redo'):
+            b=(HA1[k]['reading'][w]+HA2[k]['reading'][w])/2
+            print('  ',tag,k.split('|')[2][:40],w,round(H[k]['reading'][w]/b,2))

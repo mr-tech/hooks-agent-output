@@ -1,0 +1,26 @@
+Benchmarking is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts [ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts ]
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "plain|200|> typed making \">>> a\" on line 0: 7.67 ms over 7.07",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts:85:33
+     83| const misses: string[] = [];
+     84|
+     85| afterAll(() => { expect(misses).toEqual([]); });
+       |                                 ^
+     86|
+     87| async function timed(member: Member, fill: string, lines: number): Pro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
