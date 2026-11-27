@@ -912,3 +912,19 @@ revision 13; QAF-24 LOW, plan R-36 `28ec0155`); plan `Revision: 13`. Both gates 
 implementer may code them. The release goes to `implementer-hooks-020` as a non-blocking send at its next idle, with its due
 `/checkpoint` (prefix 345K at 22:00Z) — or in its re-brief after the clear. `tmux-agent effort-level critic-hooks-020 medium` set
 22:07Z (exit 0).
+
+## 2026-11-27T22:14Z — UAT-2's loop named and fixed in scope; the usePassedProp residue a stated limit under the cap; limbs released
+
+From `implementer-hooks-020` (SendMessage 22:1xZ; its document not yet committed for this round): the #185 loop is effect-scheduled
+updates per keystroke passing React's nested-update count. It is fixed inside `SlateEditor/index.tsx`: browser 0 warnings in 6 of 6
+dev runs, jsdom red 3/3 at `e97cc3b` and green 3/3 at the fix; suite, commit and hand-off follow. Residue outside the fence: the
+shared hook `usePassedProp` (`src/utils/hooks`, 4 call sites) via `DiscordContentEditor/Desktop.tsx`. It still passes the count in
+jsdom under one-key-per-task delivery (3 per 200 keys) and was clean in the browser (6 of 6).
+Disposition (this thread's, under M2's cap, block 14:09Z): below HIGH and outside the fence, so it is a stated limit with no round,
+and the shared hook is untouched. B-15 (QA's ten-run read) is its check, and a #185 there at the fix SHA returns here. His 17:21Z
+selection put UAT-2 in the round, and the in-fence loop is fixed. He is told this disposition in this thread's next message to him and
+may override it. Sent 22:1xZ: `implementer-hooks-020` (the go for the click and arrow limbs per block 22:07Z; the residue
+disposition; `/checkpoint` at the seam after UAT-2's hand-off to code review, prefix 357K at 22:08Z) and `planner-hooks-020` (the
+residue for the Planner batch).
+This thread's error: the planner's message cited this block as "being written" before it was committed, which breaks the rule that
+a block a relay cites is committed first. This block was committed at 22:14Z, minutes after the send.
