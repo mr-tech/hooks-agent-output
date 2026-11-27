@@ -877,3 +877,19 @@ element", B-14 `a🙂zb`, both citing research P1-9), so D-7 would change a crit
 would decide to him with his words quoted. Both limbs go to him as one selection after a repeat walk (`repeat/`, 3 runs a case,
 the selection read before typing) tries to refute the click result. `implementer-hooks-020` told to hold the click limb too and keep
 on UAT-2 (SendMessage 21:5xZ).
+
+## 2026-11-27T21:59Z — selection: arrows cross an emoji in one press; a click selects the emoji (both like Discord)
+
+Ledger: hooks `steering/selection-ledger/2026-11-27.md`, block "2026-11-27T21:59Z — steering-020". Put 21:5xZ, answered 21:59Z, by
+selection; wording this thread's, his D-7 words quoted in the first question.
+- Arrows: *Agent: one press, like Discord (Recommended)* / *Agent: fix the click only* / *Agent: always put it after the emoji*.
+  **Chosen: "Agent: one press, like Discord (Recommended)"**.
+- Click: *Agent: select it, like Discord (Recommended)* (typing replaces it, Backspace deletes it; the planner changes the plan's
+  line and UAT's check before the builder codes it) / *Agent: cursor after it, as planned*. **Chosen: "Agent: select it, like
+  Discord (Recommended)"**.
+- Premises: block 21:51Z's walk (one run; the repeat `browser-walker` twice had no `mcp__playwright__*` tools and ran nothing,
+  `arrow-oracle/repeat/README.md`), stated in the question. Words replaced: AC-2.6's row, B-14, `isSelectable`, UAT-1, D-7.
+Effect: a criterion change (AC-2.6's "caret placed inside an emoji element" row, B-14's `a🙂zb`) — a planner revision. Told:
+`implementer-hooks-020` (both limbs released to code on these answers; its held click patch re-aimed to select-the-element; the
+blocks govern until the revision lands), `planner-hooks-020` (revision), `qa-hooks-020` (B-14's expected value; its red obligations),
+`uat-hooks-020` (B-14 re-walk expectation). The critic reads the planner's revision.
