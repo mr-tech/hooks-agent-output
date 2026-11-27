@@ -446,6 +446,8 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 **Cycle 7 pass 1.** This pass assumes that QA's re-key of revision 13 writes B-14 with the arrow sequences beside the click, and does not test it: the re-key was not read before this pass's commit, and B-14 as read here still holds the click alone with `a🙂zb`. D-12's consequence cell names B-14, but the arrow row itself names no place where it is walked in a browser before release. If it is false, B-14 after the re-key holds the click alone, and the arrow row's first browser read is production after the deploy. QA owns it, at the re-key; UAT meets it at B-14's re-walk at the fix's SHA.
 
+Closed at this pass's seam, after the commit `7f64be47`: QA's re-key (`d9a52874`, registered in the plan as R-36 at `28ec0155`) re-specifies B-14 with five walks, of which (iv) End, Left, Left, `y` and (v) Home, Right, Right, `w` are the arrow row's. The assumption held. The same re-key parks QAF-24 LOW, on the click row's Backspace and Delete having no Discord reading, which this pass's verdict noted and drew no finding on.
+
 Premises run in cycle 7 pass 1.
 
 | Premise | Command | Figure |
