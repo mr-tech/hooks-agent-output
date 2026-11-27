@@ -1,0 +1,16 @@
++++ b/src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts
++    ['an emoji element completed with the caret inside its source, after another emoji on the line', 'a\u{1F642}x:smie:y', [caret(() => at([0, 2], 5))], [type('l')], 'a\u{1F642}x:smile:zy'],
++    ['an emoji element completed with the caret inside its source, before another emoji on the line', 'x:smie:y\u{1F642}', [caret(() => at([0, 0], 5))], [type('l')], 'x:smile:zy\u{1F642}'],
++    ['an edit away from a caret inside an emoji element that is not first on its line, making an emoji on that line', 'abc\u{1F642}d\u{1F642}e', [caret(() => at([0, 3, 0], 0))], [(editor) => Transforms.insertText(editor, ':smile:', { at: at([0, 0], 0) })], ':smile:abc\u{1F642}d\u{1F642}ze'],
++
++describe('a range whose focus an edit away from it moves inside an emoji the edit completes', () => {
++  it('keeps its anchor and moves its focus after the element', async () => {
++    const editor = editorHolding('p\nx:smie:y', 'embedDescription');
++    Transforms.select(editor, { anchor: at([0, 0], 1), focus: at([1, 0], 5), classNames: [] });
++    await settle();
++    Transforms.insertText(editor, 'l', { at: at([1, 0], 5) });
++    await settle();
++    expect([textOf(editor), editor.selection?.anchor, editor.selection?.focus])
++      .toEqual(['p\nx:smile:y', at([0, 0], 1), at([1, 2], 0)]);
++  });
++});
