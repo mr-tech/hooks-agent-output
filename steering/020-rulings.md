@@ -670,3 +670,17 @@ selection; question and option wording this thread's.
   `/usr/local/bin/vercel`; devops.md line 18.
 Effect: the delta is confirmed. Registered as D-8 (plan R-29). The critic opens a new cycle on revision 9. Its first read of a cycle
 runs on the pinned model (V-124, `~/.claude/agents/TODO.md` line 62), so this is a `tmux-agent spawn`.
+
+## 2026-11-27T13:14Z — D-8's registration not committed: plan-row-commit refused the register row; the critic spawned
+
+At 13:13Z this thread wrote D-8 (Decisions Register, after D-7) and changelog row R-29 into the plan, the registration write set
+(`~/.claude/agent-skills/stage-procedures/steering-registration.md`). `node ~/.claude/tools/plan-row-commit.js` refused, exit 2,
+nothing committed: "a hunk other than one changelog row, one changelog row reconciled, or the inside of the Status or Status-Detail
+value: @@ -177,0 +179 @@". The tool commits one changelog row and Status alone (its header, lines 1-17). Not committed any other way:
+this thread removed both of its lines, and the plan matches `HEAD` (`git diff --quiet`). The registration stays undone. It is told to
+him, and his ruling is asked on how it lands. Precedent, unread as to the command used: R-17 (`3e282bd2`), a 9-line steering write
+to the plan's constraints.
+`critic-hooks-020` spawned fresh 13:14:30Z (exit 0, effort medium, its pin), brief `steering/020-brief-critic-rev9.md` (`e45270c7`):
+revision 9, a new cycle. Its brief points to block 13:12Z for his ruling and says it is not yet in the register.
+Also seen: `node tools/check-repo.js` FAIL, 1 unbaselined: a link in `code-review/020-slate-editor-rebuild-code-review.md` line 525
+(`qa/phase2/emoji-controls/probe.json`). The code reviewer's document. It rides the next necessary send to that session.
