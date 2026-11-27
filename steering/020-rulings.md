@@ -585,3 +585,10 @@ files. The reviewer read each as a sub-entry and moved `Reviewed-At` to `d6593c8
 (`~/.claude/projects/-usr-local-bin-hooks/memory/docket-020.md`, not a record document). The hook read the shell variable assignment
 `f=<path>` as a path under agent-output. Its remedy, the Edit tool, was taken. This satisfies a gate and does not route around a
 control: the change, a docket line, went through the hook's named form.
+
+## 2026-11-27T11:14Z — critic-hooks-020 and analyst-hooks-020 stopped by him, as reported by the coordinator
+
+Relayed by `steering-coordinator` 11:1xZ (statbot record `steering/coordinator-rulings.md` block 2026-11-27T11:11:39Z, `de563a4`):
+he stopped both long-idle sessions at about 11:10Z, with no Resumption State asked first. Read here at 11:14Z: `/proc/2197288`
+(critic) and `/proc/2593756` (analyst) are absent, and no registry row carries either name. Their documents are the record. No act
+of either role is due on 020. When one is next due, that role is spawned fresh from its document (steering.md § Sessions).
