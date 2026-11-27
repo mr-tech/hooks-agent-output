@@ -1,0 +1,69 @@
+[
+ {
+  "run": "tip",
+  "exit": 0,
+  "total": 17,
+  "failed": 0,
+  "failures": [],
+  "M": 3709
+ },
+ {
+  "run": "NM-29 drag wrapper keyed on an expanded selection",
+  "exit": 1,
+  "total": 17,
+  "failed": 2,
+  "failures": [
+   [
+    "writes the emoji's source as plain text",
+    "AssertionError: expected '\\n' to be '🙂' // Object.is equality\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchp"
+   ],
+   [
+    "dropped at the end moves the emoji there, leaving lines a fresh load builds",
+    "AssertionError: expected [ 'ab\\n', …(1) ] to deeply equal [ 'ab🙂', [] ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36a"
+   ]
+  ],
+  "M": 3714
+ },
+ {
+  "run": "onCopy refuses a collapsed copy",
+  "exit": 1,
+  "total": 17,
+  "failed": 2,
+  "failures": [
+   [
+    "hands the clipboard the emoji's source and leaves the text the key leaves",
+    "AssertionError: expected [ [], 'a🙂b' ] to deeply equal [ [ '🙂' ], 'a🙂b' ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb3"
+   ],
+   [
+    "hands the clipboard the emoji's source and leaves the text the key leaves",
+    "AssertionError: expected [ [], 'ab' ] to deeply equal [ [ '🙂' ], 'ab' ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36a"
+   ]
+  ],
+  "M": 3710
+ },
+ {
+  "run": "NM-29b drag wrapper writes on every return path",
+  "exit": 1,
+  "total": 17,
+  "failed": 4,
+  "failures": [
+   [
+    "on a plain line writes nothing to the clipboard and leaves the text",
+    "AssertionError: expected [ 1, 'ab' ] to deeply equal [ +0, 'ab' ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scra"
+   ],
+   [
+    "on a quote line writes nothing to the clipboard and leaves the text",
+    "AssertionError: expected [ 1, '> ab' ] to deeply equal [ +0, '> ab' ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/"
+   ],
+   [
+    "on a plain line writes nothing to the clipboard and leaves the text",
+    "AssertionError: expected [ 1, 'ab' ] to deeply equal [ +0, 'ab' ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scra"
+   ],
+   [
+    "on a quote line writes nothing to the clipboard and leaves the text",
+    "AssertionError: expected [ 1, '> ab' ] to deeply equal [ +0, '> ab' ]\n    at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/"
+   ]
+  ],
+  "M": 3641
+ }
+]

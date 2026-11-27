@@ -1,0 +1,187 @@
+import copy from 'copy-to-clipboard';
+import { act } from 'react';
+import { Editor, Node, Transforms } from 'slate';
+import { ReactEditor } from 'slate-react';
+import {
+  afterEach, describe, expect, it, vi,
+} from 'vitest';
+
+import {
+  loadedShapeDifferences, mountEditor, typeText, unmountEditor,
+} from './helpers/mountedEditor';
+
+import type { Range } from 'slate';
+import type { Mounted } from './helpers/mountedEditor';
+
+vi.mock('copy-to-clipboard', () => ({ default: vi.fn(() => true) }));
+
+afterEach(() => { unmountEditor(); vi.mocked(copy).mockClear(); });
+
+const FRAGMENT = 'application/x-slate-fragment';
+
+function dataTransfer(preset: Record<string, string> = {}) {
+  const store = new Map<string, string>(Object.entries(preset));
+  const setData = vi.fn((format: string, value: string) => { store.set(format, value); });
+  const data = {
+    setData,
+    getData: (format: string) => store.get(format) ?? '',
+    clearData: () => { store.clear(); },
+    get types() { return [...store.keys()]; },
+    files: [],
+    items: [],
+    dropEffect: 'none',
+    effectAllowed: 'all',
+  };
+  return { data: data as unknown as DataTransfer, setData };
+}
+
+async function drag({ editor }: Mounted, range: Range): Promise<DataTransfer> {
+  const { data } = dataTransfer();
+  await act(async () => { Transforms.select(editor, range); });
+  const target = ReactEditor.toDOMNode(editor, Node.get(editor, range.anchor.path));
+  const event = new Event('dragstart', { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'dataTransfer', { value: data });
+  await act(async () => { target.dispatchEvent(event); });
+  return data;
+}
+
+type At = (editor: Editor) => ReturnType<typeof Editor.end>;
+
+async function drop({ editor }: Mounted, dragged: Range, at: At, data: DataTransfer) {
+  await act(async () => {
+    Transforms.select(editor, at(editor));
+    Transforms.delete(editor, { at: dragged });
+    ReactEditor.insertData(editor, data);
+  });
+  await act(async () => { await Promise.resolve(); });
+}
+
+async function clipboardEvent({ element }: Mounted, kind: 'copy' | 'cut', data: DataTransfer): Promise<void> {
+  const event = new Event(kind, { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'clipboardData', { value: data });
+  await act(async () => { element.dispatchEvent(event); });
+  await act(async () => { await Promise.resolve(); });
+}
+
+const range = (anchor: [number[], number], focus: [number[], number]): Range => ({
+  anchor: { path: anchor[0], offset: anchor[1] },
+  focus: { path: focus[0], offset: focus[1] },
+  classNames: [],
+});
+
+describe('a drag inside the mounted editor', () => {
+  it('writes as plain text the text a copy of the range writes, an emoji element by its source', async () => {
+    const mounted = mountEditor('xa\u{1F642}by\nz', false);
+    const data = await drag(mounted, range([[0, 0], 1], [[0, 2], 1]));
+    expect(data.getData('text/plain')).toBe('a\u{1F642}b');
+  });
+
+  it('writes a code line\'s text as it stands', async () => {
+    const mounted = mountEditor('```\nab\n```\nz', false);
+    const data = await drag(mounted, range([[1, 0], 0], [[1, 0], 2]));
+    expect(data.getData('text/plain')).toBe('ab');
+  });
+});
+
+describe('a drop inside the mounted editor', () => {
+  it.each([
+    ['a range holding an emoji element', 'xa\u{1F642}by\nz', range([[0, 0], 1], [[0, 2], 1]), 'xy\nza\u{1F642}b'],
+    ['a code line\'s text', '```\nab\n```\nz', range([[1, 0], 0], [[1, 0], 2]), '```\n\n```\nzab'],
+  ] as const)('of %s inserts the copied text at the drop point, leaving lines a fresh load builds', async (_name, text, dragged, expected) => {
+    const mounted = mountEditor(text, false);
+    const data = await drag(mounted, dragged);
+    await drop(mounted, dragged, (editor) => Editor.end(editor, []), data);
+    expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, expected, false, 'content')]).toEqual([expected, []]);
+  });
+
+  it('of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds', async () => {
+    const mounted = mountEditor('> a\nz', false);
+    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [0])); });
+    await typeText(mounted, '\n>');
+    expect((mounted.editor.children[1] as { carried?: boolean }).carried).toBe(true);
+    const dragged = range([[0, 0], 0], [[1, 0], 1]);
+    const data = await drag(mounted, dragged);
+    await drop(mounted, dragged, (editor) => Editor.end(editor, []), data);
+    const expected = '> \nz> a\n> >';
+    expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, expected, false, 'content')]).toEqual([expected, []]);
+  });
+
+  it('of data carrying a Slate fragment from elsewhere inserts its plain text alone', async () => {
+    const mounted = mountEditor('z', false);
+    const fragment = [{
+      type: 'blockQuote', code: false, lang: '', startCodeBlock: false, quotePrefix: '> ', carried: true, children: [{ type: 'span', text: 'q' }],
+    }];
+    const encoded = window.btoa(encodeURIComponent(JSON.stringify(fragment)));
+    const { data } = dataTransfer({ 'text/plain': 'p', [FRAGMENT]: encoded, 'text/html': `<span data-slate-fragment="${encoded}">q</span>` });
+    await drop(mounted, range([[0, 0], 1], [[0, 0], 1]), (editor) => Editor.end(editor, []), data);
+    expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, 'zp', false, 'content')]).toEqual(['zp', []]);
+  });
+});
+
+describe('a cut of a selected range in the mounted editor', () => {
+  it('copies the range\'s text and removes it from the message', async () => {
+    const mounted = mountEditor('abcd', false);
+    await act(async () => { Transforms.select(mounted.editor, range([[0, 0], 1], [[0, 0], 3])); });
+    await clipboardEvent(mounted, 'cut', dataTransfer().data);
+    expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted.writes.at(-1)]).toEqual([['bc'], 'ad']);
+  });
+});
+
+describe('a copy of a selected range in the mounted editor', () => {
+  it.each([
+    ['a range holding an emoji element', range([[0, 0], 1], [[0, 2], 1]), 'a\u{1F642}b'],
+    ['a range across two lines', range([[0, 0], 1], [[1, 0], 1]), 'a\u{1F642}by\nz'],
+  ] as const)('of %s hands the clipboard the range\'s text, an emoji element by its source, and leaves the message', async (_name, selected, expected) => {
+    const mounted = mountEditor('xa\u{1F642}by\nz', false);
+    await act(async () => { Transforms.select(mounted.editor, selected); });
+    await clipboardEvent(mounted, 'copy', dataTransfer().data);
+    expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted.writes.at(-1)]).toEqual([[expected], 'xa\u{1F642}by\nz']);
+  });
+});
+
+describe.each(['copy', 'cut'] as const)('a %s with a caret and no selection', (kind) => {
+  it.each([['a plain line', 'ab'], ['a quote line', '> ab']])('on %s writes nothing to the clipboard and leaves the text', async (_name, text) => {
+    const mounted = mountEditor(text, false);
+    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+    const { data, setData } = dataTransfer();
+    await clipboardEvent(mounted, kind, data);
+    expect([setData.mock.calls.length, mounted.writes.at(-1)]).toEqual([0, text]);
+  });
+});
+
+async function dragPicture({ editor }: Mounted, path: number[]): Promise<DataTransfer> {
+  const { data } = dataTransfer();
+  const picture = ReactEditor.toDOMNode(editor, Node.get(editor, path)).querySelector('img');
+  if (!picture) throw new Error('no emoji picture at the path');
+  const event = new Event('dragstart', { bubbles: true, cancelable: true });
+  Object.defineProperty(event, 'dataTransfer', { value: data });
+  await act(async () => { picture.dispatchEvent(event); });
+  return data;
+}
+
+describe('a drag of one emoji picture in the mounted editor', () => {
+  it('writes the emoji\'s source as plain text', async () => {
+    const mounted = mountEditor('a\u{1F642}b', false);
+    const data = await dragPicture(mounted, [0, 1]);
+    expect(data.getData('text/plain')).toBe('\u{1F642}');
+  });
+
+  it('dropped at the end moves the emoji there, leaving lines a fresh load builds', async () => {
+    const mounted = mountEditor('a\u{1F642}b', false);
+    const data = await dragPicture(mounted, [0, 1]);
+    const dragged = mounted.editor.selection;
+    if (!dragged) throw new Error('the drag selected nothing');
+    await drop(mounted, dragged, (editor) => Editor.end(editor, []), data);
+    const expected = 'ab\u{1F642}';
+    expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, expected, false, 'content')]).toEqual([expected, []]);
+  });
+});
+
+describe.each([['copy', 'a\u{1F642}b'], ['cut', 'ab']] as const)('a %s with the caret on an emoji element', (kind, left) => {
+  it('hands the clipboard the emoji\'s source and leaves the text the key leaves', async () => {
+    const mounted = mountEditor('a\u{1F642}b', false);
+    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [0, 1])); });
+    await clipboardEvent(mounted, kind, dataTransfer().data);
+    expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted.writes.at(-1)]).toEqual([['\u{1F642}'], left]);
+  });
+});

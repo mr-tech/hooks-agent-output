@@ -1,0 +1,47 @@
+== offline (offline.json) ==
+numTotalTests=5368
+numPassedTests=5368
+numFailedTests=0
+numPendingTests=0
+numTodoTests=0
+success=True
+len(testResults)=248
+pending/skipped/todo assertions under src/components/SlateEditor/=0
+failed-assertions=0 file-level-failures=0
+
+== knob1000 (knob1000.json) ==
+numTotalTests=19
+numPassedTests=19
+numFailedTests=0
+numPendingTests=0
+numTodoTests=0
+success=True
+len(testResults)=2
+pending/skipped/todo assertions under src/components/SlateEditor/=0
+failed-assertions=0 file-level-failures=0
+
+== discord (discord.json) ==
+numTotalTests=41
+numPassedTests=41
+numFailedTests=0
+numPendingTests=0
+numTodoTests=0
+success=True
+len(testResults)=6
+pending/skipped/todo assertions under src/components/SlateEditor/=0
+failed-assertions=0 file-level-failures=0
+
+== eslint ==
+eslint-dir: files=73 errorCount=0 warningCount=0
+eslint-prod: files=19 errorCount=0 warningCount=0
+
+== exit files ==
+build.exit=0
+confinement.exit=0
+discord.exit=0
+eslint-dir.exit=0
+eslint-prod.exit=0
+install.exit=0
+knob1000.exit=0
+offline.exit=0
+typecheck.exit=0

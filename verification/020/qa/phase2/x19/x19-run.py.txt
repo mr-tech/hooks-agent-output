@@ -1,0 +1,29 @@
+import json,subprocess,sys,os,shutil
+X,V=sys.argv[1],sys.argv[2]
+T='src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx'
+WP='src/components/SlateEditor/utils/withPasses.ts'
+OC='src/components/SlateEditor/utils/onCopy.ts'
+runs=[('tip',None,None,None),
+ ('NM-29 drag wrapper keyed on an expanded selection',WP,"    if (!data.getData(FRAGMENT_FORMAT)) return;","    if (!editor.selection || Range.isCollapsed(editor.selection)) return;"),
+ ('onCopy refuses a collapsed copy',OC,"  if (editor.selection) {","  if (editor.selection && Range.isExpanded(editor.selection)) {"),
+ ('NM-29b drag wrapper writes on every return path',WP,"    if (!data.getData(FRAGMENT_FORMAT)) return;\n",""),
+]
+res=[]
+for name,f,old,new in runs:
+    orig=None
+    if f:
+        p=os.path.join(X,f); orig=open(p).read(); assert orig.count(old)==1,name; open(p,'w').write(orig.replace(old,new))
+    tag=name.split(' ')[0].replace('/','_')
+    free=int(subprocess.run(['sh','-c',"free -m | awk '/Mem:/{print $7}'"],capture_output=True,text=True).stdout.strip())
+    M=min(6144,free-1024)
+    out=os.path.join(V,f'{tag}.json')
+    cmd=['systemd-run','--user','--scope','-q',f'-p','MemoryMax=%dM'%M,'-p','RuntimeMaxSec=600','unshare','-rn','sh','-c',f"ip link set lo up; npx vitest run --project dom --maxWorkers=1 --reporter=json --outputFile={out} {T}"]
+    with open(os.path.join(V,f'{tag}.stdout'),'w') as so, open(os.path.join(V,f'{tag}.stderr'),'w') as se:
+        rc=subprocess.run(cmd,cwd=X,stdout=so,stderr=se).returncode
+    if orig is not None: open(os.path.join(X,f),'w').write(orig)
+    t=json.load(open(out))
+    failed=[a['title'] for r in t['testResults'] for a in r['assertionResults'] if a['status']=='failed']
+    msgs=[(a['title'],(a.get('failureMessages') or [''])[0][:160]) for r in t['testResults'] for a in r['assertionResults'] if a['status']=='failed']
+    res.append({'run':name,'exit':rc,'total':t['numTotalTests'],'failed':len(failed),'failures':msgs,'M':M})
+json.dump(res,open(os.path.join(V,'x19-runs.json'),'w'),ensure_ascii=False,indent=1)
+for r in res: print(r['run'],'| exit',r['exit'],'| total',r['total'],'| failed',r['failed']); [print('   ',t,'::',m.replace('\n',' ')[:150]) for t,m in r['failures']]

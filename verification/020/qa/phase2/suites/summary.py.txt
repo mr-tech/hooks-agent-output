@@ -1,0 +1,90 @@
+import json
+import os
+import sys
+
+V = sys.argv[1]
+lines = []
+
+
+def P(text=""):
+    lines.append(str(text))
+
+
+def load(fn):
+    path = os.path.join(V, fn)
+    if not os.path.exists(path):
+        return None, "MISSING " + fn
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f), None
+    except Exception as e:  # report the parse problem instead of hiding it
+        return None, "UNREADABLE " + fn + ": " + repr(e)
+
+
+SKIP_STATES = ("pending", "skipped", "todo")
+KEYS = ["numTotalTests", "numPassedTests", "numFailedTests",
+        "numPendingTests", "numTodoTests", "success"]
+
+for name, fn in [("offline", "offline.json"), ("knob1000", "knob1000.json"),
+                 ("discord", "discord.json")]:
+    P("== " + name + " (" + fn + ") ==")
+    r, err = load(fn)
+    if r is None:
+        P(err)
+        P()
+        continue
+    for k in KEYS:
+        P(k + "=" + str(r.get(k)))
+    tr = r.get("testResults", [])
+    P("len(testResults)=" + str(len(tr)))
+    skipped_se = 0
+    fails = []
+    file_fails = []
+    for t in tr:
+        fname = t.get("name", "").replace("\\", "/")
+        in_se = "/src/components/SlateEditor/" in fname
+        rel = "src/" + fname.split("/src/", 1)[1] if "/src/" in fname else fname
+        assertions = t.get("assertionResults", [])
+        for a in assertions:
+            st = a.get("status")
+            if in_se and st in SKIP_STATES:
+                skipped_se += 1
+            if st == "failed":
+                fails.append(str(a.get("title")) + " | " + rel)
+        if t.get("status") == "failed" and not any(
+                a.get("status") == "failed" for a in assertions):
+            file_fails.append(rel)
+    P("pending/skipped/todo assertions under src/components/SlateEditor/=" + str(skipped_se))
+    P("failed-assertions=" + str(len(fails)) + " file-level-failures=" + str(len(file_fails)))
+    body = ["FAILED " + f for f in fails] + ["FILE-FAILURE " + f for f in file_fails]
+    if len(body) > 50:
+        out = os.path.join(V, name + "-failures.txt")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write("\n".join(body) + "\n")
+        P("failure list (" + str(len(body)) + " lines) written to " + out)
+    else:
+        for b in body:
+            P(b)
+    P()
+
+P("== eslint ==")
+for name, fn in [("eslint-dir", "eslint-dir.json"), ("eslint-prod", "eslint-prod.json")]:
+    data, err = load(fn)
+    if data is None:
+        P(name + ": " + err)
+        continue
+    errs = sum(int(x.get("errorCount", 0)) for x in data)
+    warns = sum(int(x.get("warningCount", 0)) for x in data)
+    P(name + ": files=" + str(len(data)) + " errorCount=" + str(errs) + " warningCount=" + str(warns))
+P()
+
+P("== exit files ==")
+for fn in sorted(os.listdir(V)):
+    if fn.endswith(".exit"):
+        with open(os.path.join(V, fn), encoding="utf-8") as f:
+            P(fn + "=" + f.read().strip())
+
+text = "\n".join(lines) + "\n"
+with open(os.path.join(V, "summary.txt"), "w", encoding="utf-8") as f:
+    f.write(text)
+sys.stdout.write(text)

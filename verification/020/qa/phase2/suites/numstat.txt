@@ -1,0 +1,54 @@
+2	2	src/@types/slate.d.ts
+40	0	src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx
+81	0	src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx
+150	0	src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx
+63	0	src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx
+10	0	src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx
+68	6	src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx
+10	0	src/components/SlateEditor/__tests__/helpers/backspace.ts
+1038	0	src/components/SlateEditor/__tests__/helpers/data/historySelections.json
+6	12	src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts
+14	6	src/components/SlateEditor/__tests__/helpers/keystrokes.ts
+43	11	src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx
+75	0	src/components/SlateEditor/__tests__/helpers/namedMembers.ts
+12	14	src/components/SlateEditor/index.tsx
+5	5	src/components/SlateEditor/utils/__tests__/decorator.code-line-scopes.test.tsx
+1	1	src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts
+1	1	src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts
+2	2	src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts
+56	3	src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx
+2	2	src/components/SlateEditor/utils/__tests__/emojiLift.layout-cache.test.ts
+2	52	src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts
+20	9	src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts
+120	0	src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts
+2	2	src/components/SlateEditor/utils/__tests__/onCopy.cut.test.tsx
+1	1	src/components/SlateEditor/utils/__tests__/renderElementFactory.emoji-element.test.tsx
+0	29	src/components/SlateEditor/utils/__tests__/withNormalizeNode.engine-not-ready.test.tsx
+0	64	src/components/SlateEditor/utils/__tests__/withNormalizeNode.fence-and-quote-time.bench.ts
+0	245	src/components/SlateEditor/utils/__tests__/withNormalizeNode.keystroke-run-unit-builds.test.tsx
+0	79	src/components/SlateEditor/utils/__tests__/withNormalizeNode.keystroke-time.bench.ts
+0	181	src/components/SlateEditor/utils/__tests__/withNormalizeNode.quote-continues-on-enter.test.tsx
+84	0	src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts
+69	0	src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts
+65	0	src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts
+39	26	src/components/SlateEditor/utils/__tests__/{withNormalizeNode.emoji-keeps-line-text.test.tsx => withPasses.emoji-keeps-line-text.test.tsx}
+68	41	src/components/SlateEditor/utils/__tests__/{withNormalizeNode.emoji-set-equals-the-engines.test.tsx => withPasses.emoji-set-equals-the-engines.test.tsx}
+51	0	src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx
+64	32	src/components/SlateEditor/utils/__tests__/{withNormalizeNode.fence-and-quote-keystrokes-settle.test.tsx => withPasses.fence-and-quote-keystrokes-settle.test.tsx}
+189	0	src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts
+87	0	src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts
+103	0	src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts
+92	0	src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts
+350	0	src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts
+57	51	src/components/SlateEditor/utils/__tests__/{withNormalizeNode.quote-and-fence-lines-settle.test.tsx => withPasses.quote-and-fence-lines-settle.test.tsx}
+322	0	src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx
+1	1	src/components/SlateEditor/utils/decorator.tsx
+8	101	src/components/SlateEditor/utils/emojiLift.ts
+10	61	src/components/SlateEditor/utils/getInitialValue.ts
+1	35	src/components/SlateEditor/utils/index.tsx
+5	1	src/components/SlateEditor/utils/onChange.ts
+15	21	src/components/SlateEditor/utils/onKeyDown.ts
+8	6	src/components/SlateEditor/utils/renderElementFactory.tsx
+1	1	src/components/SlateEditor/utils/runUnit.ts
+0	600	src/components/SlateEditor/utils/withNormalizeNode.ts
+393	0	src/components/SlateEditor/utils/withPasses.ts
