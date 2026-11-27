@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "48eb60a — repos=website; Phase 1 baseline runs only (the chain base, in an export); no implementation exists to verify"
 Status: Testing In Progress
-Status-Detail: "Phase 2 on M2 at website 97ac1b1 (e75fb7c plus QA's test-only commit, reviewed at record aa883f1). The TDD gate passes. Offline suite, knob, lint, build, typecheck and pnpm test:discord all exit 0 at the tip. X-19's members committed, red under their mutants. The mutation sweep and timed limbs are running. No verdict yet."
+Status-Detail: "Phase 2 on M2 at website 464335b (e75fb7c plus QA's test-only commits 97ac1b1 and 464335b). The TDD gate passes, and the release commands exit 0 at the tip. X-19's members are committed. QAF-20 MEDIUM (AC-2.6's undo row) is closed by 464335b, which awaits code review's sub-entry. The mutation sweep and timed limbs are running. No verdict yet."
 Phase: 2
 ---
 
@@ -28,6 +28,7 @@ Phase: 2
 | 2026-11-26T13:43 | planner-hooks-020 (revision 8, record `2db817c6`) | Re-key of AC-2.11's operations-per-changed-line limb | Phase 1 re-key (§ Phase 1 re-key on revision 8). AN-9 point 9's counts are re-derived from the captures. My QAF-17 note's claim that NM-26 reddens on the plain and empty fills is corrected, as my error. NM-30 is named as the limb's red-line there. No finding. |
 | 2026-11-27T03:30 | code-reviewer-hooks-020 (APPROVED at `e75fb7c`, record `8e2603a6`) | Phase 2 on M2 | Phase 2 opened (§ Phase 2 — M2 at website `e75fb7c`). Steering sent no Phase 2 brief: the QA brief names the later phases, and the predecessor's Assumption Not Checked and § Residues were read here. The TDD gate passes: the three No rows are closed by the stub remedy, checked at the kill table. The criteria list is recorded before any run. Status `Testing In Progress`. |
 | 2026-11-27T03:47 | qa-hooks-020 | Phase 2, the tip's runs and X-19 | Phase 2 (§ Suites, build and lint; § X-19's members; § The effort-final mutation sweep). All the release commands exit 0 at `e75fb7c`. X-19's members were written, seen red under NM-29, the collapsed-copy refusal and NM-29b, and committed as website `97ac1b1`, tests alone. Code review read it, with no finding (record `aa883f1`). The sweep is running at `97ac1b1`. |
+| 2026-11-27T03:54 | qa-hooks-020 | Phase 2, AC-2.19 and AC-2.6 | AC-2.19's `pending` instrument accepted on a re-derived premise. QAF-20 MEDIUM raised: AC-2.6's undo row had no assertion for AN-9's 30 points or the merge-undo selections. Closed by this stage's test-only commit website `464335b`: 113 of 113 at the tip, and red under three mutants. Sent to code review. |
 
 ## Method, and what this pass ran
 
@@ -695,6 +696,44 @@ The red and green runs were taken in an export of `e75fb7c` with the file in pla
 Gates on the file at its path: eslint `--max-warnings=0`, `tsc -p tsconfig.test.json` and `convention-check.js` all exit 0 (`gates.txt`). The ID-token class was checked by hand over the 37 added lines: 0 hits, with the control firing.
 
 The file was committed by pathspec on `chain/020-slate-editor-rebuild` as website **`97ac1b1`**, tests alone: `git diff --quiet e75fb7c 97ac1b1 -- . ':(exclude)**/__tests__/**'` exits 0, and the blob's sha256 `a6ea0fd6…` equals the file the runs used. Code review read it as a sub-entry, with no finding (`code-review/020-slate-editor-rebuild-code-review.md`, record `aa883f1`, Reviewed-At `97ac1b1`). This pass's tree is therefore `97ac1b1`. Its production code is byte-identical to `e75fb7c`, so the runs above stand for it, and the sweep below runs at `97ac1b1`.
+
+### AC-2.19, the engine rejected: the instrument deviation, checked
+
+`SlateEditor.engine-unavailable.test.tsx` (16 cases) mocks `startEngine` to resolve without loading the wasm, so the adapter stays `pending`, not `rejected`. This is the implementer's stated deviation: a double of the wasm package trips `engine.import-confinement.test.ts`. Code review accepted it on reading. Its premise is that `pending` and `rejected` take one editor path. This pass re-derived that by a run of under a minute at `97ac1b1`: `git grep -n -E "engineState|useEngineState|'rejected'|'pending'|'resolved'|subscribeEngine|startEngine"` over the editor's production code finds one read, `useEngineState()` in `index.tsx`, which keys only `decorate`'s memo. Every other engine call the editor makes goes through `parseLossless`, which branches on `state === 'resolved'` alone (`engine.ts`, read at Phase 1). So the deviation stands.
+
+Phase 1's three controls, against the file:
+- the state check: its first case asserts that the state is not `resolved` and that the parse returns `undefined`;
+- the reached-by form: the double is built through the module path production loads (`vi.mock('~/utils/markdown/engine', importOriginal)`);
+- the positive sibling (the same harness with the engine resolving makes the emoji): it is in the suite's mounted files that start the engine, not in this file.
+
+The file's red is code review's "the engine called with no check of its state", KILLED 13 at `e75fb7c`. This sweep adds NM-22.
+
+Stated limit, carried as residue: a `rejected`-only branch would not be seen here. None exists at `97ac1b1`, by the grep above. The human form is B-11 (the blocked-wasm walk, UAT).
+
+### AC-2.6's undo row: two limbs had no assertion
+
+QAF-20 MEDIUM Phase 2
+AC-2.6's undo and redo row names two parts of its domain that no test at `e75fb7c` asserted:
+- AN-9's four fence members over `a🙂` lines and their control, at 30 points. `withPasses.history-selection.test.ts` holds only AN-1's 28 cells: its `historySelections.json` has 28 rows, and `git grep` finds no AN-9 member name in any test outside the benches and the operation counts.
+- The merge-undo member's hand-written selections. The two cases in `withPasses.quote-continues-on-enter.test.tsx` § "Undo of a deletion that joins two quote lines" assert the restored text only, with no selection and no redo.
+
+The caret after an undo is a behaviour the change claims to keep from `48eb60a`, with no assertion that failed when it was lost. So this is MEDIUM by the severity floor, and it blocks the verdict until closed. The property wanted is the row as the plan states it.
+
+**Closed by this stage, website `464335b`** (tests alone, on `chain/020-slate-editor-rebuild`, parent `97ac1b1`; `git diff --quiet 97ac1b1 464335b -- . ':(exclude)**/__tests__/**'` exits 0):
+- `helpers/data/historySelectionsFences.json`, 10 cells (30 points), frozen from `verification/020/analysis/an9/an9a-forms-rebuild-clean-sel.jsonl`. Its rows have `editor: "base"`, and each was asserted to have `undoText` and `redoText` true and 0 fresh-load differences before freezing. They were taken with `editorHolding(text, 'embedDescription')`, the same helper and surface the test uses.
+- `withPasses.history-selection.test.ts` § "the selection after a fence edit over emoji lines, its undo and its redo, against the released editor on the same sequence": a coverage case, then one case per cell asserting the selection after the edit, the undo and the redo.
+- The two merge-undo cases tightened in place. The restored selection, compared by its ends (`ends`), is the plan's: collapsed at the end of line 0's text for `> a⏎> b⏎> c`, and the range from the middle of line 0 to the middle of line 1 for `>>> ab⏎> cd`. A redo then restores the deleted text, with the caret collapsed at the join.
+- A first run failed only on the range case, because the selection the test set carried `classNames: []`. The comparison by ends corrected the test, not an expectation.
+
+Runs in an export of `97ac1b1` with the three files in place, each mutant applied alone and restored (`verification/020/qa/phase2/history/`, `history-runs.json`, driver `history-run.py.txt`, file hashes `test-sha.txt`):
+- the tip: 113 of 113;
+- "the code pass replaces the line holding the selection" (the line-write constraint's exception): 8 failed, the 4 mid-text fence cells and AN-1's 4 multi-line paste cells;
+- "an undo leaves the caret at the message start": 36 failed;
+- "a redo leaves the caret at the message start": 32 failed.
+
+Every new case failed under at least one mutant. The line-2 fence cells and the control fail under both caret mutants, not under the selection-line one, because their edited line's code state does not change. Gates on the files at their paths: eslint `--max-warnings=0`, `tsc -p tsconfig.test.json` and `convention-check.js` all exit 0 (`gates.txt`). A first eslint run flagged two `max-len` warnings, which were fixed, and the runs were repeated on the final bytes. The ID-token class over the 63 added lines: 0 hits.
+
+This pass's tree moves to **`464335b`**. Production is byte-identical to `e75fb7c`. Code review is sent the SHA for a sub-entry.
 
 ### The effort-final mutation sweep (running)
 

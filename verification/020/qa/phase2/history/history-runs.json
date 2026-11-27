@@ -1,0 +1,417 @@
+[
+ {
+  "run": "tip",
+  "exit": 0,
+  "total": 113,
+  "failed": 0,
+  "failures": [],
+  "M": 2558
+ },
+ {
+  "run": "the code pass replaces the line holding the selection",
+  "exit": 1,
+  "total": 113,
+  "failed": 8,
+  "failures": [
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick closing a fence mid-text at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of the closing ``` mid-text at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick closing a fence mid-text at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of the closing ``` mid-text at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ]
+  ],
+  "M": 2288
+ },
+ {
+  "run": "an undo leaves the caret at the message start",
+  "exit": 1,
+  "total": 113,
+  "failed": 36,
+  "failures": [
+   [
+    "withPasses.quote-continues-on-enter.test.tsx",
+    "restores both lines' markers after Delete at the end of a quote line",
+    "AssertionError: expected [ '> a\\n> b\\n> c', …(1) ] to deeply equal [ '> a\\n> b\\n> c', …(1) ]"
+   ],
+   [
+    "withPasses.quote-continues-on-enter.test.tsx",
+    "restores both lines' markers after deleting a range across two quote lines",
+    "AssertionError: expected [ '>>> ab\\n> cd', …(1) ] to deeply equal [ '>>> ab\\n> cd', …(1) ]"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after select-all then Delete at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after select-all then Delete at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after select-all then Delete at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after select-all then Delete at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick at the end of line 2 at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of ``` on line 2 at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick closing a fence mid-text at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of the closing ``` mid-text at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a🙂 typed at the end of line 5 (control) at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick at the end of line 2 at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of ``` on line 2 at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick closing a fence mid-text at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of the closing ``` mid-text at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a🙂 typed at the end of line 5 (control) at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ]
+  ],
+  "M": 3000
+ },
+ {
+  "run": "a redo leaves the caret at the message start",
+  "exit": 1,
+  "total": 113,
+  "failed": 32,
+  "failures": [
+   [
+    "withPasses.quote-continues-on-enter.test.tsx",
+    "restores both lines' markers after Delete at the end of a quote line",
+    "AssertionError: expected [ '> ab\\n> c', …(1) ] to deeply equal [ '> ab\\n> c', …(1) ]"
+   ],
+   [
+    "withPasses.quote-continues-on-enter.test.tsx",
+    "restores both lines' markers after deleting a range across two quote lines",
+    "AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 5 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 5 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 200 lines of \"a\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a character typed at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Enter on a \"> \" line at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after fence keystroke on line 2 at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a multi-line paste at 200 lines of \"a🙂\"",
+    "AssertionError: expected { …(2) } to deeply equal { …(2) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick at the end of line 2 at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of ``` on line 2 at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick closing a fence mid-text at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of the closing ``` mid-text at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a🙂 typed at the end of line 5 (control) at 8 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick at the end of line 2 at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of ``` on line 2 at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after third backtick closing a fence mid-text at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after Backspace at the end of the closing ``` mid-text at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ],
+   [
+    "withPasses.history-selection.test.ts",
+    "after a🙂 typed at the end of line 5 (control) at 200 lines",
+    "AssertionError: expected { …(3) } to deeply equal { …(3) }"
+   ]
+  ],
+  "M": 2912
+ }
+]

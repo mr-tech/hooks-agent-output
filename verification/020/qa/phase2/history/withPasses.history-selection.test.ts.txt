@@ -1,0 +1,139 @@
+import { Editor, Transforms } from 'slate';
+import {
+  beforeAll, describe, expect, it, vi,
+} from 'vitest';
+
+import frozen from '../../__tests__/helpers/data/historySelections.json';
+import frozenFences from '../../__tests__/helpers/data/historySelectionsFences.json';
+import { editorHolding, pasteAtSelection, settle } from '../../__tests__/helpers/keystrokes';
+
+import type { BasePoint } from 'slate';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+beforeAll(async () => { await startEngine(); });
+
+type Selection = { anchor: BasePoint; focus: BasePoint } | null;
+type Cell = { member: string; lines: number; fill: string; undo: Selection; redo: Selection };
+
+const mid = (lines: number) => Math.floor(lines / 2);
+const withLine = (lines: number, own: Record<number, string>, fill: string) => (
+  Array.from({ length: lines }, (_, index) => own[index] ?? fill).join('\n')
+);
+const end = (editor: Editor, line: number) => Transforms.select(editor, Editor.end(editor, [line]));
+
+type Member = { text: (lines: number, fill: string) => string; edit: (editor: Editor, lines: number) => void };
+
+const MEMBERS: Record<string, Member> = {
+  'a character typed': {
+    text: (n, f) => withLine(n, {}, f),
+    edit: (editor, n) => { end(editor, mid(n)); editor.insertText('x'); },
+  },
+  Backspace: {
+    text: (n, f) => withLine(n, {}, f),
+    edit: (editor, n) => { end(editor, mid(n)); editor.deleteBackward('character'); },
+  },
+  'Enter on a "> " line': {
+    text: (n, f) => withLine(n, { [mid(n)]: '> q' }, f),
+    edit: (editor, n) => { end(editor, mid(n)); editor.insertBreak(); },
+  },
+  'fence keystroke on line 2': {
+    text: (n, f) => withLine(n, { 2: '``' }, f),
+    edit: (editor) => { end(editor, 2); editor.insertText('`'); },
+  },
+  '> making ">>> " on line 0': {
+    text: (n, f) => withLine(n, { 0: '>> a' }, f),
+    edit: (editor) => { Transforms.select(editor, Editor.start(editor, [0])); editor.insertText('>'); },
+  },
+  'a multi-line paste': {
+    text: (n, f) => withLine(n, {}, f),
+    edit: (editor, n) => { end(editor, mid(n)); pasteAtSelection(editor, 'p\u{1F642}\n> q\n```\nr'); },
+  },
+  'select-all then Delete': {
+    text: (n, f) => withLine(n, { 0: '> q' }, f),
+    edit: (editor) => {
+      const whole = {
+        anchor: Editor.start(editor, []), focus: Editor.end(editor, []), classNames: [],
+      };
+      Transforms.select(editor, whole);
+      editor.deleteFragment();
+    },
+  },
+};
+
+const selectionOf = (editor: Editor): Selection => (
+  editor.selection ? { anchor: editor.selection.anchor, focus: editor.selection.focus } : null
+);
+
+describe('the selection an undo and a redo restore, against the released editor\'s history on the same sequence', () => {
+  it('covers the seven members at both sizes and both fills', () => {
+    expect((frozen as Cell[]).length).toBe(28);
+  });
+
+  it.each((frozen as Cell[]).map((cell) => [cell.member, cell.lines, cell.fill, cell] as const))('after %s at %i lines of %j', async (_member, lines, fill, cell) => {
+    const member = MEMBERS[cell.member];
+    const editor = editorHolding(member.text(lines, fill), 'embedDescription');
+    member.edit(editor, lines);
+    await settle();
+    editor.undo();
+    await settle();
+    const undone = selectionOf(editor);
+    editor.redo();
+    await settle();
+    expect({ undo: undone, redo: selectionOf(editor) })
+      .toEqual({ undo: cell.undo, redo: cell.redo });
+  });
+});
+
+type FenceCell = {
+  member: string; lines: number; edit: Selection; undo: Selection; redo: Selection;
+};
+
+const EMOJI_FILL = 'a\u{1F642}';
+
+const FENCE_MEMBERS: Record<string, Member> = {
+  'third backtick at the end of line 2': {
+    text: (n) => withLine(n, { 2: '``' }, EMOJI_FILL),
+    edit: (editor) => { end(editor, 2); editor.insertText('`'); },
+  },
+  'Backspace at the end of ``` on line 2': {
+    text: (n) => withLine(n, { 2: '```' }, EMOJI_FILL),
+    edit: (editor) => { end(editor, 2); editor.deleteBackward('character'); },
+  },
+  'third backtick closing a fence mid-text': {
+    text: (n) => withLine(n, { 2: '```', [mid(n)]: '``' }, EMOJI_FILL),
+    edit: (editor, n) => { end(editor, mid(n)); editor.insertText('`'); },
+  },
+  'Backspace at the end of the closing ``` mid-text': {
+    text: (n) => withLine(n, { 2: '```', [mid(n)]: '```' }, EMOJI_FILL),
+    edit: (editor, n) => { end(editor, mid(n)); editor.deleteBackward('character'); },
+  },
+  'a\u{1F642} typed at the end of line 5 (control)': {
+    text: (n) => withLine(n, {}, EMOJI_FILL),
+    edit: (editor) => { end(editor, 5); editor.insertText('b\u{1F642}'); },
+  },
+};
+
+describe('the selection after a fence edit over emoji lines, its undo and its redo, against the released editor on the same sequence', () => {
+  it('covers the four fence members and the control at both sizes', () => {
+    const covered = (frozenFences as FenceCell[]).map((cell) => [cell.member in FENCE_MEMBERS, cell.lines]);
+    expect(covered).toEqual([8, 8, 8, 8, 8, 200, 200, 200, 200, 200].map((lines) => [true, lines]));
+  });
+
+  it.each((frozenFences as FenceCell[]).map((cell) => [cell.member, cell.lines, cell] as const))('after %s at %i lines', async (_member, lines, cell) => {
+    const member = FENCE_MEMBERS[cell.member];
+    const editor = editorHolding(member.text(lines, EMOJI_FILL), 'embedDescription');
+    member.edit(editor, lines);
+    await settle();
+    const edited = selectionOf(editor);
+    editor.undo();
+    await settle();
+    const undone = selectionOf(editor);
+    editor.redo();
+    await settle();
+    expect({ edit: edited, undo: undone, redo: selectionOf(editor) })
+      .toEqual({ edit: cell.edit, undo: cell.undo, redo: cell.redo });
+  });
+});

@@ -1,0 +1,332 @@
+import { Editor, Transforms } from 'slate';
+import {
+  beforeAll, describe, expect, it, vi,
+} from 'vitest';
+
+import {
+  backspace, editorHolding, pasteAtSelection, settle, textOf,
+} from '../../__tests__/helpers/keystrokes';
+
+import type { Element } from 'slate';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+beforeAll(async () => { await startEngine(); });
+
+type Break = 'insertBreak' | 'insertSoftBreak';
+
+const holding = (text: string) => editorHolding(text, 'content');
+
+const enterAt = async (text: string, line: number, offset: number | 'end', split: Break = 'insertBreak') => {
+  const editor = holding(text);
+  Transforms.select(editor, offset === 'end' ? Editor.end(editor, [line]) : { path: [line, 0], offset });
+  editor[split]();
+  await settle();
+  return editor;
+};
+
+const pressBackspace = async (editor: Editor) => {
+  backspace(editor);
+  await settle();
+};
+
+const typeKeys = async (editor: Editor, keys: string) => {
+  for (const key of Array.from(keys)) {
+    if (key === '\n') editor.insertBreak();
+    else editor.insertText(key);
+    // eslint-disable-next-line no-await-in-loop
+    await settle();
+  }
+};
+
+const kindsOf = (editor: Editor) => (editor.children as Element[]).map((line) => (line.code ? 'code' : line.type));
+
+const selectAll = (editor: Editor) => Transforms.select(editor, { anchor: Editor.start(editor, []), focus: Editor.end(editor, []), classNames: [] });
+
+describe.each<Break>(['insertBreak', 'insertSoftBreak'])('A line split by %s in the editor', (split) => {
+  it.each([
+    ['at the end of a quote line', '> ab', 0, 'end', '> ab\n> '],
+    ['in the middle of a quote line', '> ab', 0, 1, '> a\n> b'],
+    ['in the middle of a quote line, in front of text that starts with a quote marker', '> a  > b', 0, 3, '> a  \n> b'],
+    ['in the middle of the first line of a multi-line quote', '>>> ab', 0, 1, '>>> a\nb'],
+    ['at the end of a line inside a multi-line quote', '>>> a\nb', 1, 'end', '>>> a\nb\n'],
+    ['at the end of a quote line inside a multi-line quote', '>>> a\n> b', 1, 'end', '>>> a\n> b\n'],
+    ['at the end of a quote line inside a multi-line quote, followed by a line', '>>> a\n> b\nc', 1, 'end', '>>> a\n> b\n\nc'],
+    ['at the end of a plain line', 'ab', 0, 'end', 'ab\n'],
+    ['at the end of a plain line followed by a line', 'a\nb', 0, 'end', 'a\n\nb'],
+    ['at the end of a quote line followed by a line', '> a\nb', 0, 'end', '> a\n> \nb'],
+    ['at the end of a plain line followed by a quote line', 'a\n> b', 0, 'end', 'a\n\n> b'],
+    ['in the middle of a plain line followed by two quote lines', 'ab\n> c\n> d', 0, 1, 'a\nb\n> c\n> d'],
+    ['at the end of a code line inside a fence opened on a plain line', '```\n> x\n```', 1, 'end', '```\n> x\n\n```'],
+    ['at the end of a code line inside a fence opened on a plain line, followed by a line', '```\n> x\ny', 1, 'end', '```\n> x\n\ny'],
+    ['at the end of a code line inside a fence opened on a quote line', '> ```\n> x\n> ```', 1, 'end', '> ```\n> x\n> \n> ```'],
+    ['at the end of a quote line that opens a fence', '> ```', 0, 'end', '> ```\n> '],
+    ['at the end of a quoted code line that follows another one in a fence opened on a plain line', '```\n> x\n> y', 2, 'end', '```\n> x\n> y\n'],
+  ] as const)('%s saves what the table says', async (_name, text, line, offset, expected) => {
+    expect(textOf(await enterAt(text, line, offset, split))).toBe(expected);
+  });
+});
+
+describe('A paste holding a line break', () => {
+  it.each([
+    ['into a quote line', '> a', 0, '> ax\ny'],
+    ['into the opening line of a multi-line quote', '>>> a', 0, '>>> ax\ny'],
+    ['into a line inside a multi-line quote', '>>> a\nb', 1, '>>> a\nbx\ny'],
+    ['into a code line inside a fence opened on a plain line', '```\n> a\n```', 1, '```\n> ax\ny\n```'],
+    ['into a plain line', 'a', 0, 'ax\ny'],
+  ] as const)('%s saves exactly what was pasted, adding no marker', async (_name, text, line, expected) => {
+    const editor = holding(text);
+    Transforms.select(editor, Editor.end(editor, [line]));
+    pasteAtSelection(editor, 'x\ny');
+    await settle();
+    expect(textOf(editor)).toBe(expected);
+  });
+
+  it('at the start of a quote line lands after the stored marker', async () => {
+    const editor = holding('> q');
+    Transforms.select(editor, Editor.start(editor, [0]));
+    pasteAtSelection(editor, '# one');
+    await settle();
+    await typeKeys(editor, 'Z');
+    expect(textOf(editor)).toBe('> # oneZq');
+  });
+});
+
+describe('A split with no selection', () => {
+  it.each<Break>(['insertBreak', 'insertSoftBreak'])('by %s changes no line', async (split) => {
+    const editor = holding('> a\nb');
+    Transforms.deselect(editor);
+    editor[split]();
+    await settle();
+    expect([textOf(editor), kindsOf(editor)]).toEqual(['> a\nb', ['blockQuote', 'div']]);
+  });
+});
+
+describe('Backspace over a range from the start of a quote line\'s text', () => {
+  it('unquotes the line and deletes the range', async () => {
+    const editor = holding('> abc');
+    const range = {
+      anchor: Editor.start(editor, [0]), focus: { path: [0, 0], offset: 2 }, classNames: [],
+    };
+    Transforms.select(editor, range);
+    await pressBackspace(editor);
+    expect([textOf(editor), kindsOf(editor)]).toEqual(['c', ['div']]);
+  });
+});
+
+describe('Backspace at the start of a line\'s text', () => {
+  it.each([
+    ['a quote line', '> ab', 0, 'ab', ['div']],
+    ['the opening line of a multi-line quote', '>>> a\nb', 0, 'a\nb', ['div', 'div']],
+    ['a line inside a multi-line quote', '>>> a\nb', 1, '>>> ab', ['blockQuote']],
+    ['a code line inside a fence opened on a plain line', '```\nx\n```', 1, '```x\n```', ['div', 'div']],
+    ['a plain line', 'a\nb', 1, 'ab', ['div']],
+  ] as const)('on %s does what the table says', async (_name, text, line, expected, kinds) => {
+    const editor = holding(text);
+    Transforms.select(editor, Editor.start(editor, [line]));
+    await pressBackspace(editor);
+    expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds]);
+  });
+});
+
+describe('Typing onto a carried quote marker', () => {
+  it.each([
+    ['a plain line', 'b', '> a\nb'],
+    ['a quote marker', '> b', '> a\n> b'],
+    ['two quote markers', '> > b', '> a\n> > b'],
+    ['two angle brackets with no space', '>> b', '> a\n>> b'],
+  ] as const)('%s types the line as typed once the carried marker is taken in or removed', async (_name, typed, expected) => {
+    const editor = holding('> a');
+    Transforms.select(editor, Editor.end(editor, [0]));
+    await typeKeys(editor, '\n');
+    if (!typed.startsWith('> ')) await pressBackspace(editor);
+    await typeKeys(editor, typed);
+    expect(textOf(editor)).toBe(expected);
+  });
+
+  it('leaves an empty line when the carried marker is removed with Backspace', async () => {
+    const editor = await enterAt('> a', 0, 'end');
+    await pressBackspace(editor);
+    expect([textOf(editor), kindsOf(editor)]).toEqual(['> a\n', ['blockQuote', 'div']]);
+  });
+
+  it('leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace', async () => {
+    const editor = await enterAt('> ```\n> x', 1, 'end');
+    await pressBackspace(editor);
+    expect([textOf(editor), kindsOf(editor)]).toEqual(['> ```\n> x\n', ['blockQuote', 'code', 'code']]);
+  });
+
+  it('takes in a typed quote marker inside a fence opened on a quote line', async () => {
+    const editor = holding('> ```');
+    Transforms.select(editor, Editor.end(editor, [0]));
+    await typeKeys(editor, '\n> x\n> ```');
+    expect(textOf(editor)).toBe('> ```\n> x\n> ```');
+  });
+
+  it('takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line', async () => {
+    const editor = await enterAt('> a\nb', 0, 'end');
+    Transforms.select(editor, Editor.start(editor, [0]));
+    await typeKeys(editor, '```');
+    Transforms.select(editor, Editor.end(editor, [1]));
+    await typeKeys(editor, '> ');
+    expect(textOf(editor)).toBe('> ```a\n> \nb');
+  });
+});
+
+describe('The carried mark of a quote marker', () => {
+  const carriedLines = (editor: Editor) => (editor.children as Element[])
+    .flatMap((line, index) => (line.carried ? [index] : []));
+  const at = (path: number[], offset: number) => ({ path, offset });
+
+  it.each([
+    ['a quote line', '> a', 0, [1]],
+    ['a code line inside a fence opened on a quote line', '> ```\n> x', 1, [2]],
+  ] as const)('is set on the line Enter makes from %s', async (_name, text, line, expected) => {
+    expect(carriedLines(await enterAt(text, line, 'end'))).toEqual(expected);
+  });
+
+  it.each([
+    ['a quote line', '> a', 0, 'x', []],
+    ['a code line inside a fence opened on a quote line', '> ```\n> x', 1, 'y', []],
+    ['a quote line, one angle bracket', '> a', 0, '>', [1]],
+    ['a code line inside a fence opened on a quote line, one angle bracket', '> ```\n> x', 1, '>', [2]],
+  ] as const)('on the line made from %s is cleared once %j is typed after the marker and kept for a bare angle bracket', async (_name, text, line, typed, expected) => {
+    const editor = await enterAt(text, line, 'end');
+    await typeKeys(editor, typed);
+    expect(carriedLines(editor)).toEqual(expected);
+  });
+
+  it('is cleared when the marker of a carried code line is deleted by hand', async () => {
+    const editor = await enterAt('> ```\n> x', 1, 'end');
+    const marker = { anchor: at([2, 0], 0), focus: at([2, 0], 2), classNames: [] };
+    Transforms.delete(editor, { at: marker });
+    await settle();
+    expect([textOf(editor), carriedLines(editor)]).toEqual(['> ```\n> x\n', []]);
+  });
+
+  it('is cleared by Backspace after the carried marker of a code line', async () => {
+    const editor = await enterAt('> ```\n> x', 1, 'end');
+    await pressBackspace(editor);
+    expect(carriedLines(editor)).toEqual([]);
+  });
+
+  it('is resolved on the first line of the editor too', async () => {
+    const editor = await enterAt('> a', 0, 'end');
+    Transforms.removeNodes(editor, { at: [0] });
+    await settle();
+    Transforms.select(editor, Editor.end(editor, [0]));
+    await typeKeys(editor, '> b');
+    expect(textOf(editor)).toBe('> b');
+  });
+});
+
+describe('Backspace on a carried marker', () => {
+  const carried = () => enterAt('> ```\n> x', 1, 'end');
+
+  it('deletes the marker only with the caret right after it, as the first text of a collapsed selection', async () => {
+    const editor = await carried();
+    Transforms.select(editor, { path: [2, 0], offset: 1 });
+    await pressBackspace(editor);
+    expect(textOf(editor)).toBe('> ```\n> x\n ');
+  });
+
+  it('deletes one character, not the marker, with the caret at the end of a second text node of the line', async () => {
+    const editor = await carried();
+    Transforms.insertText(editor, '>', { at: { path: [2, 0], offset: 2 } });
+    await settle();
+    Editor.withoutNormalizing(editor, () => {
+      editor.apply({
+        type: 'split_node', path: [2, 0], position: 1, properties: { type: 'span', text: '' } as never,
+      });
+      Transforms.setNodes(editor, { syntax: true }, { at: [2, 1] });
+    });
+    await settle();
+    Transforms.select(editor, Editor.end(editor, [2]));
+    const texts = (editor.children[2] as Element).children.length;
+    expect([texts, editor.selection?.anchor]).toEqual([2, { path: [2, 1], offset: 2 }]);
+    await pressBackspace(editor);
+    expect(textOf(editor)).toBe('> ```\n> x\n> ');
+  });
+});
+
+describe('A deletion from the start of a one-line message that leaves part of it', () => {
+  it('keeps the line\'s stored marker', async () => {
+    const editor = holding('> ab');
+    const range = {
+      anchor: Editor.start(editor, []), focus: { path: [0, 0], offset: 1 }, classNames: [],
+    };
+    Transforms.select(editor, range);
+    editor.deleteFragment();
+    await settle();
+    expect([textOf(editor), kindsOf(editor)]).toEqual(['> b', ['blockQuote']]);
+  });
+});
+
+describe('Select-all over a quote line', () => {
+  it('then Delete leaves one empty plain line, and the next character is plain', async () => {
+    const editor = holding('> pq');
+    selectAll(editor);
+    editor.deleteFragment();
+    await settle();
+    expect([textOf(editor), kindsOf(editor)]).toEqual(['', ['div']]);
+    await typeKeys(editor, 'z');
+    expect(textOf(editor)).toBe('z');
+  });
+
+  it('then Delete, then a paste of a quote line, saves the pasted line once', async () => {
+    const editor = holding('> pq');
+    selectAll(editor);
+    editor.deleteFragment();
+    await settle();
+    pasteAtSelection(editor, '> pq');
+    await settle();
+    expect(textOf(editor)).toBe('> pq');
+  });
+
+  it('then a paste of a quote line keeps the quote line, the pasted marker saved as text', async () => {
+    const editor = holding('> pq');
+    selectAll(editor);
+    pasteAtSelection(editor, '> pq');
+    await settle();
+    expect(textOf(editor)).toBe('> > pq');
+  });
+});
+
+const ends = (editor: Editor) => (editor.selection && { anchor: editor.selection.anchor, focus: editor.selection.focus });
+
+describe('Undo of a deletion that joins two quote lines', () => {
+  it('restores both lines\' markers after Delete at the end of a quote line', async () => {
+    const editor = holding('> a\n> b\n> c');
+    Transforms.select(editor, Editor.end(editor, [0]));
+    editor.deleteForward('character');
+    await settle();
+    expect(textOf(editor)).toBe('> ab\n> c');
+    editor.undo();
+    await settle();
+    const join = { path: [0, 0], offset: 1 };
+    expect([textOf(editor), ends(editor)]).toEqual(['> a\n> b\n> c', { anchor: join, focus: join }]);
+    editor.redo();
+    await settle();
+    expect([textOf(editor), ends(editor)]).toEqual(['> ab\n> c', { anchor: join, focus: join }]);
+  });
+
+  it('restores both lines\' markers after deleting a range across two quote lines', async () => {
+    const editor = holding('>>> ab\n> cd');
+    const across = {
+      anchor: { path: [0, 0], offset: 1 }, focus: { path: [1, 0], offset: 1 }, classNames: [],
+    };
+    Transforms.select(editor, across);
+    editor.deleteFragment();
+    await settle();
+    expect(textOf(editor)).toBe('>>> ad');
+    editor.undo();
+    await settle();
+    expect([textOf(editor), ends(editor)]).toEqual(['>>> ab\n> cd', { anchor: across.anchor, focus: across.focus }]);
+    editor.redo();
+    await settle();
+    const join = { path: [0, 0], offset: 1 };
+    expect([textOf(editor), ends(editor)]).toEqual(['>>> ad', { anchor: join, focus: join }]);
+  });
+});

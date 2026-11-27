@@ -1,0 +1,28 @@
+import json,subprocess,sys,os
+X,V=sys.argv[1],sys.argv[2]
+H='src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts'
+Q='src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx'
+WP='src/components/SlateEditor/utils/withPasses.ts'
+runs=[('tip',None,None,None),
+ ('the code pass replaces the line holding the selection',WP,"const replaced = line.type === 'div' && !held.has(index);","const replaced = line.type === 'div';"),
+ ('an undo leaves the caret at the message start',WP,"    undo();\n","    undo();\n    Transforms.select(editor, Editor.start(editor, []));\n"),
+ ('a redo leaves the caret at the message start',WP,"    redo();\n","    redo();\n    Transforms.select(editor, Editor.start(editor, []));\n"),
+]
+res=[]
+for i,(name,f,old,new) in enumerate(runs):
+    orig=None
+    if f:
+        p=os.path.join(X,f); orig=open(p).read(); assert orig.count(old)==1,name; open(p,'w').write(orig.replace(old,new))
+    free=int(subprocess.run(['sh','-c',"free -m | awk '/Mem:/{print $7}'"],capture_output=True,text=True).stdout.strip())
+    M=min(3072,free-1024); out=os.path.join(V,f'run-{i}.json')
+    cmd=['systemd-run','--user','--scope','-q','-p','MemoryMax=%dM'%M,'-p','RuntimeMaxSec=900','unshare','-rn','sh','-c',f"ip link set lo up; npx vitest run --project node --project dom --maxWorkers=1 --reporter=json --outputFile={out} {H} {Q}"]
+    with open(os.path.join(V,f'run-{i}.stdout.txt'),'w') as so, open(os.path.join(V,f'run-{i}.stderr.txt'),'w') as se:
+        rc=subprocess.run(cmd,cwd=X,stdout=so,stderr=se).returncode
+    if orig is not None: open(os.path.join(X,f),'w').write(orig)
+    t=json.load(open(out))
+    fails=[(r['name'].split('/')[-1],a['title'],(a.get('failureMessages') or [''])[0].split('\n')[0][:140]) for r in t['testResults'] for a in r['assertionResults'] if a['status']=='failed']
+    res.append({'run':name,'exit':rc,'total':t['numTotalTests'],'failed':len(fails),'failures':fails,'M':M})
+json.dump(res,open(os.path.join(V,'history-runs.json'),'w'),ensure_ascii=False,indent=1)
+for r in res:
+    print(r['run'],'| exit',r['exit'],'| total',r['total'],'| failed',r['failed'])
+    for f in r['failures'][:14]: print('   ',f[0][:30],'::',f[1][:70],'::',f[2][:90])
