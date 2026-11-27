@@ -2,7 +2,7 @@
 
 Rewritten whole at every touch. Each line points to its block in `steering/020-rulings.md`; the block is the ruling, this file the
 index of what is in force. First written 2026-11-26T17:5xZ by `steering-020` (the rulings file passed 40 KB); rewritten
-2026-11-27T13:18Z.
+2026-11-27T14:29Z.
 
 ## In force
 
@@ -23,6 +23,11 @@ index of what is in force. First written 2026-11-26T17:5xZ by `steering-020` (th
 - **D-8**: M3's post-deploy curly-quote check, by his selection — blocks 2026-11-27T13:12Z, 13:17Z (plan `07fb1a01`).
 - **His ruling 13:18Z**: a check, read or walk step added to a class of verification the plan already runs is not put to him; a new
   milestone, a changed deliverable or a new class of check still is — block 2026-11-27T13:18Z.
+- **M2's cap** (this thread's, fired about 12:07Z): each further gap on M2 below HIGH goes to the Planner batch as a stated limit with
+  no round, a gate's severity-floor finding excepted; UAT-2/3/4 so registered (plan R-31 `fc8883a7`); UAT-1 HIGH waits on his answer
+  — blocks 2026-11-27T14:09Z, 14:13Z, 14:24Z.
+- **Open to him, plain text (prompts off)**: Q1 UAT-1 disposition, Q2 UAT-5 find re-issue, Q3 UAT-3 value-statement sentence — blocks
+  2026-11-27T14:13Z, 14:25Z.
 
 Spent: AC-2.11's last-round constraint (block 13:41Z), expired with revision 8's reads.
 
