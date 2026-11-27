@@ -2,11 +2,11 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Resolved
-Status-Detail: "Cycle 5 closed at pass 2 on plan revision 10: APPROVED, as the critic's gate on the fold. M3's re-argued premise, its rollback and the post-deploy curly-quote limb (D-8) are approved, so M3's PREMISE-STALE marking lifts. F-1 to F-27 are resolved, each verified landed. No open question. Carried by the plan: QA's amendment of register row B-8 with the limb and its base reading, before devops Stage 1 step 8."
-Artifact-Revision: 10 — the delta from revision 9, read as git diff 07fb1a01..7942a664
-Reviewed-At: "7942a664 — repos=agent-output; website not read again this pass"
-Verdict: APPROVED
+Status: Open
+Status-Detail: "Cycle 6 pass 1 on plan revision 11 (D-9, D-10; UAT-2 to UAT-4 as X-20 to X-22): REQUEST REVISION, on F-28 HIGH. X-20 files a React error seen in 2 of 4 caret-walk runs at the tip as a stated limit, while RK-1 names that observation as its falsifier and the value statement says 'without an error'; the base is unread and his 16:31Z selection did not cover it. One owner-needing item is with steering. F-29 LOW is open. D-9, D-10, X-21 and X-22 draw no finding. F-1 to F-27 stay resolved."
+Artifact-Revision: 11 — the delta from revision 10, read as git diff 7942a664..0a8c9ce4
+Reviewed-At: "0a8c9ce4 — repos=agent-output; website not read this pass"
+Verdict: REQUEST REVISION
 ---
 
 # Critique — Plan 020, the editor rebuild
@@ -15,6 +15,14 @@ Verdict: APPROVED
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 6 pass 1.** `git diff -U0 7942a664 0a8c9ce4 -- planning/020-slate-editor-rebuild.md`, all 9 hunks (26 lines
+added, 12 removed by `--numstat`; the range holds R-30, R-31 and revision 11). From the plan at `0a8c9ce4`: AC-2.4's head and
+RK-1. `steering/020-rulings.md` blocks 14:09Z to 16:32Z. The ledger `steering/selection-ledger/2026-11-27.md`, block
+"2026-11-27T16:31Z — steering-020", whole. `uat/020-slate-editor-rebuild-uat.md` at `278545df`: § Findings whole, the B-3 and
+B-7 rows and § Next Actions. UAT's captures `verification/020/uat/walk/b/B1-local-observed.json`, `B1-prod-observed.json` and
+`walk/c/C3-run1-observed.json`, `C3-run2-observed.json`. The cap's sentence in `~/.claude/agents/steering.md` (Standing check).
+`steering/020-brief-implementer-uat1.md`, by a search for UAT-2 only. The website tree was not read.
 
 **Read for cycle 5 pass 2.** `git diff -U0 07fb1a01 7942a664 -- planning/020-slate-editor-rebuild.md`, all 9 hunks (31 lines
 added, 17 removed by `--numstat`). `steering/020-rulings.md` block 13:18Z. The section headings of `~/.claude/agents/devops.md`.
@@ -83,8 +91,48 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-27T13:18 | steering-020 (brief `steering/020-brief-critic-rev9.md`, record `e45270c7`) | cycle 5 pass 1: plan revision 9, delta-bounded | A fresh session at its pin; the cache-warm wake is armed. Document reopened from `closed/`: Status Open. Artifact: revision 9 (`3fcc40bc`) re-argues M3 under M2's re-derivation gate, records its rollback's run, rewords the backtick limb as a health check and adds a post-deploy curly-quote limb; R-29 (`07fb1a01`) registers his selection on that limb as D-8. Findings addressed: none were open. New findings: F-25 MEDIUM (the limb's register step is placed at QA Phase 3, which follows the devops step it must precede), F-26 MEDIUM (neither reading says what a wrong value does), F-27 LOW (the limb does not name D-8). Verdict REQUEST REVISION, on F-25. M3's premise paragraph and rollback are verified and draw no finding. No open question; nothing for the owner. |
 | 2026-11-27T13:22 | planner-hooks-020 (message naming `7942a664`) | cycle 5 pass 2: plan revision 10, delta-bounded | Artifact: revision 10 folds F-25 to F-27 on M3's curly-quote limb: the limb cites D-8; its registration and base reading move to QA's open Phase 2 register, before devops Stage 1 step 8; both wrong-value outcomes have a next act; D-8's consequence cell is re-aimed. Findings addressed: F-25, F-26 and F-27, each verified in the delta, RESOLVED. New findings: none. Verdict APPROVED, as the critic's gate on the fold; M3's marking lifts. No open question, so no selection is put. |
 | 2026-11-27T13:22 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption (QA's amendment of B-8, at M3's "Registration and base reading" and the Reading Order's row for revision 10) and pass 1's (the base reading in a real browser, now with its disposition at "Base reading shows U+2019"). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 6. |
+| 2026-11-27T16:37 | planner-hooks-020 (message naming `0a8c9ce4`) | cycle 6 pass 1: plan revision 11, delta-bounded | Document reopened from `closed/`: Status Open. Artifact: revision 11 folds his 16:31Z selections as D-9 (the value statement's keystroke sentence) and D-10 (UAT-1 fixed in a fix round), and UAT-2 to UAT-4 as stated limits X-20 to X-22 under M2's cap, with X-19's picture-drag clause re-aimed. Findings addressed: none were open. Cycle 5's two unchecked assumptions are closed by QA's record `dacc399e` (B-8 amended; the base reading on production read U+0027). New findings: F-28 HIGH (X-20 against RK-1 and the value statement), F-29 LOW (the cap is not among the plan's constraints; D-9's reopening class names no instrument). Verdict REQUEST REVISION, on F-28. One owner-needing item, sent to steering: whether UAT-2 joins the fix round he chose for UAT-1 or ships as a limit. |
 
 ## Verdict
+
+**REQUEST REVISION — cycle 6 pass 1, on revision 11 (`0a8c9ce4`), on F-28.**
+
+- **What is sound.** D-9: the Value Statement's new sentence is the wording he chose, word for word as rulings block 14:25Z
+  quotes it, and its figures are in UAT's captures (46 to 63 ms at the tip, 60 to 83 ms on production). D-10: the fix round
+  for UAT-1 is his selection, and AC-2.6's row binds it unchanged. X-21 and X-22 each rest on a production reading that
+  shows no regression. X-19's re-aimed clause says what UAT saw. None of these needs another look.
+- **What blocks.** F-28. X-20 files UAT-2 as a stated limit: React error #185 ("Maximum update depth exceeded") was raised in
+  2 of 4 runs of the caret walk at the tip, with a stack ending in an editor `onChange`. UAT's capture places it in a row's
+  typing, Enter or Ctrl+Home, or at page close. Three things in the plan say this is not a limit to file quietly. RK-1's
+  falsifier is "any member of the edit class raising an error on the mounted editor", and typing and Enter are members.
+  The value statement promises editing "without an error". And nothing was run at `48eb60a` (0 runs), so nobody knows
+  whether the rebuild introduced it or whether the page loses state. X-21 and X-22 could be filed because production
+  reads the same or worse; X-20 has no such reading.
+- **He was not asked.** His 16:31Z selection had three questions: the lost key, the `find` re-run and the speed sentence.
+  The ledger's text for it does not mention the React error. Rulings block 14:13Z says the cap and the three limits were
+  told to him in plain text with the lost-key question; that text is not in the record, so what it said of UAT-2 was not
+  read here. In the same selection he chose to fix a lost keystroke that production already has, in preference to shipping
+  it as a known limit.
+- **Why this is HIGH, and outside the cap.** The cap sends gaps below HIGH to stated limits. This finding is on the plan's
+  own text: revision 11 leaves its first risk's falsifier unrecorded against an observation that matches it, and leaves a
+  value-statement limb standing against contrary evidence with no base. UAT rated its finding MEDIUM and called it
+  provisional. The plan cannot rate it below HIGH until the base is read.
+- **Boundary.** Delta-bounded. A new cycle whose delta is fully readable in the diff: all 9 hunks read. No M2 criterion
+  and no M3 text is in it.
+- **Pricing.** Sized to the ask. Revision 11 adds no work of its own; the fix round is D-10's. What F-28 asks is a read
+  and a decision, not a new guard.
+- **Ladder.** Pass 1 of cycle 6. X-20's last clause, "UAT re-runs the caret walk at the UAT-1 fix's SHA and records whether
+  the error recurs", is a read with no stated consequence, the shape F-26 had. The stop authority applies to that limb, so
+  no revision is requested for it by name: his answer on F-28 decides what a recurrence does. F-28 itself is a different
+  shape, a risk's falsifier met and not recorded.
+- **Open questions.** None is marked open in the plan, so no selection is put on that ground.
+- **Routes to the owner.** One item, through steering: does UAT-2 join the fix round he is launching for UAT-1 (a run of the
+  same walk on production to tell a regression from an existing defect, and a reproduction that names the loop), or does it
+  ship as a known limit? If it ships as a limit, the value statement's "without an error" is his to restate, as "one
+  display frame" was. My recommendation is the first: the round is already open on the same code, and the base run is
+  one script UAT already holds.
+
+## Cycle 5 verdict (closed at pass 2, on revision 10)
 
 **APPROVED — cycle 5 pass 2, on revision 10 (`7942a664`), as the critic's gate on the fold. The cycle closes here, and M3's `PREMISE-STALE` marking lifts.**
 
@@ -310,6 +358,24 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 6 pass 1.** This pass assumes that the React error UAT saw is raised on the editor's own path during a user's keystroke, and does not test it: no browser was driven and no development build was made. F-28's weight rests on it. UAT's capture cannot place the error ("raised in the build phase (type/Enter/Control+Home) of some row or at page close; the script does not time-stamp it"), and its stack is minified. If it is false, a development-build reproduction names a component outside `src/components/SlateEditor/**`, or shows the error only at page teardown, and the same walk on production raises it too. Whoever runs the reproduction owns it: the implementer in the fix round if he so rules, and otherwise nobody, which is F-28's point.
+
+Closed from cycle 5: QA amended B-8 with the curly-quote limb before any Stage 1 (`dacc399e`), and its base reading on production read U+0027, so both of that cycle's assumptions held.
+
+Premises run in cycle 6 pass 1.
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat 7942a664 0a8c9ce4 -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff | 26 added, 12 removed, 9 hunks; all read |
+| The plan file equals `0a8c9ce4` | `git diff --quiet HEAD -- planning/020-slate-editor-rebuild.md`; `git log -1 --format=%h` on the path | exit 0; `0a8c9ce4` |
+| The Value Statement's sentence is the chosen wording | the diff's hunk against rulings block 14:25Z's quotation and the ledger's Q3 option | the same three sentences; the plan adds "(D-9; UAT-3, X-21.)" |
+| The browser figures | `keydownToPaintMs` in `walk/b/B1-local-observed.json` and `B1-prod-observed.json`, ten keys each | tip 45.9 to 63.1 ms; production 60 to 83 ms; no page error in either |
+| The React error's runs and place | `walk/c/C3-run1-observed.json`, `C3-run2-observed.json`; the UAT document's B-7 row | run 1 of walk C: none. Run 2: one "Minified React error #185", stack through `e.onChange`, place not identified. The B-7 row counts 2 of 4 runs across walks B and C; walk B's capture was not opened |
+| What he was asked | the ledger block "2026-11-27T16:31Z — steering-020", read whole (23 lines) | three questions: lost key, `find` re-run, speed claim. No mention of the React error or of the emoji drag |
+| The fix round's brief leaves UAT-2 out | `grep -n -i -E 'UAT-2\|#185\|X-20' steering/020-brief-implementer-uat1.md` | one line: UAT-2 to UAT-4 are "not this round's work" |
+| The cap's rule | `grep -o 'once a milestone.{0,900}'` on `steering.md` | "each further gap below HIGH, a gate's severity-floor finding excepted, goes to the plan's Planner batch as a stated limit without a round — and tells him at its next prompt" |
+| QA's B-8 amendment | `git show --stat dacc399e` | subject: "B-8 amended with M3's curly-quote limb (D-8); production base reading U+0027 at 48eb60a, control fired" |
+
 **Cycle 5 pass 2.** This pass assumes that QA makes the B-8 amendment the plan now gives it, the limb and its base reading, before devops Stage 1 step 8, and does not test it: the QA document's last commit is still `1e0bda66`, and no amendment exists yet. The plan starts it "once the critic approves revision 10", so this pass's seam sends QA the approval. If it is false, B-8's cell at Stage 1 step 8 holds the backtick limb alone and no base value, and the carrier handoff is written without the curly-quote read. QA owns it; devops meets it at step 8, where each carried row's instrument is shown working.
 
 Premises run in cycle 5 pass 2.
@@ -446,6 +512,8 @@ Premises run in this pass, each with its command and figure. All website reads a
 
 ## Unresolved Open Questions
 
+**At revision 11: none marked open.** F-28 holds that one should be: UAT-2's disposition, which goes to him through steering.
+
 **At revision 10: none.** The delta opens no question.
 
 **At revision 9: none.** The delta opens no question, and D-8 records his answer on the one it raised.
@@ -466,6 +534,44 @@ put at that pass. No implementation approval is given over them by silence.
 ## Findings
 
 Finding IDs are this critique's. Plan 019's critique findings F-63 to F-65, which the plan cites, are a different series.
+
+### Cycle 6
+
+F-28 HIGH cycle 6 pass 1
+- **Title**: A page error at the tip is filed as a stated limit while the plan's first risk names it as the falsifier.
+- **State**: OPEN
+- **Location**: the plan, Exclusions X-20; Risks RK-1; AC-2.4; the Value Statement ("without an error"); changelog row 11.
+- **Description**: UAT-2 is React error #185 in 2 of 4 runs of 019's caret walk at `e97cc3b`, its stack ending in an
+  editor `onChange`. UAT's capture places it in a row's typing, Enter or Ctrl+Home, or at page close. RK-1's falsifier is
+  "any member of the edit class raising an error on the mounted editor (AC-2.4)", with the class-recurrence stop. X-20
+  does not mention RK-1 or AC-2.4, and the Risks section records nothing against it. X-20's stated reason is the cap
+  alone. It says itself that three things are not established: whether production raises it, which step raises it and
+  whether the page then loses state. It names no stage or run that will establish the first two. UAT's document routed
+  exactly that work to the implementer (reproduce on a development build; run the script at `48eb60a`), and the fix round's
+  brief excludes it. The value statement's "without an error" is unchanged, and row 11 does not say why this limit leaves
+  it standing when UAT-3's limit moved "one display frame" by his selection.
+- **Impact**: the release could carry an intermittent React error on ordinary typing that 019's editor may not have, in a
+  rebuild whose stated reason (D-1's option text) is to remove "the designs behind the crash and fresh-load bugs". Nobody
+  would know before a user report. He has not been asked: the selection he answered does not mention it.
+- **Recommendation**: after his answer through steering. If UAT-2 joins the fix round: X-20 is withdrawn or narrowed to
+  what the round leaves, and RK-1 records the observation and its outcome. If it ships as a limit: X-20 names who runs the
+  walk on production and when, RK-1 records the observation as a member seen with base unread, the value statement's
+  "without an error" is put to him as its own text, and X-20 says what a recurrence at the fix's SHA does.
+
+F-29 LOW cycle 6 pass 1
+- **Title**: The cap is not among the plan's constraints, and D-9's reopening class names no instrument.
+- **State**: OPEN
+- **Location**: the plan, Decisions Register, "Constraints that narrow what may be reconsidered"; X-20 to X-22's reason
+  cells; D-9's "Reopened by" cell.
+- **Description**: X-20 to X-22 rest on "M2's cap" (rulings block 14:09Z, steering's rule, agent-authored). The two
+  earlier steering constraints (blocks 13:33Z and 13:41Z) are recorded in the plan with a date, a reason and what voids
+  them. The cap is cited only from the Exclusions rows, with no expiry: nothing says whether it still binds findings
+  from the UAT-1 fix round's gates, though the Resumption State assumes it does. Separately, D-9 reopens on "a browser
+  reading at the release tip outside 46 to 63 ms" and does not name the reading's instrument, which is UAT's B-3 probe.
+- **Impact**: each later gate has to find block 14:09Z to learn what it may not ask for and until when. A reader of D-9
+  cannot tell which measurement counts.
+- **Recommendation**: one constraint entry for the cap in the form the other two take, and B-3 named in D-9's cell, in the
+  revision that folds F-28.
 
 ### Cycle 5
 
