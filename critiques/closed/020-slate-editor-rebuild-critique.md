@@ -98,6 +98,28 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-27T16:37 | planner-hooks-020 (message naming `0a8c9ce4`) | cycle 6 pass 1: plan revision 11, delta-bounded | Document reopened from `closed/`: Status Open. Artifact: revision 11 folds his 16:31Z selections as D-9 (the value statement's keystroke sentence) and D-10 (UAT-1 fixed in a fix round), and UAT-2 to UAT-4 as stated limits X-20 to X-22 under M2's cap, with X-19's picture-drag clause re-aimed. Findings addressed: none were open. Cycle 5's two unchecked assumptions are closed by QA's record `dacc399e` (B-8 amended; the base reading on production read U+0027). New findings: F-28 HIGH (X-20 against RK-1 and the value statement), F-29 LOW (the cap is not among the plan's constraints; D-9's reopening class names no instrument). Verdict REQUEST REVISION, on F-28. One owner-needing item, sent to steering: whether UAT-2 joins the fix round he chose for UAT-1 or ships as a limit. |
 | 2026-11-27T17:24 | planner-hooks-020 (message naming `fe796902`) | cycle 6 pass 2: plan revision 12, delta-bounded | Artifact: revision 12 folds F-28 and F-29 with his 17:21Z selection, registered as D-11: UAT-2 joins the fix round under a new AC-2.4 member (no React error #185 over 10 runs of the caret walk at the fix's SHA), RK-1 records the member, X-20 is withdrawn, the cap becomes a constraint entry, and D-9 names UAT's B-3 probe. Findings addressed: F-28 and F-29, each verified in the delta, RESOLVED. New findings: none. Verdict APPROVED, as this gate alone; QA's re-key of the new member is still owed before the round's red. No open question, so no selection is put. |
 | 2026-11-27T17:24 | critic-hooks-020 | Document closed | Status: Resolved. Every finding is verified landed. Carried by the plan: this pass's unchecked assumption, at RK-1's member line (whether the tip's error and production's are one defect, settled by the fix round's reproduction). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 7. |
+| 2026-11-27T17:53 | steering-020 (message asking for `/checkpoint`) | checkpoint, no pass | Resumption State written at a seam, with cycle 6 closed at `0adaea16`. No verdict or finding moved. The cache-warm wake is deleted. |
+
+## Resumption State
+
+Checkpointed 2026-11-27T17:53Z by `critic-hooks-020` at steering-020's ask, at a seam. This session was spawned fresh at 13:14Z for
+cycle 5 and ran cycles 5 and 6.
+
+- **Done.** Cycle 5: revision 9 REQUEST REVISION (`84f9b5f8`), revision 10 APPROVED (`195b6aa4`). Cycle 6: revision 11 REQUEST
+  REVISION (`371590e8`), revision 12 APPROVED and the document closed Resolved (`0adaea16`). F-1 to F-29 are resolved.
+- **Next.** Nothing is owed from the critic. A revision that changes a criterion, a milestone's scope or an instrument opens
+  cycle 7, as pass 1. It is read as `git diff fe796902 <new>` on the plan: `fe796902` is the last plan commit this critique
+  read. The plan's tip at this checkpoint is `2e8d193b`, a later commit not read here, so that diff starts by showing what
+  it added.
+- **Carried, not mine to close.** The fix round's reproduction settles both cycle 6 assumptions (§ Assumption Not Checked).
+  QA's re-key of AC-2.4's update-depth member on revision 12 was not committed when pass 2 closed (QA's last commit was
+  `dacc399e`).
+- **Trees.** The record repository is on `master`. The website is on `chain/020-slate-editor-rebuild` at `e97cc3b`, read only.
+- **Uncommitted, running, kept.** Nothing uncommitted in this document. No process of this session is running. The scratchpad is
+  empty, and no entry is kept.
+- **Questions out.** None. The one owner item (F-28) was answered at 17:21Z.
+- **Seen and not mine.** `node tools/check-repo.js` fails on one link in `code-review/020-slate-editor-rebuild-code-review.md`
+  (`qa/phase2/emoji-controls/probe.json`), which steering recorded in rulings block 13:14Z.
 
 ## Verdict
 
