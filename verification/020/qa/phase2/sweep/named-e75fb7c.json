@@ -1,0 +1,156 @@
+[
+ {
+  "id": "NM-1 load straightens a curly quote",
+  "file": "src/components/SlateEditor/utils/getInitialValue.ts",
+  "old": "editor.children = input.split('\\n').map(plainLine);",
+  "new": "editor.children = input.replace(/[\\u2018\\u2019]/g, \"'\").split('\\n').map(plainLine);",
+  "why": "AC-2.3, AC-2.12, AC-2.15 load-alone, SE-1"
+ },
+ {
+  "id": "NM-2 typed route skips the code and quote passes",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "if (edited && !skip) runPasses(editor, options, known);",
+  "new": "if (edited && !skip) runPasses(editor, { ...options, partialMarkdown: true }, known);",
+  "why": "AC-2.1"
+ },
+ {
+  "id": "NM-3 code state re-decided only on the held lines",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (same) return;\n    const replaced",
+  "new": "    if (same || !held.has(index)) return;\n    const replaced",
+  "why": "AC-2.2"
+ },
+ {
+  "id": "NM-7 no carry on Shift+Enter",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "editor.insertSoftBreak = splitting(insertSoftBreak);",
+  "new": "editor.insertSoftBreak = insertSoftBreak;",
+  "why": "AC-2.9"
+ },
+ {
+  "id": "NM-8 a paste's created lines not stripped",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "if (inserted && lineIndex >= 0) stripCreated(editor, lineIndex + 1, breaks);",
+  "new": "if (inserted && lineIndex < -1) stripCreated(editor, lineIndex + 1, breaks);",
+  "why": "AC-2.9"
+ },
+ {
+  "id": "NM-10 select-all then Delete keeps the stored marker",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "if (whole && editor.children.length === 1) stripCreated(editor, 0, 1);",
+  "new": "if (whole && editor.children.length === -1) stripCreated(editor, 0, 1);",
+  "why": "AC-2.9 select-all cell"
+ },
+ {
+  "id": "NM-15 the caret left inside an emoji element",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "spans.find((span) => flat > span.start && flat <= span.end)?.end ?? flat",
+  "new": "flat",
+  "why": "AC-2.6"
+ },
+ {
+  "id": "NM-16 a rebuilt line's quotes straightened",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "const children = spans && childrenOf(lineText(line), spans);",
+  "new": "const children = spans && childrenOf(lineText(line).replace(/[\\u2018\\u2019]/g, \"'\"), spans);",
+  "why": "AC-2.15 sub-limb"
+ },
+ {
+  "id": "NM-17 passes after the inner onChange",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (edited && !skip) runPasses(editor, options, known);\n    known = new Set(editor.children);\n    onChange(change);",
+  "new": "    onChange(change);\n    if (edited && !skip) runPasses(editor, options, known);\n    known = new Set(editor.children);",
+  "why": "AC-2.5"
+ },
+ {
+  "id": "NM-20 a carried marker kept after its line changes",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "      } else if (!markerKept || (content !== '' && content !== '>')) {",
+  "new": "      } else if (false) {",
+  "why": "AC-2.9 carried until the line changes"
+ },
+ {
+  "id": "NM-24 a fragment's nodes inserted whole",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    dom.insertFragmentData = () => false;\n",
+  "new": "",
+  "why": "AC-2.2 drop and foreign fragment"
+ },
+ {
+  "id": "NM-25 the drag's text/plain from the DOM clone",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    data.setData('text/plain', flattenNodeText(editor.getFragment()));\n",
+  "new": "",
+  "why": "AC-2.2 drop member"
+ },
+ {
+  "id": "NM-26 code state by set_node, the emoji pass replacing",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "const replaced = line.type === 'div' && !held.has(index);",
+  "new": "const replaced = false;",
+  "why": "AC-2.11 operations per changed line, a🙂"
+ },
+ {
+  "id": "NM-27a the code and quote passes outside withoutNormalizing",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    Editor.withoutNormalizing(editor, () => {\n      codePass(editor, surface);\n      quotePass(editor);\n    });",
+  "new": "    codePass(editor, surface);\n    quotePass(editor);",
+  "why": "AC-2.10 count, AC-2.11"
+ },
+ {
+  "id": "NM-27b the emoji pass's replacements outside withoutNormalizing",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "Editor.withoutNormalizing(editor, () => writeLines(editor, writes));",
+  "new": "writeLines(editor, writes);",
+  "why": "AC-2.10 count, AC-2.11"
+ },
+ {
+  "id": "NM-28 a handled onDragStart prop",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "          onCopy={useMemo(() => onCopy(editor), [])}",
+  "new": "          onDragStart={() => true}\n          onCopy={useMemo(() => onCopy(editor), [])}",
+  "why": "AC-2.2 drag half (Phase 1 said B-13 only; the dispatched drag reads the data)"
+ },
+ {
+  "id": "NM-29 the drag wrapper keyed on an expanded selection",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (!data.getData(FRAGMENT_FORMAT)) return;",
+  "new": "    if (!editor.selection || Range.isCollapsed(editor.selection)) return;",
+  "why": "X-19 picture drag"
+ },
+ {
+  "id": "NM-29b the drag wrapper writes on every return path",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (!data.getData(FRAGMENT_FORMAT)) return;\n",
+  "new": "",
+  "why": "AC-2.2 caret copy and cut (critique F-23)"
+ },
+ {
+  "id": "NM-30 a replaced line's code state also by set_node",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "    if (children) writes.push([index, { ...line, ...state, children }]);\n    else sets.push([index, state]);",
+  "new": "    if (children) { writes.push([index, { ...line, children }]); sets.push([index, state]); } else sets.push([index, state]);",
+  "why": "AC-2.11 operations per changed line, plain and empty"
+ },
+ {
+  "id": "NM-31 Backspace unquotes a line whose marker is not stored",
+  "file": "src/components/SlateEditor/utils/onKeyDown.ts",
+  "old": "if (atTextStart && line.type === 'blockQuote' && line.quotePrefix) {",
+  "new": "if (atTextStart && line.type === 'blockQuote') {",
+  "why": "AC-2.9 Backspace column"
+ },
+ {
+  "id": "stub withPasses holds no body beyond withLineModel",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  withLineModel(editor);\n  const {",
+  "new": "  withLineModel(editor);\n  return editor;\n  const {",
+  "why": "TDD remedy re-run at the tip"
+ },
+ {
+  "id": "NM-22 emoji made from a parse the editor does not have",
+  "file": "src/components/SlateEditor/utils/emojiLift.ts",
+  "old": "  if (!tree) return undefined;\n",
+  "new": "  if (!tree) return { emojis: [...text.matchAll(/\\p{Extended_Pictographic}/gu)].map((m) => ({ start: m.index, end: m.index + m[0].length, source: m[0], src: '', alt: m[0], title: '', custom: false })) };\n",
+  "why": "AC-2.19, the engine-rejected table's AC-2.7 row"
+ }
+]
