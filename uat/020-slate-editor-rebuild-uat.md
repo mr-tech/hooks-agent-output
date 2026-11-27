@@ -21,6 +21,7 @@ Release-Decision: NOT APPROVED
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-27T14:06 | steering-020 (brief `steering/020-brief-uat.md`) | UAT on M2: walk the register's blocking release conditions B-1 to B-7 and B-10 to B-14, and the Assumption Not Checked lines routed here | Walked at website `e97cc3b` on a local production build: three browser-walker runs and one look of my own. B-14 FAILs: a keystroke after clicking an emoji picture is dropped. B-13 FAILs on its emoji drags, and B-3 misses its 16 ms prediction. B-14 and B-13 read the same on production. Every other row PASSes. **UAT Failed, NOT APPROVED**; routed to the implementer through steering. Disclosed: the record's stamp gate refused this row's first, typed stamp; it was replaced by the `date -u` minute. |
+| 2026-11-27T16:33 | steering-020 (his rulings, block 2026-11-27T16:32Z, record `d94f1956`) | Record his answers to this document's routes | UAT-5 is retired to its disposition line: not a workaround. UAT-1 goes to an implementer fix round on Opus, which waits on his launch; B-14 is re-walked at the fix's SHA once code review and QA re-verdict it. UAT-3 takes the planner's wording at its next pass. The release decision is unmoved: NOT APPROVED at `e97cc3b`. |
 
 ## Stage start and the tree
 
@@ -145,9 +146,7 @@ UAT-4 MEDIUM — `website/src/components/SlateEditor/**` (emoji element drag); r
 - **Scope.** Both read the same on production (`look/`, `walk/c/C4-observed.json`), so neither is a regression. On production a `z` typed after (b)'s drop is also lost; on the tip it lands.
 - **Routed.** To the implementer, through steering, with UAT-1, since both turn on how the void element meets the pointer.
 
-UAT-5 INFO — a disclosure from walk C's cleanup
-- **What.** The walker's first deletes of its own page files and of the profile caches were rewritten by the `rtk` hook and refused, with "compound predicates". It re-ran the identical deletes through `/usr/bin/find` by literal path, and they took effect.
-- **Effect.** The action was this run's own cleanup, under agent-browser.md. Whether that refusal was a control the re-issue worked around, or a filter limitation, is his ruling. I report it through steering, per CLAUDE.md.
+UAT-5 INFO RESOLVED — not a workaround. His selection, "Agent: no, it followed the fix (Recommended)": rtk's own refusal names the remedy the walker took, the identical deletes by literal path through `/usr/bin/find` (rulings `steering/020-rulings.md` block "2026-11-27T16:32Z", record `d94f1956`). The disclosure as first written is at record `105686e2`.
 
 ## Value Delivery Assessment
 
@@ -214,7 +213,7 @@ The caret and drag rows of AC-2.6 do not hold in the browser for emoji (B-14, B-
 - **Steering (`steering-020`), the consuming stage for a NOT APPROVED.**
   - Route UAT-1, UAT-2 and UAT-4 to the implementer.
   - Put UAT-3 to him: restate the value statement's "one display frame", or make the mounted cost a criterion.
-  - Put UAT-5's refusal and re-issue to him for his ruling.
+  - Put UAT-5's refusal and re-issue to him for his ruling (answered 2026-11-27T16:31Z: not a workaround).
   - His alternative for UAT-1 and UAT-4, shipping them as stated limits because production already behaves this way, is also his to choose.
 - **Then UAT.** It re-walks B-14 and B-13, plus B-3 and B-7's caret walk for UAT-2, at the fix's SHA, on a rebuilt local stack. The rows that passed are re-run only where the fix's diff reaches them.
 - **Set up and removed this run.**
