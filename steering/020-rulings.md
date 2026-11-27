@@ -709,3 +709,16 @@ already runs (same stage, same surface, same kind of instrument) is not put to h
 in this file with his words cited, and the gates run on it as usual. Block 13:09Z's prompt was such a case. A new milestone, a
 changed deliverable or a check of a new class still goes to him. Lodged in `~/.claude/agents/INBOX.md` (FYI, steering-020) with his
 words, for GLOSSARY "Scope delta", steering.md § Planner and planner.md line 354.
+
+## 2026-11-27T13:24Z — standing check: revision 10 approved; the architect's closing pass started
+
+Read this turn: critique cycle 5 pass 1 on revision 9 REQUEST REVISION (`84f9b5f8`, F-25/F-26 MEDIUM, F-27 LOW); revision 10
+(`7942a664` 13:21:51Z) folds them, its row: "Not put to him, by his ruling of block 13:18Z" (the register step moves earlier, the
+two failure branches are stated; no step, guard or M2 criterion added). This thread's reading: that is within block 13:18Z, so it
+was not put. Cycle 5 pass 2 APPROVED, cycle closed (`195b6aa4`; R-30 `cba39e48`); M3's marking lifts. Plan `Revision: 10`.
+`architect-hooks-020` spawned fresh 13:24:42Z (exit 0, its pin), brief `steering/020-brief-architect-closing.md` (`7608705d`): the
+closing pass from revision 8 to 10, with M3's record updates (A-11, Problem Areas), before devops Stage 1.
+QA (`qa-hooks-020`, woken by the planner for B-8's amendment) is retrying the test-account browser profile every minute. UAT's
+`browser-walker` holds it (UAT pane, 13:24Z), so QA was told the holder and that its base read is due only before devops Stage 1.
+Box: oom count 17 (unchanged); usage live, session 4%, weekly_all 83%; `free -m` available 7,883 MB. No prompt open in any session.
+Check re-armed: `fbb8e927`, 13:54Z.
