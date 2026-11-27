@@ -1,0 +1,76 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > sees an engine that is not resolved and a parse that returns nothing
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on embedTitle
+TypeError: Cannot read properties of undefined (reading 'kind')
+ ❯ collect src/components/SlateEditor/utils/emojiLift.ts:37:38
+     35|
+     36| function collect(node: LosslessNode, text: string, shift: number, layo…
+     37|   const renderer = nodeRenderer(node.kind.type);
+       |                                      ^
+     38|   if (renderer === 'emoji') layout.emojis.push(spanOf(node, text, shif…
+     39|   node.children.forEach((child) => {
+ ❯ emojiLayout src/components/SlateEditor/utils/emojiLift.ts:54:3
+ ❯ spansOf src/components/SlateEditor/utils/withPasses.ts:52:10
+ ❯ src/components/SlateEditor/utils/withPasses.ts:251:19
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:248:19
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+ ❯ src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ src/components/SlateEditor/index.tsx:52:70
+ ❯ mountStateImpl node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:8268:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+TypeError: Cannot read properties of undefined (reading 'kind')
+ ❯ collect src/components/SlateEditor/utils/emojiLift.ts:37:38
+     35|
+     36| function collect(node: LosslessNode, text: string, shift: number, layo…
+     37|   const renderer = nodeRenderer(node.kind.type);
+       |                                      ^
+     38|   if (renderer === 'emoji') layout.emojis.push(spanOf(node, text, shif…
+     39|   node.children.forEach((child) => {
+ ❯ emojiLayout src/components/SlateEditor/utils/emojiLift.ts:54:3
+ ❯ spansOf src/components/SlateEditor/utils/withPasses.ts:52:10
+ ❯ src/components/SlateEditor/utils/withPasses.ts:88:30
+ ❯ codePass src/components/SlateEditor/utils/withPasses.ts:77:19
+ ❯ src/components/SlateEditor/utils/withPasses.ts:271:7
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts > the editor before the markdown engine has loaded > loads a message with an emoji as one text span and styles nothing
+TypeError: Cannot read properties of undefined (reading 'kind')
+ ❯ collect src/components/SlateEditor/utils/emojiLift.ts:37:38
+     35|
+     36| function collect(node: LosslessNode, text: string, shift: number, layo…
+     37|   const renderer = nodeRenderer(node.kind.type);
+       |                                      ^
+     38|   if (renderer === 'emoji') layout.emojis.push(spanOf(node, text, shif…
+     39|   node.children.forEach((child) => {
+ ❯ emojiLayout src/components/SlateEditor/utils/emojiLift.ts:54:3
+ ❯ spansOf src/components/SlateEditor/utils/withPasses.ts:52:10
+ ❯ src/components/SlateEditor/utils/withPasses.ts:251:19
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:248:19
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+ ❯ Module. src/components/SlateEditor/utils/getInitialValue.ts:11:3
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts:15:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+

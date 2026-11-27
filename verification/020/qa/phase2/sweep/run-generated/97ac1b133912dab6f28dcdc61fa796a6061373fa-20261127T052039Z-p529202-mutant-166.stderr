@@ -1,0 +1,102 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit made at a point while the selection is elsewhere > a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 8: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:343:57
+    341|     const shapes = lineShapes(editor.children as Element[]);
+    342|     expect(error).toBe('');
+    343|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+       |                                                         ^
+    344|     expect(editor.selection).toEqual(selection);
+    345|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a full-markdown box over the round-trip input classes > keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ">>> ## __👍🏽__
++ 1. **__<t:-1:f> 1️⃣__**
++ 1. _||_<game:1558266761101447248>\\(x\\(_ <t:1700000000:t> C++|| </ping:1558266761101447248> <t:1700000000:T>_",
++   ">>> ||❤️||
++ __<:hooks:1558266761101447248> 2 < 3__ https://x.y🙂
++ 1. `||`<t:1700000000:S>||`",
++   ">>> 1. *||_:🙂:_ [:smile:](https://x.y/a*b*c)|| https://x.y/a(b)c
++ ||_<t:1700000000:T> 1️⃣ [:smile:](https://x.y)|| <:hooks:1558266761101447248>",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:208:23
+    206|       return !kept || editor.operations.length !== operations;
+    207|     });
+    208|     expect(unsettled).toEqual([]);
+       |                       ^
+    209|   }, 60_000);
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text
+AssertionError: expected [ 'gen:796', 'gen:908', 'gen:962' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gen:796",
++   "gen:908",
++   "gen:962",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:46:19
+     44|       ))
+     45|       .map((input) => input.key);
+     46|     expect(wrong).toEqual([]);
+       |                   ^
+     47|   }, 120_000);
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++   "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++   "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+

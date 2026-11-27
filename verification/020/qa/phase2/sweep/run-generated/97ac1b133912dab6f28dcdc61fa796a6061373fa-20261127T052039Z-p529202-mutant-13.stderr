@@ -1,0 +1,71 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a quote line after a character is typed and deleted
+AssertionError: expected 'abx' to be '> ab' // Object.is equality
+
+Expected: "> ab"
+Received: "abx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:69:35
+     67|     await pressKey(mounted, 'Backspace');
+     68|     await act(async () => { await Promise.resolve(); });
+     69|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '>>> a\nb', …(1) ] to deeply equal [ '>>> ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> ab",
+-   [],
++   ">>> a
++ b",
++   [
++     "2 lines, expected 1",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a line inside a multi-line quote does what the table says
+AssertionError: expected [ '>>> a\nb', …(1) ] to deeply equal [ '>>> ab', [ 'blockQuote' ] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> ab",
++   ">>> a
++ b",
+    [
++     "blockQuote",
+      "blockQuote",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:130:47
+    128|     Transforms.select(editor, Editor.start(editor, [line]));
+    129|     await pressBackspace(editor);
+    130|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    131|   });
+    132| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

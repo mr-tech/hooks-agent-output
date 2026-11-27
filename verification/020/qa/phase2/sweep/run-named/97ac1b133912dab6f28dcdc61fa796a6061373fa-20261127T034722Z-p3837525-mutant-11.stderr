@@ -1,0 +1,60 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds
+AssertionError: expected [ '> \nza\n> >', [] ] to deeply equal [ '> \nz> a\n> >', [] ]
+
+- Expected
++ Received
+
+  [
+    "> 
+- z> a
++ za
+  > >",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:106:98
+    104|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    105|     const expected = '> \nz> a\n> >';
+    106|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of data carrying a Slate fragment from elsewhere inserts its plain text alone
+AssertionError: expected [ 'zq', [] ] to deeply equal [ 'zp', [] ]
+
+- Expected
++ Received
+
+  [
+-   "zp",
++   "zq",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:117:94
+    115|     const { data } = dataTransfer({ 'text/plain': 'p', [FRAGMENT]: enc…
+    116|     await drop(mounted, range([[0, 0], 1], [[0, 0], 1]), (editor) => E…
+    117|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, 'zp…
+       |                                                                                              ^
+    118|   });
+    119| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

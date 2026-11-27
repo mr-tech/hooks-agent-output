@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 2 failed) 464ms
+     × copies the range's text and removes it from the message 16ms
+     × hands the clipboard the emoji's source and leaves the text the key leaves 14ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 89 passed (91)
+   Start at  05:23:05
+   Duration  30.76s (transform 876ms, setup 53ms, import 5.14s, tests 50.29s, environment 3.40s)
+

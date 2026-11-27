@@ -1,0 +1,502 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedDescription, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on fieldValue, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on v2Text, every content character carries the style set its preview gives it
+AssertionError: expected [ 'corpus:67', 'corpus:104', …(59) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "corpus:67",
++   "corpus:104",
++   "corpus:105",
++   "corpus:135",
++   "corpus:136",
++   "corpus:139",
++   "gen:145",
++   "gen:158",
++   "gen:160",
++   "gen:175",
++   "gen:208",
++   "gen:310",
++   "gen:348",
++   "gen:352",
++   "gen:366",
++   "gen:409",
++   "gen:449",
++   "gen:453",
++   "gen:526",
++   "gen:575",
++   "gen:620",
++   "gen:647",
++   "gen:723",
++   "gen:865",
++   "gen:887",
++   "gen:909",
++   "gen:911",
++   "gen:912",
++   "gen:923",
++   "gen:946",
++   "gen:950",
++   "gen:999",
++   "gen:1039",
++   "gen:1130",
++   "gen:1136",
++   "gen:1199",
++   "gen:1248",
++   "gen:1257",
++   "gen:1302",
++   "gen:1308",
++   "gen:1310",
++   "gen:1311",
++   "gen:1317",
++   "gen:1373",
++   "gen:1384",
++   "gen:1389",
++   "gen:1395",
++   "gen:1432",
++   "gen:1514",
++   "gen:1569",
++   "gen:1576",
++   "gen:1591",
++   "gen:1596",
++   "gen:1623",
++   "gen:1682",
++   "gen:1728",
++   "gen:1760",
++   "gen:1788",
++   "gen:1869",
++   "gen:1892",
++   "gen:1952",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:205:23
+    203|     expect(perLineEmoji.size, `left out: ${[...perLineEmoji].sort().jo…
+    204|     expect(named.sort()).toEqual(NAMED[surface].filter((src) => !perLi…
+    205|     expect(differing).toEqual([]);
+       |                       ^
+    206|   }, 600_000);
+    207| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedTitle, every content character carries the style set its preview gives it
+AssertionError: expected [ 'corpus:67', 'corpus:104', …(143) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "corpus:67",
++   "corpus:104",
++   "corpus:105",
++   "corpus:125",
++   "corpus:126",
++   "corpus:128",
++   "corpus:129",
++   "corpus:130",
++   "corpus:131",
++   "corpus:135",
++   "corpus:136",
++   "corpus:139",
++   "link:49",
++   "gen:103",
++   "gen:104",
++   "gen:112",
++   "gen:125",
++   "gen:136",
++   "gen:145",
++   "gen:158",
++   "gen:160",
++   "gen:165",
++   "gen:175",
++   "gen:195",
++   "gen:208",
++   "gen:214",
++   "gen:215",
++   "gen:228",
++   "gen:234",
++   "gen:273",
++   "gen:310",
++   "gen:327",
++   "gen:348",
++   "gen:352",
++   "gen:355",
++   "gen:356",
++   "gen:366",
++   "gen:403",
++   "gen:409",
++   "gen:410",
++   "gen:422",
++   "gen:429",
++   "gen:441",
++   "gen:449",
++   "gen:453",
++   "gen:463",
++   "gen:472",
++   "gen:477",
++   "gen:478",
++   "gen:492",
++   "gen:526",
++   "gen:534",
++   "gen:575",
++   "gen:617",
++   "gen:620",
++   "gen:628",
++   "gen:647",
++   "gen:672",
++   "gen:678",
++   "gen:683",
++   "gen:687",
++   "gen:723",
++   "gen:752",
++   "gen:826",
++   "gen:859",
++   "gen:865",
++   "gen:885",
++   "gen:887",
++   "gen:909",
++   "gen:911",
++   "gen:912",
++   "gen:916",
++   "gen:923",
++   "gen:943",
++   "gen:946",
++   "gen:950",
++   "gen:963",
++   "gen:999",
++   "gen:1009",
++   "gen:1013",
++   "gen:1039",
++   "gen:1130",
++   "gen:1136",
++   "gen:1148",
++   "gen:1150",
++   "gen:1186",
++   "gen:1199",
++   "gen:1224",
++   "gen:1246",
++   "gen:1248",
++   "gen:1252",
++   "gen:1257",
++   "gen:1266",
++   "gen:1295",
++   "gen:1302",
++   "gen:1305",
++   "gen:1308",
++   "gen:1310",
++   "gen:1311",
++   "gen:1314",
++   "gen:1317",
++   "gen:1373",
++   "gen:1384",
++   "gen:1389",
++   "gen:1395",
++   "gen:1406",
++   "gen:1408",
++   "gen:1418",
++   "gen:1429",
++   "gen:1432",
++   "gen:1438",
++   "gen:1487",
++   "gen:1507",
++   "gen:1514",
++   "gen:1540",
++   "gen:1552",
++   "gen:1555",
++   "gen:1563",
++   "gen:1569",
++   "gen:1576",
++   "gen:1584",
++   "gen:1587",
++   "gen:1591",
++   "gen:1596",
++   "gen:1623",
++   "gen:1679",
++   "gen:1681",
++   "gen:1682",
++   "gen:1708",
++   "gen:1712",
++   "gen:1728",
++   "gen:1760",
++   "gen:1770",
++   "gen:1778",
++   "gen:1788",
++   "gen:1813",
++   "gen:1823",
++   "gen:1826",
++   "gen:1839",
++   "gen:1869",
++   "gen:1892",
++   "gen:1916",
++   "gen:1952",
++   "gen:1976",
++   "gen:1984",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:205:23
+    203|     expect(perLineEmoji.size, `left out: ${[...perLineEmoji].sort().jo…
+    204|     expect(named.sort()).toEqual(NAMED[surface].filter((src) => !perLi…
+    205|     expect(differing).toEqual([]);
+       |                       ^
+    206|   }, 600_000);
+    207| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedTitleWithUrl, every content character carries the style set its preview gives it
+AssertionError: expected [ 'corpus:67', 'corpus:104', …(120) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "corpus:67",
++   "corpus:104",
++   "corpus:105",
++   "corpus:125",
++   "corpus:126",
++   "corpus:128",
++   "corpus:129",
++   "corpus:130",
++   "corpus:131",
++   "corpus:135",
++   "corpus:136",
++   "corpus:139",
++   "link:49",
++   "gen:103",
++   "gen:104",
++   "gen:112",
++   "gen:125",
++   "gen:145",
++   "gen:158",
++   "gen:160",
++   "gen:165",
++   "gen:175",
++   "gen:195",
++   "gen:208",
++   "gen:215",
++   "gen:249",
++   "gen:273",
++   "gen:310",
++   "gen:327",
++   "gen:348",
++   "gen:352",
++   "gen:355",
++   "gen:356",
++   "gen:366",
++   "gen:403",
++   "gen:409",
++   "gen:422",
++   "gen:429",
++   "gen:441",
++   "gen:449",
++   "gen:453",
++   "gen:463",
++   "gen:477",
++   "gen:478",
++   "gen:492",
++   "gen:526",
++   "gen:534",
++   "gen:575",
++   "gen:617",
++   "gen:620",
++   "gen:628",
++   "gen:647",
++   "gen:672",
++   "gen:687",
++   "gen:723",
++   "gen:745",
++   "gen:752",
++   "gen:859",
++   "gen:865",
++   "gen:885",
++   "gen:887",
++   "gen:909",
++   "gen:911",
++   "gen:912",
++   "gen:923",
++   "gen:943",
++   "gen:950",
++   "gen:962",
++   "gen:963",
++   "gen:999",
++   "gen:1009",
++   "gen:1039",
++   "gen:1130",
++   "gen:1186",
++   "gen:1199",
++   "gen:1224",
++   "gen:1246",
++   "gen:1248",
++   "gen:1252",
++   "gen:1257",
++   "gen:1266",
++   "gen:1295",
++   "gen:1302",
++   "gen:1305",
++   "gen:1308",
++   "gen:1310",
++   "gen:1311",
++   "gen:1314",
++   "gen:1317",
++   "gen:1373",
++   "gen:1384",
++   "gen:1389",
++   "gen:1395",
++   "gen:1429",
++   "gen:1432",
++   "gen:1438",
++   "gen:1485",
++   "gen:1514",
++   "gen:1540",
++   "gen:1552",
++   "gen:1569",
++   "gen:1584",
++   "gen:1587",
++   "gen:1591",
++   "gen:1596",
++   "gen:1623",
++   "gen:1642",
++   "gen:1681",
++   "gen:1708",
++   "gen:1712",
++   "gen:1728",
++   "gen:1760",
++   "gen:1770",
++   "gen:1778",
++   "gen:1788",
++   "gen:1823",
++   "gen:1826",
++   "gen:1839",
++   "gen:1869",
++   "gen:1952",
++   "gen:1976",
++   "gen:1984",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:205:23
+    203|     expect(perLineEmoji.size, `left out: ${[...perLineEmoji].sort().jo…
+    204|     expect(named.sort()).toEqual(NAMED[surface].filter((src) => !perLi…
+    205|     expect(differing).toEqual([]);
+       |                       ^
+    206|   }, 600_000);
+    207| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts > the content editor colours each character as the native box does > matches the frozen box on every input, an emoji element's source characters left out
+AssertionError: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[te
++ xt](https://example.com)",
++   "||a
++ b||",
++   "*a
++ b*",
++   "**a
++
++ b**",
++   "```
++ ```",
++   "```js
++ ```",
++   "`a
++ b`",
++   ">>> a
++ > _
++ > _b_",
++   ">>> *a
++ > b*",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:111:23
+    109|     expect(compared).toBeGreaterThan(200);
+    110|     expect(withElement).toBeGreaterThanOrEqual(10);
+    111|     expect(differing).toEqual([]);
+       |                       ^
+    112|   });
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses a unit of three lines once, and a unit after a code block once more
+AssertionError: expected [ [ 'content', …(1) ], …(2) ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:59:22
+     57|     editor.children = lines as Descendant[];
+     58|     decorateAll(decorator(editor, true, false, 'content'), lines);
+     59|     expect(parses()).toHaveLength(2);
+       |                      ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses only the edited element's unit on the next pass, with its new text
+AssertionError: expected [ [ 'content', 'c\n*bc*' ] ] to deeply equal [ [ 'content', '*bc*' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "content",
+-     "*bc*",
++     "c
++ *bc*",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:74:22
+     72|     editor.children = after as Descendant[];
+     73|     decorateAll(decorate, after);
+     74|     expect(parses()).toEqual([['content', '*bc*']]);
+       |                      ^
+     75|   });
+     76|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > keeps the styles of the last 512 units it parsed > keeps the second unit and parses the oldest again, when 513 units have been drawn
+AssertionError: expected [ [ 'content', 'unit 0\nc' ] ] to deeply equal [ [ 'content', 'unit 0' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "content",
+-     "unit 0",
++     "unit 0
++ c",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:105:24
+    103|       expect(parses()).toHaveLength(0);
+    104|       at(0);
+    105|       expect(parses()).toEqual([['content', 'unit 0']]);
+       |                        ^
+    106|     });
+    107|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+

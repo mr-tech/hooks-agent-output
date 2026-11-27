@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-13
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 4 failed) 12325ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 17ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 16ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 10ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 13ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  4 failed | 5368 passed (5372)
+   Start at  04:41:06
+   Duration  231.43s (transform 6.59s, setup 611ms, import 109.54s, tests 240.65s, environment 74.56s)
+

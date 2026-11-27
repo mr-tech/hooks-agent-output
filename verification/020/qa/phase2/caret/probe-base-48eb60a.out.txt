@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/ex-base
+
+PROBE embedDescription {"kinds":["span","emoji","span"],"text":"a🙂b","selection":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}}}
+PROBE content {"kinds":["span","emoji","span"],"text":"a🙂b","selection":{"anchor":{"path":[0,1,0],"offset":0},"focus":{"path":[0,1,0],"offset":0}}}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:05:28
+   Duration  577ms (transform 197ms, setup 0ms, import 391ms, tests 40ms, environment 0ms)
+

@@ -1,0 +1,22 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-19
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 12 failed) 14068ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 20ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 16ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 11ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 14ms
+     × for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes 12ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 16ms
+     × for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes 14ms
+     × for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes 10ms
+     × for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes 17ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 18ms
+     × for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes 13ms
+     × for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes 12ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  12 failed | 5360 passed (5372)
+   Start at  05:05:02
+   Duration  236.22s (transform 6.66s, setup 612ms, import 109.73s, tests 248.32s, environment 75.41s)
+

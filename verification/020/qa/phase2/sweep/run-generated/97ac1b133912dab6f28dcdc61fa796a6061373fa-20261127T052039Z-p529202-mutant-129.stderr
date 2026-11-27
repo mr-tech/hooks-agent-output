@@ -1,0 +1,2398 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 95 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a ZWJ sequence typed one character at a time
+AssertionError: expected '👨\u200d\u200d👧' to be '👨\u200d👩\u200d👧' // Object.is equality
+
+Expected: "👨‍👩‍👧"
+Received: "👨‍‍👧"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a skin-tone sequence typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-tone sequence typed one character at a time
+AssertionError: expected '' to be '👍🏽' // Object.is equality
+
+- Expected
++ Received
+
+- 👍🏽
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a keycap typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a keycap typed one character at a time
+AssertionError: expected '' to be '1️⃣' // Object.is equality
+
+- Expected
++ Received
+
+- 1️⃣
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a flag typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a flag typed one character at a time
+AssertionError: expected '' to be '🇬🇧' // Object.is equality
+
+- Expected
++ Received
+
+- 🇬🇧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a tag sequence typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a tag sequence typed one character at a time
+AssertionError: expected '' to be '🏴󠁧󠁢󠁥󠁮󠁧󠁿' // Object.is equality
+
+- Expected
++ Received
+
+- 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a heart with emoji presentation typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with emoji presentation typed one character at a time
+AssertionError: expected '' to be '❤️' // Object.is equality
+
+- Expected
++ Received
+
+- ❤️
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a heart with text presentation typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with text presentation typed one character at a time
+AssertionError: expected '' to be '❤' // Object.is equality
+
+- Expected
++ Received
+
+- ❤
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji newer than the site's table typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji newer than the site's table typed one character at a time
+AssertionError: expected '' to be '🫩' // Object.is equality
+
+- Expected
++ Received
+
+- 🫩
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji typed as a name typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji typed as a name typed one character at a time
+AssertionError: expected '' to be ':smile:' // Object.is equality
+
+- Expected
++ Received
+
+- :smile:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a skin-toned name typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-toned name typed one character at a time
+AssertionError: expected '' to be ':thumbsup::skin-tone-3:' // Object.is equality
+
+- Expected
++ Received
+
+- :thumbsup::skin-tone-3:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a colon-wrapped emoji typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a colon-wrapped emoji typed one character at a time
+AssertionError: expected '' to be ':🙂:' // Object.is equality
+
+- Expected
++ Received
+
+- :🙂:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a custom emoji typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a custom emoji typed one character at a time
+AssertionError: expected '' to be '<:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an animated custom emoji typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an animated custom emoji typed one character at a time
+AssertionError: expected '' to be '<a:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <a:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji in a link label typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link label typed one character at a time
+AssertionError: expected '' to be '[🙂](https://x.y)' // Object.is equality
+
+- Expected
++ Received
+
+- [🙂](https://x.y)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji in a link address typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link address typed one character at a time
+AssertionError: expected '' to be '[a](https://x.y/🙂)' // Object.is equality
+
+- Expected
++ Received
+
+- [a](https://x.y/🙂)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a name in a link address typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a name in a link address typed one character at a time
+AssertionError: expected '' to be '<https://x.y/:smile:>' // Object.is equality
+
+- Expected
++ Received
+
+- <https://x.y/:smile:>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji between words typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji between words typed one character at a time
+AssertionError: expected '' to be 'a 🙂 b' // Object.is equality
+
+- Expected
++ Received
+
+- a 🙂 b
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals two emoji side by side typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals two emoji side by side typed one character at a time
+AssertionError: expected '' to be '🙂🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside bold typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside bold typed one character at a time
+AssertionError: expected '' to be '**🙂 b**' // Object.is equality
+
+- Expected
++ Received
+
+- **🙂 b**
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside inline code typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside inline code typed one character at a time
+AssertionError: expected '' to be '`🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- `🙂`
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside a code block typed one character at a time
+AssertionError: expected '' to be '```js\nx = "🙂"\n```' // Object.is equality
+
+- Expected
++ Received
+
+- ```js
+- x = "🙂"
+- ```
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji after a backslash typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji after a backslash typed one character at a time
+AssertionError: expected '' to be '\🙂' // Object.is equality
+
+- Expected
++ Received
+
+- \🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a Unicode emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a Unicode emoji pasted whole
+AssertionError: expected '' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a ZWJ sequence pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a ZWJ sequence pasted whole
+AssertionError: expected '' to be '👨\u200d👩\u200d👧' // Object.is equality
+
+- Expected
++ Received
+
+- 👨‍👩‍👧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a skin-tone sequence pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-tone sequence pasted whole
+AssertionError: expected '' to be '👍🏽' // Object.is equality
+
+- Expected
++ Received
+
+- 👍🏽
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a keycap pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a keycap pasted whole
+AssertionError: expected '' to be '1️⃣' // Object.is equality
+
+- Expected
++ Received
+
+- 1️⃣
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a flag pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a flag pasted whole
+AssertionError: expected '' to be '🇬🇧' // Object.is equality
+
+- Expected
++ Received
+
+- 🇬🇧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a tag sequence pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a tag sequence pasted whole
+AssertionError: expected '' to be '🏴󠁧󠁢󠁥󠁮󠁧󠁿' // Object.is equality
+
+- Expected
++ Received
+
+- 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a heart with emoji presentation pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with emoji presentation pasted whole
+AssertionError: expected '' to be '❤️' // Object.is equality
+
+- Expected
++ Received
+
+- ❤️
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a heart with text presentation pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with text presentation pasted whole
+AssertionError: expected '' to be '❤' // Object.is equality
+
+- Expected
++ Received
+
+- ❤
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji newer than the site's table pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji newer than the site's table pasted whole
+AssertionError: expected '' to be '🫩' // Object.is equality
+
+- Expected
++ Received
+
+- 🫩
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji typed as a name pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji typed as a name pasted whole
+AssertionError: expected '' to be ':smile:' // Object.is equality
+
+- Expected
++ Received
+
+- :smile:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a skin-toned name pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-toned name pasted whole
+AssertionError: expected '' to be ':thumbsup::skin-tone-3:' // Object.is equality
+
+- Expected
++ Received
+
+- :thumbsup::skin-tone-3:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a colon-wrapped emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a colon-wrapped emoji pasted whole
+AssertionError: expected '' to be ':🙂:' // Object.is equality
+
+- Expected
++ Received
+
+- :🙂:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a custom emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a custom emoji pasted whole
+AssertionError: expected '' to be '<:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an animated custom emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an animated custom emoji pasted whole
+AssertionError: expected '' to be '<a:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <a:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji in a link label pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link label pasted whole
+AssertionError: expected '' to be '[🙂](https://x.y)' // Object.is equality
+
+- Expected
++ Received
+
+- [🙂](https://x.y)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji in a link address pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link address pasted whole
+AssertionError: expected '' to be '[a](https://x.y/🙂)' // Object.is equality
+
+- Expected
++ Received
+
+- [a](https://x.y/🙂)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a name in a link address pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a name in a link address pasted whole
+AssertionError: expected '' to be '<https://x.y/:smile:>' // Object.is equality
+
+- Expected
++ Received
+
+- <https://x.y/:smile:>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji between words pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji between words pasted whole
+AssertionError: expected '' to be 'a 🙂 b' // Object.is equality
+
+- Expected
++ Received
+
+- a 🙂 b
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals two emoji side by side pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals two emoji side by side pasted whole
+AssertionError: expected '' to be '🙂🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside bold pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside bold pasted whole
+AssertionError: expected '' to be '**🙂 b**' // Object.is equality
+
+- Expected
++ Received
+
+- **🙂 b**
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside inline code pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside inline code pasted whole
+AssertionError: expected '' to be '`🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- `🙂`
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside a code block pasted whole
+AssertionError: expected '' to be '```js\nx = "🙂"\n```' // Object.is equality
+
+- Expected
++ Received
+
+- ```js
+- x = "🙂"
+- ```
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji after a backslash pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji after a backslash pasted whole
+AssertionError: expected '' to be '\🙂' // Object.is equality
+
+- Expected
++ Received
+
+- \🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a Unicode emoji typed one character at a time
+AssertionError: expected '' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a ZWJ sequence typed one character at a time
+AssertionError: expected '' to be '👨\u200d👩\u200d👧' // Object.is equality
+
+- Expected
++ Received
+
+- 👨‍👩‍👧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on the element at the same place in the text
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret right after the element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 4,
++     "offset": 2,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret after the element and a typed backtick at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 5,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 5,
++     "offset": 3,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret on a second element at the same place in the text
+AssertionError: expected [ { path: [ +0, 1, +0 ], …(1) }, …(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "offset": 0,
+      "path": [
+        0,
+-       2,
++       1,
++       0,
+      ],
+    },
+    {
+      "offset": 0,
+      "path": [
++       0,
++       1,
+        0,
+-       2,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/95]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer keeping the caret in place when an emoji element goes back to text > puts a caret at the end of the text in front of a second element at the same place in the text
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,15 +1,15 @@
+  [
+    {
+-     "offset": 6,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+    {
+-     "offset": 6,
++     "offset": 4,
+      "path": [
+        0,
+        0,
+      ],
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:164:65
+    162|     edits.forEach(([path, offset, typed]) => Transforms.insertText(edi…
+    163|     await settle();
+    164|     expect([editor.selection?.anchor, editor.selection?.focus]).toEqua…
+       |                                                                 ^
+    165|   });
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/95]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in inline code, typed one character at a time
+AssertionError: expected [ { text: '``', elements: [] } ] to deeply equal [ { text: '`🙂`', elements: [] } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "elements": [],
+-     "text": "`🙂`",
++     "text": "``",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/95]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 81 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a ZWJ sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-tone sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-tone sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a keycap typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a flag typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a tag sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-toned name typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-toned name typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji in a link label typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a ZWJ sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-tone sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-tone sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a keycap typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a flag typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a tag sequence typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-toned name typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals a skin-toned name typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji in a link label typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code typed one character at a time". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'length')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:62
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "equals an emoji inside inline code pasted whole". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'text')
+ ❯ src/components/SlateEditor/utils/withPasses.ts:204:57
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ revertUnwanted src/components/SlateEditor/utils/withPasses.ts:196:10
+ ❯ emojiInPlace src/components/SlateEditor/utils/withPasses.ts:232:3
+ ❯ src/components/SlateEditor/utils/withPasses.ts:257:49
+ ❯ emojiPass src/components/SlateEditor/utils/withPasses.ts:257:21
+ ❯ runPasses src/components/SlateEditor/utils/withPasses.ts:276:3
+
+This error originated in "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

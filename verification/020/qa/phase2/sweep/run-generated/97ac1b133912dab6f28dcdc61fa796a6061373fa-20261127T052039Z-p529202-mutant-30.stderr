@@ -1,0 +1,5688 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps an emoji typed into a fenced code line as text
+AssertionError: expected [ 'x = "', '[🙂]', '" + 1;' ] to deeply equal [ 'x = "🙂" + 1;' ]
+
+- Expected
++ Received
+
+  [
+-   "x = \"🙂\" + 1;",
++   "x = \"",
++   "[🙂]",
++   "\" + 1;",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:61:56
+     59|       line(false, '', true, '```'),
+     60|     ];
+     61|     expect(await typedInto(lines, 1, 'x = "🙂" + 1;')).toEqual(['x = "…
+       |                                                        ^
+     62|   });
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ 'c', '[🙂]', 'd' ], …(1) ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,10 @@
+  [
+    [
+-     "c🙂d",
++     "c",
++     "[🙂]",
++     "d",
+    ],
+    "```
+  ab
+  c🙂d
+  ```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ 'a', '[🙂]', 'b' ], …(1) ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "a",
++     "[🙂]",
++     "b",
+    ],
+    "```
+  a🙂b
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again
+AssertionError: expected [ …(652) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   " o`:a:ok
++ ```js
++ :a:up:100a*
++ ```",
++   " o`:a:`ok
++ ```js
++ :a:up:100a*
++ ```",
++   " o:a:`ok
++ ```js
++ :a:up:100a*
++ ```",
++   " o:a:ok
++ ```js
++ :a:up:100a*
++ ```",
++   "`<:x:123>:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "`<:x:123>`:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "<:x:123>`:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "<:x:123>:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "#:skin-tone-1`:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1`:ok:`*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:`*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.`:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.`:ok:`
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.:ok:`
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "`❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "`❤️`:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️`:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m`🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m`🔥`:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m🔥`:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "\\:skin-tone-1:a_:o`🔥
++ ```js
++ :::a:othumbsup:
++ ```",
++   "\\:skin-tone-1:a_:o`🔥`
++ ```js
++ :::a:othumbsup:
++ ```",
++   "\\:skin-tone-1:a_:o🔥`
++ ```js
++ :::a:othumbsup:
++ ```",
++   "\\:skin-tone-1:a_:o🔥
++ ```js
++ :::a:othumbsup:
++ ```",
++   "`:b:b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "`:b:`b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   ":b:`b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   ":b:b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "o`:thumbsup::a
++ ```js
++ :o❤️
++ ```",
++   "o`:thumbsup:`:a
++ ```js
++ :o❤️
++ ```",
++   "o:thumbsup:`:a
++ ```js
++ :o❤️
++ ```",
++   "o:thumbsup::a
++ ```js
++ :o❤️
++ ```",
++   ":x*.:b`🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b`🙂`:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂`:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂`:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂`:ok:`
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂:ok:`
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   " `🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " `🔥`:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥`:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o`<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o`<:x:123>`:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o<:x:123>`:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   "`:id:.:100
++ ```js
++ :ok:🔥
++ ```",
++   "`:id:`.:100
++ ```js
++ :ok:🔥
++ ```",
++   ":id:`.:100
++ ```js
++ :ok:🔥
++ ```",
++   ":id:.:100
++ ```js
++ :ok:🔥
++ ```",
++   "`:ok:\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "`:ok:`\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   ":ok:`\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   ":ok:\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "#ok:`:m:cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "#ok:`:m:`cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "#ok::m:`cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "#ok::m:cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "thumbsup::mthumbsup`:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup`:thumbsup:`:o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup:`:o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup:`:o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup:`:o:`:🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o:`:🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::`🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::`🔥`
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥`
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "`:ok:up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "`:ok:`up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   ":ok:`up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   ":ok:up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "thumbsup:`:cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup:`:cool:`ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:`ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:`🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:`🙂`a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:🙂`a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "#`<:x:123>
++ ```js
++ :id:up
++ ```",
++   "#`<:x:123>`
++ ```js
++ :id:up
++ ```",
++   "#<:x:123>`
++ ```js
++ :id:up
++ ```",
++   "#<:x:123>
++ ```js
++ :id:up
++ ```",
++   "thumbsup:`:100:ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "thumbsup:`:100:`ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "thumbsup::100:`ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "thumbsup::100:ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "`:100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "`:100:`o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:`o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*`:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*`:ok:` :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok:` :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o`❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o`❤️`:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️`:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "`<:x:123>
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "`<:x:123>`
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "<:x:123>`
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "<:x:123>
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "o`:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o`:ok:`:id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok:`:id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok:`:id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok:`:id:`100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:`100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100`🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100`🙂`
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂`
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   ".`👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".`👍🏻`🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻`🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻`🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻`🙂` 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂` 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 `🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 `🙂`~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂`~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   "`🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "`🔥`:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥`:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:`🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:`🙂`
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:🙂`
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   ":m`🔥a:idok:
++ ```js
++ ❤️:b
++ ```",
++   ":m`🔥`a:idok:
++ ```js
++ ❤️:b
++ ```",
++   ":m🔥`a:idok:
++ ```js
++ ❤️:b
++ ```",
++   ":m🔥a:idok:
++ ```js
++ ❤️:b
++ ```",
++   "`🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "`🙂`:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂`:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola`:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola`:cool:`a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:`a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a`:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a`:m:`skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:`skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "`<:x:123>:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   "`<:x:123>`:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   "<:x:123>`:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   "<:x:123>:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   ":m`🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m`🔥`:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥`:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥`:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥`:cool:`ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥:cool:`ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":cool~~_#`:o:100o:
++ ```js
++ :ok🙂_:
++ ```",
++   ":cool~~_#`:o:`100o:
++ ```js
++ :ok🙂_:
++ ```",
++   ":cool~~_#:o:`100o:
++ ```js
++ :ok🙂_:
++ ```",
++   ":cool~~_#:o:100o:
++ ```js
++ :ok🙂_:
++ ```",
++   "`🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "`🔥`:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥`:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥`:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥`:o:`x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:`x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x`:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x`:b:`upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:`upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "`:o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   "`:o:`cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:`cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#`:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#`:up:`m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:`m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m `🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m `🔥`
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥`
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   "`🔥.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "`🔥`.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "🔥`.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "🔥.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "`:thumbsup:
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   "`:thumbsup:`
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":thumbsup:`
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":thumbsup:
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup`:a:up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup`:a:`up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup:a:`up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup:a:up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   "`<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "`<:x:123>`:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>`:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>`:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>`:o:`m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>:o:`m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "`<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "`<:x:123>`:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>`:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>`:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>`:100:`x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:`x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x`:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x`:a:`
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:`
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "`🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "`🙂` 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂` 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 `🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 `🙂`:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 🙂`:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "`<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "`<:x:123>`:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>`:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>`:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>`:ok:`🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:`🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:`🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:`🔥`:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥`:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   ":m`🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m`🙂`:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂`:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂`:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂`:ok:`#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:`#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#`:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#`:m:`ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:`ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok`:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok`:100:`cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:`cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":b#`❤️
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ":b#`❤️`
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ":b#❤️`
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ":b#❤️
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ".:x`<:x:123>::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   ".:x`<:x:123>`::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   ".:x<:x:123>`::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   ".:x<:x:123>::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   "`🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "`🙂`:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂`:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂`:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂`:b:`ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:`ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:`👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:`👍🏻`
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻`
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "*`🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*`🙂`:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂`:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂`:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂`:ok:`a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂:ok:`a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "`🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "`🔥`<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥`<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥`<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥`<:x:123>`
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥<:x:123>`
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "_`👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_`👍🏻`:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻`:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻`:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻`:m:`ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻:m:`ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   ":ok`<:x:123>:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ":ok`<:x:123>`:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ":ok<:x:123>`:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ":ok<:x:123>:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ".`🔥thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ".`🔥`thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ".🔥`thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ".🔥thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ":up`<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up`<:x:123>`:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>`:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>`:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>`:a:`ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:`ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:`<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:`<:x:123>`🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>`🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>`🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>`🔥`
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥`
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   "~~:aa:100`👍🏻
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "~~:aa:100`👍🏻`
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "~~:aa:100👍🏻`
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "~~:aa:100👍🏻
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "`❤️#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "`❤️`#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "❤️`#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "❤️#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "o:`:a:ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "o:`:a:`ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "o::a:`ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "o::a:ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "`:100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "`:100:`ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:`ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok:`:up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok:`:up:`m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok::up:`m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "`:cool:a
++ ```js
++ 👍🏻
++ ```",
++   "`:cool:`a
++ ```js
++ 👍🏻
++ ```",
++   ":cool:`a
++ ```js
++ 👍🏻
++ ```",
++   ":cool:a
++ ```js
++ 👍🏻
++ ```",
++   "*`🔥:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*`🔥`:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*🔥`:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*🔥:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*:ok::skin-tone-1`:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1`:a:`ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:`ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok`<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok`<:x:123>`thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>`thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   ".*`🙂:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   ".*`🙂`:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   ".*🙂`:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   ".*🙂:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   "`🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "`🔥`thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥`thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup:`:100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup:`:100:`ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup::100:`ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "`:a:id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   "`:a:`id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":a:`id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":a:id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":x~~`:100:a:id.
++ ```js
++ :b:up🔥
++ ```",
++   ":x~~`:100:`a:id.
++ ```js
++ :b:up🔥
++ ```",
++   ":x~~:100:`a:id.
++ ```js
++ :b:up🔥
++ ```",
++   ":x~~:100:a:id.
++ ```js
++ :b:up🔥
++ ```",
++   "*`<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*`<:x:123>`<:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123>`<:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123>`<:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123>`<:x:123>` 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123>` 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> `🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> `🔥`o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥`o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "`👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "`👍🏻`\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻`\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up`:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up`:a:`cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:`cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool`👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool`👍🏻`<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻`<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻`<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻`<:x:123>`
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>`
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "_:.`🔥:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "_:.`🔥`:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "_:.🔥`:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "_:.🔥:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "`❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "`❤️`thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️`thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup`:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup`:ok:`\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:`\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "`👍🏻
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "`👍🏻`
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "👍🏻`
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "👍🏻
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "`👍🏻:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "`👍🏻`:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "👍🏻`:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "👍🏻:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "ok:#.`<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.`<:x:123>`:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>`:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>`:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>`:a:`m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>:a:`m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "*`🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*`🔥`❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥`❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥`❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥`❤️`👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️`👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️`👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️`👍🏻`:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻`:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x`🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x`🔥`
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥`
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   ":a~~`:ok:ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":a~~`:ok:`ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":a~~:ok:`ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":a~~:ok:ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   "`👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "`👍🏻`\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻`\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup:`:ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup:`:ok:`🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:`🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:`🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:`🔥`
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥`
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "`:up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   "`:up:`ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:`ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba`🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba`🔥`
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba🔥`
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   "*:`🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:`🙂`::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂`::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂:`:o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂:`:o:`ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂::o:`ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "`👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "`👍🏻`~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻`~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1`👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1`👍🏻`*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻`*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "`:o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   "`:o:`x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:`x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~`:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~`:ok:`🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:`🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:`🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:`🔥`:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥`:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   "`:100:100
++ ```js
++ :o:id:100
++ ```",
++   "`:100:`100
++ ```js
++ :o:id:100
++ ```",
++   ":100:`100
++ ```js
++ :o:id:100
++ ```",
++   ":100:100
++ ```js
++ :o:id:100
++ ```",
++   ":#`❤️
++ ```js
++ <:x:123> 
++ ```",
++   ":#`❤️`
++ ```js
++ <:x:123> 
++ ```",
++   ":#❤️`
++ ```js
++ <:x:123> 
++ ```",
++   ":#❤️
++ ```js
++ <:x:123> 
++ ```",
++   "#`<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#`<:x:123>`.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>`.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up`🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up`🔥`:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up🔥`:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "`❤️\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "`❤️`\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "❤️`\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "❤️\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "`:o:100❤️
++ ```js
++ ❤️:
++ ```",
++   "`:o:`100❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:`100❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100`❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100`❤️`
++ ```js
++ ❤️:
++ ```",
++   ":o:100❤️`
++ ```js
++ ❤️:
++ ```",
++   ":o:100❤️
++ ```js
++ ❤️:
++ ```",
++   "`👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "`👍🏻`🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻`🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻`🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻`🔥`:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥`:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok`🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok`🙂`ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂`ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o`🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o`🙂`<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂`<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂`<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂`<:x:123>`
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>`
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "`❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "`❤️`:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️`:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️`:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️`:100:`skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:`skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok:`:100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok:`:100:`b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:`b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "`<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "`<:x:123>`:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>`:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>`:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>`:up:`100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>:up:`100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "ok:`:ok:\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "ok:`:ok:`\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "ok::ok:`\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "ok::ok:\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "`👍🏻:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "`👍🏻`:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "👍🏻`:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "👍🏻:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "`:100:100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   "`:100:`100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   ":100:`100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   ":100:100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   ":up`🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up`🙂`:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂`:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂`:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂`:a:`o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂:a:`o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   "`<:x:123>\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "`<:x:123>`\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "<:x:123>`\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "<:x:123>\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "_`:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_`:id:`id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:`id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id`👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id`👍🏻` _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id👍🏻` _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "*`:ok:
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "*`:ok:`
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "*:ok:`
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "*:ok:
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "`🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "`🔥`:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥`:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b`🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b`🙂`:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b🙂`:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "*thumbsup:~~:skin-tone-1`🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1`🙂`::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂`::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂:`:ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂:`:ok:`
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:`
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "`🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "`🔥`:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥`:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥`:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥`:thumbsup:`🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:`🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:`🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:`🔥`.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥`.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#`:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#`:ok:`:x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok:`:x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:111:23
+    109|       offending.push(...states.filter((state) => state !== null));
+    110|     }
+    111|     expect(offending).toEqual([]);
+       |                       ^
+    112|   }, 120_000);
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx > the emoji elements of each line of an editor after an edit around an emoji, against the engine over that line alone > are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again
+AssertionError: expected [ …(652) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   " o[:a:ok
++ ```js
++ :a:up:100a*
++ ```",
++   " o[:a:](https://x.y)ok
++ ```js
++ :a:up:100a*
++ ```",
++   " o[:a:ok
++ ```js
++ :a:up:100a*
++ ```",
++   " o:a:ok
++ ```js
++ :a:up:100a*
++ ```",
++   "[<:x:123>:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "[<:x:123>](https://x.y):_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "[<:x:123>:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "<:x:123>:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "#:skin-tone-1[:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1[:ok:](https://x.y)*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1[:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.[:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.[:ok:](https://x.y)
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.[:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "#:skin-tone-1:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "[❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "[❤️](https://x.y):oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "[❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m[🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m[🔥](https://x.y):x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m[🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   "\\:skin-tone-1:a_:o[🔥
++ ```js
++ :::a:othumbsup:
++ ```",
++   "\\:skin-tone-1:a_:o[🔥](https://x.y)
++ ```js
++ :::a:othumbsup:
++ ```",
++   "\\:skin-tone-1:a_:o[🔥
++ ```js
++ :::a:othumbsup:
++ ```",
++   "\\:skin-tone-1:a_:o🔥
++ ```js
++ :::a:othumbsup:
++ ```",
++   "[:b:b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "[:b:](https://x.y)b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "[:b:b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   ":b:b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   "o[:thumbsup::a
++ ```js
++ :o❤️
++ ```",
++   "o[:thumbsup:](https://x.y):a
++ ```js
++ :o❤️
++ ```",
++   "o[:thumbsup::a
++ ```js
++ :o❤️
++ ```",
++   "o:thumbsup::a
++ ```js
++ :o❤️
++ ```",
++   ":x*.:b[🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b[🙂](https://x.y):ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b[🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂[:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂[:ok:](https://x.y)
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂[:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   ":x*.:b🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   " [🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " [🔥](https://x.y):o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " [🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o[<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o[<:x:123>](https://x.y):100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o[<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   " 🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   "[:id:.:100
++ ```js
++ :ok:🔥
++ ```",
++   "[:id:](https://x.y).:100
++ ```js
++ :ok:🔥
++ ```",
++   "[:id:.:100
++ ```js
++ :ok:🔥
++ ```",
++   ":id:.:100
++ ```js
++ :ok:🔥
++ ```",
++   "[:ok:\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "[:ok:](https://x.y)\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "[:ok:\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   ":ok:\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "#ok:[:m:cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "#ok:[:m:](https://x.y)cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "#ok:[:m:cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "#ok::m:cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "thumbsup::mthumbsup[:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup[:thumbsup:](https://x.y):o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup[:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup:[:o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup:[:o:](https://x.y):🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup:[:o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::[🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::[🔥](https://x.y)
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::[🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "[:ok:up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "[:ok:](https://x.y)up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "[:ok:up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   ":ok:up
++ ```js
++ thumbsup: :skin-tone-1:id:m.
++ ```",
++   "thumbsup:[:cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup:[:cool:](https://x.y)ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup:[:cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:[🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:[🙂](https://x.y)a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:[🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "thumbsup::cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   "#[<:x:123>
++ ```js
++ :id:up
++ ```",
++   "#[<:x:123>](https://x.y)
++ ```js
++ :id:up
++ ```",
++   "#[<:x:123>
++ ```js
++ :id:up
++ ```",
++   "#<:x:123>
++ ```js
++ :id:up
++ ```",
++   "thumbsup:[:100:ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "thumbsup:[:100:](https://x.y)ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "thumbsup:[:100:ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "thumbsup::100:ok:
++ ```js
++ :skin-tone-1\\:100:id:cool:a
++ ```",
++   "[:100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "[:100:](https://x.y)o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "[:100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*[:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*[:ok:](https://x.y) :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*[:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o[❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o[❤️](https://x.y):o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o[❤️:o
++ ```js
++ 🙂
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "[<:x:123>
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "[<:x:123>](https://x.y)
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "[<:x:123>
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "<:x:123>
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "o[:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o[:ok:](https://x.y):id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o[:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok:[:id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok:[:id:](https://x.y)100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok:[:id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100[🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100[🙂](https://x.y)
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100[🙂
++ ```js
++ :100:ok:
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   ".[👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".[👍🏻](https://x.y)🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".[👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻[🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻[🙂](https://x.y) 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻[🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 [🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 [🙂](https://x.y)~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 [🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   "[🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "[🔥](https://x.y):100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "[🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:[🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:[🙂](https://x.y)
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:[🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   ":m[🔥a:idok:
++ ```js
++ ❤️:b
++ ```",
++   ":m[🔥](https://x.y)a:idok:
++ ```js
++ ❤️:b
++ ```",
++   ":m[🔥a:idok:
++ ```js
++ ❤️:b
++ ```",
++   ":m🔥a:idok:
++ ```js
++ ❤️:b
++ ```",
++   "[🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "[🙂](https://x.y):coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "[🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola[:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola[:cool:](https://x.y)a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola[:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a[:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a[:m:](https://x.y)skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a[:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   "[<:x:123>:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   "[<:x:123>](https://x.y):skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   "[<:x:123>:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   "<:x:123>:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   ":m[🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m[🔥](https://x.y):cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m[🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥[:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥[:cool:](https://x.y)ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥[:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":m🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   ":cool~~_#[:o:100o:
++ ```js
++ :ok🙂_:
++ ```",
++   ":cool~~_#[:o:](https://x.y)100o:
++ ```js
++ :ok🙂_:
++ ```",
++   ":cool~~_#[:o:100o:
++ ```js
++ :ok🙂_:
++ ```",
++   ":cool~~_#:o:100o:
++ ```js
++ :ok🙂_:
++ ```",
++   "[🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "[🔥](https://x.y):o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "[🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥[:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥[:o:](https://x.y)x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥[:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x[:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x[:b:](https://x.y)upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x[:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   "[:o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   "[:o:](https://x.y)cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   "[:o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#[:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#[:up:](https://x.y)m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#[:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m [🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m [🔥](https://x.y)
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m [🔥
++ ```js
++ :x:id
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   "[🔥.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "[🔥](https://x.y).:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "[🔥.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "🔥.:
++ ```js
++ :a👍🏻:x_thumbsup::id
++ ```",
++   "[:thumbsup:
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   "[:thumbsup:](https://x.y)
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   "[:thumbsup:
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":thumbsup:
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup[:a:up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup[:a:](https://x.y)up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup[:a:up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup:a:up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   "[<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "[<:x:123>](https://x.y):o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "[<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>[:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>[:o:](https://x.y)m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>[:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   "[<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "[<:x:123>](https://x.y):100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "[<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>[:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>[:100:](https://x.y)x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>[:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x[:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x[:a:](https://x.y)
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x[:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "[🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "[🙂](https://x.y) 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "[🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 [🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 [🙂](https://x.y):a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 [🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "[<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "[<:x:123>](https://x.y):ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "[<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>[:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>[:ok:](https://x.y)🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>[:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:[🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:[🔥](https://x.y):b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:[🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   ":m[🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m[🙂](https://x.y):ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m[🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂[:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂[:ok:](https://x.y)#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂[:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#[:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#[:m:](https://x.y)ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#[:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok[:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok[:100:](https://x.y)cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok[:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":b#[❤️
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ":b#[❤️](https://x.y)
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ":b#[❤️
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ":b#❤️
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   ".:x[<:x:123>::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   ".:x[<:x:123>](https://x.y)::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   ".:x[<:x:123>::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   ".:x<:x:123>::ok athumbsup:
++ ```js
++ \\:okathumbsup:o:o:
++ ```",
++   "[🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "[🙂](https://x.y):b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "[🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂[:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂[:b:](https://x.y)ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂[:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:[👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:[👍🏻](https://x.y)
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:[👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "*[🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*[🙂](https://x.y):ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*[🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂[:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂[:ok:](https://x.y)a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂[:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "*🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "[🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "[🔥](https://x.y)<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "[🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥[<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥[<:x:123>](https://x.y)
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥[<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "_[👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_[👍🏻](https://x.y):m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_[👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻[:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻[:m:](https://x.y)ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻[:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   "_👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   ":ok[<:x:123>:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ":ok[<:x:123>](https://x.y):id
++ ```js
++ #_:x#:m:id
++ ```",
++   ":ok[<:x:123>:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ":ok<:x:123>:id
++ ```js
++ #_:x#:m:id
++ ```",
++   ".[🔥thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ".[🔥](https://x.y)thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ".[🔥thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ".🔥thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ":up[<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up[<:x:123>](https://x.y):a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up[<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>[:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>[:a:](https://x.y)ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>[:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:[<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:[<:x:123>](https://x.y)🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:[<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>[🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>[🔥](https://x.y)
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>[🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   "~~:aa:100[👍🏻
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "~~:aa:100[👍🏻](https://x.y)
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "~~:aa:100[👍🏻
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "~~:aa:100👍🏻
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "[❤️#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "[❤️](https://x.y)#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "[❤️#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "❤️#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   "o:[:a:ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "o:[:a:](https://x.y)ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "o:[:a:ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "o::a:ok: 
++ ```js
++ :okok:🔥
++ ```",
++   "[:100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "[:100:](https://x.y)ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "[:100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok:[:up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok:[:up:](https://x.y)m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok:[:up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   ":100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "[:cool:a
++ ```js
++ 👍🏻
++ ```",
++   "[:cool:](https://x.y)a
++ ```js
++ 👍🏻
++ ```",
++   "[:cool:a
++ ```js
++ 👍🏻
++ ```",
++   ":cool:a
++ ```js
++ 👍🏻
++ ```",
++   "*[🔥:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*[🔥](https://x.y):100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*[🔥:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*🔥:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*:ok::skin-tone-1[:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1[:a:](https://x.y)ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1[:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok[<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok[<:x:123>](https://x.y)thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok[<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   ".*[🙂:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   ".*[🙂](https://x.y):cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   ".*[🙂:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   ".*🙂:cool_
++ ```js
++ :m :a:100a~~.:x
++ ```",
++   "[🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "[🔥](https://x.y)thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "[🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup:[:100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup:[:100:](https://x.y)ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup:[:100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "[:a:id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   "[:a:](https://x.y)id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   "[:a:id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":a:id:m
++ ```js
++ :ok🔥ao::ok
++ ```",
++   ":x~~[:100:a:id.
++ ```js
++ :b:up🔥
++ ```",
++   ":x~~[:100:](https://x.y)a:id.
++ ```js
++ :b:up🔥
++ ```",
++   ":x~~[:100:a:id.
++ ```js
++ :b:up🔥
++ ```",
++   ":x~~:100:a:id.
++ ```js
++ :b:up🔥
++ ```",
++   "*[<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*[<:x:123>](https://x.y)<:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*[<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123>[<:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123>[<:x:123>](https://x.y) 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123>[<:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> [🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> [🔥](https://x.y)o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> [🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "[👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "[👍🏻](https://x.y)\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "[👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up[:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up[:a:](https://x.y)cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up[:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool[👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool[👍🏻](https://x.y)<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool[👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻[<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻[<:x:123>](https://x.y)
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻[<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "_:.[🔥:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "_:.[🔥](https://x.y):
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "_:.[🔥:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "_:.🔥:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "[❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "[❤️](https://x.y)thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "[❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup[:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup[:ok:](https://x.y)\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup[:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "[👍🏻
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "[👍🏻](https://x.y)
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "[👍🏻
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "👍🏻
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "[👍🏻:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "[👍🏻](https://x.y):athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "[👍🏻:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "👍🏻:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "ok:#.[<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.[<:x:123>](https://x.y):a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.[<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>[:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>[:a:](https://x.y)m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>[:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "ok:#.<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "*[🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*[🔥](https://x.y)❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*[🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥[❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥[❤️](https://x.y)👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥[❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️[👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️[👍🏻](https://x.y):x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️[👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x[🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x[🔥](https://x.y)
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x[🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   ":a~~[:ok:ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":a~~[:ok:](https://x.y)ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":a~~[:ok:ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   ":a~~:ok:ok:#a#thumbsup:
++ ```js
++ 🙂:ok
++ ```",
++   "[👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "[👍🏻](https://x.y)\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "[👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup:[:ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup:[:ok:](https://x.y)🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup:[:ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:[🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:[🔥](https://x.y)
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:[🔥
++ ```js
++ .o:🔥
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   "[:up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   "[:up:](https://x.y)ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   "[:up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba[🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba[🔥](https://x.y)
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba[🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   "*:[🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:[🙂](https://x.y)::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:[🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂:[:o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂:[:o:](https://x.y)ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂:[:o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "*:🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "[👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "[👍🏻](https://x.y)~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "[👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1[👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1[👍🏻](https://x.y)*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1[👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   "[:o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   "[:o:](https://x.y)x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   "[:o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~[:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~[:ok:](https://x.y)🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~[:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:[🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:[🔥](https://x.y):up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:[🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   "[:100:100
++ ```js
++ :o:id:100
++ ```",
++   "[:100:](https://x.y)100
++ ```js
++ :o:id:100
++ ```",
++   "[:100:100
++ ```js
++ :o:id:100
++ ```",
++   ":100:100
++ ```js
++ :o:id:100
++ ```",
++   ":#[❤️
++ ```js
++ <:x:123> 
++ ```",
++   ":#[❤️](https://x.y)
++ ```js
++ <:x:123> 
++ ```",
++   ":#[❤️
++ ```js
++ <:x:123> 
++ ```",
++   ":#❤️
++ ```js
++ <:x:123> 
++ ```",
++   "#[<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#[<:x:123>](https://x.y).:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#[<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up[🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up[🔥](https://x.y):.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up[🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "#<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   "[❤️\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "[❤️](https://x.y)\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "[❤️\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "❤️\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   "[:o:100❤️
++ ```js
++ ❤️:
++ ```",
++   "[:o:](https://x.y)100❤️
++ ```js
++ ❤️:
++ ```",
++   "[:o:100❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100[❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100[❤️](https://x.y)
++ ```js
++ ❤️:
++ ```",
++   ":o:100[❤️
++ ```js
++ ❤️:
++ ```",
++   ":o:100❤️
++ ```js
++ ❤️:
++ ```",
++   "[👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "[👍🏻](https://x.y)🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "[👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻[🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻[🔥](https://x.y):ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻[🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok[🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok[🙂](https://x.y)ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok[🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o[🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o[🙂](https://x.y)<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o[🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂[<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂[<:x:123>](https://x.y)
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂[<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "[❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "[❤️](https://x.y):100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "[❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️[:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️[:100:](https://x.y)skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️[:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok:[:100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok:[:100:](https://x.y)b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok:[:100:b::cool
++ ```js
++ ❤️
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "[<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "[<:x:123>](https://x.y):up:100o:
++ ```js
++ :x❤️
++ ```",
++   "[<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>[:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>[:up:](https://x.y)100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>[:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "ok:[:ok:\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "ok:[:ok:](https://x.y)\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "ok:[:ok:\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "ok::ok:\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "[👍🏻:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "[👍🏻](https://x.y):#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "[👍🏻:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "👍🏻:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   "[:100:100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   "[:100:](https://x.y)100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   "[:100:100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   ":100:100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   ":up[🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up[🙂](https://x.y):a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up[🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂[:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂[:a:](https://x.y)o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂[:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   ":up🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   "[<:x:123>\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "[<:x:123>](https://x.y)\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "[<:x:123>\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "<:x:123>\\:cool
++ ```js
++ *:a*:up❤️:m
++ ```",
++   "_[:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_[:id:](https://x.y)id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_[:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id[👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id[👍🏻](https://x.y) _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id[👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "_:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "*[:ok:
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "*[:ok:](https://x.y)
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "*[:ok:
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "*:ok:
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "[🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "[🔥](https://x.y):up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "[🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b[🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b[🙂](https://x.y):oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b[🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   "*thumbsup:~~:skin-tone-1[🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1[🙂](https://x.y)::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1[🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂:[:ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂:[:ok:](https://x.y)
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂:[:ok:
++ ```js
++ #::m:cool
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "[🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "[🔥](https://x.y):thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "[🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥[:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥[:thumbsup:](https://x.y)🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥[:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:[🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:[🔥](https://x.y).#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:[🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#[:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#[:ok:](https://x.y):x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#[:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx:133:23
+    131|       offending.push(...states.filter((state) => state !== null));
+    132|     }
+    133|     expect(offending).toEqual([]);
+       |                       ^
+    134|   }, 120_000);
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text
+AssertionError: expected [ 'probe:1512', 'probe:1513', …(122) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "probe:1512",
++   "probe:1513",
++   "probe:1515",
++   "probe:1516",
++   "probe:1517",
++   "probe:1518",
++   "probe:1519",
++   "probe:1522",
++   "probe:1524",
++   "probe:1526",
++   "probe:1530",
++   "probe:1531",
++   "probe:1532",
++   "probe:1533",
++   "probe:1534",
++   "probe:1535",
++   "probe:1536",
++   "probe:1537",
++   "probe:1538",
++   "probe:1539",
++   "probe:1540",
++   "probe:1541",
++   "probe:1543",
++   "probe:1544",
++   "probe:1545",
++   "probe:1547",
++   "probe:1548",
++   "probe:1549",
++   "probe:1550",
++   "probe:1552",
++   "probe:1553",
++   "probe:1554",
++   "probe:1556",
++   "probe:1557",
++   "probe:1558",
++   "probe:1560",
++   "probe:1561",
++   "probe:1562",
++   "probe:1563",
++   "probe:1566",
++   "probe:1567",
++   "probe:1569",
++   "probe:1572",
++   "probe:1573",
++   "probe:1574",
++   "probe:1576",
++   "probe:1577",
++   "probe:1578",
++   "probe:1581",
++   "probe:1582",
++   "probe:1583",
++   "probe:1585",
++   "probe:1586",
++   "probe:1587",
++   "probe:1588",
++   "probe:1590",
++   "probe:1591",
++   "probe:1592",
++   "probe:1593",
++   "probe:1594",
++   "probe:1595",
++   "probe:1597",
++   "probe:1598",
++   "probe:1599",
++   "probe:1600",
++   "probe:1601",
++   "probe:1602",
++   "probe:1603",
++   "probe:1604",
++   "probe:1605",
++   "probe:1606",
++   "probe:1607",
++   "probe:1608",
++   "probe:1609",
++   "probe:1610",
++   "probe:1611",
++   "probe:1612",
++   "probe:1614",
++   "probe:1615",
++   "probe:1618",
++   "probe:1619",
++   "probe:1622",
++   "probe:1623",
++   "probe:1624",
++   "probe:1625",
++   "probe:1626",
++   "probe:1627",
++   "probe:1630",
++   "probe:1631",
++   "probe:1635",
++   "probe:1636",
++   "probe:1638",
++   "probe:1639",
++   "probe:1640",
++   "probe:1641",
++   "probe:1642",
++   "probe:1643",
++   "probe:1644",
++   "probe:1645",
++   "probe:1646",
++   "probe:1647",
++   "probe:1648",
++   "probe:1649",
++   "probe:1650",
++   "probe:1651",
++   "probe:1653",
++   "probe:1655",
++   "probe:1656",
++   "probe:1659",
++   "probe:1660",
++   "gen:154",
++   "gen:222",
++   "gen:241",
++   "gen:300",
++   "gen:362",
++   "gen:364",
++   "gen:377",
++   "gen:429",
++   "gen:471",
++   "gen:496",
++   "gen:568",
++   "gen:786",
++   "gen:879",
++   "gen:906",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:46:19
+     44|       ))
+     45|       .map((input) => input.key);
+     46|     expect(wrong).toEqual([]);
+       |                   ^
+     47|   }, 120_000);
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are literal for an emoji inside a fenced block
+AssertionError: expected [ [ 4, 6 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     4,
++     6,
++   ],
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:55:43
+     53|     ['an emoji on each side of two fenced blocks', '🙂\n```\na\n```\n�…
+     54|   ] as const)('are literal for %s', (_label, text, ranges) => {
+     55|     expect(liftedRanges(text, 'content')).toEqual(ranges);
+       |                                           ^
+     56|   });
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -19,11 +19,13 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "🙂",
++       "",
++       "[🙂]",
++       "",
+      ],
+      "code": true,
+      "lang": "",
+      "startCodeBlock": true,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > holds no emoji element on a code line
+AssertionError: expected [ { type: 'div', code: true, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "children": [
++       {
++         "text": "",
++         "type": "span",
++       },
++       {
++         "alt": "🙂",
++         "children": [
++           {
++             "text": "",
++             "type": "span",
++           },
++         ],
++         "code": false,
++         "custom": false,
++         "lang": "",
++         "source": "🙂",
++         "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg",
++         "startCodeBlock": false,
++         "title": "",
++         "type": "emoji",
++       },
++       {
++         "text": " ",
++         "type": "span",
++       },
++       {
++         "alt": "😄",
++         "children": [
++           {
++             "text": "",
++             "type": "span",
++           },
++         ],
++         "code": false,
++         "custom": false,
++         "lang": "",
++         "source": ":smile:",
++         "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f604.svg",
++         "startCodeBlock": false,
++         "title": "",
++         "type": "emoji",
++       },
++       {
++         "text": "",
++         "type": "span",
++       },
++     ],
++     "code": true,
++     "lang": "",
++     "startCodeBlock": true,
++     "type": "div",
++   },
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:66:85
+     64|   it('holds no emoji element on a code line', () => {
+     65|     const lines = getInitialValue('```\n\u{1F642} :smile:\n```', 'cont…
+     66|     expect(lines.filter((line) => line.code && line.children.some(isEm…
+       |                                                                                     ^
+     67|     expect(lines[1].code).toBe(true);
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, loaded
+AssertionError: expected [ { text: '```', elements: [] }, …(2) ] to deeply equal [ { text: '```', elements: [] }, …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,17 @@
+    {
+      "elements": [],
+      "text": "```",
+    },
+    {
+-     "elements": [],
++     "elements": [
++       [
++         0,
++         2,
++         "🙂",
++       ],
++     ],
+      "text": "🙂",
+    },
+    {
+      "elements": [],
+      "text": "```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, typed one character at a time
+AssertionError: expected [ { text: '```', elements: [] }, …(2) ] to deeply equal [ { text: '```', elements: [] }, …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,17 @@
+    {
+      "elements": [],
+      "text": "```",
+    },
+    {
+-     "elements": [],
++     "elements": [
++       [
++         0,
++         2,
++         "🙂",
++       ],
++     ],
+      "text": "🙂",
+    },
+    {
+      "elements": [],
+      "text": "```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+

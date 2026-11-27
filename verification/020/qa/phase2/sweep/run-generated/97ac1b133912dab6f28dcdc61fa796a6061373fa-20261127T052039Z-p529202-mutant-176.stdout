@@ -1,0 +1,43 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-176
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 2 failed) 7018ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 26ms
+     × hands the message each text of the corpus typed on content 3903ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 23 failed) 131ms
+     × at the end of a quote line saves what the table says 21ms
+     × in the middle of a quote line saves what the table says 3ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 2ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+     × at the end of a quote line saves what the table says 2ms
+     × in the middle of a quote line saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 1ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 3ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 2ms
+     × leaves an empty line when the carried marker is removed with Backspace 4ms
+     × is set on the line Enter makes from a quote line 1ms
+     × on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket 1ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 1 failed) 422ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 26ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 21ms
+     × still keep a fence and a quote line, which take no engine input 11ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 2 failed) 95ms
+     × after Enter at the end of a quote line 7ms
+     × after Shift+Enter at the end of a quote line 3ms
+
+ Test Files  5 failed | 15 passed (20)
+      Tests  29 failed | 1863 passed (1892)
+   Start at  07:43:52
+   Duration  32.27s (transform 1.01s, setup 75ms, import 5.57s, tests 48.02s, environment 6.54s)
+

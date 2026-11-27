@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-12
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 6 failed) 135ms
+     × unquotes the line and deletes the range 7ms
+     × on a quote line does what the table says 3ms
+     × on the opening line of a multi-line quote does what the table says 1ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 4ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 3ms
+     × leaves an empty line when the carried marker is removed with Backspace 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 101ms
+     × after unmaking a quote with Backspace at the start of its text 8ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 7 failed) 25336ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 5613ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 4169ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4236ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 4322ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 7ms
+     × Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it 15ms
+
+ Test Files  3 failed (3)
+      Tests  14 failed | 108 passed (122)
+   Start at  05:26:26
+   Duration  27.39s (transform 621ms, setup 49ms, import 1.57s, tests 25.57s, environment 1.30s)
+

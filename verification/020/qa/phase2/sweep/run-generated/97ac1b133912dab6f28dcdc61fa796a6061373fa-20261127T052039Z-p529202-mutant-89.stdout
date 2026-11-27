@@ -1,0 +1,15 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-89
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 5 failed) 81ms
+     × puts a caret on the element at the same place in the text 9ms
+     × puts a caret right after the element at the same place in the text 2ms
+     × puts a caret after the element and a typed backtick at the same place in the text 2ms
+     × puts a caret on a second element at the same place in the text 3ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 2ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  5 failed | 1887 passed (1892)
+   Start at  06:10:46
+   Duration  35.38s (transform 1.10s, setup 114ms, import 5.91s, tests 53.07s, environment 6.87s)
+

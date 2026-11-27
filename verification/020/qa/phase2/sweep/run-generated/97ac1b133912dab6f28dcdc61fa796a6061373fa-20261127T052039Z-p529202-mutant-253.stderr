@@ -1,0 +1,85 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete leaves one empty plain line, and the next character is plain
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ stripCreated src/components/SlateEditor/utils/withPasses.ts:303:25
+    301|   for (let index = first; index < first + count; index += 1) {
+    302|     const line = lineAt(editor, index);
+    303|     const marked = line.type === 'blockQuote' || line.carried;
+       |                         ^
+    304|     if (marked) Transforms.setNodes(editor, PLAIN, { at: [index] });
+    305|   }
+ ❯ Object.editor.deleteFragment src/components/SlateEditor/utils/withPasses.ts:383:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:271:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Select-all over a quote line > then Delete, then a paste of a quote line, saves the pasted line once
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ stripCreated src/components/SlateEditor/utils/withPasses.ts:303:25
+    301|   for (let index = first; index < first + count; index += 1) {
+    302|     const line = lineAt(editor, index);
+    303|     const marked = line.type === 'blockQuote' || line.carried;
+       |                         ^
+    304|     if (marked) Transforms.setNodes(editor, PLAIN, { at: [index] });
+    305|   }
+ ❯ Object.editor.deleteFragment src/components/SlateEditor/utils/withPasses.ts:383:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:281:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after select-all then Delete
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ stripCreated src/components/SlateEditor/utils/withPasses.ts:303:25
+    301|   for (let index = first; index < first + count; index += 1) {
+    302|     const line = lineAt(editor, index);
+    303|     const marked = line.type === 'blockQuote' || line.carried;
+       |                         ^
+    304|     if (marked) Transforms.setNodes(editor, PLAIN, { at: [index] });
+    305|   }
+ ❯ Object.editor.deleteFragment src/components/SlateEditor/utils/withPasses.ts:383:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:78:76
+ ❯ run src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:45:5
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:82:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 5 lines of "a"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 5 lines of "a🙂"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 200 lines of "a"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 200 lines of "a🙂"
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ stripCreated src/components/SlateEditor/utils/withPasses.ts:303:25
+    301|   for (let index = first; index < first + count; index += 1) {
+    302|     const line = lineAt(editor, index);
+    303|     const marked = line.type === 'blockQuote' || line.carried;
+       |                         ^
+    304|     if (marked) Transforms.setNodes(editor, PLAIN, { at: [index] });
+    305|   }
+ ❯ Object.editor.deleteFragment src/components/SlateEditor/utils/withPasses.ts:383:48
+ ❯ Object.edit src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:60:14
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:77:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+TypeError: Cannot read properties of undefined (reading 'type')
+ ❯ stripCreated src/components/SlateEditor/utils/withPasses.ts:303:25
+    301|   for (let index = first; index < first + count; index += 1) {
+    302|     const line = lineAt(editor, index);
+    303|     const marked = line.type === 'blockQuote' || line.carried;
+       |                         ^
+    304|     if (marked) Transforms.setNodes(editor, PLAIN, { at: [index] });
+    305|   }
+ ❯ Object.editor.deleteFragment src/components/SlateEditor/utils/withPasses.ts:383:48
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:276:150
+ ❯ windowOf src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:43:3
+ ❯ historyOf src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:284:22
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:337:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+

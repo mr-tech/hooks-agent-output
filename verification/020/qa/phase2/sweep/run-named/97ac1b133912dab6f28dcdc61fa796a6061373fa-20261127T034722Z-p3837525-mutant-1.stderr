@@ -1,0 +1,6162 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > loaded alone writes only the stored text
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 53 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > loaded is kept when another character of its line is typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > loaded is kept when another character of its line is typed
+AssertionError: expected 'it\'sx' to be 'it‘sx' // Object.is equality
+
+Expected: "it‘sx"
+Received: "it'sx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:50:37
+     48|       const mounted = mountEditor(`it${quote}s`, partial, surface);
+     49|       await typeAtEndOf(mounted, 0, 'x');
+     50|       expect(mounted.writes.at(-1)).toBe(`it${quote}sx`);
+       |                                     ^
+     51|     });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a full-markdown editor > loaded alone writes only the stored text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > in a single-line editor > loaded alone writes only the stored text
+AssertionError: expected Set{ 'a\'b' } to deeply equal Set{ 'a‘b' }
+
+- Expected
++ Received
+
+  Set {
+-   "a‘b",
++   "a'b",
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:55:39
+     53|     it('loaded alone writes only the stored text', () => {
+     54|       const mounted = mountEditor(`a${quote}b`, partial, surface);
+     55|       expect(new Set(mounted.writes)).toEqual(new Set([`a${quote}b`]));
+       |                                       ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a character is typed on another line
+AssertionError: expected 'it\'s\nbx' to be 'it‘s\nbx' // Object.is equality
+
+- Expected
++ Received
+
+- it‘s
++ it's
+  bx
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:62:35
+     60|     const mounted = mountEditor(`it${quote}s\nb`, false, 'content');
+     61|     await typeAtEndOf(mounted, 1, 'x');
+     62|     expect(mounted.writes.at(-1)).toBe(`it${quote}s\nbx`);
+       |                                   ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n\'' to be '```\n‘' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- ‘
++ '
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:68:35
+     66|     const mounted = mountEditor(`\n${quote}`, false, 'content');
+     67|     await typeAtEndOf(mounted, 0, '```');
+     68|     expect(mounted.writes.at(-1)).toBe(`\`\`\`\n${quote}`);
+       |                                   ^
+     69|     await pressKey(mounted, 'Backspace');
+     70|     await act(async () => { await Promise.resolve(); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > loaded is kept when another character of its line is typed
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > loaded is kept when another character of its line is typed
+AssertionError: expected 'it\'sx' to be 'it’sx' // Object.is equality
+
+Expected: "it’sx"
+Received: "it'sx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:50:37
+     48|       const mounted = mountEditor(`it${quote}s`, partial, surface);
+     49|       await typeAtEndOf(mounted, 0, 'x');
+     50|       expect(mounted.writes.at(-1)).toBe(`it${quote}sx`);
+       |                                     ^
+     51|     });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a full-markdown editor > loaded alone writes only the stored text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > in a single-line editor > loaded alone writes only the stored text
+AssertionError: expected Set{ 'a\'b' } to deeply equal Set{ 'a’b' }
+
+- Expected
++ Received
+
+  Set {
+-   "a’b",
++   "a'b",
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:55:39
+     53|     it('loaded alone writes only the stored text', () => {
+     54|       const mounted = mountEditor(`a${quote}b`, partial, surface);
+     55|       expect(new Set(mounted.writes)).toEqual(new Set([`a${quote}b`]));
+       |                                       ^
+     56|     });
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a character is typed on another line
+AssertionError: expected 'it\'s\nbx' to be 'it’s\nbx' // Object.is equality
+
+- Expected
++ Received
+
+- it’s
++ it's
+  bx
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:62:35
+     60|     const mounted = mountEditor(`it${quote}s\nb`, false, 'content');
+     61|     await typeAtEndOf(mounted, 1, 'x');
+     62|     expect(mounted.writes.at(-1)).toBe(`it${quote}s\nbx`);
+       |                                   ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n\'' to be '```\n’' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+- ’
++ '
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:68:35
+     66|     const mounted = mountEditor(`\n${quote}`, false, 'content');
+     67|     await typeAtEndOf(mounted, 0, '```');
+     68|     expect(mounted.writes.at(-1)).toBe(`\`\`\`\n${quote}`);
+       |                                   ^
+     69|     await pressKey(mounted, 'Backspace');
+     70|     await act(async () => { await Promise.resolve(); });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\n```\na\'🙂\na\'🙂\na\'…' to be 'a’🙂\na’🙂\n```\na’🙂\na’🙂\na’🙂\na’…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+  ```
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the ``` on li…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\n``\na\'🙂\na\'🙂\na\'🙂…' to be 'a’🙂\na’🙂\n``\na’🙂\na’🙂\na’🙂\na’…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+  ``
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\n```\na\'🙂\na\'🙂\na\'…' to be 'a’🙂\na’🙂\n```\na’🙂\na’🙂\na’🙂\na’…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+  ```
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+  ```
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\n```\na\'🙂\na\'🙂\na\'…' to be 'a’🙂\na’🙂\n```\na’🙂\na’🙂\na’🙂\na’…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+  ```
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+  ``
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the end of line 0', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂`\na\'🙂\na\'🙂\na\'🙂\na\'🙂`' to be 'a’🙂`\na’🙂\na’🙂\na’🙂\na’🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂`
++ a'🙂`
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the end of line 0', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂`\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na…' to be 'a’🙂`\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\n…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂`
++ a'🙂`
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the end of line 0', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂`\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na…' to be 'a’🙂`\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\n…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂`
++ a'🙂`
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing the backtick at th…', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backtick at the …', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂`' to be 'a’🙂\na’🙂\na’🙂\na’🙂\na’🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing the backtick at th…', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backtick at the …', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na\…' to be 'a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing the backtick at th…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backtick at the …', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected 'a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na\…' to be 'a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na…' // Object.is equality
+
+- Expected
++ Received
+
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the start of line…', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backslash before…', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '`a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂`' to be '`a’🙂\na’🙂\na’🙂\na’🙂\na’🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- `a’🙂
++ `a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the start of line…', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backslash before…', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '`a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na…' to be '`a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\n…' // Object.is equality
+
+- Expected
++ Received
+
+- `a’🙂
++ `a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the start of line…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backslash before…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '`a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na…' to be '`a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\n…' // Object.is equality
+
+- Expected
++ Received
+
+- `a’🙂
++ `a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the start of line…', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '` a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂`' to be '` a’🙂\na’🙂\na’🙂\na’🙂\na’🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- ` a’🙂
++ ` a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the start of line…', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '` a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\n…' to be '` a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\…' // Object.is equality
+
+- Expected
++ Received
+
+- ` a’🙂
++ ` a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backtick typed at the start of line…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '` a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\n…' to be '` a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\…' // Object.is equality
+
+- Expected
++ Received
+
+- ` a’🙂
++ ` a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backtick at the …', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected ' a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂`' to be ' a’🙂\na’🙂\na’🙂\na’🙂\na’🙂`' // Object.is equality
+
+- Expected
++ Received
+
+-  a’🙂
++  a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backtick at the …', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected ' a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na…' to be ' a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\n…' // Object.is equality
+
+- Expected
++ Received
+
+-  a’🙂
++  a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace removing a backtick at the …', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected ' a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\na…' to be ' a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\n…' // Object.is equality
+
+- Expected
++ Received
+
+-  a’🙂
++  a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backslash typed before a leading ba…', over 5 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '\`a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂`' to be '\`a’🙂\na’🙂\na’🙂\na’🙂\na’🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- \`a’🙂
++ \`a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backslash typed before a leading ba…', over 100 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '\`a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\n…' to be '\`a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\…' // Object.is equality
+
+- Expected
++ Received
+
+- \`a’🙂
++ \`a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/53]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'a backslash typed before a leading ba…', over 200 lines holding a typographic quote > keeps every typographic quote, in the lines it changes and in the rest
+AssertionError: expected '\`a\'🙂\na\'🙂\na\'🙂\na\'🙂\na\'🙂\n…' to be '\`a’🙂\na’🙂\na’🙂\na’🙂\na’🙂\na’🙂\…' // Object.is equality
+
+- Expected
++ Received
+
+- \`a’🙂
++ \`a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂
++ a'🙂
+- a’🙂`
++ a'🙂`
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:361:28
+    359|     keystroke.press(editor, lines);
+    360|     await settle();
+    361|     expect(textOf(editor)).toBe(keystroke.changed(lines, TYPOGRAPHIC_Q…
+       |                            ^
+    362|   });
+    363| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps every curly quote as stored
+AssertionError: expected [ { type: 'div', code: false, …(3) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    {
+      "children": [
+-       "it’s “quoted” ‘x’",
++       "it's “quoted” 'x'",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:113:41
+    111|
+    112|   it('keeps every curly quote as stored', () => {
+    113|     expect(loaded('it’s “quoted” ‘x’')).toEqual([plain('it’s “quoted” …
+       |                                         ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘" is kept when its line and another line are edited
+AssertionError: expected [ '\'y\nbx', [] ] to deeply equal [ '‘y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "‘y
++   "'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "it‘s" is kept when its line and another line are edited
+AssertionError: expected [ 'it\'sy\nbx', [] ] to deeply equal [ 'it‘sy\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "it‘sy
++   "it'sy
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "‘a" is kept when its line and another line are edited
+AssertionError: expected [ '\'ay\nbx', [] ] to deeply equal [ '‘ay\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "‘ay
++   "'ay
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "a‘" is kept when its line and another line are edited
+AssertionError: expected [ 'a\'y\nbx', [] ] to deeply equal [ 'a‘y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a‘y
++   "a'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "`a‘b`" is kept when its line and another line are edited
+AssertionError: expected [ '`a\'b`y\nbx', [] ] to deeply equal [ '`a‘b`y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "`a‘b`y
++   "`a'b`y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na\'b\n```y\nbx', [] ] to deeply equal [ '```\na‘b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a‘b
++ a'b
+  ```y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’" is kept when its line and another line are edited
+AssertionError: expected [ '\'y\nbx', [] ] to deeply equal [ '’y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "’y
++   "'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "it’s" is kept when its line and another line are edited
+AssertionError: expected [ 'it\'sy\nbx', [] ] to deeply equal [ 'it’sy\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "it’sy
++   "it'sy
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "’a" is kept when its line and another line are edited
+AssertionError: expected [ '\'ay\nbx', [] ] to deeply equal [ '’ay\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "’ay
++   "'ay
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "a’" is kept when its line and another line are edited
+AssertionError: expected [ 'a\'y\nbx', [] ] to deeply equal [ 'a’y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a’y
++   "a'y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "`a’b`" is kept when its line and another line are edited
+AssertionError: expected [ '`a\'b`y\nbx', [] ] to deeply equal [ '`a’b`y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+-   "`a’b`y
++   "`a'b`y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/53]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na\'b\n```y\nbx', [] ] to deeply equal [ '```\na’b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+- a’b
++ a'b
+  ```y
+  bx",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/53]⎯
+

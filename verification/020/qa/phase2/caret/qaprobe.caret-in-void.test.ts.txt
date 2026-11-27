@@ -1,0 +1,23 @@
+import { Transforms } from 'slate';
+import { beforeAll, it, vi } from 'vitest';
+
+import { editorHolding, textOf } from './helpers/keystrokes';
+
+const settle = async () => { for (let i = 0; i < 4; i += 1) await Promise.resolve(); };
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+beforeAll(async () => { await startEngine(); });
+
+it('probe', async () => {
+  for (const surface of ['embedDescription', 'content'] as const) {
+    const editor = editorHolding('a\u{1F642}b', surface);
+    const kinds = (editor.children[0] as any).children.map((c: any) => c.type ?? 'text');
+    Transforms.select(editor, { path: [0, 1, 0], offset: 0 });
+    await settle();
+    editor.insertText('z');
+    await settle();
+    process.stdout.write(`PROBE ${surface} ${JSON.stringify({ kinds, text: textOf(editor), selection: editor.selection })}\n`);
+  }
+});

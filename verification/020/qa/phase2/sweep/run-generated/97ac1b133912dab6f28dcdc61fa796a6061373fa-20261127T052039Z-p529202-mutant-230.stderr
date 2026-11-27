@@ -1,0 +1,425 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 36 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:101:75
+     99|     await act(async () => { Transforms.select(mounted.editor, Editor.e…
+    100|     await typeText(mounted, '\n>');
+    101|     expect((mounted.editor.children[1] as { carried?: boolean }).carri…
+       |                                                                           ^
+    102|     const dragged = range([[0, 0], 0], [[1, 0], 1]);
+    103|     const data = await drag(mounted, dragged);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content
+AssertionError: expected [ '> ```\n> x\n> ```', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> ```
++ > x
++ > ```",
++   "> a
++ > b",
++   "> ||sp||
++ > **b**",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:61:87
+     59|
+     60|   it.each([['content', false], ['embedTitle', true]] as const)('hands …
+     61|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     62|   }, 600_000);
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+Error: Cannot find a descendant at path [5] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"x"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[3,0],"offset":1},"focus":{"path":[3,0],"offset":1}}},{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[3,0],"offset":1},"focus":{"path":[3,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line saves what the table says
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"ab"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}}},{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of a quote line saves what the table says
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":"b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}},{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > in the middle of a quote line, in front of text that starts with a quote marker saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > in the middle of a quote line, in front of text that starts with a quote marker saves what the table says
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a  "}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":"> b"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}},{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line followed by a line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line followed by a line saves what the table says
+AssertionError: expected '> a\n> \n> b' to be '> a\n> \nb' // Object.is equality
+
+- Expected
++ Received
+
+  > a
+  > 
+- b
++ > b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:68:62
+     66|     ['at the end of a quoted code line that follows another one in a f…
+     67|   ] as const)('%s saves what the table says', async (_name, text, line…
+     68|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     69|   });
+     70| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a code line inside a fence opened on a quote line saves what the table says
+AssertionError: expected '> ```\n> x\n\n> ```' to be '> ```\n> x\n> \n> ```' // Object.is equality
+
+- Expected
++ Received
+
+  > ```
+  > x
+- > 
++
+  > ```
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:68:62
+     66|     ['at the end of a quoted code line that follows another one in a f…
+     67|   ] as const)('%s saves what the table says', async (_name, text, line…
+     68|     expect(textOf(await enterAt(text, line, offset, split))).toBe(expe…
+       |                                                              ^
+     69|   });
+     70| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertBreak in the editor > at the end of a quote line that opens a fence saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A line split by insertSoftBreak in the editor > at the end of a quote line that opens a fence saves what the table says
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker inside a fence opened on a quote line
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}},{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a plain line types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a quote marker types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two quote markers types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two angle brackets with no space types the line as typed once the carried marker is taken in or removed
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is resolved on the first line of the editor too
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}},{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is set on the line Enter makes from a code line inside a fence opened on a quote line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared when the marker of a carried code line is deleted by hand
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared by Backspace after the carried marker of a code line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes the marker only with the caret right after it, as the first text of a collapsed selection
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes one character, not the marker, with the caret at the end of a second text node of the line
+Error: Cannot find a descendant at path [3] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}],"quotePrefix":"> "},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"> x"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":""}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[1,0],"offset":3},"focus":{"path":[1,0],"offset":3}}},{"type":"split_node","path":[1,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":true,"lang":"","startCodeBlock":true}}],"selection":{"anchor":{"path":[2,0],"offset":0},"focus":{"path":[2,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[1,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":true,"lang":"","startCodeBlock":true}}],"selectionBefore":{"anchor":{"path":[1,0],"offset":3},"focus":{"path":[1,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/36]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line
+AssertionError: expected '> ```a\n> > \n> b' to be '> ```a\n> \nb' // Object.is equality
+
+- Expected
++ Received
+
+  > ```a
+- > 
+- b
++ > > 
++ > b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:174:28
+    172|     Transforms.select(editor, Editor.end(editor, [1]));
+    173|     await typeKeys(editor, '> ');
+    174|     expect(textOf(editor)).toBe('> ```a\n> \nb');
+       |                            ^
+    175|   });
+    176| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/36]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Enter at the end of a quote line
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Shift+Enter at the end of a quote line
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"ab"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[0,0],"position":2,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":2},"focus":{"path":[0,0],"offset":2}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/node.ts:6:20
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:155:27
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:889:18
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/utils/match-path.ts:9:24
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:29:10
+ ❯ fn node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/editor/without-normalizing.ts:10:4
+ ❯ apply node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/create-editor.ts:183:55
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/editor.ts:973:11
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/transforms-node/set-nodes.ts:14:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/36]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 9 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [5] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"x"}]},{"type":"div","code":false,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"```"}]},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[3,0],"offset":1},"focus":{"path":[3,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "still builds code and quote lines, which take no engine input, and carries a quote marker". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"`"},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,0],"offset":2,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [3] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"```"}],"quotePrefix":"> "},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":"> > x"}]},{"type":"div","code":true,"lang":"","startCodeBlock":true,"children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[1,0],"position":5,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":true,"lang":"","startCodeBlock":true}}],"selection":{"anchor":{"path":[2,0],"offset":0},"focus":{"path":[2,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"`"},{"type":"insert_text","path":[0,0],"offset":1,"text":"`"},{"type":"insert_text","path":[0,0],"offset":2,"text":"`"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}},{"type":"set_node","path":[1],"properties":{"code":false,"startCodeBlock":false},"newProperties":{"code":true,"startCodeBlock":true}},{"type":"insert_text","path":[1,0],"offset":0,"text":"> "},{"type":"set_node","path":[1],"properties":{"type":"blockQuote","quotePrefix":"> "},"newProperties":{"type":"div"}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}},{"operations":[{"type":"insert_text","path":[1,0],"offset":2,"text":">"},{"type":"insert_text","path":[1,0],"offset":3,"text":" "},{"type":"insert_text","path":[1,0],"offset":4,"text":"x"}],"selectionBefore":{"anchor":{"path":[1,0],"offset":2},"focus":{"path":[1,0],"offset":2}}},{"operations":[{"type":"split_node","path":[1,0],"position":5,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":true,"lang":"","startCodeBlock":true}}],"selectionBefore":{"anchor":{"path":[1,0],"offset":5},"focus":{"path":[1,0],"offset":5}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"a"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"a"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"a"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"a"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":1},"focus":{"path":[0,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [5] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"# h"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"text"}]},{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"- a"}]},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"q"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[4,0],"offset":0},"focus":{"path":[4,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"#"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"insert_text","path":[0,0],"offset":2,"text":"h"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"div","code":false,"lang":"","startCodeBlock":false}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":3},"focus":{"path":[0,0],"offset":3}}},{"operations":[{"type":"insert_text","path":[1,0],"offset":0,"text":"t"},{"type":"insert_text","path":[1,0],"offset":1,"text":"e"},{"type":"insert_text","path":[1,0],"offset":2,"text":"x"},{"type":"insert_text","path":[1,0],"offset":3,"text":"t"}],"selectionBefore":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}}},{"operations":[{"type":"split_node","path":[1,0],"position":4,"properties":{"type":"span"}},{"type":"split_node","path":[1],"position":1,"properties":{"type":"div","code":false,"lang":"","startCodeBlock":false}}],"selectionBefore":{"anchor":{"path":[1,0],"offset":4},"focus":{"path":[1,0],"offset":4}}},{"operations":[{"type":"insert_text","path":[2,0],"offset":0,"text":"-"},{"type":"insert_text","path":[2,0],"offset":1,"text":" "},{"type":"insert_text","path":[2,0],"offset":2,"text":"a"}],"selectionBefore":{"anchor":{"path":[2,0],"offset":0},"focus":{"path":[2,0],"offset":0}}},{"operations":[{"type":"split_node","path":[2,0],"position":3,"properties":{"type":"span"}},{"type":"split_node","path":[2],"position":1,"properties":{"type":"div","code":false,"lang":"","startCodeBlock":false}}],"selectionBefore":{"anchor":{"path":[2,0],"offset":3},"focus":{"path":[2,0],"offset":3}}},{"operations":[{"type":"insert_text","path":[3,0],"offset":0,"text":">"},{"type":"insert_text","path":[3,0],"offset":1,"text":" "},{"type":"remove_text","path":[3,0],"offset":0,"text":"> "},{"type":"set_node","path":[3],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[3,0],"offset":0},"focus":{"path":[3,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[3,0],"offset":0,"text":"q"}],"selectionBefore":{"anchor":{"path":[3,0],"offset":0},"focus":{"path":[3,0],"offset":0}}},{"operations":[{"type":"split_node","path":[3,0],"position":1,"properties":{"type":"span"}},{"type":"split_node","path":[3],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[3,0],"offset":1},"focus":{"path":[3,0],"offset":1}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"||sp||"}],"quotePrefix":"> "},{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> ","children":[{"type":"span","text":""}]}],"operations":[{"type":"split_node","path":[0,0],"position":6,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selection":{"anchor":{"path":[1,0],"offset":0},"focus":{"path":[1,0],"offset":0}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":">"},{"type":"insert_text","path":[0,0],"offset":1,"text":" "},{"type":"remove_text","path":[0,0],"offset":0,"text":"> "},{"type":"set_node","path":[0],"properties":{"type":"div"},"newProperties":{"type":"blockQuote","quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"insert_text","path":[0,0],"offset":0,"text":"|"},{"type":"insert_text","path":[0,0],"offset":1,"text":"|"},{"type":"insert_text","path":[0,0],"offset":2,"text":"s"},{"type":"insert_text","path":[0,0],"offset":3,"text":"p"},{"type":"insert_text","path":[0,0],"offset":4,"text":"|"},{"type":"insert_text","path":[0,0],"offset":5,"text":"|"}],"selectionBefore":{"anchor":{"path":[0,0],"offset":0},"focus":{"path":[0,0],"offset":0}}},{"operations":[{"type":"split_node","path":[0,0],"position":6,"properties":{"type":"span"}},{"type":"split_node","path":[0],"position":1,"properties":{"type":"blockQuote","code":false,"lang":"","startCodeBlock":false,"quotePrefix":"> "}}],"selectionBefore":{"anchor":{"path":[0,0],"offset":6},"focus":{"path":[0,0],"offset":6}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3571:19
+ ❯ Object.node$1 [as node] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6393:19
+ ❯ Object.node node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1775:19
+ ❯ matchPath node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1366:29
+ ❯ node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5594:37
+ ❯ withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4402:5
+ ❯ Object.withoutNormalizing$1 [as withoutNormalizing] node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6561:33
+ ❯ Object.withoutNormalizing node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1838:12
+ ❯ setNodes node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:5576:10
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message each text of the corpus typed on content". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

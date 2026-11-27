@@ -1,0 +1,15 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-62
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 3 failed) 9041ms
+     × keeps every line after a multi-line quote marker as a quote line 8ms
+     × starts a quoted line with no marker when a line of a multi-line quote is split 3ms
+     × keeps the lines after a code block holding a multi-line quote marker as plain lines 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 56ms
+     × quotes every line after a block quote opening, the opening marker stored on the first 8ms
+
+ Test Files  2 failed | 18 passed (20)
+      Tests  4 failed | 1888 passed (1892)
+   Start at  05:54:04
+   Duration  33.05s (transform 1.11s, setup 74ms, import 5.98s, tests 50.06s, environment 6.81s)
+

@@ -1,0 +1,401 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-25
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 10 failed) 9178ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 93ms
+     × keeps the text of each text of the 106 link inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 23ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 463ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 292ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 114ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 27ms
+     × keeps the text of each text of the 106 link inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 11ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 276ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 212ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 26ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 2 failed) 94ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 19ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 243 failed) 8617ms
+       × leaves each line typed as a fresh load of the changed text builds it 9ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 22ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 38ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 32ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 28ms
+       × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 4ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 6ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 4ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 23ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 19ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 5ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 24ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 19ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 19ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 1ms
+         × leaves each line typed as a fresh load of the changed text builds it 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 19ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 3ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 20ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 2ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+         × leaves each line typed as a fresh load of the changed text builds it 19ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × puts the next typed character where the edit leaves the caret 0ms
+     × raises no error and changes no line but its own, on content 15ms
+     × raises no error and changes no line but its own, on embedDescription 64ms
+     × raises no error and changes no line but its own, on content 13ms
+     × raises no error and changes no line but its own, on embedDescription 63ms
+     × raises no error and changes no line but its own, on content 12ms
+     × raises no error and changes no line but its own, on embedDescription 62ms
+     × raises no error and changes no line but its own, on content 14ms
+     × raises no error and changes no line but its own, on embedDescription 67ms
+     × raises no error and changes no line but its own, on content 12ms
+     × raises no error and changes no line but its own, on embedDescription 63ms
+     × raises no error and changes no line but its own, on content 13ms
+     × raises no error and changes no line but its own, on embedDescription 64ms
+     × raises no error and changes no line but its own, on content 13ms
+     × raises no error and changes no line but its own, on embedDescription 73ms
+     × raises no error and changes no line but its own, on content 16ms
+     × raises no error and changes no line but its own, on embedDescription 67ms
+     × a code fence opened by a backtick inserted at the end of line 2, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 9ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 13ms
+     × a backtick inserted at the end of line 0, pairing with one ending the last emoji line, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 9ms
+     × a backtick inserted at the end of line 0, pairing with one ending the last emoji line, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 12ms
+     × a backtick inserted at the end of line 0, pairing with one ending the last emoji line, with the caret on a line after a code block below the edit: raises nothing, types each line as a fresh load does and keeps the selection 10ms
+     × the backtick ending line 0 deleted, unpairing the one ending the last emoji line, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 13ms
+     × the backtick ending line 0 deleted, unpairing the one ending the last emoji line, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 12ms
+     × the backtick ending line 0 deleted, unpairing the one ending the last emoji line, with the caret on a line after a code block below the edit: raises nothing, types each line as a fresh load does and keeps the selection 10ms
+     × the last line, a lone backtick pairing with the one ending line 0, removed, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 8ms
+     × the last line, a lone backtick pairing with the one ending line 0, merged into a line ending in a backslash, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 13ms
+     × a backtick inserted at the end of the first line of each of two runs of emoji lines a code block apart, in one change, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 25ms
+     × keeps every typographic quote, in the lines it changes and in the rest 18ms
+     × keeps every typographic quote, in the lines it changes and in the rest 26ms
+     × keeps every typographic quote, in the lines it changes and in the rest 12ms
+     × keeps every typographic quote, in the lines it changes and in the rest 8ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 18ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 17ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 5ms
+     × keeps every typographic quote, in the lines it changes and in the rest 14ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 14ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 5ms
+     × keeps every typographic quote, in the lines it changes and in the rest 13ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 5ms
+     × keeps every typographic quote, in the lines it changes and in the rest 17ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 6ms
+     × keeps every typographic quote, in the lines it changes and in the rest 13ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 13ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx (135 tests | 89 failed) 7078ms
+     × equals a ZWJ sequence typed one character at a time 46ms
+     × equals a skin-tone sequence typed one character at a time 35ms
+     × equals a keycap typed one character at a time 54ms
+     × equals a flag typed one character at a time 44ms
+     × equals a tag sequence typed one character at a time 117ms
+     × equals a heart with emoji presentation typed one character at a time 25ms
+     × equals a heart with text presentation typed one character at a time 12ms
+     × equals an emoji newer than the site's table typed one character at a time 24ms
+     × equals an emoji typed as a name typed one character at a time 72ms
+     × equals a skin-toned name typed one character at a time 205ms
+     × equals a colon-wrapped emoji typed one character at a time 33ms
+     × equals a custom emoji typed one character at a time 80ms
+     × equals an animated custom emoji typed one character at a time 158ms
+     × equals an emoji in a link label typed one character at a time 374ms
+     × equals an emoji in a link address typed one character at a time 336ms
+     × equals a name in a link address typed one character at a time 305ms
+     × equals an emoji between words typed one character at a time 90ms
+     × equals two emoji side by side typed one character at a time 40ms
+     × equals an emoji inside bold typed one character at a time 184ms
+     × equals an emoji inside inline code typed one character at a time 103ms
+     × equals an emoji inside a code block typed one character at a time 251ms
+     × equals an emoji after a backslash typed one character at a time 16ms
+     × equals a Unicode emoji pasted whole 18ms
+     × equals a ZWJ sequence pasted whole 15ms
+     × equals a skin-tone sequence pasted whole 18ms
+     × equals a keycap pasted whole 13ms
+     × equals a flag pasted whole 11ms
+     × equals a tag sequence pasted whole 18ms
+     × equals a heart with emoji presentation pasted whole 12ms
+     × equals a heart with text presentation pasted whole 12ms
+     × equals an emoji newer than the site's table pasted whole 14ms
+     × equals an emoji typed as a name pasted whole 14ms
+     × equals a skin-toned name pasted whole 15ms
+     × equals a colon-wrapped emoji pasted whole 14ms
+     × equals a custom emoji pasted whole 16ms
+     × equals an animated custom emoji pasted whole 20ms
+     × equals an emoji in a link label pasted whole 18ms
+     × equals an emoji in a link address pasted whole 16ms
+     × equals a name in a link address pasted whole 16ms
+     × equals an emoji between words pasted whole 17ms
+     × equals two emoji side by side pasted whole 18ms
+     × equals an emoji inside bold pasted whole 26ms
+     × equals an emoji inside inline code pasted whole 17ms
+     × equals an emoji inside a code block pasted whole 19ms
+     × equals an emoji after a backslash pasted whole 17ms
+     × equals a Unicode emoji typed one character at a time 17ms
+     × equals a ZWJ sequence typed one character at a time 44ms
+     × equals a skin-tone sequence typed one character at a time 25ms
+     × equals a keycap typed one character at a time 30ms
+     × equals a flag typed one character at a time 36ms
+     × equals a tag sequence typed one character at a time 93ms
+     × equals a heart with emoji presentation typed one character at a time 27ms
+     × equals a heart with text presentation typed one character at a time 17ms
+     × equals an emoji newer than the site's table typed one character at a time 28ms
+     × equals an emoji typed as a name typed one character at a time 81ms
+     × equals a skin-toned name typed one character at a time 246ms
+     × equals a colon-wrapped emoji typed one character at a time 40ms
+     × equals a custom emoji typed one character at a time 77ms
+     × equals an animated custom emoji typed one character at a time 111ms
+     × equals an emoji in a link label typed one character at a time 250ms
+     × equals an emoji in a link address typed one character at a time 238ms
+     × equals a name in a link address typed one character at a time 292ms
+     × equals an emoji between words typed one character at a time 85ms
+     × equals two emoji side by side typed one character at a time 44ms
+     × equals an emoji inside bold typed one character at a time 166ms
+     × equals an emoji inside inline code typed one character at a time 107ms
+     × equals an emoji after a backslash typed one character at a time 79ms
+     × equals a Unicode emoji pasted whole 36ms
+     × equals a ZWJ sequence pasted whole 67ms
+     × equals a skin-tone sequence pasted whole 37ms
+     × equals a keycap pasted whole 75ms
+     × equals a flag pasted whole 47ms
+     × equals a tag sequence pasted whole 89ms
+     × equals a heart with emoji presentation pasted whole 56ms
+     × equals a heart with text presentation pasted whole 74ms
+     × equals an emoji newer than the site's table pasted whole 47ms
+     × equals an emoji typed as a name pasted whole 81ms
+     × equals a skin-toned name pasted whole 47ms
+     × equals a colon-wrapped emoji pasted whole 62ms
+     × equals a custom emoji pasted whole 51ms
+     × equals an animated custom emoji pasted whole 55ms
+     × equals an emoji in a link label pasted whole 42ms
+     × equals an emoji in a link address pasted whole 57ms
+     × equals a name in a link address pasted whole 49ms
+     × equals an emoji between words pasted whole 58ms
+     × equals two emoji side by side pasted whole 36ms
+     × equals an emoji inside bold pasted whole 49ms
+     × equals an emoji inside inline code pasted whole 39ms
+     × equals an emoji after a backslash pasted whole 48ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 10 failed) 78ms
+     × turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed 8ms
+     × turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it 2ms
+     × keeps an emoji element on the first line when a backtick pairing across the line break is typed on the second, deciding each line on its own text 1ms
+     × keeps an emoji element on the second line when a backtick pairing across the line break is typed on the third, deciding each line on its own text 1ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 4ms
+     × puts an emoji in a link label back to text once "](" is typed after it 1ms
+     × puts an emoji element back to text once a web address is typed in front of it 1ms
+     × puts an emoji element of the second line of a code block back to text 2ms
+     × puts each emoji element of a fenced code line back to text 2ms
+     × puts a caret on a second element at the same place in the text 4ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 8 failed) 811ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 84ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 71ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 71ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 65ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 68ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo 41ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo 51ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 59ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts (29 tests | 2 failed) 1164ms
+     × after a character typed at 5 lines of "a🙂" 13ms
+     × after a character typed at 200 lines of "a🙂" 123ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 5 failed) 122ms
+     × for a character emoji then a name, typed one character at a time 34ms
+     × for a name then a character emoji, typed one character at a time 12ms
+     × for two character emoji side by side, typed one character at a time 3ms
+     × for an emoji in bold, typed one character at a time 4ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 4ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 14 failed) 12796ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 12ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 11ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 9ms
+     × of lines holding an emoji keeps the history: the passes apply nothing after an undo, and redo brings the typed character back 85ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 4ms
+       × for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 208ms
+       × for a character typed at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 103ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 101ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 97ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 97ms
+
+ Test Files  9 failed | 11 passed (20)
+      Tests  383 failed | 1509 passed (1892)
+   Start at  05:30:19
+   Duration  36.84s (transform 1.09s, setup 94ms, import 5.96s, tests 55.79s, environment 6.77s)
+

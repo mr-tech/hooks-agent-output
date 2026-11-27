@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-18
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 4 failed) 480ms
+     × on a plain line writes nothing to the clipboard and leaves the text 14ms
+     × on a quote line writes nothing to the clipboard and leaves the text 8ms
+     × on a plain line writes nothing to the clipboard and leaves the text 7ms
+     × on a quote line writes nothing to the clipboard and leaves the text 8ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  4 failed | 5368 passed (5372)
+   Start at  05:00:57
+   Duration  242.97s (transform 7.98s, setup 633ms, import 111.49s, tests 258.71s, environment 76.28s)
+

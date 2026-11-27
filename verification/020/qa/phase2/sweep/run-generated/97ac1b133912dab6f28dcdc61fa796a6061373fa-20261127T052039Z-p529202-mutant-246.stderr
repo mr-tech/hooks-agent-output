@@ -1,0 +1,44 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A deletion from the start of a one-line message that leaves part of it > keeps the line's stored marker
+AssertionError: expected [ 'b', [ 'div' ] ] to deeply equal [ '> b', [ 'blockQuote' ] ]
+
+- Expected
++ Received
+
+  [
+-   "> b",
++   "b",
+    [
+-     "blockQuote",
++     "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:263:47
+    261|     editor.deleteFragment();
+    262|     await settle();
+    263|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> b', ['blockQ…
+       |                                               ^
+    264|   });
+    265| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+AssertionError: expected 'ad' to be '>>> ad' // Object.is equality
+
+Expected: ">>> ad"
+Received: "ad"
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:317:28
+    315|     editor.deleteFragment();
+    316|     await settle();
+    317|     expect(textOf(editor)).toBe('>>> ad');
+       |                            ^
+    318|     editor.undo();
+    319|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

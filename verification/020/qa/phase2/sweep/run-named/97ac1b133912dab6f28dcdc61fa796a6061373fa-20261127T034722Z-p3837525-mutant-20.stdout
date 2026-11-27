@@ -1,0 +1,13 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-20
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 1 failed) 26785ms
+     × Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 15ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 1 failed) 126ms
+     × on a line inside a multi-line quote does what the table says 7ms
+
+ Test Files  2 failed | 246 passed (248)
+      Tests  2 failed | 5370 passed (5372)
+   Start at  05:08:59
+   Duration  233.78s (transform 6.72s, setup 632ms, import 108.62s, tests 246.43s, environment 74.78s)
+

@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-164
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 85ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 14ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 1891 passed (1892)
+   Start at  07:37:16
+   Duration  46.17s (transform 1.04s, setup 95ms, import 5.61s, tests 76.93s, environment 6.59s)
+

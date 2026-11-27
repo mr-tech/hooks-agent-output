@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 12 failed) 9597ms
+     × on content keeps a typed emoji as text, makes no emoji element, and hands the message the text 105ms
+     × on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text 41ms
+     × on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text 39ms
+     × on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text 32ms
+     × on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text 32ms
+     × on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text 29ms
+     × on content loads a stored emoji as text and makes no element when its line is edited 18ms
+     × on embedDescription loads a stored emoji as text and makes no element when its line is edited 15ms
+     × on fieldValue loads a stored emoji as text and makes no element when its line is edited 15ms
+     × on v2Text loads a stored emoji as text and makes no element when its line is edited 12ms
+     × on embedTitle loads a stored emoji as text and makes no element when its line is edited 13ms
+     × on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited 13ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 27ms
+     × make no emoji element from a typed emoji, keeping its text 14ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts (1 test | 1 failed) 16ms
+     × loads a message with an emoji as one text span and styles nothing 13ms
+
+ Test Files  3 failed | 245 passed (248)
+      Tests  14 failed | 5358 passed (5372)
+   Start at  05:16:36
+   Duration  237.57s (transform 6.66s, setup 623ms, import 109.98s, tests 251.30s, environment 75.51s)
+

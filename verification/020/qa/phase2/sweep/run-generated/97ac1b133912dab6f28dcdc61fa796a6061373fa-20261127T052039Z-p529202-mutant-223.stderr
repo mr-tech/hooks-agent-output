@@ -1,0 +1,31 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A split with no selection > by insertBreak changes no line
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > A split with no selection > by insertSoftBreak changes no line
+AssertionError: expected [ 'a\nb', [ 'div', 'div' ] ] to deeply equal [ '> a\nb', [ 'blockQuote', 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "> a
++   "a
+  b",
+    [
+-     "blockQuote",
++     "div",
+      "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:103:47
+    101|     editor[split]();
+    102|     await settle();
+    103|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> a\nb', ['blo…
+       |                                               ^
+    104|   });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+

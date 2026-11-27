@@ -1,0 +1,19 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-255
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 9 failed) 446ms
+     × writes as plain text the text a copy of the range writes, an emoji element by its source 153ms
+     × of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds 43ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 49ms
+     × on a plain line writes nothing to the clipboard and leaves the text 8ms
+     × on a quote line writes nothing to the clipboard and leaves the text 10ms
+     × on a plain line writes nothing to the clipboard and leaves the text 6ms
+     × on a quote line writes nothing to the clipboard and leaves the text 7ms
+     × writes the emoji's source as plain text 15ms
+     × dropped at the end moves the emoji there, leaving lines a fresh load builds 25ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  9 failed | 1883 passed (1892)
+   Start at  08:30:59
+   Duration  34.23s (transform 1.21s, setup 116ms, import 5.90s, tests 51.14s, environment 6.60s)
+

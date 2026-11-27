@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-235
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 1 failed) 8622ms
+     × leaves the lines of "```js\nx\n```\n> q" with "# h\ntext\n> q\n-# s" pasted as a fresh load builds them 9ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 1891 passed (1892)
+   Start at  08:18:57
+   Duration  34.95s (transform 1.16s, setup 108ms, import 6.14s, tests 51.97s, environment 6.93s)
+

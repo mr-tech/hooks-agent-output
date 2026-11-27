@@ -1,0 +1,24 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-252
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 2 failed) 155ms
+     × then Delete leaves one empty plain line, and the next character is plain 6ms
+     × then Delete, then a paste of a quote line, saves the pasted line once 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts (29 tests | 4 failed) 494ms
+     × after select-all then Delete at 5 lines of "a" 8ms
+     × after select-all then Delete at 5 lines of "a🙂" 3ms
+     × after select-all then Delete at 200 lines of "a" 10ms
+     × after select-all then Delete at 200 lines of "a🙂" 16ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 110ms
+     × after select-all then Delete 6ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 4 failed) 13112ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 7ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for select-all then Delete, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+
+ Test Files  4 failed | 16 passed (20)
+      Tests  11 failed | 1881 passed (1892)
+   Start at  08:29:10
+   Duration  35.89s (transform 1.17s, setup 86ms, import 6.32s, tests 53.13s, environment 7.42s)
+

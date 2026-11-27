@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-145
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 1 failed) 6558ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 21ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 1891 passed (1892)
+   Start at  07:26:34
+   Duration  32.52s (transform 1.02s, setup 88ms, import 5.67s, tests 48.30s, environment 6.65s)
+

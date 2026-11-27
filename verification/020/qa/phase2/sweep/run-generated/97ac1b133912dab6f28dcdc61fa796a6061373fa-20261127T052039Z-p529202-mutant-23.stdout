@@ -1,0 +1,21 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-23
+
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts (2 tests | 1 failed) 152ms
+     × matches the frozen box on every input, an emoji element's source characters left out 121ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts (5 tests | 3 failed) 125ms
+     × parses a unit of three lines once, and a unit after a code block once more 8ms
+     × parses only the edited element's unit on the next pass, with its new text 4ms
+       × keeps the second unit and parses the oldest again, when 513 units have been drawn 29ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx (5 tests | 5 failed) 19642ms
+     × on embedDescription, every content character carries the style set its preview gives it 5122ms
+     × on fieldValue, every content character carries the style set its preview gives it 3878ms
+     × on embedTitle, every content character carries the style set its preview gives it 3294ms
+     × on embedTitleWithUrl, every content character carries the style set its preview gives it 3621ms
+     × on v2Text, every content character carries the style set its preview gives it 3721ms
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  9 failed | 32 passed (41)
+   Start at  05:29:19
+   Duration  21.73s (transform 712ms, setup 41ms, import 2.31s, tests 25.18s, environment 1.33s)
+

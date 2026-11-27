@@ -1,0 +1,1408 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 106 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside a code block typed one character at a time
+AssertionError: expected '```jsx = "🙂"\n\n```' to be '```js\nx = "🙂"\n```' // Object.is equality
+
+- Expected
++ Received
+
+- ```js
+- x = "🙂"
++ ```jsx = "🙂"
++
+  ```
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji after a backslash typed one character at a time
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji after a backslash typed one character at a time
+AssertionError: expected '' to be '\🙂' // Object.is equality
+
+- Expected
++ Received
+
+- \🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a Unicode emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a Unicode emoji pasted whole
+AssertionError: expected '' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a ZWJ sequence pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a ZWJ sequence pasted whole
+AssertionError: expected '' to be '👨\u200d👩\u200d👧' // Object.is equality
+
+- Expected
++ Received
+
+- 👨‍👩‍👧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a skin-tone sequence pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-tone sequence pasted whole
+AssertionError: expected '' to be '👍🏽' // Object.is equality
+
+- Expected
++ Received
+
+- 👍🏽
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a keycap pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a keycap pasted whole
+AssertionError: expected '' to be '1️⃣' // Object.is equality
+
+- Expected
++ Received
+
+- 1️⃣
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a flag pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a flag pasted whole
+AssertionError: expected '' to be '🇬🇧' // Object.is equality
+
+- Expected
++ Received
+
+- 🇬🇧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a tag sequence pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a tag sequence pasted whole
+AssertionError: expected '' to be '🏴󠁧󠁢󠁥󠁮󠁧󠁿' // Object.is equality
+
+- Expected
++ Received
+
+- 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a heart with emoji presentation pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with emoji presentation pasted whole
+AssertionError: expected '' to be '❤️' // Object.is equality
+
+- Expected
++ Received
+
+- ❤️
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a heart with text presentation pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with text presentation pasted whole
+AssertionError: expected '' to be '❤' // Object.is equality
+
+- Expected
++ Received
+
+- ❤
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji newer than the site's table pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji newer than the site's table pasted whole
+AssertionError: expected '' to be '🫩' // Object.is equality
+
+- Expected
++ Received
+
+- 🫩
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji typed as a name pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji typed as a name pasted whole
+AssertionError: expected '' to be ':smile:' // Object.is equality
+
+- Expected
++ Received
+
+- :smile:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a skin-toned name pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-toned name pasted whole
+AssertionError: expected '' to be ':thumbsup::skin-tone-3:' // Object.is equality
+
+- Expected
++ Received
+
+- :thumbsup::skin-tone-3:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a colon-wrapped emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a colon-wrapped emoji pasted whole
+AssertionError: expected '' to be ':🙂:' // Object.is equality
+
+- Expected
++ Received
+
+- :🙂:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a custom emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a custom emoji pasted whole
+AssertionError: expected '' to be '<:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an animated custom emoji pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an animated custom emoji pasted whole
+AssertionError: expected '' to be '<a:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <a:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji in a link label pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link label pasted whole
+AssertionError: expected '' to be '[🙂](https://x.y)' // Object.is equality
+
+- Expected
++ Received
+
+- [🙂](https://x.y)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji in a link address pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link address pasted whole
+AssertionError: expected '' to be '[a](https://x.y/🙂)' // Object.is equality
+
+- Expected
++ Received
+
+- [a](https://x.y/🙂)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals a name in a link address pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a name in a link address pasted whole
+AssertionError: expected '' to be '<https://x.y/:smile:>' // Object.is equality
+
+- Expected
++ Received
+
+- <https://x.y/:smile:>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji between words pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji between words pasted whole
+AssertionError: expected '' to be 'a 🙂 b' // Object.is equality
+
+- Expected
++ Received
+
+- a 🙂 b
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals two emoji side by side pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals two emoji side by side pasted whole
+AssertionError: expected '' to be '🙂🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside bold pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside bold pasted whole
+AssertionError: expected '' to be '**🙂 b**' // Object.is equality
+
+- Expected
++ Received
+
+- **🙂 b**
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside inline code pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside inline code pasted whole
+AssertionError: expected '' to be '`🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- `🙂`
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji inside a code block pasted whole
+AssertionError: expected '' to be '```js\nx = "🙂"\n```' // Object.is equality
+
+- Expected
++ Received
+
+- ```js
+- x = "🙂"
+- ```
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a full-markdown editor > equals an emoji after a backslash pasted whole
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji after a backslash pasted whole
+AssertionError: expected '' to be '\🙂' // Object.is equality
+
+- Expected
++ Received
+
+- \🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:54:35
+     52|     const mounted = mountEditor('', partial);
+     53|     await pasteText(mounted, form);
+     54|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     55|     unmountEditor();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a Unicode emoji typed one character at a time
+AssertionError: expected '' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a ZWJ sequence typed one character at a time
+AssertionError: expected '' to be '👨\u200d👩\u200d👧' // Object.is equality
+
+- Expected
++ Received
+
+- 👨‍👩‍👧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-tone sequence typed one character at a time
+AssertionError: expected '' to be '👍🏽' // Object.is equality
+
+- Expected
++ Received
+
+- 👍🏽
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a keycap typed one character at a time
+AssertionError: expected '' to be '1️⃣' // Object.is equality
+
+- Expected
++ Received
+
+- 1️⃣
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a flag typed one character at a time
+AssertionError: expected '' to be '🇬🇧' // Object.is equality
+
+- Expected
++ Received
+
+- 🇬🇧
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a tag sequence typed one character at a time
+AssertionError: expected '' to be '🏴󠁧󠁢󠁥󠁮󠁧󠁿' // Object.is equality
+
+- Expected
++ Received
+
+- 🏴󠁧󠁢󠁥󠁮󠁧󠁿
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with emoji presentation typed one character at a time
+AssertionError: expected '' to be '❤️' // Object.is equality
+
+- Expected
++ Received
+
+- ❤️
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a heart with text presentation typed one character at a time
+AssertionError: expected '' to be '❤' // Object.is equality
+
+- Expected
++ Received
+
+- ❤
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji newer than the site's table typed one character at a time
+AssertionError: expected '' to be '🫩' // Object.is equality
+
+- Expected
++ Received
+
+- 🫩
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji typed as a name typed one character at a time
+AssertionError: expected '' to be ':smile:' // Object.is equality
+
+- Expected
++ Received
+
+- :smile:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a skin-toned name typed one character at a time
+AssertionError: expected '' to be ':thumbsup::skin-tone-3:' // Object.is equality
+
+- Expected
++ Received
+
+- :thumbsup::skin-tone-3:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a colon-wrapped emoji typed one character at a time
+AssertionError: expected '' to be ':🙂:' // Object.is equality
+
+- Expected
++ Received
+
+- :🙂:
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a custom emoji typed one character at a time
+AssertionError: expected '' to be '<:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an animated custom emoji typed one character at a time
+AssertionError: expected '' to be '<a:n:123>' // Object.is equality
+
+- Expected
++ Received
+
+- <a:n:123>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link label typed one character at a time
+AssertionError: expected '' to be '[🙂](https://x.y)' // Object.is equality
+
+- Expected
++ Received
+
+- [🙂](https://x.y)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji in a link address typed one character at a time
+AssertionError: expected '' to be '[a](https://x.y/🙂)' // Object.is equality
+
+- Expected
++ Received
+
+- [a](https://x.y/🙂)
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals a name in a link address typed one character at a time
+AssertionError: expected '' to be '<https://x.y/:smile:>' // Object.is equality
+
+- Expected
++ Received
+
+- <https://x.y/:smile:>
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji between words typed one character at a time
+AssertionError: expected '' to be 'a 🙂 b' // Object.is equality
+
+- Expected
++ Received
+
+- a 🙂 b
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals two emoji side by side typed one character at a time
+AssertionError: expected '' to be '🙂🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside bold typed one character at a time
+AssertionError: expected '' to be '**🙂 b**' // Object.is equality
+
+- Expected
++ Received
+
+- **🙂 b**
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx > the message saved from a single-line editor > equals an emoji inside inline code typed one character at a time
+AssertionError: expected '' to be '`🙂`' // Object.is equality
+
+- Expected
++ Received
+
+- `🙂`
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx:47:35
+     45|     const mounted = mountEditor('', partial);
+     46|     await typeText(mounted, form);
+     47|     expect(mounted.writes.at(-1)).toBe(form);
+       |                                   ^
+     48|     unmountEditor();
+     49|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content
+AssertionError: expected [ '```\nblock\n```', …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```unclosed
++ x",
++   "```
++ ```",
++   "```js
++ ```",
++   "```a
++ b```c```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:61:87
+     59|
+     60|   it.each([['content', false], ['embedTitle', true]] as const)('hands …
+     61|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     62|   }, 600_000);
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 40 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 40 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 20: ``` but expected ```z",
++   "line 21: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 122 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 123 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 122 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 123 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 61: ``` but expected ```z",
++   "line 62: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 200 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 200 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: ``` but expected ```z",
++   "line 101: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 1000 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 1000 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: ``` but expected ```z",
++   "line 501: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 2048 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1024: ``` but expected ```z",
++   "line 1025: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 40 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 40 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ Array(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 20: `` but expected ``z",
++   "line 21: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 122 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 123 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 122 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 123 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ Array(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 61: `` but expected ``z",
++   "line 62: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 200 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 200 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: `` but expected ``z",
++   "line 101: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 1000 > puts the next typed character where the edit leaves the caret
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 1000 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: `` but expected ``z",
++   "line 501: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 2048 > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1024: `` but expected ``z",
++   "line 1025: za but expected a",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: ``` but expected ```z",
++   "line 101: za🙂 but expected a🙂",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: ``` but expected ```z",
++   "line 501: za🙂 but expected a🙂",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: `` but expected ``z",
++   "line 101: za🙂 but expected a🙂",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > puts the next typed character where the edit leaves the caret
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: `` but expected ``z",
++   "line 501: za🙂 but expected a🙂",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:124:87
+    122|
+    123|   it('puts the next typed character where the edit leaves the caret', …
+    124|     expect(firstDifferences(outcome.afterZ.split('\n'), expected.after…
+       |                                                                                       ^
+    125|   });
+    126| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/106]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit made at a point while the selection is elsewhere > a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+    "anchor": {
+      "offset": 0,
+      "path": [
+-       5,
++       6,
+        0,
+      ],
+    },
+    "classNames": [],
+    "focus": {
+-     "offset": 1,
++     "offset": 0,
+      "path": [
+-       8,
++       9,
+        0,
+      ],
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:344:30
+    342|     expect(error).toBe('');
+    343|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+    344|     expect(editor.selection).toEqual(selection);
+       |                              ^
+    345|   });
+    346| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/106]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, typed one character at a time
+AssertionError: expected [ { text: '```🙂', …(1) }, …(2) ] to deeply equal [ { text: '```', elements: [] }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,13 +1,19 @@
+  [
+    {
+-     "elements": [],
+-     "text": "```",
++     "elements": [
++       [
++         3,
++         5,
++         "🙂",
++       ],
++     ],
++     "text": "```🙂",
+    },
+    {
+      "elements": [],
+-     "text": "🙂",
++     "text": "",
+    },
+    {
+      "elements": [],
+      "text": "```",
+    },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/106]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 5 lines of "a"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 5 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -1,18 +1,18 @@
+  {
+    "redo": {
+      "anchor": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+-         5,
++         6,
+          0,
+        ],
+      },
+      "focus": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+-         5,
++         6,
+          0,
+        ],
+      },
+    },
+    "undo": {
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/106]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 200 lines of "a"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 200 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -1,18 +1,18 @@
+  {
+    "redo": {
+      "anchor": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+-         103,
++         104,
+          0,
+        ],
+      },
+      "focus": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+-         103,
++         104,
+          0,
+        ],
+      },
+    },
+    "undo": {
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/106]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+AssertionError: expected 591 to be less than or equal to 394
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:239:28
+    237|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    238|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+    239|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+       |                            ^
+    240|   }, 120_000);
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/106]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+AssertionError: expected 300 to be less than or equal to 200
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:239:28
+    237|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    238|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+    239|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+       |                            ^
+    240|   }, 120_000);
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/106]⎯
+

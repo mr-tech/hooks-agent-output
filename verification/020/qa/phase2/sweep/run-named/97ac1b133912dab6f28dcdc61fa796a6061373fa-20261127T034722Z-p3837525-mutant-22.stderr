@@ -1,0 +1,2515 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content keeps a typed emoji as text, makes no emoji element, and hands the message the text
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 1.2808719999998175,
+      actualStartTime: 1855.593789,
+      selfBaseDuration: 0.227675999999974,
+      treeBaseDuration: 0.2366389999999683,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 1.0520959999998922,
+    actualStartTime: 1855.822235,
+    selfBaseDuration: 0.008962999999994281,
+    treeBaseDuration: 0.008962999999994281,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 1.2808719999998175,
+      actualStartTime: 1855.593789,
+      selfBaseDuration: 0.227675999999974,
+      treeBaseDuration: 0.2366389999999683,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.6620330000000649,
+      actualStartTime: 1934.129048,
+      selfBaseDuration: 0.05329600000004575,
+      treeBaseDuration: 0.05707699999993565,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.6077769999999418,
+    actualStartTime: 1934.182604,
+    selfBaseDuration: 0.0037809999998899,
+    treeBaseDuration: 0.0037809999998899,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.6620330000000649,
+      actualStartTime: 1934.129048,
+      selfBaseDuration: 0.05329600000004575,
+      treeBaseDuration: 0.05707699999993565,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.723276000000169,
+      actualStartTime: 1977.259325,
+      selfBaseDuration: 0.05315599999994447,
+      treeBaseDuration: 0.056976999999960753,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.6690900000000966,
+    actualStartTime: 1977.312831,
+    selfBaseDuration: 0.0038210000000162836,
+    treeBaseDuration: 0.0038210000000162836,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.723276000000169,
+      actualStartTime: 1977.259325,
+      selfBaseDuration: 0.05315599999994447,
+      treeBaseDuration: 0.056976999999960753,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.6722860000004403,
+      actualStartTime: 2012.162369,
+      selfBaseDuration: 0.03930100000002312,
+      treeBaseDuration: 0.04225200000018958,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.6322840000002543,
+    actualStartTime: 2012.20185,
+    selfBaseDuration: 0.0029510000001664594,
+    treeBaseDuration: 0.0029510000001664594,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.6722860000004403,
+      actualStartTime: 2012.162369,
+      selfBaseDuration: 0.03930100000002312,
+      treeBaseDuration: 0.04225200000018958,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.47626800000011826,
+      actualStartTime: 2044.185441,
+      selfBaseDuration: 0.04149199999983466,
+      treeBaseDuration: 0.04414299999984905,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.43409600000018145,
+    actualStartTime: 2044.227123,
+    selfBaseDuration: 0.002651000000014392,
+    treeBaseDuration: 0.002651000000014392,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.47626800000011826,
+      actualStartTime: 2044.185441,
+      selfBaseDuration: 0.04149199999983466,
+      treeBaseDuration: 0.04414299999984905,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.5684849999993276,
+      actualStartTime: 2076.241214,
+      selfBaseDuration: 0.06340799999998126,
+      treeBaseDuration: 0.06677899999976944,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.5044269999993958,
+    actualStartTime: 2076.304802,
+    selfBaseDuration: 0.0033709999997881823,
+    treeBaseDuration: 0.0033709999997881823,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.5684849999993276,
+      actualStartTime: 2076.241214,
+      selfBaseDuration: 0.06340799999998126,
+      treeBaseDuration: 0.06677899999976944,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content loads a stored emoji as text and makes no element when its line is edited
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.4970439999997325,
+      actualStartTime: 2100.534316,
+      selfBaseDuration: 0.04624299999977666,
+      treeBaseDuration: 0.04883400000016991,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.45020100000010643,
+    actualStartTime: 2100.580819,
+    selfBaseDuration: 0.002591000000393251,
+    treeBaseDuration: 0.002591000000393251,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.4970439999997325,
+      actualStartTime: 2100.534316,
+      selfBaseDuration: 0.04624299999977666,
+      treeBaseDuration: 0.04883400000016991,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription loads a stored emoji as text and makes no element when its line is edited
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.35782400000016423,
+      actualStartTime: 2117.732994,
+      selfBaseDuration: 0.033369000000220694,
+      treeBaseDuration: 0.03584000000000742,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.3237749999998414,
+    actualStartTime: 2117.766493,
+    selfBaseDuration: 0.002470999999786727,
+    treeBaseDuration: 0.002470999999786727,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.35782400000016423,
+      actualStartTime: 2117.732994,
+      selfBaseDuration: 0.033369000000220694,
+      treeBaseDuration: 0.03584000000000742,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue loads a stored emoji as text and makes no element when its line is edited
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.279892000000018,
+      actualStartTime: 2131.688286,
+      selfBaseDuration: 0.037690999999995256,
+      treeBaseDuration: 0.040081999999983964,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.24180100000012317,
+    actualStartTime: 2131.726147,
+    selfBaseDuration: 0.0023909999999887077,
+    treeBaseDuration: 0.0023909999999887077,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.279892000000018,
+      actualStartTime: 2131.688286,
+      selfBaseDuration: 0.037690999999995256,
+      treeBaseDuration: 0.040081999999983964,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text loads a stored emoji as text and makes no element when its line is edited
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.2992169999993166,
+      actualStartTime: 2146.718793,
+      selfBaseDuration: 0.04109199999993507,
+      treeBaseDuration: 0.042812999999569,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.25752499999953216,
+    actualStartTime: 2146.760075,
+    selfBaseDuration: 0.001720999999633932,
+    treeBaseDuration: 0.001720999999633932,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.2992169999993166,
+      actualStartTime: 2146.718793,
+      selfBaseDuration: 0.04109199999993507,
+      treeBaseDuration: 0.042812999999569,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle loads a stored emoji as text and makes no element when its line is edited
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.2715389999993931,
+      actualStartTime: 2158.345737,
+      selfBaseDuration: 0.034659999999803404,
+      treeBaseDuration: 0.036200999999437045,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.236428999999589,
+    actualStartTime: 2158.380567,
+    selfBaseDuration: 0.001540999999633641,
+    treeBaseDuration: 0.001540999999633641,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.2715389999993931,
+      actualStartTime: 2158.345737,
+      selfBaseDuration: 0.034659999999803404,
+      treeBaseDuration: 0.036200999999437045,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+Image is missing required "src" property: <ref *1> HTMLImageElement {
+  '__reactFiber$biq6ll1e6cw': <ref *2> FiberNode {
+    tag: 5,
+    key: null,
+    elementType: 'img',
+    type: 'img',
+    stateNode: [Circular *1],
+    return: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.2636969999998655,
+      actualStartTime: 2172.334401,
+      selfBaseDuration: 0.057656999999835534,
+      treeBaseDuration: 0.05972799999972267,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    child: null,
+    sibling: null,
+    index: 0,
+    ref: [Function (anonymous)],
+    refCleanup: undefined,
+    pendingProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    memoizedProps: {
+      draggable: false,
+      alt: '🙂',
+      title: '',
+      fetchPriority: undefined,
+      loading: undefined,
+      width: 22,
+      height: 22,
+      decoding: 'async',
+      'data-nimg': '1',
+      className: 'discord-visualizer__emoji',
+      style: [Object],
+      sizes: undefined,
+      srcSet: undefined,
+      src: '',
+      ref: [Function (anonymous)],
+      onLoad: [Function: onLoad],
+      onError: [Function: onError]
+    },
+    updateQueue: null,
+    memoizedState: null,
+    dependencies: null,
+    mode: 3,
+    flags: 4194820,
+    subtreeFlags: 0,
+    deletions: null,
+    lanes: 0,
+    childLanes: 0,
+    alternate: null,
+    actualDuration: 0.20564999999987776,
+    actualStartTime: 2172.392268,
+    selfBaseDuration: 0.0020709999998871353,
+    treeBaseDuration: 0.0020709999998871353,
+    _debugInfo: null,
+    _debugOwner: FiberNode {
+      tag: 11,
+      key: null,
+      elementType: [Object],
+      type: [Object],
+      stateNode: null,
+      return: [FiberNode],
+      child: [Circular *2],
+      sibling: null,
+      index: 0,
+      ref: null,
+      refCleanup: null,
+      pendingProps: [Object],
+      memoizedProps: [Object],
+      updateQueue: [Object],
+      memoizedState: [Object],
+      dependencies: null,
+      mode: 3,
+      flags: 5242885,
+      subtreeFlags: 4194820,
+      deletions: null,
+      lanes: 0,
+      childLanes: 0,
+      alternate: null,
+      actualDuration: 0.2636969999998655,
+      actualStartTime: 2172.334401,
+      selfBaseDuration: 0.057656999999835534,
+      treeBaseDuration: 0.05972799999972267,
+      _debugInfo: null,
+      _debugOwner: [FiberNode],
+      _debugStack: Error: react-stack-top-frame
+          at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+          at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:275:47
+          at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+          at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+          at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+          at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+          at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+          at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+          at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+          at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+      _debugTask: null,
+      _debugNeedsRemount: false,
+      _debugHookTypes: [Array]
+    },
+    _debugStack: Error: react-stack-top-frame
+        at process.env.NODE_ENV.exports.jsx (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react@19.2.4/node_modules/react/cjs/react-jsx-runtime.development.js:333:13)
+        at /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/next@16.4.6_@babel+core@7.29.7_@types+node@22.15.29_react-dom@19.2.4_react@19.2.4__react@19.2.4_sass@1.56.2/node_modules/next/dist/client/image-component.js:181:39
+        at Object.react_stack_bottom_frame (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:25904:20)
+        at renderWithHooks (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:7662:22)
+        at updateForwardRef (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:9724:19)
+        at beginWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:12117:18)
+        at runWithFiberInDEV (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13)
+        at performUnitOfWork (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17641:22)
+        at workLoopSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17469:41)
+        at renderRootSync (/tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-22/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:17450:11),
+    _debugTask: null,
+    _debugNeedsRemount: false,
+    _debugHookTypes: null
+  },
+  '__reactProps$biq6ll1e6cw': {
+    draggable: false,
+    alt: '🙂',
+    title: '',
+    fetchPriority: undefined,
+    loading: undefined,
+    width: 22,
+    height: 22,
+    decoding: 'async',
+    'data-nimg': '1',
+    className: 'discord-visualizer__emoji',
+    style: { color: 'transparent' },
+    sizes: undefined,
+    srcSet: undefined,
+    src: '',
+    ref: [Function (anonymous)],
+    onLoad: [Function: onLoad],
+    onError: [Function: onError]
+  },
+  '__reactEvents$biq6ll1e6cw': Set(2) { 'error__bubble', 'load__bubble' },
+  Symbol(SameObject caches): [Object: null prototype] { style: CSSStyleProperties {} }
+}
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text
+AssertionError: expected [ 'a🙂 :smile:', …(1) ] to deeply equal [ 'a🙂 :smile:', [] ]
+
+- Expected
++ Received
+
+  [
+    "a🙂 :smile:",
+-   [],
++   [
++     {
++       "alt": "🙂",
++       "children": [
++         {
++           "text": "",
++           "type": "span",
++         },
++       ],
++       "code": false,
++       "custom": false,
++       "lang": "",
++       "source": "🙂",
++       "src": "",
++       "startCodeBlock": false,
++       "title": "",
++       "type": "emoji",
++     },
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:42:68
+     40|     const mounted = mountEditor('', partial, surface);
+     41|     await typeText(mounted, 'a\u{1F642} :smile:');
+     42|     expect([mounted.writes.at(-1), emojiElements(mounted.editor)]).toE…
+       |                                                                    ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on content loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedDescription loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on fieldValue loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on v2Text loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitle loads a stored emoji as text and makes no element when its line is edited
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited
+AssertionError: expected [ 'a🙂b', [ { type: 'emoji', …(9) } ] ] to deeply equal [ 'a🙂b', [] ]
+
+- Expected
++ Received
+
+  [
+    "a🙂b",
+-   [],
++   [
++     {
++       "alt": "🙂",
++       "children": [
++         {
++           "text": "",
++           "type": "span",
++         },
++       ],
++       "code": false,
++       "custom": false,
++       "lang": "",
++       "source": "🙂",
++       "src": "",
++       "startCodeBlock": false,
++       "title": "",
++       "type": "emoji",
++     },
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:49:68
+     47|     await act(async () => { Transforms.select(mounted.editor, Editor.e…
+     48|     await typeText(mounted, 'b');
+     49|     expect([mounted.writes.at(-1), emojiElements(mounted.editor)]).toE…
+       |                                                                    ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > make no emoji element from a typed emoji, keeping its text
+AssertionError: expected [ 'a🙂', [ 'a', '[🙂]', '' ] ] to deeply equal [ 'a🙂', [ 'a🙂' ] ]
+
+- Expected
++ Received
+
+  [
+    "a🙂",
+    [
+-     "a🙂",
++     "a",
++     "[🙂]",
++     "",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:40:50
+     38|       await settle();
+     39|     }
+     40|     expect([textOf(editor), kindsOf(editor, 0)]).toEqual(['a🙂', ['a🙂…
+       |                                                  ^
+     41|   });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts > the editor before the markdown engine has loaded > loads a message with an emoji as one text span and styles nothing
+AssertionError: expected [ { type: 'span', text: 'a' }, …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "text": "a🙂b **c**",
++     "text": "a",
++     "type": "span",
++   },
++   {
++     "alt": "🙂",
++     "children": [
++       {
++         "text": "",
++         "type": "span",
++       },
++     ],
++     "code": false,
++     "custom": false,
++     "lang": "",
++     "source": "🙂",
++     "src": "",
++     "startCodeBlock": false,
++     "title": "",
++     "type": "emoji",
++   },
++   {
++     "text": "b **c**",
+      "type": "span",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts:17:31
+     15|     const value = getInitialValue('a🙂b **c**', 'content', false) as E…
+     16|     expect(value).toHaveLength(1);
+     17|     expect(value[0].children).toEqual([{ type: 'span', text: 'a🙂b **c…
+       |                               ^
+     18|     const editor = createEditor();
+     19|     editor.children = value;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+

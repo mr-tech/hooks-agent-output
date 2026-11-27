@@ -1,0 +1,105 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-185
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 6984ms
+     × hands the message each text of the corpus typed on content 3919ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx (135 tests | 69 failed) 2598ms
+     × equals an emoji inside a code block typed one character at a time 50ms
+     × equals an emoji after a backslash typed one character at a time 12ms
+     × equals a Unicode emoji pasted whole 10ms
+     × equals a ZWJ sequence pasted whole 10ms
+     × equals a skin-tone sequence pasted whole 12ms
+     × equals a keycap pasted whole 12ms
+     × equals a flag pasted whole 14ms
+     × equals a tag sequence pasted whole 14ms
+     × equals a heart with emoji presentation pasted whole 14ms
+     × equals a heart with text presentation pasted whole 8ms
+     × equals an emoji newer than the site's table pasted whole 10ms
+     × equals an emoji typed as a name pasted whole 10ms
+     × equals a skin-toned name pasted whole 12ms
+     × equals a colon-wrapped emoji pasted whole 12ms
+     × equals a custom emoji pasted whole 11ms
+     × equals an animated custom emoji pasted whole 13ms
+     × equals an emoji in a link label pasted whole 14ms
+     × equals an emoji in a link address pasted whole 14ms
+     × equals a name in a link address pasted whole 14ms
+     × equals an emoji between words pasted whole 25ms
+     × equals two emoji side by side pasted whole 20ms
+     × equals an emoji inside bold pasted whole 19ms
+     × equals an emoji inside inline code pasted whole 25ms
+     × equals an emoji inside a code block pasted whole 16ms
+     × equals an emoji after a backslash pasted whole 12ms
+     × equals a Unicode emoji typed one character at a time 12ms
+     × equals a ZWJ sequence typed one character at a time 29ms
+     × equals a skin-tone sequence typed one character at a time 18ms
+     × equals a keycap typed one character at a time 21ms
+     × equals a flag typed one character at a time 21ms
+     × equals a tag sequence typed one character at a time 34ms
+     × equals a heart with emoji presentation typed one character at a time 18ms
+     × equals a heart with text presentation typed one character at a time 13ms
+     × equals an emoji newer than the site's table typed one character at a time 22ms
+     × equals an emoji typed as a name typed one character at a time 37ms
+     × equals a skin-toned name typed one character at a time 105ms
+     × equals a colon-wrapped emoji typed one character at a time 19ms
+     × equals a custom emoji typed one character at a time 30ms
+     × equals an animated custom emoji typed one character at a time 34ms
+     × equals an emoji in a link label typed one character at a time 57ms
+     × equals an emoji in a link address typed one character at a time 56ms
+     × equals a name in a link address typed one character at a time 77ms
+     × equals an emoji between words typed one character at a time 33ms
+     × equals two emoji side by side typed one character at a time 27ms
+     × equals an emoji inside bold typed one character at a time 47ms
+     × equals an emoji inside inline code typed one character at a time 32ms
+     × equals an emoji after a backslash typed one character at a time 18ms
+     × equals a Unicode emoji pasted whole 17ms
+     × equals a ZWJ sequence pasted whole 18ms
+     × equals a skin-tone sequence pasted whole 17ms
+     × equals a keycap pasted whole 19ms
+     × equals a flag pasted whole 19ms
+     × equals a tag sequence pasted whole 19ms
+     × equals a heart with emoji presentation pasted whole 25ms
+     × equals a heart with text presentation pasted whole 19ms
+     × equals an emoji newer than the site's table pasted whole 22ms
+     × equals an emoji typed as a name pasted whole 20ms
+     × equals a skin-toned name pasted whole 21ms
+     × equals a colon-wrapped emoji pasted whole 22ms
+     × equals a custom emoji pasted whole 22ms
+     × equals an animated custom emoji pasted whole 25ms
+     × equals an emoji in a link label pasted whole 21ms
+     × equals an emoji in a link address pasted whole 28ms
+     × equals a name in a link address pasted whole 30ms
+     × equals an emoji between words pasted whole 37ms
+     × equals two emoji side by side pasted whole 28ms
+     × equals an emoji inside bold pasted whole 27ms
+     × equals an emoji inside inline code pasted whole 33ms
+     × equals an emoji after a backslash pasted whole 24ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 18 failed) 127ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 7ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 3ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a line saves what the table says 1ms
+     × at the end of a plain line followed by a quote line saves what the table says 2ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 1ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a line saves what the table says 1ms
+     × at the end of a plain line followed by a quote line saves what the table says 1ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a plain line, followed by a line saves what the table says 1ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 96ms
+     × after Enter in the middle of a plain line 8ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 2 failed) 95ms
+     × for an emoji in a code block, typed one character at a time 13ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 4ms
+
+ Test Files  5 failed | 15 passed (20)
+      Tests  91 failed | 1801 passed (1892)
+   Start at  07:48:55
+   Duration  32.21s (transform 1.03s, setup 88ms, import 5.53s, tests 48.57s, environment 6.41s)
+

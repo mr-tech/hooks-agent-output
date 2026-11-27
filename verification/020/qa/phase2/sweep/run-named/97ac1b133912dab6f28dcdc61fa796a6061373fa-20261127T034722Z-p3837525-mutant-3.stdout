@@ -1,0 +1,133 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-3
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 4 failed) 30965ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 5704ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 5472ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 5128ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 5408ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx (2 tests | 1 failed) 44020ms
+     × hands the message that text in a full-markdown editor 37452ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx (5 tests | 3 failed) 22749ms
+     × on embedDescription, every content character carries the style set its preview gives it 5321ms
+     × on fieldValue, every content character carries the style set its preview gives it 4682ms
+     × on v2Text, every content character carries the style set its preview gives it 4496ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx (4 tests | 2 failed) 19224ms
+     × hands the message that text in a full-markdown editor 8986ms
+     × hands the message that text in a full-markdown editor 9629ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx (17 tests | 4 failed) 18248ms
+     × hands the message that text in a full-markdown editor 2480ms
+     × hands the message that text in a full-markdown editor 4352ms
+     × hands the message that text in a full-markdown editor 3897ms
+     × hands the message that text in a full-markdown editor 3549ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 5 failed) 10631ms
+     × gives each line of "```js\n```a```\nfoo\n```" the language it loads with after a forced normalise 8ms
+     × gives each line of "```js\nfoo\n```\n```c++\nbar\n```" the language it loads with after a forced normalise 2ms
+     × gives the code lines the language typed onto their opening fence 1ms
+     × marks which fence lines start inside a code block once a fence typed above them opens one 1ms
+     × keeps the lines after a code block holding a multi-line quote marker as plain lines 1ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 2 failed) 9496ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 21ms
+     × hands the message each text of the corpus typed on content 5313ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 28 failed) 6562ms
+       × leaves each line typed as a fresh load of the changed text builds it 7ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves each line typed as a fresh load of the changed text builds it 9ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 9ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves each line typed as a fresh load of the changed text builds it 11ms
+       × leaves each line typed as a fresh load of the changed text builds it 13ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves each line typed as a fresh load of the changed text builds it 22ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves each line typed as a fresh load of the changed text builds it 18ms
+     × still has the passes build the edited lines 2ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 13ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx (16 tests | 4 failed) 245ms
+     × renders a code line with the code block class and spellcheck off 75ms
+     × renders a code line with the code block class and spellcheck off 13ms
+     × renders a code line with the code block class and spellcheck off 13ms
+     × renders a code line with the code block class and spellcheck off 9ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 1 failed) 147ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 9ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 2 failed) 72ms
+     × puts an emoji element of the second line of a code block back to text 7ms
+     × puts each emoji element of a fenced code line back to text 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 20ms
+     × still keep a fence and a quote line, which take no engine input 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 1 failed) 3805ms
+     × are literal for an emoji inside a fenced block 11ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 20 failed) 11984ms
+     × for the third backtick at the end of line 2, reaches at least every line below the fence at 200 lines 8ms
+     × for Backspace at the end of a fence on line 2, reaches at least every line below the fence at 200 lines 4ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 5ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 4ms
+     × for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes 2ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 3ms
+     × for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes 2ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 2ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 4ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 4ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 11ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 17 failed) 800ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 97ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 55ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 53ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 53ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 53ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo 23ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo 42ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo 40ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo 43ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo 23ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo 18ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo 39ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 49ms
+     × in "```\na‘b\n```" is kept when its line and another line are edited 3ms
+     × in "```\na’b\n```" is kept when its line and another line are edited 2ms
+     × in "```\na“b\n```" is kept when its line and another line are edited 2ms
+     × in "```\na”b\n```" is kept when its line and another line are edited 2ms
+ ❯ |node| src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts (5 tests | 1 failed) 233ms
+     × enumerates the typed-edit differential as 15,480 edits over the first 800 block-layer texts, each at an offset of a line the loader keeps 223ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts (2 tests | 1 failed) 133ms
+     × matches the frozen box on every input, an emoji element's source characters left out 106ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts (4 tests | 3 failed) 123ms
+     × is the engine's reading of a fenced block 16ms
+     × is the engine's reading of the whole message, over the corpus texts whose fences open and close in pairs on their own lines 77ms
+     × holds no emoji element on a code line 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 1 failed) 96ms
+     × for an emoji in a code block, loaded 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 3 failed) 60ms
+     × marks the lines inside a fence as code lines with the fence language 11ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 4ms
+     × makes an emoji element from the line text, and none on a code line 3ms
+
+ Test Files  20 failed | 228 passed (248)
+      Tests  104 failed | 5268 passed (5372)
+   Start at  04:00:26
+   Duration  253.69s (transform 7.43s, setup 683ms, import 114.65s, tests 273.07s, environment 78.93s)
+

@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-110
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 73ms
+     × turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it 8ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 1891 passed (1892)
+   Start at  07:06:21
+   Duration  33.52s (transform 1.05s, setup 89ms, import 5.72s, tests 50.14s, environment 6.66s)
+

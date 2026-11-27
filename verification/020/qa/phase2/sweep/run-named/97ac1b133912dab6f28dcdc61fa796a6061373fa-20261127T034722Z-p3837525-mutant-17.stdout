@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-17
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 2 failed) 466ms
+     × writes the emoji's source as plain text 19ms
+     × dropped at the end moves the emoji there, leaving lines a fresh load builds 29ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  2 failed | 5370 passed (5372)
+   Start at  04:56:59
+   Duration  236.33s (transform 7.05s, setup 627ms, import 111.76s, tests 245.88s, environment 76.10s)
+

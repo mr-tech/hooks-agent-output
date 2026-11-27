@@ -1,0 +1,265 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-38
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 7982ms
+     × hands the message each text of the corpus typed on content 4536ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 9 failed) 11631ms
+     × keeps the quote marker of a line in "```\n> ```" when a typed character turns it into a code line 9ms
+     × keeps the quote marker of a line in "```\n>>> ```" when a typed character turns it into a code line 2ms
+     × keeps the quote marker of a line in "```c++_\n>>> *\n _\n> ```\\\n```c++ba\n``` b" when a typed character turns it into a code line 3ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 117ms
+     × keeps the text of each text of the 106 link inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 29ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 529ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 453ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 117ms
+     × keeps the text of each text of 3,000 seeded block-layer texts through the passes run again and a forced normalise, and a second forced normalise performs no operation 1506ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 171 failed) 16077ms
+       × leaves nothing for the passes run again over every line to change 6ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 21ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 19ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 97ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 19ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 17ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 60ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 18ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 20ms
+       × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 0ms
+         × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 2 failed) 948ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 97ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 74ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 68 failed) 20341ms
+       × are equal at 200 lines and at the top size for insert at the line's start 200ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 185ms
+       × are equal at 200 lines and at the top size for insert at the line's end 162ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 186ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 163ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 150ms
+       × are equal at 200 lines and at the top size for delete at the line's start 163ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 151ms
+       × are equal at 200 lines and at the top size for delete at the line's end 147ms
+       × are equal at 200 lines and at the top size for enter at the line's start 167ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 162ms
+       × are equal at 200 lines and at the top size for enter at the line's end 164ms
+       × are equal at 200 lines and at the top size for insert at the line's start 310ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 305ms
+       × are equal at 200 lines and at the top size for insert at the line's end 287ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 294ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 287ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 285ms
+       × are equal at 200 lines and at the top size for delete at the line's start 323ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 348ms
+       × are equal at 200 lines and at the top size for delete at the line's end 298ms
+       × are equal at 200 lines and at the top size for enter at the line's start 296ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 294ms
+       × are equal at 200 lines and at the top size for enter at the line's end 323ms
+       × are equal at 200 lines and at the top size for insert at the line's start 94ms
+       × are equal at 200 lines and at the top size for insert at the line's end 82ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 80ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 83ms
+       × are equal at 200 lines and at the top size for delete at the line's start 88ms
+       × are equal at 200 lines and at the top size for delete at the line's end 89ms
+       × are equal at 200 lines and at the top size for enter at the line's start 82ms
+       × are equal at 200 lines and at the top size for enter at the line's end 78ms
+       × are equal at 200 lines and at the top size for insert at the line's start 405ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 424ms
+       × are equal at 200 lines and at the top size for delete at the line's start 410ms
+       × are equal at 200 lines and at the top size for enter at the line's start 427ms
+       × are equal at 200 lines and at the top size for insert at the line's start 78ms
+       × are equal at 200 lines and at the top size for insert at the line's end 72ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 68ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 65ms
+       × are equal at 200 lines and at the top size for delete at the line's start 65ms
+       × are equal at 200 lines and at the top size for delete at the line's end 64ms
+       × are equal at 200 lines and at the top size for enter at the line's start 62ms
+       × are equal at 200 lines and at the top size for enter at the line's end 60ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 121ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 127ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 123ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 119ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 8ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 8ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 9ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 7ms
+     × for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes 6ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 7ms
+     × for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes 7ms
+     × for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes 10ms
+     × for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes 7ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 7ms
+     × for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes 7ms
+     × for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes 10ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 66ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 61ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 75ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 101ms
+
+ Test Files  5 failed | 15 passed (20)
+      Tests  251 failed | 1641 passed (1892)
+   Start at  05:38:08
+   Duration  48.96s (transform 1.11s, setup 102ms, import 5.96s, tests 74.13s, environment 6.89s)
+

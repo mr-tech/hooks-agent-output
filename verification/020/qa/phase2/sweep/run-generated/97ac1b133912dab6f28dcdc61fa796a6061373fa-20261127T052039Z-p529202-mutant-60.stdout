@@ -1,0 +1,308 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-60
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 2 failed) 7928ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 30ms
+     × hands the message each text of the corpus typed on content 4494ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 26 failed) 10519ms
+     × accepts a character typed into a quote plus a bare fence on line 0 at its start 8ms
+     × accepts a character typed into a quote plus a bare fence on line 0 at its end 2ms
+     × accepts a character typed into a quote plus a bare fence on line 1 at its start 2ms
+     × accepts a character typed into a quote plus a bare fence on line 1 at its end 2ms
+     × accepts a character typed into a quote plus a bare fence on line 2 at its start 2ms
+     × accepts a character typed into a quote plus a bare fence on line 2 at its end 2ms
+     × accepts a character typed into a quote plus a bare fence on line 3 at its start 1ms
+     × accepts a character typed into a quote plus a bare fence on line 3 at its end 1ms
+     × accepts a character typed after a multi-line quote marker followed by a bare fence 2ms
+     × writes no text to the lines a typed multi-line quote marker takes in 4ms
+     × starts a quoted line with no marker when a line of a multi-line quote is split 3ms
+     × keeps the quote marker of a line in "```\n> ```" when a typed character turns it into a code line 3ms
+     × keeps the quote marker of a line in "```\n>>> ```" when a typed character turns it into a code line 2ms
+     × keeps the quote marker of a line in "```c++_\n>>> *\n _\n> ```\\\n```c++ba\n``` b" when a typed character turns it into a code line 3ms
+     × keeps a later multi-line quote marker when a multi-line quote is opened above it 2ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 73ms
+     × keeps the text of each text of the 106 link inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 21ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 427ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 121ms
+     × keeps the text of each text of 3,000 seeded block-layer texts through the passes run again and a forced normalise, and a second forced normalise performs no operation 1329ms
+     × leaves the lines of "> q" with "# h\n> a" pasted as a fresh load builds them 12ms
+     × leaves the lines of "> q" with "> a\nb\n> c" pasted as a fresh load builds them 3ms
+     × leaves the lines of "```js\nx\n```\n> q" with "# h\ntext\n> q\n-# s" pasted as a fresh load builds them 2ms
+     × leaves the lines of ">>> a" with "> ```\n> x\n> ```\nc" pasted as a fresh load builds them 3ms
+     × leaves the lines of ">>> a\nb" with "> ```\n> x\n> ```\nc" pasted as a fresh load builds them 3ms
+     × keeps the text with one character spliced in, for a character typed at each offset of each line of 800 seeded texts 7233ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 88 failed) 7347ms
+       × leaves nothing for the passes run again over every line to change 6ms
+       × puts the next typed character where the edit leaves the caret 2ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 49 failed) 163ms
+     × at the end of a quote line saves what the table says 25ms
+     × in the middle of a quote line saves what the table says 3ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 4ms
+     × in the middle of the first line of a multi-line quote saves what the table says 2ms
+     × at the end of a line inside a multi-line quote saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 3ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 2ms
+     × at the end of a quote line followed by a line saves what the table says 2ms
+     × at the end of a plain line followed by a quote line saves what the table says 1ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 5ms
+     × at the end of a quote line that opens a fence saves what the table says 2ms
+     × at the end of a quote line saves what the table says 1ms
+     × in the middle of a quote line saves what the table says 1ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 1ms
+     × in the middle of the first line of a multi-line quote saves what the table says 1ms
+     × at the end of a line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 3ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a plain line followed by a quote line saves what the table says 2ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 1ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 2ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × into a quote line saves exactly what was pasted, adding no marker 2ms
+     × into the opening line of a multi-line quote saves exactly what was pasted, adding no marker 2ms
+     × into a line inside a multi-line quote saves exactly what was pasted, adding no marker 2ms
+     × at the start of a quote line lands after the stored marker 2ms
+     × on a line inside a multi-line quote does what the table says 6ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 3ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 3ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 3ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 3ms
+     × leaves an empty line when the carried marker is removed with Backspace 3ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 3ms
+     × takes in a typed quote marker inside a fence opened on a quote line 3ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 3ms
+     × is set on the line Enter makes from a quote line 2ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 2ms
+     × on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket 2ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × is cleared when the marker of a carried code line is deleted by hand 2ms
+     × is resolved on the first line of the editor too 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 2ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 3ms
+     × keeps the line's stored marker 1ms
+     × then a paste of a quote line keeps the quote line, the pasted marker saved as text 1ms
+     × restores both lines' markers after Delete at the end of a quote line 3ms
+     × restores both lines' markers after deleting a range across two quote lines 2ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 1 failed) 487ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 30ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 28ms
+     × still keep a fence and a quote line, which take no engine input 14ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 82 failed) 749ms
+     × "> q" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 10ms
+     × "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> > nested" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 5ms
+     × "> **b**" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × ">  two spaces" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> # head" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> - item" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> quoted" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> https://example.com/a_b🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> @here \\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``*1️⃣*``" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __\\:x\\:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 6ms
+     × "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 5 failed) 120ms
+     × after making a multi-line quote 12ms
+     × after making a quote 3ms
+     × after Enter at the end of a quote line 3ms
+     × after Shift+Enter at the end of a quote line 5ms
+     × after a paste at a quote line's start 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 36 failed) 15766ms
+       × are equal at 200 lines and at the top size for insert at the line's start 510ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 436ms
+       × are equal at 200 lines and at the top size for insert at the line's end 395ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 428ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 422ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 365ms
+       × are equal at 200 lines and at the top size for delete at the line's start 371ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 375ms
+       × are equal at 200 lines and at the top size for delete at the line's end 362ms
+       × are equal at 200 lines and at the top size for enter at the line's start 381ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 368ms
+       × are equal at 200 lines and at the top size for enter at the line's end 390ms
+       × are equal at 200 lines and at the top size for insert at the line's start 173ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 180ms
+       × are equal at 200 lines and at the top size for insert at the line's end 150ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 168ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 159ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 154ms
+       × are equal at 200 lines and at the top size for delete at the line's start 156ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 231ms
+       × are equal at 200 lines and at the top size for delete at the line's end 177ms
+       × are equal at 200 lines and at the top size for enter at the line's start 177ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 162ms
+       × are equal at 200 lines and at the top size for enter at the line's end 154ms
+       × are equal at 200 lines and at the top size for insert at the line's start 308ms
+       × are equal at 200 lines and at the top size for insert at the line's middle 302ms
+       × are equal at 200 lines and at the top size for insert at the line's end 329ms
+       × are equal at 200 lines and at the top size for backspace at the line's start 317ms
+       × are equal at 200 lines and at the top size for backspace at the line's middle 310ms
+       × are equal at 200 lines and at the top size for backspace at the line's end 297ms
+       × are equal at 200 lines and at the top size for delete at the line's start 354ms
+       × are equal at 200 lines and at the top size for delete at the line's middle 308ms
+       × are equal at 200 lines and at the top size for delete at the line's end 340ms
+       × are equal at 200 lines and at the top size for enter at the line's start 346ms
+       × are equal at 200 lines and at the top size for enter at the line's middle 323ms
+       × are equal at 200 lines and at the top size for enter at the line's end 339ms
+
+ Test Files  9 failed | 11 passed (20)
+      Tests  290 failed | 1602 passed (1892)
+   Start at  05:52:48
+   Duration  39.16s (transform 1.11s, setup 87ms, import 6.06s, tests 57.70s, environment 6.99s)
+

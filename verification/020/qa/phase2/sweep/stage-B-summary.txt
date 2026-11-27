@@ -1,0 +1,51 @@
+runner.exit: 0
+table: mutation-table-97ac1b133912dab6f28dcdc61fa796a6061373fa-20261127T052039Z-p529202.json
+score: 214 of 255 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; generated-narrowed.json (blob 889ce3cd413f41ad11a14d03bec74815f6ded781))
+rows: 255
+outcome KILLED: 214
+outcome SURVIVED: 41
+not KILLED:
+  withPasses.ts:103:if-false | SURVIVED
+  withPasses.ts:105:> | SURVIVED
+  withPasses.ts:105:num | SURVIVED
+  withPasses.ts:127:if-false | SURVIVED
+  withPasses.ts:127:!== | SURVIVED
+  withPasses.ts:158:num:2 | SURVIVED
+  withPasses.ts:165:< | SURVIVED
+  withPasses.ts:191:walk-first | SURVIVED
+  withPasses.ts:195:walk-first | SURVIVED
+  withPasses.ts:195:walk-last | SURVIVED
+  withPasses.ts:197:num | SURVIVED
+  withPasses.ts:197:>= | SURVIVED
+  withPasses.ts:197:num:2 | SURVIVED
+  withPasses.ts:200:walk-first | SURVIVED
+  withPasses.ts:200:walk-last | SURVIVED
+  withPasses.ts:200:num | SURVIVED
+  withPasses.ts:200:num:2 | SURVIVED
+  withPasses.ts:214:walk-first | SURVIVED
+  withPasses.ts:214:walk-last | SURVIVED
+  withPasses.ts:234:if-false | SURVIVED
+  withPasses.ts:234:|| | SURVIVED
+  withPasses.ts:234:=== | SURVIVED
+  withPasses.ts:236:walk-first | SURVIVED
+  withPasses.ts:236:walk-last | SURVIVED
+  withPasses.ts:236:<= | SURVIVED
+  withPasses.ts:250:if-false | SURVIVED
+  withPasses.ts:253:if-false | SURVIVED
+  withPasses.ts:281:false | SURVIVED
+  withPasses.ts:294:false | SURVIVED
+  withPasses.ts:333:&& | SURVIVED
+  withPasses.ts:341:if-false | SURVIVED
+  withPasses.ts:341:> | SURVIVED
+  withPasses.ts:341:true | SURVIVED
+  withPasses.ts:346:if-false | SURVIVED
+  withPasses.ts:346:> | SURVIVED
+  withPasses.ts:346:true | SURVIVED
+  withPasses.ts:350:num:2 | SURVIVED
+  withPasses.ts:353:>= | SURVIVED
+  withPasses.ts:366:num:2 | SURVIVED
+  withPasses.ts:368:false | SURVIVED
+  withPasses.ts:371:&& | SURVIVED
+KILLED with count other than checked:
+  withPasses.ts:168:&& | None
+  withPasses.ts:169:&& | None

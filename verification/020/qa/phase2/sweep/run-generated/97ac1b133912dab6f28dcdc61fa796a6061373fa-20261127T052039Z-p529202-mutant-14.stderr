@@ -1,0 +1,27 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace over a range from the start of a quote line's text > unquotes the line and deletes the range
+AssertionError: expected [ 'abc', [ 'div' ] ] to deeply equal [ 'c', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "c",
++   "abc",
+    [
+      "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:115:47
+    113|     Transforms.select(editor, range);
+    114|     await pressBackspace(editor);
+    115|     expect([textOf(editor), kindsOf(editor)]).toEqual(['c', ['div']]);
+       |                                               ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

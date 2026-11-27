@@ -1,0 +1,22 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-178
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 2 failed) 7156ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 27ms
+     × hands the message each text of the corpus typed on content 3926ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 7 failed) 125ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 8ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 2ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 5ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 1ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 1ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 3ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 3ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 22ms
+     × still keep a fence and a quote line, which take no engine input 10ms
+
+ Test Files  3 failed | 17 passed (20)
+      Tests  10 failed | 1882 passed (1892)
+   Start at  07:44:59
+   Duration  32.33s (transform 1.03s, setup 75ms, import 5.60s, tests 48.09s, environment 6.56s)
+

@@ -1,0 +1,20 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-8
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 4 failed) 6983ms
+     × keeps every typographic quote, in the lines it changes and in the rest 23ms
+     × keeps every typographic quote, in the lines it changes and in the rest 22ms
+     × keeps every typographic quote, in the lines it changes and in the rest 11ms
+     × keeps every typographic quote, in the lines it changes and in the rest 9ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx (46 tests | 2 failed) 731ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 22ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 15ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 2 failed) 769ms
+     × in "```\na‘b\n```" is kept when its line and another line are edited 9ms
+     × in "```\na’b\n```" is kept when its line and another line are edited 2ms
+
+ Test Files  3 failed | 245 passed (248)
+      Tests  8 failed | 5364 passed (5372)
+   Start at  04:20:52
+   Duration  245.69s (transform 7.19s, setup 651ms, import 119.85s, tests 248.48s, environment 80.08s)
+

@@ -1,0 +1,820 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 39 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+AssertionError: expected [ 'div', 'div', 'div', 'blockQuote' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+-   "code",
++   "div",
+    "div",
+    "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:54:35
+     52|   it('still builds code and quote lines, which take no engine input, a…
+     53|     const mounted = mountEditor('```\nx\n```\n> q', false);
+     54|     expect(kinds(mounted.editor)).toEqual(['div', 'code', 'div', 'bloc…
+       |                                   ^
+     55|     await act(async () => { Transforms.select(mounted.editor, Editor.e…
+     56|     await typeText(mounted, '\nr');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ 'c', '[🙂]', 'd' ], …(1) ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,10 @@
+  [
+    [
+-     "c🙂d",
++     "c",
++     "[🙂]",
++     "d",
+    ],
+    "```
+  ab
+  c🙂d
+  ```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ 'a', '[🙂]', 'b' ], …(1) ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "a",
++     "[🙂]",
++     "b",
+    ],
+    "```
+  a🙂b
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+AssertionError: expected [ 'div', 'div', 'div', 'blockQuote' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+-   "code",
++   "div",
+    "div",
+    "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:45:92
+     43|   it('still keep a fence and a quote line, which take no engine input'…
+     44|     const editor = editorHolding('```\nx\n```\n> q', 'content');
+     45|     expect((editor.children as Element[]).map((line) => (line.code ? '…
+       |                                                                                            ^
+     46|     Transforms.select(editor, Editor.end(editor, [3]));
+     47|     editor.insertBreak();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > gives each line of "```js\n```a```\nfoo\n```" the language it loads with after a forced normalise
+AssertionError: expected [ '```js\n```a```\nfoo\n```', …(2) ] to deeply equal [ '```js\n```a```\nfoo\n```', …(2) ]
+
+- Expected
++ Received
+
+@@ -4,15 +4,15 @@
+  foo
+  ```",
+    [
+      "",
+      "",
+-     "js",
++     "",
+      "",
+    ],
+    [
++     "",
+      "",
+      "",
+-     "js",
+      "",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:87:55
+     85|     const loaded = langsOf(editor);
+     86|     Editor.normalize(editor, { force: true });
+     87|     expect([textOf(editor), loaded, langsOf(editor)]).toEqual([text, l…
+       |                                                       ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > gives each line of "```js\nfoo\n```\n```c++\nbar\n```" the language it loads with after a forced normalise
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -5,19 +5,19 @@
+  ```c++
+  bar
+  ```",
+    [
+      "",
+-     "js",
++     "",
+      "",
+      "",
+      "",
+      "",
+    ],
+    [
++     "",
+      "",
+-     "js",
+      "",
+      "",
+      "",
+      "",
+    ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:87:55
+     85|     const loaded = langsOf(editor);
+     86|     Editor.normalize(editor, { force: true });
+     87|     expect([textOf(editor), loaded, langsOf(editor)]).toEqual([text, l…
+       |                                                       ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > gives the code lines the language typed onto their opening fence
+AssertionError: expected [ '```js\nfoo\n```', [ '', '', '' ] ] to deeply equal [ '```js\nfoo\n```', [ '', 'js', '' ] ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    "```js
+  foo
+  ```",
+    [
+      "",
+-     "js",
++     "",
+      "",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:112:47
+    110|     Transforms.insertText(editor, 'js');
+    111|     await settle();
+    112|     expect([textOf(editor), langsOf(editor)]).toEqual(['```js\nfoo\n``…
+       |                                               ^
+    113|   });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > marks which fence lines start inside a code block once a fence typed above them opens one
+AssertionError: expected [ 'a```\n```\n```', …(3) ] to deeply equal [ 'a```\n```\n```', …(3) ]
+
+- Expected
++ Received
+
+@@ -8,13 +8,13 @@
+      "div",
+    ],
+    [
+      false,
+      false,
+-     true,
++     false,
+    ],
+    [
++     false,
+      false,
+-     true,
+      false,
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:123:8
+    121|     const after = (editor.children as Element[]).map((child) => child.…
+    122|     expect([textOf(editor), typesOf(editor), before, after])
+    123|       .toEqual(['a```\n```\n```', ['div', 'div', 'div'], [false, false…
+       |        ^
+    124|   });
+    125|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the lines after a code block holding a multi-line quote marker as plain lines
+AssertionError: expected [ 'div', 'blockQuote', …(2) ] to deeply equal [ 'div', 'code', 'div', 'div' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+-   "code",
+-   "div",
+-   "div",
++   "blockQuote",
++   "blockQuote",
++   "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:150:29
+    148|     const editor = loadedEditor('```\n>>> a\n```\nb');
+    149|     Editor.normalize(editor, { force: true });
+    150|     expect(typesOf(editor)).toEqual(['div', 'code', 'div', 'div']);
+       |                             ^
+    151|   });
+    152|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the quote marker of a line in "```\n> ```" when a typed character turns it into a code line
+AssertionError: expected [ '```\n> `x``', 'blockQuote' ] to deeply equal [ '```\n> `x``', 'code' ]
+
+- Expected
++ Received
+
+  [
+    "```
+  > `x``",
+-   "code",
++   "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:163:53
+    161|     Transforms.insertText(editor, 'x');
+    162|     await settle();
+    163|     expect([textOf(editor), typesOf(editor)[line]]).toEqual([expected,…
+       |                                                     ^
+    164|   });
+    165|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the quote marker of a line in "```\n>>> ```" when a typed character turns it into a code line
+AssertionError: expected [ '```\n>>> `x``', 'blockQuote' ] to deeply equal [ '```\n>>> `x``', 'code' ]
+
+- Expected
++ Received
+
+  [
+    "```
+  >>> `x``",
+-   "code",
++   "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:163:53
+    161|     Transforms.insertText(editor, 'x');
+    162|     await settle();
+    163|     expect([textOf(editor), typesOf(editor)[line]]).toEqual([expected,…
+       |                                                     ^
+    164|   });
+    165|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the quote marker of a line in "```c++_\n>>> *\n _\n> ```\\\n```c++ba\n``` b" when a typed character turns it into a code line
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+  >>> *
+   _
+  > `x``\\
+  ```c++ba
+  ``` b",
+-   "code",
++   "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:163:53
+    161|     Transforms.insertText(editor, 'x');
+    162|     await settle();
+    163|     expect([textOf(editor), typesOf(editor)[line]]).toEqual([expected,…
+       |                                                     ^
+    164|   });
+    165|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+AssertionError: expected [ '> ```\n> x\n', …(1) ] to deeply equal [ '> ```\n> x\n', …(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    "> ```
+  > x
+  ",
+    [
+      "blockQuote",
+-     "code",
+-     "code",
++     "blockQuote",
++     "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:158:47
+    156|     const editor = await enterAt('> ```\n> x', 1, 'end');
+    157|     await pressBackspace(editor);
+    158|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> ```\n> x\n',…
+       |                                               ^
+    159|   });
+    160|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > The carried mark of a quote marker > is cleared when the marker of a carried code line is deleted by hand
+AssertionError: expected [ '> ```\n> x\n> ', [ 2 ] ] to deeply equal [ '> ```\n> x\n', [] ]
+
+- Expected
++ Received
+
+  [
+    "> ```
+  > x
+- ",
+-   [],
++ > ",
++   [
++     2,
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:206:52
+    204|     Transforms.delete(editor, { at: marker });
+    205|     await settle();
+    206|     expect([textOf(editor), carriedLines(editor)]).toEqual(['> ```\n> …
+       |                                                    ^
+    207|   });
+    208|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes the marker only with the caret right after it, as the first text of a collapsed selection
+AssertionError: expected '> ```\n> x' to be '> ```\n> x\n ' // Object.is equality
+
+- Expected
++ Received
+
+  > ```
+  > x
+-  
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:232:28
+    230|     Transforms.select(editor, { path: [2, 0], offset: 1 });
+    231|     await pressBackspace(editor);
+    232|     expect(textOf(editor)).toBe('> ```\n> x\n ');
+       |                            ^
+    233|   });
+    234|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/39]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace on a carried marker > deletes one character, not the marker, with the caret at the end of a second text node of the line
+AssertionError: expected [ 1, { path: [ 2, +0 ], offset: 1 } ] to deeply equal [ 2, { path: [ 2, 1 ], offset: 2 } ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   1,
+    {
+-     "offset": 2,
++     "offset": 1,
+      "path": [
+        2,
+-       1,
++       0,
+      ],
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:248:47
+    246|     Transforms.select(editor, Editor.end(editor, [2]));
+    247|     const texts = (editor.children[2] as Element).children.length;
+    248|     expect([texts, editor.selection?.anchor]).toEqual([2, { path: [2, …
+       |                                               ^
+    249|     await pressBackspace(editor);
+    250|     expect(textOf(editor)).toBe('> ```\n> x\n> ');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are literal for an emoji inside a fenced block
+AssertionError: expected [ [ 4, 6 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     4,
++     6,
++   ],
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:55:43
+     53|     ['an emoji on each side of two fenced blocks', '🙂\n```\na\n```\n�…
+     54|   ] as const)('are literal for %s', (_label, text, ranges) => {
+     55|     expect(liftedRanges(text, 'content')).toEqual(ranges);
+       |                                           ^
+     56|   });
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -10,22 +10,22 @@
+    },
+    {
+      "children": [
+        "x",
+      ],
+-     "code": true,
+-     "lang": "js",
+-     "startCodeBlock": true,
++     "code": false,
++     "lang": "",
++     "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+        "y",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(2) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -9,23 +9,24 @@
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+    {
+      "children": [
+-       "> x",
++       "x",
+      ],
+-     "code": true,
++     "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
+-     "type": "div",
++     "quotePrefix": "> ",
++     "startCodeBlock": false,
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
+      "quotePrefix": "> ",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:79:41
+     77|
+     78|   it('keeps a quote marker as text on a code line inside a fence opene…
+     79|     expect(loaded('> ```\n> x\n> ```')).toEqual([
+       |                                         ^
+     80|       {
+     81|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -19,22 +19,24 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "🙂",
++       "",
++       "[🙂]",
++       "",
+      ],
+-     "code": true,
++     "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > is the engine's reading of a fenced block
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+      false,
+      false,
+    ],
+    [
+      false,
+-     true,
+-     true,
++     false,
++     false,
+      false,
+      false,
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:49:54
+     47|     ['indented text, which is no code block', 'a\n    b\nc', [false, f…
+     48|   ])('is the engine\'s reading of %s', (_name, text, expected) => {
+     49|     expect([engineCodeLines(text), codeLines(text)]).toEqual([expected…
+       |                                                      ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > is the engine's reading of the whole message, over the corpus texts whose fences open and close in pairs on their own lines
+AssertionError: expected [ '```\nblock\n```', …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "> ```
++ > x
++ > ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:61:23
+     59|     expect(clean.length).toBeGreaterThan(200);
+     60|     const differing = clean.filter((text) => JSON.stringify(codeLines(…
+     61|     expect(differing).toEqual([]);
+       |                       ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > holds no emoji element on a code line
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:67:27
+     65|     const lines = getInitialValue('```\n\u{1F642} :smile:\n```', 'cont…
+     66|     expect(lines.filter((line) => line.code && line.children.some(isEm…
+     67|     expect(lines[1].code).toBe(true);
+       |                           ^
+     68|   });
+     69| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, loaded
+AssertionError: expected [ { text: '```', elements: [] }, …(2) ] to deeply equal [ { text: '```', elements: [] }, …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,17 @@
+    {
+      "elements": [],
+      "text": "```",
+    },
+    {
+-     "elements": [],
++     "elements": [
++       [
++         0,
++         2,
++         "🙂",
++       ],
++     ],
+      "text": "🙂",
+    },
+    {
+      "elements": [],
+      "text": "```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, typed one character at a time
+AssertionError: expected [ { text: '```', elements: [] }, …(2) ] to deeply equal [ { text: '```', elements: [] }, …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,17 @@
+    {
+      "elements": [],
+      "text": "```",
+    },
+    {
+-     "elements": [],
++     "elements": [
++       [
++         0,
++         2,
++         "🙂",
++       ],
++     ],
+      "text": "🙂",
+    },
+    {
+      "elements": [],
+      "text": "```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the work an edit that changes other lines does, per line > for the third backtick at the end of line 2, reaches at least every line below the fence at 200 lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the work an edit that changes other lines does, per line > for Backspace at the end of a fence on line 2, reaches at least every line below the fence at 200 lines
+AssertionError: expected 2 to be greater than or equal to 197
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:228:25
+    226|   it.each(FENCE_MEMBERS.slice(0, 2).map((member) => [member.name, memb…
+    227|     const small = await memberWindow(member, 200, EMOJI);
+    228|     expect(small.total).toBeGreaterThanOrEqual(197);
+       |                         ^
+    229|   });
+    230| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/39]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:238:28
+    236|     const changed = (member.changed as (lines: number) => number)(200);
+    237|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    238|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+       |                            ^
+    239|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+    240|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/39]⎯
+

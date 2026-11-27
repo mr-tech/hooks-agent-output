@@ -1,0 +1,144 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ 'b', [] ] to deeply equal [ 'ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
++   "b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '\nb', [] ] to deeply equal [ 'a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a
++   "
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:84:98
+     82|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     83|     await pressKey(mounted, 'Backspace');
+     84|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace over a range from the start of a quote line's text > unquotes the line and deletes the range
+AssertionError: expected [ 'abc', [ 'div' ] ] to deeply equal [ 'c', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "c",
++   "abc",
+    [
+      "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:115:47
+    113|     Transforms.select(editor, range);
+    114|     await pressBackspace(editor);
+    115|     expect([textOf(editor), kindsOf(editor)]).toEqual(['c', ['div']]);
+       |                                               ^
+    116|   });
+    117| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on a quote line does what the table says
+AssertionError: expected [ 'b', [ 'div' ] ] to deeply equal [ 'ab', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
++   "b",
+    [
+      "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:130:47
+    128|     Transforms.select(editor, Editor.start(editor, [line]));
+    129|     await pressBackspace(editor);
+    130|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    131|   });
+    132| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Backspace at the start of a line's text > on the opening line of a multi-line quote does what the table says
+AssertionError: expected [ '\nb', [ 'div', 'div' ] ] to deeply equal [ 'a\nb', [ 'div', 'div' ] ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  [
+-   "a
++   "
+  b",
+    [
+      "div",
+      "div",
+    ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:130:47
+    128|     Transforms.select(editor, Editor.start(editor, [line]));
+    129|     await pressBackspace(editor);
+    130|     expect([textOf(editor), kindsOf(editor)]).toEqual([expected, kinds…
+       |                                               ^
+    131|   });
+    132| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after unmaking a quote with Backspace at the start of its text
+AssertionError: expected { collapsed: true, text: 'zb' } to deeply equal { collapsed: true, text: 'zab' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": "zab",
++   "text": "zb",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:82:42
+     80|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     81|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     82|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+

@@ -1,0 +1,42 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-33
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 6 failed) 8885ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 73ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 377ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 309ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 25ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 201ms
+     × keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 290ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 2 failed) 4397ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 2308ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 2058ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 2 failed) 83ms
+     × puts a caret on a second element at the same place in the text 9ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 3ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 6 failed) 3487ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content 835ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription 645ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue 617ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedTitle 402ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedTitleWithUrl 363ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text 596ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts (52 tests | 2 failed) 3070ms
+     × loads the text on each side of the emoji in "a :ok🙂 🙂 b" into its own text node 8ms
+     × loads the text on each side of the emoji in "<:n:123><a:m:4>" into its own text node 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 3 failed) 91ms
+     × for a character emoji then a name, loaded 17ms
+     × for a name then a character emoji, loaded 2ms
+     × for two character emoji side by side, loaded 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 4 failed) 12173ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for Backspace at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+       × for Delete at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+
+ Test Files  7 failed | 13 passed (20)
+      Tests  25 failed | 1867 passed (1892)
+     Errors  1 error
+   Start at  05:35:11
+   Duration  34.30s (transform 1.08s, setup 88ms, import 5.78s, tests 51.17s, environment 6.78s)
+

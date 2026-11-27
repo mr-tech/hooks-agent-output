@@ -1,0 +1,751 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds
+AssertionError: expected [ 'xy\nza🙂b', …(1) ] to deeply equal [ 'xy\nza🙂b', [] ]
+
+- Expected
++ Received
+
+  [
+    "xy
+  za🙂b",
+-   [],
++   [
++     "line 1: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:94:98
+     92|     const data = await drag(mounted, dragged);
+     93|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+     94|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > dropped at the end moves the emoji there, leaving lines a fresh load builds
+AssertionError: expected [ 'ab🙂', …(1) ] to deeply equal [ 'ab🙂', [] ]
+
+- Expected
++ Received
+
+  [
+    "ab🙂",
+-   [],
++   [
++     "line 0: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:176:98
+    174|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    175|     const expected = 'ab\u{1F642}';
+    176|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'x🙂 abcdefghijklmnopq' ] to deeply equal [ 'x', '[🙂]', ' abcdefghijklmnopq' ]
+
+- Expected
++ Received
+
+  [
+-   "x",
+-   "[🙂]",
+-   " abcdefghijklmnopq",
++   "x🙂 abcdefghijklmnopq",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements
+AssertionError: expected [ '\*🙂abc' ] to deeply equal [ '\*', '[🙂]', 'abc' ]
+
+- Expected
++ Received
+
+  [
+-   "\\*",
+-   "[🙂]",
+-   "abc",
++   "\\*🙂abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements
+AssertionError: expected [ '\🙂🙂 abc' ] to deeply equal [ '\🙂', '[🙂]', ' abc' ]
+
+- Expected
++ Received
+
+  [
+-   "\\🙂",
+-   "[🙂]",
+-   " abc",
++   "\\🙂🙂 abc",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a :ok🙂 ', '[🙂]', ' b' ] to deeply equal [ 'a :ok', '[🙂]', ' ', '[🙂]', ' b' ]
+
+- Expected
++ Received
+
+  [
+-   "a :ok",
+-   "[🙂]",
+-   " ",
++   "a :ok🙂 ",
+    "[🙂]",
+    " b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "a:smile:b" and turns the emoji the engine finds into elements
+AssertionError: expected [ 'a:smile:b' ] to deeply equal [ 'a', '[:smile:]', 'b' ]
+
+- Expected
++ Received
+
+  [
+-   "a",
+-   "[:smile:]",
+-   "b",
++   "a:smile:b",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer turning an emoji in a typed or pasted line into an emoji element > keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements
+AssertionError: expected [ '<:n:123>x' ] to deeply equal [ '', '[<:n:123>]', 'x' ]
+
+- Expected
++ Received
+
+  [
+-   "",
+-   "[<:n:123>]",
+-   "x",
++   "<:n:123>x",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:52:68
+     50|     ['<:n:123>x', ['', '[<:n:123>]', 'x']],
+     51|   ] as const)('keeps every character of %j and turns the emoji the eng…
+     52|     expect(await typedInto([line(false, '', false, '')], 0, text)).toE…
+       |                                                                    ^
+     53|   });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > a paste of lines of a🙂 into an empty description > of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 199: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > a paste of lines of a🙂 into an empty description > of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 999: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text
+AssertionError: expected [ 'gen:134', 'gen:140', …(54) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gen:134",
++   "gen:140",
++   "gen:152",
++   "gen:176",
++   "gen:180",
++   "gen:181",
++   "gen:185",
++   "gen:208",
++   "gen:212",
++   "gen:232",
++   "gen:240",
++   "gen:275",
++   "gen:302",
++   "gen:325",
++   "gen:334",
++   "gen:337",
++   "gen:341",
++   "gen:353",
++   "gen:404",
++   "gen:409",
++   "gen:431",
++   "gen:436",
++   "gen:480",
++   "gen:484",
++   "gen:489",
++   "gen:493",
++   "gen:541",
++   "gen:546",
++   "gen:600",
++   "gen:635",
++   "gen:652",
++   "gen:713",
++   "gen:724",
++   "gen:737",
++   "gen:750",
++   "gen:767",
++   "gen:771",
++   "gen:786",
++   "gen:796",
++   "gen:797",
++   "gen:801",
++   "gen:844",
++   "gen:853",
++   "gen:857",
++   "gen:865",
++   "gen:884",
++   "gen:894",
++   "gen:896",
++   "gen:898",
++   "gen:908",
++   "gen:911",
++   "gen:920",
++   "gen:953",
++   "gen:955",
++   "gen:956",
++   "gen:962",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:46:19
+     44|       ))
+     45|       .map((input) => input.key);
+     46|     expect(wrong).toEqual([]);
+       |                   ^
+     47|   }, 120_000);
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a character emoji then a name, typed one character at a time
+AssertionError: expected [ { text: '😄:smile:', …(1) } ] to deeply equal [ { text: '😄:smile:', …(1) } ]
+
+- Expected
++ Received
+
+@@ -1,14 +1,9 @@
+  [
+    {
+      "elements": [
+        [
+-         0,
+-         2,
+-         "😄",
+-       ],
+-       [
+          2,
+          9,
+          ":smile:",
+        ],
+      ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for a name then a character emoji, typed one character at a time
+AssertionError: expected [ { text: ':smile:😄', …(1) } ] to deeply equal [ { text: ':smile:😄', …(1) } ]
+
+- Expected
++ Received
+
+@@ -1,14 +1,9 @@
+  [
+    {
+      "elements": [
+        [
+-         0,
+-         7,
+-         ":smile:",
+-       ],
+-       [
+          7,
+          9,
+          "😄",
+        ],
+      ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for two character emoji side by side, typed one character at a time
+AssertionError: expected [ { text: '😄😄', …(1) } ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+@@ -1,14 +1,9 @@
+  [
+    {
+      "elements": [
+        [
+-         0,
+-         2,
+-         "😄",
+-       ],
+-       [
+          2,
+          4,
+          "😄",
+        ],
+      ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped asterisk, typed one character at a time
+AssertionError: expected [ { text: '\*a😄', elements: [] } ] to deeply equal [ { text: '\*a😄', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         3,
+-         5,
+-         "😄",
+-       ],
+-     ],
++     "elements": [],
+      "text": "\\*a😄",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji after an escaped underscore, typed one character at a time
+AssertionError: expected [ { text: 'a\_b😄', elements: [] } ] to deeply equal [ { text: 'a\_b😄', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         4,
+-         6,
+-         "😄",
+-       ],
+-     ],
++     "elements": [],
+      "text": "a\\_b😄",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji newer than the site's table, typed one character at a time
+AssertionError: expected [ { text: '🫩', elements: [] } ] to deeply equal [ { text: '🫩', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         0,
+-         2,
+-         "🫩",
+-       ],
+-     ],
++     "elements": [],
+      "text": "🫩",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in bold, typed one character at a time
+AssertionError: expected [ { text: '**🙂**', elements: [] } ] to deeply equal [ { text: '**🙂**', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         2,
+-         4,
+-         "🙂",
+-       ],
+-     ],
++     "elements": [],
+      "text": "**🙂**",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an escaped emoji, then an emoji, typed one character at a time
+AssertionError: expected [ { text: '\🙂🙂', elements: [] } ] to deeply equal [ { text: '\🙂🙂', …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "elements": [
+-       [
+-         3,
+-         5,
+-         "🙂",
+-       ],
+-     ],
++     "elements": [],
+      "text": "\\🙂🙂",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji on the second line of a bold run opened on the first, typed one character at a time
+AssertionError: expected [ { text: '**a', elements: [] }, …(1) ] to deeply equal [ { text: '**a', elements: [] }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,15 +2,9 @@
+    {
+      "elements": [],
+      "text": "**a",
+    },
+    {
+-     "elements": [
+-       [
+-         0,
+-         2,
+-         "😄",
+-       ],
+-     ],
++     "elements": [],
+      "text": "😄**",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+AssertionError: expected '` at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '` at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+AssertionError: expected '\ at the start of line 0: line 0: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ \ at the start of line 0: line 0: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[":smile:"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+AssertionError: expected '\ at the end of line 0: line 0: [[["c…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ \ at the end of line 0: line 0: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+AssertionError: expected '` at the start of line 0: line 0: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 0: line 0: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo
+AssertionError: expected '> at the start of line 0: line 0: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ > at the start of line 0: line 0: [[["code",false],["lang",""],["quotePrefix","> "],["startCodeBlock",false],["type","blockQuote"]],["🙂"]] but expected [[["code",false],["lang",""],["quotePrefix","> "],["startCodeBlock",false],["type","blockQuote"]],[]] || > at the start of line 1: line 1: [[["code",false],["lang",""],["quotePrefix","> "],["startCodeBlock",false],["type","blockQuote"]],["🙂"]] but expected [[["code",false],["lang",""],["quotePrefix","> "],["startCodeBlock",false],["type","blockQuote"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++   "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++   "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"\"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/37]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1: [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"> \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"quotePrefix\",\"> \"],[\"startCodeBlock\",false],[\"type\",\"blockQuote\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/37]⎯
+

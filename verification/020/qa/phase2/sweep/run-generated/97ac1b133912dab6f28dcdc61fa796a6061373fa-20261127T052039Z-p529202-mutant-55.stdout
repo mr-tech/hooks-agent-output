@@ -1,0 +1,28 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-55
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 7817ms
+     × hands the message each text of the corpus typed on content 4403ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 5 failed) 9005ms
+     × keeps the quote marker of a line in "```\n> ```" when a typed character turns it into a code line 10ms
+     × keeps the quote marker of a line in "```\n>>> ```" when a typed character turns it into a code line 3ms
+     × keeps the quote marker of a line in "```c++_\n>>> *\n _\n> ```\\\n```c++ba\n``` b" when a typed character turns it into a code line 3ms
+     × keeps a later multi-line quote marker when a multi-line quote is opened above it 3ms
+     × keeps the text with one character spliced in, for a character typed at each offset of each line of 800 seeded texts 6125ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 10 failed) 153ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 11ms
+     × at the end of a quote line that opens a fence saves what the table says 3ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 3ms
+     × at the end of a quote line that opens a fence saves what the table says 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 4ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 3ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 4ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 2ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 5ms
+
+ Test Files  3 failed | 17 passed (20)
+      Tests  16 failed | 1876 passed (1892)
+   Start at  05:49:40
+   Duration  34.62s (transform 1.18s, setup 98ms, import 6.05s, tests 51.36s, environment 6.90s)
+

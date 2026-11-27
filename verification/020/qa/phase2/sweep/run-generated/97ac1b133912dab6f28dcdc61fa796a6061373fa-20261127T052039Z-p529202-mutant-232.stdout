@@ -1,0 +1,32 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-232
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 1 failed) 8493ms
+     × starts a quoted line with no marker when a line of a multi-line quote is split 7ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 14 failed) 161ms
+     × in the middle of the first line of a multi-line quote saves what the table says 7ms
+     × at the end of a line inside a multi-line quote saves what the table says 4ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 2ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a quote line saves what the table says 4ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 3ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+     × in the middle of the first line of a multi-line quote saves what the table says 1ms
+     × at the end of a line inside a multi-line quote saves what the table says 1ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 2ms
+     × at the end of a plain line saves what the table says 1ms
+     × at the end of a plain line followed by a quote line saves what the table says 2ms
+     × in the middle of a plain line followed by two quote lines saves what the table says 2ms
+     × at the end of a quoted code line that follows another one in a fence opened on a plain line saves what the table says 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 102ms
+     × after Enter in the middle of a plain line 5ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 2 failed) 90ms
+     × for an emoji in a code block, typed one character at a time 6ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 1ms
+
+ Test Files  4 failed | 16 passed (20)
+      Tests  18 failed | 1874 passed (1892)
+     Errors  63 errors
+   Start at  08:17:11
+   Duration  36.27s (transform 1.16s, setup 94ms, import 6.09s, tests 54.28s, environment 7.10s)
+

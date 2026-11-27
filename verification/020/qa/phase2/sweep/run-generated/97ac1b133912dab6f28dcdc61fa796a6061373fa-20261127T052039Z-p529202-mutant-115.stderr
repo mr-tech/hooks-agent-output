@@ -1,0 +1,2111 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a full-markdown box over the round-trip input classes > keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a single-line box over the round-trip input classes > keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation
+AssertionError: expected [ ':smile: :smile:', '<:a:1><:b:2>' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ":smile: :smile:",
++   "<:a:1><:b:2>",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:208:23
+    206|       return !kept || editor.operations.length !== operations;
+    207|     });
+    208|     expect(unsettled).toEqual([]);
+       |                       ^
+    209|   }, 60_000);
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a full-markdown box over the round-trip input classes > keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation
+AssertionError: expected [ …(54) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "## _||*[a 🙂 b](https://x.y)https://x.y/a(b)c*||_ <@&1558266761101447248> [a 🙂 b](https://example.com/a_b)
++ ## _*1️⃣ 🙂* ™",
++   "# ~~**<#1558266761101447248> [🙂](https://x.y)** [a 🙂 b](https://example.com/a_b)~~
++   - 1️⃣
++ ## _~~` lead❤️` x_y <id:guide>~~ 🙂 [a](https://x.y/a*b*c/🙂)_ [a](https://x.y/a*b*c/🙂) <a:dance:1558266761101447248>",
++   "*~~_\\_x\\_ 1️⃣_~~ 🙂 https://example.com/a_b ❤",
++   "-# ||**👍🏽 [a](https://example.com/a_b/🙂)** tail  @everyone|| https://x.y/a*b*c 🙂
++ ## ``__\\(x\\( <:hooks:1558266761101447248>__ <game:1558266761101447248>``",
++   "**_**https://x.y 🙂** https://example.com/a_b 🙂<@1558266761101447248>**
++ **``__<id:guide> <id:browse>`` 🇬🇧<t:1700000000:s>
++ *<id:home> <t:1700000000:S> \\:x\\: ™",
++   "1. __**~~1️⃣ \\>x\\>~~** ❤️__
++ ___`<t:1700000000:d> 🏴󠁧󠁢󠁥󠁮󠁧󠁿 <id:home> é__ [text](<https://example.com>) @here_
++ ❤️",
++   "-# __:🙂:👍🏽__",
++   "> C++
++ > ~~https://x.y/a*b*c 🙂 \\(x\\(~~
++ ||https://x.y/a*b*c 🙂<@1558266761101447248>|| [:smile:](https://example.com/a_b) :🙂:",
++   "  - **:🙂: 🙂 https://x.y/a*b*c** <:hooks:1558266761101447248>
++ ## __<@$1558266761101447248>:smile:__ https://example.com/path?q=1&r=2#f",
++   "- 🏴󠁧󠁢󠁥󠁮󠁧󠁿https://example.com/path?q=1&r=2#f
++ ## ||C++
++ # ~~___https://x.y 🙂_~~ \\*x\\* https://x.y 🙂",
++   "<:hooks:1558266761101447248>
++ 1. <#1558266761101447248>
++ 🪿https://example.com/a_b 🙂",
++   "# __*🙂 https://x.y/a*b*c https://example.com* 🙂 https://example.com/a_b__ [<:hooks:1558266761101447248>](https://x.y/a*b*c) [a 🙂 b](https://example.com/a_b)
++ - 🙂",
++   "1. ||_<@!1558266761101447248> 🙂 https://example.com/a_b_ :smile:</ping:1558266761101447248>|| https://example.com
++ ### `**__snake_casehttps://x.y/a*b*c🙂 :🙂:**` \\>x\\>",
++   "||🙂 https://x.y/a*b*c <t:1700000000:S>|| 🙂 https://example.com/a_bhttps://example.com
++ -# ||<@1558266761101447248> 2 < 3|| \\>x\\> lead
++   - __`<a:dance:1558266761101447248>`__",
++   "~~``x_y`` @here https://x.y 🙂~~
++ __**\\#x\\# :smile:__ 👍🏽
++ - \\_x\\_日本",
++   "-# **👨‍👩‍👧 :🙂: snake_case",
++   "||**__x_y\\#x\\#__ ❤️** <t:1700000000:T><id:linked-roles>|| ❤️ 2 < 3
++ - ` lead`",
++   "_❤️ <t:1700000000:R> <@1558266761101447248>[:smile:](https://example.com/a_b)
++ -# **_<t:1700000000:R>_ 🙂 https://x.y/a*b*c 🪿 👍🏽",
++   "-# ~~``*[<:hooks:1558266761101447248>](https://example.com/a_b) \\:x\\:`` <a:dance:1558266761101447248>word~~ https://x.y/a*b*c 🙂 https://x.y 🙂
++ ***https://x.y🙂❤️** [a 🙂 b](https://x.y)",
++   "1. __❤️__ 🇬🇧 \\`x\\`",
++   "-# _https://example.com
++ -# **https://x.y/a*b*c🙂** word [<:hooks:1558266761101447248>](https://example.com/a_b)
++ ___~~1️⃣~~ 1️⃣ <game:1558266761101447248>",
++   "> ~~[a](https://x.y/🙂)~~
++ -# __||\\<x\\<||__ \\)x\\) snake_case
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>",
++   "  - ~~\\#x\\# <:hooks:1558266761101447248> :🙂:",
++   "<t:-1:f> 日本
++ 1. *_❤️ snake_case_* </ping:1558266761101447248> 🙂",
++   "# *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>``
++ `__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:",
++   "__🙂 https://x.y 1️⃣__ <@$1558266761101447248>
++ -# ~~2 < 3~~
++ ``<id:guide>https://x.y/a*b*c 🙂`` <t:1700000000:Z> :smile:",
++   "  - **||[a](https://example.com/a_b/🙂) 🙂 https://x.y** 🪿 @here
++ -# 🙂 https://x.y/a*b*c",
++   "<@!1558266761101447248> <t:1700000000:t>
++ -# ~~👨‍👩‍👧 https://x.y 🙂",
++   "# <game:1558266761101447248>
++ _`\\*x\\*` <a:dance:1558266761101447248>🙂 https://x.y/a*b*c_",
++   "### 🏴󠁧󠁢󠁥󠁮󠁧󠁿
++ _*||👨‍👩‍👧 \\~x\\~ https://example.com/a_b🙂* <id:customize> 🙂 https://example.com/a_b_",
++   "*<id:home>*
++ # __<id:customize> [<:hooks:1558266761101447248>](https://x.y/a*b*c)__ 1️⃣ <a:dance:1558266761101447248>",
++   "# https://x.y/a(b)c <id:linked-roles>
++ _***❤️ <@1558266761101447248>*** 🪿 @everyone_ <a:dance:1558266761101447248>",
++   "### ~~https://x.y 🙂 [:smile:](https://example.com/a_b)~~ </ping:1558266761101447248> 🪿",
++   "### *``~~https://x.y/a(b)c~~`` :smile:* :smile:",
++   "### ||||❤️ 1️⃣||
++ <@1558266761101447248>
++ > __<t:1700000000:D>__",
++   "- `_~~<t:1700000000:F> 🙂 https://x.y~~ x_y \\*x\\* 🇬🇧
++ - <t:-1:f> \\`x\\`",
++   "||👨‍👩‍👧 [<:hooks:1558266761101447248>](https://x.y/a*b*c) 🙂 https://x.y/a*b*c
++   - ||🪿||",
++   "  - ~~~~``[text](<https://example.com>)`` ❤[🙂](https://example.com/a_b)~~ [a 🙂 b](https://x.y) [a 🙂 b](https://example.com/a_b)~~ 1️⃣ 🙂 https://example.com/a_b
++ # ``a*b",
++   "-# **🪿 [a](https://x.y/a*b*c/🙂)** <t:1700000000:R>
++ > ||\\#x\\# \\#x\\#[:smile:](https://example.com/a_b)
++ ~~https://example.com/a_b 🙂~~ \\[x\\[ 🇬🇧",
++   "### hello world
++ ### ~~❤ <a:dance:1558266761101447248>~~ <t:1700000000:Z> 🪿",
++   "<#1558266761101447248>
++ -# x_y 🙂
++ - _<id:guide> a_ :🙂:🏴󠁧󠁢󠁥󠁮󠁧󠁿",
++   "___~~<t:1700000000:R><:hooks:1558266761101447248>~~ 🇬🇧___
++ > `https://example.com/a_b 🙂 [🙂](https://x.y) <t:-1:f>",
++   "- `👍🏽 <game:1558266761101447248> https://x.y/a*b*c 🙂",
++   "**2 < 3\\]x\\]
++ __`🏴󠁧󠁢󠁥󠁮󠁧󠁿 👍🏽 \\|x\\| <:hooks:1558266761101447248>__ [🙂](https://x.y/a*b*c)
++   - [**bold** label](https://example.com)",
++   "||👨‍👩‍👧 <id:customize>|| 🙂 \\[x\\[
++ -# snake_case
++ ## ||``<id:home> 日本``||",
++   "- ~~*❤️ 2 < 3 🙂 https://x.y/a*b*c~~ 日本<@!1558266761101447248>",
++   "# ~~\\:x\\:
++   - **https://example.com/a_b🙂**
++ # ||***https://x.y. :🙂:* 🏴󠁧󠁢󠁥󠁮󠁧󠁿 <t:1700000000:S>é",
++   "__**a*b [text](https://example.com \"a title\")* x_y*__ ❤️ <:hooks:1558266761101447248>
++ <t:1700000000:t>",
++   "## ~~<:hooks:1558266761101447248> 🏴󠁧󠁢󠁥󠁮󠁧󠁿~~",
++   "- *1️⃣ https://x.y 🙂*",
++   "__||*🙂 https://example.com/a_b*|| 1️⃣",
++   "# __||*[text](https://example.com) https://x.y/a*b*c 🙂* [a 🙂 b](https://x.y) 🙂
++ # ||[dev](dev://branch/main) [<:hooks:1558266761101447248>](https://x.y)",
++   "1. _||[:smile:](https://x.y) 🙂|| 🙂 https://x.y
++ # _<t:1700000000:t>",
++   "__*:smile:__ https://example.com/a_b 🙂 <t:1700000000:d>
++ https://example.com/a_b🙂C++
++ \\~x\\~",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:208:23
+    206|       return !kept || editor.operations.length !== operations;
+    207|     });
+    208|     expect(unsettled).toEqual([]);
+       |                       ^
+    209|   }, 60_000);
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a full-markdown box over the round-trip input classes > keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation
+AssertionError: expected [ ':thumbsup:🏻 x', …(628) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ":thumbsup:🏻 x",
++   "❤️:b:a:skin-tone-1a_:a",
++   "\\:m:ao:*<:x:123>:up_",
++   "#:skin-tone-1:ok:*.:ok:",
++   "\\ :up:up:o:ok:o",
++   "❤️:oka:m🔥:x.\\",
++   "thumbsup:.#_:ok<:x:123>🙂a",
++   ":cool❤️_🙂:o:a#\\",
++   ":x*.:b🙂:ok:",
++   "<:x:123>:o:up:skin-tone-1🔥_:xo:",
++   "thumbsup::m:skin-tone-1👍🏻:id:cool ",
++   "*:ok:🙂",
++   " 🔥:o<:x:123>:100",
++   "*:skin-tone-1~~<:x:123>👍🏻~~\\",
++   "🙂🙂_",
++   ":ok:🔥",
++   "_🔥a:ok:\\:m~~",
++   "🙂:skin-tone-1::👍🏻:id:up",
++   "thumbsup::mthumbsup:thumbsup::o::🔥",
++   "\\:x:up<:x:123>:id❤️~~ ",
++   "thumbsup::cool:ok:🙂a",
++   "*❤️:skin-tone-1:b:100:o",
++   ":100:o*:ok: :o❤️:o",
++   ":~~:okthumbsup::100:skin-tone-1🙂",
++   "o:ok::id:100🙂",
++   ".👍🏻🙂 🙂~~##",
++   ":m..:🙂 🙂~~",
++   "<:x:123>👍🏻:.:100a",
++   ":cool::m:x",
++   "🔥:100ok:a  ok:🙂",
++   "🙂:coola:cool:a:m:skin-tone-1:x",
++   ":cool:skin-tone-1:cool:skin-tone-1:x*:b",
++   ":ok::up:ok :oo::m",
++   "*:ok::cool:x",
++   ":m🔥:cool:ok:.ok:.",
++   "❤️#o:thumbsup:~~❤️:cool🙂",
++   "🔥:o:x:b:upo:",
++   "o::ok::❤️:skin-tone-1:a_",
++   ":o:cool\\#:up:m 🔥",
++   ":100:b👍🏻🙂_thumbsup:",
++   "🙂:up:o🙂ok:<:x:123>:cool:o",
++   "<:x:123>:o:m#:idok::a",
++   ":ok:🙂*",
++   ":skin-tone-1:100🙂:ok:🙂~~❤️~~",
++   "<:x:123>:100:x:a:",
++   " 👍🏻❤️ 🔥:cool:b",
++   "🙂 🙂:a ~~",
++   "ok::ok:o#a<:x:123>ok:",
++   "<:x:123>:ok:🔥:b",
++   "<:x:123>:ok::b:ok::ok:m",
++   ":m🙂:ok:#:m:ok:100:cool",
++   "thumbsup::ok🔥a🙂:xok:",
++   "::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1",
++   "🙂:b:ok:👍🏻",
++   "<:x:123>🙂:id",
++   ":x:100\\❤️👍🏻",
++   "*🙂:ok:a_thumbsup:a.",
++   "🔥<:x:123>",
++   ":ok::cool\\<:x:123>",
++   "_👍🏻:m:ok:",
++   "🙂:m~~:ok.<:x:123>",
++   "#_:m:id:id*:a:skin-tone-1",
++   ":up<:x:123>:a:ok:<:x:123>🔥",
++   ":up :a👍🏻:ok:m",
++   "<:x:123>:o:a",
++   "thumbsup::m:a:b❤️a:m",
++   ":100:ok::up:m:m",
++   ":x🔥:a<:x:123>thumbsup:",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a",
++   ":m👍🏻:o :x:ok:👍🏻:skin-tone-1",
++   ":b::a:id:skin-tone-1:o:ok:",
++   "🔥thumbsup::100:ok:",
++   "_❤️:ok:o:a.👍🏻",
++   ":b:up🔥",
++   "*<:x:123><:x:123> 🔥o:_",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>",
++   ":o:id:o<:x:123>🔥:x",
++   "a🙂❤️:skin-tone-1:100:b",
++   "❤️thumbsup::cool thumbsup:ok:\\:m",
++   ":skin-tone-1🙂thumbsup:ok:\\",
++   "👍🏻👍🏻:o",
++   "ok:#.<:x:123>:a:m:a*",
++   "*🔥❤️👍🏻:x🔥",
++   ":id:o:cool:",
++   "👍🏻\\ thumbsup::ok:🔥",
++   ":up:ba🔥",
++   ":id🔥🔥:ao::ok:🙂:b",
++   ":ok:cool🙂#<:x:123>",
++   "*:🙂::o:ok",
++   "_:id🙂❤️o::id:ok:o:",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*",
++   ":o:x~~:ok:🔥:up _",
++   ":xo:\\~~~~:ok:🙂",
++   "🙂❤️:xo::❤️:skin-tone-1",
++   "#<:x:123>.:up🔥:.",
++   "::x👍🏻:cool:b🔥",
++   ":up<:x:123>#:id:*:m",
++   ":id :id👍🏻_🔥_",
++   ":o:100❤️",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>",
++   "thumbsup::m:100:up:a:b:id",
++   "🙂👍🏻*:ok::m:cool",
++   "❤️:100:skin-tone-1ok::100:b::cool",
++   "<:x:123>:up:100o:",
++   ":up~~:o:x<:x:123>:up",
++   ":cool:ok:m:a",
++   "<:x:123>~~:b:ok::x thumbsup:",
++   ":up🙂:a:o:b#",
++   ":ok👍🏻👍🏻:bo:",
++   "_:id:id👍🏻 _:skin-tone-1",
++   ":100👍🏻:mo:",
++   "ok::ok::bthumbsup:❤️#o:",
++   "🔥:up\\:b🙂:oko::ok",
++   ":cool:100:id:bthumbsup:",
++   ":skin-tone-1:b:🙂:up🔥_",
++   "*thumbsup:~~:skin-tone-1🙂::ok:",
++   "🔥:thumbsup:🔥.#:ok::x",
++   "#o:thumbsup::b:m",
++   ":x👍🏻:ok:::a.:id",
++   ":100#:x:100ok::a:skin-tone-1ok:",
++   ".:x👍🏻#❤️<:x:123>",
++   "\\.:cool:id:ok:id\\",
++   ":b:mok::m:ok thumbsup::ok",
++   ":cool<:x:123>:id:#",
++   "a :cool:100:b👍🏻:m\\",
++   ".:id:o<:x:123>:o:id",
++   ":ok:a🔥 <:x:123>:a:o",
++   ":100:b👍🏻_",
++   ":id<:x:123>:xok::id:x:ok:a",
++   ":ok:❤️ok:*:ok:",
++   "_:ok::ok:id#:skin-tone-1.🔥",
++   ":b :b<:x:123><:x:123>",
++   ":ok::up:id",
++   ":x:100❤️:x:100",
++   "~~:ok:<:x:123><:x:123>",
++   "ok:🙂.:cool<:x:123>:ok:",
++   "ok:thumbsup::o:up🙂.",
++   "_:*~~:ok:👍🏻*",
++   "👍🏻:a:ok_:m:a",
++   ":ok:a:ok::a:id:ok:",
++   "<:x:123>:100.:ok::x\\<:x:123>:100",
++   "❤️🔥a:coolo::ba",
++   ".🔥👍🏻 ❤️:skin-tone-1a:ok:",
++   "❤️ :up:m\\:up:",
++   "❤️:a👍🏻#:b:100🙂_",
++   "~~🔥:x:x:ok::upthumbsup:",
++   "\\❤️:o<:x:123> a🔥",
++   "_a❤️:ok:🙂thumbsup::m",
++   ":cool:skin-tone-1❤️:bok::",
++   "👍🏻:up:a#",
++   ":x🙂🔥*:skin-tone-1 ",
++   "<:x:123>:cool🔥",
++   ":cool:ok:*:100:a__",
++   "ok::cool*:x<:x:123><:x:123>👍🏻<:x:123>",
++   ":ok:cool*🔥_ ",
++   ":100thumbsup::100:cool~~🔥",
++   ":a:m:ida:x:x",
++   ":ok:\\🙂:x:b:m:100",
++   ":a:ok:<:x:123><:x:123>🔥",
++   "❤️ok::100:skin-tone-1a:m",
++   ":skin-tone-1.<:x:123>:ok:_\\🔥.",
++   ":o_:b:o:cool:okok: ",
++   ":id_👍🏻:id:b",
++   ":*:o:100::x<:x:123> ",
++   ":cool:b:cool:up",
++   " ok::b:cool<:x:123>:skin-tone-1_",
++   "thumbsup:a:a<:x:123>:a",
++   ":::ok:ok👍🏻",
++   ":a<:x:123>~~👍🏻:100thumbsup:",
++   "a*🙂#❤️thumbsup:",
++   ":\\*❤️:ok:ok:id",
++   "<:x:123>👍🏻ok:~~a:o",
++   "o::cool:up:a.:ok::ok:_",
++   "thumbsup:_🙂🔥:b",
++   ":o:b👍🏻~~:m:skin-tone-1",
++   "::x👍🏻.:a:skin-tone-1🙂:m",
++   ":thumbsup::m:id#",
++   ":id:id:a:up# thumbsup::id",
++   "🔥:m<:x:123><:x:123>thumbsup::ok:o:a",
++   ":x:up:o<:x:123> a",
++   ":m~~:ok:a.*:100:o",
++   "ok::cool:bo::skin-tone-1 :b:b",
++   "_:skin-tone-1🔥\\:m👍🏻",
++   ":skin-tone-1thumbsup::up:o🙂:up#:",
++   ":cool👍🏻thumbsup::bo:a",
++   "👍🏻:b:ok::m:100_:b",
++   ":ok::athumbsup::up❤️:",
++   ":ok::b❤️❤️a:ok<:x:123>_",
++   ":ok:#👍🏻o:*ao:",
++   ":skin-tone-1~~thumbsup:🔥:x:skin-tone-1:ok",
++   ":upok::up:ok❤️:a:cool",
++   "~~:skin-tone-1ok::cool🔥❤️:up",
++   "a~~o::ok:<:x:123>:o:100:cool",
++   "a#:id🙂👍🏻:100\\*",
++   "o:ok:a<:x:123>",
++   "::a:a:ok:cool<:x:123>",
++   "<:x:123>~~*:id:ok",
++   "🙂:skin-tone-1o:🔥❤️",
++   "\\:ok:<:x:123>:up:o",
++   "🙂:id👍🏻:100\\:b",
++   ":ok:#:up ❤️👍🏻",
++   "❤️<:x:123>:up :up\\#:a",
++   "*:o:cool:id:cool~~🙂",
++   "thumbsup:::oka:100:ok:ok:",
++   "🔥<:x:123> :skin-tone-1a🙂",
++   ":*🙂:b:a❤️❤️",
++   ":o:mo:❤️:cool_o::a",
++   "o:❤️ a:100🔥:o❤️",
++   "thumbsup::ok::x_:x.:b👍🏻",
++   "❤️❤️:ok:skin-tone-1:id::x",
++   ":othumbsup:👍🏻<:x:123>*o::100.",
++   "👍🏻~~🙂a<:x:123>:coolo:",
++   "<:x:123>ok:🔥thumbsup::100 ",
++   "❤️🙂##\\",
++   ".:b👍🏻👍🏻thumbsup::b:ok",
++   ":xo::m🙂~~~~:m:m",
++   " _thumbsup:o: 🙂",
++   "👍🏻❤️*🙂:b:",
++   ":ok:cool:m🙂:m🔥thumbsup:👍🏻",
++   "👍🏻🔥 :100a",
++   "🔥🙂#:xthumbsup::id:a",
++   "❤️:cool:a<:x:123>:a<:x:123>",
++   "*~~:up🙂👍🏻ok:.:up",
++   ":a:a:up:a",
++   "\\ :cool:up:skin-tone-1:id:oka",
++   "🔥:up:up",
++   ":m:ok🙂",
++   "~~🙂🔥:skin-tone-1",
++   "❤️.<:x:123>🙂",
++   "❤️:ok:#<:x:123>",
++   ":o:id:x_:#🔥",
++   "_:aok::a:x:ok👍🏻",
++   "❤️:m<:x:123>.:id\\🙂🙂",
++   ":ok:100:ok::b*::id ",
++   "<:x:123>:o:100:o👍🏻a*",
++   "\\:xthumbsup:ok::a:m<:x:123>:cool",
++   ":o:up:m:ok\\:o:skin-tone-1:ok",
++   ":o\\:b🔥:thumbsup::a",
++   ":b<:x:123>:cool:o🙂\\",
++   ":*:skin-tone-1:skin-tone-1_*👍🏻:ok:",
++   "o:o::up👍🏻",
++   ":skin-tone-1👍🏻:b:ok:_<:x:123>",
++   "<:x:123>:100aok:<:x:123>🙂#",
++   "👍🏻🔥",
++   ":ok👍🏻o:#* 👍🏻\\",
++   "❤️:x:ok",
++   "👍🏻o::ok:",
++   "#:x:o❤️ok::ok:m",
++   ":skin-tone-1❤️🔥*:up <:x:123>",
++   ":up:ok:👍🏻a:skin-tone-1",
++   "👍🏻🔥:bthumbsup::ok:",
++   "❤️:m:ok:o👍🏻",
++   ".🔥:ok:_",
++   ":<:x:123>:100:x*.",
++   "o:o:\\👍🏻<:x:123>:ok::cool",
++   ":o:a:100:cool#:cool<:x:123>:cool",
++   "a<:x:123>aok::ok:a❤️",
++   "ok:👍🏻:a:up:aa",
++   ":ok:.:100❤️🙂:ok",
++   "❤️#:ok:",
++   "<:x:123>:m :a:id",
++   "👍🏻#👍🏻",
++   ":m_\\:ok👍🏻:x:skin-tone-1:",
++   "\\ <:x:123>:ba:100",
++   ".\\:m ❤️<:x:123>:cool~~",
++   ".🙂❤️",
++   "❤️🔥:*:ok:ok:🙂_",
++   "❤️🙂",
++   "🙂:a:",
++   "<:x:123>:thumbsup:ok:",
++   ":b:a::100:id:b",
++   "*:ok::a:o",
++   "🙂:skin-tone-1:skin-tone-1_:ok:100",
++   "🙂:ok::100#:cool:100<:x:123>",
++   ":b:skin-tone-1:id:100:o~~:id:skin-tone-1",
++   ":ok::ok::o❤️:a🔥\\:id",
++   "thumbsup:🙂:up:ok:👍🏻*~~",
++   "ok:🙂ok::cool:cool:id",
++   ".:skin-tone-1::skin-tone-1❤️:skin-tone-1👍🏻",
++   ":up:100 :id:ok:❤️",
++   ":ok.:o:ok::skin-tone-1👍🏻:coola",
++   "_:skin-tone-1👍🏻ok:o::ok:m:b",
++   ":id🔥:b:o~~..",
++   " :ma👍🏻:skin-tone-1🙂",
++   "~~~~❤️o::skin-tone-1🙂.",
++   "~~:skin-tone-1:m<:x:123>🔥",
++   "~~:a::id❤️",
++   ":cool:cool:<:x:123>:cool:skin-tone-1:",
++   ":skin-tone-1🔥:b:o",
++   "🙂::ok👍🏻",
++   "a👍🏻❤️:b",
++   "::x:a❤️:🙂:100:up",
++   ":100#:skin-tone-1:cool:id:up🔥_",
++   ":m:skin-tone-1ok::❤️:ma\\",
++   "<:x:123>:a👍🏻",
++   "\\<:x:123>:\\:o:o:ok:o:",
++   ":up#❤️:100:up❤️:x:100",
++   ":a🔥 <:x:123>#.",
++   "🙂o:a🙂_:up:",
++   ":ok:100o:ok:",
++   "❤️#o::100:ok🔥 :ok",
++   "a:b:skin-tone-1~~#<:x:123>",
++   "<:x:123>:o:x:mthumbsup:",
++   ":a:id# .🙂o:\\",
++   ":🔥::id:a❤️",
++   "🔥❤️:o\\",
++   ":up<:x:123>:skin-tone-1🔥**:b",
++   ":thumbsup:~~🙂a🔥:m",
++   ":b*:100❤️_:100:ok::100",
++   ":ok::cool❤️👍🏻:cool_",
++   "o:❤️*:skin-tone-1:id:o🔥",
++   ":ok:<:x:123>",
++   "#:x:cool:ok::up:ok~~",
++   "..❤️:100ok::x👍🏻",
++   ":b:x~~:bo:",
++   "👍🏻:upa#:100👍🏻:o:id",
++   "thumbsup::skin-tone-1:cool:o:a:x*",
++   "❤️🔥:ok*a",
++   ":x<:x:123>:cool:b",
++   "thumbsup:ok:a:id:b",
++   "o:\\:m🙂:a:id:cool<:x:123>",
++   "❤️:m👍🏻 ❤️:id",
++   "👍🏻<:x:123>:up",
++   ":o:x:mo:🔥<:x:123>:o",
++   "#:m👍🏻❤️:m_:b",
++   "\\<:x:123>~~👍🏻\\",
++   ":o:m~~:ok::x:🔥thumbsup:",
++   "🔥.❤️",
++   "❤️❤️ok:thumbsup:#",
++   "🔥:cool❤️❤️:a",
++   ":m:b🔥:cool<:x:123>ok:~~:id",
++   "❤️:o:up",
++   "🔥:skin-tone-1:ok:up_.:ok:",
++   ":mthumbsup:🔥:x:id",
++   "#_*_:ok::id:ok:",
++   ":a:x~~:x❤️:id\\:id",
++   "<:x:123><:x:123>",
++   ":100:bthumbsup::cool::x",
++   "~~:ok::o:athumbsup::ok",
++   ":x:skin-tone-1<:x:123>ok: \\:x",
++   "👍🏻:up❤️:ok:",
++   "🙂~~:b:id",
++   "<:x:123>:ok:a:100:a#",
++   "🔥*:skin-tone-1:cool:b\\ok:",
++   ":m:up\\#:id🔥",
++   ":b:x*:cool::",
++   ":a:o:b:a:skin-tone-1",
++   ":up:ok~~##:cool:",
++   ":id.:id❤️_:ok:ok",
++   "❤️:up:x\\👍🏻:skin-tone-1o:.",
++   "❤️:id:a:skin-tone-1#\\:m~~",
++   ":x🔥❤️:coolo:#:id:up",
++   " :x:id🔥#\\",
++   "~~🙂:skin-tone-1:o:idthumbsup:thumbsup:",
++   ":ok:xa:skin-tone-1👍🏻🔥",
++   ":athumbsup::id:b❤️.",
++   ".~~.:a:x🔥:cool",
++   ":m:100:up❤️:skin-tone-1👍🏻ok:",
++   "._❤️❤️:ok:ok:ok:",
++   ".:b:ok:🙂::ok:",
++   "~~#:ok:#::m:cool",
++   ":b🔥\\:oko:<:x:123>_",
++   "ok:🔥ok:\\👍🏻",
++   ":m<:x:123> :ok:o::up:o_",
++   ":skin-tone-1:a:ok:<:x:123>🔥<:x:123>~~",
++   "🔥:ok~~:100:skin-tone-1",
++   ":up_:a:b🔥🙂*🙂",
++   "ok:~~~~:cool:cool:o:x",
++   "🔥:b.:ok#<:x:123> ",
++   ":ok:ok:<:x:123>",
++   "a:o:m\\👍🏻 ",
++   "thumbsup::up:a :ok:skin-tone-1🙂_",
++   "🔥:a🔥:b.",
++   ":idaa.:ok:up:x:o",
++   "❤️🔥 ",
++   "a_:skin-tone-1:id:x🙂<:x:123>",
++   "🔥o:🔥 :skin-tone-1",
++   ":id:ok::a<:x:123> :",
++   "❤️<:x:123>",
++   "🙂*thumbsup::id:id*:a:100",
++   ":b<:x:123>:ok:.",
++   ".:up🙂👍🏻:up:m🔥:a",
++   "🔥👍🏻",
++   " :ok:.:id👍🏻",
++   "a:x:100 :b:ok",
++   "ok::a:ok::o🔥:x",
++   ":x:ok: :x:b❤️🔥",
++   "a:ok::b:idthumbsup::❤️ ",
++   ":100:x~~❤️",
++   "::o::upok::ok::ok",
++   ":a🙂~~:b:ok:100",
++   "~~:ok::up:xthumbsup:ok:\\#",
++   ".🔥:cool:m❤️:ok:",
++   ":a:id:100:a_🙂",
++   ":id::100:ok:*<:x:123>:b",
++   ":ok:👍🏻:x o::~~thumbsup:",
++   ":up:100:b🔥~~",
++   "<:x:123>::m:a:idthumbsup::b#",
++   "a.*:skin-tone-1:a:x:b:o",
++   ":m~~:id:b<:x:123>\\<:x:123>",
++   " 👍🏻:id👍🏻:cool❤️",
++   "👍🏻❤️:ok_:a.*",
++   ":cool🔥:ido:\\:ok:up:m",
++   "\\<:x:123>:m:100:ok:",
++   "👍🏻thumbsup:thumbsup:ok:🔥🙂:a",
++   ":m:coolthumbsup:🔥<:x:123>o:.:o",
++   " 🔥:100:ok::cool",
++   "::up:cool❤️:o:cool",
++   "❤️ 👍🏻:ok:thumbsup:a:x",
++   ":100:o:skin-tone-1:m:up\\#",
++   "o:#👍🏻a:ok::ok:",
++   "👍🏻:ido:🙂o:",
++   ":a:x<:x:123>.",
++   ":a:up<:x:123>*:100:m:ok:a",
++   "❤️ok::b_a:ok:ok",
++   "🔥 o:👍🏻::b:",
++   "*a👍🏻<:x:123>",
++   ":id:up:o:b:a~~::cool",
++   ":ok:ok::up:b",
++   "#_:a:cool🔥:ida",
++   "thumbsup:#:b👍🏻a👍🏻:ok:",
++   "🔥🙂\\",
++   ":b:x<:x:123>~~#:m:id:100",
++   "🔥:ok: :ok: :ok🔥",
++   "❤️<:x:123>*",
++   ".❤️.:ok:o",
++   ":o:ok::okok:❤️:id",
++   ":o:100:id❤️:ok👍🏻",
++   ":ok<:x:123>:100:cool:o:ok:<:x:123>👍🏻",
++   "a👍🏻:id:cool<:x:123>",
++   "~~:id:100:ok❤️~~*:",
++   "~~👍🏻❤️🔥:m:skin-tone-1",
++   ":ok:o::o🔥🙂:",
++   ":b*:100thumbsup:~~:100:ok:❤️",
++   "#👍🏻:a:skin-tone-1\\:ok::m❤️",
++   ":m:cool:ok::ok:\\a:mok:",
++   ":a🔥:x:x:ok:a:m:a",
++   ":a👍🏻:ok<:x:123>ok::a<:x:123>",
++   ":up~~#.<:x:123> :o🔥",
++   "\\:a:a:ok :cool❤️<:x:123>",
++   ":b:ok<:x:123>:a<:x:123>:ok:",
++   "🙂:up:up",
++   "ok::x<:x:123>_~~ok:<:x:123>.",
++   "#❤️~~🙂:id:b:o",
++   ":ok:up🔥🔥ok:👍🏻",
++   "~~:skin-tone-1a:cool<:x:123>🙂:ok::ok",
++   "🔥:m:a",
++   "👍🏻ok:.:b:b",
++   "🙂:cool👍🏻:o",
++   ":m.:100🙂_#<:x:123>",
++   ":cool:upo:_:100🔥 <:x:123>",
++   ":skin-tone-1:up::up:m👍🏻🔥",
++   ":cool<:x:123>:ok*❤️:b~~:id",
++   "thumbsup::a:100thumbsup:a:ok",
++   "👍🏻ok::x🙂",
++   ":up:id:ok:a\\",
++   "🔥:ok:id.",
++   ":o:👍🏻_*:100",
++   ".🔥thumbsup:🙂🙂👍🏻:ok:",
++   "ok:ok:a:skin-tone-1:ok:skin-tone-1:cool",
++   "🙂:up:upa👍🏻:coola❤️",
++   "🔥:ok::a:up:id:skin-tone-1:cool",
++   ":id~~:m:id:x:o\\.",
++   "🙂🙂❤️:ok:🔥:",
++   ":b🔥ok:.:100:_",
++   " \\ok::cool:ba<:x:123>:m",
++   "<:x:123>*👍🏻",
++   "o::ok:up❤️",
++   "ok::cool:x:a\\<:x:123><:x:123>",
++   "<:x:123>:100:b❤️ok::up",
++   ":x:x🙂<:x:123>:o<:x:123>",
++   ":up:🙂ok::up",
++   "🙂:id*~~:ok::x:ok:",
++   ":100:id:ok::ok::aa:o",
++   "🙂:ok:",
++   "*<:x:123>#🙂a",
++   ".🔥a<:x:123>🔥:xo:#",
++   "o::up:cool:id:",
++   "❤️a:cool👍🏻",
++   ":100:up:up:m:b:up:coola",
++   ":id:b.:ok:_a🔥:skin-tone-1",
++   ":id:_thumbsup:🔥__",
++   ":ok::ida<:x:123>",
++   ":a:👍🏻:\\ok::ok::a",
++   "#:id:b:skin-tone-1:up<:x:123>_",
++   ":ok:.o::ok:\\~~:id",
++   ":x🔥~~:o:a:ok_o:",
++   "<:x:123>:a:m*.o:",
++   "👍🏻❤️~~<:x:123>a:cool:100",
++   ":up👍🏻:skin-tone-1:100:m:ok",
++   "🙂:ok:❤️",
++   "~~🔥🔥*#:a.:up",
++   ":up~~❤️:up:id:a🙂",
++   "🙂:skin-tone-1👍🏻:mthumbsup:",
++   ":ok::x:🙂o: :skin-tone-1:skin-tone-1",
++   "👍🏻o:a:<:x:123>🔥",
++   ":coolo:👍🏻🙂",
++   ":skin-tone-1:a👍🏻🔥",
++   ":x*:100<:x:123>:a:skin-tone-1:skin-tone-1:up",
++   "thumbsup::ok::a:mok::up🔥",
++   "ok:o::up#👍🏻\\",
++   ":m❤️o:❤️",
++   " #\\:ok👍🏻:b:a",
++   ":o:id:m<:x:123>:a_:b",
++   ":x:id:id:up:skin-tone-1o::skin-tone-1",
++   "ok::o:o👍🏻.❤️",
++   "ok:_❤️🔥*🔥",
++   ":cool:up::cool❤️:up:bthumbsup:",
++   ":up👍🏻.:ok:\\:ok\\",
++   ":skin-tone-1_:m :up:a:a<:x:123>",
++   ":a:m❤️:cool",
++   ":skin-tone-1:upthumbsup::ok:_👍🏻",
++   ":xthumbsup:\\*<:x:123>ok:thumbsup:",
++   "thumbsup:🔥#:o*:ok::id",
++   ":a:cool:ok:ok:",
++   ":x:id:skin-tone-1:id:b ",
++   "ok::🔥:id🙂",
++   "<:x:123>:skin-tone-1❤️",
++   ":o❤️ :cool:o:cool*🔥",
++   "<:x:123>👍🏻_",
++   ":cool:o:a:b",
++   "<:x:123>:cool:skin-tone-1::100:a_",
++   "❤️:id🔥_",
++   ":100:a.ok:🙂:oo:*",
++   ":ok::x:coola\\",
++   "🔥🙂:skin-tone-1",
++   "👍🏻:skin-tone-1:a🙂",
++   "🙂*:id:a:ok:ok:",
++   ":up:ok::a_🙂🔥*",
++   "*:ok🙂<:x:123>🙂:id:skin-tone-1:skin-tone-1",
++   "~~\\#❤️🔥:o:o",
++   "❤️:cool:cool",
++   ":o ::up:a~~ ❤️",
++   ":b❤️~~#🙂:cool",
++   ":up::upo::skin-tone-1#:m:cool",
++   "👍🏻*.:cool:up:b:b",
++   "_:up:o👍🏻:a:cool\\:ok:",
++   ":bthumbsup::cool:up❤️:skin-tone-1:skin-tone-1",
++   ":o:100:cool*:b:a#_",
++   ":o:🙂 <:x:123> _ok:",
++   "🔥~~aa🙂:a:a",
++   "👍🏻ok::up<:x:123>:100:100:x:cool",
++   ":100🔥<:x:123>",
++   ":b:a~~🙂:a_",
++   ":ok::cool:100:m~~",
++   "<:x:123>:ok:<:x:123>",
++   ":ok:::a::x",
++   "_:o:m:ba🙂:id:ok:",
++   "<:x:123>.🔥",
++   ":🔥:up:id#:id~~🔥",
++   "a::o:ok:\\_.🔥",
++   "👍🏻~~:cool:ao::up.",
++   "<:x:123>#~~a:skin-tone-1:cool:b",
++   ".:up:b:up:cool:m:id",
++   "<:x:123>:cool❤️:b :cool.",
++   ":id:b👍🏻~~:a:x:up",
++   ":ok:<:x:123>o:::cool_\\",
++   "❤️:o:ido:*",
++   ".thumbsup::up:a#🙂\\:cool",
++   "ok:🔥:a~~🔥#",
++   "*:x_<:x:123><:x:123>",
++   ":id:100<:x:123>:ok:a:cool❤️",
++   ":up:x*:a🙂",
++   ":up:m🙂:cool🙂:skin-tone-1",
++   ":skin-tone-1:cool:o:ok:",
++   "👍🏻🙂#:100",
++   ":ok<:x:123>👍🏻<:x:123>*:x:",
++   "\\:m:ao:*<:x:123>:up_
++ ```js
++ :cool
++ ```",
++   "#:skin-tone-1:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   ":x*.:b🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   "thumbsup::m:skin-tone-1👍🏻:id:cool 
++ ```js
++ :x
++ ```",
++   "*:ok:🙂
++ ```js
++ o:##
++ ```",
++   " 🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   "<:x:123>👍🏻:.:100a
++ ```js
++ # 
++ ```",
++   "🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   ":ok::up:ok :oo::m
++ ```js
++ :id
++ ```",
++   ":m🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   "<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   ":skin-tone-1:100🙂:ok:🙂~~❤️~~
++ ```js
++ #:100_*
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   "🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   ":x:100\\❤️👍🏻
++ ```js
++ _\\.*
++ ```",
++   "*🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "_👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   "<:x:123>:o:a
++ ```js
++ .
++ ```",
++   ":100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   "🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "ok:#.<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   ":id:o:cool:
++ ```js
++ :o
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   ":up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":ok:cool🙂#<:x:123>
++ ```js
++ *a
++ ```",
++   "*:🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":xo:\\~~~~:ok:🙂
++ ```js
++ :skin-tone-1#
++ ```",
++   "🙂❤️:xo::❤️:skin-tone-1
++ ```js
++ :skin-tone-1:
++ ```",
++   "#<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   ":up<:x:123>#:id:*:m
++ ```js
++ _:cool\\~~:100
++ ```",
++   ":o:100❤️
++ ```js
++ ❤️:
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   ":up🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   "_:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "ok::ok::bthumbsup:❤️#o:
++ ```js
++ .
++ ```",
++   "🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   ":cool:100:id:bthumbsup:
++ ```js
++ :b
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:208:23
+    206|       return !kept || editor.operations.length !== operations;
+    207|     });
+    208|     expect(unsettled).toEqual([]);
+       |                       ^
+    209|   }, 60_000);
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a single-line box over the round-trip input classes > keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation
+AssertionError: expected [ …(63) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "## _||*[a 🙂 b](https://x.y)https://x.y/a(b)c*||_ <@&1558266761101447248> [a 🙂 b](https://example.com/a_b)
++ ## _*1️⃣ 🙂* ™",
++   "# ~~**<#1558266761101447248> [🙂](https://x.y)** [a 🙂 b](https://example.com/a_b)~~
++   - 1️⃣
++ ## _~~` lead❤️` x_y <id:guide>~~ 🙂 [a](https://x.y/a*b*c/🙂)_ [a](https://x.y/a*b*c/🙂) <a:dance:1558266761101447248>",
++   "*~~_\\_x\\_ 1️⃣_~~ 🙂 https://example.com/a_b ❤",
++   "-# ||**👍🏽 [a](https://example.com/a_b/🙂)** tail  @everyone|| https://x.y/a*b*c 🙂
++ ## ``__\\(x\\( <:hooks:1558266761101447248>__ <game:1558266761101447248>``",
++   "**_**https://x.y 🙂** https://example.com/a_b 🙂<@1558266761101447248>**
++ **``__<id:guide> <id:browse>`` 🇬🇧<t:1700000000:s>
++ *<id:home> <t:1700000000:S> \\:x\\: ™",
++   "1. __**~~1️⃣ \\>x\\>~~** ❤️__
++ ___`<t:1700000000:d> 🏴󠁧󠁢󠁥󠁮󠁧󠁿 <id:home> é__ [text](<https://example.com>) @here_
++ ❤️",
++   "-# __:🙂:👍🏽__",
++   "> C++
++ > ~~https://x.y/a*b*c 🙂 \\(x\\(~~
++ ||https://x.y/a*b*c 🙂<@1558266761101447248>|| [:smile:](https://example.com/a_b) :🙂:",
++   "  - **:🙂: 🙂 https://x.y/a*b*c** <:hooks:1558266761101447248>
++ ## __<@$1558266761101447248>:smile:__ https://example.com/path?q=1&r=2#f",
++   "- 🏴󠁧󠁢󠁥󠁮󠁧󠁿https://example.com/path?q=1&r=2#f
++ ## ||C++
++ # ~~___https://x.y 🙂_~~ \\*x\\* https://x.y 🙂",
++   "<:hooks:1558266761101447248>
++ 1. <#1558266761101447248>
++ 🪿https://example.com/a_b 🙂",
++   "# __*🙂 https://x.y/a*b*c https://example.com* 🙂 https://example.com/a_b__ [<:hooks:1558266761101447248>](https://x.y/a*b*c) [a 🙂 b](https://example.com/a_b)
++ - 🙂",
++   "1. ||_<@!1558266761101447248> 🙂 https://example.com/a_b_ :smile:</ping:1558266761101447248>|| https://example.com
++ ### `**__snake_casehttps://x.y/a*b*c🙂 :🙂:**` \\>x\\>",
++   "||🙂 https://x.y/a*b*c <t:1700000000:S>|| 🙂 https://example.com/a_bhttps://example.com
++ -# ||<@1558266761101447248> 2 < 3|| \\>x\\> lead
++   - __`<a:dance:1558266761101447248>`__",
++   "~~``x_y`` @here https://x.y 🙂~~
++ __**\\#x\\# :smile:__ 👍🏽
++ - \\_x\\_日本",
++   "-# **👨‍👩‍👧 :🙂: snake_case",
++   "```ts
++ - ||___🙂 ❤️_ tail ||
++ ```",
++   "||**__x_y\\#x\\#__ ❤️** <t:1700000000:T><id:linked-roles>|| ❤️ 2 < 3
++ - ` lead`",
++   "_❤️ <t:1700000000:R> <@1558266761101447248>[:smile:](https://example.com/a_b)
++ -# **_<t:1700000000:R>_ 🙂 https://x.y/a*b*c 🪿 👍🏽",
++   "-# ~~``*[<:hooks:1558266761101447248>](https://example.com/a_b) \\:x\\:`` <a:dance:1558266761101447248>word~~ https://x.y/a*b*c 🙂 https://x.y 🙂
++ ***https://x.y🙂❤️** [a 🙂 b](https://x.y)",
++   "1. __❤️__ 🇬🇧 \\`x\\`",
++   "  - __````<#1558266761101447248> <t:1700000000:s>``__ <id:browse> <a:dance:1558266761101447248>
++ 🙂 👨‍👩‍👧",
++   "-# _https://example.com
++ -# **https://x.y/a*b*c🙂** word [<:hooks:1558266761101447248>](https://example.com/a_b)
++ ___~~1️⃣~~ 1️⃣ <game:1558266761101447248>",
++   "> ~~[a](https://x.y/🙂)~~
++ -# __||\\<x\\<||__ \\)x\\) snake_case
++ # `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>",
++   "```C++
++ ## ||é|| https://x.y🙂🏴󠁧󠁢󠁥󠁮󠁧󠁿
++ ```",
++   "  - ~~\\#x\\# <:hooks:1558266761101447248> :🙂:",
++   "<t:-1:f> 日本
++ 1. *_❤️ snake_case_* </ping:1558266761101447248> 🙂",
++   "> _<a:dance:1558266761101447248>_ 🙂 https://x.y\\<x\\<
++ ### ||_<id:browse> C++_||
++ _<@!1558266761101447248>_",
++   "# *``**word ❤️``* https://x.y/a*b*c🙂
++ ``🙂<@1558266761101447248>``
++ `__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:",
++   "__🙂 https://x.y 1️⃣__ <@$1558266761101447248>
++ -# ~~2 < 3~~
++ ``<id:guide>https://x.y/a*b*c 🙂`` <t:1700000000:Z> :smile:",
++   "  - **||[a](https://example.com/a_b/🙂) 🙂 https://x.y** 🪿 @here
++ -# 🙂 https://x.y/a*b*c",
++   "<@!1558266761101447248> <t:1700000000:t>
++ -# ~~👨‍👩‍👧 https://x.y 🙂",
++   "# <game:1558266761101447248>
++ _`\\*x\\*` <a:dance:1558266761101447248>🙂 https://x.y/a*b*c_",
++   "### 🏴󠁧󠁢󠁥󠁮󠁧󠁿
++ _*||👨‍👩‍👧 \\~x\\~ https://example.com/a_b🙂* <id:customize> 🙂 https://example.com/a_b_",
++   "*<id:home>*
++ # __<id:customize> [<:hooks:1558266761101447248>](https://x.y/a*b*c)__ 1️⃣ <a:dance:1558266761101447248>",
++   "# https://x.y/a(b)c <id:linked-roles>
++ _***❤️ <@1558266761101447248>*** 🪿 @everyone_ <a:dance:1558266761101447248>",
++   "### ~~https://x.y 🙂 [:smile:](https://example.com/a_b)~~ </ping:1558266761101447248> 🪿",
++   "### *``~~https://x.y/a(b)c~~`` :smile:* :smile:",
++   "### ||||❤️ 1️⃣||
++ <@1558266761101447248>
++ > __<t:1700000000:D>__",
++   ">>>   - **||<@!1558266761101447248> 👨‍👩‍👧|| 🙂 https://x.y/a*b*c \\<x\\<**
++ ## <id:home> <a@b.co>
++ ``***日本***``",
++   "- `_~~<t:1700000000:F> 🙂 https://x.y~~ x_y \\*x\\* 🇬🇧
++ - <t:-1:f> \\`x\\`",
++   "||👨‍👩‍👧 [<:hooks:1558266761101447248>](https://x.y/a*b*c) 🙂 https://x.y/a*b*c
++   - ||🪿||",
++   "- [a 🙂 b](https://example.com/a_b)
++ > ~~__``[text](https://example.com) <a:dance:1558266761101447248> 🙂__~~",
++   "  - ~~~~``[text](<https://example.com>)`` ❤[🙂](https://example.com/a_b)~~ [a 🙂 b](https://x.y) [a 🙂 b](https://example.com/a_b)~~ 1️⃣ 🙂 https://example.com/a_b
++ # ``a*b",
++   "-# **🪿 [a](https://x.y/a*b*c/🙂)** <t:1700000000:R>
++ > ||\\#x\\# \\#x\\#[:smile:](https://example.com/a_b)
++ ~~https://example.com/a_b 🙂~~ \\[x\\[ 🇬🇧",
++   "### hello world
++ ### ~~❤ <a:dance:1558266761101447248>~~ <t:1700000000:Z> 🪿",
++   "<t:1700000000:R><#1558266761101447248>
++ > ||||❤️ word|| <@&1558266761101447248>🙂 https://x.y|| <https://x.y/🙂> [a](https://x.y/a*b*c/🙂)",
++   "<#1558266761101447248>
++ -# x_y 🙂
++ - _<id:guide> a_ :🙂:🏴󠁧󠁢󠁥󠁮󠁧󠁿",
++   "___~~<t:1700000000:R><:hooks:1558266761101447248>~~ 🇬🇧___
++ > `https://example.com/a_b 🙂 [🙂](https://x.y) <t:-1:f>",
++   "- `👍🏽 <game:1558266761101447248> https://x.y/a*b*c 🙂",
++   "**2 < 3\\]x\\]
++ __`🏴󠁧󠁢󠁥󠁮󠁧󠁿 👍🏽 \\|x\\| <:hooks:1558266761101447248>__ [🙂](https://x.y/a*b*c)
++   - [**bold** label](https://example.com)",
++   "||👨‍👩‍👧 <id:customize>|| 🙂 \\[x\\[
++ -# snake_case
++ ## ||``<id:home> 日本``||",
++   ">>> -# ~~*~~🙂~~ 👨‍👩‍👧*~~ C++<game:1558266761101447248>",
++   "- ~~*❤️ 2 < 3 🙂 https://x.y/a*b*c~~ 日本<@!1558266761101447248>",
++   "# ~~\\:x\\:
++   - **https://example.com/a_b🙂**
++ # ||***https://x.y. :🙂:* 🏴󠁧󠁢󠁥󠁮󠁧󠁿 <t:1700000000:S>é",
++   "__**a*b [text](https://example.com \"a title\")* x_y*__ ❤️ <:hooks:1558266761101447248>
++ <t:1700000000:t>",
++   "## ~~<:hooks:1558266761101447248> 🏴󠁧󠁢󠁥󠁮󠁧󠁿~~",
++   "- *1️⃣ https://x.y 🙂*",
++   "__||*🙂 https://example.com/a_b*|| 1️⃣",
++   "# __||*[text](https://example.com) https://x.y/a*b*c 🙂* [a 🙂 b](https://x.y) 🙂
++ # ||[dev](dev://branch/main) [<:hooks:1558266761101447248>](https://x.y)",
++   "1. _||[:smile:](https://x.y) 🙂|| 🙂 https://x.y
++ # _<t:1700000000:t>",
++   "__*:smile:__ https://example.com/a_b 🙂 <t:1700000000:d>
++ https://example.com/a_b🙂C++
++ \\~x\\~",
++   ">>> 1. *||_:🙂:_ [:smile:](https://x.y/a*b*c)|| https://x.y/a(b)c
++ ||_<t:1700000000:T> 1️⃣ [:smile:](https://x.y)|| <:hooks:1558266761101447248>",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:208:23
+    206|       return !kept || editor.operations.length !== operations;
+    207|     });
+    208|     expect(unsettled).toEqual([]);
+       |                       ^
+    209|   }, 60_000);
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > editor holding loaded text in a single-line box over the round-trip input classes > keeps the text of each text of the 1,662-line probe corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation
+AssertionError: expected [ ':thumbsup:🏻 x', …(659) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ":thumbsup:🏻 x",
++   "❤️:b:a:skin-tone-1a_:a",
++   "\\:m:ao:*<:x:123>:up_",
++   "#:skin-tone-1:ok:*.:ok:",
++   "\\ :up:up:o:ok:o",
++   "❤️:oka:m🔥:x.\\",
++   "thumbsup:.#_:ok<:x:123>🙂a",
++   ":cool❤️_🙂:o:a#\\",
++   ":x*.:b🙂:ok:",
++   "<:x:123>:o:up:skin-tone-1🔥_:xo:",
++   "thumbsup::m:skin-tone-1👍🏻:id:cool ",
++   "*:ok:🙂",
++   " 🔥:o<:x:123>:100",
++   "*:skin-tone-1~~<:x:123>👍🏻~~\\",
++   "🙂🙂_",
++   ":ok:🔥",
++   "_🔥a:ok:\\:m~~",
++   "🙂:skin-tone-1::👍🏻:id:up",
++   "thumbsup::mthumbsup:thumbsup::o::🔥",
++   "\\:x:up<:x:123>:id❤️~~ ",
++   "thumbsup::cool:ok:🙂a",
++   "*❤️:skin-tone-1:b:100:o",
++   ":100:o*:ok: :o❤️:o",
++   ":~~:okthumbsup::100:skin-tone-1🙂",
++   "o:ok::id:100🙂",
++   ".👍🏻🙂 🙂~~##",
++   ":m..:🙂 🙂~~",
++   "<:x:123>👍🏻:.:100a",
++   ":cool::m:x",
++   "🔥:100ok:a  ok:🙂",
++   "🙂:coola:cool:a:m:skin-tone-1:x",
++   ":cool:skin-tone-1:cool:skin-tone-1:x*:b",
++   ":ok::up:ok :oo::m",
++   "*:ok::cool:x",
++   ":m🔥:cool:ok:.ok:.",
++   "❤️#o:thumbsup:~~❤️:cool🙂",
++   "🔥:o:x:b:upo:",
++   "o::ok::❤️:skin-tone-1:a_",
++   ":o:cool\\#:up:m 🔥",
++   ":100:b👍🏻🙂_thumbsup:",
++   "🙂:up:o🙂ok:<:x:123>:cool:o",
++   "<:x:123>:o:m#:idok::a",
++   ":ok:🙂*",
++   ":skin-tone-1:100🙂:ok:🙂~~❤️~~",
++   "<:x:123>:100:x:a:",
++   " 👍🏻❤️ 🔥:cool:b",
++   "🙂 🙂:a ~~",
++   "ok::ok:o#a<:x:123>ok:",
++   "<:x:123>:ok:🔥:b",
++   "<:x:123>:ok::b:ok::ok:m",
++   ":m🙂:ok:#:m:ok:100:cool",
++   "thumbsup::ok🔥a🙂:xok:",
++   "::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1",
++   "🙂:b:ok:👍🏻",
++   "<:x:123>🙂:id",
++   ":x:100\\❤️👍🏻",
++   "*🙂:ok:a_thumbsup:a.",
++   "🔥<:x:123>",
++   ":ok::cool\\<:x:123>",
++   "_👍🏻:m:ok:",
++   "🙂:m~~:ok.<:x:123>",
++   "#_:m:id:id*:a:skin-tone-1",
++   ":up<:x:123>:a:ok:<:x:123>🔥",
++   ":up :a👍🏻:ok:m",
++   "<:x:123>:o:a",
++   "thumbsup::m:a:b❤️a:m",
++   ":100:ok::up:m:m",
++   ":x🔥:a<:x:123>thumbsup:",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a",
++   ":m👍🏻:o :x:ok:👍🏻:skin-tone-1",
++   ":b::a:id:skin-tone-1:o:ok:",
++   "🔥thumbsup::100:ok:",
++   "_❤️:ok:o:a.👍🏻",
++   ":b:up🔥",
++   "*<:x:123><:x:123> 🔥o:_",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>",
++   ":o:id:o<:x:123>🔥:x",
++   "a🙂❤️:skin-tone-1:100:b",
++   "❤️thumbsup::cool thumbsup:ok:\\:m",
++   ":skin-tone-1🙂thumbsup:ok:\\",
++   "👍🏻👍🏻:o",
++   "ok:#.<:x:123>:a:m:a*",
++   "*🔥❤️👍🏻:x🔥",
++   ":id:o:cool:",
++   "👍🏻\\ thumbsup::ok:🔥",
++   ":up:ba🔥",
++   ":id🔥🔥:ao::ok:🙂:b",
++   ":ok:cool🙂#<:x:123>",
++   "*:🙂::o:ok",
++   "_:id🙂❤️o::id:ok:o:",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*",
++   ":o:x~~:ok:🔥:up _",
++   ":xo:\\~~~~:ok:🙂",
++   "🙂❤️:xo::❤️:skin-tone-1",
++   "#<:x:123>.:up🔥:.",
++   "::x👍🏻:cool:b🔥",
++   ":up<:x:123>#:id:*:m",
++   ":id :id👍🏻_🔥_",
++   ":o:100❤️",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>",
++   "thumbsup::m:100:up:a:b:id",
++   "🙂👍🏻*:ok::m:cool",
++   "❤️:100:skin-tone-1ok::100:b::cool",
++   "<:x:123>:up:100o:",
++   ":up~~:o:x<:x:123>:up",
++   ":cool:ok:m:a",
++   "<:x:123>~~:b:ok::x thumbsup:",
++   ":up🙂:a:o:b#",
++   ":ok👍🏻👍🏻:bo:",
++   "_:id:id👍🏻 _:skin-tone-1",
++   ":100👍🏻:mo:",
++   "ok::ok::bthumbsup:❤️#o:",
++   "🔥:up\\:b🙂:oko::ok",
++   ":cool:100:id:bthumbsup:",
++   ":skin-tone-1:b:🙂:up🔥_",
++   "*thumbsup:~~:skin-tone-1🙂::ok:",
++   "🔥:thumbsup:🔥.#:ok::x",
++   "#o:thumbsup::b:m",
++   ":x👍🏻:ok:::a.:id",
++   ":100#:x:100ok::a:skin-tone-1ok:",
++   ".:x👍🏻#❤️<:x:123>",
++   "\\.:cool:id:ok:id\\",
++   ":b:mok::m:ok thumbsup::ok",
++   ":cool<:x:123>:id:#",
++   "a :cool:100:b👍🏻:m\\",
++   ".:id:o<:x:123>:o:id",
++   ":ok:a🔥 <:x:123>:a:o",
++   ":100:b👍🏻_",
++   ":id<:x:123>:xok::id:x:ok:a",
++   ":ok:❤️ok:*:ok:",
++   "_:ok::ok:id#:skin-tone-1.🔥",
++   ":b :b<:x:123><:x:123>",
++   ":ok::up:id",
++   ":x:100❤️:x:100",
++   "~~:ok:<:x:123><:x:123>",
++   "ok:🙂.:cool<:x:123>:ok:",
++   "ok:thumbsup::o:up🙂.",
++   "_:*~~:ok:👍🏻*",
++   "👍🏻:a:ok_:m:a",
++   ":ok:a:ok::a:id:ok:",
++   "<:x:123>:100.:ok::x\\<:x:123>:100",
++   "❤️🔥a:coolo::ba",
++   ".🔥👍🏻 ❤️:skin-tone-1a:ok:",
++   "❤️ :up:m\\:up:",
++   "❤️:a👍🏻#:b:100🙂_",
++   "~~🔥:x:x:ok::upthumbsup:",
++   "\\❤️:o<:x:123> a🔥",
++   "_a❤️:ok:🙂thumbsup::m",
++   ":cool:skin-tone-1❤️:bok::",
++   "👍🏻:up:a#",
++   ":x🙂🔥*:skin-tone-1 ",
++   "<:x:123>:cool🔥",
++   ":cool:ok:*:100:a__",
++   "ok::cool*:x<:x:123><:x:123>👍🏻<:x:123>",
++   ":ok:cool*🔥_ ",
++   ":100thumbsup::100:cool~~🔥",
++   ":a:m:ida:x:x",
++   ":ok:\\🙂:x:b:m:100",
++   ":a:ok:<:x:123><:x:123>🔥",
++   "❤️ok::100:skin-tone-1a:m",
++   ":skin-tone-1.<:x:123>:ok:_\\🔥.",
++   ":o_:b:o:cool:okok: ",
++   ":id_👍🏻:id:b",
++   ":*:o:100::x<:x:123> ",
++   ":cool:b:cool:up",
++   " ok::b:cool<:x:123>:skin-tone-1_",
++   "thumbsup:a:a<:x:123>:a",
++   ":::ok:ok👍🏻",
++   ":a<:x:123>~~👍🏻:100thumbsup:",
++   "a*🙂#❤️thumbsup:",
++   ":\\*❤️:ok:ok:id",
++   "<:x:123>👍🏻ok:~~a:o",
++   "o::cool:up:a.:ok::ok:_",
++   "thumbsup:_🙂🔥:b",
++   ":o:b👍🏻~~:m:skin-tone-1",
++   "::x👍🏻.:a:skin-tone-1🙂:m",
++   ":thumbsup::m:id#",
++   ":id:id:a:up# thumbsup::id",
++   "🔥:m<:x:123><:x:123>thumbsup::ok:o:a",
++   ":x:up:o<:x:123> a",
++   ":m~~:ok:a.*:100:o",
++   "ok::cool:bo::skin-tone-1 :b:b",
++   "_:skin-tone-1🔥\\:m👍🏻",
++   ":skin-tone-1thumbsup::up:o🙂:up#:",
++   ":cool👍🏻thumbsup::bo:a",
++   "👍🏻:b:ok::m:100_:b",
++   ":ok::athumbsup::up❤️:",
++   ":ok::b❤️❤️a:ok<:x:123>_",
++   ":ok:#👍🏻o:*ao:",
++   ":skin-tone-1~~thumbsup:🔥:x:skin-tone-1:ok",
++   ":upok::up:ok❤️:a:cool",
++   "~~:skin-tone-1ok::cool🔥❤️:up",
++   "a~~o::ok:<:x:123>:o:100:cool",
++   "a#:id🙂👍🏻:100\\*",
++   "o:ok:a<:x:123>",
++   "::a:a:ok:cool<:x:123>",
++   "<:x:123>~~*:id:ok",
++   "🙂:skin-tone-1o:🔥❤️",
++   "\\:ok:<:x:123>:up:o",
++   "🙂:id👍🏻:100\\:b",
++   ":ok:#:up ❤️👍🏻",
++   "❤️<:x:123>:up :up\\#:a",
++   "*:o:cool:id:cool~~🙂",
++   "thumbsup:::oka:100:ok:ok:",
++   "🔥<:x:123> :skin-tone-1a🙂",
++   ":*🙂:b:a❤️❤️",
++   ":o:mo:❤️:cool_o::a",
++   "o:❤️ a:100🔥:o❤️",
++   "thumbsup::ok::x_:x.:b👍🏻",
++   "❤️❤️:ok:skin-tone-1:id::x",
++   ":othumbsup:👍🏻<:x:123>*o::100.",
++   "👍🏻~~🙂a<:x:123>:coolo:",
++   "<:x:123>ok:🔥thumbsup::100 ",
++   "❤️🙂##\\",
++   ".:b👍🏻👍🏻thumbsup::b:ok",
++   ":xo::m🙂~~~~:m:m",
++   " _thumbsup:o: 🙂",
++   "👍🏻❤️*🙂:b:",
++   ":ok:cool:m🙂:m🔥thumbsup:👍🏻",
++   "👍🏻🔥 :100a",
++   "🔥🙂#:xthumbsup::id:a",
++   "❤️:cool:a<:x:123>:a<:x:123>",
++   "*~~:up🙂👍🏻ok:.:up",
++   ":a:a:up:a",
++   "\\ :cool:up:skin-tone-1:id:oka",
++   "🔥:up:up",
++   ":m:ok🙂",
++   "~~🙂🔥:skin-tone-1",
++   "❤️.<:x:123>🙂",
++   "❤️:ok:#<:x:123>",
++   ":o:id:x_:#🔥",
++   "_:aok::a:x:ok👍🏻",
++   "❤️:m<:x:123>.:id\\🙂🙂",
++   ":ok:100:ok::b*::id ",
++   "<:x:123>:o:100:o👍🏻a*",
++   "\\:xthumbsup:ok::a:m<:x:123>:cool",
++   ":o:up:m:ok\\:o:skin-tone-1:ok",
++   ":o\\:b🔥:thumbsup::a",
++   ":b<:x:123>:cool:o🙂\\",
++   ":*:skin-tone-1:skin-tone-1_*👍🏻:ok:",
++   "o:o::up👍🏻",
++   ":skin-tone-1👍🏻:b:ok:_<:x:123>",
++   "<:x:123>:100aok:<:x:123>🙂#",
++   "👍🏻🔥",
++   ":ok👍🏻o:#* 👍🏻\\",
++   "❤️:x:ok",
++   "👍🏻o::ok:",
++   "#:x:o❤️ok::ok:m",
++   ":skin-tone-1❤️🔥*:up <:x:123>",
++   ":up:ok:👍🏻a:skin-tone-1",
++   "👍🏻🔥:bthumbsup::ok:",
++   "❤️:m:ok:o👍🏻",
++   ".🔥:ok:_",
++   ":<:x:123>:100:x*.",
++   "o:o:\\👍🏻<:x:123>:ok::cool",
++   ":o:a:100:cool#:cool<:x:123>:cool",
++   "a<:x:123>aok::ok:a❤️",
++   "ok:👍🏻:a:up:aa",
++   ":ok:.:100❤️🙂:ok",
++   "❤️#:ok:",
++   "<:x:123>:m :a:id",
++   "👍🏻#👍🏻",
++   ":m_\\:ok👍🏻:x:skin-tone-1:",
++   "\\ <:x:123>:ba:100",
++   ".\\:m ❤️<:x:123>:cool~~",
++   ".🙂❤️",
++   "❤️🔥:*:ok:ok:🙂_",
++   "❤️🙂",
++   "🙂:a:",
++   "<:x:123>:thumbsup:ok:",
++   ":b:a::100:id:b",
++   "*:ok::a:o",
++   "🙂:skin-tone-1:skin-tone-1_:ok:100",
++   "🙂:ok::100#:cool:100<:x:123>",
++   ":b:skin-tone-1:id:100:o~~:id:skin-tone-1",
++   ":ok::ok::o❤️:a🔥\\:id",
++   "thumbsup:🙂:up:ok:👍🏻*~~",
++   "ok:🙂ok::cool:cool:id",
++   ".:skin-tone-1::skin-tone-1❤️:skin-tone-1👍🏻",
++   ":up:100 :id:ok:❤️",
++   ":ok.:o:ok::skin-tone-1👍🏻:coola",
++   "_:skin-tone-1👍🏻ok:o::ok:m:b",
++   ":id🔥:b:o~~..",
++   " :ma👍🏻:skin-tone-1🙂",
++   "~~~~❤️o::skin-tone-1🙂.",
++   "~~:skin-tone-1:m<:x:123>🔥",
++   "~~:a::id❤️",
++   ":cool:cool:<:x:123>:cool:skin-tone-1:",
++   ":skin-tone-1🔥:b:o",
++   "🙂::ok👍🏻",
++   "a👍🏻❤️:b",
++   "::x:a❤️:🙂:100:up",
++   ":100#:skin-tone-1:cool:id:up🔥_",
++   ":m:skin-tone-1ok::❤️:ma\\",
++   "<:x:123>:a👍🏻",
++   "\\<:x:123>:\\:o:o:ok:o:",
++   ":up#❤️:100:up❤️:x:100",
++   ":a🔥 <:x:123>#.",
++   "🙂o:a🙂_:up:",
++   ":ok:100o:ok:",
++   "❤️#o::100:ok🔥 :ok",
++   "a:b:skin-tone-1~~#<:x:123>",
++   "<:x:123>:o:x:mthumbsup:",
++   ":a:id# .🙂o:\\",
++   ":🔥::id:a❤️",
++   "🔥❤️:o\\",
++   ":up<:x:123>:skin-tone-1🔥**:b",
++   ":thumbsup:~~🙂a🔥:m",
++   ":b*:100❤️_:100:ok::100",
++   ":ok::cool❤️👍🏻:cool_",
++   "o:❤️*:skin-tone-1:id:o🔥",
++   ":ok:<:x:123>",
++   "#:x:cool:ok::up:ok~~",
++   "..❤️:100ok::x👍🏻",
++   ":b:x~~:bo:",
++   "👍🏻:upa#:100👍🏻:o:id",
++   "thumbsup::skin-tone-1:cool:o:a:x*",
++   "❤️🔥:ok*a",
++   ":x<:x:123>:cool:b",
++   "thumbsup:ok:a:id:b",
++   "o:\\:m🙂:a:id:cool<:x:123>",
++   "❤️:m👍🏻 ❤️:id",
++   "👍🏻<:x:123>:up",
++   ":o:x:mo:🔥<:x:123>:o",
++   "#:m👍🏻❤️:m_:b",
++   "\\<:x:123>~~👍🏻\\",
++   ":o:m~~:ok::x:🔥thumbsup:",
++   "🔥.❤️",
++   "❤️❤️ok:thumbsup:#",
++   "🔥:cool❤️❤️:a",
++   ":m:b🔥:cool<:x:123>ok:~~:id",
++   "❤️:o:up",
++   "🔥:skin-tone-1:ok:up_.:ok:",
++   ":mthumbsup:🔥:x:id",
++   "#_*_:ok::id:ok:",
++   ":a:x~~:x❤️:id\\:id",
++   "<:x:123><:x:123>",
++   ":100:bthumbsup::cool::x",
++   "~~:ok::o:athumbsup::ok",
++   ":x:skin-tone-1<:x:123>ok: \\:x",
++   "👍🏻:up❤️:ok:",
++   "🙂~~:b:id",
++   "<:x:123>:ok:a:100:a#",
++   "🔥*:skin-tone-1:cool:b\\ok:",
++   ":m:up\\#:id🔥",
++   ":b:x*:cool::",
++   ":a:o:b:a:skin-tone-1",
++   ":up:ok~~##:cool:",
++   ":id.:id❤️_:ok:ok",
++   "❤️:up:x\\👍🏻:skin-tone-1o:.",
++   "❤️:id:a:skin-tone-1#\\:m~~",
++   ":x🔥❤️:coolo:#:id:up",
++   " :x:id🔥#\\",
++   "~~🙂:skin-tone-1:o:idthumbsup:thumbsup:",
++   ":ok:xa:skin-tone-1👍🏻🔥",
++   ":athumbsup::id:b❤️.",
++   ".~~.:a:x🔥:cool",
++   ":m:100:up❤️:skin-tone-1👍🏻ok:",
++   "._❤️❤️:ok:ok:ok:",
++   ".:b:ok:🙂::ok:",
++   "~~#:ok:#::m:cool",
++   ":b🔥\\:oko:<:x:123>_",
++   "ok:🔥ok:\\👍🏻",
++   ":m<:x:123> :ok:o::up:o_",
++   ":skin-tone-1:a:ok:<:x:123>🔥<:x:123>~~",
++   "🔥:ok~~:100:skin-tone-1",
++   ":up_:a:b🔥🙂*🙂",
++   "ok:~~~~:cool:cool:o:x",
++   "🔥:b.:ok#<:x:123> ",
++   ":ok:ok:<:x:123>",
++   "a:o:m\\👍🏻 ",
++   "thumbsup::up:a :ok:skin-tone-1🙂_",
++   "🔥:a🔥:b.",
++   ":idaa.:ok:up:x:o",
++   "❤️🔥 ",
++   "a_:skin-tone-1:id:x🙂<:x:123>",
++   "🔥o:🔥 :skin-tone-1",
++   ":id:ok::a<:x:123> :",
++   "❤️<:x:123>",
++   "🙂*thumbsup::id:id*:a:100",
++   ":b<:x:123>:ok:.",
++   ".:up🙂👍🏻:up:m🔥:a",
++   "🔥👍🏻",
++   " :ok:.:id👍🏻",
++   "a:x:100 :b:ok",
++   "ok::a:ok::o🔥:x",
++   ":x:ok: :x:b❤️🔥",
++   "a:ok::b:idthumbsup::❤️ ",
++   ":100:x~~❤️",
++   "::o::upok::ok::ok",
++   ":a🙂~~:b:ok:100",
++   "~~:ok::up:xthumbsup:ok:\\#",
++   ".🔥:cool:m❤️:ok:",
++   ":a:id:100:a_🙂",
++   ":id::100:ok:*<:x:123>:b",
++   ":ok:👍🏻:x o::~~thumbsup:",
++   ":up:100:b🔥~~",
++   "<:x:123>::m:a:idthumbsup::b#",
++   "a.*:skin-tone-1:a:x:b:o",
++   ":m~~:id:b<:x:123>\\<:x:123>",
++   " 👍🏻:id👍🏻:cool❤️",
++   "👍🏻❤️:ok_:a.*",
++   ":cool🔥:ido:\\:ok:up:m",
++   "\\<:x:123>:m:100:ok:",
++   "👍🏻thumbsup:thumbsup:ok:🔥🙂:a",
++   ":m:coolthumbsup:🔥<:x:123>o:.:o",
++   " 🔥:100:ok::cool",
++   "::up:cool❤️:o:cool",
++   "❤️ 👍🏻:ok:thumbsup:a:x",
++   ":100:o:skin-tone-1:m:up\\#",
++   "o:#👍🏻a:ok::ok:",
++   "👍🏻:ido:🙂o:",
++   ":a:x<:x:123>.",
++   ":a:up<:x:123>*:100:m:ok:a",
++   "❤️ok::b_a:ok:ok",
++   "🔥 o:👍🏻::b:",
++   "*a👍🏻<:x:123>",
++   ":id:up:o:b:a~~::cool",
++   ":ok:ok::up:b",
++   "#_:a:cool🔥:ida",
++   "thumbsup:#:b👍🏻a👍🏻:ok:",
++   "🔥🙂\\",
++   ":b:x<:x:123>~~#:m:id:100",
++   "🔥:ok: :ok: :ok🔥",
++   "❤️<:x:123>*",
++   ".❤️.:ok:o",
++   ":o:ok::okok:❤️:id",
++   ":o:100:id❤️:ok👍🏻",
++   ":ok<:x:123>:100:cool:o:ok:<:x:123>👍🏻",
++   "a👍🏻:id:cool<:x:123>",
++   "~~:id:100:ok❤️~~*:",
++   "~~👍🏻❤️🔥:m:skin-tone-1",
++   ":ok:o::o🔥🙂:",
++   ":b*:100thumbsup:~~:100:ok:❤️",
++   "#👍🏻:a:skin-tone-1\\:ok::m❤️",
++   ":m:cool:ok::ok:\\a:mok:",
++   ":a🔥:x:x:ok:a:m:a",
++   ":a👍🏻:ok<:x:123>ok::a<:x:123>",
++   ":up~~#.<:x:123> :o🔥",
++   "\\:a:a:ok :cool❤️<:x:123>",
++   ":b:ok<:x:123>:a<:x:123>:ok:",
++   "🙂:up:up",
++   "ok::x<:x:123>_~~ok:<:x:123>.",
++   "#❤️~~🙂:id:b:o",
++   ":ok:up🔥🔥ok:👍🏻",
++   "~~:skin-tone-1a:cool<:x:123>🙂:ok::ok",
++   "🔥:m:a",
++   "👍🏻ok:.:b:b",
++   "🙂:cool👍🏻:o",
++   ":m.:100🙂_#<:x:123>",
++   ":cool:upo:_:100🔥 <:x:123>",
++   ":skin-tone-1:up::up:m👍🏻🔥",
++   ":cool<:x:123>:ok*❤️:b~~:id",
++   "thumbsup::a:100thumbsup:a:ok",
++   "👍🏻ok::x🙂",
++   ":up:id:ok:a\\",
++   "🔥:ok:id.",
++   ":o:👍🏻_*:100",
++   ".🔥thumbsup:🙂🙂👍🏻:ok:",
++   "ok:ok:a:skin-tone-1:ok:skin-tone-1:cool",
++   "🙂:up:upa👍🏻:coola❤️",
++   "🔥:ok::a:up:id:skin-tone-1:cool",
++   ":id~~:m:id:x:o\\.",
++   "🙂🙂❤️:ok:🔥:",
++   ":b🔥ok:.:100:_",
++   " \\ok::cool:ba<:x:123>:m",
++   "<:x:123>*👍🏻",
++   "o::ok:up❤️",
++   "ok::cool:x:a\\<:x:123><:x:123>",
++   "<:x:123>:100:b❤️ok::up",
++   ":x:x🙂<:x:123>:o<:x:123>",
++   ":up:🙂ok::up",
++   "🙂:id*~~:ok::x:ok:",
++   ":100:id:ok::ok::aa:o",
++   "🙂:ok:",
++   "*<:x:123>#🙂a",
++   ".🔥a<:x:123>🔥:xo:#",
++   "o::up:cool:id:",
++   "❤️a:cool👍🏻",
++   ":100:up:up:m:b:up:coola",
++   ":id:b.:ok:_a🔥:skin-tone-1",
++   ":id:_thumbsup:🔥__",
++   ":ok::ida<:x:123>",
++   ":a:👍🏻:\\ok::ok::a",
++   "#:id:b:skin-tone-1:up<:x:123>_",
++   ":ok:.o::ok:\\~~:id",
++   ":x🔥~~:o:a:ok_o:",
++   "<:x:123>:a:m*.o:",
++   "👍🏻❤️~~<:x:123>a:cool:100",
++   ":up👍🏻:skin-tone-1:100:m:ok",
++   "🙂:ok:❤️",
++   "~~🔥🔥*#:a.:up",
++   ":up~~❤️:up:id:a🙂",
++   "🙂:skin-tone-1👍🏻:mthumbsup:",
++   ":ok::x:🙂o: :skin-tone-1:skin-tone-1",
++   "👍🏻o:a:<:x:123>🔥",
++   ":coolo:👍🏻🙂",
++   ":skin-tone-1:a👍🏻🔥",
++   ":x*:100<:x:123>:a:skin-tone-1:skin-tone-1:up",
++   "thumbsup::ok::a:mok::up🔥",
++   "ok:o::up#👍🏻\\",
++   ":m❤️o:❤️",
++   " #\\:ok👍🏻:b:a",
++   ":o:id:m<:x:123>:a_:b",
++   ":x:id:id:up:skin-tone-1o::skin-tone-1",
++   "ok::o:o👍🏻.❤️",
++   "ok:_❤️🔥*🔥",
++   ":cool:up::cool❤️:up:bthumbsup:",
++   ":up👍🏻.:ok:\\:ok\\",
++   ":skin-tone-1_:m :up:a:a<:x:123>",
++   ":a:m❤️:cool",
++   ":skin-tone-1:upthumbsup::ok:_👍🏻",
++   ":xthumbsup:\\*<:x:123>ok:thumbsup:",
++   "thumbsup:🔥#:o*:ok::id",
++   ":a:cool:ok:ok:",
++   ":x:id:skin-tone-1:id:b ",
++   "ok::🔥:id🙂",
++   "<:x:123>:skin-tone-1❤️",
++   ":o❤️ :cool:o:cool*🔥",
++   "<:x:123>👍🏻_",
++   ":cool:o:a:b",
++   "<:x:123>:cool:skin-tone-1::100:a_",
++   "❤️:id🔥_",
++   ":100:a.ok:🙂:oo:*",
++   ":ok::x:coola\\",
++   "🔥🙂:skin-tone-1",
++   "👍🏻:skin-tone-1:a🙂",
++   "🙂*:id:a:ok:ok:",
++   ":up:ok::a_🙂🔥*",
++   "*:ok🙂<:x:123>🙂:id:skin-tone-1:skin-tone-1",
++   "~~\\#❤️🔥:o:o",
++   "❤️:cool:cool",
++   ":o ::up:a~~ ❤️",
++   ":b❤️~~#🙂:cool",
++   ":up::upo::skin-tone-1#:m:cool",
++   "👍🏻*.:cool:up:b:b",
++   "_:up:o👍🏻:a:cool\\:ok:",
++   ":bthumbsup::cool:up❤️:skin-tone-1:skin-tone-1",
++   ":o:100:cool*:b:a#_",
++   ":o:🙂 <:x:123> _ok:",
++   "🔥~~aa🙂:a:a",
++   "👍🏻ok::up<:x:123>:100:100:x:cool",
++   ":100🔥<:x:123>",
++   ":b:a~~🙂:a_",
++   ":ok::cool:100:m~~",
++   "<:x:123>:ok:<:x:123>",
++   ":ok:::a::x",
++   "_:o:m:ba🙂:id:ok:",
++   "<:x:123>.🔥",
++   ":🔥:up:id#:id~~🔥",
++   "a::o:ok:\\_.🔥",
++   "👍🏻~~:cool:ao::up.",
++   "<:x:123>#~~a:skin-tone-1:cool:b",
++   ".:up:b:up:cool:m:id",
++   "<:x:123>:cool❤️:b :cool.",
++   ":id:b👍🏻~~:a:x:up",
++   ":ok:<:x:123>o:::cool_\\",
++   "❤️:o:ido:*",
++   ".thumbsup::up:a#🙂\\:cool",
++   "ok:🔥:a~~🔥#",
++   "*:x_<:x:123><:x:123>",
++   ":id:100<:x:123>:ok:a:cool❤️",
++   ":up:x*:a🙂",
++   ":up:m🙂:cool🙂:skin-tone-1",
++   ":skin-tone-1:cool:o:ok:",
++   "👍🏻🙂#:100",
++   ":ok<:x:123>👍🏻<:x:123>*:x:",
++   "<:x:123>:_:m
++ ```js
++ ❤️:b:a:skin-tone-1a_:a
++ ```",
++   "\\:m:ao:*<:x:123>:up_
++ ```js
++ :cool
++ ```",
++   "#:skin-tone-1:ok:*.:ok:
++ ```js
++ \\ :up:up:o:ok:o
++ ```",
++   "❤️:oka:m🔥:x.\\
++ ```js
++ thumbsup:.#_:ok<:x:123>🙂a
++ ```",
++   ":b:b:ok
++ ```js
++ :cool❤️_🙂:o:a#\\
++ ```",
++   ":x*.:b🙂:ok:
++ ```js
++ <:x:123>:o:up:skin-tone-1🔥_:xo:
++ ```",
++   "thumbsup::m:skin-tone-1👍🏻:id:cool 
++ ```js
++ :x
++ ```",
++   "*:ok:🙂
++ ```js
++ o:##
++ ```",
++   " 🔥:o<:x:123>:100
++ ```js
++ *:skin-tone-1~~<:x:123>👍🏻~~\\
++ ```",
++   ":ok
++ ```js
++ 🙂🙂_
++ ```",
++   ":id:.:100
++ ```js
++ :ok:🔥
++ ```",
++   ":ok:\\:o:
++ ```js
++ _🔥a:ok:\\:m~~
++ ```",
++   "#ok::m:cool_:m
++ ```js
++ 🙂:skin-tone-1::👍🏻:id:up
++ ```",
++   "thumbsup::mthumbsup:thumbsup::o::🔥
++ ```js
++ \\:x:up<:x:123>:id❤️~~ 
++ ```",
++   "thumbsup::cool:ok:🙂a
++ ```js
++ *❤️:skin-tone-1:b:100:o
++ ```",
++   ":100:o*:ok: :o❤️:o
++ ```js
++ 🙂
++ ```",
++   "<:x:123>
++ ```js
++ :~~:okthumbsup::100:skin-tone-1🙂
++ ```",
++   "o:ok::id:100🙂
++ ```js
++ :100:ok:
++ ```",
++   ".👍🏻🙂 🙂~~##
++ ```js
++ *:x:x*
++ ```",
++   ":b. 
++ ```js
++ :m..:🙂 🙂~~
++ ```",
++   "<:x:123>👍🏻:.:100a
++ ```js
++ # 
++ ```",
++   "~~\\
++ ```js
++ :cool::m:x
++ ```",
++   "🔥:100ok:a  ok:🙂
++ ```js
++ a_~~:a_👍🏻ok:
++ ```",
++   "🙂:coola:cool:a:m:skin-tone-1:x
++ ```js
++ :cool:skin-tone-1:cool:skin-tone-1:x*:b
++ ```",
++   ":ok::up:ok :oo::m
++ ```js
++ :id
++ ```",
++   "<:x:123>:skin-tone-1 _:100thumbsup:
++ ```js
++ *:ok::cool:x
++ ```",
++   ":m🔥:cool:ok:.ok:.
++ ```js
++ ❤️#o:thumbsup:~~❤️:cool🙂
++ ```",
++   "🔥:o:x:b:upo:
++ ```js
++ o::ok::❤️:skin-tone-1:a_
++ ```",
++   ":o:cool\\#:up:m 🔥
++ ```js
++ :x:id
++ ```",
++   ":thumbsup:
++ ```js
++ :100:b👍🏻🙂_thumbsup:
++ ```",
++   ":skin-tone-1:skin-tone-1 o: thumbsup:a:up
++ ```js
++ 🙂:up:o🙂ok:<:x:123>:cool:o
++ ```",
++   "<:x:123>:o:m#:idok::a
++ ```js
++ :ok:🙂*
++ ```",
++   ":skin-tone-1:100🙂:ok:🙂~~❤️~~
++ ```js
++ #:100_*
++ ```",
++   "<:x:123>:100:x:a:
++ ```js
++ 👍🏻:x
++ ```",
++   ":cool*\\:100:100#:b*
++ ```js
++  👍🏻❤️ 🔥:cool:b
++ ```",
++   "🙂 🙂:a ~~
++ ```js
++ ok::ok:o#a<:x:123>ok:
++ ```",
++   "<:x:123>:ok:🔥:b
++ ```js
++ <:x:123>:ok::b:ok::ok:m
++ ```",
++   ":m🙂:ok:#:m:ok:100:cool
++ ```js
++ thumbsup::ok🔥a🙂:xok:
++ ```",
++   ":b#❤️
++ ```js
++ ::b👍🏻a:ok:~~:skin-tone-1:skin-tone-1
++ ```",
++   "🙂:b:ok:👍🏻
++ ```js
++ 🙂:b_ 
++ ```",
++   "~~thumbsup::id
++ ```js
++ <:x:123>🙂:id
++ ```",
++   ":x:100\\❤️👍🏻
++ ```js
++ _\\.*
++ ```",
++   "*🙂:ok:a_thumbsup:a.
++ ```js
++ ❤️.::id
++ ```",
++   "🔥<:x:123>
++ ```js
++ :ok::cool\\<:x:123>
++ ```",
++   "_👍🏻:m:ok:
++ ```js
++ 🙂:m~~:ok.<:x:123>
++ ```",
++   ".🔥thumbsup: 
++ ```js
++ #_:m:id:id*:a:skin-tone-1
++ ```",
++   ":up<:x:123>:a:ok:<:x:123>🔥
++ ```js
++ :100.❤️:ok
++ ```",
++   "~~:aa:100👍🏻
++ ```js
++ :up :a👍🏻:ok:m
++ ```",
++   "<:x:123>:o:a
++ ```js
++ .
++ ```",
++   "❤️#
++ ```js
++ thumbsup::m:a:b❤️a:m
++ ```",
++   ":100:ok::up:m:m
++ ```js
++ ok:a ❤️\\:100ok:
++ ```",
++   "*🔥:100# 
++ ```js
++ :x🔥:a<:x:123>thumbsup:
++ ```",
++   "*:ok::skin-tone-1:a:ok<:x:123>thumbsup:a
++ ```js
++ :m👍🏻:o :x:ok:👍🏻:skin-tone-1
++ ```",
++   ":cool
++ ```js
++ :b::a:id:skin-tone-1:o:ok:
++ ```",
++   "🔥thumbsup::100:ok:
++ ```js
++ _❤️:ok:o:a.👍🏻
++ ```",
++   ":x~~:100:a:id.
++ ```js
++ :b:up🔥
++ ```",
++   "*<:x:123><:x:123> 🔥o:_
++ ```js
++ thumbsup::up:ok:
++ ```",
++   "👍🏻\\:up:a:cool👍🏻<:x:123>
++ ```js
++ :o:id:o<:x:123>🔥:x
++ ```",
++   "_:.🔥:
++ ```js
++ a🙂❤️:skin-tone-1:100:b
++ ```",
++   "❤️thumbsup::cool thumbsup:ok:\\:m
++ ```js
++ :o🙂:up
++ ```",
++   "👍🏻
++ ```js
++ :skin-tone-1🙂thumbsup:ok:\\
++ ```",
++   "👍🏻:athumbsup::100\\
++ ```js
++ 👍🏻👍🏻:o
++ ```",
++   "ok:#.<:x:123>:a:m:a*
++ ```js
++ :a:skin-tone-1.
++ ```",
++   "*🔥❤️👍🏻:x🔥
++ ```js
++ :a👍🏻:up
++ ```",
++   ":id:o:cool:
++ ```js
++ :o
++ ```",
++   "👍🏻\\ thumbsup::ok:🔥
++ ```js
++ .o:🔥
++ ```",
++   ":up:ba🔥
++ ```js
++ :id🔥🔥:ao::ok:🙂:b
++ ```",
++   ":ok:cool🙂#<:x:123>
++ ```js
++ *a
++ ```",
++   "*:🙂::o:ok
++ ```js
++ _:id🙂❤️o::id:ok:o:
++ ```",
++   "👍🏻~~:skin-tone-1:skin-tone-1👍🏻*
++ ```js
++ o:#:up:
++ ```",
++   ":o:x~~:ok:🔥:up _
++ ```js
++ :ok:*
++ ```",
++   ":xo:\\~~~~:ok:🙂
++ ```js
++ :skin-tone-1#
++ ```",
++   "🙂❤️:xo::❤️:skin-tone-1
++ ```js
++ :skin-tone-1:
++ ```",
++   "#<:x:123>.:up🔥:.
++ ```js
++ ::x👍🏻:cool:b🔥
++ ```",
++   ":up<:x:123>#:id:*:m
++ ```js
++ _:cool\\~~:100
++ ```",
++   "❤️\\
++ ```js
++ :id :id👍🏻_🔥_
++ ```",
++   ":o:100❤️
++ ```js
++ ❤️:
++ ```",
++   "👍🏻🔥:ok🙂ok::o🙂<:x:123>
++ ```js
++ thumbsup::m:100:up:a:b:id
++ ```",
++   "o: 
++ ```js
++ 🙂👍🏻*:ok::m:cool
++ ```",
++   "❤️:100:skin-tone-1ok::100:b::cool
++ ```js
++ ❤️
++ ```",
++   "<:x:123>:up:100o:
++ ```js
++ :x❤️
++ ```",
++   "ok::ok:\\
++ ```js
++ :up~~:o:x<:x:123>:up
++ ```",
++   "👍🏻:#:upo::o
++ ```js
++ :cool:ok:m:a
++ ```",
++   ":100:100:a
++ ```js
++ <:x:123>~~:b:ok::x thumbsup:
++ ```",
++   ":up🙂:a:o:b#
++ ```js
++ :ok👍🏻👍🏻:bo:
++ ```",
++   "_:id:id👍🏻 _:skin-tone-1
++ ```js
++ :b.<:x:123>
++ ```",
++   "*:ok:
++ ```js
++ :100👍🏻:mo:
++ ```",
++   "ok::ok::bthumbsup:❤️#o:
++ ```js
++ .
++ ```",
++   "🔥:up\\:b🙂:oko::ok
++ ```js
++ :id:ok
++ ```",
++   ":cool:100:id:bthumbsup:
++ ```js
++ :b
++ ```",
++   "*#~~\\
++ ```js
++ :skin-tone-1:b:🙂:up🔥_
++ ```",
++   "*thumbsup:~~:skin-tone-1🙂::ok:
++ ```js
++ #::m:cool
++ ```",
++   "🔥:thumbsup:🔥.#:ok::x
++ ```js
++ #o:thumbsup::b:m
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:208:23
+    206|       return !kept || editor.operations.length !== operations;
+    207|     });
+    208|     expect(unsettled).toEqual([]);
+       |                       ^
+    209|   }, 60_000);
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+

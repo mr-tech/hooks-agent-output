@@ -1,0 +1,256 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedDescription, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on fieldValue, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedTitle, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedTitleWithUrl, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on v2Text, every content character carries the style set its preview gives it
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:89:52
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:87:52
+ ❯ editorChars src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:87:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:190:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > carries bold across an emoji element
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:23:49
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:70
+ ❯ labels src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:52:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > keeps the delimiters on either side of an emoji as syntax
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:23:49
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:70
+ ❯ labels src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:59:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > carries italic across an emoji element on a quote line
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:23:49
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:70
+ ❯ labels src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:63:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "**X**" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "*a X b*" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "~~X~~" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "__X__" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "||a X||" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "a X b" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "-# a X" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "*a\nX b*" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "> *a X*" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "**a\n> X**" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "# X" as it does the same text with one character in its place
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts > the editor colours a character the same wherever an emoji element splits its text > colours the characters around an emoji in "- X *a*" as it does the same text with one character in its place
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:23:49
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:70
+ ❯ labels src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:21:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts:70:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts > the content editor colours each character as the native box does > matches the frozen box on every input, an emoji element's source characters left out
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:60:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:58:19
+ ❯ siteLines src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:55:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:96:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts > the content editor colours each character as the native box does > marks the fence that closes and opens again on one line as syntax, by the Slate layer's fence parity
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:60:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:58:19
+ ❯ siteLines src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:55:31
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:118:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses a unit of 51 text nodes once
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:49:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses a unit of three lines once, and a unit after a code block once more
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:58:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > parses only the edited element's unit on the next pass, with its new text
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:68:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > keeps the styles of the last 512 units it parsed > parses none again when 512 units are drawn twice
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:88:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts > the editor asks the engine once for each run of lines, however many text nodes it holds > keeps the styles of the last 512 units it parsed > keeps the second unit and parses the oldest again, when 513 units have been drawn
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:35:29
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:46
+ ❯ decorateAll src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:34:9
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts:99:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts > the editor draws no range that is empty or reaches outside its text node > on content, over every input of the generator and the corpus
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts > the editor draws no range that is empty or reaches outside its text node > on embedDescription, over every input of the generator and the corpus
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts > the editor draws no range that is empty or reaches outside its text node > on fieldValue, over every input of the generator and the corpus
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts > the editor draws no range that is empty or reaches outside its text node > on embedTitle, over every input of the generator and the corpus
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts > the editor draws no range that is empty or reaches outside its text node > on embedTitleWithUrl, over every input of the generator and the corpus
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts > the editor draws no range that is empty or reaches outside its text node > on v2Text, over every input of the generator and the corpus
+TypeError: Cannot read properties of undefined (reading 'code')
+ ❯ isRun src/components/SlateEditor/utils/runUnit.ts:14:46
+     12|   const isRun = (index: number) => {
+     13|     const element = children[index] as Element | undefined;
+     14|     return element === undefined && !element.code;
+       |                                              ^
+     15|   };
+     16|   let first = line;
+ ❯ unitAround src/components/SlateEditor/utils/runUnit.ts:17:10
+ ❯ src/components/SlateEditor/utils/decorator.tsx:81:14
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts:37:21
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts:34:71
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts:34:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+

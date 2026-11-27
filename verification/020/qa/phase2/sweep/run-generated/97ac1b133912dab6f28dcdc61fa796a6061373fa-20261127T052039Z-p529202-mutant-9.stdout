@@ -1,0 +1,24 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-9
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 4 failed) 147ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 7ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 4ms
+     × leaves an empty line when the carried marker is removed with Backspace 5ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 4ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 99ms
+     × after Backspace that removes an emoji element 5ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 6 failed) 25037ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 4767ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 4260ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 4328ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 4118ms
+     × hands the message the loaded text of a line holding an emoji after a character is typed and deleted 13ms
+     × Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it 13ms
+
+ Test Files  3 failed (3)
+      Tests  11 failed | 111 passed (122)
+     Errors  1 error
+   Start at  05:25:01
+   Duration  27.20s (transform 690ms, setup 50ms, import 1.72s, tests 25.28s, environment 1.33s)
+

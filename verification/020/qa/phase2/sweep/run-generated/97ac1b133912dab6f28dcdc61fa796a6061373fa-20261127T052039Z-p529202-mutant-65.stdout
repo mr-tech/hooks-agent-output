@@ -1,0 +1,49 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-65
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 8427ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 18ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 3 failed) 11424ms
+     × marks which fence lines start inside a code block once a fence typed above them opens one 8ms
+     × keeps the lines after a code block holding a multi-line quote marker as plain lines 2ms
+     × makes the lines after a removed multi-line quote marker plain lines 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 12 failed) 168ms
+     × by insertBreak changes no line 9ms
+     × by insertSoftBreak changes no line 3ms
+     × unquotes the line and deletes the range 4ms
+     × on a quote line does what the table says 2ms
+     × on the opening line of a multi-line quote does what the table says 1ms
+     × on a code line inside a fence opened on a plain line does what the table says 3ms
+     × on a plain line does what the table says 2ms
+     × leaves an empty line when the carried marker is removed with Backspace 2ms
+     × is cleared when the marker of a carried code line is deleted by hand 2ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 4ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 4ms
+     × then Delete leaves one empty plain line, and the next character is plain 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 93ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 15ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 26ms
+     × still keep a fence and a quote line, which take no engine input 11ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 7 failed) 68ms
+     × is one plain line for an empty message 19ms
+     × marks the lines inside a fence as code lines with the fence language 5ms
+     × hides a quote marker and stores it beside the line text 5ms
+     × keeps a quote marker as text on a code line inside a fence opened on a quote line 4ms
+     × makes an emoji element from the line text, and none on a code line 5ms
+     × decides an emoji on its own line, so inline code broken across lines does not hide it 2ms
+     × keeps every curly quote as stored 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 8 failed) 20821ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 62ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 19ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 9ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 33ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 13ms
+     × for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes 8ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 18ms
+     × for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes 7ms
+
+ Test Files  7 failed | 13 passed (20)
+      Tests  33 failed | 1859 passed (1892)
+   Start at  05:55:44
+   Duration  54.68s (transform 1.09s, setup 89ms, import 5.92s, tests 91.63s, environment 7.04s)
+

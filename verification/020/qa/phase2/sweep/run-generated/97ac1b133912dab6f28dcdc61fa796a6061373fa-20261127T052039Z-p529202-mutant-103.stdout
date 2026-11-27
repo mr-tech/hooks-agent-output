@@ -1,0 +1,185 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-103
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 2 failed) 8727ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 398ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 104ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 5 failed) 6578ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 21ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 2 failed) 445ms
+     × of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds 51ms
+     × dropped at the end moves the emoji there, leaving lines a fresh load builds 26ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 13 failed) 83ms
+     × keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements 24ms
+     × keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements 3ms
+     × keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements 4ms
+     × keeps every character of "a:smile:b" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements 2ms
+     × puts a caret in front of the element at the same place in the text 4ms
+     × puts a caret right in front of the element at the same place in the text 2ms
+     × puts a caret on the element at the same place in the text 2ms
+     × puts a caret right after the element at the same place in the text 2ms
+     × puts a caret after the element and a typed backtick at the same place in the text 2ms
+     × puts a caret on a second element at the same place in the text 2ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 2 failed) 11271ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 11ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 277ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 4 failed) 3187ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content 753ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription 569ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue 539ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text 511ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts (52 tests | 2 failed) 2906ms
+     × loads each text of 1,000 generator inputs with its text unchanged 227ms
+     × loads each text of the joins of up to three block atoms with its text unchanged 1337ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 32 failed) 662ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 78ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 51ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 46ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 38ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 46ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo 23ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo 13ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 55ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 6ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 5ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 8ms
+     × "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 3 failed) 105ms
+     × after an emoji element made from the characters just typed 11ms
+     × after Delete of a backslash escaping an emoji at a line's start 4ms
+     × after an emoji inserted as by the picker 5ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 10 failed) 105ms
+     × for a character emoji then a name, typed one character at a time 26ms
+     × for a name then a character emoji, typed one character at a time 6ms
+     × for two character emoji side by side, typed one character at a time 3ms
+     × for an emoji after an escaped asterisk, typed one character at a time 2ms
+     × for an emoji after an escaped underscore, typed one character at a time 3ms
+     × for an emoji newer than the site's table, typed one character at a time 2ms
+     × for an emoji in bold, typed one character at a time 4ms
+     × for an emoji in inline code, typed one character at a time 4ms
+     × for an escaped emoji, then an emoji, typed one character at a time 4ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 3ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx (135 tests | 90 failed) 242021ms
+     × equals a Unicode emoji typed one character at a time 25ms
+     × equals a ZWJ sequence typed one character at a time 64ms
+     × equals a skin-tone sequence typed one character at a time 49ms
+     × equals a keycap typed one character at a time 86ms
+     × equals a flag typed one character at a time 71ms
+     × equals a tag sequence typed one character at a time 312ms
+     × equals a heart with emoji presentation typed one character at a time 102ms
+     × equals a heart with text presentation typed one character at a time 95ms
+     × equals an emoji newer than the site's table typed one character at a time 92ms
+     × equals an emoji typed as a name typed one character at a time 713ms
+     × equals a skin-toned name typed one character at a time 5342ms
+     × equals a colon-wrapped emoji typed one character at a time 1998ms
+     × equals a custom emoji typed one character at a time 4309ms
+     × equals an animated custom emoji typed one character at a time 5494ms
+     × equals an emoji in a link label typed one character at a time 5145ms
+     × equals an emoji in a link address typed one character at a time 5162ms
+     × equals a name in a link address typed one character at a time 8891ms
+     × equals an emoji between words typed one character at a time 7000ms
+     × equals two emoji side by side typed one character at a time 9715ms
+     × equals an emoji inside bold typed one character at a time 11214ms
+     × equals an emoji inside inline code typed one character at a time 15556ms
+     × equals an emoji inside a code block typed one character at a time 15906ms
+     × equals an emoji after a backslash typed one character at a time 17468ms
+     × equals a Unicode emoji pasted whole 17386ms
+     × equals a ZWJ sequence pasted whole 16675ms
+     × equals a skin-tone sequence pasted whole 13516ms
+     × equals a keycap pasted whole 110ms
+     × equals a flag pasted whole 324ms
+     × equals a tag sequence pasted whole 134ms
+     × equals a heart with emoji presentation pasted whole 251ms
+     × equals a heart with text presentation pasted whole 53ms
+     × equals an emoji newer than the site's table pasted whole 44ms
+     × equals an emoji typed as a name pasted whole 32ms
+     × equals a skin-toned name pasted whole 60ms
+     × equals a colon-wrapped emoji pasted whole 31ms
+     × equals a custom emoji pasted whole 35ms
+     × equals an animated custom emoji pasted whole 35ms
+     × equals an emoji in a link label pasted whole 40ms
+     × equals an emoji in a link address pasted whole 49ms
+     × equals a name in a link address pasted whole 42ms
+     × equals an emoji between words pasted whole 43ms
+     × equals two emoji side by side pasted whole 56ms
+     × equals an emoji inside bold pasted whole 48ms
+     × equals an emoji inside inline code pasted whole 59ms
+     × equals an emoji inside a code block pasted whole 36ms
+     × equals an emoji after a backslash pasted whole 23ms
+     × equals a Unicode emoji typed one character at a time 30ms
+     × equals a ZWJ sequence typed one character at a time 66ms
+     × equals a skin-tone sequence typed one character at a time 52ms
+     × equals a keycap typed one character at a time 80ms
+     × equals a flag typed one character at a time 65ms
+     × equals a tag sequence typed one character at a time 342ms
+     × equals a heart with emoji presentation typed one character at a time 149ms
+     × equals a heart with text presentation typed one character at a time 87ms
+     × equals an emoji newer than the site's table typed one character at a time 87ms
+     × equals an emoji typed as a name typed one character at a time 713ms
+     × equals a skin-toned name typed one character at a time 5350ms
+     × equals a colon-wrapped emoji typed one character at a time 2457ms
+     × equals a custom emoji typed one character at a time 4441ms
+     × equals an animated custom emoji typed one character at a time 5001ms
+     × equals an emoji in a link label typed one character at a time 5236ms
+     × equals an emoji in a link address typed one character at a time 5111ms
+     × equals a name in a link address typed one character at a time 8523ms
+     × equals an emoji between words typed one character at a time 7640ms
+     × equals two emoji side by side typed one character at a time 9769ms
+     × equals an emoji inside bold typed one character at a time 11627ms
+     × equals an emoji inside inline code typed one character at a time 5090ms
+     × equals an emoji after a backslash typed one character at a time 617ms
+     × equals a Unicode emoji pasted whole 244ms
+     × equals a ZWJ sequence pasted whole 243ms
+     × equals a skin-tone sequence pasted whole 297ms
+     × equals a keycap pasted whole 194ms
+     × equals a flag pasted whole 250ms
+     × equals a tag sequence pasted whole 245ms
+     × equals a heart with emoji presentation pasted whole 169ms
+     × equals a heart with text presentation pasted whole 177ms
+     × equals an emoji newer than the site's table pasted whole 153ms
+     × equals an emoji typed as a name pasted whole 150ms
+     × equals a skin-toned name pasted whole 167ms
+     × equals a colon-wrapped emoji pasted whole 217ms
+     × equals a custom emoji pasted whole 233ms
+     × equals an animated custom emoji pasted whole 241ms
+     × equals an emoji in a link label pasted whole 226ms
+     × equals an emoji in a link address pasted whole 285ms
+     × equals a name in a link address pasted whole 309ms
+     × equals an emoji between words pasted whole 327ms
+     × equals two emoji side by side pasted whole 302ms
+     × equals an emoji inside bold pasted whole 386ms
+     × equals an emoji inside inline code pasted whole 289ms
+     × equals an emoji after a backslash pasted whole 43ms
+
+ Test Files  11 failed | 9 passed (20)
+      Tests  165 failed | 1727 passed (1892)
+   Start at  06:38:47
+   Duration  258.88s (transform 1.04s, setup 94ms, import 5.74s, tests 288.78s, environment 6.53s)
+

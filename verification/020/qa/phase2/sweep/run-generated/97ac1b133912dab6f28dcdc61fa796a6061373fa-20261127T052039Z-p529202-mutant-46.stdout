@@ -1,0 +1,121 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-46
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 7901ms
+     × hands the message each text of the corpus typed on content 4419ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 27 failed) 7649ms
+       × puts the next typed character where the edit leaves the caret 7ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 0ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 29ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx (135 tests | 69 failed) 2864ms
+     × equals an emoji inside a code block typed one character at a time 88ms
+     × equals an emoji after a backslash typed one character at a time 14ms
+     × equals a Unicode emoji pasted whole 14ms
+     × equals a ZWJ sequence pasted whole 14ms
+     × equals a skin-tone sequence pasted whole 12ms
+     × equals a keycap pasted whole 13ms
+     × equals a flag pasted whole 11ms
+     × equals a tag sequence pasted whole 13ms
+     × equals a heart with emoji presentation pasted whole 13ms
+     × equals a heart with text presentation pasted whole 16ms
+     × equals an emoji newer than the site's table pasted whole 16ms
+     × equals an emoji typed as a name pasted whole 17ms
+     × equals a skin-toned name pasted whole 15ms
+     × equals a colon-wrapped emoji pasted whole 18ms
+     × equals a custom emoji pasted whole 16ms
+     × equals an animated custom emoji pasted whole 16ms
+     × equals an emoji in a link label pasted whole 15ms
+     × equals an emoji in a link address pasted whole 17ms
+     × equals a name in a link address pasted whole 17ms
+     × equals an emoji between words pasted whole 28ms
+     × equals two emoji side by side pasted whole 21ms
+     × equals an emoji inside bold pasted whole 25ms
+     × equals an emoji inside inline code pasted whole 29ms
+     × equals an emoji inside a code block pasted whole 21ms
+     × equals an emoji after a backslash pasted whole 13ms
+     × equals a Unicode emoji typed one character at a time 14ms
+     × equals a ZWJ sequence typed one character at a time 31ms
+     × equals a skin-tone sequence typed one character at a time 20ms
+     × equals a keycap typed one character at a time 23ms
+     × equals a flag typed one character at a time 19ms
+     × equals a tag sequence typed one character at a time 36ms
+     × equals a heart with emoji presentation typed one character at a time 22ms
+     × equals a heart with text presentation typed one character at a time 14ms
+     × equals an emoji newer than the site's table typed one character at a time 23ms
+     × equals an emoji typed as a name typed one character at a time 35ms
+     × equals a skin-toned name typed one character at a time 74ms
+     × equals a colon-wrapped emoji typed one character at a time 18ms
+     × equals a custom emoji typed one character at a time 29ms
+     × equals an animated custom emoji typed one character at a time 35ms
+     × equals an emoji in a link label typed one character at a time 64ms
+     × equals an emoji in a link address typed one character at a time 111ms
+     × equals a name in a link address typed one character at a time 146ms
+     × equals an emoji between words typed one character at a time 52ms
+     × equals two emoji side by side typed one character at a time 28ms
+     × equals an emoji inside bold typed one character at a time 46ms
+     × equals an emoji inside inline code typed one character at a time 27ms
+     × equals an emoji after a backslash typed one character at a time 13ms
+     × equals a Unicode emoji pasted whole 16ms
+     × equals a ZWJ sequence pasted whole 16ms
+     × equals a skin-tone sequence pasted whole 17ms
+     × equals a keycap pasted whole 17ms
+     × equals a flag pasted whole 18ms
+     × equals a tag sequence pasted whole 21ms
+     × equals a heart with emoji presentation pasted whole 16ms
+     × equals a heart with text presentation pasted whole 15ms
+     × equals an emoji newer than the site's table pasted whole 16ms
+     × equals an emoji typed as a name pasted whole 20ms
+     × equals a skin-toned name pasted whole 24ms
+     × equals a colon-wrapped emoji pasted whole 19ms
+     × equals a custom emoji pasted whole 18ms
+     × equals an animated custom emoji pasted whole 19ms
+     × equals an emoji in a link label pasted whole 21ms
+     × equals an emoji in a link address pasted whole 20ms
+     × equals a name in a link address pasted whole 19ms
+     × equals an emoji between words pasted whole 28ms
+     × equals two emoji side by side pasted whole 20ms
+     × equals an emoji inside bold pasted whole 23ms
+     × equals an emoji inside inline code pasted whole 30ms
+     × equals an emoji after a backslash pasted whole 18ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts (29 tests | 4 failed) 503ms
+     × after a multi-line paste at 5 lines of "a" 18ms
+     × after a multi-line paste at 5 lines of "a🙂" 10ms
+     × after a multi-line paste at 200 lines of "a" 22ms
+     × after a multi-line paste at 200 lines of "a🙂" 54ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 1 failed) 99ms
+     × for an emoji in a code block, typed one character at a time 13ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 4 failed) 12871ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 22ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 17ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 12ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 11ms
+
+ Test Files  6 failed | 14 passed (20)
+      Tests  106 failed | 1786 passed (1892)
+   Start at  05:44:09
+   Duration  36.47s (transform 1.16s, setup 94ms, import 6.00s, tests 55.32s, environment 7.07s)
+

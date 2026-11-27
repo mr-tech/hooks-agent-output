@@ -1,0 +1,18 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-15
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 3 failed) 134ms
+     × unquotes the line and deletes the range 8ms
+     × on a quote line does what the table says 4ms
+     × on the opening line of a multi-line quote does what the table says 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 103ms
+     × after unmaking a quote with Backspace at the start of its text 8ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (25 tests | 2 failed) 25739ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 15ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 9ms
+
+ Test Files  3 failed (3)
+      Tests  6 failed | 116 passed (122)
+   Start at  05:27:53
+   Duration  27.84s (transform 627ms, setup 42ms, import 1.65s, tests 25.98s, environment 1.33s)
+

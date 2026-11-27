@@ -1,0 +1,28 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-3
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 16 failed) 55ms
+     × sees an engine that is not resolved and a parse that returns nothing 24ms
+     × on content keeps a typed emoji as text, makes no emoji element, and hands the message the text 3ms
+     × on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text 2ms
+     × on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text 2ms
+     × on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text 2ms
+     × on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text 1ms
+     × on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text 2ms
+     × on content loads a stored emoji as text and makes no element when its line is edited 2ms
+     × on embedDescription loads a stored emoji as text and makes no element when its line is edited 2ms
+     × on fieldValue loads a stored emoji as text and makes no element when its line is edited 2ms
+     × on v2Text loads a stored emoji as text and makes no element when its line is edited 2ms
+     × on embedTitle loads a stored emoji as text and makes no element when its line is edited 1ms
+     × on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited 1ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 3ms
+     × hands the message each text of the corpus typed on content 2ms
+     × hands the message each text of the corpus typed on embedTitle 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts (1 test | 1 failed) 10ms
+     × loads a message with an emoji as one text span and styles nothing 9ms
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  17 failed | 143 passed (160)
+   Start at  05:24:00
+   Duration  9.10s (transform 941ms, setup 54ms, import 2.58s, tests 11.47s, environment 2.11s)
+

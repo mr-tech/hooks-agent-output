@@ -1,0 +1,29 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-30
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 2 failed) 4372ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 2255ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 2087ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 3 failed) 74ms
+     × keeps an emoji typed into a fenced code line as text 8ms
+     × puts an emoji element of the second line of a code block back to text 2ms
+     × puts each emoji element of a fenced code line back to text 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 5 failed) 3621ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content 845ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription 664ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue 661ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text 585ms
+     × are literal for an emoji inside a fenced block 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts (4 tests | 1 failed) 115ms
+     × holds no emoji element on a code line 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 2 failed) 121ms
+     × for an emoji in a code block, loaded 12ms
+     × for an emoji in a code block, typed one character at a time 7ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 54ms
+     × makes an emoji element from the line text, and none on a code line 10ms
+
+ Test Files  6 failed | 14 passed (20)
+      Tests  14 failed | 1878 passed (1892)
+   Start at  05:33:25
+   Duration  34.75s (transform 1.04s, setup 79ms, import 5.84s, tests 51.99s, environment 6.71s)
+

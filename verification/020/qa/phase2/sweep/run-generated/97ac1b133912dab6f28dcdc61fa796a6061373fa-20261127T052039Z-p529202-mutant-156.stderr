@@ -1,0 +1,1818 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 40 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > keeps an emoji element on the second line when a backtick pairing across the line break is typed on the third, deciding each line on its own text
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:104:28
+    102|     const editor = holding(text);
+    103|     const holdsElement = () => shown(editor, index).some((part) => par…
+    104|     expect(holdsElement()).toBe(true);
+       |                            ^
+    105|     Transforms.insertText(editor, '`', { at: where });
+    106|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/40]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ 'c', '[🙂]', 'd' ], …(1) ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,10 @@
+  [
+    [
+-     "c🙂d",
++     "c",
++     "[🙂]",
++     "d",
+    ],
+    "```
+  ab
+  c🙂d
+  ```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/40]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ 'a', '[🙂]', 'b' ], …(1) ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "a",
++     "[🙂]",
++     "b",
+    ],
+    "```
+  a🙂b
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/40]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the ``` on li…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the ``` on li…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 5: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/40]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 101: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 102: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 103: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/40]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 501: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 502: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 503: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text
+AssertionError: expected [ 'gen:110', 'gen:111', …(198) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gen:110",
++   "gen:111",
++   "gen:119",
++   "gen:120",
++   "gen:123",
++   "gen:127",
++   "gen:128",
++   "gen:140",
++   "gen:141",
++   "gen:142",
++   "gen:144",
++   "gen:157",
++   "gen:158",
++   "gen:160",
++   "gen:175",
++   "gen:177",
++   "gen:180",
++   "gen:181",
++   "gen:184",
++   "gen:185",
++   "gen:191",
++   "gen:197",
++   "gen:199",
++   "gen:201",
++   "gen:202",
++   "gen:203",
++   "gen:206",
++   "gen:208",
++   "gen:209",
++   "gen:210",
++   "gen:212",
++   "gen:221",
++   "gen:232",
++   "gen:235",
++   "gen:236",
++   "gen:243",
++   "gen:261",
++   "gen:275",
++   "gen:278",
++   "gen:283",
++   "gen:289",
++   "gen:305",
++   "gen:306",
++   "gen:307",
++   "gen:310",
++   "gen:312",
++   "gen:314",
++   "gen:316",
++   "gen:319",
++   "gen:321",
++   "gen:325",
++   "gen:329",
++   "gen:342",
++   "gen:347",
++   "gen:352",
++   "gen:358",
++   "gen:361",
++   "gen:366",
++   "gen:367",
++   "gen:369",
++   "gen:371",
++   "gen:372",
++   "gen:383",
++   "gen:393",
++   "gen:396",
++   "gen:397",
++   "gen:405",
++   "gen:406",
++   "gen:409",
++   "gen:417",
++   "gen:420",
++   "gen:428",
++   "gen:438",
++   "gen:443",
++   "gen:450",
++   "gen:454",
++   "gen:458",
++   "gen:469",
++   "gen:474",
++   "gen:493",
++   "gen:494",
++   "gen:501",
++   "gen:502",
++   "gen:505",
++   "gen:509",
++   "gen:512",
++   "gen:513",
++   "gen:517",
++   "gen:519",
++   "gen:520",
++   "gen:529",
++   "gen:530",
++   "gen:532",
++   "gen:536",
++   "gen:541",
++   "gen:542",
++   "gen:546",
++   "gen:548",
++   "gen:559",
++   "gen:560",
++   "gen:562",
++   "gen:575",
++   "gen:580",
++   "gen:581",
++   "gen:601",
++   "gen:606",
++   "gen:609",
++   "gen:615",
++   "gen:620",
++   "gen:626",
++   "gen:637",
++   "gen:647",
++   "gen:652",
++   "gen:656",
++   "gen:660",
++   "gen:662",
++   "gen:666",
++   "gen:669",
++   "gen:671",
++   "gen:674",
++   "gen:679",
++   "gen:682",
++   "gen:684",
++   "gen:695",
++   "gen:701",
++   "gen:706",
++   "gen:708",
++   "gen:713",
++   "gen:715",
++   "gen:724",
++   "gen:726",
++   "gen:731",
++   "gen:734",
++   "gen:737",
++   "gen:739",
++   "gen:740",
++   "gen:741",
++   "gen:745",
++   "gen:749",
++   "gen:750",
++   "gen:756",
++   "gen:761",
++   "gen:766",
++   "gen:767",
++   "gen:768",
++   "gen:787",
++   "gen:789",
++   "gen:796",
++   "gen:798",
++   "gen:802",
++   "gen:803",
++   "gen:807",
++   "gen:814",
++   "gen:821",
++   "gen:828",
++   "gen:830",
++   "gen:837",
++   "gen:845",
++   "gen:849",
++   "gen:852",
++   "gen:856",
++   "gen:860",
++   "gen:863",
++   "gen:864",
++   "gen:865",
++   "gen:870",
++   "gen:871",
++   "gen:872",
++   "gen:873",
++   "gen:881",
++   "gen:884",
++   "gen:888",
++   "gen:894",
++   "gen:896",
++   "gen:898",
++   "gen:908",
++   "gen:911",
++   "gen:913",
++   "gen:914",
++   "gen:918",
++   "gen:919",
++   "gen:920",
++   "gen:921",
++   "gen:923",
++   "gen:924",
++   "gen:930",
++   "gen:934",
++   "gen:938",
++   "gen:942",
++   "gen:949",
++   "gen:955",
++   "gen:962",
++   "gen:967",
++   "gen:969",
++   "gen:972",
++   "gen:977",
++   "gen:981",
++   "gen:982",
++   "gen:983",
++   "gen:989",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:46:19
+     44|       ))
+     45|       .map((input) => input.key);
+     46|     expect(wrong).toEqual([]);
+       |                   ^
+     47|   }, 120_000);
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedTitle
+AssertionError: expected [ 'probe:1512', 'probe:1513', …(322) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "probe:1512",
++   "probe:1513",
++   "probe:1515",
++   "probe:1516",
++   "probe:1517",
++   "probe:1518",
++   "probe:1519",
++   "probe:1522",
++   "probe:1524",
++   "probe:1526",
++   "probe:1530",
++   "probe:1531",
++   "probe:1532",
++   "probe:1533",
++   "probe:1534",
++   "probe:1535",
++   "probe:1536",
++   "probe:1537",
++   "probe:1538",
++   "probe:1539",
++   "probe:1540",
++   "probe:1541",
++   "probe:1543",
++   "probe:1544",
++   "probe:1545",
++   "probe:1547",
++   "probe:1548",
++   "probe:1549",
++   "probe:1550",
++   "probe:1552",
++   "probe:1553",
++   "probe:1554",
++   "probe:1556",
++   "probe:1557",
++   "probe:1558",
++   "probe:1560",
++   "probe:1561",
++   "probe:1562",
++   "probe:1563",
++   "probe:1566",
++   "probe:1567",
++   "probe:1569",
++   "probe:1572",
++   "probe:1573",
++   "probe:1574",
++   "probe:1576",
++   "probe:1577",
++   "probe:1578",
++   "probe:1581",
++   "probe:1582",
++   "probe:1583",
++   "probe:1585",
++   "probe:1586",
++   "probe:1587",
++   "probe:1588",
++   "probe:1590",
++   "probe:1591",
++   "probe:1592",
++   "probe:1593",
++   "probe:1594",
++   "probe:1595",
++   "probe:1597",
++   "probe:1598",
++   "probe:1599",
++   "probe:1600",
++   "probe:1601",
++   "probe:1602",
++   "probe:1603",
++   "probe:1604",
++   "probe:1605",
++   "probe:1606",
++   "probe:1607",
++   "probe:1608",
++   "probe:1609",
++   "probe:1610",
++   "probe:1611",
++   "probe:1612",
++   "probe:1614",
++   "probe:1615",
++   "probe:1618",
++   "probe:1619",
++   "probe:1622",
++   "probe:1623",
++   "probe:1624",
++   "probe:1625",
++   "probe:1626",
++   "probe:1627",
++   "probe:1630",
++   "probe:1631",
++   "probe:1635",
++   "probe:1636",
++   "probe:1638",
++   "probe:1639",
++   "probe:1640",
++   "probe:1641",
++   "probe:1642",
++   "probe:1643",
++   "probe:1644",
++   "probe:1645",
++   "probe:1646",
++   "probe:1647",
++   "probe:1648",
++   "probe:1649",
++   "probe:1650",
++   "probe:1651",
++   "probe:1653",
++   "probe:1655",
++   "probe:1656",
++   "probe:1659",
++   "probe:1660",
++   "gen:110",
++   "gen:111",
++   "gen:119",
++   "gen:120",
++   "gen:123",
++   "gen:127",
++   "gen:128",
++   "gen:140",
++   "gen:141",
++   "gen:142",
++   "gen:144",
++   "gen:154",
++   "gen:157",
++   "gen:158",
++   "gen:160",
++   "gen:175",
++   "gen:177",
++   "gen:180",
++   "gen:181",
++   "gen:184",
++   "gen:185",
++   "gen:191",
++   "gen:197",
++   "gen:199",
++   "gen:201",
++   "gen:202",
++   "gen:203",
++   "gen:206",
++   "gen:208",
++   "gen:209",
++   "gen:210",
++   "gen:212",
++   "gen:221",
++   "gen:222",
++   "gen:232",
++   "gen:235",
++   "gen:236",
++   "gen:241",
++   "gen:243",
++   "gen:261",
++   "gen:275",
++   "gen:278",
++   "gen:283",
++   "gen:289",
++   "gen:300",
++   "gen:305",
++   "gen:306",
++   "gen:307",
++   "gen:310",
++   "gen:312",
++   "gen:314",
++   "gen:316",
++   "gen:319",
++   "gen:321",
++   "gen:325",
++   "gen:329",
++   "gen:342",
++   "gen:347",
++   "gen:352",
++   "gen:358",
++   "gen:361",
++   "gen:362",
++   "gen:364",
++   "gen:366",
++   "gen:367",
++   "gen:369",
++   "gen:371",
++   "gen:372",
++   "gen:377",
++   "gen:383",
++   "gen:393",
++   "gen:396",
++   "gen:397",
++   "gen:405",
++   "gen:406",
++   "gen:409",
++   "gen:417",
++   "gen:420",
++   "gen:428",
++   "gen:429",
++   "gen:438",
++   "gen:443",
++   "gen:450",
++   "gen:454",
++   "gen:458",
++   "gen:469",
++   "gen:471",
++   "gen:474",
++   "gen:493",
++   "gen:494",
++   "gen:496",
++   "gen:501",
++   "gen:502",
++   "gen:505",
++   "gen:509",
++   "gen:512",
++   "gen:513",
++   "gen:517",
++   "gen:519",
++   "gen:520",
++   "gen:529",
++   "gen:530",
++   "gen:532",
++   "gen:536",
++   "gen:541",
++   "gen:542",
++   "gen:546",
++   "gen:548",
++   "gen:559",
++   "gen:560",
++   "gen:562",
++   "gen:568",
++   "gen:575",
++   "gen:580",
++   "gen:581",
++   "gen:601",
++   "gen:606",
++   "gen:609",
++   "gen:615",
++   "gen:620",
++   "gen:626",
++   "gen:637",
++   "gen:647",
++   "gen:652",
++   "gen:656",
++   "gen:660",
++   "gen:662",
++   "gen:666",
++   "gen:669",
++   "gen:671",
++   "gen:674",
++   "gen:679",
++   "gen:682",
++   "gen:684",
++   "gen:695",
++   "gen:701",
++   "gen:706",
++   "gen:708",
++   "gen:713",
++   "gen:715",
++   "gen:724",
++   "gen:726",
++   "gen:731",
++   "gen:734",
++   "gen:737",
++   "gen:739",
++   "gen:740",
++   "gen:741",
++   "gen:745",
++   "gen:749",
++   "gen:750",
++   "gen:756",
++   "gen:761",
++   "gen:766",
++   "gen:767",
++   "gen:768",
++   "gen:786",
++   "gen:787",
++   "gen:789",
++   "gen:796",
++   "gen:798",
++   "gen:802",
++   "gen:803",
++   "gen:807",
++   "gen:814",
++   "gen:821",
++   "gen:828",
++   "gen:830",
++   "gen:837",
++   "gen:845",
++   "gen:849",
++   "gen:852",
++   "gen:856",
++   "gen:860",
++   "gen:863",
++   "gen:864",
++   "gen:865",
++   "gen:870",
++   "gen:871",
++   "gen:872",
++   "gen:873",
++   "gen:879",
++   "gen:881",
++   "gen:884",
++   "gen:888",
++   "gen:894",
++   "gen:896",
++   "gen:898",
++   "gen:906",
++   "gen:908",
++   "gen:911",
++   "gen:913",
++   "gen:914",
++   "gen:918",
++   "gen:919",
++   "gen:920",
++   "gen:921",
++   "gen:923",
++   "gen:924",
++   "gen:930",
++   "gen:934",
++   "gen:938",
++   "gen:942",
++   "gen:949",
++   "gen:955",
++   "gen:962",
++   "gen:967",
++   "gen:969",
++   "gen:972",
++   "gen:977",
++   "gen:981",
++   "gen:982",
++   "gen:983",
++   "gen:989",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:46:19
+     44|       ))
+     45|       .map((input) => input.key);
+     46|     expect(wrong).toEqual([]);
+       |                   ^
+     47|   }, 120_000);
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedTitleWithUrl
+AssertionError: expected [ 'probe:1512', 'probe:1513', …(465) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "probe:1512",
++   "probe:1513",
++   "probe:1515",
++   "probe:1516",
++   "probe:1517",
++   "probe:1518",
++   "probe:1519",
++   "probe:1522",
++   "probe:1524",
++   "probe:1526",
++   "probe:1530",
++   "probe:1531",
++   "probe:1532",
++   "probe:1533",
++   "probe:1534",
++   "probe:1535",
++   "probe:1536",
++   "probe:1537",
++   "probe:1538",
++   "probe:1539",
++   "probe:1540",
++   "probe:1541",
++   "probe:1543",
++   "probe:1544",
++   "probe:1545",
++   "probe:1547",
++   "probe:1548",
++   "probe:1549",
++   "probe:1550",
++   "probe:1552",
++   "probe:1553",
++   "probe:1554",
++   "probe:1556",
++   "probe:1557",
++   "probe:1558",
++   "probe:1560",
++   "probe:1561",
++   "probe:1562",
++   "probe:1563",
++   "probe:1566",
++   "probe:1567",
++   "probe:1569",
++   "probe:1572",
++   "probe:1573",
++   "probe:1574",
++   "probe:1576",
++   "probe:1577",
++   "probe:1578",
++   "probe:1581",
++   "probe:1582",
++   "probe:1583",
++   "probe:1585",
++   "probe:1586",
++   "probe:1587",
++   "probe:1588",
++   "probe:1590",
++   "probe:1591",
++   "probe:1592",
++   "probe:1593",
++   "probe:1594",
++   "probe:1595",
++   "probe:1597",
++   "probe:1598",
++   "probe:1599",
++   "probe:1600",
++   "probe:1601",
++   "probe:1602",
++   "probe:1603",
++   "probe:1604",
++   "probe:1605",
++   "probe:1606",
++   "probe:1607",
++   "probe:1608",
++   "probe:1609",
++   "probe:1610",
++   "probe:1611",
++   "probe:1612",
++   "probe:1614",
++   "probe:1615",
++   "probe:1618",
++   "probe:1619",
++   "probe:1622",
++   "probe:1623",
++   "probe:1624",
++   "probe:1625",
++   "probe:1626",
++   "probe:1627",
++   "probe:1630",
++   "probe:1631",
++   "probe:1635",
++   "probe:1636",
++   "probe:1638",
++   "probe:1639",
++   "probe:1640",
++   "probe:1641",
++   "probe:1642",
++   "probe:1643",
++   "probe:1644",
++   "probe:1645",
++   "probe:1646",
++   "probe:1647",
++   "probe:1648",
++   "probe:1649",
++   "probe:1650",
++   "probe:1651",
++   "probe:1653",
++   "probe:1655",
++   "probe:1656",
++   "probe:1659",
++   "probe:1660",
++   "gen:110",
++   "gen:111",
++   "gen:117",
++   "gen:119",
++   "gen:120",
++   "gen:123",
++   "gen:127",
++   "gen:128",
++   "gen:133",
++   "gen:134",
++   "gen:136",
++   "gen:140",
++   "gen:141",
++   "gen:142",
++   "gen:144",
++   "gen:147",
++   "gen:154",
++   "gen:155",
++   "gen:157",
++   "gen:158",
++   "gen:160",
++   "gen:161",
++   "gen:166",
++   "gen:175",
++   "gen:177",
++   "gen:179",
++   "gen:180",
++   "gen:181",
++   "gen:184",
++   "gen:185",
++   "gen:189",
++   "gen:191",
++   "gen:192",
++   "gen:193",
++   "gen:194",
++   "gen:197",
++   "gen:198",
++   "gen:199",
++   "gen:200",
++   "gen:201",
++   "gen:202",
++   "gen:203",
++   "gen:205",
++   "gen:206",
++   "gen:207",
++   "gen:208",
++   "gen:209",
++   "gen:210",
++   "gen:212",
++   "gen:214",
++   "gen:217",
++   "gen:221",
++   "gen:222",
++   "gen:224",
++   "gen:228",
++   "gen:229",
++   "gen:232",
++   "gen:234",
++   "gen:235",
++   "gen:236",
++   "gen:237",
++   "gen:241",
++   "gen:243",
++   "gen:244",
++   "gen:246",
++   "gen:247",
++   "gen:249",
++   "gen:253",
++   "gen:257",
++   "gen:259",
++   "gen:261",
++   "gen:263",
++   "gen:275",
++   "gen:278",
++   "gen:283",
++   "gen:284",
++   "gen:286",
++   "gen:287",
++   "gen:289",
++   "gen:292",
++   "gen:300",
++   "gen:301",
++   "gen:305",
++   "gen:306",
++   "gen:307",
++   "gen:310",
++   "gen:312",
++   "gen:314",
++   "gen:315",
++   "gen:316",
++   "gen:319",
++   "gen:321",
++   "gen:322",
++   "gen:323",
++   "gen:325",
++   "gen:326",
++   "gen:328",
++   "gen:329",
++   "gen:338",
++   "gen:340",
++   "gen:342",
++   "gen:346",
++   "gen:347",
++   "gen:352",
++   "gen:358",
++   "gen:359",
++   "gen:361",
++   "gen:362",
++   "gen:364",
++   "gen:366",
++   "gen:367",
++   "gen:369",
++   "gen:371",
++   "gen:372",
++   "gen:373",
++   "gen:377",
++   "gen:380",
++   "gen:383",
++   "gen:385",
++   "gen:386",
++   "gen:391",
++   "gen:393",
++   "gen:395",
++   "gen:396",
++   "gen:397",
++   "gen:401",
++   "gen:405",
++   "gen:406",
++   "gen:408",
++   "gen:409",
++   "gen:410",
++   "gen:411",
++   "gen:414",
++   "gen:416",
++   "gen:417",
++   "gen:418",
++   "gen:420",
++   "gen:421",
++   "gen:424",
++   "gen:428",
++   "gen:429",
++   "gen:437",
++   "gen:438",
++   "gen:443",
++   "gen:450",
++   "gen:451",
++   "gen:452",
++   "gen:453",
++   "gen:454",
++   "gen:455",
++   "gen:457",
++   "gen:458",
++   "gen:466",
++   "gen:469",
++   "gen:470",
++   "gen:471",
++   "gen:472",
++   "gen:474",
++   "gen:476",
++   "gen:489",
++   "gen:493",
++   "gen:494",
++   "gen:496",
++   "gen:501",
++   "gen:502",
++   "gen:503",
++   "gen:505",
++   "gen:509",
++   "gen:512",
++   "gen:513",
++   "gen:517",
++   "gen:519",
++   "gen:520",
++   "gen:526",
++   "gen:529",
++   "gen:530",
++   "gen:532",
++   "gen:536",
++   "gen:538",
++   "gen:541",
++   "gen:542",
++   "gen:543",
++   "gen:544",
++   "gen:546",
++   "gen:548",
++   "gen:551",
++   "gen:553",
++   "gen:559",
++   "gen:560",
++   "gen:562",
++   "gen:563",
++   "gen:564",
++   "gen:566",
++   "gen:568",
++   "gen:571",
++   "gen:572",
++   "gen:575",
++   "gen:580",
++   "gen:581",
++   "gen:587",
++   "gen:591",
++   "gen:598",
++   "gen:599",
++   "gen:601",
++   "gen:602",
++   "gen:606",
++   "gen:608",
++   "gen:609",
++   "gen:615",
++   "gen:620",
++   "gen:626",
++   "gen:632",
++   "gen:637",
++   "gen:639",
++   "gen:641",
++   "gen:645",
++   "gen:647",
++   "gen:652",
++   "gen:653",
++   "gen:656",
++   "gen:657",
++   "gen:659",
++   "gen:660",
++   "gen:662",
++   "gen:666",
++   "gen:668",
++   "gen:669",
++   "gen:671",
++   "gen:673",
++   "gen:674",
++   "gen:678",
++   "gen:679",
++   "gen:681",
++   "gen:682",
++   "gen:683",
++   "gen:684",
++   "gen:694",
++   "gen:695",
++   "gen:696",
++   "gen:698",
++   "gen:701",
++   "gen:703",
++   "gen:705",
++   "gen:706",
++   "gen:708",
++   "gen:713",
++   "gen:715",
++   "gen:717",
++   "gen:722",
++   "gen:723",
++   "gen:724",
++   "gen:726",
++   "gen:729",
++   "gen:731",
++   "gen:734",
++   "gen:737",
++   "gen:739",
++   "gen:740",
++   "gen:741",
++   "gen:744",
++   "gen:745",
++   "gen:749",
++   "gen:750",
++   "gen:756",
++   "gen:757",
++   "gen:761",
++   "gen:763",
++   "gen:765",
++   "gen:766",
++   "gen:767",
++   "gen:768",
++   "gen:777",
++   "gen:780",
++   "gen:782",
++   "gen:786",
++   "gen:787",
++   "gen:789",
++   "gen:796",
++   "gen:797",
++   "gen:798",
++   "gen:802",
++   "gen:803",
++   "gen:804",
++   "gen:807",
++   "gen:810",
++   "gen:814",
++   "gen:818",
++   "gen:821",
++   "gen:826",
++   "gen:828",
++   "gen:830",
++   "gen:837",
++   "gen:845",
++   "gen:846",
++   "gen:849",
++   "gen:852",
++   "gen:853",
++   "gen:856",
++   "gen:860",
++   "gen:863",
++   "gen:864",
++   "gen:865",
++   "gen:870",
++   "gen:871",
++   "gen:872",
++   "gen:873",
++   "gen:879",
++   "gen:881",
++   "gen:884",
++   "gen:888",
++   "gen:894",
++   "gen:896",
++   "gen:898",
++   "gen:902",
++   "gen:906",
++   "gen:908",
++   "gen:911",
++   "gen:912",
++   "gen:913",
++   "gen:914",
++   "gen:916",
++   "gen:917",
++   "gen:918",
++   "gen:919",
++   "gen:920",
++   "gen:921",
++   "gen:923",
++   "gen:924",
++   "gen:926",
++   "gen:930",
++   "gen:933",
++   "gen:934",
++   "gen:938",
++   "gen:942",
++   "gen:949",
++   "gen:951",
++   "gen:955",
++   "gen:960",
++   "gen:961",
++   "gen:962",
++   "gen:964",
++   "gen:967",
++   "gen:969",
++   "gen:970",
++   "gen:971",
++   "gen:972",
++   "gen:974",
++   "gen:977",
++   "gen:979",
++   "gen:981",
++   "gen:982",
++   "gen:983",
++   "gen:989",
++   "gen:990",
++   "gen:991",
++   "gen:998",
++   "gen:999",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:46:19
+     44|       ))
+     45|       .map((input) => input.key);
+     46|     expect(wrong).toEqual([]);
+       |                   ^
+     47|   }, 120_000);
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are literal for an emoji before and one after a fenced block
+AssertionError: expected [ [ +0, 2 ] ] to deeply equal [ [ +0, 2 ], [ 15, 17 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
+      2,
+    ],
+-   [
+-     15,
+-     17,
+-   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:55:43
+     53|     ['an emoji on each side of two fenced blocks', '🙂\n```\na\n```\n�…
+     54|   ] as const)('are literal for %s', (_label, text, ranges) => {
+     55|     expect(liftedRanges(text, 'content')).toEqual(ranges);
+       |                                           ^
+     56|   });
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are literal for an emoji only in the run after a fenced block
+AssertionError: expected [] to deeply equal [ [ 10, 12 ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     10,
+-     12,
+-   ],
+- ]
++ []
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:55:43
+     53|     ['an emoji on each side of two fenced blocks', '🙂\n```\na\n```\n�…
+     54|   ] as const)('are literal for %s', (_label, text, ranges) => {
+     55|     expect(liftedRanges(text, 'content')).toEqual(ranges);
+       |                                           ^
+     56|   });
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are literal for an emoji on each side of two fenced blocks
+AssertionError: expected [ [ +0, 2 ] ] to deeply equal [ [ +0, 2 ], [ 13, 15 ], [ 26, 28 ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      0,
+      2,
+    ],
+-   [
+-     13,
+-     15,
+-   ],
+-   [
+-     26,
+-     28,
+-   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:55:43
+     53|     ['an emoji on each side of two fenced blocks', '🙂\n```\na\n```\n�…
+     54|   ] as const)('are literal for %s', (_label, text, ranges) => {
+     55|     expect(liftedRanges(text, 'content')).toEqual(ranges);
+       |                                           ^
+     56|   });
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > decides an emoji on its own line, so inline code broken across lines does not hide it
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -8,13 +8,11 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "",
+-       "[🙂]",
+-       "`",
++       "🙂`",
+      ],
+      "code": false,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:106:31
+    104|
+    105|   it('decides an emoji on its own line, so inline code broken across l…
+    106|     expect(loaded('`a\n🙂`')).toEqual([
+       |                               ^
+    107|       plain('`a'),
+    108|       { ...plain(''), children: ['', '[🙂]', '`'] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji on the second line of a bold run opened on the first, loaded
+AssertionError: expected [ { text: '**a', elements: [] }, …(1) ] to deeply equal [ { text: '**a', elements: [] }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,15 +2,9 @@
+    {
+      "elements": [],
+      "text": "**a",
+    },
+    {
+-     "elements": [
+-       [
+-         0,
+-         2,
+-         "😄",
+-       ],
+-     ],
++     "elements": [],
+      "text": "😄**",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji on the second line of a bold run opened on the first, typed one character at a time
+AssertionError: expected [ { text: '**a', elements: [] }, …(1) ] to deeply equal [ { text: '**a', elements: [] }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,15 +2,9 @@
+    {
+      "elements": [],
+      "text": "**a",
+    },
+    {
+-     "elements": [
+-       [
+-         0,
+-         2,
+-         "😄",
+-       ],
+-     ],
++     "elements": [],
+      "text": "😄**",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:63:31
+     61|
+     62|   it.each(CONTROLS)('for %s, typed one character at a time', async (_n…
+     63|     expect(await typed(text)).toEqual(expected);
+       |                               ^
+     64|   });
+     65| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a character typed at 5 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "redo": {
+      "anchor": {
+-       "offset": 1,
++       "offset": 4,
+        "path": [
+-         2,
+          2,
++         0,
+        ],
+      },
+      "focus": {
+-       "offset": 1,
++       "offset": 4,
+        "path": [
+          2,
+-         2,
++         0,
+        ],
+      },
+    },
+    "undo": {
+      "anchor": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          2,
+-         2,
++         0,
+        ],
+      },
+      "focus": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          2,
+-         2,
++         0,
+        ],
+      },
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 5 lines of "a🙂"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 5 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -15,20 +15,20 @@
+        ],
+      },
+    },
+    "undo": {
+      "anchor": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+-         2,
+          2,
++         0,
+        ],
+      },
+      "focus": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          2,
+-         2,
++         0,
+        ],
+      },
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 5 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -22,13 +22,13 @@
+          0,
+          0,
+        ],
+      },
+      "focus": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          4,
+-         2,
++         0,
+        ],
+      },
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a character typed at 200 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+    "redo": {
+      "anchor": {
+-       "offset": 1,
++       "offset": 4,
+        "path": [
+          100,
+-         2,
++         0,
+        ],
+      },
+      "focus": {
+-       "offset": 1,
++       "offset": 4,
+        "path": [
+          100,
+-         2,
++         0,
+        ],
+      },
+    },
+    "undo": {
+      "anchor": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          100,
+-         2,
++         0,
+        ],
+      },
+      "focus": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          100,
+-         2,
++         0,
+        ],
+      },
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 200 lines of "a🙂"
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after a multi-line paste at 200 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -15,20 +15,20 @@
+        ],
+      },
+    },
+    "undo": {
+      "anchor": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          100,
+-         2,
++         0,
+        ],
+      },
+      "focus": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          100,
+-         2,
++         0,
+        ],
+      },
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after select-all then Delete at 200 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -22,13 +22,13 @@
+          0,
+          0,
+        ],
+      },
+      "focus": {
+-       "offset": 0,
++       "offset": 3,
+        "path": [
+          199,
+-         2,
++         0,
+        ],
+      },
+    },
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+AssertionError: expected '` at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected '` at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+AssertionError: expected '` at the end of line 0: line 1: [[["c…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the end of line 0: line 1: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+AssertionError: expected '` at the start of line 1: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the start of line 1: line 2: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+AssertionError: expected '` at the end of line 0: line 1: [[["c…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ` at the end of line 0: line 1: [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 3: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 4: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 5: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/40]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 101: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 102: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   "line 103: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/40]⎯
+

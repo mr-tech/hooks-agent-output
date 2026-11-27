@@ -1,0 +1,22 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-75
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 8103ms
+     × hands the message each text of the corpus typed on content 4482ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 10 failed) 144ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 10ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 2ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 2ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 4ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 4ms
+     × on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket 4ms
+     × on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × is cleared when the marker of a carried code line is deleted by hand 3ms
+     × is resolved on the first line of the editor too 3ms
+
+ Test Files  2 failed | 18 passed (20)
+      Tests  11 failed | 1881 passed (1892)
+   Start at  06:02:09
+   Duration  35.53s (transform 1.21s, setup 90ms, import 6.17s, tests 52.83s, environment 6.87s)
+

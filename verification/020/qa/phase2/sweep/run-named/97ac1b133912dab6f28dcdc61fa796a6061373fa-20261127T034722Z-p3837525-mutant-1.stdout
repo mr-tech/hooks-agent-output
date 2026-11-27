@@ -1,0 +1,66 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 28 failed) 8236ms
+     × keeps every typographic quote, in the lines it changes and in the rest 26ms
+     × keeps every typographic quote, in the lines it changes and in the rest 14ms
+     × keeps every typographic quote, in the lines it changes and in the rest 9ms
+     × keeps every typographic quote, in the lines it changes and in the rest 10ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 6ms
+     × keeps every typographic quote, in the lines it changes and in the rest 13ms
+     × keeps every typographic quote, in the lines it changes and in the rest 3ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 10ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 3ms
+     × keeps every typographic quote, in the lines it changes and in the rest 12ms
+     × keeps every typographic quote, in the lines it changes and in the rest 2ms
+     × keeps every typographic quote, in the lines it changes and in the rest 5ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 4ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 5ms
+     × keeps every typographic quote, in the lines it changes and in the rest 7ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 3ms
+     × keeps every typographic quote, in the lines it changes and in the rest 9ms
+     × keeps every typographic quote, in the lines it changes and in the rest 1ms
+     × keeps every typographic quote, in the lines it changes and in the rest 5ms
+     × keeps every typographic quote, in the lines it changes and in the rest 8ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx (46 tests | 12 failed) 743ms
+       × loaded is kept when another character of its line is typed 40ms
+       × loaded alone writes only the stored text 13ms
+       × loaded is kept when another character of its line is typed 15ms
+       × loaded alone writes only the stored text 9ms
+     × loaded is kept when a character is typed on another line 15ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 22ms
+       × loaded is kept when another character of its line is typed 9ms
+       × loaded alone writes only the stored text 9ms
+       × loaded is kept when another character of its line is typed 9ms
+       × loaded alone writes only the stored text 7ms
+     × loaded is kept when a character is typed on another line 11ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 16ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 12 failed) 804ms
+     × in "‘" is kept when its line and another line are edited 17ms
+     × in "it‘s" is kept when its line and another line are edited 2ms
+     × in "‘a" is kept when its line and another line are edited 1ms
+     × in "a‘" is kept when its line and another line are edited 2ms
+     × in "`a‘b`" is kept when its line and another line are edited 1ms
+     × in "```\na‘b\n```" is kept when its line and another line are edited 1ms
+     × in "’" is kept when its line and another line are edited 1ms
+     × in "it’s" is kept when its line and another line are edited 1ms
+     × in "’a" is kept when its line and another line are edited 1ms
+     × in "a’" is kept when its line and another line are edited 1ms
+     × in "`a’b`" is kept when its line and another line are edited 1ms
+     × in "```\na’b\n```" is kept when its line and another line are edited 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 64ms
+     × keeps every curly quote as stored 9ms
+
+ Test Files  4 failed | 244 passed (248)
+      Tests  53 failed | 5319 passed (5372)
+   Start at  03:51:35
+   Duration  273.00s (transform 8.18s, setup 721ms, import 125.18s, tests 293.41s, environment 84.64s)
+

@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-223
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 2 failed) 125ms
+     × by insertBreak changes no line 8ms
+     × by insertSoftBreak changes no line 2ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  2 failed | 1890 passed (1892)
+   Start at  08:11:37
+   Duration  33.70s (transform 1.04s, setup 86ms, import 5.78s, tests 50.13s, environment 6.76s)
+

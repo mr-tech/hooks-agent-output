@@ -1,0 +1,21 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-166
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 1 failed) 8190ms
+     × keeps the text of each text of 1,000 generator inputs through the passes run again and a forced normalise, and a second forced normalise performs no operation 368ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 1 failed) 6486ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 35ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 4 failed) 3608ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content 823ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription 630ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue 780ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text 539ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 2 failed) 11431ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 21ms
+
+ Test Files  4 failed | 16 passed (20)
+      Tests  8 failed | 1884 passed (1892)
+   Start at  07:38:38
+   Duration  32.25s (transform 1.04s, setup 96ms, import 5.57s, tests 48.23s, environment 6.54s)
+

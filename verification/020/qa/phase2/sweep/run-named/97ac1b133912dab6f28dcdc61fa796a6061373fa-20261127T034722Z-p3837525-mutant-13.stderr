@@ -1,0 +1,40 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+AssertionError: expected 591 to be less than or equal to 394
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:239:28
+    237|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    238|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+    239|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+       |                            ^
+    240|   }, 120_000);
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes
+AssertionError: expected 298 to be less than or equal to 200
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:239:28
+    237|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    238|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+    239|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+       |                            ^
+    240|   }, 120_000);
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+

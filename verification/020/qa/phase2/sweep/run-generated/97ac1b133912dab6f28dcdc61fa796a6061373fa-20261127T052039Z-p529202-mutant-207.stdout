@@ -1,0 +1,457 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-207
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 14 failed) 7246ms
+     × turns ">>> x" typed into a plain line into a quote line that keeps its marker 7ms
+     × turns "> x" typed into a plain line into a quote line that keeps its marker 2ms
+     × gives the code lines the language typed onto their opening fence 1ms
+     × marks which fence lines start inside a code block once a fence typed above them opens one 1ms
+     × starts a quoted line with no marker when a line of a multi-line quote is split 3ms
+     × keeps the quote marker of a line in "```\n> ```" when a typed character turns it into a code line 3ms
+     × keeps the quote marker of a line in "```\n>>> ```" when a typed character turns it into a code line 1ms
+     × keeps the quote marker of a line in "```c++_\n>>> *\n _\n> ```\\\n```c++ba\n``` b" when a typed character turns it into a code line 2ms
+     × makes the lines after a removed multi-line quote marker plain lines 1ms
+     × leaves the lines of "> q" with "# h\n> a" pasted as a fresh load builds them 12ms
+     × leaves the lines of "> q" with "> a\nb\n> c" pasted as a fresh load builds them 2ms
+     × leaves the lines of "```js\nx\n```\n> q" with "# h\ntext\n> q\n-# s" pasted as a fresh load builds them 3ms
+     × leaves the lines of ">>> a" with "> ```\n> x\n> ```\nc" pasted as a fresh load builds them 3ms
+     × leaves the lines of ">>> a\nb" with "> ```\n> x\n> ```\nc" pasted as a fresh load builds them 3ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 7001ms
+     × hands the message each text of the corpus typed on content 3871ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx (8 tests | 6 failed) 3159ms
+     × are the engine's emoji after each backtick typed before and after the emoji, and after each is deleted again 1648ms
+     × are the engine's emoji after "[" is typed before the emoji and "](https://x.y)" after it, and after each is deleted again 1482ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a link address 6ms
+     × are the engine's emoji after each emoji token of the probe is typed inside a bare address 4ms
+     × are the engine's emoji after each emoji token of the probe is typed after a backslash 3ms
+     × are the engine's emoji after each emoji token of the probe is typed between two characters of plain text 3ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 221 failed) 6369ms
+       × leaves each line typed as a fresh load of the changed text builds it 8ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 6ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 18ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 21ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 51ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 7ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 9ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 12ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 28ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 17ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 16ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 49ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 34ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 31ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 69ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 8ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 31ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 6ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 27ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 61ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 9ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 4ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 11ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 1ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 6ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 8ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 20ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 5ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 18ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 1ms
+       × leaves each line typed as a fresh load of the changed text builds it 17ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 2ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 18ms
+       × leaves nothing for the passes run again over every line to change 0ms
+     × still has the passes build the edited lines 2ms
+     × a code fence opened by a backtick inserted at the end of line 2, with no selection: raises nothing, types each line as a fresh load does and keeps the selection 7ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 7ms
+       × leaves each line typed as a fresh load of the changed text builds it 3ms
+       × leaves nothing for the passes run again over every line to change 0ms
+       × leaves each line typed as a fresh load of the changed text builds it 19ms
+       × leaves nothing for the passes run again over every line to change 0ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 3 failed) 450ms
+     × of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds 43ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 48ms
+     × dropped at the end moves the emoji there, leaving lines a fresh load builds 16ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 13 failed) 116ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 7ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 2ms
+     × on the opening line of a multi-line quote does what the table says 3ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 2ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 2ms
+     × takes in a typed quote marker inside a fence opened on a quote line 2ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 1ms
+     × on the line made from a quote line is cleared once "> a" is typed after the marker and kept for a bare angle bracket 1ms
+     × on the line made from a code line inside a fence opened on a quote line is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 1ms
+     × is cleared when the marker of a carried code line is deleted by hand 1ms
+     × is resolved on the first line of the editor too 3ms
+     × deletes the marker only with the caret right after it, as the first text of a collapsed selection 3ms
+     × deletes one character, not the marker, with the caret at the end of a second text node of the line 2ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 18 failed) 59ms
+     × keeps every character of "x🙂 abcdefghijklmnopq" and turns the emoji the engine finds into elements 13ms
+     × keeps every character of "\\*🙂abc" and turns the emoji the engine finds into elements 2ms
+     × keeps every character of "\\🙂🙂 abc" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "a:smile:b" and turns the emoji the engine finds into elements 1ms
+     × keeps every character of "<:n:123>x" and turns the emoji the engine finds into elements 1ms
+     × turns an emoji element back into its text when backticks are typed around it, and again into an element when one is removed 9ms
+     × turns an emoji into an element when it arrives as a text node in a line that was already settled 4ms
+     × turns an emoji element into the longer emoji the engine now finds when a skin tone is typed after it 1ms
+     × puts an emoji in a link label back to text once "](https://x.y)" is typed after it 1ms
+     × puts an emoji element back to text once a web address is typed in front of it 1ms
+     × puts an emoji element of the second line of a code block back to text 4ms
+     × puts each emoji element of a fenced code line back to text 2ms
+     × puts a caret on the element at the same place in the text 2ms
+     × puts a caret right after the element at the same place in the text 1ms
+     × puts a caret after the element and a typed backtick at the same place in the text 1ms
+     × puts a caret on a second element at the same place in the text 2ms
+     × puts a caret at the end of the text in front of a second element at the same place in the text 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts (120 tests | 96 failed) 637ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo 75ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo 47ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo 50ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo 43ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo 40ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo 25ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo 22ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo 18ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo 24ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo 15ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo 15ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo 19ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "  - 🙂 https://x.y [text](https://example.com)\n  - ```🙂 https://x.y<t:1700000000:Z>", and after its undo 40ms
+     × leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo 34ms
+     × "> q" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 5ms
+     × "> a\nb" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> > nested" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> **b**" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × ">  two spaces" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> - item" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\n>>> b" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> quoted" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> https://example.com/a_b🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> @here \\_x\\_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> _https://example.com/a_b 🙂" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __\\:x\\:" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> q" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\nb" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> > nested" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> **b**" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × ">  two spaces" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × " > leading space" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> # head" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> - item" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> " into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> a\n>>> b" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> quoted" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\[x\\[__\n  - **https://x.y/a(b)c" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:d>\n1. ||__https://x.y/a*b*c 🙂 https://x.y.__\n````[a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> `*_<t:1700000000:T> <id:customize>_*` a" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <game:1558266761101447248>:smile:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``~~__<id:browse> \\(x\\(<https://x.y/🙂>~~``\n__<t:1700000000:t>\n## ``<https://x.y/🙂> \\>x\\>[text](https://example.com \"a title\")" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> __**~~\\>x\\>~~ https://x.y🙂**__\n__*🇬🇧 <id:customize>*__" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> https://example.com/a_b🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [🙂](https://x.y) https://x.y 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [text](<https://example.com>)\n👨‍👩‍👧\n- [<:hooks:1558266761101447248>](https://example.com/a_b)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> [a 🙂 b](https://x.y/a*b*c)\\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~[a](https://x.y/🙂)~~\n-# __||\\<x\\<||__ \\)x\\) snake_case\n# `__**[:smile:](https://example.com/a_b) \\]x\\]** https://example.com/a_b 🙂 🪿__ <t:1700000000:t>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 9ms
+     × "> x_y\n1. ~~~~1️⃣~~ hello world~~ <t:1700000000:f>\n  - \\[x\\[" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> @here \\_x\\_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> [<:hooks:1558266761101447248>](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ||~~[a](https://example.com/a_b/🙂)<t:1700000000:t>~~||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> https://x.y/a(b)c<t:1700000000:T>\n-# `**[🙂](https://x.y) <t:1700000000:x>**\n  - ||🙂 https://example.com/a_b||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 3ms
+     × "> https://x.y/a*b*c 🙂<@&1558266761101447248>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> <t:1700000000:R>1️⃣" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ```[a 🙂 b](https://x.y/a*b*c) <t:1700000000>```" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 4ms
+     × "> ~~~~||é <id:home>||~~ [a](https://x.y/🙂)~~\n- _~~❤ [🙂](https://x.y)~~_" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _`<t:1700000000:F><id:browse>`_\n-# ~~__`日本`~~" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> _https://example.com/a_b 🙂" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ~~__https://x.y/a*b*c🙂 <id:linked-roles>~~ <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __`a` a*b__\n1. ||||🪿 [<:hooks:1558266761101447248>](https://example.com/a_b)||||" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 2ms
+     × "> ``__\\(x\\(\n### `<https://x.y><t:1700000000:F>` [a](https://x.y/🙂)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> `||_tail _||\n<id:home> <t:1700000000:S>" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``*1️⃣*``" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> ``_<t:1700000000:t>_ \\`x\\`日本\n1. [a 🙂 b](https://x.y)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __\\:x\\:" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+     × "> __[dev](dev://branch/main)__ \\>x\\>\n-# *[a 🙂 b](https://x.y/a*b*c)* https://example.com\\)x\\)" into ">>> a\nb" lands after the stored marker and leaves lines a fresh load builds 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts (29 tests | 4 failed) 242ms
+     × after > making ">>> " on line 0 at 5 lines of "a" 9ms
+     × after > making ">>> " on line 0 at 5 lines of "a🙂" 3ms
+     × after > making ">>> " on line 0 at 200 lines of "a" 2ms
+     × after > making ">>> " on line 0 at 200 lines of "a🙂" 4ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 1 failed) 87ms
+     × after making a multi-line quote 8ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 9 failed) 74ms
+     × for a character emoji then a name, typed one character at a time 12ms
+     × for a name then a character emoji, typed one character at a time 3ms
+     × for two character emoji side by side, typed one character at a time 2ms
+     × for an emoji after an escaped asterisk, typed one character at a time 2ms
+     × for an emoji after an escaped underscore, typed one character at a time 2ms
+     × for an emoji newer than the site's table, typed one character at a time 2ms
+     × for an emoji in bold, typed one character at a time 1ms
+     × for an escaped emoji, then an emoji, typed one character at a time 2ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 3ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts (157 tests | 50 failed) 10068ms
+     × for the third backtick at the end of line 2, reaches at least every line below the fence at 200 lines 8ms
+     × for Backspace at the end of a fence on line 2, reaches at least every line below the fence at 200 lines 2ms
+     × for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 4ms
+     × for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes 2ms
+     × for the third backtick closing a fence mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 2ms
+     × for Backspace at the end of a fence closing mid-text over lines holding an emoji, are at most two for each line whose code state the edit changes 2ms
+     × for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes 1ms
+     × for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes 2ms
+     × for the third backtick closing a fence mid-text over plain lines, are at most two for each line whose code state the edit changes 3ms
+     × for Backspace at the end of a fence closing mid-text over plain lines, are at most two for each line whose code state the edit changes 2ms
+     × for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes 1ms
+     × for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes 2ms
+     × for the third backtick closing a fence mid-text over empty lines, are at most two for each line whose code state the edit changes 2ms
+     × for Backspace at the end of a fence closing mid-text over empty lines, are at most two for each line whose code state the edit changes 2ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 4ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 2ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 1ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 8ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 7ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 5ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 3ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 23ms
+       × for the third backtick at the end of line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for Backspace at the end of a fence on line 2, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 7ms
+       × for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 9ms
+       × for making a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 48ms
+       × for unmaking a multi-line quote on line 0, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 55ms
+       × for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for a paste with no line break at the start of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 6ms
+       × for select-all then a paste, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines 45ms
+
+ Test Files  12 failed | 8 passed (20)
+      Tests  436 failed | 1456 passed (1892)
+   Start at  08:02:12
+   Duration  29.85s (transform 1.07s, setup 94ms, import 5.78s, tests 44.13s, environment 6.70s)
+

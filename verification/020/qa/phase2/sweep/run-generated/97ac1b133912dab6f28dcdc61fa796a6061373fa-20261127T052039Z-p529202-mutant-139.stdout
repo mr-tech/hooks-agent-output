@@ -1,0 +1,107 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-139
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx (1088 tests | 3 failed) 6476ms
+     × a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection 20ms
+       × puts the next typed character where the edit leaves the caret 1ms
+       × puts the next typed character where the edit leaves the caret 1ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx (135 tests | 89 failed) 3449ms
+     × equals a ZWJ sequence typed one character at a time 33ms
+     × equals a skin-tone sequence typed one character at a time 23ms
+     × equals a keycap typed one character at a time 23ms
+     × equals a flag typed one character at a time 19ms
+     × equals a tag sequence typed one character at a time 43ms
+     × equals a heart with emoji presentation typed one character at a time 19ms
+     × equals a heart with text presentation typed one character at a time 12ms
+     × equals an emoji newer than the site's table typed one character at a time 22ms
+     × equals an emoji typed as a name typed one character at a time 35ms
+     × equals a skin-toned name typed one character at a time 108ms
+     × equals a colon-wrapped emoji typed one character at a time 23ms
+     × equals a custom emoji typed one character at a time 97ms
+     × equals an animated custom emoji typed one character at a time 79ms
+     × equals an emoji in a link label typed one character at a time 150ms
+     × equals an emoji in a link address typed one character at a time 166ms
+     × equals a name in a link address typed one character at a time 118ms
+     × equals an emoji between words typed one character at a time 43ms
+     × equals two emoji side by side typed one character at a time 24ms
+     × equals an emoji inside bold typed one character at a time 47ms
+     × equals an emoji inside inline code typed one character at a time 19ms
+     × equals an emoji inside a code block typed one character at a time 50ms
+     × equals an emoji after a backslash typed one character at a time 10ms
+     × equals a Unicode emoji pasted whole 11ms
+     × equals a ZWJ sequence pasted whole 12ms
+     × equals a skin-tone sequence pasted whole 12ms
+     × equals a keycap pasted whole 13ms
+     × equals a flag pasted whole 13ms
+     × equals a tag sequence pasted whole 18ms
+     × equals a heart with emoji presentation pasted whole 15ms
+     × equals a heart with text presentation pasted whole 17ms
+     × equals an emoji newer than the site's table pasted whole 15ms
+     × equals an emoji typed as a name pasted whole 16ms
+     × equals a skin-toned name pasted whole 14ms
+     × equals a colon-wrapped emoji pasted whole 14ms
+     × equals a custom emoji pasted whole 16ms
+     × equals an animated custom emoji pasted whole 15ms
+     × equals an emoji in a link label pasted whole 13ms
+     × equals an emoji in a link address pasted whole 14ms
+     × equals a name in a link address pasted whole 14ms
+     × equals an emoji between words pasted whole 16ms
+     × equals two emoji side by side pasted whole 26ms
+     × equals an emoji inside bold pasted whole 17ms
+     × equals an emoji inside inline code pasted whole 26ms
+     × equals an emoji inside a code block pasted whole 18ms
+     × equals an emoji after a backslash pasted whole 13ms
+     × equals a Unicode emoji typed one character at a time 17ms
+     × equals a ZWJ sequence typed one character at a time 35ms
+     × equals a skin-tone sequence typed one character at a time 25ms
+     × equals a keycap typed one character at a time 25ms
+     × equals a flag typed one character at a time 22ms
+     × equals a tag sequence typed one character at a time 38ms
+     × equals a heart with emoji presentation typed one character at a time 25ms
+     × equals a heart with text presentation typed one character at a time 16ms
+     × equals an emoji newer than the site's table typed one character at a time 19ms
+     × equals an emoji typed as a name typed one character at a time 43ms
+     × equals a skin-toned name typed one character at a time 119ms
+     × equals a colon-wrapped emoji typed one character at a time 30ms
+     × equals a custom emoji typed one character at a time 57ms
+     × equals an animated custom emoji typed one character at a time 37ms
+     × equals an emoji in a link label typed one character at a time 61ms
+     × equals an emoji in a link address typed one character at a time 65ms
+     × equals a name in a link address typed one character at a time 80ms
+     × equals an emoji between words typed one character at a time 32ms
+     × equals two emoji side by side typed one character at a time 29ms
+     × equals an emoji inside bold typed one character at a time 43ms
+     × equals an emoji inside inline code typed one character at a time 29ms
+     × equals an emoji after a backslash typed one character at a time 17ms
+     × equals a Unicode emoji pasted whole 21ms
+     × equals a ZWJ sequence pasted whole 20ms
+     × equals a skin-tone sequence pasted whole 18ms
+     × equals a keycap pasted whole 17ms
+     × equals a flag pasted whole 18ms
+     × equals a tag sequence pasted whole 20ms
+     × equals a heart with emoji presentation pasted whole 22ms
+     × equals a heart with text presentation pasted whole 21ms
+     × equals an emoji newer than the site's table pasted whole 24ms
+     × equals an emoji typed as a name pasted whole 23ms
+     × equals a skin-toned name pasted whole 24ms
+     × equals a colon-wrapped emoji pasted whole 30ms
+     × equals a custom emoji pasted whole 25ms
+     × equals an animated custom emoji pasted whole 25ms
+     × equals an emoji in a link label pasted whole 26ms
+     × equals an emoji in a link address pasted whole 26ms
+     × equals a name in a link address pasted whole 28ms
+     × equals an emoji between words pasted whole 27ms
+     × equals two emoji side by side pasted whole 29ms
+     × equals an emoji inside bold pasted whole 27ms
+     × equals an emoji inside inline code pasted whole 30ms
+     × equals an emoji after a backslash pasted whole 27ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 74ms
+     × puts a caret on a second element at the same place in the text 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts (22 tests | 1 failed) 90ms
+     × for an emoji on the second line of a bold run opened on the first, typed one character at a time 12ms
+
+ Test Files  4 failed | 16 passed (20)
+      Tests  94 failed | 1798 passed (1892)
+   Start at  07:23:08
+   Duration  33.33s (transform 1.05s, setup 88ms, import 5.62s, tests 49.76s, environment 6.61s)
+

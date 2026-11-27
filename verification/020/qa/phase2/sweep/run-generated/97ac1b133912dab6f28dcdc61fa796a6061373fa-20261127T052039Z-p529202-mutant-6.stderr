@@ -1,0 +1,33 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts > the emoji of one run unit > builds the element of a span with the span's own image, alt and title and no line fields set
+AssertionError: expected { type: 'emoji', code: true, …(8) } to deeply equal { type: 'emoji', code: false, …(8) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      {
+        "text": "",
+        "type": "span",
+      },
+    ],
+-   "code": false,
++   "code": true,
+    "custom": true,
+    "lang": "",
+    "source": "<:n:123>",
+    "src": "https://cdn.discordapp.com/emojis/123.png",
+    "startCodeBlock": false,
+
+ ❯ src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts:68:34
+     66|   it('builds the element of a span with the span\'s own image, alt and…
+     67|     const [span] = emojiLayout('content', 'x <:n:123>')?.emojis ?? [];
+     68|     expect(emojiElementOf(span)).toEqual({
+       |                                  ^
+     69|       type: 'emoji',
+     70|       code: false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

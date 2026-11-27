@@ -1,0 +1,49 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy with a caret and no selection > on a plain line writes nothing to the clipboard and leaves the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with a caret and no selection > on a plain line writes nothing to the clipboard and leaves the text
+AssertionError: expected [ 1, 'ab' ] to deeply equal [ +0, 'ab' ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    "ab",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:148:64
+    146|     const { data, setData } = dataTransfer();
+    147|     await clipboardEvent(mounted, kind, data);
+    148|     expect([setData.mock.calls.length, mounted.writes.at(-1)]).toEqual…
+       |                                                                ^
+    149|   });
+    150| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy with a caret and no selection > on a quote line writes nothing to the clipboard and leaves the text
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with a caret and no selection > on a quote line writes nothing to the clipboard and leaves the text
+AssertionError: expected [ 1, '> ab' ] to deeply equal [ +0, '> ab' ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   1,
+    "> ab",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:148:64
+    146|     const { data, setData } = dataTransfer();
+    147|     await clipboardEvent(mounted, kind, data);
+    148|     expect([setData.mock.calls.length, mounted.writes.at(-1)]).toEqual…
+       |                                                                ^
+    149|   });
+    150| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+

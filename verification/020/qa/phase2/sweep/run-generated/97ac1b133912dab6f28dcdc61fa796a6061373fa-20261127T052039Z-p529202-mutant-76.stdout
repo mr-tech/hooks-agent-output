@@ -1,0 +1,23 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-76
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 8199ms
+     × hands the message each text of the corpus typed on content 4564ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 4 failed) 11214ms
+     × keeps the text of each text of the 272-case corpus through the passes run again and a forced normalise, and a second forced normalise performs no operation 103ms
+     × keeps the text of each text of the joins of up to two block atoms through the passes run again and a forced normalise, and a second forced normalise performs no operation 129ms
+     × keeps the text of each text of 3,000 seeded block-layer texts through the passes run again and a forced normalise, and a second forced normalise performs no operation 1223ms
+     × keeps the text with one character spliced in, for a character typed at each offset of each line of 800 seeded texts 7935ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 2 failed) 155ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 8ms
+     × then a paste of a quote line keeps the quote line, the pasted marker saved as text 2ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts (52 tests | 3 failed) 3876ms
+     × loads each text of the 272-case corpus with its text unchanged 60ms
+     × loads each text of the joins of up to three block atoms with its text unchanged 1917ms
+     × loads each text of 3,000 seeded block-layer texts with its text unchanged 697ms
+
+ Test Files  4 failed | 16 passed (20)
+      Tests  10 failed | 1882 passed (1892)
+   Start at  06:02:46
+   Duration  40.67s (transform 1.10s, setup 88ms, import 5.85s, tests 63.96s, environment 6.81s)
+

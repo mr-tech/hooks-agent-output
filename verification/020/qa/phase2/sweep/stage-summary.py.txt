@@ -1,0 +1,51 @@
+"""Summarise one mutation-run stage. usage: python3 -I stage-summary.py.txt <out-dir>
+
+Prints: runner.exit; the newest mutation-table-*.json's "score" verbatim; counts by "outcome";
+every row not KILLED (id, outcome); KILLED rows whose "count" is other than "checked" (id, count).
+If the stage left no mutation table, says so and prints the runner.log tail instead.
+"""
+import glob
+import json
+import os
+import sys
+from collections import Counter
+
+out = sys.argv[1]
+
+
+def read_text(name):
+    try:
+        with open(os.path.join(out, name), encoding='utf-8') as handle:
+            return handle.read().strip()
+    except OSError as err:
+        return 'unreadable: %s' % err
+
+
+print('runner.exit: %s' % read_text('runner.exit'))
+tables = glob.glob(os.path.join(out, 'mutation-table-*.json'))
+if not tables:
+    print('mutation table: none written in %s' % out)
+    lines = read_text('runner.log').splitlines()
+    print('runner.log (last 10 lines):')
+    for line in lines[-10:]:
+        print('  ' + line)
+    sys.exit(0)
+
+newest = max(tables, key=os.path.getmtime)
+with open(newest, encoding='utf-8') as handle:
+    table = json.load(handle)
+print('table: %s' % os.path.basename(newest))
+print('score: %s' % table['score'])
+rows = table['mutants']
+counts = Counter(row['outcome'] for row in rows)
+print('rows: %d' % len(rows))
+for name in sorted(counts):
+    print('outcome %s: %d' % (name, counts[name]))
+print('not KILLED:')
+for row in rows:
+    if row['outcome'] != 'KILLED':
+        print('  %s | %s' % (row['id'], row['outcome']))
+print('KILLED with count other than checked:')
+for row in rows:
+    if row['outcome'] == 'KILLED' and row.get('count') != 'checked':
+        print('  %s | %s' % (row['id'], row.get('count')))

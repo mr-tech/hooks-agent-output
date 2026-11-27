@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-245
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 2 failed) 133ms
+     × keeps the line's stored marker 8ms
+     × restores both lines' markers after deleting a range across two quote lines 3ms
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  2 failed | 1890 passed (1892)
+   Start at  08:25:03
+   Duration  33.04s (transform 1.06s, setup 84ms, import 5.72s, tests 49.40s, environment 6.70s)
+

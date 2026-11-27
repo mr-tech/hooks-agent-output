@@ -1,0 +1,15 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-4
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 5 failed) 157ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 8ms
+     × in the middle of the first line of a multi-line quote saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote saves what the table says 2ms
+     × at the end of a quote line inside a multi-line quote, followed by a line saves what the table says 2ms
+     × at the end of a code line inside a fence opened on a quote line saves what the table says 2ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  5 failed | 5367 passed (5372)
+   Start at  04:04:42
+   Duration  240.89s (transform 6.96s, setup 632ms, import 113.76s, tests 249.98s, environment 76.52s)
+

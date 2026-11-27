@@ -1,0 +1,3693 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a code line with the code block class and spellcheck off
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 104 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on content > renders a code line with the code block class and spellcheck off
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on embedDescription > renders a code line with the code block class and spellcheck off
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on fieldValue > renders a code line with the code block class and spellcheck off
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx > the mounted editor on v2Text > renders a code line with the code block class and spellcheck off
+AssertionError: expected [ '', null ] to deeply equal [ 'codeBlock', 'false' ]
+
+- Expected
++ Received
+
+  [
+-   "codeBlock",
+-   "false",
++   "",
++   null,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx:20:63
+     18|     const { element } = mountEditor('```\nx\n```', false, surface);
+     19|     const code = lineElements(element)[1];
+     20|     expect([code.className, code.getAttribute('spellcheck')]).toEqual(…
+       |                                                               ^
+     21|   });
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+AssertionError: expected [ 'div', 'div', 'div', 'blockQuote' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+-   "code",
++   "div",
+    "div",
+    "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:54:35
+     52|   it('still builds code and quote lines, which take no engine input, a…
+     53|     const mounted = mountEditor('```\nx\n```\n> q', false);
+     54|     expect(kinds(mounted.editor)).toEqual(['div', 'code', 'div', 'bloc…
+       |                                   ^
+     55|     await act(async () => { Transforms.select(mounted.editor, Editor.e…
+     56|     await typeText(mounted, '\nr');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content
+AssertionError: expected [ '```\nblock\n```', …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "```unclosed
++ x",
++   "```
++ ```",
++   "```js
++ ```",
++   "> ```
++ > x
++ > ```",
++   "```a
++ b```c```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:61:87
+     59|
+     60|   it.each([['content', false], ['embedTitle', true]] as const)('hands …
+     61|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     62|   }, 600_000);
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx > pasting each text of the 272-case corpus whole > hands the message that text in a full-markdown editor
+AssertionError: expected [ '```\nblock\n```', …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "```unclosed
++ x",
++   "```
++ ```",
++   "```js
++ ```",
++   "> ```
++ > x
++ > ```",
++   "```a
++ b```c```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx:77:75
+     75|     ['a single-line editor', true],
+     76|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     77|     expect(await pastedMismatches(mountedInputs(name, partial), partia…
+       |                                                                           ^
+     78|   }, 300_000);
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx > pasting each text of the first 400 generator inputs whole > hands the message that text in a full-markdown editor
+AssertionError: expected [ '```js\nlet a = 1;\n```', …(27) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```js
++ let a = 1;
++ ```",
++   "```
++ plain
++ ```",
++   "```js
++ unclosed",
++   "```C++
++ - _~~`:🙂:snake_case` \\)x\\) tail ~~_
++ ```",
++   "```py
++   - ``~~\\`x\\`~~
++ ```",
++   "```
++ 1. ~~____<t:1700000000:t>____ https://x.y🙂<t:-1:f>~~ <t:1700000000:f>
++ ```",
++   "- _```日本` [dev](dev://branch/main) \\[x\\[``_
++ **||a C++|| <a@b.co> https://example.com/a_b🙂**",
++   "```py
++ ~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]
++ ```",
++   "```JS
++ ## https://x.y/a*b*c 🙂
++ ```",
++   "```C++
++ [**bold** label](https://example.com) <@&1558266761101447248>
++ ```",
++   "```JS
++ <id:linked-roles>",
++   "## ||[🙂](https://x.y/a*b*c)||
++   - *```é` 🪿`` [a 🙂 b](https://x.y/a*b*c)*
++ # `[🙂](https://x.y) é",
++   "```
++ ## **||``https://example.com/path?q=1&r=2#f``|| \\*x\\***
++ ```",
++   "```JS
++   - `[a 🙂 b](https://x.y/a*b*c)
++ ```",
++   "```js
++ <id:guide>
++ ```",
++   "```js
++   - _*__\\~x\\~* 🙂 https://example.com/a_b [<:hooks:1558266761101447248>](https://x.y/a*b*c)_ C++ snake_case",
++   "```JS
++ ***[a](https://example.com/a_b/🙂)* <t:1700000000:F>** <https://x.y>
++ ```",
++   "```JS
++ -# *tail  \\*x\\** [<:hooks:1558266761101447248>](https://x.y)
++ ```",
++   "```js
++ 1. <a@b.co> 🪿
++ ```",
++   "```JS
++ _<@!1558266761101447248>_ 日本
++ ```",
++   "```ts
++ - ||___🙂 ❤️_ tail ||
++ ```",
++   "```C++
++ -# _||\\_x\\_ <id:home>|| <a@b.co>_
++ ```",
++   "```C++
++ - ~~\\]x\\]~~
++ ```",
++   "```js
++ https://example.com/path?q=1&r=2#f a*b
++ ```",
++   "### `*\\|x\\| https://x.y/a*b*c🙂*`
++ ### ````__<id:customize> https://example.com/a_b🙂 🏴󠁧󠁢󠁥󠁮󠁧󠁿`` \\)x\\)https://x.y/a*b*c 🙂``
++ - ||`日本 https://x.y/a*b*c🙂`||",
++   "```
++ 1. __`__[:smile:](https://example.com/a_b)[text](<https://example.com>)__`__ <a@b.co> ❤️
++ ```",
++   "  - __````<#1558266761101447248> <t:1700000000:s>``__ <id:browse> <a:dance:1558266761101447248>
++ 🙂 👨‍👩‍👧",
++   "```C++
++ ## ||é|| https://x.y🙂🏴󠁧󠁢󠁥󠁮󠁧󠁿
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx:77:75
+     75|     ['a single-line editor', true],
+     76|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     77|     expect(await pastedMismatches(mountedInputs(name, partial), partia…
+       |                                                                           ^
+     78|   }, 300_000);
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx > pasting each text of the joins of up to two block atoms whole > hands the message that text in a full-markdown editor
+AssertionError: expected [ '```\na', '```\n', …(118) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ a",
++   "```
++ ",
++   "```
++ > a",
++   "```
++ >>> a",
++   "```
++ >>> ",
++   "```
++ > ",
++   "```
++  > a",
++   "```
++   >>> b",
++   "```
++ >>> > a",
++   "```
++ > > a",
++   "```
++ > >>> a",
++   "```
++ ```",
++   "```
++ ```js",
++   "```
++ ```c++",
++   "```
++ ``` js",
++   "```
++ ```js x",
++   "```
++ a```",
++   "```
++ ```a```",
++   "```
++ foo",
++   "```
++ 🙂 b",
++   "```js
++ a",
++   "```js
++ ",
++   "```js
++ > a",
++   "```js
++ >>> a",
++   "```js
++ >>> ",
++   "```js
++ > ",
++   "```js
++  > a",
++   "```js
++   >>> b",
++   "```js
++ >>> > a",
++   "```js
++ > > a",
++   "```js
++ > >>> a",
++   "```js
++ ```",
++   "```js
++ ```js",
++   "```js
++ ```c++",
++   "```js
++ ``` js",
++   "```js
++ ```js x",
++   "```js
++ a```",
++   "```js
++ ```a```",
++   "```js
++ foo",
++   "```js
++ 🙂 b",
++   "```c++
++ a",
++   "```c++
++ ",
++   "```c++
++ > a",
++   "```c++
++ >>> a",
++   "```c++
++ >>> ",
++   "```c++
++ > ",
++   "```c++
++  > a",
++   "```c++
++   >>> b",
++   "```c++
++ >>> > a",
++   "```c++
++ > > a",
++   "```c++
++ > >>> a",
++   "```c++
++ ```",
++   "```c++
++ ```js",
++   "```c++
++ ```c++",
++   "```c++
++ ``` js",
++   "```c++
++ ```js x",
++   "```c++
++ a```",
++   "```c++
++ ```a```",
++   "```c++
++ foo",
++   "```c++
++ 🙂 b",
++   "``` js
++ a",
++   "``` js
++ ",
++   "``` js
++ > a",
++   "``` js
++ >>> a",
++   "``` js
++ >>> ",
++   "``` js
++ > ",
++   "``` js
++  > a",
++   "``` js
++   >>> b",
++   "``` js
++ >>> > a",
++   "``` js
++ > > a",
++   "``` js
++ > >>> a",
++   "``` js
++ ```",
++   "``` js
++ ```js",
++   "``` js
++ ```c++",
++   "``` js
++ ``` js",
++   "``` js
++ ```js x",
++   "``` js
++ a```",
++   "``` js
++ ```a```",
++   "``` js
++ foo",
++   "``` js
++ 🙂 b",
++   "```js x
++ a",
++   "```js x
++ ",
++   "```js x
++ > a",
++   "```js x
++ >>> a",
++   "```js x
++ >>> ",
++   "```js x
++ > ",
++   "```js x
++  > a",
++   "```js x
++   >>> b",
++   "```js x
++ >>> > a",
++   "```js x
++ > > a",
++   "```js x
++ > >>> a",
++   "```js x
++ ```",
++   "```js x
++ ```js",
++   "```js x
++ ```c++",
++   "```js x
++ ``` js",
++   "```js x
++ ```js x",
++   "```js x
++ a```",
++   "```js x
++ ```a```",
++   "```js x
++ foo",
++   "```js x
++ 🙂 b",
++   "a```
++ a",
++   "a```
++ ",
++   "a```
++ > a",
++   "a```
++ >>> a",
++   "a```
++ >>> ",
++   "a```
++ > ",
++   "a```
++  > a",
++   "a```
++   >>> b",
++   "a```
++ >>> > a",
++   "a```
++ > > a",
++   "a```
++ > >>> a",
++   "a```
++ ```",
++   "a```
++ ```js",
++   "a```
++ ```c++",
++   "a```
++ ``` js",
++   "a```
++ ```js x",
++   "a```
++ a```",
++   "a```
++ ```a```",
++   "a```
++ foo",
++   "a```
++ 🙂 b",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx:77:75
+     75|     ['a single-line editor', true],
+     76|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     77|     expect(await pastedMismatches(mountedInputs(name, partial), partia…
+       |                                                                           ^
+     78|   }, 300_000);
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx > pasting each text of 300 seeded block-layer texts whole > hands the message that text in a full-markdown editor
+AssertionError: expected [ …(132) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```c++_
++ >>> *
++  _
++ > ```\\
++ ```c++ba
++ ``` b",
++   ">>> ```
++ >>> ",
++   "```b
++ ",
++   "
++ ``` 
++ >> js
++ #b||
++ > #
++ ``` \\#",
++   ">> _>>>  
++ ``` ||
++ >
++  a#
++  > 
++ > \\ js",
++   "```c++~~*
++ > 
++ > ||aa
++ ``` \\",
++   "```js\\
++ >>> bbjs
++  
++ ```c++",
++   "```js~~*||
++  > >>> 
++ >
++ ```c++ ```
++ >>> ",
++   "a
++ ```*|| 
++ *",
++   "```#
++ ``` _
++  _~~
++ ```js
++ >>> a~~
++ ```c++",
++   "> >>> _
++  > `b
++ _
++ ```js
++ >a",
++   " > 
++ ```c++
++  > js
++ js
++ >",
++   "``` #
++ ```jsa
++ ```_
++ `> b",
++   "```js
++
++
++ >> ~~> ",
++   "```*
++ ~~`> 
++ >> js",
++   "
++ ~~js
++ ```jsb
++ *",
++   " *
++ ```c++
++ ```c++> _",
++   "```b
++ ``` ~~
++ >> >>> ```||
++ a\\>>> 
++ ",
++   "_`b
++ ```js*
++ > 
++ >> a`~~
++  > 
++ >> \\~~_",
++   "\\_
++ > 
++ ```c++jsb
++ > 
++ ```jsjsa ",
++   ">>> >>> #
++ ``` > 
++  > `",
++   "```
++  > *#||
++ ```js ",
++   "``` #*
++  > >>> js",
++   "```_`> 
++ > js`||",
++   ">
++ ``` #_
++ > b``` ",
++   ">>> `
++
++ > js#
++ ``` `||js
++ > >>> ```",
++   "> ~~
++ ```c++ a#
++ >>> _||",
++   "
++ >> jsb```
++ js```
++ ``` > _> 
++ ```c++#a",
++   ">>> 
++ ```c++js#
++ _
++  > > ",
++   "#>>> 
++ ```js*```||
++ >> ```
++ ```c++_
++ >>>  > ```
++ >> a`",
++   ">>> a
++ ```js*b||
++ ``` a#*",
++   ">>> > 
++ >
++ ``` ~~~~js
++ >> ~~
++ > 
++  > \\\\",
++   "``````
++ ```c++>>> a\\
++  > ```",
++   "```c++_
++ >> b
++ \\`
++ ```b\\```",
++   "```*
++ *js#",
++   "#b```
++ >>  b> ",
++   "\\
++ > >  
++ ```js||
++  > __",
++   "```c++*>>> \\
++ > b
++ ```c++
++ ```_a_
++ > \\ ",
++   "```~~b
++ ``` `",
++   ">>> ```>  
++  > 
++
++ > 
++ *js",
++   ">  
++ >> jsab
++ > jsa
++ ```a
++ ```c++##",
++   "```
++ ```js
++ ``` > 
++ > ",
++   "```jsbb||
++ ```~~\\",
++   " >  `_
++ ```c++js~~js
++ ``` > ||`",
++   "
++ ``` 
++ >> jsjs
++ > #
++ >
++ >>> ||> > ",
++   "
++ ```c++*
++ >> ",
++   "```a
++ ```js```a```
++
++ ``` *b 
++ ||jsa",
++   ">>> ajs 
++ ``` >>> ```js
++ ``` 
++ > ``````
++ >> ||> ",
++   "```  ||
++ _a",
++   "> *# 
++ >> ```
++ ",
++   "```c++*a
++ ```\\```js
++ >> js",
++   "```jsa
++
++ `b~~",
++   ">> b
++ ```c++
++ js
++ > 
++  
++ >>  ",
++   "```#>>> 
++ ```jsbjs",
++   "``` b``
++ _",
++   ">#\\
++ >>> b#
++ ```c++ 
++ ```js\\b_",
++   "> > _*
++ > ||`\\
++ ```c++ _||
++ >> 
++ >_||",
++   "
++ ``` ``
++ >> ||\\",
++   "```js
++ ",
++   "> _a
++ >>> \\`
++ a ~~
++ ```js|| 
++  > > ",
++   ">> 
++ ``` a_*
++ ```c++
++ ```_
++
++ > > ",
++   "```js
++ #\\```",
++   "``` > 
++ a
++ >> #
++ >>> >>> ",
++   "``` js*
++  > ",
++   "
++ ```c++_a~~
++
++ ```c++~~\\",
++   "```c++* `
++ > >>> js#
++
++ ```c++ ",
++   "```jsa> 
++ ```js#||
++ >> ||
++  > *#
++ ```# \\
++ > js> ",
++   ">||
++ ```c++
++  >  
++ ```c++```
++ >>> > `",
++   "```> 
++
++ >> 
++ #b#
++ `",
++   ">> >>> 
++ _```
++ >  ||
++ ```js",
++   "``` *#*
++  > _||#
++ > #a~~",
++   " > \\
++ >> 
++ ```c++||
++  > b  
++ >`",
++   "```jsa```> 
++ ``` ```||_
++ ````~~
++ > aa
++  > `*",
++   "```jsb`
++ ```c++`
++ ```a\\b
++ >~~\\> 
++ ||||
++ ```",
++   " > 
++ ````
++ >>> ~~~~
++ ```~~
++ ```js
++ ",
++   "```c++
++ >> ",
++   ">b
++ > ||```
++  > > ",
++   ">>> \\*
++ ```js `
++ ```c++b \\",
++   "```c++>>> `
++  > ",
++   ">  _
++ ```> 
++
++ >>> js",
++   "a
++ >js`
++ ```#*
++
++ >\\>>> `",
++   "```
++ > 
++ ~~a
++ *",
++   "~~\\
++ ```c++ 
++ b
++
++ >>   js",
++   "#
++ > >>> 
++ ||*
++ ```c++
++ *",
++   "```js
++ b *
++ a
++ #
++ ```c++||",
++   "``` 
++ >#*_
++ ```c++``
++ ```bb
++  > _
++  > a",
++   "``` > 
++ ``` 
++ ``` *b
++ ```c++\\js```",
++   "```c++\\*_
++ ",
++   "> #js
++ ```~~
++ a
++ >>> >>> 
++ ``` b*#",
++   ">js||
++ b
++ ```js
++  > ` b
++ > ~~
++ _",
++   ">> \\_js
++
++ ```c++||> >>> 
++ ```>>> \\b",
++   "```c++ 
++ b
++ > 
++ >>> ##
++ >b
++ ```",
++   "> js~~
++ ``` #`
++ >> > *`
++ >>> 
++ >> ~~ ",
++   ">> a
++ ```jsa\\
++  > *
++ >> js ",
++   " > 
++
++
++ ```**
++ ``` ",
++   "||
++ ```c++> 
++ #*
++ a",
++   " > \\```_
++ _ 
++ ```>>> ",
++   "> ```>>> > 
++ ``` ",
++   "```js 
++ ```> #",
++   "```~~
++ >> >>> ",
++   "a__
++ ```_
++ ```c++~~#",
++   ">_`a
++ ```js~~
++ >> >>> 
++ >>> _~~||
++ ```c++b",
++   " > \\
++ > 
++ > `
++ ```c++*\\`
++ ```js||~~",
++   "```
++ #
++  > js*",
++   ">> > 
++ ``` > *b
++ >>> ||",
++   "```js~~
++ >>> \\||```
++ ```~~js
++ ~~
++ ``` ",
++   "`
++ ```
++ ```js
++ ```ba
++  > ",
++   "``` `b
++ > ||
++  > __",
++   "
++ ``` `> 
++ > a
++ `> ",
++   "``` *
++  ||\\",
++   ">> >>> ```js
++ a",
++   "a\\js
++ ``` js
++ ```js",
++   "``` _\\js
++ ```_\\>>> 
++ ```c++bb
++ b",
++   "```js_\\
++ ```c++
++ > \\_
++ ```js~~ 
++ ```js> ",
++   "```c++_> > 
++ > \\_
++ ~~
++ >>> > ```\\",
++   "> ~~`
++ ```||a
++ >",
++   "
++ ```js*
++
++
++ ```js~~````
++ `",
++   ">>> \\```||
++ ```c++>>> 
++ ``` 
++ _js*
++ >> #
++ > ||",
++   "``` b
++ >> \\> 
++ > 
++ > `a\\",
++   ">> \\```
++ >>  ",
++   " > \\ >>> 
++ >> ~~```a
++ ```*js||",
++   ">>> \\
++ ``` _||>>> 
++ b
++  > *_
++ js*a
++ >",
++   ">~~
++ >>> >>> ```
++ >> js",
++   "```
++  > _\\",
++   ">> `
++ ```js*
++ >> 
++ >~~
++ ",
++   ">_~~ 
++ ```c++||*
++ >>> * 
++  > ",
++   " > ```a
++ ~~\\
++ > >>> ",
++   "``` 
++ >>> 
++ ```*",
++   "```
++ ```js
++ >> \\```
++ >>> >>> ",
++   "_#
++
++ > 
++ >>> _#||
++ ```c++
++ ",
++   "b
++ ```c++||
++ >_\\
++  > a`\\
++ `",
++   "``` > ```#
++ ```js
++ >||> \\",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx:77:75
+     75|     ['a single-line editor', true],
+     76|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     77|     expect(await pastedMismatches(mountedInputs(name, partial), partia…
+       |                                                                           ^
+     78|   }, 300_000);
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx > typing each text of the joins of up to two block atoms one character at a time > hands the message that text in a full-markdown editor
+AssertionError: expected [ '```\na', '```\n', …(118) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ a",
++   "```
++ ",
++   "```
++ > a",
++   "```
++ >>> a",
++   "```
++ >>> ",
++   "```
++ > ",
++   "```
++  > a",
++   "```
++   >>> b",
++   "```
++ >>> > a",
++   "```
++ > > a",
++   "```
++ > >>> a",
++   "```
++ ```",
++   "```
++ ```js",
++   "```
++ ```c++",
++   "```
++ ``` js",
++   "```
++ ```js x",
++   "```
++ a```",
++   "```
++ ```a```",
++   "```
++ foo",
++   "```
++ 🙂 b",
++   "```js
++ a",
++   "```js
++ ",
++   "```js
++ > a",
++   "```js
++ >>> a",
++   "```js
++ >>> ",
++   "```js
++ > ",
++   "```js
++  > a",
++   "```js
++   >>> b",
++   "```js
++ >>> > a",
++   "```js
++ > > a",
++   "```js
++ > >>> a",
++   "```js
++ ```",
++   "```js
++ ```js",
++   "```js
++ ```c++",
++   "```js
++ ``` js",
++   "```js
++ ```js x",
++   "```js
++ a```",
++   "```js
++ ```a```",
++   "```js
++ foo",
++   "```js
++ 🙂 b",
++   "```c++
++ a",
++   "```c++
++ ",
++   "```c++
++ > a",
++   "```c++
++ >>> a",
++   "```c++
++ >>> ",
++   "```c++
++ > ",
++   "```c++
++  > a",
++   "```c++
++   >>> b",
++   "```c++
++ >>> > a",
++   "```c++
++ > > a",
++   "```c++
++ > >>> a",
++   "```c++
++ ```",
++   "```c++
++ ```js",
++   "```c++
++ ```c++",
++   "```c++
++ ``` js",
++   "```c++
++ ```js x",
++   "```c++
++ a```",
++   "```c++
++ ```a```",
++   "```c++
++ foo",
++   "```c++
++ 🙂 b",
++   "``` js
++ a",
++   "``` js
++ ",
++   "``` js
++ > a",
++   "``` js
++ >>> a",
++   "``` js
++ >>> ",
++   "``` js
++ > ",
++   "``` js
++  > a",
++   "``` js
++   >>> b",
++   "``` js
++ >>> > a",
++   "``` js
++ > > a",
++   "``` js
++ > >>> a",
++   "``` js
++ ```",
++   "``` js
++ ```js",
++   "``` js
++ ```c++",
++   "``` js
++ ``` js",
++   "``` js
++ ```js x",
++   "``` js
++ a```",
++   "``` js
++ ```a```",
++   "``` js
++ foo",
++   "``` js
++ 🙂 b",
++   "```js x
++ a",
++   "```js x
++ ",
++   "```js x
++ > a",
++   "```js x
++ >>> a",
++   "```js x
++ >>> ",
++   "```js x
++ > ",
++   "```js x
++  > a",
++   "```js x
++   >>> b",
++   "```js x
++ >>> > a",
++   "```js x
++ > > a",
++   "```js x
++ > >>> a",
++   "```js x
++ ```",
++   "```js x
++ ```js",
++   "```js x
++ ```c++",
++   "```js x
++ ``` js",
++   "```js x
++ ```js x",
++   "```js x
++ a```",
++   "```js x
++ ```a```",
++   "```js x
++ foo",
++   "```js x
++ 🙂 b",
++   "a```
++ a",
++   "a```
++ ",
++   "a```
++ > a",
++   "a```
++ >>> a",
++   "a```
++ >>> ",
++   "a```
++ > ",
++   "a```
++  > a",
++   "a```
++   >>> b",
++   "a```
++ >>> > a",
++   "a```
++ > > a",
++   "a```
++ > >>> a",
++   "a```
++ ```",
++   "a```
++ ```js",
++   "a```
++ ```c++",
++   "a```
++ ``` js",
++   "a```
++ ```js x",
++   "a```
++ a```",
++   "a```
++ ```a```",
++   "a```
++ foo",
++   "a```
++ 🙂 b",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx:18:74
+     16|     ['a single-line editor', true],
+     17|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     18|     expect(await typedMismatches(mountedInputs(name, partial), partial…
+       |                                                                          ^
+     19|   }, 300_000);
+     20| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx > typing each text of 300 seeded block-layer texts one character at a time > hands the message that text in a full-markdown editor
+AssertionError: expected [ …(190) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```c++_
++ >>> *
++  _
++ > ```\\
++ ```c++ba
++ ``` b",
++   ">>> ```
++ >>> ",
++   "```b
++ ",
++   "
++ ``` 
++ >> js
++ #b||
++ > #
++ ``` \\#",
++   ">> _>>>  
++ ``` ||
++ >
++  a#
++  > 
++ > \\ js",
++   "```c++~~*
++ > 
++ > ||aa
++ ``` \\",
++   "```js\\
++ >>> bbjs
++  
++ ```c++",
++   "```js
++ ```c++*js||
++ > _
++ > `",
++   "`>>> 
++ ```js
++ ```
++ ``` a#~~",
++   "```js~~*||
++  > >>> 
++ >
++ ```c++ ```
++ >>> ",
++   "a
++ ```*|| 
++ *",
++   ">js
++ ``` b
++ ``` a```~~
++ ```js`
++ ~~>>> a",
++   "```#
++ ``` _
++  _~~
++ ```js
++ >>> a~~
++ ```c++",
++   "> >>> _
++  > `b
++ _
++ ```js
++ >a",
++   " > 
++ ```c++
++  > js
++ js
++ >",
++   ">>> ``` 
++ ```a\\>>> 
++ ```js
++ >> js```_
++ >> 
++ #",
++   "```js > 
++ ```js\\
++ >> 
++  ~~_",
++   "``` #
++ ```jsa
++ ```_
++ `> b",
++   "```js
++
++
++ >> ~~> ",
++   "```*
++ ~~`> 
++ >> js",
++   "```js
++ ```b_
++ >> >>> ```",
++   "
++ ~~js
++ ```jsb
++ *",
++   " *
++ ```c++
++ ```c++> _",
++   "```jsa|| 
++  > 
++ >> ||
++ >>>  ```
++ ``` ```",
++   "```b
++ ``` ~~
++ >> >>> ```||
++ a\\>>> 
++ ",
++   "```c++> _~~
++ >>> js~~```
++ `> a",
++   "_`b
++ ```js*
++ > 
++ >> a`~~
++  > 
++ >> \\~~_",
++   "```js\\`
++ ```c++js
++  > a#
++ >||_
++ >>> ",
++   "\\_
++ > 
++ ```c++jsb
++ > 
++ ```jsjsa ",
++   ">>> >>> #
++ ``` > 
++  > `",
++   "```
++  > *#||
++ ```js ",
++   "```js\\
++ ```> 
++ ",
++   "``` #*
++  > >>> js",
++   "```_`> 
++ > js`||",
++   ">
++ ``` #_
++ > b``` ",
++   ">>> `
++
++ > js#
++ ``` `||js
++ > >>> ```",
++   "> ~~
++ ```c++ a#
++ >>> _||",
++   "
++ >> jsb```
++ js```
++ ``` > _> 
++ ```c++#a",
++   ">>> 
++ ```c++js#
++ _
++  > > ",
++   "#>>> 
++ ```js*```||
++ >> ```
++ ```c++_
++ >>>  > ```
++ >> a`",
++   ">>> a
++ ```js*b||
++ ``` a#*",
++   ">`>>> 
++ ``` b 
++ ``` **b
++ >>> jsb",
++   ">>> > 
++ >
++ ``` ~~~~js
++ >> ~~
++ > 
++  > \\\\",
++   "``````
++ ```c++>>> a\\
++  > ```",
++   "``````
++ ``` ~~
++ >>>> 
++ ```\\||#
++ >> `",
++   ">> 
++ ```js>>> ||>>> 
++ >>> ||
++ ```js
++ ",
++   "```js> 
++ ```jsb```js
++ ```  ||
++ >>> js b
++ ```js*js",
++   "```c++_
++ >> b
++ \\`
++ ```b\\```",
++   ">
++ ```js
++ ``` _
++ >> ",
++   "```c++#js
++  
++ ```c++> b
++ # ",
++   "```*
++ *js#",
++   "```c++`
++ ```c++a||>>> 
++ ||||
++ >> > \\",
++   "#b```
++ >>  b> ",
++   "\\
++ > >  
++ ```js||
++  > __",
++   "```c++*>>> \\
++ > b
++ ```c++
++ ```_a_
++ > \\ ",
++   "```~~b
++ ``` `",
++   "``` ##a
++ ```c++a||\\
++ ```c++#~~_
++ ```c++
++ ```js b```",
++   ">>> ```>  
++  > 
++
++ > 
++ *js",
++   "``` 
++ ```
++ >> `",
++   ">  
++ >> jsab
++ > jsa
++ ```a
++ ```c++##",
++   ">b\\#
++ ```js> ||
++ ```c++
++
++ ``` js~~",
++   "```
++ ```js
++ ``` > 
++ > ",
++   "```jsbb||
++ ```~~\\",
++   " >  `_
++ ```c++js~~js
++ ``` > ||`",
++   "```js||````
++ ``` \\
++ ``` 
++ #>>> 
++ ~~
++ ``` _>>> a",
++   "
++ ``` 
++ >> jsjs
++ > #
++ >
++ >>> ||> > ",
++   "```js
++ ```c++||
++ ```jsa||`",
++   "
++ ```c++*
++ >> ",
++   ">~~
++ >> 
++ ```# > 
++ >>> ajs
++ ```c++>>> ~~
++  > ",
++   "> > 
++ ```js`_js
++ > ```
++
++ ```",
++   "```a
++ ```js```a```
++
++ ``` *b 
++ ||jsa",
++   " > ```
++ ```>>> >>> 
++ ```",
++   ">>> ajs 
++ ``` >>> ```js
++ ``` 
++ > ``````
++ >> ||> ",
++   "```js*
++ ````
++ ```b 
++ ```
++ ```",
++   "```  ||
++ _a",
++   "> *# 
++ >> ```
++ ",
++   "```c++*a
++ ```\\```js
++ >> js",
++   "```jsa
++
++ `b~~",
++   ">> b
++ ```c++
++ js
++ > 
++  
++ >>  ",
++   "```#>>> 
++ ```jsbjs",
++   "``` b``
++ _",
++   ">#\\
++ >>> b#
++ ```c++ 
++ ```js\\b_",
++   "> > _*
++ > ||`\\
++ ```c++ _||
++ >> 
++ >_||",
++   "
++ ``` ``
++ >> ||\\",
++   "```js
++ ",
++   "> _a
++ >>> \\`
++ a ~~
++ ```js|| 
++  > > ",
++   ">> 
++ ``` a_*
++ ```c++
++ ```_
++
++ > > ",
++   "```js
++ #\\```",
++   "``` > 
++ a
++ >> #
++ >>> >>> ",
++   ">>> # 
++ ``` __\\
++ ```js```#
++ ``` ||
++ ``` >>> *",
++   ">#
++ js> 
++ ``` > \\
++ ```#jsb
++  > ````> ",
++   ">>> 
++ ``` 
++ ```||
++ \\",
++   "``` js*
++  > ",
++   "
++ ```c++_a~~
++
++ ```c++~~\\",
++   "```c++* `
++ > >>> js#
++
++ ```c++ ",
++   "```jsa> 
++ ```js#||
++ >> ||
++  > *#
++ ```# \\
++ > js> ",
++   ">||
++ ```c++
++  >  
++ ```c++```
++ >>> > `",
++   "> _||
++ ```js
++ ```
++ #>>> 
++ #
++ ```c++||",
++   "```> 
++
++ >> 
++ #b#
++ `",
++   ">> >>> 
++ _```
++ >  ||
++ ```js",
++   "``` *#*
++  > _||#
++ > #a~~",
++   " > \\
++ >> 
++ ```c++||
++  > b  
++ >`",
++   "```jsa```> 
++ ``` ```||_
++ ````~~
++ > aa
++  > `*",
++   "```jsb`
++ ```c++`
++ ```a\\b
++ >~~\\> 
++ ||||
++ ```",
++   " > 
++ ````
++ >>> ~~~~
++ ```~~
++ ```js
++ ",
++   "```c++
++ >> ",
++   "``` ` 
++ ```
++  > ",
++   ">b
++ > ||```
++  > > ",
++   ">>> \\*
++ ```js `
++ ```c++b \\",
++   "```c++>>> `
++  > ",
++   "```jsa||a
++ > 
++ >>> 
++ >> _```
++ *||
++  > \\ ",
++   ">  _
++ ```> 
++
++ >>> js",
++   "``` 
++ a`b
++ ```b
++ ``` \\>>> ```",
++   "a
++ >js`
++ ```#*
++
++ >\\>>> `",
++   "
++ ```
++ >> b`
++ > *\\
++ ```c++`b`
++ ``` ",
++   "```
++ > 
++ ~~a
++ *",
++   "\\a
++ ```c++\\||\\
++ ```c++js~~
++ >> > `",
++   "~~\\
++ ```c++ 
++ b
++
++ >>   js",
++   "```js
++ ```js||a
++ #_> 
++ ```js ",
++   "#
++ > >>> 
++ ||*
++ ```c++
++ *",
++   "```js
++ b *
++ a
++ #
++ ```c++||",
++   "``` 
++ >#*_
++ ```c++``
++ ```bb
++  > _
++  > a",
++   "``` > 
++ ``` 
++ ``` *b
++ ```c++\\js```",
++   "```js~~`
++ >  
++  _`
++ ``` b#js
++ ```js~~_js",
++   "```c++\\*_
++ ",
++   "> #js
++ ```~~
++ a
++ >>> >>> 
++ ``` b*#",
++   ">js||
++ b
++ ```js
++  > ` b
++ > ~~
++ _",
++   ">
++ ``` #
++ ```js bjs
++
++ ",
++   ">> \\_js
++
++ ```c++||> >>> 
++ ```>>> \\b",
++   "```c++ 
++ b
++ > 
++ >>> ##
++ >b
++ ```",
++   "> js~~
++ ``` #`
++ >> > *`
++ >>> 
++ >> ~~ ",
++   ">> a
++ ```jsa\\
++  > *
++ >> js ",
++   "``` js_*
++ `b||
++ ```
++ >>> 
++ ``` ##",
++   " > 
++
++
++ ```**
++ ``` ",
++   "||
++ ```c++> 
++ #*
++ a",
++   " > \\```_
++ _ 
++ ```>>> ",
++   ">>> 
++ ```js*>>> *
++ ``` ||> ~~
++ ~~
++ aajs",
++   "> ```>>> > 
++ ``` ",
++   "```js 
++ ```> #",
++   ">>> 
++ ```c++ ||
++ >>> ```a`
++ ||b>>> ",
++   "```c++aa`
++ ``` #
++ > #",
++   "``` 
++
++ >js
++  > *js```
++ ```\\b",
++   "```~~
++ >> >>> ",
++   "a__
++ ```_
++ ```c++~~#",
++   ">_`a
++ ```js~~
++ >> >>> 
++ >>> _~~||
++ ```c++b",
++   "``` *`
++ ```
++ > 
++ ```a",
++   " > \\
++ > 
++ > `
++ ```c++*\\`
++ ```js||~~",
++   "
++ ``` 
++ ```js*
++  > ||
++ >> **js
++ *",
++   "```
++ #
++  > js*",
++   ">> > 
++ ``` > *b
++ >>> ||",
++   "```js~~
++ >>> \\||```
++ ```~~js
++ ~~
++ ``` ",
++   "`
++ ```
++ ```js
++ ```ba
++  > ",
++   "``` `b
++ > ||
++  > __",
++   "> _ #
++ ```c++> ||js
++ > > ```
++  
++ >>> ~~`",
++   "
++ ``` `> 
++ > a
++ `> ",
++   ">> ||~~~~
++ >>> `
++ ```js
++ ||```
++ ```c++",
++   "```_
++ >> _
++ ```  `*
++ >>> 
++ > \\",
++   "``` *
++  ||\\",
++   "> >>> #`
++ >>> ```> ~~
++ ``` a
++ ||js",
++   ">> >>> ```js
++ a",
++   "a\\js
++ ``` js
++ ```js",
++   "```a> ||
++ ```js
++ ``` b~~
++ ```c++*a
++ >> a```\\",
++   "``` _\\js
++ ```_\\>>> 
++ ```c++bb
++ b",
++   "```c++
++ ``` \\
++ >",
++   "```js_\\
++ ```c++
++ > \\_
++ ```js~~ 
++ ```js> ",
++   "``` 
++ > ||a 
++ ````* 
++ >\\a
++ > \\",
++   "```c++_> > 
++ > \\_
++ ~~
++ >>> > ```\\",
++   "> ~~`
++ ```||a
++ >",
++   "```c++
++  > 
++
++ ```
++ ```b ",
++   "
++ ```js*
++
++
++ ```js~~````
++ `",
++   ">>> \\```||
++ ```c++>>> 
++ ``` 
++ _js*
++ >> #
++ > ||",
++   "``` b
++ >> \\> 
++ > 
++ > `a\\",
++   ">> \\```
++ >>  ",
++   ">>  
++ ``````~~```
++ > js
++ ```js
++
++ ```> ",
++   " > \\ >>> 
++ >> ~~```a
++ ```*js||",
++   ">>> \\
++ ``` _||>>> 
++ b
++  > *_
++ js*a
++ >",
++   ">> b
++ ```>>> ||
++ >> _||js
++ ```js
++ ",
++   ">~~
++ >>> >>> ```
++ >> js",
++   "```
++  > _\\",
++   ">> `
++ ```js*
++ >> 
++ >~~
++ ",
++   ">_~~ 
++ ```c++||*
++ >>> * 
++  > ",
++   " > ```a
++ ~~\\
++ > >>> ",
++   "``` 
++ ```c++# \\
++ ```js*#",
++   ">> 
++ ```a~~ 
++
++ ```c++#b 
++  ",
++   "``` 
++ >>> 
++ ```*",
++   "```
++ ```js
++ >> \\```
++ >>> >>> ",
++   "_#
++
++ > 
++ >>> _#||
++ ```c++
++ ",
++   "```js` b
++
++ ``` ``````js
++ ``` ```_",
++   "b
++ ```c++||
++ >_\\
++  > a`\\
++ `",
++   "``` > ```#
++ ```js
++ >||> \\",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx:18:74
+     16|     ['a single-line editor', true],
+     17|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     18|     expect(await typedMismatches(mountedInputs(name, partial), partial…
+       |                                                                          ^
+     19|   }, 300_000);
+     20| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx > typing each text of the first 400 generator inputs one character at a time > hands the message that text in a full-markdown editor
+AssertionError: expected [ '```js\nlet a = 1;\n```', …(27) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```js
++ let a = 1;
++ ```",
++   "```
++ plain
++ ```",
++   "```js
++ unclosed",
++   "```C++
++ - _~~`:🙂:snake_case` \\)x\\) tail ~~_
++ ```",
++   "```py
++   - ``~~\\`x\\`~~
++ ```",
++   "```
++ 1. ~~____<t:1700000000:t>____ https://x.y🙂<t:-1:f>~~ <t:1700000000:f>
++ ```",
++   "- _```日本` [dev](dev://branch/main) \\[x\\[``_
++ **||a C++|| <a@b.co> https://example.com/a_b🙂**",
++   "```py
++ ~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]
++ ```",
++   "```JS
++ ## https://x.y/a*b*c 🙂
++ ```",
++   "```C++
++ [**bold** label](https://example.com) <@&1558266761101447248>
++ ```",
++   "```JS
++ <id:linked-roles>",
++   "## ||[🙂](https://x.y/a*b*c)||
++   - *```é` 🪿`` [a 🙂 b](https://x.y/a*b*c)*
++ # `[🙂](https://x.y) é",
++   "```
++ ## **||``https://example.com/path?q=1&r=2#f``|| \\*x\\***
++ ```",
++   "```JS
++   - `[a 🙂 b](https://x.y/a*b*c)
++ ```",
++   "```js
++ <id:guide>
++ ```",
++   "```js
++   - _*__\\~x\\~* 🙂 https://example.com/a_b [<:hooks:1558266761101447248>](https://x.y/a*b*c)_ C++ snake_case",
++   "```JS
++ ***[a](https://example.com/a_b/🙂)* <t:1700000000:F>** <https://x.y>
++ ```",
++   "```JS
++ -# *tail  \\*x\\** [<:hooks:1558266761101447248>](https://x.y)
++ ```",
++   "```js
++ 1. <a@b.co> 🪿
++ ```",
++   "```JS
++ _<@!1558266761101447248>_ 日本
++ ```",
++   "```ts
++ - ||___🙂 ❤️_ tail ||
++ ```",
++   "```C++
++ -# _||\\_x\\_ <id:home>|| <a@b.co>_
++ ```",
++   "```C++
++ - ~~\\]x\\]~~
++ ```",
++   "```js
++ https://example.com/path?q=1&r=2#f a*b
++ ```",
++   "### `*\\|x\\| https://x.y/a*b*c🙂*`
++ ### ````__<id:customize> https://example.com/a_b🙂 🏴󠁧󠁢󠁥󠁮󠁧󠁿`` \\)x\\)https://x.y/a*b*c 🙂``
++ - ||`日本 https://x.y/a*b*c🙂`||",
++   "```
++ 1. __`__[:smile:](https://example.com/a_b)[text](<https://example.com>)__`__ <a@b.co> ❤️
++ ```",
++   "  - __````<#1558266761101447248> <t:1700000000:s>``__ <id:browse> <a:dance:1558266761101447248>
++ 🙂 👨‍👩‍👧",
++   "```C++
++ ## ||é|| https://x.y🙂🏴󠁧󠁢󠁥󠁮󠁧󠁿
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx:17:74
+     15|     ['a single-line editor', true],
+     16|   ] as const)('hands the message that text in %s', async (_mode, parti…
+     17|     expect(await typedMismatches(mountedInputs(name, partial), partial…
+       |                                                                          ^
+     18|   }, 300_000);
+     19| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+AssertionError: expected [ '```\nblock\n```', …(10) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "```unclosed
++ x",
++   "```
++ ```",
++   "```js
++ ```",
++   "> ```
++ > x
++ > ```",
++   "```a
++ b```c```",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on embedDescription, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on fieldValue, every content character carries the style set its preview gives it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx > the editor of a legacy-only surface colours each content character as that surface's preview does > on v2Text, every content character carries the style set its preview gives it
+AssertionError: expected [ 'gen:154', 'gen:241', …(25) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gen:154",
++   "gen:241",
++   "gen:300",
++   "gen:362",
++   "gen:377",
++   "gen:429",
++   "gen:471",
++   "gen:492",
++   "gen:496",
++   "gen:568",
++   "gen:879",
++   "gen:906",
++   "gen:1036",
++   "gen:1112",
++   "gen:1144",
++   "gen:1154",
++   "gen:1184",
++   "gen:1194",
++   "gen:1266",
++   "gen:1375",
++   "gen:1390",
++   "gen:1470",
++   "gen:1477",
++   "gen:1548",
++   "gen:1566",
++   "gen:1636",
++   "gen:1667",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx:205:23
+    203|     expect(perLineEmoji.size, `left out: ${[...perLineEmoji].sort().jo…
+    204|     expect(named.sort()).toEqual(NAMED[surface].filter((src) => !perLi…
+    205|     expect(differing).toEqual([]);
+       |                       ^
+    206|   }, 600_000);
+    207| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts an emoji element of the second line of a code block back to text
+AssertionError: expected [ [ 'c', '[🙂]', 'd' ], …(1) ] to deeply equal [ [ 'c🙂d' ], '```\nab\nc🙂d\n```' ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,10 @@
+  [
+    [
+-     "c🙂d",
++     "c",
++     "[🙂]",
++     "d",
+    ],
+    "```
+  ab
+  c🙂d
+  ```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:133:66
+    131|     }], { at: at([2, 0], 1) });
+    132|     await settle();
+    133|     expect([shown(editor, 2), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    134|   });
+    135|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx > editor normalizer deciding again where an emoji element sits > puts each emoji element of a fenced code line back to text
+AssertionError: expected [ [ 'a', '[🙂]', 'b' ], …(1) ] to deeply equal [ [ 'a🙂b' ], '```\na🙂b\n```' ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "a🙂b",
++     "a",
++     "[🙂]",
++     "b",
+    ],
+    "```
+  a🙂b
+  ```",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx:142:66
+    140|     }], { at: at([1, 0], 1) });
+    141|     await settle();
+    142|     expect([shown(editor, 1), flattenNodeText(editor.children)]).toEqu…
+       |                                                                  ^
+    143|   });
+    144| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+AssertionError: expected [ 'div', 'div', 'div', 'blockQuote' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+-   "code",
++   "div",
+    "div",
+    "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:45:92
+     43|   it('still keep a fence and a quote line, which take no engine input'…
+     44|     const editor = editorHolding('```\nx\n```\n> q', 'content');
+     45|     expect((editor.children as Element[]).map((line) => (line.code ? '…
+       |                                                                                            ^
+     46|     Transforms.select(editor, Editor.end(editor, [3]));
+     47|     editor.insertBreak();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 20: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 61: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on content, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'the third backtick typed at the end o…' > on embedDescription, in a message of 2048 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1024: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 40 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 20: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 122 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 123 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 61: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 200 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over lines that each hold an emoji > on embedDescription, in a message of 200 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on content, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 1000 > leaves each line typed as a fresh load of the changed text builds it
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…', over lines that each hold an emoji > on embedDescription, in a message of 1000 lines > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 500: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > 'Backspace at the end of the closing `…' > on embedDescription, in a message of 2048 > leaves each line typed as a fresh load of the changed text builds it
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 1024: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:107:65
+    105|   it('leaves each line typed as a fresh load of the changed text build…
+    106|     const fresh = getInitialValue(expected.fresh, surface, false) as E…
+    107|     expect(firstDifferences(outcome.shapes, lineShapes(fresh))).toEqua…
+       |                                                                 ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit and a selection change made in the same change > still has the passes build the edited lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 3: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:245:57
+    243|     const fresh = getInitialValue('a\n```\nb\nc', 'embedDescription', …
+    244|     const shapes = lineShapes(editor.children as Element[]);
+    245|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+       |                                                         ^
+    246|   });
+    247| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx > an edit made at a point while the selection is elsewhere > a code fence opened by a backtick inserted at the end of line 2, with a range from line 5 to line 8: raises nothing, types each line as a fresh load does and keeps the selection
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 5: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++   "line 8: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx:343:57
+    341|     const shapes = lineShapes(editor.children as Element[]);
+    342|     expect(error).toBe('');
+    343|     expect(firstDifferences(shapes, lineShapes(fresh))).toEqual([]);
+       |                                                         ^
+    344|     expect(editor.selection).toEqual(selection);
+    345|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > gives each line of "```js\n```a```\nfoo\n```" the language it loads with after a forced normalise
+AssertionError: expected [ '```js\n```a```\nfoo\n```', …(2) ] to deeply equal [ '```js\n```a```\nfoo\n```', …(2) ]
+
+- Expected
++ Received
+
+@@ -4,15 +4,15 @@
+  foo
+  ```",
+    [
+      "",
+      "",
+-     "js",
++     "",
+      "",
+    ],
+    [
++     "",
+      "",
+      "",
+-     "js",
+      "",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:87:55
+     85|     const loaded = langsOf(editor);
+     86|     Editor.normalize(editor, { force: true });
+     87|     expect([textOf(editor), loaded, langsOf(editor)]).toEqual([text, l…
+       |                                                       ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > gives each line of "```js\nfoo\n```\n```c++\nbar\n```" the language it loads with after a forced normalise
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -5,19 +5,19 @@
+  ```c++
+  bar
+  ```",
+    [
+      "",
+-     "js",
++     "",
+      "",
+      "",
+      "",
+      "",
+    ],
+    [
++     "",
+      "",
+-     "js",
+      "",
+      "",
+      "",
+      "",
+    ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:87:55
+     85|     const loaded = langsOf(editor);
+     86|     Editor.normalize(editor, { force: true });
+     87|     expect([textOf(editor), loaded, langsOf(editor)]).toEqual([text, l…
+       |                                                       ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > gives the code lines the language typed onto their opening fence
+AssertionError: expected [ '```js\nfoo\n```', [ '', '', '' ] ] to deeply equal [ '```js\nfoo\n```', [ '', 'js', '' ] ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    "```js
+  foo
+  ```",
+    [
+      "",
+-     "js",
++     "",
+      "",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:112:47
+    110|     Transforms.insertText(editor, 'js');
+    111|     await settle();
+    112|     expect([textOf(editor), langsOf(editor)]).toEqual(['```js\nfoo\n``…
+       |                                               ^
+    113|   });
+    114|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > marks which fence lines start inside a code block once a fence typed above them opens one
+AssertionError: expected [ 'a```\n```\n```', …(3) ] to deeply equal [ 'a```\n```\n```', …(3) ]
+
+- Expected
++ Received
+
+@@ -8,13 +8,13 @@
+      "div",
+    ],
+    [
+      false,
+      false,
+-     true,
++     false,
+    ],
+    [
++     false,
+      false,
+-     true,
+      false,
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:123:8
+    121|     const after = (editor.children as Element[]).map((child) => child.…
+    122|     expect([textOf(editor), typesOf(editor), before, after])
+    123|       .toEqual(['a```\n```\n```', ['div', 'div', 'div'], [false, false…
+       |        ^
+    124|   });
+    125|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the lines after a code block holding a multi-line quote marker as plain lines
+AssertionError: expected [ 'div', 'blockQuote', …(2) ] to deeply equal [ 'div', 'code', 'div', 'div' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+-   "code",
+-   "div",
+-   "div",
++   "blockQuote",
++   "blockQuote",
++   "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:150:29
+    148|     const editor = loadedEditor('```\n>>> a\n```\nb');
+    149|     Editor.normalize(editor, { force: true });
+    150|     expect(typesOf(editor)).toEqual(['div', 'code', 'div', 'div']);
+       |                             ^
+    151|   });
+    152|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/104]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+AssertionError: expected [ '> ```\n> x\n', …(1) ] to deeply equal [ '> ```\n> x\n', …(1) ]
+
+- Expected
++ Received
+
+@@ -2,9 +2,9 @@
+    "> ```
+  > x
+  ",
+    [
+      "blockQuote",
+-     "code",
++     "blockQuote",
+      "code",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:158:47
+    156|     const editor = await enterAt('> ```\n> x', 1, 'end');
+    157|     await pressBackspace(editor);
+    158|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> ```\n> x\n',…
+       |                                               ^
+    159|   });
+    160|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts > the input classes of the round-trip properties > enumerates the typed-edit differential as 15,480 edits over the first 800 block-layer texts, each at an offset of a line the loader keeps
+AssertionError: expected [ { …(4) }, { …(4) }, …(14792) ] to have a length of 15480 but got 14794
+
+- Expected
++ Received
+
+- 15480
++ 14794
+
+ ❯ src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts:39:19
+     37|   it('enumerates the typed-edit differential as 15,480 edits over the …
+     38|     const edits = blockLayerEdits(800);
+     39|     expect(edits).toHaveLength(15480);
+       |                   ^
+     40|     expect(edits.every((e) => e.offset >= 0 && e.expected.length === e…
+     41|     expect(edits[0]).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts > the content editor colours each character as the native box does > matches the frozen box on every input, an emoji element's source characters left out
+AssertionError: expected [ '```\nblock\n```', …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```c++
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "```unclosed
++ x",
++   "> ```
++ > x
++ > ```",
++   "```js
++ let a = 1;
++ ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts:111:23
+    109|     expect(compared).toBeGreaterThan(200);
+    110|     expect(withElement).toBeGreaterThanOrEqual(10);
+    111|     expect(differing).toEqual([]);
+       |                       ^
+    112|   });
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts > the character ranges the editor lifts into emoji elements when it loads a text > are literal for an emoji inside a fenced block
+AssertionError: expected [ [ 4, 6 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     4,
++     6,
++   ],
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts:55:43
+     53|     ['an emoji on each side of two fenced blocks', '🙂\n```\na\n```\n�…
+     54|   ] as const)('are literal for %s', (_label, text, ranges) => {
+     55|     expect(liftedRanges(text, 'content')).toEqual(ranges);
+       |                                           ^
+     56|   });
+     57| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > marks the lines inside a fence as code lines with the fence language
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -10,22 +10,22 @@
+    },
+    {
+      "children": [
+        "x",
+      ],
+-     "code": true,
+-     "lang": "js",
+-     "startCodeBlock": true,
++     "code": false,
++     "lang": "",
++     "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+        "y",
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:46:40
+     44|
+     45|   it('marks the lines inside a fence as code lines with the fence lang…
+     46|     expect(loaded('```js\nx\n```\ny')).toEqual([
+       |                                        ^
+     47|       plain('```js'),
+     48|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > keeps a quote marker as text on a code line inside a fence opened on a quote line
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(2) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -9,23 +9,24 @@
+      "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+    {
+      "children": [
+-       "> x",
++       "x",
+      ],
+-     "code": true,
++     "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
+-     "type": "div",
++     "quotePrefix": "> ",
++     "startCodeBlock": false,
++     "type": "blockQuote",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
+      "quotePrefix": "> ",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "blockQuote",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:79:41
+     77|
+     78|   it('keeps a quote marker as text on a code line inside a fence opene…
+     79|     expect(loaded('> ```\n> x\n> ```')).toEqual([
+       |                                         ^
+     80|       {
+     81|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > makes an emoji element from the line text, and none on a code line
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -19,22 +19,24 @@
+      "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+-       "🙂",
++       "",
++       "[🙂]",
++       "",
+      ],
+-     "code": true,
++     "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "div",
+    },
+    {
+      "children": [
+        "```",
+      ],
+      "code": false,
+      "lang": "",
+-     "startCodeBlock": true,
++     "startCodeBlock": false,
+      "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:93:41
+     91|
+     92|   it('makes an emoji element from the line text, and none on a code li…
+     93|     expect(loaded('a🙂\n```\n🙂\n```')).toEqual([
+       |                                         ^
+     94|       { ...plain(''), children: ['a', '[🙂]', ''] },
+     95|       plain('```'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > is the engine's reading of a fenced block
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+      false,
+      false,
+    ],
+    [
+      false,
+-     true,
+-     true,
++     false,
++     false,
+      false,
+      false,
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:49:54
+     47|     ['indented text, which is no code block', 'a\n    b\nc', [false, f…
+     48|   ])('is the engine\'s reading of %s', (_name, text, expected) => {
+     49|     expect([engineCodeLines(text), codeLines(text)]).toEqual([expected…
+       |                                                      ^
+     50|   });
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > is the engine's reading of the whole message, over the corpus texts whose fences open and close in pairs on their own lines
+AssertionError: expected [ '```\nblock\n```', …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "```
++ block
++ ```",
++   "```js
++ let a = 1;
++ ```",
++   "```JS
++ x
++ ```",
++   "```notalang
++ x
++ ```",
++   "```
++
++
++ x
++
++
++ ```",
++   "> ```
++ > x
++ > ```",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:61:23
+     59|     expect(clean.length).toBeGreaterThan(200);
+     60|     const differing = clean.filter((text) => JSON.stringify(codeLines(…
+     61|     expect(differing).toEqual([]);
+       |                       ^
+     62|   });
+     63|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts > the code state of each loaded line > holds no emoji element on a code line
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts:67:27
+     65|     const lines = getInitialValue('```\n\u{1F642} :smile:\n```', 'cont…
+     66|     expect(lines.filter((line) => line.code && line.children.some(isEm…
+     67|     expect(lines[1].code).toBe(true);
+       |                           ^
+     68|   });
+     69| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts > the emoji elements of a line, each at its character range, and the line's text, as hand-written literals under content's mask > for an emoji in a code block, loaded
+AssertionError: expected [ { text: '```', elements: [] }, …(2) ] to deeply equal [ { text: '```', elements: [] }, …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,17 @@
+    {
+      "elements": [],
+      "text": "```",
+    },
+    {
+-     "elements": [],
++     "elements": [
++       [
++         0,
++         2,
++         "🙂",
++       ],
++     ],
+      "text": "🙂",
+    },
+    {
+      "elements": [],
+      "text": "```",
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts:59:78
+     57| describe('the emoji elements of a line, each at its character range, a…
+     58|   it.each(CONTROLS)('for %s, loaded', (_name, text, expected) => {
+     59|     expect(elementsOf(getInitialValue(text, 'content', false) as Eleme…
+       |                                                                              ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```\n``a 🙂\n```\nb 🙂", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "`q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q`\n```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n\\```ts\n``a 🙂\n```\n🙂", and after its undo
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "q\n```ts\n``a 🙂\n```\n🙂", and after its undo
+AssertionError: expected 'x at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],["🙂"]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 2: line 2: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 3: line 3: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```py\n~~``||👍🏽https://x.y/a*b*c 🙂||`` <t:1700000000:D>~~ <@1558266761101447248> \\]x\\]\n```", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 1: line 1: [[["code",true],["lang","py"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "[:smile:](https://x.y/a*b*c) \\`x\\```_[text](<https://example.com>)_``\n- [<:hooks:1558266761101447248>](https://x.y) 🙂 https://example.com/a_b", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n1. ``https://example.com/path?q=1&r=2#f https://x.y/a*b*c 🙂\n```", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ` at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || \ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || > at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || * at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || _ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || ~ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || | at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂"]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# *``**word ❤️``* https://x.y/a*b*c🙂\n``🙂<@1558266761101447248>```\n`__||\\(x\\(|| 🙂 https://x.y__` 👍🏽 :smile:", and after its undo
+AssertionError: expected 'x at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || x at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ` at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ` at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || \ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🙂","👍🏽",":smile:"]] || \ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || > at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || > at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || * at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || * at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || _ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || _ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ~ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || ~ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || | at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]] || | at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["👍🏽",":smile:"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "- `**🙂 https://x.y/a*b*c [a [b] c](https://example.com)**```~~<https://x.y/🙂>~~``\n# ___<id:guide> 🪿__", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || x at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ` at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ` at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || \ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || \ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || > at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || > at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || * at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || * at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || _ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || _ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ~ at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || ~ at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || | at the start of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]] || | at the end of line 1: line 1: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["🪿"]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "\\```ts\n### ``_<t:1700000000:T> 👨‍👩‍👧_ [**bold** label](https://example.com)``\n```", and after its undo
+AssertionError: expected 'x at the start of line 1: line 1: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 1: line 1: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 1: line 1: [[["code",true],["lang","ts"],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",false],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a named text whose line structure the fence count and the engine read differently > leaves every line as a fresh load builds it after each pairing character is typed at the start and end of each line of "# https://x.y/a*b*c 🙂 [text](https://example.com)\n- ``*🙂 https://x.y <t:-1:f>*```\n### `_\\:x\\: <:hooks:1558266761101447248>_`", and after its undo
+AssertionError: expected 'x at the start of line 2: line 2: [[[…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ x at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || x at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ` at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],["<:hooks:1558266761101447248>"]] || ` at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || \ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || > at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || * at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || _ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || ~ at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the start of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]] || | at the end of line 2: line 2: [[["code",true],["lang",""],["startCodeBlock",true],["type","div"]],[]] but expected [[["code",false],["lang",""],["startCodeBlock",false],["type","div"]],[]]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:65:56
+     63|     [UNCLEAN_FENCE] as const,
+     64|   ])('leaves every line as a fresh load builds it after each pairing c…
+     65|     expect((await editsOnEachLine(text)).join(' || ')).toBe('');
+       |                                                        ^
+     66|   }, 120_000);
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "‘" > in "```\na‘b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na‘b\n```y\nbx', …(1) ] to deeply equal [ '```\na‘b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a‘b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "’" > in "```\na’b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na’b\n```y\nbx', …(1) ] to deeply equal [ '```\na’b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a’b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "“" > in "```\na“b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na“b\n```y\nbx', …(1) ] to deeply equal [ '```\na“b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a“b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts > a typographic quote "”" > in "```\na”b\n```" is kept when its line and another line are edited
+AssertionError: expected [ '```\na”b\n```y\nbx', …(1) ] to deeply equal [ '```\na”b\n```y\nbx', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+  a”b
+  ```y
+  bx",
+-   [],
++   [
++     "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts:90:56
+     88|     editor.insertText('y');
+     89|     await settle();
+     90|     expect([textOf(editor), freshDifferences(editor)]).toEqual([`${tex…
+       |                                                        ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the work an edit that changes other lines does, per line > for the third backtick at the end of line 2, reaches at least every line below the fence at 200 lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the work an edit that changes other lines does, per line > for Backspace at the end of a fence on line 2, reaches at least every line below the fence at 200 lines
+AssertionError: expected 2 to be greater than or equal to 197
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:228:25
+    226|   it.each(FENCE_MEMBERS.slice(0, 2).map((member) => [member.name, memb…
+    227|     const small = await memberWindow(member, 200, EMOJI);
+    228|     expect(small.total).toBeGreaterThanOrEqual(197);
+       |                         ^
+    229|   });
+    230| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over lines holding an emoji, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over plain lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for the third backtick at the end of line 2 over empty lines, are at most two for each line whose code state the edit changes
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the pass operations of a fence opened or closed over 200 lines > for Backspace at the end of a fence on line 2 over empty lines, are at most two for each line whose code state the edit changes
+AssertionError: expected 0 to be greater than or equal to 1
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:238:28
+    236|     const changed = (member.changed as (lines: number) => number)(200);
+    237|     expect([200 - 3, 200 - mid(200)]).toContain(changed);
+    238|     expect(counted.passes).toBeGreaterThanOrEqual(1);
+       |                            ^
+    239|     expect(counted.passes).toBeLessThanOrEqual(2 * changed);
+    240|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 2: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 plain lines > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 5 lines holding an emoji > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for a paste holding a line break at the end of line 1, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 2: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for the third backtick closing a fence mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/104]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 plain lines > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the history of an edit under the passes > at 200 lines holding an emoji > for Backspace at the end of a fence closing mid-text, saves the passes' operations in the edit's own batch, applies no pass after undo or redo, and restores fresh-load lines
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "line 100: [[[\"code\",true],[\"lang\",\"\"],[\"startCodeBlock\",true],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]]",
++ ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:341:73
+    339|         .toEqual({ batches: 1, savedOperations: run.edit.edits });
+    340|       expect(run.edit.passes).toBeGreaterThanOrEqual(0);
+    341|       expect(firstDifferences(run.shapesAfter, freshShapes(run.after))…
+       |                                                                         ^
+    342|       expect({ undoPasses: run.undo.passes, redoPasses: run.redo.passe…
+    343|         .toEqual({ undoPasses: 0, redoPasses: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/104]⎯
+

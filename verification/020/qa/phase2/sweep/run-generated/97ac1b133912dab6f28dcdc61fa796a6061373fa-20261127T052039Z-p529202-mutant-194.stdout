@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-194
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 1 failed) 7761ms
+     × hands the message each text of the corpus typed on content 4222ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 12 failed) 137ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 8ms
+     × in the middle of a quote line, in front of text that starts with a quote marker saves what the table says 1ms
+     × a quote marker types the line as typed once the carried marker is taken in or removed 2ms
+     × two quote markers types the line as typed once the carried marker is taken in or removed 2ms
+     × leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace 4ms
+     × takes in a typed quote marker inside a fence opened on a quote line 4ms
+     × takes in a typed quote marker on a carried marker whose line a fence typed above turned into a code line 3ms
+     × is set on the line Enter makes from a quote line 1ms
+     × is set on the line Enter makes from a code line inside a fence opened on a quote line 1ms
+     × on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket 2ms
+     × on the line made from a code line inside a fence opened on a quote line, one angle bracket is cleared once "> ```\n> x" is typed after the marker and kept for a bare angle bracket 2ms
+     × is resolved on the first line of the editor too 3ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 1 failed) 488ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 32ms
+
+ Test Files  3 failed | 17 passed (20)
+      Tests  14 failed | 1878 passed (1892)
+   Start at  07:54:01
+   Duration  34.61s (transform 1.13s, setup 119ms, import 5.97s, tests 52.00s, environment 6.94s)
+

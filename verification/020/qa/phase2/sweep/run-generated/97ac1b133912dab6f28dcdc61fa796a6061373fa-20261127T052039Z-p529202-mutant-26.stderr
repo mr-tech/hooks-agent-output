@@ -1,0 +1,80 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > single-line box receiving typed text > keeps "> a" a plain line while it is typed
+AssertionError: expected [ '> a', [ 'code' ] ] to deeply equal [ '> a', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+    "> a",
+    [
+-     "div",
++     "code",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:239:47
+    237|       await settle();
+    238|     }
+    239|     expect([textOf(editor), typesOf(editor)]).toEqual([text, ['div']]);
+       |                                               ^
+    240|   });
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > single-line box receiving typed text > keeps ">>> a" a plain line while it is typed
+AssertionError: expected [ '>>> a', [ 'code' ] ] to deeply equal [ '>>> a', [ 'div' ] ]
+
+- Expected
++ Received
+
+  [
+    ">>> a",
+    [
+-     "div",
++     "code",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:239:47
+    237|       await settle();
+    238|     }
+    239|     expect([textOf(editor), typesOf(editor)]).toEqual([text, ['div']]);
+       |                                               ^
+    240|   });
+    241| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > recognises no fence and no quote in a field without line structure
+AssertionError: expected [ { type: 'div', code: true, …(3) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "children": [
+        "> a",
+      ],
+-     "code": false,
++     "code": true,
+      "lang": "",
+      "startCodeBlock": false,
+      "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:117:33
+    115|
+    116|   it('recognises no fence and no quote in a field without line structu…
+    117|     expect(loaded('> a', true)).toEqual([plain('> a')]);
+       |                                 ^
+    118|     expect(loaded('```', true)).toEqual([plain('```')]);
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+

@@ -1,0 +1,37 @@
+"""Build survivors-generated.json from the newest stage B mutation table.
+
+Each row whose "outcome" is exactly "SURVIVED" becomes {"id", "file", "old", "new"}, taken from the entry with the
+same "id" in generated-narrowed.json, with no "tests" key, so each runs the whole offline suite.
+
+usage: python3 -I make-survivors.py.txt
+"""
+import glob
+import json
+import os
+
+sweep = '/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/sweep'
+tables = glob.glob(os.path.join(sweep, 'run-generated', 'mutation-table-*.json'))
+table = json.load(open(max(tables, key=os.path.getmtime), encoding='utf-8'))
+survived = {row['id'] for row in table['mutants'] if row['outcome'] == 'SURVIVED'}
+
+with open(os.path.join(sweep, 'generated-narrowed.json'), encoding='utf-8') as handle:
+    mutants = json.load(handle)
+by_id = {}
+for entry in mutants:
+    if entry['id'] in by_id:
+        raise SystemExit('duplicate id in generated-narrowed.json: %s' % entry['id'])
+    by_id[entry['id']] = entry
+
+missing = sorted(survived - set(by_id))
+if missing:
+    raise SystemExit('survivor ids with no entry: %s' % missing)
+
+out = []
+for entry in mutants:
+    if entry['id'] in survived:
+        out.append({'id': entry['id'], 'file': entry['file'], 'old': entry['old'], 'new': entry['new']})
+
+with open(os.path.join(sweep, 'survivors-generated.json'), 'w', encoding='utf-8') as handle:
+    json.dump(out, handle, indent=1, ensure_ascii=False)
+print('table: %s' % os.path.basename(max(tables, key=os.path.getmtime)))
+print('survivors written: %d (table SURVIVED rows: %d)' % (len(out), len(survived)))

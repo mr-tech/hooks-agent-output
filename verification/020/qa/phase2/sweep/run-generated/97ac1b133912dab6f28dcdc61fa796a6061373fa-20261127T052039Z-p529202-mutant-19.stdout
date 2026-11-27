@@ -1,0 +1,18 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-19
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx (16 tests | 8 failed) 257ms
+     × renders a quote line in the quote container, with its divider 22ms
+     × renders a plain line with no code or quote class 10ms
+     × renders a quote line in the quote container, with its divider 12ms
+     × renders a plain line with no code or quote class 8ms
+     × renders a quote line in the quote container, with its divider 12ms
+     × renders a plain line with no code or quote class 6ms
+     × renders a quote line in the quote container, with its divider 8ms
+     × renders a plain line with no code or quote class 7ms
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  8 failed | 28 passed (36)
+   Start at  05:29:01
+   Duration  3.23s (transform 781ms, setup 40ms, import 2.48s, tests 757ms, environment 2.02s)
+

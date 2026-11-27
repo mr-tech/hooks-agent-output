@@ -1,0 +1,215 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on content, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on embedDescription, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on fieldValue, and leaves the lines a load of that text builds
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing each text of the 272-case corpus one character at a time > hands the message that text on v2Text, and leaves the lines a load of that text builds
+AssertionError: expected [ '> a\nb', '> a\n\n> b', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> a
++ b",
++   "> a
++
++ > b",
++   "> a
++ >>> b",
++   "# h
++ text
++ - a
++ > q
++ -# s",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:58:87
+     56|     ['embedTitleWithUrl', true],
+     57|   ] as const)('hands the message that text on %s, and leaves the lines…
+     58|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     59|   }, 600_000);
+     60| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a line holding an emoji after a character is typed and deleted
+AssertionError: expected 'a🙂x' to be 'a🙂' // Object.is equality
+
+Expected: "a🙂"
+Received: "a🙂x"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:69:35
+     67|     await pressKey(mounted, 'Backspace');
+     68|     await act(async () => { await Promise.resolve(); });
+     69|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     70|   });
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it
+AssertionError: expected [ '> ab', [ '1 lines, expected 2' ] ] to deeply equal [ '> a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "> a
+- b",
+-   [],
++   "> ab",
++   [
++     "1 lines, expected 2",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:90:98
+     88|     const mounted = mountEditor('', false);
+     89|     await typeText(mounted, '> a\nb');
+     90|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, '> …
+       |                                                                                                  ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > a plain line types the line as typed once the carried marker is taken in or removed
+AssertionError: expected '> ab' to be '> a\nb' // Object.is equality
+
+- Expected
++ Received
+
+- > a
+- b
++ > ab
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:146:28
+    144|     if (!typed.startsWith('> ')) await pressBackspace(editor);
+    145|     await typeKeys(editor, typed);
+    146|     expect(textOf(editor)).toBe(expected);
+       |                            ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > two angle brackets with no space types the line as typed once the carried marker is taken in or removed
+AssertionError: expected '> a>> b' to be '> a\n>> b' // Object.is equality
+
+- Expected
++ Received
+
+- > a
+- >> b
++ > a>> b
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:146:28
+    144|     if (!typed.startsWith('> ')) await pressBackspace(editor);
+    145|     await typeKeys(editor, typed);
+    146|     expect(textOf(editor)).toBe(expected);
+       |                            ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker is removed with Backspace
+AssertionError: expected [ '> a', [ 'blockQuote' ] ] to deeply equal [ '> a\n', [ 'blockQuote', 'div' ] ]
+
+- Expected
++ Received
+
+  [
+-   "> a
+- ",
++   "> a",
+    [
+      "blockQuote",
+-     "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:152:47
+    150|     const editor = await enterAt('> a', 0, 'end');
+    151|     await pressBackspace(editor);
+    152|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> a\n', ['bloc…
+       |                                               ^
+    153|   });
+    154|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Typing onto a carried quote marker > leaves an empty line when the carried marker of a line inside a fence opened on a quote line is removed with Backspace
+AssertionError: expected [ '> ```\n> x\n>', …(1) ] to deeply equal [ '> ```\n> x\n', …(1) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    "> ```
+  > x
+- ",
++ >",
+    [
+      "blockQuote",
+      "code",
+      "code",
+    ],
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:158:47
+    156|     const editor = await enterAt('> ```\n> x', 1, 'end');
+    157|     await pressBackspace(editor);
+    158|     expect([textOf(editor), kindsOf(editor)]).toEqual(['> ```\n> x\n',…
+       |                                               ^
+    159|   });
+    160|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Backspace that removes an emoji element
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":"b"}]}],"operations":[],"selection":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}},"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/src/interfaces/node.ts:418:12
+ ❯ normalizeBackspace src/components/SlateEditor/utils/onKeyDown.ts:35:21
+     33|   const start = Range.start(selection);
+     34|   const lineIndex = start.path[1];
+     35|   const line = Node.get(editor, [lineIndex]) as Element;
+       |                     ^
+     36|
+     37|   const afterCarriedMarker = collapsed && line.carried === true && lin…
+ ❯ src/components/SlateEditor/utils/onKeyDown.ts:20:5
+ ❯ backspace src/components/SlateEditor/__tests__/helpers/backspace.ts:8:38
+ ❯ run src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:45:5
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:82:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [2] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":"x"}]}],"operations":[],"selection":{"anchor":{"path":[0,2],"offset":1},"focus":{"path":[0,2],"offset":1}},"marks":null,"history":{"undos":[{"operations":[{"type":"insert_text","path":[0,2],"offset":0,"text":"x"}],"selectionBefore":{"anchor":{"path":[0,2],"offset":0},"focus":{"path":[0,2],"offset":0}}}],"redos":[]}}
+ ❯ Object.get node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ normalizeBackspace src/components/SlateEditor/utils/onKeyDown.ts:35:21
+ ❯ src/components/SlateEditor/utils/onKeyDown.ts:20:5
+ ❯ isEventHandled node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4280:35
+ ❯ node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:3966:13
+ ❯ executeDispatch node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "hands the message the loaded text of a line holding an emoji after a character is typed and deleted". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

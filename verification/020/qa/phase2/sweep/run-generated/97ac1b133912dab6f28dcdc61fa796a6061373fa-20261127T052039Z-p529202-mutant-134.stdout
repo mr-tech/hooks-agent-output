@@ -1,0 +1,16 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-134
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx (24 tests | 1 failed) 77ms
+     × keeps every character of "a :ok🙂 🙂 b" and turns the emoji the engine finds into elements 9ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts (10 tests | 4 failed) 3396ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on content 867ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on embedDescription 616ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on fieldValue 581ms
+     × are, on each line that is not a code line, the spans the engine's own parse gives over that line alone, over every input, on v2Text 517ms
+
+ Test Files  2 failed | 18 passed (20)
+      Tests  5 failed | 1887 passed (1892)
+   Start at  07:20:19
+   Duration  32.48s (transform 1.05s, setup 95ms, import 5.64s, tests 48.46s, environment 6.54s)
+

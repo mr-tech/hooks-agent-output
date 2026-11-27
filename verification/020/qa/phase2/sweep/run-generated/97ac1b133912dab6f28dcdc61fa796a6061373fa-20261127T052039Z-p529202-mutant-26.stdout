@@ -1,0 +1,14 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-26
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx (54 tests | 2 failed) 8242ms
+     × keeps "> a" a plain line while it is typed 8ms
+     × keeps ">>> a" a plain line while it is typed 1ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts (9 tests | 1 failed) 60ms
+     × recognises no fence and no quote in a field without line structure 9ms
+
+ Test Files  2 failed | 18 passed (20)
+      Tests  3 failed | 1889 passed (1892)
+   Start at  05:30:57
+   Duration  35.57s (transform 1.03s, setup 82ms, import 5.65s, tests 51.88s, environment 6.83s)
+

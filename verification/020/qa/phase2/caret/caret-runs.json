@@ -1,0 +1,33 @@
+[
+ {
+  "run": "tip",
+  "exit": 0,
+  "total": 25,
+  "failed": 0,
+  "failures": [],
+  "M": 2048
+ },
+ {
+  "run": "NM-15 the caret left inside an emoji element",
+  "exit": 1,
+  "total": 25,
+  "failed": 1,
+  "failures": [
+   "after an emoji element completed with the caret inside its source, text after it"
+  ],
+  "M": 2048
+ },
+ {
+  "run": "the line model does not treat an emoji element as inline",
+  "exit": 1,
+  "total": 25,
+  "failed": 4,
+  "failures": [
+   "after an emoji element made from the characters just typed",
+   "after Delete of a backslash escaping an emoji at a line's start",
+   "after an emoji inserted as by the picker",
+   "after an emoji element completed with the caret inside its source, text after it"
+  ],
+  "M": 2048
+ }
+]

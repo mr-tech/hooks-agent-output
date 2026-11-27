@@ -1,0 +1,85 @@
+import { Editor, Range, Transforms } from 'slate';
+import {
+  beforeAll, describe, expect, it, vi,
+} from 'vitest';
+
+import {
+  backspace as pressBackspace, editorHolding, pasteAtSelection, settle, textOf,
+} from '../../__tests__/helpers/keystrokes';
+
+import type { Point } from 'slate';
+import type { Surface } from '~/utils/markdown/engine';
+
+import { startEngine } from '~/utils/markdown/engine';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+
+beforeAll(async () => { await startEngine(); });
+
+type Step = (editor: Editor) => void;
+
+const at = (path: number[], offset: number): Point => ({ path, offset });
+const caret = (point: (editor: Editor) => Point): Step => (editor) => { Transforms.select(editor, point(editor)); };
+const type = (text: string): Step => (editor) => { Array.from(text).forEach((key) => editor.insertText(key)); };
+const backspace: Step = pressBackspace;
+const remove: Step = (editor) => { editor.deleteForward('character'); };
+const enter: Step = (editor) => { editor.insertBreak(); };
+const softEnter: Step = (editor) => { editor.insertSoftBreak(); };
+const paste = (text: string): Step => (editor) => { pasteAtSelection(editor, text); };
+const selectAll: Step = (editor) => {
+  const whole = { anchor: Editor.start(editor, []), focus: Editor.end(editor, []), classNames: [] };
+  Transforms.select(editor, whole);
+};
+const cut = (anchor: Point, focus: Point): Step => (editor) => {
+  Transforms.select(editor, { anchor, focus, classNames: [] });
+  Transforms.delete(editor, { at: editor.selection as Range });
+};
+const end = (line: number) => (editor: Editor) => Editor.end(editor, [line]);
+const start = (line: number) => (editor: Editor) => Editor.start(editor, [line]);
+
+async function run(text: string, setup: Step[], edit: Step[], surface: Surface = 'embedDescription') {
+  const editor = editorHolding(text, surface);
+  setup.forEach((step) => step(editor));
+  await settle();
+  for (const step of edit) {
+    step(editor);
+    // eslint-disable-next-line no-await-in-loop
+    await settle();
+  }
+  const collapsed = editor.selection !== null && Range.isCollapsed(editor.selection);
+  editor.insertText('z');
+  await settle();
+  return { collapsed, text: textOf(editor) };
+}
+
+describe('the caret after an edit, read by where a typed z lands', () => {
+  it.each<[string, string, Step[], Step[], string]>([
+    ['a character that completes no fence, emoji or quote', 'ab', [caret(end(0))], [type('c')], 'abcz'],
+    ['the third backtick of a fence', '``\na', [caret(end(0))], [type('`')], '```z\na'],
+    ['a backtick', 'a', [caret(end(0))], [type('`')], 'a`z'],
+    ['a backslash', 'a', [caret(end(0))], [type('\\')], 'a\\z'],
+    ['Backspace of a plain character', 'abc', [caret(() => at([0, 0], 2))], [backspace], 'azc'],
+    ['Delete of a plain character', 'abc', [caret(() => at([0, 0], 1))], [remove], 'azc'],
+    ['Backspace that removes an emoji element', 'a\u{1F642}b', [caret(() => at([0, 2], 0))], [backspace], 'azb'],
+    ['Delete that removes an emoji element', 'a\u{1F642}b', [caret(() => at([0, 0], 1))], [remove], 'azb'],
+    ['Backspace that joins two lines', 'ab\ncd', [caret(start(1))], [backspace], 'abzcd'],
+    ['Delete that joins two lines', 'ab\ncd', [caret(end(0))], [remove], 'abzcd'],
+    ['making a multi-line quote', '>> a', [caret(() => at([0, 0], 2))], [type('>')], '>>> za'],
+    ['making a quote', 'a', [caret(start(0))], [type('> ')], '> za'],
+    ['unmaking a quote with Backspace at the start of its text', '> ab', [caret(start(0))], [backspace], 'zab'],
+    ['an emoji element made from the characters just typed', '', [caret(start(0))], [type(':smile:')], ':smile:z'],
+    ['Delete of a backslash escaping an emoji at a line\'s start', '\\\u{1F642}', [caret(start(0))], [remove], 'z\u{1F642}'],
+    ['Enter in the middle of a plain line', 'ab', [caret(() => at([0, 0], 1))], [enter], 'a\nzb'],
+    ['Enter at the end of a quote line', '> ab', [caret(end(0))], [enter], '> ab\n> z'],
+    ['Shift+Enter at the end of a quote line', '> ab', [caret(end(0))], [softEnter], '> ab\n> z'],
+    ['a paste', 'ab', [caret(() => at([0, 0], 1))], [paste('x\ny')], 'ax\nyzb'],
+    ['a paste at a quote line\'s start', '> q', [caret(start(0))], [paste('# one')], '> # onezq'],
+    ['cut', 'abcd', [], [cut(at([0, 0], 1), at([0, 0], 3))], 'azd'],
+    ['select-all then Delete', '> pq\nr', [selectAll], [(editor) => editor.deleteFragment()], 'z'],
+    ['select-all then a paste', 'ab\ncd', [selectAll], [paste('xy')], 'xyz'],
+    ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0], 1))], [(editor) => editor.insertText('\u{1F642}')], 'a\u{1F642}zb'],
+    ['an emoji element completed with the caret inside its source, text after it', 'x:smie:y', [caret(() => at([0, 0], 5))], [type('l')], 'x:smile:zy'],
+  ])('after %s', async (_name, text, setup, edit, expected) => {
+    expect(await run(text, setup, edit)).toEqual({ collapsed: true, text: expected });
+  });
+});

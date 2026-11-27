@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/generated/20261127T052039Z-p529202/mutant-184
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 2 failed) 6985ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 25ms
+     × hands the message each text of the corpus typed on content 3900ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 13 failed) 134ms
+     × at the end of a quote line saves what the table says 22ms
+     × in the middle of a quote line saves what the table says 3ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × at the end of a quote line saves what the table says 1ms
+     × in the middle of a quote line saves what the table says 2ms
+     × at the end of a quote line followed by a line saves what the table says 1ms
+     × at the end of a quote line that opens a fence saves what the table says 1ms
+     × a plain line types the line as typed once the carried marker is taken in or removed 2ms
+     × two angle brackets with no space types the line as typed once the carried marker is taken in or removed 2ms
+     × leaves an empty line when the carried marker is removed with Backspace 4ms
+     × is set on the line Enter makes from a quote line 1ms
+     × on the line made from a quote line, one angle bracket is cleared once "> a" is typed after the marker and kept for a bare angle bracket 2ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 1 failed) 424ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 25ms
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx (3 tests | 1 failed) 24ms
+     × still keep a fence and a quote line, which take no engine input 11ms
+ ❯ |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts (24 tests | 2 failed) 102ms
+     × after Enter at the end of a quote line 8ms
+     × after Shift+Enter at the end of a quote line 3ms
+
+ Test Files  5 failed | 15 passed (20)
+      Tests  19 failed | 1873 passed (1892)
+   Start at  07:48:22
+   Duration  32.17s (transform 1.01s, setup 85ms, import 5.64s, tests 47.56s, environment 6.57s)
+

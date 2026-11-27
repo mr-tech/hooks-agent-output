@@ -1,0 +1,31 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > recognises no fence and no quote in a field without line structure
+AssertionError: expected [ { type: 'div', code: false, …(3) } ] to deeply equal [ { type: 'div', code: false, …(3) } ]
+
+- Expected
++ Received
+
+@@ -3,9 +3,9 @@
+      "children": [
+        "> a",
+      ],
+      "code": false,
+      "lang": "",
+-     "startCodeBlock": false,
++     "startCodeBlock": true,
+      "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:117:33
+    115|
+    116|   it('recognises no fence and no quote in a field without line structu…
+    117|     expect(loaded('> a', true)).toEqual([plain('> a')]);
+       |                                 ^
+    118|     expect(loaded('```', true)).toEqual([plain('```')]);
+    119|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

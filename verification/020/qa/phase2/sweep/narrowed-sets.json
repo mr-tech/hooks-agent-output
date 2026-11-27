@@ -1,0 +1,76 @@
+{
+ "withPasses.ts": [
+  "src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.code-state-reading.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-keystrokes-settle.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+ ],
+ "onKeyDown.ts": [
+  "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx"
+ ],
+ "index.tsx": [
+  "src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+ ],
+ "getInitialValue.ts": [
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.named-members-fresh-load.test.ts"
+ ],
+ "emojiLift.ts": [
+  "src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/emojiLift.layout-cache.test.ts",
+  "src/components/SlateEditor/utils/__tests__/emojiLift.layout.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.emoji-spans-equal-the-engines.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.engine-not-ready.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts",
+  "src/components/SlateEditor/utils/__tests__/getInitialValue.stored-text-loads-unchanged.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.emoji-controls.test.ts",
+  "src/components/SlateEditor/utils/__tests__/withPasses.emoji-keeps-line-text.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/withPasses.emoji-set-equals-the-engines.test.tsx"
+ ],
+ "renderElementFactory.tsx": [
+  "src/components/SlateEditor/__tests__/SlateEditor.class-contract.test.tsx",
+  "src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/renderElementFactory.emoji-element.test.tsx"
+ ],
+ "runUnit.ts": [
+  "src/components/SlateEditor/utils/__tests__/decorator.code-line-scopes.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts",
+  "src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts",
+  "src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts",
+  "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts"
+ ],
+ "decorator.tsx": [
+  "src/components/SlateEditor/utils/__tests__/decorator.code-line-scopes.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/decorator.emoji-split-invariance.test.ts",
+  "src/components/SlateEditor/utils/__tests__/decorator.native-box-classes.test.ts",
+  "src/components/SlateEditor/utils/__tests__/decorator.one-parse-per-unit.test.ts",
+  "src/components/SlateEditor/utils/__tests__/decorator.preview-equals.test.tsx",
+  "src/components/SlateEditor/utils/__tests__/decorator.range-bounds.test.ts"
+ ]
+}

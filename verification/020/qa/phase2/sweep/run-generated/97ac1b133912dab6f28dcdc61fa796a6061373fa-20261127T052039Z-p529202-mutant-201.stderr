@@ -1,0 +1,208 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > writes the emoji's source as plain text
+AssertionError: expected '' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:166:40
+    164|     const mounted = mountEditor('a\u{1F642}b', false);
+    165|     const data = await dragPicture(mounted, [0, 1]);
+    166|     expect(data.getData('text/plain')).toBe('\u{1F642}');
+       |                                        ^
+    167|   });
+    168|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > dropped at the end moves the emoji there, leaving lines a fresh load builds
+AssertionError: expected [ 'a🙂b', [] ] to deeply equal [ 'ab🙂', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab🙂",
++   "a🙂b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:176:98
+    174|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    175|     const expected = 'ab\u{1F642}';
+    176|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a copy with the caret on an emoji element > hands the clipboard the emoji's source and leaves the text the key leaves
+AssertionError: expected [ [], 'a🙂b' ] to deeply equal [ [ '🙂' ], 'a🙂b' ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "🙂",
+-   ],
++   [],
+    "a🙂b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:185:88
+    183|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+    184|     await clipboardEvent(mounted, kind, dataTransfer().data);
+    185|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    186|   });
+    187| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with the caret on an emoji element > hands the clipboard the emoji's source and leaves the text the key leaves
+AssertionError: expected [ [], 'a🙂b' ] to deeply equal [ [ '🙂' ], 'ab' ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "🙂",
+-   ],
+-   "ab",
++   [],
++   "a🙂b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:185:88
+    183|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+    184|     await clipboardEvent(mounted, kind, dataTransfer().data);
+    185|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    186|   });
+    187| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Backspace that removes an emoji element
+AssertionError: expected { collapsed: true, text: 'zb' } to deeply equal { collapsed: true, text: 'azb' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": "azb",
++   "text": "zb",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:82:42
+     80|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     81|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     82|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts > the caret after an edit, read by where a typed z lands > after Delete that removes an emoji element
+AssertionError: expected { collapsed: true, text: 'az' } to deeply equal { collapsed: true, text: 'azb' }
+
+- Expected
++ Received
+
+  {
+    "collapsed": true,
+-   "text": "azb",
++   "text": "az",
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.caret-after-edit.test.ts:82:42
+     80|     ['an emoji inserted as by the picker', 'ab', [caret(() => at([0, 0…
+     81|   ])('after %s', async (_name, text, setup, edit, expected) => {
+     82|     expect(await run(text, setup, edit)).toEqual({ collapsed: true, te…
+       |                                          ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 5 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -1,16 +1,16 @@
+  {
+    "redo": {
+      "anchor": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+          2,
+          0,
+        ],
+      },
+      "focus": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+          2,
+          0,
+        ],
+      },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts > the selection an undo and a redo restore, against the released editor's history on the same sequence > after Backspace at 200 lines of "a🙂"
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+@@ -1,16 +1,16 @@
+  {
+    "redo": {
+      "anchor": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+          100,
+          0,
+        ],
+      },
+      "focus": {
+-       "offset": 1,
++       "offset": 0,
+        "path": [
+          100,
+          0,
+        ],
+      },
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.history-selection.test.ts:85:8
+     83|     await settle();
+     84|     expect({ undo: undone, redo: selectionOf(editor) })
+     85|       .toEqual({ undo: cell.undo, redo: cell.redo });
+       |        ^
+     86|   });
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+

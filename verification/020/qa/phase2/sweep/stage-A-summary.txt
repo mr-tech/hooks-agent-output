@@ -1,0 +1,11 @@
+runner.exit: 0
+table: mutation-table-97ac1b133912dab6f28dcdc61fa796a6061373fa-20261127T034722Z-p3837525.json
+score: 19 of 22 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; named-e75fb7c.json (blob 3f173fe1ec99cd593c548ac6795169fe49e4de16))
+rows: 22
+outcome KILLED: 19
+outcome SURVIVED: 3
+not KILLED:
+  NM-15 the caret left inside an emoji element | SURVIVED
+  NM-27a the code and quote passes outside withoutNormalizing | SURVIVED
+  NM-27b the emoji pass's replacements outside withoutNormalizing | SURVIVED
+KILLED with count other than checked:

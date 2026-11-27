@@ -1,0 +1,12 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2f4e3387-7eef-4869-9c77-dced50cb36af/scratchpad/mwork/named/20261127T034722Z-p3837525/mutant-6
+
+ ❯ |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx (73 tests | 2 failed) 134ms
+     × then Delete leaves one empty plain line, and the next character is plain 8ms
+     × then Delete, then a paste of a quote line, saves the pasted line once 3ms
+
+ Test Files  1 failed | 247 passed (248)
+      Tests  2 failed | 5370 passed (5372)
+   Start at  04:12:42
+   Duration  247.25s (transform 7.40s, setup 717ms, import 116.22s, tests 259.06s, environment 78.94s)
+

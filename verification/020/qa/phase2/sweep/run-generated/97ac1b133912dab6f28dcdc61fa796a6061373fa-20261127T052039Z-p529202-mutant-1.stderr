@@ -1,0 +1,51 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut of a selected range in the mounted editor > copies the range's text and removes it from the message
+AssertionError: expected [ [ 'bc' ], 'abcd' ] to deeply equal [ [ 'bc' ], 'ad' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bc",
+    ],
+-   "ad",
++   "abcd",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:126:88
+    124|     await act(async () => { Transforms.select(mounted.editor, range([[…
+    125|     await clipboardEvent(mounted, 'cut', dataTransfer().data);
+    126|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    127|   });
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with the caret on an emoji element > hands the clipboard the emoji's source and leaves the text the key leaves
+AssertionError: expected [ [ '🙂' ], 'a🙂b' ] to deeply equal [ [ '🙂' ], 'ab' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "🙂",
+    ],
+-   "ab",
++   "a🙂b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:185:88
+    183|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+    184|     await clipboardEvent(mounted, kind, dataTransfer().data);
+    185|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    186|   });
+    187| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+

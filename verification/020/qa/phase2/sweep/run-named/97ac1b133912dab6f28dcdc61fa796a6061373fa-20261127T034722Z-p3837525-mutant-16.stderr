@@ -1,0 +1,168 @@
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag inside the mounted editor > writes as plain text the text a copy of the range writes, an emoji element by its source
+AssertionError: expected '' to be 'a🙂b' // Object.is equality
+
+- Expected
++ Received
+
+- a🙂b
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:76:40
+     74|     const mounted = mountEditor('xa\u{1F642}by\nz', false);
+     75|     const data = await drag(mounted, range([[0, 0], 1], [[0, 2], 1]));
+     76|     expect(data.getData('text/plain')).toBe('a\u{1F642}b');
+       |                                        ^
+     77|   });
+     78|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag inside the mounted editor > writes a code line's text as it stands
+AssertionError: expected '' to be 'ab' // Object.is equality
+
+- Expected
++ Received
+
+- ab
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:82:40
+     80|     const mounted = mountEditor('```\nab\n```\nz', false);
+     81|     const data = await drag(mounted, range([[1, 0], 0], [[1, 0], 2]));
+     82|     expect(data.getData('text/plain')).toBe('ab');
+       |                                        ^
+     83|   });
+     84| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds
+AssertionError: expected [ 'xy\nz', …(1) ] to deeply equal [ 'xy\nza🙂b', [] ]
+
+- Expected
++ Received
+
+  [
+    "xy
+- za🙂b",
+-   [],
++ z",
++   [
++     "line 1: [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[]] but expected [[[\"code\",false],[\"lang\",\"\"],[\"startCodeBlock\",false],[\"type\",\"div\"]],[\"🙂\"]]",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:94:98
+     92|     const data = await drag(mounted, dragged);
+     93|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+     94|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a code line's text inserts the copied text at the drop point, leaving lines a fresh load builds
+AssertionError: expected [ '```\n\n```\nz', [] ] to deeply equal [ '```\n\n```\nzab', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+
+  ```
+- zab",
++ z",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:94:98
+     92|     const data = await drag(mounted, dragged);
+     93|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+     94|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds
+AssertionError: expected [ '> \nz', [ '2 lines, expected 3' ] ] to deeply equal [ '> \nz> a\n> >', [] ]
+
+- Expected
++ Received
+
+  [
+    "> 
+- z> a
+- > >",
+-   [],
++ z",
++   [
++     "2 lines, expected 3",
++   ],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:106:98
+    104|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    105|     const expected = '> \nz> a\n> >';
+    106|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > writes the emoji's source as plain text
+AssertionError: expected '' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:166:40
+    164|     const mounted = mountEditor('a\u{1F642}b', false);
+    165|     const data = await dragPicture(mounted, [0, 1]);
+    166|     expect(data.getData('text/plain')).toBe('\u{1F642}');
+       |                                        ^
+    167|   });
+    168|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > dropped at the end moves the emoji there, leaving lines a fresh load builds
+AssertionError: expected [ 'a🙂b', [] ] to deeply equal [ 'ab🙂', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab🙂",
++   "a🙂b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:176:98
+    174|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    175|     const expected = 'ab\u{1F642}';
+    176|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+

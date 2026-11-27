@@ -1,0 +1,475 @@
+stderr | src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+An update to ForwardRef inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > still builds code and quote lines, which take no engine input, and carries a quote marker
+AssertionError: expected [ 'div', 'code', 'div', 'div' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+    "code",
+    "div",
+-   "blockQuote",
++   "div",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:54:35
+     52|   it('still builds code and quote lines, which take no engine input, a…
+     53|     const mounted = mountEditor('```\nx\n```\n> q', false);
+     54|     expect(kinds(mounted.editor)).toEqual(['div', 'code', 'div', 'bloc…
+       |                                   ^
+     55|     await act(async () => { Transforms.select(mounted.editor, Editor.e…
+     56|     await typeText(mounted, '\nr');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx > a mounted editor whose markdown engine is not available, so its parse returns nothing > hands the message each text of the corpus typed on content
+AssertionError: expected [ '> ```\n> x\n> ```', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "> ```
++ > x
++ > ```",
++   "> a
++ > b",
++   "> ||sp||
++ > **b**",
++ ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:61:87
+     59|
+     60|   it.each([['content', false], ['embedTitle', true]] as const)('hands …
+     61|     expect(await typedMismatches(mountedInputs('corpus', partial), par…
+       |                                                                                       ^
+     62|   }, 600_000);
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx > the editor passes before the markdown engine has loaded > still keep a fence and a quote line, which take no engine input
+AssertionError: expected [ 'div', 'code', 'div', 'div' ] to deeply equal [ 'div', 'code', 'div', 'blockQuote' ]
+
+- Expected
++ Received
+
+  [
+    "div",
+    "code",
+    "div",
+-   "blockQuote",
++   "div",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.engine-not-ready.test.tsx:45:92
+     43|   it('still keep a fence and a quote line, which take no engine input'…
+     44|     const editor = editorHolding('```\nx\n```\n> q', 'content');
+     45|     expect((editor.children as Element[]).map((line) => (line.code ? '…
+       |                                                                                            ^
+     46|     Transforms.select(editor, Editor.end(editor, [3]));
+     47|     editor.insertBreak();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps every line after a multi-line quote marker as a quote line
+AssertionError: expected [ 'blockQuote', 'div', 'blockQuote' ] to deeply equal [ 'blockQuote', 'blockQuote', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "blockQuote",
+-   "blockQuote",
++   "div",
+    "blockQuote",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:93:29
+     91|     const editor = loadedEditor('>>> a\nb\nc');
+     92|     Editor.normalize(editor, { force: true });
+     93|     expect(typesOf(editor)).toEqual(['blockQuote', 'blockQuote', 'bloc…
+       |                             ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > starts a quoted line with no marker when a line of a multi-line quote is split
+AssertionError: expected [ '>>> a\nb', [ 'blockQuote', 'div' ] ] to deeply equal [ '>>> a\nb', …(1) ]
+
+- Expected
++ Received
+
+  [
+    ">>> a
+  b",
+    [
+      "blockQuote",
+-     "blockQuote",
++     "div",
+    ],
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:144:47
+    142|     editor.insertBreak();
+    143|     await settle();
+    144|     expect([textOf(editor), typesOf(editor)]).toEqual(['>>> a\nb', ['b…
+       |                                               ^
+    145|   });
+    146|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the quote marker of a line in "```\n> ```" when a typed character turns it into a code line
+AssertionError: expected [ '```\n>x ```', 'div' ] to deeply equal [ '```\n> `x``', 'code' ]
+
+- Expected
++ Received
+
+  [
+    "```
+- > `x``",
+-   "code",
++ >x ```",
++   "div",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:163:53
+    161|     Transforms.insertText(editor, 'x');
+    162|     await settle();
+    163|     expect([textOf(editor), typesOf(editor)[line]]).toEqual([expected,…
+       |                                                     ^
+    164|   });
+    165|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the quote marker of a line in "```\n>>> ```" when a typed character turns it into a code line
+AssertionError: expected [ '```\n>x>> ```', 'div' ] to deeply equal [ '```\n>>> `x``', 'code' ]
+
+- Expected
++ Received
+
+  [
+    "```
+- >>> `x``",
+-   "code",
++ >x>> ```",
++   "div",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:163:53
+    161|     Transforms.insertText(editor, 'x');
+    162|     await settle();
+    163|     expect([textOf(editor), typesOf(editor)[line]]).toEqual([expected,…
+       |                                                     ^
+    164|   });
+    165|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx > full-markdown editor holding quote lines and code fences > keeps the quote marker of a line in "```c++_\n>>> *\n _\n> ```\\\n```c++ba\n``` b" when a typed character turns it into a code line
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "```c++_
+  >>> *
+   _
+- > `x``\\
++ >x ```\\
+  ```c++ba
+  ``` b",
+-   "code",
++   "div",
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-and-fence-lines-settle.test.tsx:163:53
+    161|     Transforms.insertText(editor, 'x');
+    162|     await settle();
+    163|     expect([textOf(editor), typesOf(editor)[line]]).toEqual([expected,…
+       |                                                     ^
+    164|   });
+    165|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after Delete at the end of a quote line
+AssertionError: expected '> a> b\n> c' to be '> ab\n> c' // Object.is equality
+
+- Expected
++ Received
+
+- > ab
++ > a> b
+  > c
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:303:28
+    301|     editor.deleteForward('character');
+    302|     await settle();
+    303|     expect(textOf(editor)).toBe('> ab\n> c');
+       |                            ^
+    304|     editor.undo();
+    305|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  |dom| src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx > Undo of a deletion that joins two quote lines > restores both lines' markers after deleting a range across two quote lines
+AssertionError: expected '>>> a cd' to be '>>> ad' // Object.is equality
+
+Expected: ">>> ad"
+Received: ">>> a cd"
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx:317:28
+    315|     editor.deleteFragment();
+    316|     await settle();
+    317|     expect(textOf(editor)).toBe('>>> ad');
+       |                            ^
+    318|     editor.undo();
+    319|     await settle();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts > a stored message loaded into the editor > quotes every line after a block quote opening, the opening marker stored on the first
+AssertionError: expected [ { type: 'blockQuote', …(5) }, …(1) ] to deeply equal [ { type: 'blockQuote', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -13,10 +13,9 @@
+      "children": [
+        "b",
+      ],
+      "code": false,
+      "lang": "",
+-     "quotePrefix": "",
+      "startCodeBlock": false,
+-     "type": "blockQuote",
++     "type": "div",
+    },
+  ]
+
+ ❯ src/components/SlateEditor/utils/__tests__/getInitialValue.line-shape.test.ts:68:32
+     66|
+     67|   it('quotes every line after a block quote opening, the opening marke…
+     68|     expect(loaded('>>> a\nb')).toEqual([
+       |                                ^
+     69|       {
+     70|         type: 'blockQuote', code: false, lang: '', startCodeBlock: fal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'quote lines' > are equal at 200 lines and at the top size for backspace at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'quote lines' > are equal at 200 lines and at the top size for delete at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'quote lines' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 2049 } to deeply equal { total: 201 }
+
+- Expected
++ Received
+
+  {
+-   "total": 201,
++   "total": 2049,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'quote lines' > are equal at 200 lines and at the top size for enter at the line's start
+AssertionError: expected { total: 2051 } to deeply equal { total: 203 }
+
+- Expected
++ Received
+
+  {
+-   "total": 203,
++   "total": 2051,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'quote lines' > are equal at 200 lines and at the top size for enter at the line's middle
+AssertionError: expected { total: 2050 } to deeply equal { total: 202 }
+
+- Expected
++ Received
+
+  {
+-   "total": 202,
++   "total": 2050,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for backspace at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for delete at the line's end
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for enter at the line's start
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for enter at the line's middle
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'lines under a multi-line quote' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 1026 } to deeply equal { total: 102 }
+
+- Expected
++ Received
+
+  {
+-   "total": 102,
++   "total": 1026,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for backspace at the line's start
+AssertionError: expected { total: 1027 } to deeply equal { total: 103 }
+
+- Expected
++ Received
+
+  {
+-   "total": 103,
++   "total": 1027,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for delete at the line's end
+AssertionError: expected { total: 1028 } to deeply equal { total: 104 }
+
+- Expected
++ Received
+
+  {
+-   "total": 104,
++   "total": 1028,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for enter at the line's start
+AssertionError: expected { total: 1031 } to deeply equal { total: 107 }
+
+- Expected
++ Received
+
+  {
+-   "total": 107,
++   "total": 1031,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for enter at the line's middle
+AssertionError: expected { total: 1030 } to deeply equal { total: 106 }
+
+- Expected
++ Received
+
+  {
+-   "total": 106,
++   "total": 1030,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  |node| src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts > the operations one keystroke applies, its own and every pass's, through the flush that hands the message its text > on 'the fenced quote' > are equal at 200 lines and at the top size for enter at the line's end
+AssertionError: expected { total: 1029 } to deeply equal { total: 105 }
+
+- Expected
++ Received
+
+  {
+-   "total": 105,
++   "total": 1029,
+  }
+
+ ❯ src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts:132:36
+    130|       const top = await keystrokeWindow(sized, sized.top, key, place);
+    131|       expect(small.total).toBeGreaterThanOrEqual(1);
+    132|       expect({ total: top.total }).toEqual({ total: small.total });
+       |                                    ^
+    133|     }, 120_000);
+    134|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
