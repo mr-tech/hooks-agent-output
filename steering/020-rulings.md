@@ -635,3 +635,16 @@ document existed and no `uat-`/`planner-` session of this chain was registered.
 - `implementer-hooks-020` stopped 13:04:33Z (exit 0, pid 51890), as block 11:39Z set. A fix round is now an Opus respawn, his launch.
 - `qa-hooks-020` idle at 657K (threshold 325K): asked to `/checkpoint` 13:0xZ with an idle subscription; cleared once committed.
 Nothing went to him.
+QA's Checkpoint `1e0bda66` 13:05:06Z; `tmux-agent clear qa-hooks-020` 13:05:36Z, exit 0.
+
+## 2026-11-27T13:09Z — revision 9 read: a milestone-level delta on M3; the critic held for his answer; refutation started
+
+Spawn cue from `planner-hooks-020` (13:0xZ): revision 9 (`3fcc40bc` 13:08:44Z) needs the critic. Read this turn: plan `Revision: 9`,
+changelog row 9 (line 56), M3 whole. Delta: M3 gains a post-deploy limb ("the deploy moved", curly quote `it’s` read by code point in
+the JSON view), with a base reading on production before the release act, QA adding it to B-8 at Phase 3. No M2 criterion moves; the
+Planner batch held no row. Reading (this thread's): it adds work to an open milestone, which GLOSSARY "Scope delta" names
+milestone-level, so it goes to him as a selection before the critic or any further pass runs (steering.md § Planner). UAT
+(`uat-hooks-020`, spawned 13:04Z on revision 8's M2) keeps walking: its work is M2's and the delta does not touch M2.
+The prompt rests on the planner's conclusions (B-8's backtick read is the same at `48eb60a`; `48eb60a` rewrites U+2019 to `'`; the
+rebuild keeps U+2019). A `general-purpose-sonnet` refutation helper runs them in exports of both commits, capped (13:09Z). The prompt
+is put on its result. Revisions since approval: 1 (revision 9). Gate rounds since revision 8's approval: code review 2, QA Phase 2 1.
