@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: In Progress
-Status-Detail: "Revision 8 is approved by every gate that reads it before code: the critic (cycle 4, record 057392ad), the architect's delta (dbd0f2a0) and QA Phase 1's re-key (489678f3). M2 in implementation on website chain/020-slate-editor-rebuild from 48eb60a (start: rulings block 13:45Z)."
+Status: QA Complete
+Status-Detail: "QA Phase 2 complete for M2 at website e97cc3b (code review's approved e75fb7c plus QA's six reviewed test-only commits; production unchanged), record 95d3309e. Next: UAT, whose walks are the register's blocking release conditions (qa/020-slate-editor-rebuild-qa.md, register B-1 to B-7 and B-10 to B-14)."
 Revision: 8
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -52,6 +52,7 @@ Lane: full
 | 2026-11-26T17:20 | R-25 | implementer-hooks-020 | Status set to In Progress: M2 started on revision 8 under steering's recorded start (`steering/020-rulings.md` block 13:45Z), on website `chain/020-slate-editor-rebuild` at `48eb60a`. Implementation document `implementation/020-slate-editor-rebuild-m2-implementation.md`. |
 | 2026-11-27T02:32 | R-26 | code-reviewer-hooks-020 | Code review Round 1 of M2 at website `5bdb967`: REJECTED (`code-review/020-slate-editor-rebuild-code-review.md`). CR-1 MEDIUM, at the severity floor: the mounted editor's key-down and copy wiring is reached by no test. CR-4 MEDIUM: AC-2.7's controls cannot see a shifted range. Four LOW and one INFO. Milestone-scoped: Status unmoved. The fix is expected to be test-only, checked as a sub-entry of Round 1. |
 | 2026-11-27T03:28 | R-27 | code-reviewer-hooks-020 | Code review Round 1 fix sub-entry for M2 at website `e75fb7c` (`5bdb967..e75fb7c`, test files only, 0 production lines): APPROVED (`code-review/020-slate-editor-rebuild-code-review.md`, record `8e2603a`). CR-1 to CR-6 are closed. Round 1's probes re-run at `e75fb7c`: 6 of 6 KILLED, where both handler-wiring mutants SURVIVED at `5bdb967`. Re-attack: 2 of 2 KILLED. Milestone-scoped, so Status is unmoved. Handed to QA Phase 2. |
+| 2026-11-27T13:02 | R-28 | qa-hooks-020 | QA Phase 2 on M2: **QA Complete** at website `e97cc3b`, plan revision 8 (`qa/020-slate-editor-rebuild-qa.md` § Verdict, record `95d3309e`). All release commands exit 0, the offline suite reads 5,557 of 5,557 at `e97cc3b`, and the effort-final sweep is dispositioned. The timed limbs hold on an ABBA reading with the base on the bench's own probe. QAF-20 and QAF-21 (MEDIUM) are closed by QA's test-only commits, as are X-19's members. The walks go to UAT as blocking release conditions. |
 
 ## Resumption State
 
