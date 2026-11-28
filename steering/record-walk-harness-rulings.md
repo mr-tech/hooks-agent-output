@@ -36,7 +36,7 @@ this thread's fixer batch.
 6. ships two step files as its first users: the two-account access walk of `verification/access-defects/browser-check/README.md` and a
    signed-out editor walk of the kind `verification/fix-image-uploader-url/devops/walk/walk-signedout.js` scripts;
 7. has a `node --test` file in `tools/` beside it (record-tool convention) and a usage header; the record's README names it.
-**The chain's paths** (shared record repository, on `master`): `tools/walk-harness/**` (new), `tools/walkHarness.test.js` (new),
+**The chain's paths** (shared record repository, on `master`): `tools/walk-harness/**` (new), `tools/walkHarness.test.js` (new), <!-- check-repo:ignore: new paths the chain creates -->
 `README.md` (one line in its tools list), the chain's stage documents and `verification/record-walk-harness/`. Standing tests naming these
 paths: none (new names; `git grep -l -E 'walk-harness|walkHarness' -- tools README.md CLAUDE.md` at record `HEAD` returns nothing).
 **Exclusions.** Any edit to the statbot record's `tools/agent-run/`; the Save-flow runner (not chosen); `serve <sha>` and the local stack

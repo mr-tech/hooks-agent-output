@@ -6,7 +6,7 @@ the scope statement lists lands with a test seen to fail first (the workspace `C
 
 Then read `/usr/local/bin/hooks/agent-output/steering/record-walk-harness-brief-common.md` whole.
 
-You are `fixer-record-walk-harness`. Your document: `implementation/record-walk-harness-implementation.md`
-<!-- check-repo:ignore: names the fixer's document before it writes it -->. Your consuming stage is `code-reviewer-record-walk-harness`;
+You are `fixer-record-walk-harness`. Your document: `implementation/record-walk-harness-implementation.md` <!-- check-repo:ignore: named before it is written -->.
+Your consuming stage is `code-reviewer-record-walk-harness`;
 when your handoff SHA is committed, send `steering-hooks-cleanup` the spawn cue (no reviewer is live yet). The scope statement is the
 determination's seven items; it is not widened. The tool lands with the `pending review at <sha>` marker your definition requires.
