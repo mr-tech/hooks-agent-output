@@ -1004,3 +1004,5 @@ From `uat-hooks-020` (SendMessage 03:3xZ). Read this turn: UAT Status UAT Comple
 - **Devops** spawned on UAT's cue (`tmux-agent spawn slate-editor-rebuild devops devops-hooks-020`, exit 0), brief
   `steering/020-brief-devops.md` (`5d7e5ad7`). Its Stage 1 waits at step 2c on the fold, the critic's read of it, and the architect's
   closing pass. UAT (338K) is asked to `/checkpoint` at its next idle.
+- Correction (03:3xZ, this thread's error): UAT has no prefix threshold (steering.md, Standing check, "UAT has none"). The
+  `/checkpoint` ask sent to `uat-hooks-020` was withdrawn in the same channel, and it is not cleared.
