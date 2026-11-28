@@ -4,7 +4,7 @@ Origin: 020
 UUID: 4b7e19c2
 Verified-At: "4dcbf7d — repos=website; M2 with the UAT fix round (e97cc3b..4dcbf7d): code review Round 2 (5b06c2e), Round 3 and its sub-entry (8aa08a7), and QA's three test-only commits (ad0d18e, c993b19, 4dcbf7d), read by code review (Reviewed-At 4dcbf7d); production byte-identical to 8aa08a7; plan revision 13. The earlier M2 verdict at e97cc3b (plan revision 8) is expired by this round"
 Status: QA Complete
-Status-Detail: "QA Complete for M2 at website e97cc3b (plan revision 8). The release commands, the sweep and the timed limbs all hold. QAF-20 and QAF-21 are closed by QA's reviewed test-only commits. The walks (register B-1 to B-7 and B-10 to B-14) are UAT's blocking release conditions. No UAT session exists yet; steering is cued."
+Status-Detail: "QA Complete for M2 with its UAT fix round at website 4dcbf7d (plan revision 13; e97cc3b..4dcbf7d). The suites, the sweep over the round's production diff and B-15 (0 of 20 at the fix, 8 of 20 at the base) all hold. QAF-25 is closed by QA's reviewed test-only commits. UAT's blocking release condition is B-14 at the fix SHA, with limbs (vi) to (viii)."
 Phase: 2
 ---
 
@@ -1303,22 +1303,29 @@ This pass assumes Playwright's key delivery reaches React's nested-update path a
 
 ## Resumption State
 
-Written 2026-11-27T13:05 at steering's /checkpoint request (steering-020), at a seam: QA Phase 2 closed.
+Written 2026-11-28T02:41 at steering's /checkpoint request (steering-020), at a seam: QA Phase 2 on M2's UAT fix round has closed.
 
 - **Done.**
-  - Phase 1 on plan revisions 1 to 8, each committed. Findings QAF-1 to QAF-19 are folded or carried. QAF-19 is X-19.
-  - Phase 2 on M2: **QA Complete** at website `e97cc3b` (§ Phase 2 — M2 at website `e75fb7c` through § Verdict; record `95d3309e`). The plan row is R-28 (`db74215e`), plan Status `QA Complete`.
-  - Phase 2 raised and closed QAF-20 and QAF-21 (MEDIUM) by six test-only commits on `chain/020-slate-editor-rebuild`: `97ac1b1`, `464335b`, `d6593c8`, `5a440e4`, `bb20d5a` and `e97cc3b`. Code review read every one as a Round 1 sub-entry (Reviewed-At `e97cc3b`).
-  - The register holds B-1 to B-14 (B-9 withdrawn). B-14 was minted at Phase 2.
-- **Next.** Phase 3, the release-tip verdict, when devops requests it at release readiness (`~/.claude/agent-skills/stage-procedures/qa-phase-3.md`). Before then, re-key only if a plan revision changes an M2 criterion or the release condition. The walks (B-1 to B-7, B-10 to B-14) are UAT's.
-- **Approach for Phase 3.** Compare the release tip's tree with `e97cc3b`. If production is byte-identical and only records moved, the Phase 2 verdict stands (devops Phase 2A step 3). Otherwise, run the differential over the verified surface and re-run the suites, `pnpm test:discord` (the formatting region) and the scoped sweep on the round's diff alone. The instruments are under `verification/020/qa/phase2/`:
-  - `suites/` for the release commands;
-  - `sweep/run-sweep.sh` and the mutant sets;
-  - `bench/bench-run.py.txt` with `fence-bench-base.bench.ts.txt` and `abba-summary.py.txt` for the timed limbs.
+  - **Phase 1.** Done on plan revisions 1 to 8, then re-keyed on revisions 12 (`94ad70b1`) and 13 (`d9a52874`). B-8 was amended at `dacc399e` with M3's curly-quote limb; the base reading on production at `48eb60a` was U+0027 with the control firing.
+  - **Phase 2 on M2.** PASS at `e97cc3b` (record `95d3309e`). The UAT fix round's production change expired that verdict.
+  - **Phase 2 on M2's UAT fix round.** **PASS at website `4dcbf7d`, QA Complete** (§ Phase 2 — the UAT fix round; record `54050732`; plan row R-43 at `46df734c`). It covers `e97cc3b..4dcbf7d` on plan revision 13.
+    - B-15 was executed by QA: 0 of 20 at the fix against 8 of 20 at the base.
+    - QAF-25 MEDIUM is closed by QA's test-only commits `ad0d18e`, `c993b19` and `4dcbf7d`, read by code review (Reviewed-At `4dcbf7d`, records `dcbe15e4` and `3d15358c`).
+  - Findings this effort: QAF-1 to QAF-25. QAF-22, QAF-23 and QAF-24 (LOW) are parked under M2's cap (R-34, R-36).
+- **Next.**
+  - UAT walks B-14 at the fix SHA: rows (i) to (v) and limbs (vi) to (viii). It also holds this pass's Assumption Not Checked: human-paced typing, read by its page-error capture.
+  - Any later production change on the chain expires the verdict at `4dcbf7d`. A refresh pass sweeps that round's production diff alone (owner ruling).
+  - Phase 3 comes when devops requests it at release readiness (`~/.claude/agent-skills/stage-procedures/qa-phase-3.md`).
+- **Approach for a refresh or for Phase 3.**
+  - Re-use `verification/020/qa/phase2/fix-uat2/`:
+    - `suites/run-suites.sh <sha> <export> <out>`: export, install, offline suite, eslint, Discord, build, then typecheck;
+    - `suites/pass-set-compare.py`;
+    - `sweep/make-qa-mutants.py` and `make-r3-mutants.py` with `qa/phase2/sweep/run-sweep.sh`, run by a helper;
+    - `b15/run-b15.sh <fix-export> <base-export> <out> 10` with `FIXLABEL`, after `b15/rebuild-public-env.sh` on each export.
+  - Before a B-15 run, rebuild the export with the placeholder client values. A bare export's client fails env validation.
 - **Trees.**
-  - Website: branch `chain/020-slate-editor-rebuild`, HEAD `e97cc3b`. The tree was never moved by this session; this session's writes there were its six test commits.
-  - Record: everything of this stage's is committed. `INBOX.md` holds two FYI entries of mine, uncommitted by design (the inbox owner commits).
-  - Nothing is mutated and unrestored. Every export and work folder is removed.
-- **Evidence.** All recorded and committed, under `verification/020/qa/phase1/` (and `rev5/` to `rev7/`) and `verification/020/qa/phase2/`. The browser is closed, with the profile lock "no holder" and caches emptied (Phase 1, 10:13Z).
-- **Scratchpad.** Empty; nothing kept.
-- **Questions out.** None to the owner. Steering has the UAT spawn cue (sent at the verdict). The INBOX entry on code review's link (`code-review/020-…:525`) is for code-reviewer-hooks-020.
+  - Website: branch `chain/020-slate-editor-rebuild`, HEAD `4dcbf7d` at writing. This session never moved the tree. Its commits there are test-only: `ad0d18e`, `c993b19`, `4dcbf7d`. Only the carried `.playwright-mcp/` is untracked.
+  - Record: this stage's documents and captures are committed. Nothing is mutated and unrestored. The four exports are removed, and no server is listening on 3131 or 3132.
+- **Evidence.** All of it is committed under `verification/020/qa/phase2/fix-uat2/`. No run is unrecorded.
+- **Scratchpad.** Nothing kept.
+- **Questions out.** None to the owner. Steering and UAT have this pass's hand-off (SendMessage, after `46df734c`).
