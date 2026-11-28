@@ -3,7 +3,7 @@ ID: n/a
 Origin: fix-record-tool-defects
 UUID: 59a3b783
 Status: Active
-Status-Detail: "fix committed at b77bea8; awaiting code review (code-reviewer-fix-record-tool-defects) at that SHA. No QA Phase 2: 16 production lines added. The push is steering's, after the review approves."
+Status-Detail: "fix at b77bea8, code review Round 1 APPROVED_WITH_COMMENTS (code-review/fix-record-tool-defects-code-review.md, e3b43bcb); review markers set to reviewed at 0c740df, awaiting the reviewer's read of that delta, then steering's push. No QA Phase 2: 16 production lines added."
 Handoff-At: b77bea8 — repos=agent-output
 Origin-Chain: "fix-website-dependency-audit PI006 — the audit's every-path export is 9fc299c5 (fix-website-dependency-audit), live as a defect since website 4897f1c removed pnpm-workspace.yaml and patches/; the container's rm -f is c45c69b1 (PI006 M9), its lines last touched at 65ea6191 and e4279f3a (PI006)"
 ---
@@ -176,10 +176,11 @@ None: both are record tools with no product surface. Operator-visible: the daily
   reviewer session live), which also runs both test files and the red tests (the block's stage set). No QA Phase 2 (16 production lines).
 - Merge: none — the fix is on `master`; the push is `steering-hooks-cleanup`'s once the review approves (the record has no workflow
   directory; the block: "the push deploys nothing"). The `pending review at 1cd8274` markers in both tools are set to `reviewed` after the
-  review's verdict.
+  review's verdict. Done at `0c740df` (marker-only: `git show --numstat 0c740df` = 1/1 in each tool), after the verdict APPROVED_WITH_COMMENTS at `b77bea8` read in the review document's header; CR-1 (LOW) is carried by `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` per steering.
 
 ## Changelog
 
 | Date | Agent | Change |
 |---|---|---|
 | 2026-11-28T21:44 | fixer-fix-record-tool-defects | Document created; fix committed at `b77bea8` (commit time 21:40Z); diagnosis, red, green, controls recorded; handoff to code review |
+| 2026-11-28T22:01 | fixer-fix-record-tool-defects | Review markers in both tools set to `reviewed` at `0c740df` after Round 1 APPROVED_WITH_COMMENTS at `b77bea8`; SHA sent to steering |
