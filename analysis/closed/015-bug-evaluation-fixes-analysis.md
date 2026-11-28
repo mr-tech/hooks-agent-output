@@ -17,6 +17,7 @@ item **REQUIRES ANALYSIS**, read together with § M8 (M8-a). The source finding 
 
 | Date (UTC) | Author | Change |
 |---|---|---|
+| 2026-11-28T21:43 | steering-hooks-cleanup | Reconcile note in § Host observation command 3: the "Divergent env" table prints the managed process's values, not the shell's (executed by `researcher-hooks-pm2-show-lines`). Reached this record through `INBOX.md` (that researcher, 2026-11-28), on the owner's selection to correct closed records (`steering/hooks-cleanup-rulings.md`, block 2026-11-28T21:39:03Z). No finding changed. |
 | 2026-11-08T22:16 | analyst-hooks-015 | After closure: the fixture outputs were renamed `span-read-<ref>.txt` → `pig-span-read-<ref>.txt`, because check-repo reported basename collisions with the code reviewer's `cr-m8-probes/span-read/` outputs. Citations here and in the driver were updated; content is unchanged. |
 | 2026-11-08T22:14 | analyst-hooks-015 | Document closed. Status: Released. Chain 015 released (deployment record `2e11427`); M8-0 run 2 B-8 PASS. G-2b and G-5 closed; G-3 and G-4 residue routed to `handoff/preview-image-generator-drain-under-load-unobserved-2026-11-08.md`. Closed on steering-hooks-015's closure brief. |
 | 2026-11-08T21:46 | analyst-hooks-015 | Code review: CR-41 and CR-42 RESOLVED, and `pig-host-read.sh` at `f616d83` APPROVED with no new finding (record `f83fb09`; the fixture outputs reproduced byte for byte). Run 2 uses the script at `f616d83`. This row was first written with a typed, future stamp (21:49). The stamp-gate hook refused it, and it is now restamped from `date -u`. |
@@ -451,7 +452,12 @@ as another user, a `pm2` command finds no daemon, **starts a new empty one**, an
 3. **Stored stop configuration of the live process.** Read it from `jlist`, filtered so that no environment secrets
    are printed. Do **not** use `pm2 show`. It does not print `kill_timeout`, `shutdown_with_message` or `treekill`, and
    it prints a "Divergent env variables from local env" table of the *shell's* environment values
-   (`lib/API/UX/pm2-describe.js`, 5.3.0 and 7.1.2). If (2) differs from (1), drop the banner lines first. The owner
+   (`lib/API/UX/pm2-describe.js`, 5.3.0 and 7.1.2). *(Reconcile note, 2026-11-28T21:43, steering-hooks-cleanup, on the owner's
+   selection in `steering/hooks-cleanup-rulings.md` block 2026-11-28T21:39:03Z to correct closed records: the table prints the
+   **managed process's** value for each variable name set in both environments with different values, never the shell's —
+   `researcher-hooks-pm2-show-lines` executed the renderer on a fabricated process object in PM2 5.2.0, 5.3.0, 5.4.3 and 6.0.8,
+   method in `research/codebase-bug-evaluation-2026-11-08.md` Recommendation 3's note. The instruction "do not use `pm2 show`" stands:
+   the printed values are still environment values.)* If (2) differs from (1), drop the banner lines first. The owner
    script `verification/015/pig-host-read.sh` carries the hardened form of commands 1–6.
    ```sh
    pm2 jlist | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const p of JSON.parse(s.slice(s.indexOf("[")))){if(p.name!=="hooks-image-preview-generator-prod")continue;const e=p.pm2_env;console.log(JSON.stringify({pid:p.pid,exec_mode:e.exec_mode,kill_timeout:e.kill_timeout,shutdown_with_message:e.shutdown_with_message,treekill:e.treekill,wait_ready:e.wait_ready,out_log:e.pm_out_log_path,err_log:e.pm_err_log_path,uptime:new Date(e.pm_uptime).toISOString()},null,1))}})'

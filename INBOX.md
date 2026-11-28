@@ -8,7 +8,8 @@ at spawn; until then an entry costs that session nothing, which is the point.
 **Write here instead of editing this repo's files.** A session with something to record for this
 domain appends one entry and stops: it does not edit records, conventions or the domain's docket,
 and it does not create a new file in this tree. It never edits, reorders or deletes another author's
-entry. Commit the one path, by pathspec.
+entry. Leave it uncommitted: the domain's owning session commits the whole inbox when it processes it,
+its diff read first (the `inbox-entry` skill, "Committing it").
 
 **Inbox or live message.** `SendMessage` wakes the receiver over its full prefix and costs it a turn;
 an inbox write costs it nothing until it next spawns. Blocking or time-critical → message; everything
