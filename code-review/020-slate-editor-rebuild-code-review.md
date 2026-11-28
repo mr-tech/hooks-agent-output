@@ -33,7 +33,15 @@ Verdict: REJECTED
 
 ## Resumption State
 
-Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
+Checkpoint at 2026-11-28T00:29Z, on steering-020's request at the seam after Round 3 (prefix past threshold). Earlier entries were
+written at each seam since 2026-11-27T03:27Z.
+- **Tree at checkpoint:** website `chain/020-slate-editor-rebuild`, HEAD `8aa08a7`, one commit past Round 3's `7345e2b`:
+  `SlateEditor.click-selects-emoji.test.tsx` +8 and -5. It is presumably the implementer's CR-11 fix, but its hand-off message has
+  not arrived and it is unread. Review it only from the implementer's committed record naming it.
+- **Nothing uncommitted or mutated.** The website tree was never written. Every probe export has been removed, and the scratchpad
+  is empty. No process of mine is running. Every probe output is committed under `verification/020/code-review/round1/` to
+  `round3/`.
+- **Questions out:** none. Steering said to message it only for an owner decision or a session to start.
 - **Done:** Round 1 of M2 at `5bdb967`: REJECTED (record `6b835738`, plan R-26). Round 1's fix sub-entry at `e75fb7c`:
   APPROVED. It is committed with this row, and the plan row is next. The verdict goes to `qa-hooks-020` for QA Phase 2.
 - **Done, 03:45Z:** QA's test-only commit `97ac1b1` was read as a Round 1 sub-entry: tests alone. The result went to `qa-hooks-020`.
