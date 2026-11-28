@@ -56,6 +56,16 @@ basename (hyphens admitted, e.g. `interactions-edge`). Test helpers live under
 excluded directory enters the production type-check program (and, with nothing in eslint config
 preventing it, could be imported by production code).
 
+**Exception — modules under `src/pages/`.** Next builds every `.ts`/`.tsx` file under `src/pages/` as a page or an API route
+(`next.config.js` sets no `pageExtensions`), so a test placed there breaks `next build`. A test of a module under `src/pages/`
+lives under `src/server/api/__tests__/`, its `<module>` segment the route's own basename:
+`interactions-edge.signature-before-parse.test.ts` covers `src/pages/api/interactions-edge.ts`.
+
+**Builds and lints run in an export.** A `website` fixer or code reviewer installs, builds, lints and type-checks in a
+`git archive` export of the commit with its own install — `pnpm install --frozen-lockfile --offline --ignore-scripts`
+(offline while this box's pnpm store holds the lockfile's packages), then `SKIP_ENV_VALIDATION=1 pnpm exec next build` —
+never in the shared tree other sessions work in.
+
 **Positive form** (a conforming basename): `^[A-Za-z][a-zA-Z0-9-]*\.[a-z][a-zA-Z0-9-]*\.test\.tsx?$`
 **and** neither the module segment nor the behaviour segment contains an ID token (below). The
 module segment's leading character admits uppercase because `<module>` is the production module's
@@ -184,6 +194,12 @@ required for mounting or driving components. A setup script scoped to the DOM pr
 `IS_REACT_ACT_ENVIRONMENT = true`. Keyboard activation of an interactive control is expressed as a
 plain click event with `detail: 0` (the DOM shape of "activated without a pointer").
 
+**A lazily loaded component's loading is tested against the App-router build.** Under vitest, `next/dynamic` resolves to Next's
+Pages-router implementation, which loads without a Suspense boundary; the App-router build the site serves uses
+`next/dist/api/app-dynamic`, which goes through `React.lazy` and `Suspense`. A test that asserts a `next/dynamic` component's
+loading behaviour switches it in that file — `vi.mock('next/dynamic', async () => import('next/dist/api/app-dynamic'));` — and
+every other test leaves the default.
+
 **Environment-fidelity convention.** A DOM global that exists but never fires its callback is worse
 than a DOM global that is simply absent — an absent API is at least visibly unsupported, while a
 present-but-inert one lets a component take its "capability present" branch and then assert nothing
@@ -208,6 +224,14 @@ ALTER SEQUENCE "Messages_id_seq" RESTART WITH 900000000000001;
 Run it after the schema is pushed and before the first save, and record in the stage document the
 id range the walk wrote. A local database that already holds low-numbered messages is recreated, not
 reused. `.env.local` holds credentials: read key names, hosts and ports only, never a value.
+
+**Stand the local database up with `agent-output/tools/uat-local-stack.sh up`** (`down` removes it): it refuses a
+non-loopback `DATABASE_URL`, pushes the schema and moves `"Messages_id_seq"` past production's range for you. A stage does
+not build its own Postgres for a walk.
+
+**A local walk never presses Log out.** Sign-out on a local build revokes the stored Discord access token at Discord with the
+app credentials in `.env.local` (`src/server/auth.ts`, the `signOut` event), which can end the test account's session on
+hooks.gg as well.
 
 ---
 *Evergreen conventions only. Which files are in which class, per-file disposition tables, review or

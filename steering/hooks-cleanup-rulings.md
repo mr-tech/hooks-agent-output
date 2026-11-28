@@ -57,3 +57,29 @@ assertion); the statbot record sets both instants (its `tools/check-repo.js` lin
 November, the statbot record's `verification/PI007/planning/rev3/recent-closures-rs-rerun.out`, not re-run). (4) PARTLY — the lint limb
 holds (`verification/017/qa-m7/base-reproduction.out`: 454 files re-linted, 0 differing); the count is 31 modified or renamed (A 30,
 M 27, R 4 by `git diff --name-status -M 1ad625e 4b8db9c`), 29 of them lintable — the carrier's own "M 25, R 4" is also wrong.
+Same decision, acted on without a new ask (escalation.md, Standing Defaults: a decision answered in an effort is acted on at its later
+instances): `researcher-hooks-pm2-show-lines`'s inbox entry asking dated notes on `qa/closed/015-bug-evaluation-fixes-qa.md` and
+`analysis/closed/015-bug-evaluation-fixes-analysis.md` (`fd120f9d`).
+
+## 2026-11-28T21:58:32Z — SELECTION, the sixteen proposals, group 2 of 4 (the website test rules), answered by selection
+
+Put about 21:50Z, answered 21:58Z; ledger `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T21:58Z — steering-hooks-cleanup".
+Words his: none beyond the labels; option texts this thread's.
+1. Route tests — "Agent: add the exception (Recommended)" / "Agent: leave the rule as is". **Chosen: add the exception.** Replaces:
+   `CLAUDE.md` § Test Conventions, Placement; modules under `src/pages/`; entries 2026-11-18 `planner-hooks-017`, 2026-11-21 `steering-roadmap-hooks`.
+2. Lazy loading — "Agent: per-test switch (Recommended)" / "Agent: switch every test" / "Agent: leave it". **Chosen: per-test switch.**
+   Replaces: `next/dynamic` resolving to `next/dist/shared/lib/dynamic` under vitest against `next/dist/api/app-dynamic` in the App-router
+   build; the per-file `vi.mock('next/dynamic', …)` of `Child.portal-inside-open-dialog.test.tsx`; entry 2026-11-18 `fixer-fix-dialog-closes-on-first-portal-load`.
+3. Local walks (his own rule, § "Local builds of `website`") — "Agent: add both lines (Recommended)" / "Agent: only the Log out line" /
+   "Agent: leave it as is". **Chosen: add both lines.** Replaces: `src/server/auth.ts` `signOut` → `removeUserSession` → `revokeAccessToken`;
+   `tools/uat-local-stack.sh`; entries 2026-11-20 `uat-hooks-018`, 2026-11-12 `pi-batch` item (3), 2026-11-25 `pi-batch` (b).
+4. Copy builds — "Agent: add the rule (Recommended)" / "Agent: leave it". **Chosen: add the rule.** Replaces: entry 2026-11-25 `pi-batch` (c)
+   ("the website fixer and reviewer run the frozen install and the `SKIP_ENV_VALIDATION` build in an export").
+Premises, refuted by a `general-purpose-sonnet` helper this turn (PARTLY on all four): (1) `next.config.js` at `origin/master` sets no
+`pageExtensions`, Next 16.4.6's default is tsx, ts, jsx, js (read from code); the incident is `deployment/closed/fix-trpc-batch-limit-deployment.md`
+line 73. (2) the resolution read from code (`create-compiler-aliases.js` lines 250, 273; no alias in `vitest.config.ts`); "never suspends" is
+not supported — the Pages version loads without a Suspense boundary; 10 production files; the 18 November control's capture does not show
+the alias swap, so its measurement is unconfirmed (said so in the option). (3) the revoke path proven from code; that the client id is
+production's, and that revoking ends the live session, inferred (a count of the id in hooks.gg's HTML was 0, which settles nothing; said
+"likely but not proven"). (4) run: export, `pnpm install --frozen-lockfile --offline --ignore-scripts` exit 0, `SKIP_ENV_VALIDATION=1 next build`
+exit 0; offline only because this box's store holds every package.
