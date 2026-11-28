@@ -18,7 +18,7 @@ const CHROME = '/usr/bin/google-chrome';
 const USAGE = `Review state: ${REVIEW}
 
 Usage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>
-  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>] [--run-timeout <s>]
+  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]
 
 Runs one step file against one base URL in one launch mode and writes <out>/result.json: one row per step
 (pass or fail, what was observed, its evidence path) under a header that records the served URL read and
@@ -55,7 +55,7 @@ returning { status, body }) and shot(name) (a screenshot into <out>, returning i
 class Refusal extends Error {}
 
 function parseArgs(argv) {
-  const opts = { params: {}, headed: null, stepTimeout: 60, runTimeout: 600 };
+  const opts = { params: {}, headed: null, stepTimeout: 60 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const val = () => {
@@ -71,7 +71,6 @@ function parseArgs(argv) {
     else if (a === '--headed') opts.headed = true;
     else if (a === '--headless') opts.headed = false;
     else if (a === '--step-timeout') opts.stepTimeout = Number(val());
-    else if (a === '--run-timeout') opts.runTimeout = Number(val());
     else if (a === '--param') {
       const p = val();
       const eq = p.indexOf('=');
@@ -90,9 +89,7 @@ function parseArgs(argv) {
   }
   if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Refusal('--base must be http or https');
   opts.base = u.origin;
-  for (const k of ['stepTimeout', 'runTimeout']) {
-    if (!(opts[k] > 0)) throw new Refusal(`--${k === 'stepTimeout' ? 'step-timeout' : 'run-timeout'} must be a positive number of seconds`);
-  }
+  if (!(opts.stepTimeout > 0)) throw new Refusal('--step-timeout must be a positive number of seconds');
   if (opts.headed === null) opts.headed = opts.mode !== 'signed-out';
   return opts;
 }
@@ -281,7 +278,7 @@ async function runWalk(opts, internal = {}) {
     args: internal.chromeArgs || [],
     env,
   };
-  const ctxOpts = { viewport: { width: 1300, height: 900 }, serviceWorkers: 'block' };
+  const ctxOpts = { viewport: { width: 1300, height: 900 } };
   let browser = null;
   let context;
   let stop = null;
@@ -374,7 +371,6 @@ async function runWalk(opts, internal = {}) {
       }
     }
 
-    if (!stop) await page.bringToFront();
     const ctx = {
       page,
       context,
@@ -392,7 +388,6 @@ async function runWalk(opts, internal = {}) {
       },
     };
 
-    const deadline = Date.now() + opts.runTimeout * 1000;
     for (let i = 0; i < step.steps.length; i++) {
       const s = step.steps[i];
       const row = { id: s.id, does: s.does || null, expect: s.expect || null, result: null, observed: null, evidence: null, error: null };
@@ -401,15 +396,8 @@ async function runWalk(opts, internal = {}) {
         result.steps.push(row);
         continue;
       }
-      const left = (deadline - Date.now()) / 1000;
-      if (left <= 0) {
-        setStop({ kind: 'run-timeout', detail: `the run passed ${opts.runTimeout} s` });
-        row.result = 'NOT RUN';
-        result.steps.push(row);
-        continue;
-      }
       try {
-        const out = await withTimeout(Promise.resolve().then(() => s.run(ctx)), Math.min(opts.stepTimeout, left), `step ${s.id}`);
+        const out = await withTimeout(Promise.resolve().then(() => s.run(ctx)), opts.stepTimeout, `step ${s.id}`);
         row.observed = out && 'observed' in out ? out.observed : null;
         row.result = stop ? 'STOPPED' : out && out.pass === true ? 'PASS' : 'FAIL';
       } catch (e) {
@@ -423,7 +411,6 @@ async function runWalk(opts, internal = {}) {
           await page.screenshot({ path: file });
           row.evidence = path.basename(file);
         } catch (e) {
-          row.evidence = null;
           row.error = row.error || `screenshot failed: ${String(e.message).split('\n')[0]}`;
         }
       }
@@ -476,7 +463,7 @@ async function main(argv) {
   return result.status === 'pass' ? 0 : 1;
 }
 
-module.exports = { REVIEW, USAGE, Refusal, parseArgs, isProduction, checkPin, resolveProfile, profileHolder, classifyFrameUrl, loadStepFile, runWalk, main };
+module.exports = { REVIEW, USAGE, Refusal, parseArgs, isProduction, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(

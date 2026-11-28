@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const http = require('node:http');
 const https = require('node:https');
@@ -13,8 +14,11 @@ const HARNESS_DIR = path.join(__dirname, 'walk-harness');
 const HARNESS = path.join(HARNESS_DIR, 'walk-harness.js');
 const harness = require(HARNESS);
 
+const TIMED = process.env.WALK_HARNESS_TIMED === '1';
+const HAS_DISPLAY_0 = fs.existsSync('/tmp/.X11-unix/X0');
+
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-test-'));
-const state = { session: {}, hits: [], posts: [] };
+const state = { session: {}, sessionStatus: 200, hits: [], posts: [] };
 let server;
 let tlsServer;
 let port;
@@ -29,7 +33,7 @@ function handler(req, res) {
   state.hits.push(`${req.method} ${host}${url.pathname}`);
   if (req.method !== 'GET') {
     state.posts.push(`${req.method} ${host}${url.pathname}`);
-    res.writeHead(200, { 'content-type': 'application/json' });
+    res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
     return res.end('{"ok":true}');
   }
   if (host !== '127.0.0.1' && host !== 'hooks.gg') {
@@ -37,19 +41,27 @@ function handler(req, res) {
     return res.end(html('outside page'));
   }
   if (url.pathname === '/api/auth/session') {
-    res.writeHead(200, { 'content-type': 'application/json' });
+    res.writeHead(state.sessionStatus, { 'content-type': 'application/json' });
     return res.end(JSON.stringify(state.session));
+  }
+  if (url.pathname === '/text') {
+    res.writeHead(200, { 'content-type': 'text/plain' });
+    return res.end('plain words');
+  }
+  if (url.pathname === '/sw.js') {
+    res.writeHead(200, { 'content-type': 'text/javascript' });
+    return res.end("self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(clients.claim())); self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') e.respondWith(fetch(e.request.url + '?via=sw', { method: e.request.method, body: 'x' })); });");
   }
   if (url.pathname === '/challenge') {
     res.writeHead(200, { 'content-type': 'text/html' });
-    return res.end(html('<button id="act">act</button><iframe src="http://newassets.hcaptcha.com/captcha"></iframe>'));
+    return res.end(html('<iframe src="http://newassets.hcaptcha.com/captcha"></iframe>'));
   }
   if (url.pathname === '/to-login') {
     res.writeHead(302, { location: 'https://discord.com/login?redirect_to=x' });
     return res.end();
   }
   res.writeHead(200, { 'content-type': 'text/html' });
-  return res.end(html('<button id="act">act</button>'));
+  return res.end(html('<p>page</p>'));
 }
 
 const chromeArgs = () => [
@@ -69,14 +81,31 @@ function freshOut() {
 }
 
 function opts(steps, extra = {}) {
-  return { steps, base: `http://127.0.0.1:${port}`, mode: 'signed-out', out: freshOut(), params: {}, headed: false, stepTimeout: 20, runTimeout: 60, ...extra };
+  return { steps, base: `http://127.0.0.1:${port}`, mode: 'signed-out', out: freshOut(), params: {}, headed: false, stepTimeout: 20, ...extra };
 }
 
 const internal = (extra = {}) => ({ chromeArgs: chromeArgs(), ...extra });
 
+const signedOutSteps = (steps) => stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [${steps}] };`);
+
 const ONE_STEP = `module.exports = { modes: { 'signed-out': { signedIn: false }, kept: { signedIn: true } }, steps: [
   { id: 'open', does: 'open the root', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: c.page.url() }; } },
 ] };`;
+
+function fakeChrome(argv0, profile) {
+  return spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', `--user-data-dir=${profile}`], { argv0, stdio: 'ignore' });
+}
+
+async function withLock(profile, holder, fn) {
+  fs.symlinkSync(`box-${holder.pid}`, path.join(profile, 'SingletonLock'));
+  try {
+    return await fn();
+  } finally {
+    holder.kill();
+    await new Promise((r) => holder.once('exit', r));
+    fs.rmSync(path.join(profile, 'SingletonLock'), { force: true });
+  }
+}
 
 before(async () => {
   server = http.createServer(handler);
@@ -130,11 +159,15 @@ describe('walk-harness pin check', () => {
   });
 
   it('refuses a run before any browser starts when the pin check fails', async () => {
-    await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP)), internal({ harnessDir: fakeHarness('1.65.1', '1.64.0') })), harness.Refusal);
+    const out = freshOut();
+    await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { out }), internal({ harnessDir: fakeHarness('1.65.1', '1.64.0') })), harness.Refusal);
+    assert.strictEqual(fs.existsSync(out), false);
   });
 });
 
-describe('walk-harness arguments and step files', () => {
+describe('walk-harness arguments', () => {
+  const base = ['--steps', 's', '--base', 'https://hooks.gg/x', '--out', 'o'];
+
   it('prints its usage with the review state and exits 0 on --help', () => {
     const r = spawnSync(process.execPath, [HARNESS, '--help'], { encoding: 'utf8' });
     assert.strictEqual(r.status, 0);
@@ -144,16 +177,57 @@ describe('walk-harness arguments and step files', () => {
 
   it('exits 2 on a missing argument and on an unknown mode', () => {
     assert.strictEqual(spawnSync(process.execPath, [HARNESS, '--mode', 'kept'], { encoding: 'utf8' }).status, 2);
-    const r = spawnSync(process.execPath, [HARNESS, '--steps', 'x', '--base', 'https://hooks.gg', '--mode', 'other', '--out', 'y'], { encoding: 'utf8' });
+    const r = spawnSync(process.execPath, [HARNESS, ...base, '--mode', 'other'], { encoding: 'utf8' });
     assert.strictEqual(r.status, 2);
     assert.match(r.stderr, /--mode must be one of/);
   });
 
-  it('defaults profile modes to headed and the clean mode to headless', () => {
-    const base = ['--steps', 's', '--base', 'https://hooks.gg/x', '--out', 'o'];
-    assert.strictEqual(harness.parseArgs([...base, '--mode', 'kept']).headed, true);
+  it('refuses an unknown argument, a malformed param, a bad base and a bad timeout', () => {
+    assert.throws(() => harness.parseArgs([...base, '--mode', 'kept', '--fast']), /unknown argument "--fast"/);
+    assert.throws(() => harness.parseArgs([...base, '--mode', 'kept', '--param', 'novalue']), /--param takes <name>=<value>/);
+    assert.throws(() => harness.parseArgs(['--steps', 's', '--out', 'o', '--mode', 'kept', '--base', 'ftp://hooks.gg']), /must be http or https/);
+    assert.throws(() => harness.parseArgs(['--steps', 's', '--out', 'o', '--mode', 'kept', '--base', 'hooks']), /is not a URL/);
+    assert.throws(() => harness.parseArgs([...base, '--mode', 'kept', '--step-timeout', '0']), /--step-timeout must be a positive number/);
+  });
+
+  it('reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin', () => {
+    const k = harness.parseArgs([...base, '--mode', 'kept', '--param', 'message=12', '--param', 'marker=a=b']);
+    assert.deepStrictEqual(k.params, { message: '12', marker: 'a=b' });
+    assert.strictEqual(k.headed, true);
     assert.strictEqual(harness.parseArgs([...base, '--mode', 'signed-out']).headed, false);
+    assert.strictEqual(harness.parseArgs([...base, '--mode', 'signed-out', '--headed']).headed, true);
     assert.strictEqual(harness.parseArgs([...base, '--mode', 'signed-out']).base, 'https://hooks.gg');
+  });
+
+  it('treats hooks.gg and its subdomains as production, and nothing else', () => {
+    assert.strictEqual(harness.isProduction('https://hooks.gg'), true);
+    assert.strictEqual(harness.isProduction('https://www.hooks.gg'), true);
+    assert.strictEqual(harness.isProduction('http://127.0.0.1:3000'), false);
+    assert.strictEqual(harness.isProduction('https://nothooks.gg'), false);
+  });
+
+  it('classifies Discord sign-in pages and human checks, and nothing else', () => {
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/login?redirect_to=%2F'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/register'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://canary.discord.com/login'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/oauth2/authorize?client_id=1'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/api/oauth2/authorize?client_id=1'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/api/v9/oauth2/authorize?client_id=1'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://hcaptcha.com/1/api.js'), 'challenge');
+    assert.strictEqual(harness.classifyFrameUrl('https://newassets.hcaptcha.com/captcha/v1/x'), 'challenge');
+    assert.strictEqual(harness.classifyFrameUrl('https://challenges.cloudflare.com/cdn-cgi/x'), 'challenge');
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/channels/1/2'), null);
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/loginx'), null);
+    assert.strictEqual(harness.classifyFrameUrl('https://hooks.gg/login'), null);
+    assert.strictEqual(harness.classifyFrameUrl('https://nothcaptcha.com/'), null);
+    assert.strictEqual(harness.classifyFrameUrl('about:blank'), null);
+    assert.strictEqual(harness.classifyFrameUrl(''), null);
+  });
+});
+
+describe('walk-harness step files', () => {
+  it('refuses a module with no modes and steps', () => {
+    assert.throws(() => harness.loadStepFile(stepFile('module.exports = { steps: [] };'), 'kept', {}), /exports no \{ modes, steps \}/);
   });
 
   it('refuses a step file that declares no sign-in state for the mode', () => {
@@ -166,12 +240,37 @@ describe('walk-harness arguments and step files', () => {
     assert.strictEqual(harness.loadStepFile(f, 'kept', { message: '1' }).steps.length, 1);
   });
 
-  it('keeps only the steps of the run mode and hashes the file', () => {
-    const src = `module.exports = { modes: { kept: { signedIn: true }, 'second-account': { signedIn: true } }, steps: [
-      { id: 'a', mode: 'kept', run: async () => ({ pass: true }) }, { id: 'b', mode: 'second-account', run: async () => ({ pass: true }) }, { id: 'c', run: async () => ({ pass: true }) }] };`;
-    const s = harness.loadStepFile(stepFile(src), 'kept', {});
+  it('refuses a step with no id or no run function, and a repeated id', () => {
+    assert.throws(() => harness.loadStepFile(stepFile(`module.exports = { modes: { kept: { signedIn: true } }, steps: [{ id: 'a' }] };`), 'kept', {}), /every step needs an id and a run function/);
+    assert.throws(() => harness.loadStepFile(stepFile(`module.exports = { modes: { kept: { signedIn: true } }, steps: [{ run: async () => ({}) }] };`), 'kept', {}), /every step needs an id and a run function/);
+    const dup = `module.exports = { modes: { kept: { signedIn: true } }, steps: [{ id: 'a', run: async () => ({}) }, { id: 'a', mode: 'second-account', run: async () => ({}) }] };`;
+    assert.throws(() => harness.loadStepFile(stepFile(dup), 'kept', {}), /step id a is repeated/);
+  });
+
+  it('keeps only the steps of the run mode, refuses a mode with none, and hashes the file', () => {
+    const src = `module.exports = { modes: { kept: { signedIn: true }, 'second-account': { signedIn: true }, 'signed-out': { signedIn: false } }, steps: [
+      { id: 'a', mode: 'kept', run: async () => ({ pass: true }) }, { id: 'b', mode: 'second-account', run: async () => ({ pass: true }) }, { id: 'c', mode: 'kept', run: async () => ({ pass: true }) }] };`;
+    const f = stepFile(src);
+    const s = harness.loadStepFile(f, 'kept', {});
     assert.deepStrictEqual(s.steps.map((x) => x.id), ['a', 'c']);
-    assert.strictEqual(s.sha256, require('node:crypto').createHash('sha256').update(src).digest('hex'));
+    assert.strictEqual(s.signedIn, true);
+    assert.strictEqual(s.sha256, crypto.createHash('sha256').update(src).digest('hex'));
+    assert.throws(() => harness.loadStepFile(f, 'signed-out', {}), /has no step for mode signed-out/);
+  });
+
+  it('runs a step with no mode in every mode', () => {
+    assert.deepStrictEqual(harness.loadStepFile(stepFile(ONE_STEP), 'kept', {}).steps.map((x) => x.id), ['open']);
+  });
+
+  it('loads both first step files in each mode they declare', () => {
+    const access = path.join(HARNESS_DIR, 'steps', 'access-two-account.js');
+    const editor = path.join(HARNESS_DIR, 'steps', 'editor-signed-out.js');
+    const p = { message: '1', marker: 'm' };
+    assert.deepStrictEqual(harness.loadStepFile(access, 'second-account', p).steps.map((x) => x.id), ['owner-getOne', 'owner-editor']);
+    assert.deepStrictEqual(harness.loadStepFile(access, 'kept', p).steps.map((x) => x.id), ['other-getOne', 'other-editor']);
+    assert.throws(() => harness.loadStepFile(access, 'signed-out', p), /declares no signedIn state/);
+    assert.strictEqual(harness.loadStepFile(editor, 'signed-out', {}).steps.length, 8);
+    assert.throws(() => harness.loadStepFile(editor, 'kept', {}), /declares no signedIn state/);
   });
 
   it('refuses an out directory that is not empty', async () => {
@@ -179,24 +278,6 @@ describe('walk-harness arguments and step files', () => {
     fs.mkdirSync(out);
     fs.writeFileSync(path.join(out, 'old.json'), '{}');
     await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { out }), internal()), /is not empty/);
-  });
-
-  it('treats hooks.gg and its subdomains as production, and nothing else', () => {
-    assert.strictEqual(harness.isProduction('https://hooks.gg'), true);
-    assert.strictEqual(harness.isProduction('https://www.hooks.gg'), true);
-    assert.strictEqual(harness.isProduction('http://127.0.0.1:3000'), false);
-    assert.strictEqual(harness.isProduction('https://nothooks.gg'), false);
-  });
-
-  it('classifies Discord sign-in pages and human checks, and nothing else', () => {
-    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/login?redirect_to=%2F'), 'signin');
-    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/oauth2/authorize?client_id=1'), 'signin');
-    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/api/oauth2/authorize?client_id=1'), 'signin');
-    assert.strictEqual(harness.classifyFrameUrl('https://newassets.hcaptcha.com/captcha/v1/x'), 'challenge');
-    assert.strictEqual(harness.classifyFrameUrl('https://challenges.cloudflare.com/cdn-cgi/x'), 'challenge');
-    assert.strictEqual(harness.classifyFrameUrl('https://discord.com/channels/1/2'), null);
-    assert.strictEqual(harness.classifyFrameUrl('https://hooks.gg/login'), null);
-    assert.strictEqual(harness.classifyFrameUrl('about:blank'), null);
   });
 });
 
@@ -207,10 +288,14 @@ describe('walk-harness launch modes', () => {
     return f;
   };
 
-  it('reports the second-account mode unavailable when no named profile exists on disk', async () => {
+  it('reports a profile mode unavailable when test-estate.json gives no usable profile', () => {
+    assert.match(harness.resolveProfile('kept', path.join(tmp, 'no-estate.json')).unavailable, /test-estate\.json not readable/);
+    assert.match(harness.resolveProfile('kept', estate([{ name: 'test account 2', chrome_profile: tmp }])).unavailable, /names no chrome_profile for test account 1/);
+    assert.match(harness.resolveProfile('kept', estate([{ name: 'test account 1', chrome_profile: path.join(tmp, 'gone') }])).unavailable, /the kept profile .* does not exist/);
     const f = estate([{ name: 'test account 1', chrome_profile: tmp }, { name: 'test account 2', chrome_profile: path.join(tmp, 'absent-profile') }]);
     assert.match(harness.resolveProfile('second-account', f).unavailable, /no second-account profile exists on disk/);
     assert.match(harness.resolveProfile('second-account', estate([{ name: 'test account 1', chrome_profile: tmp }])).unavailable, /names no second-account profile/);
+    assert.deepStrictEqual(harness.resolveProfile('signed-out', path.join(tmp, 'no-estate.json')), { profile: null });
   });
 
   it('picks the second account whose profile exists, never test account 1', () => {
@@ -230,6 +315,7 @@ describe('walk-harness launch modes', () => {
     assert.strictEqual(r.status, 3, r.stderr);
     const result = JSON.parse(fs.readFileSync(path.join(out, 'result.json'), 'utf8'));
     assert.strictEqual(result.status, 'unavailable');
+    assert.strictEqual(result.stopReason.kind, 'unavailable');
     assert.strictEqual(result.steps.length, 0);
   });
 
@@ -240,14 +326,18 @@ describe('walk-harness launch modes', () => {
     const r = await harness.runWalk(o, internal());
     assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
     assert.strictEqual(r.header.signIn.state, 'signed-out');
+    assert.strictEqual(r.header.signIn.userId, null);
     assert.strictEqual(r.header.served.status, 200);
     assert.strictEqual(r.header.served.url, `http://127.0.0.1:${port}/`);
     assert.strictEqual(r.header.served.commit, 'abc1234');
-    assert.strictEqual(r.header.stepFileSha256, harness.loadStepFile(f, 'signed-out', {}).sha256);
+    assert.strictEqual(r.header.stepFileSha256, crypto.createHash('sha256').update(ONE_STEP).digest('hex'));
     assert.match(r.header.browser, /^Chrome\//);
+    assert.strictEqual(r.header.playwrightCore, JSON.parse(fs.readFileSync(path.join(HARNESS_DIR, 'package.json'), 'utf8')).dependencies['playwright-core']);
+    assert.deepStrictEqual(r.cleanup, { contextClosed: true });
     assert.strictEqual(r.steps[0].result, 'PASS');
+    assert.strictEqual(r.steps[0].observed, `http://127.0.0.1:${port}/`);
     assert.ok(fs.statSync(path.join(o.out, r.steps[0].evidence)).size > 0);
-    assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(o.out, 'result.json'), 'utf8')).steps[0].result, 'PASS');
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(o.out, 'result.json'), 'utf8')), JSON.parse(JSON.stringify(r)));
   });
 
   it('stops before any step when the session is signed in and the file declares signed out', async () => {
@@ -261,105 +351,221 @@ describe('walk-harness launch modes', () => {
     assert.deepStrictEqual(r.steps.map((s) => s.result), ['NOT RUN']);
   });
 
+  it('stops before any step when the session cannot be read', async () => {
+    state.sessionStatus = 500;
+    const r = await harness.runWalk(opts(stepFile(ONE_STEP)), internal());
+    state.sessionStatus = 200;
+    assert.strictEqual(r.status, 'stopped');
+    assert.strictEqual(r.stopReason.kind, 'sign-in-unreadable');
+    assert.strictEqual(r.header.signIn.state, 'unreadable');
+    assert.deepStrictEqual(r.steps.map((s) => s.result), ['NOT RUN']);
+  });
+
+  it('stops before any step when the base does not answer', async () => {
+    const closed = http.createServer();
+    await new Promise((r) => closed.listen(0, '127.0.0.1', r));
+    const dead = closed.address().port;
+    await new Promise((r) => closed.close(r));
+    const r = await harness.runWalk(opts(stepFile(ONE_STEP), { base: `http://127.0.0.1:${dead}` }), internal());
+    assert.strictEqual(r.status, 'stopped');
+    assert.strictEqual(r.stopReason.kind, 'unreachable');
+    assert.match(String(r.header.served.status), /^unreachable: /);
+    assert.deepStrictEqual(r.steps.map((s) => s.result), ['NOT RUN']);
+  });
+
   it('runs a profile mode on its profile, closes it and empties its cache files', async () => {
     state.session = { user: { id: '7' } };
     const profile = fs.mkdtempSync(path.join(tmp, 'profile-'));
+    fs.mkdirSync(path.join(profile, 'Default', 'Cache', 'Cache_Data'), { recursive: true });
+    fs.writeFileSync(path.join(profile, 'Default', 'Cache', 'Cache_Data', 'seeded'), 'x');
+    fs.mkdirSync(path.join(profile, 'GPUPersistentCache'), { recursive: true });
+    fs.writeFileSync(path.join(profile, 'GPUPersistentCache', 'seeded'), 'x');
     const r = await harness.runWalk(opts(stepFile(ONE_STEP), { mode: 'kept' }), internal({ profile }));
     state.session = {};
     assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
     assert.strictEqual(r.header.signIn.userId, '7');
-    assert.ok(fs.existsSync(path.join(profile, 'Default')), 'the run used the profile directory');
-    assert.strictEqual(r.cleanup.caches, 'emptied');
-    const cache = path.join(profile, 'Default', 'Cache');
-    const files = fs.existsSync(cache) ? fs.readdirSync(cache, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()) : [];
-    assert.deepStrictEqual(files, []);
+    assert.ok(fs.existsSync(path.join(profile, 'Default', 'Preferences')), 'the run used the profile directory');
+    assert.deepStrictEqual(r.cleanup, { profileClosed: true, caches: 'emptied' });
+    assert.strictEqual(fs.existsSync(path.join(profile, 'Default', 'Cache', 'Cache_Data', 'seeded')), false);
+    assert.strictEqual(fs.existsSync(path.join(profile, 'GPUPersistentCache', 'seeded')), false);
     assert.strictEqual(harness.profileHolder(profile), null);
   });
 
-  it('refuses a profile a running Chrome holds, and ignores a stale lock', async () => {
+  it('names a holder only for a live chrome on that profile', async () => {
     const profile = fs.mkdtempSync(path.join(tmp, 'held-'));
-    const holder = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', `--user-data-dir=${profile}`], { argv0: 'chrome', stdio: 'ignore' });
-    try {
-      fs.symlinkSync(`box-${holder.pid}`, path.join(profile, 'SingletonLock'));
-      assert.strictEqual(harness.profileHolder(profile), holder.pid);
-      await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { mode: 'kept' }), internal({ profile })), /is held by a running Chrome/);
-    } finally {
-      holder.kill();
-    }
-    await new Promise((r) => holder.once('exit', r));
+    await withLock(profile, fakeChrome('chrome', profile), async () => {
+      assert.strictEqual(typeof harness.profileHolder(profile), 'number');
+    });
+    await withLock(profile, fakeChrome('node', profile), async () => {
+      assert.strictEqual(harness.profileHolder(profile), null);
+    });
+    await withLock(profile, fakeChrome('chrome', path.join(tmp, 'another-profile')), async () => {
+      assert.strictEqual(harness.profileHolder(profile), null);
+    });
+    const dead = fakeChrome('chrome', profile);
+    await withLock(profile, dead, async () => {});
+    fs.symlinkSync(`box-${dead.pid}`, path.join(profile, 'SingletonLock'));
     assert.strictEqual(harness.profileHolder(profile), null);
+  });
+
+  it('refuses a profile a running Chrome holds, and leaves its caches alone', async () => {
+    const profile = fs.mkdtempSync(path.join(tmp, 'held-'));
+    fs.mkdirSync(path.join(profile, 'Default', 'Cache'), { recursive: true });
+    fs.writeFileSync(path.join(profile, 'Default', 'Cache', 'seeded'), 'x');
+    await withLock(profile, fakeChrome('chrome', profile), async () => {
+      await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { mode: 'kept' }), internal({ profile })), /is held by a running Chrome/);
+      assert.strictEqual(harness.emptyCaches(profile), 'held');
+    });
+    assert.strictEqual(fs.existsSync(path.join(profile, 'Default', 'Cache', 'seeded')), true);
+  });
+
+  it('launches headed on display :0 when DISPLAY is unset', { skip: !HAS_DISPLAY_0 && 'no X display :0 on this box' }, async () => {
+    const saved = process.env.DISPLAY;
+    delete process.env.DISPLAY;
+    try {
+      const r = await harness.runWalk(opts(stepFile(ONE_STEP), { headed: true }), internal());
+      assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+      assert.strictEqual(r.header.headed, true);
+    } finally {
+      if (saved !== undefined) process.env.DISPLAY = saved;
+    }
+  });
+
+  it('counts a write a service worker makes for the page', async () => {
+    state.posts = [];
+    const f = signedOutSteps(`{ id: 'sw', run: async (c) => {
+      await c.page.goto(c.url('/'));
+      await c.page.evaluate(async () => { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; });
+      await c.page.reload();
+      const controlled = await c.page.evaluate(() => !!navigator.serviceWorker.controller);
+      const status = await c.page.evaluate(() => fetch('/api/w', { method: 'POST', body: '{}' }).then((r) => r.status, () => 'blocked'));
+      return { pass: true, observed: { controlled, status } }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual(r.steps[0].observed, { controlled: true, status: 200 });
+    assert.deepStrictEqual(state.posts, ['POST 127.0.0.1/api/w']);
+    assert.strictEqual(r.writes.count, 1);
+    assert.match(r.writes.requests[0].url, /\/api\/w\?via=sw$/);
   });
 });
 
-describe('walk-harness stops', () => {
-  it('stops on a human check without acting again or taking a screenshot', async () => {
-    const f = stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [
-      { id: 'open', run: async (c) => { await c.page.goto(c.url('/challenge')); await c.page.waitForTimeout(1500); await c.page.click('#act'); await c.page.evaluate(() => fetch('/acted')); return { pass: true }; } },
-      { id: 'after', run: async (c) => { await c.page.goto(c.url('/acted-after')); return { pass: true }; } },
-    ] };`);
+describe('walk-harness steps and stops', () => {
+  it('gives a step getJson through the browser, parsed or as text', async () => {
+    state.session = {};
+    const f = signedOutSteps(`{ id: 'reads', run: async (c) => ({ pass: true, observed: [await c.getJson('/api/auth/session'), await c.getJson('/text')] }) }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual(r.steps[0].observed, [{ status: 200, body: {} }, { status: 200, body: 'plain words' }]);
+  });
+
+  it('keeps evidence inside the out directory whatever the step id', async () => {
+    const f = signedOutSteps(`{ id: '../../escape', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.shot('../up') }; } }`);
+    const o = opts(f);
+    const r = await harness.runWalk(o, internal());
+    assert.strictEqual(path.dirname(path.join(o.out, r.steps[0].evidence)), o.out);
+    assert.strictEqual(path.dirname(r.steps[0].observed), o.out);
+    assert.ok(fs.existsSync(r.steps[0].observed));
+  });
+
+  it('stops on a human check: no screenshot, the browser closed, no later step', async () => {
+    const f = signedOutSteps(`
+      { id: 'open', run: async (c) => { await c.page.goto(c.url('/challenge')).catch(() => {}); const shot = await c.shot('during').then(() => 'taken', (e) => e.message); const closed = c.page.isClosed() ? 'closed' : await c.page.waitForEvent('close', { timeout: 10000 }).then(() => 'closed', () => 'open'); return { pass: true, observed: { shot, closed } }; } },
+      { id: 'after', run: async (c) => { await c.page.goto(c.url('/acted-after')); return { pass: true }; } }`);
     state.hits = [];
     const o = opts(f);
     const r = await harness.runWalk(o, internal());
     assert.strictEqual(r.status, 'stopped');
     assert.strictEqual(r.stopReason.kind, 'challenge');
+    assert.match(r.stopReason.detail, /hcaptcha\.com/);
     assert.deepStrictEqual(r.steps.map((s) => s.result), ['STOPPED', 'NOT RUN']);
+    assert.deepStrictEqual(r.steps[0].observed, { shot: 'the run has stopped; no screenshot', closed: 'closed' });
     assert.strictEqual(r.steps[0].evidence, null);
+    assert.strictEqual(r.steps[0].error, null);
     assert.deepStrictEqual(fs.readdirSync(o.out), ['result.json']);
-    assert.ok(!state.hits.some((h) => h.includes('/acted')), state.hits.join('\n'));
+    assert.ok(!state.hits.some((h) => h.includes('/acted-after')), state.hits.join('\n'));
   });
 
   it('stops on a Discord sign-in page it did not expect', async () => {
-    const f = stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [
-      { id: 'open', run: async (c) => { await c.page.goto(c.url('/to-login')); await c.page.waitForTimeout(1500); return { pass: true }; } },
-    ] };`);
-    const r = await harness.runWalk(opts(f), internal());
+    const f = signedOutSteps(`{ id: 'open', run: async (c) => { await c.page.goto(c.url('/to-login')).catch(() => {}); return { pass: true }; } }`);
+    const o = opts(f);
+    const r = await harness.runWalk(o, internal());
     assert.strictEqual(r.status, 'stopped');
     assert.strictEqual(r.stopReason.kind, 'signin');
     assert.match(r.stopReason.detail, /discord\.com\/login/);
     assert.strictEqual(r.steps[0].result, 'STOPPED');
+    assert.deepStrictEqual(fs.readdirSync(o.out), ['result.json']);
   });
 
-  it('stops the run at a step that outlives its timeout', async () => {
-    const f = stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [
-      { id: 'hang', run: () => new Promise(() => {}) }, { id: 'next', run: async () => ({ pass: true }) },
-    ] };`);
+  it('stops the run at a step that outlives its timeout', { skip: !TIMED && 'time-based: set WALK_HARNESS_TIMED=1' }, async () => {
+    const f = signedOutSteps(`{ id: 'hang', run: () => new Promise(() => {}) }, { id: 'next', run: async () => ({ pass: true }) }`);
     const r = await harness.runWalk(opts(f, { stepTimeout: 1 }), internal());
     assert.strictEqual(r.status, 'stopped');
     assert.strictEqual(r.stopReason.kind, 'step-timeout');
     assert.deepStrictEqual(r.steps.map((s) => s.result), ['FAIL', 'NOT RUN']);
   });
 
-  it('fails a step that returns no pass', async () => {
-    const f = stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [
-      { id: 'no', run: async () => ({ pass: false, observed: 'seen' }) }, { id: 'yes', run: async () => ({ pass: true }) },
-    ] };`);
+  it('fails a step that does not return pass true, and one that throws, and runs on', async () => {
+    const f = signedOutSteps(`{ id: 'no', run: async () => ({ pass: false, observed: 'seen' }) }, { id: 'truthy', run: async () => ({ pass: 1 }) }, { id: 'throws', run: async () => { throw new Error('boom'); } }, { id: 'yes', run: async () => ({ pass: true }) }`);
     const r = await harness.runWalk(opts(f), internal());
     assert.strictEqual(r.status, 'fail');
-    assert.deepStrictEqual(r.steps.map((s) => [s.result, s.observed]), [['FAIL', 'seen'], ['PASS', null]]);
+    assert.strictEqual(r.stopReason, null);
+    assert.deepStrictEqual(r.steps.map((s) => [s.result, s.observed, s.error]), [['FAIL', 'seen', null], ['FAIL', null, null], ['FAIL', null, 'boom'], ['PASS', null, null]]);
+  });
+
+  it('exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line', async () => {
+    state.session = {};
+    const run = (f, out) =>
+      new Promise((resolve) => {
+        const child = spawn(process.execPath, [HARNESS, '--steps', f, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', out], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let stdout = '';
+        let stderr = '';
+        child.stdout.on('data', (d) => (stdout += d));
+        child.stderr.on('data', (d) => (stderr += d));
+        child.on('close', (status) => resolve({ status, stdout, stderr }));
+      });
+    const pass = await run(stepFile(ONE_STEP), freshOut());
+    assert.strictEqual(pass.status, 0, pass.stderr);
+    assert.match(pass.stdout, /^open PASS\nstatus pass; writes 0; result /);
+    const fail = await run(signedOutSteps(`{ id: 'no', run: async () => ({ pass: false }) }`), freshOut());
+    assert.strictEqual(fail.status, 1, fail.stderr);
+    assert.match(fail.stdout, /status fail/);
+    const out = freshOut();
+    fs.mkdirSync(out);
+    fs.writeFileSync(path.join(out, 'x'), '');
+    const refused = await run(stepFile(ONE_STEP), out);
+    assert.strictEqual(refused.status, 2);
+    assert.match(refused.stderr, /refused: --out .* is not empty/);
   });
 });
 
 describe('walk-harness write counter', () => {
-  const WRITER = `module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [
-    { id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate(() => fetch('/api/thing', { method: 'POST', body: '{}' }).then((r) => r.status, () => 'blocked')); return { pass: true, observed: s }; } },
-    { id: 'after', run: async (c) => { await c.page.goto(c.url('/after-write')); return { pass: true }; } },
-  ] };`;
+  const WRITER = `{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate(() => fetch('/api/thing', { method: 'POST', body: '{}' }).then((r) => r.status, () => 'blocked')); return { pass: true, observed: s }; } },
+    { id: 'after', run: async (c) => { await c.page.goto(c.url('/after-write')); return { pass: true }; } }`;
 
   it('counts and lists each non-GET to the site and lets it through off production', async () => {
     state.posts = [];
-    const r = await harness.runWalk(opts(stepFile(WRITER)), internal());
+    const r = await harness.runWalk(opts(signedOutSteps(WRITER)), internal());
     assert.strictEqual(r.header.production, false);
     assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.strictEqual(r.steps[0].observed, 200);
     assert.strictEqual(r.writes.count, 1);
     assert.strictEqual(r.writes.requests[0].method, 'POST');
+    assert.strictEqual(r.writes.requests[0].aborted, false);
     assert.match(r.writes.requests[0].url, /\/api\/thing$/);
     assert.deepStrictEqual(state.posts, ['POST 127.0.0.1/api/thing']);
+  });
+
+  it('does not count a write to another origin', async () => {
+    state.posts = [];
+    const f = signedOutSteps(`{ id: 'elsewhere', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).then((r) => r.status, () => 'blocked'), 'http://localhost:${port}/api/other'); return { pass: true, observed: s }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.strictEqual(r.steps[0].observed, 200);
+    assert.strictEqual(r.writes.count, 0);
+    assert.deepStrictEqual(state.posts, ['POST localhost/api/other']);
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {
     state.posts = [];
     state.hits = [];
-    const r = await harness.runWalk(opts(stepFile(WRITER), { base: 'http://hooks.gg' }), internal());
+    const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://hooks.gg' }), internal());
     assert.strictEqual(r.header.production, true);
     assert.strictEqual(r.header.served.status, 200);
     assert.strictEqual(r.status, 'stopped');
