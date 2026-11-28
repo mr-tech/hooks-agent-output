@@ -1,0 +1,27 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0b71bc46-2347-4c1d-b527-c2809cf13001/scratchpad/mut-work/generated/20261127T233533Z-p3434199/mutant-8
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx (23 tests | 23 failed) 512ms
+     × one Left from the line end stops before b 95ms
+     × a second Left crosses the emoji 25ms
+     × one Right from the line start stops after a 40ms
+     × a second Right crosses the emoji 18ms
+     × one Left from the line end stops before b 19ms
+     × a second Left crosses the emoji 16ms
+     × one Right from the line start stops after a 14ms
+     × a second Right crosses the emoji 18ms
+     × one Left from the line end stops before b 18ms
+     × a second Left crosses the emoji 17ms
+     × one Right from the line start stops after a 13ms
+     × a second Right crosses the emoji 15ms
+     × one Left over a plain letter 17ms
+     × two Lefts from the end of two emoji side by side stop between them 18ms
+     × three Lefts from the end of two emoji side by side cross both 20ms
+     × two Rights from the start of two emoji side by side stop between them 17ms
+     × three Rights from the start of two emoji side by side cross both 17ms
+     × one Left from a line start crosses the line break 17ms
+     × two Lefts from a line start cross the line break and the emoji before it 17ms
+     × one Right from a line end crosses the line break 15ms
+     × two Rights from a line end cross the line break and the emoji after it 16ms
+     × Backspace with the caret after it 22ms
+     × Delete with the caret before it 27ms

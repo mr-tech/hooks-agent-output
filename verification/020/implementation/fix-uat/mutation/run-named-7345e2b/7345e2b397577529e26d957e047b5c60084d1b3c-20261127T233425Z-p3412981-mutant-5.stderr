@@ -1,0 +1,19 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a double click on the picture selects the emoji
+AssertionError: expected 'a🙂b' to be 'avb' // Object.is equality
+
+Expected: "avb"
+Received: "a🙂b"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:70:35
+     68|     await clickPicture(mounted, 0, 2);
+     69|     await pressCharacter(mounted, 'v');
+     70|     expect(mounted.writes.at(-1)).toBe('avb');
+       |                                   ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

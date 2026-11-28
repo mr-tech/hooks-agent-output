@@ -1,0 +1,23 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a triple click on the picture selects its whole line
+AssertionError: expected 'avb\nc' to be 'v\nc' // Object.is equality
+
+- Expected
++ Received
+
+- v
++ avb
+  c
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:77:35
+     75|     await clickPicture(mounted, 0, 3);
+     76|     await pressCharacter(mounted, 'v');
+     77|     expect(mounted.writes.at(-1)).toBe('v\nc');
+       |                                   ^
+     78|   });
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

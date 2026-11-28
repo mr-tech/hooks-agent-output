@@ -1,0 +1,79 @@
+== selection routes at 5b06c2e: git grep -n -E 'Transforms\.(select|move|collapse|deselect)|isSelectable|onClick|onSelectionChange|selectionchange|set_selection' -- src/components/SlateEditor ':(exclude)src/components/SlateEditor/**/__tests__/**'
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:29:  await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [line])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:40:  await act(async () => { Transforms.select(editor, range); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:52:    Transforms.select(editor, at(editor));
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:99:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [0])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:124:    await act(async () => { Transforms.select(mounted.editor, range([[0, 0], 1], [[0, 0], 3])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:136:    await act(async () => { Transforms.select(mounted.editor, selected); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:145:    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:183:    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [0, 1])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:47:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [0])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:55:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [3])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx:72:    await act(async () => { Transforms.select(editor, Editor.end(editor, [])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:51:    await act(async () => { Transforms.select(mounted.editor, Editor.range(mounted.editor, [])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:73:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:90:    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [line])); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:103:    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+5b06c2e:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:111:    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:24:  Transforms.select(editor, at);
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:64:    (editor, lines) => { Transforms.select(editor, endOf(lineTwo)(editor, lines)); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:86:    (editor, lines) => { Transforms.select(editor, endOf(middleOf)(editor, lines)); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:103:    (editor, lines) => { Transforms.select(editor, startOf(lineZero)(editor, lines)); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:135:    (editor, lines) => { Transforms.select(editor, endOf(lineZero)(editor, lines)); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:145:    (editor) => { Transforms.select(editor, AFTER_FIRST_CHARACTER); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:155:    (editor) => { Transforms.select(editor, AFTER_FIRST_CHARACTER); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:165:    (editor) => { Transforms.select(editor, AFTER_FIRST_CHARACTER); backspace(editor); },
+5b06c2e:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:63:  Transforms.select(editor, point);
+5b06c2e:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:82:  Transforms.select(editor, Editor.start(editor, []));
+5b06c2e:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:45:  act(() => { Transforms.select(editor, Editor.end(editor, [])); });
+5b06c2e:src/components/SlateEditor/index.tsx:82:          Transforms.select(editor, Editor.end(editor, []));
+5b06c2e:src/components/SlateEditor/utils/onChange.ts:14:  const isSelectionChange = editor.operations.every((op) => op.type === 'set_selection');
+5b06c2e:src/components/SlateEditor/utils/onChange.ts:29:        Transforms.select(editor, {
+5b06c2e:src/components/SlateEditor/utils/withPasses.ts:241:  Transforms.select(editor, next);
+5b06c2e:src/components/SlateEditor/utils/withPasses.ts:330:    const edited = editor.operations.some((op) => op.type !== 'set_selection');
+count: 32
+== selection routes at 7345e2b: git grep -n -E 'Transforms\.(select|move|collapse|deselect)|isSelectable|onClick|onSelectionChange|selectionchange|set_selection' -- src/components/SlateEditor ':(exclude)src/components/SlateEditor/**/__tests__/**'
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx:22:  await act(async () => { Transforms.select(editor, point); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx:72:    await act(async () => { Transforms.select(mounted.editor, { path: [...point.path], offset: point.offset }); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:99:    await act(async () => { Transforms.select(mounted.editor, { path: [...point.path], offset: point.offset }); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:29:  await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [line])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:40:  await act(async () => { Transforms.select(editor, range); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:52:    Transforms.select(editor, at(editor));
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:99:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [0])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:124:    await act(async () => { Transforms.select(mounted.editor, range([[0, 0], 1], [[0, 0], 3])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:136:    await act(async () => { Transforms.select(mounted.editor, selected); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:145:    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:183:    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [0, 1])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:47:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [0])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx:55:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [3])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx:72:    await act(async () => { Transforms.select(editor, Editor.end(editor, [])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:51:    await act(async () => { Transforms.select(mounted.editor, Editor.range(mounted.editor, [])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:73:    await act(async () => { Transforms.select(mounted.editor, Editor.end(mounted.editor, [])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:90:    await act(async () => { Transforms.select(mounted.editor, Editor.start(mounted.editor, [line])); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:103:    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+7345e2b:src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:111:    await act(async () => { Transforms.select(mounted.editor, { path: [0, 0], offset: 1 }); });
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:24:  Transforms.select(editor, at);
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:64:    (editor, lines) => { Transforms.select(editor, endOf(lineTwo)(editor, lines)); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:86:    (editor, lines) => { Transforms.select(editor, endOf(middleOf)(editor, lines)); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:103:    (editor, lines) => { Transforms.select(editor, startOf(lineZero)(editor, lines)); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:135:    (editor, lines) => { Transforms.select(editor, endOf(lineZero)(editor, lines)); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:145:    (editor) => { Transforms.select(editor, AFTER_FIRST_CHARACTER); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:155:    (editor) => { Transforms.select(editor, AFTER_FIRST_CHARACTER); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/fenceAndQuoteKeystrokes.ts:165:    (editor) => { Transforms.select(editor, AFTER_FIRST_CHARACTER); backspace(editor); },
+7345e2b:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:63:  Transforms.select(editor, point);
+7345e2b:src/components/SlateEditor/__tests__/helpers/keystrokes.ts:82:  Transforms.select(editor, Editor.start(editor, []));
+7345e2b:src/components/SlateEditor/__tests__/helpers/mountedEditor.tsx:45:  act(() => { Transforms.select(editor, Editor.end(editor, [])); });
+7345e2b:src/components/SlateEditor/index.tsx:17:  decorator, flattenNodeText, getInitialValue, onClick, onCopy, onKeyDown, renderElementFactory,
+7345e2b:src/components/SlateEditor/index.tsx:81:          Transforms.select(editor, Editor.end(editor, []));
+7345e2b:src/components/SlateEditor/index.tsx:134:          onClick={useMemo(() => onClick(editor), [])}
+7345e2b:src/components/SlateEditor/utils/index.tsx:4:export { default as onClick } from './onClick';
+7345e2b:src/components/SlateEditor/utils/onClick.ts:15:  Transforms.select(editor, Editor.range(editor, before, Editor.start(editor, Path.next(path))));
+7345e2b:src/components/SlateEditor/utils/withPasses.ts:241:  Transforms.select(editor, next);
+7345e2b:src/components/SlateEditor/utils/withPasses.ts:310:    getDirtyPaths, isInline, isSelectable, isVoid,
+7345e2b:src/components/SlateEditor/utils/withPasses.ts:314:  editor.isSelectable = (element) => !isEmojiElement(element) && isSelectable(element);
+7345e2b:src/components/SlateEditor/utils/withPasses.ts:333:    const edited = editor.operations.some((op) => op.type !== 'set_selection');
+count: 39
+== CR-9 class at 5b06c2e: git grep -n 'onValueChange=\|onSelectionChange=' -- src ':(exclude)**/__tests__/**'
+5b06c2e:src/components/SlateEditor/index.tsx:121:        onValueChange={changeValue}
+== CR-9 class at 7345e2b: git grep -n 'onValueChange=\|onSelectionChange=' -- src ':(exclude)**/__tests__/**'
+7345e2b:src/components/SlateEditor/index.tsx:120:        onValueChange={changeValue}

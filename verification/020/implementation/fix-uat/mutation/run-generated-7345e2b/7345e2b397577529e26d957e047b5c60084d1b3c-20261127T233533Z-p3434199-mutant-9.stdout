@@ -1,0 +1,22 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0b71bc46-2347-4c1d-b527-c2809cf13001/scratchpad/mut-work/generated/20261127T233533Z-p3434199/mutant-9
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx (23 tests | 12 failed) 597ms
+     × a second Left crosses the emoji 33ms
+     × a second Right crosses the emoji 17ms
+     × a second Left crosses the emoji 15ms
+     × a second Right crosses the emoji 18ms
+     × a second Left crosses the emoji 19ms
+     × a second Right crosses the emoji 17ms
+     × two Lefts from the end of two emoji side by side stop between them 19ms
+     × three Lefts from the end of two emoji side by side cross both 28ms
+     × two Rights from the start of two emoji side by side stop between them 19ms
+     × three Rights from the start of two emoji side by side cross both 28ms
+     × two Lefts from a line start cross the line break and the emoji before it 25ms
+     × two Rights from a line end cross the line break and the emoji after it 16ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  12 failed | 35 passed (47)
+   Start at  23:56:14
+   Duration  2.96s (transform 939ms, setup 56ms, import 2.80s, tests 1.22s, environment 1.47s)
+

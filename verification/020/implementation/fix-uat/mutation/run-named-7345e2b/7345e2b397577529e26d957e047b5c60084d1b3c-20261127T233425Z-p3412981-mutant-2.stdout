@@ -1,0 +1,23 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/0b71bc46-2347-4c1d-b527-c2809cf13001/scratchpad/mut-work/named/20261127T233425Z-p3412981/mutant-2
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx (24 tests | 13 failed) 490ms
+     × a key typed next replaces it, and the key after lands after the first 93ms
+     × a key typed next replaces it, and the key after lands after the first 19ms
+     × a key typed next replaces it, and the key after lands after the first 15ms
+     × the first of two side by side 17ms
+     × the second of two side by side 14ms
+     × one at the line start 13ms
+     × one at the line end 14ms
+     × one on a second line 13ms
+     × a click on a Unicode emoji drawn as a picture selects it 13ms
+     × a click on an emoji typed as a name drawn as a picture selects it 14ms
+     × a click on a custom emoji drawn as a picture selects it 11ms
+     × a click on an animated custom emoji drawn as a picture selects it 12ms
+     × a double click on the picture selects the emoji 11ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  13 failed | 34 passed (47)
+   Start at  23:34:37
+   Duration  2.79s (transform 913ms, setup 47ms, import 2.81s, tests 992ms, environment 1.41s)
+

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "emoji elements selectable again, as at 5b06c2e",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "  editor.isSelectable = (element) => !isEmojiElement(element) && isSelectable(element);\n",
+  "new": "  editor.isSelectable = (element) => isSelectable(element);\n",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the click handler not wired into the editable",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "          onClick={useMemo(() => onClick(editor), [])}\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "a triple click handled as a single click (the detail guard dropped)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "event.detail >= TRIPLE_CLICK || ",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the detail guard's boundary moved up (> instead of >=)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "event.detail >= TRIPLE_CLICK",
+  "new": "event.detail > TRIPLE_CLICK",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the detail guard's boundary moved down (a double click not handled)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "event.detail >= TRIPLE_CLICK",
+  "new": "event.detail >= TRIPLE_CLICK - 1",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the target-is-a-node guard dropped",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " || !(event.target instanceof Node)) return;",
+  "new": ") return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the editor-node guard dropped",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "new": "if (!isEmojiElement(node)) return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the emoji guard dropped (any clicked node is selected as if an emoji)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "new": "if (Editor.isEditor(node)) return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the click puts a collapsed caret after the element",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "Editor.range(editor, before, Editor.start(editor, Path.next(path)))",
+  "new": "Editor.range(editor, Editor.start(editor, Path.next(path)))",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the click puts a collapsed caret before the element",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "Editor.range(editor, before, Editor.start(editor, Path.next(path)))",
+  "new": "Editor.range(editor, before)",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ },
+ {
+  "id": "the click handled but left to slate-react (no preventDefault)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "  event.preventDefault();\n",
+  "new": "",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx",
+   "src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx"
+  ]
+ }
+]

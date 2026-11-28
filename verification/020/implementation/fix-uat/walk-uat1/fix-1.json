@@ -1,0 +1,385 @@
+{
+ "run": "fix-1",
+ "base": "http://127.0.0.1:3120",
+ "rows": [
+  {
+   "case": "(i) click, v, z",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "avb",
+    "avzb"
+   ],
+   "expected": [
+    "avb",
+    "avzb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(i) click, v, z",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "avb",
+    "avzb"
+   ],
+   "expected": [
+    "avb",
+    "avzb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(i) click, v, z",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "avb",
+    "avzb"
+   ],
+   "expected": [
+    "avb",
+    "avzb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(ii) click, Backspace, z",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "ab",
+    "azb"
+   ],
+   "expected": [
+    "ab",
+    "azb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(ii) click, Backspace, z",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "ab",
+    "azb"
+   ],
+   "expected": [
+    "ab",
+    "azb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(ii) click, Backspace, z",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "ab",
+    "azb"
+   ],
+   "expected": [
+    "ab",
+    "azb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(iii) click, Delete, z",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "ab",
+    "azb"
+   ],
+   "expected": [
+    "ab",
+    "azb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(iii) click, Delete, z",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "ab",
+    "azb"
+   ],
+   "expected": [
+    "ab",
+    "azb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(iii) click, Delete, z",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "ab",
+    "azb"
+   ],
+   "expected": [
+    "ab",
+    "azb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(iv) End, Left, Left, y",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "ay🙂b"
+   ],
+   "expected": [
+    "ay🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(iv) End, Left, Left, y",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "ay🙂b"
+   ],
+   "expected": [
+    "ay🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(iv) End, Left, Left, y",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "ay🙂b"
+   ],
+   "expected": [
+    "ay🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(v) Home, Right, Right, w",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂wb"
+   ],
+   "expected": [
+    "a🙂wb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(v) Home, Right, Right, w",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂wb"
+   ],
+   "expected": [
+    "a🙂wb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "(v) Home, Right, Right, w",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂wb"
+   ],
+   "expected": [
+    "a🙂wb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "End, Left, z",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂zb"
+   ],
+   "expected": [
+    "a🙂zb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "End, Left, z",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂zb"
+   ],
+   "expected": [
+    "a🙂zb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "End, Left, z",
+   "rep": 2,
+   "start": "a🙂zba🙂b",
+   "reads": [
+    "a🙂zba🙂zb"
+   ],
+   "expected": [
+    "a🙂zb"
+   ],
+   "pass": false
+  },
+  {
+   "case": "Home, Right, x",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "ax🙂b"
+   ],
+   "expected": [
+    "ax🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "Home, Right, x",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "ax🙂b"
+   ],
+   "expected": [
+    "ax🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "Home, Right, x",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "ax🙂b"
+   ],
+   "expected": [
+    "ax🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "click second of two, v",
+   "rep": 0,
+   "start": "a🙂🙂b",
+   "reads": [
+    "a🙂vb"
+   ],
+   "expected": [
+    "a🙂vb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "click second of two, v",
+   "rep": 1,
+   "start": "a🙂🙂b",
+   "reads": [
+    "a🙂vb"
+   ],
+   "expected": [
+    "a🙂vb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "click second of two, v",
+   "rep": 2,
+   "start": "a🙂🙂b",
+   "reads": [
+    "a🙂vb"
+   ],
+   "expected": [
+    "a🙂vb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "End, three Lefts over two, y",
+   "rep": 0,
+   "start": "a🙂🙂b",
+   "reads": [
+    "ay🙂🙂b"
+   ],
+   "expected": [
+    "ay🙂🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "End, three Lefts over two, y",
+   "rep": 1,
+   "start": "a🙂🙂b",
+   "reads": [
+    "ay🙂🙂b"
+   ],
+   "expected": [
+    "ay🙂🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "End, three Lefts over two, y",
+   "rep": 2,
+   "start": "a🙂🙂b",
+   "reads": [
+    "ay🙂🙂b"
+   ],
+   "expected": [
+    "ay🙂🙂b"
+   ],
+   "pass": true
+  },
+  {
+   "case": "no click: End, Left, v keeps the emoji",
+   "rep": 0,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂vb"
+   ],
+   "expected": [
+    "a🙂vb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "no click: End, Left, v keeps the emoji",
+   "rep": 1,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂vb"
+   ],
+   "expected": [
+    "a🙂vb"
+   ],
+   "pass": true
+  },
+  {
+   "case": "no click: End, Left, v keeps the emoji",
+   "rep": 2,
+   "start": "a🙂b",
+   "reads": [
+    "a🙂vb"
+   ],
+   "expected": [
+    "a🙂vb"
+   ],
+   "pass": true
+  }
+ ],
+ "errs": []
+}
