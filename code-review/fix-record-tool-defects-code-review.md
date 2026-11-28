@@ -2,7 +2,7 @@
 ID: n/a
 Origin: fix-record-tool-defects
 UUID: 59a3b783
-Reviewed-At: "b77bea8 — repos=agent-output; the four chain paths are byte-identical at HEAD 255cd40f (git diff --quiet b77bea8 HEAD -- <paths> = 0, at start and at end)"
+Reviewed-At: "0c740df — repos=agent-output; Round 1 at b77bea8, carried to 0c740df by sub-entry 1.1 (marker-only delta); the four chain paths are byte-identical at HEAD (git diff --quiet 0c740df HEAD -- <paths> = 0)"
 Status: In Review
 Round: 1
 Verdict: APPROVED_WITH_COMMENTS
@@ -20,6 +20,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | Date (UTC) | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-28T21:51 | fixer-fix-record-tool-defects (brief `steering/fix-record-tool-defects-brief-code-reviewer.md`) | Round 1: review `b77bea8`, run both test files and the red tests | Round 1, APPROVED_WITH_COMMENTS at `b77bea8`. Both suites green (exit 0), red tests red at base, 5/5 controls reproduced, `down` attacked over real docker. 16 production lines. CR-1 LOW pre-existing, routed to `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` |
+| 2026-11-28T22:06 | steering-hooks-cleanup (message: delta b77bea8..0c740df, fixer document at 08fa5c6) | Round 1 sub-entry 1.1: does the verdict carry to 0c740df | Round 1 sub-entry 1.1: APPROVED_WITH_COMMENTS carries to `0c740df`, marker-only delta, suites re-run green; Reviewed-At moved to `0c740df` |
 
 ## Scope and stage start
 
@@ -172,6 +173,28 @@ directly over the `b77bea8` blobs (`review/comment-gate-b77bea8.txt`).
   - The added header lines are the script's usage text.
   - The `# Review state: pending review at 1cd8274` line is the marker `fixer.md` requires on an unreviewed record tool.
 
+## Sub-entry 1.1 — marker commit `0c740df` (Round 1)
+
+- **Delta read:** `git diff b77bea8 0c740df -- tools`. The chain's paths carry one commit, `0c740df`, with 2 lines:
+  - `website-dependency-audit.js`: `const REVIEW = 'reviewed'`. `REVIEW` has one reader, the `USAGE` text's `Review state:` line.
+  - `uat-local-stack.sh`: the `# Review state: reviewed` comment line. It is never executed.
+  
+  No test file names either marker (`git grep` over both test files at `0c740df`: 0). Production lines added in this sub-entry: 1 per tool,
+  so the largest round count stays 16.
+- **Foreign commit in the range:** the range also holds `393f6801`, which adds two settings to `tools/check-repo.js`. That file is
+  outside the chain's paths and is not under this verdict.
+- **Run at `0c740df`** (`review/run-suites.sh 0c740df 1cd8274e`, output in `verification/fix-record-tool-defects/review/runs-0c740df/`):
+  | Form | File | Exit | tests / pass / fail |
+  |---|---|---|---|
+  | tip | audit | 0 | 27 / 27 / 0 |
+  | tip | stack | 0 | 111 / 111 / 0 |
+  | red | audit | 1 | 27 / 25 / 2 |
+  | red | stack | 1 | 111 / 104 / 7 |
+
+  These counts are identical to Round 1.
+- **Result:** the delta touches no behaviour and no finding's scope, so no new round opens. The Round 1 verdict, APPROVED_WITH_COMMENTS,
+  carries to `0c740df`, and `Reviewed-At` moves there. CR-1 is unchanged and still routed.
+
 ## Findings
 
 ### Critical
@@ -213,7 +236,7 @@ CR-1 LOW Round 1
 
 ## Verdict
 
-**Status**: APPROVED_WITH_COMMENTS, at `b77bea8` (agent-output).
+**Status**: APPROVED_WITH_COMMENTS, at `b77bea8` (agent-output). Carried to `0c740df` by sub-entry 1.1.
 **Rationale**:
 - Both scope items are met at their sites, and the class sweeps find no other member in `tools/`.
 - Each preserved behaviour has a control that turns its named test red, and I re-ran every control.
@@ -222,7 +245,7 @@ CR-1 LOW Round 1
 - The one finding is LOW and pre-existing in shape, and it is routed.
 
 This verdict reads the rulings block 2026-11-28T21:35:27Z and the implementation document at `90d34fc9`. A change to any of the four
-chain paths after `b77bea8` expires it.
+chain paths after `0c740df` expires it.
 
 ## Required Actions
 
