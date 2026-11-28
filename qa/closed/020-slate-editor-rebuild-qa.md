@@ -1193,7 +1193,7 @@ Written 2026-11-28T02:39 by qa-hooks-020. This pass refreshes the M2 verdict, wh
   - Every obligation of the re-key is present.
 - **Helper policy.** The closed emoji-picker stub had its third copy with QA's case, so it was lifted (`ad0d18e`). The attach sequence had its third copy at the same commit, so it was lifted as `attachMounted` at `4dcbf7d` (CR-12, LOW, QA's own). Pass sets are identical across the lift.
 
-### Mutation sweep (captures `verification/020/qa/phase2/fix-uat2/sweep/`, runner `qa/phase2/sweep/run-sweep.sh`, helper-run)
+### Mutation sweep (captures `verification/020/qa/phase2/fix-uat2/sweep/`, runner `verification/020/qa/phase2/sweep/run-sweep.sh`, helper-run)
 
 The production code this round changed, `e97cc3b..8aa08a7` over production paths only:
 - `mutant-gen.js --range e97cc3b..5b06c2e` gives 2 mutants, both `index.tsx:68`.

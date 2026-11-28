@@ -1,0 +1,286 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/29b2a728-c130-42b3-a092-bb50bfb14fb2/scratchpad/x4dc
+
+other-lines-time {"key":"plain|200|third backtick at the end of line 2","roundMediansMs":[7.830621000000008,5.914984000000004,5.897328000000016,4.796035999999958,5.954827000000023],"medianOfRoundsMs":5.914984000000004,"baseMs":4.948,"ratio":1.1954292643492328,"roundLoads":[5.71,5.71,5.71,5.71,5.71]}
+other-lines-time {"key":"plain|200|Backspace at the end of ``` on line 2","roundMediansMs":[6.397006000000147,4.829377999999906,4.872159000000011,4.957652000000053,4.705275000000256],"medianOfRoundsMs":4.872159000000011,"baseMs":5.513,"ratio":0.8837582078723037,"roundLoads":[5.71,5.71,5.71,5.71,5.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick at the end of line 2' 1031ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  5.0128  152.10  235.55  199.49  228.55  235.55  235.55  235.55  ±21.22%        5
+other-lines-time {"key":"plain|200|third backtick closing a fence mid-text","roundMediansMs":[2.9530039999999644,2.7810379999996258,2.65108999999984,2.7110130000000936,2.644217000000026],"medianOfRoundsMs":2.7110130000000936,"baseMs":3.301,"ratio":0.8212702211451358,"roundLoads":[5.65,5.65,5.65,5.65,5.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of ``` on line 2' 915ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  5.4757  166.37  216.07  182.63  178.45  216.07  216.07  216.07  ±13.10%        5
+other-lines-time {"key":"plain|200|Backspace at the end of the closing ``` mid-text","roundMediansMs":[3.0807270000000244,2.729819000000134,2.500086999999894,2.7942360000001827,2.866041000000223],"medianOfRoundsMs":2.7942360000001827,"baseMs":3.342,"ratio":0.8360969479354227,"roundLoads":[5.65,5.65,5.65,5.65,5.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick closing a fence mid-te…' 619ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  8.1400  115.39  140.03  122.85  122.28  140.03  140.03  140.03  ±10.17%        5
+other-lines-time {"key":"plain|200|> typed making \">>> a\" on line 0","roundMediansMs":[6.82218899999998,5.865435000000161,5.970872999999756,6.220412000000124,5.539262000000235],"medianOfRoundsMs":5.970872999999756,"baseMs":5.659,"ratio":1.0551109736702167,"roundLoads":[5.65,5.65,5.65,5.65,5.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of the closing `…' 530ms
+     name         hz      min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  9.4640  95.3436  112.30  105.66  111.97  112.30  112.30  112.30  ±8.46%        5
+other-lines-time {"key":"plain|200|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[6.112075000000004,5.615265999999792,5.660858000000189,5.743530000000646,5.915006000000176],"medianOfRoundsMs":5.743530000000646,"baseMs":5.343,"ratio":1.074963503649756,"roundLoads":[5.65,5.65,5.65,5.65,5.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > '> typed making ">>> a" on line 0' 945ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  5.3051  172.51  209.89  188.50  193.02  209.89  209.89  209.89  ±9.42%        5
+other-lines-time {"key":"plain|2048|third backtick at the end of line 2","roundMediansMs":[77.36787400000048,74.06107599999996,72.794715,72.63732499999969,75.7023449999997],"medianOfRoundsMs":74.06107599999996,"baseMs":81.986,"ratio":0.9033380821115795,"growth":12.52092583851451,"roundLoads":[5.65,5.6,5.6,5.6,5.79]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace unmaking ">>> a" on line 0' 1410ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  3.5620  258.36  321.48  280.74  300.26  321.48  321.48  321.48  ±12.65%        5
+other-lines-time {"key":"plain|2048|Backspace at the end of ``` on line 2","roundMediansMs":[77.17234199999803,73.93777799999953,75.29032200000074,75.14009299999816,74.10955399999875],"medianOfRoundsMs":75.14009299999816,"baseMs":88.564,"ratio":0.848427047107156,"growth":15.422340075518472,"roundLoads":[5.79,5.65,5.68,5.68,5.54]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'third backtick at the end of line 2' 10464ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.4781  1,979.76  2,223.01  2,091.64  2,192.74  2,223.01  2,223.01  2,223.01  ±6.46%        5
+other-lines-time {"key":"plain|2048|third backtick closing a fence mid-text","roundMediansMs":[41.07044200000382,50.08435499999905,39.12739999999758,40.400610000004235,40.88035099999979],"medianOfRoundsMs":40.88035099999979,"baseMs":49.226,"ratio":0.8304625807500059,"growth":15.079363691726444,"roundLoads":[5.54,5.5,5.5,5.38,5.38]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'Backspace at the end of ``` on line 2' 15501ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.3226  3,066.20  3,125.84  3,099.61  3,124.77  3,125.84  3,125.84  3,125.84  ±1.19%        5
+other-lines-time {"key":"plain|2048|Backspace at the end of the closing ``` mid-text","roundMediansMs":[37.84779300000082,36.10656200000085,38.84541000000172,38.581813999997394,37.70960300000297],"medianOfRoundsMs":37.84779300000082,"baseMs":46.701,"ratio":0.8104278923363701,"growth":13.54495218013022,"roundLoads":[5.19,5.19,5.19,5.33,5.33]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'third backtick closing a fence mid-te…' 11739ms
+     name         hz       min       max      mean       p75       p99      p995      p999      rme  samples
+   · settles  0.4261  2,156.79  2,782.75  2,347.12  2,280.43  2,782.75  2,782.75  2,782.75  ±13.13%        5
+other-lines-time {"key":"plain|2048|> typed making \">>> a\" on line 0","roundMediansMs":[74.49700600000506,73.48855200000253,75.05216100000689,73.166956999994,73.5931219999984],"medianOfRoundsMs":73.5931219999984,"baseMs":86.969,"ratio":0.8461994733755523,"growth":12.325353763176912,"roundLoads":[5.33,5.15,5.15,5.37,5.37]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'Backspace at the end of the closing `…' 8179ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.6114  1,560.82  1,702.13  1,635.63  1,658.79  1,702.13  1,702.13  1,702.13  ±4.04%        5
+other-lines-time {"key":"plain|2048|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[76.41979199999332,74.7935839999991,77.99028800000087,75.30952900000557,77.56344500000705],"medianOfRoundsMs":76.41979199999332,"baseMs":83.939,"ratio":0.9104205673166624,"growth":13.305370042462513,"roundLoads":[5.18,5.18,5.65,5.6,5.6]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > '> typed making ">>> a" on line 0' 10638ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.4702  2,043.64  2,236.79  2,126.62  2,140.97  2,236.79  2,236.79  2,236.79  ±4.24%        5
+other-lines-time {"key":"emoji|200|third backtick at the end of line 2","roundMediansMs":[5.030366999999387,4.199554999999236,3.9858430000022054,4.127363999999943,4.198149000003468],"medianOfRoundsMs":4.198149000003468,"baseMs":5.462,"ratio":0.7686102160387163,"roundLoads":[5.47,5.47,5.47,5.47,5.47]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'Backspace unmaking ">>> a" on line 0' 17131ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.2919  3,320.25  3,532.70  3,425.61  3,471.34  3,532.70  3,532.70  3,532.70  ±3.00%        5
+other-lines-time {"key":"emoji|200|Backspace at the end of ``` on line 2","roundMediansMs":[5.0724259999988135,4.6759040000033565,5.114879000000656,4.992942000011681,4.962211000005482],"medianOfRoundsMs":4.992942000011681,"baseMs":7.305,"ratio":0.6834965092418455,"roundLoads":[5.47,5.47,5.47,5.47,5.47]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'third backtick at the end of line 2' 856ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  5.8608  154.07  207.67  170.62  170.26  207.67  207.67  207.67  ±15.65%        5
+other-lines-time {"key":"emoji|200|third backtick closing a fence mid-text","roundMediansMs":[2.8928950000117766,2.908303000003798,3.1527420000056736,2.651264000000083,2.6685960000031628],"medianOfRoundsMs":2.8928950000117766,"baseMs":4.411,"ratio":0.6558365450038034,"roundLoads":[5.47,5.47,5.47,5.47,5.47]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'Backspace at the end of ``` on line 2' 888ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  5.6413  165.46  188.97  177.26  183.59  188.97  188.97  188.97  ±6.66%        5
+other-lines-time {"key":"emoji|200|Backspace at the end of the closing ``` mid-text","roundMediansMs":[2.7087239999964368,2.9975940000003902,2.6598640000011073,2.883356999998796,2.817012999992585],"medianOfRoundsMs":2.817012999992585,"baseMs":3.508,"ratio":0.8030253705794141,"roundLoads":[5.47,5.47,5.47,5.19,5.19]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'third backtick closing a fence mid-te…' 638ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  7.8573  114.47  132.29  127.27  131.35  132.29  132.29  132.29  ±7.12%        5
+other-lines-time {"key":"emoji|200|> typed making \">>> a\" on line 0","roundMediansMs":[7.221158000000287,6.619779999993625,6.974466999992728,6.1891689999902155,6.69829299999401],"medianOfRoundsMs":6.69829299999401,"baseMs":7.391,"ratio":0.906276958462185,"roundLoads":[5.19,5.19,5.19,5.19,5.19]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'Backspace at the end of the closing `…' 644ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  7.7905  116.31  134.33  128.36  133.85  134.33  134.33  134.33  ±7.24%        5
+other-lines-time {"key":"emoji|200|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[7.160959999993793,7.171386999994866,7.3028099999937695,7.395650999998907,7.054462000000058],"medianOfRoundsMs":7.171386999994866,"baseMs":7.257,"ratio":0.9882027008398603,"roundLoads":[5.19,5.19,5.19,5.5,5.5]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > '> typed making ">>> a" on line 0' 1183ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  4.2315  214.50  270.78  236.32  242.41  270.78  270.78  270.78  ±11.38%        5
+other-lines-time {"key":"emoji|1000|third backtick at the end of line 2","roundMediansMs":[28.309210999999777,28.556054000000586,28.692594000007375,30.054088999997475,30.463661000001593],"medianOfRoundsMs":28.692594000007375,"baseMs":32.602,"ratio":0.8800869271826077,"roundLoads":[5.5,5.5,5.22,5.22,5.22]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'Backspace unmaking ">>> a" on line 0' 6684ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.7482  1,283.36  1,420.23  1,336.49  1,369.44  1,420.23  1,420.23  1,420.23  ±5.28%        5
+other-lines-time {"key":"emoji|1000|Backspace at the end of ``` on line 2","roundMediansMs":[31.67891000000236,30.278776999999536,29.765157000001636,30.069831000000704,30.207003999996232],"medianOfRoundsMs":30.207003999996232,"baseMs":40.764,"ratio":0.7410215876753073,"roundLoads":[5.22,5.04,5.04,5.04,5.04]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'third backtick at the end of line 2' 5822ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.8598  1,123.80  1,210.14  1,163.12  1,183.72  1,210.14  1,210.14  1,210.14  ±3.82%        5
+other-lines-time {"key":"emoji|1000|third backtick closing a fence mid-text","roundMediansMs":[16.187063999997918,17.09577800000261,16.818843999993987,16.011740000001737,16.34673199999088],"medianOfRoundsMs":16.34673199999088,"baseMs":22.974,"ratio":0.7115318185771254,"roundLoads":[5.04,5.04,5.04,5.04,5.04]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'Backspace at the end of ``` on line 2' 5767ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.8673  1,137.61  1,188.99  1,153.04  1,154.56  1,188.99  1,188.99  1,188.99  ±2.29%        5
+other-lines-time {"key":"emoji|1000|Backspace at the end of the closing ``` mid-text","roundMediansMs":[15.558215999990352,15.873118999996223,15.575041999996756,15.801233999998658,15.896513999992749],"medianOfRoundsMs":15.801233999998658,"baseMs":18.898,"ratio":0.8361326066249687,"roundLoads":[5.04,5.04,4.79,4.79,4.79]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'third backtick closing a fence mid-te…' 3981ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  1.2576  768.41  837.41  795.18  806.98  837.41  837.41  837.41  ±4.38%        5
+other-lines-time {"key":"emoji|1000|> typed making \">>> a\" on line 0","roundMediansMs":[38.14062400000694,37.335269999995944,38.120048999990104,37.35265600000275,38.2937099999981],"medianOfRoundsMs":38.120048999990104,"baseMs":43.933,"ratio":0.8676859991348213,"roundLoads":[4.79,4.79,4.73,4.73,4.73]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'Backspace at the end of the closing `…' 3949ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  1.2671  776.75  799.56  789.20  797.65  799.56  799.56  799.56  ±1.58%        5
+other-lines-time {"key":"emoji|1000|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[41.27291199998581,40.13635499999509,41.143817999982275,39.71058000001358,40.08214500002214],"medianOfRoundsMs":40.13635499999509,"baseMs":42.833,"ratio":0.9370428174537178,"roundLoads":[4.73,4.76,4.73,4.91,4.93]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > '> typed making ">>> a" on line 0' 7176ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.6971  1,427.22  1,441.72  1,434.43  1,437.45  1,441.72  1,441.72  1,441.72  ±0.47%        5
+other-lines-time {"key":"empty|200|third backtick at the end of line 2","roundMediansMs":[4.099107999994885,5.17311800000607,5.0289320000156295,4.831298000004608,4.146608000010019],"medianOfRoundsMs":4.831298000004608,"baseMs":5.032,"ratio":0.9601148648657807,"roundLoads":[4.77,4.77,4.77,4.77,4.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'Backspace unmaking ">>> a" on line 0' 38560ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.1297  7,551.36  7,865.78  7,711.28  7,735.56  7,865.78  7,865.78  7,865.78  ±1.84%        5
+other-lines-time {"key":"empty|200|Backspace at the end of ``` on line 2","roundMediansMs":[4.413636000012048,4.301147999998648,4.462563000008231,4.365483000001404,4.392529000004288],"medianOfRoundsMs":4.392529000004288,"baseMs":5.771,"ratio":0.7611382775956139,"roundLoads":[4.77,4.77,4.77,4.77,4.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'third backtick at the end of line 2' 760ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  6.5886  129.62  174.16  151.78  161.17  174.16  174.16  174.16  ±15.07%        5
+other-lines-time {"key":"empty|200|third backtick closing a fence mid-text","roundMediansMs":[2.492067999992287,2.3679640000045765,2.4718419999990147,2.409245999995619,2.39904899999965],"medianOfRoundsMs":2.409245999995619,"baseMs":3.406,"ratio":0.7073534938331236,"roundLoads":[4.77,4.55,4.55,4.55,4.55]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'Backspace at the end of ``` on line 2' 814ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  6.1578  154.95  168.51  162.39  164.57  168.51  168.51  168.51  ±3.86%        5
+other-lines-time {"key":"empty|200|Backspace at the end of the closing ``` mid-text","roundMediansMs":[2.3341120000113733,2.2574770000064746,2.2861919999995735,2.334050000004936,2.25702600000659],"medianOfRoundsMs":2.2861919999995735,"baseMs":3.467,"ratio":0.6594150562444688,"roundLoads":[4.55,4.55,4.55,4.55,4.55]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'third backtick closing a fence mid-te…' 547ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  9.1902  102.92  117.81  108.81  112.07  117.81  117.81  117.81  ±6.94%        5
+other-lines-time {"key":"empty|200|> typed making \">>> a\" on line 0","roundMediansMs":[6.222764000005554,5.502100999990944,5.543820999999298,5.317198000004282,5.487152999994578],"medianOfRoundsMs":5.502100999990944,"baseMs":5.931,"ratio":0.9276852132845969,"roundLoads":[4.55,4.55,4.55,4.55,4.55]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'Backspace at the end of the closing `…' 453ms
+     name          hz      min      max     mean      p75      p99     p995     p999     rme  samples
+   · settles  11.0651  89.4336  92.8150  90.3745  90.1320  92.8150  92.8150  92.8150  ±1.91%        5
+other-lines-time {"key":"empty|200|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[5.438453000009758,5.5771939999831375,5.741989000001922,5.860806000011507,5.80434800000512],"medianOfRoundsMs":5.741989000001922,"baseMs":5.581,"ratio":1.0288459057520019,"roundLoads":[4.55,4.55,4.55,4.55,4.55]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > '> typed making ">>> a" on line 0' 857ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  5.8496  161.13  193.72  170.95  173.92  193.72  193.72  193.72  ±9.97%        5
+other-lines-time {"key":"empty|4097|third backtick at the end of line 2","roundMediansMs":[223.298311999999,220.69076499997755,225.78096400000504,222.41470500000287,224.2663150000153],"medianOfRoundsMs":223.298311999999,"baseMs":247.931,"ratio":0.9006470025934594,"roundLoads":[4.55,4.51,4.2,4.1,4.58]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'Backspace unmaking ">>> a" on line 0' 1393ms
+     name         hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  3.5991  264.10  300.04  277.84  284.89  300.04  300.04  300.04  ±6.62%        5
+other-lines-time {"key":"empty|4097|Backspace at the end of ``` on line 2","roundMediansMs":[230.53273599999375,233.09811000002082,221.78096400000504,234.7577089999977,238.4732870000007],"medianOfRoundsMs":233.09811000002082,"baseMs":252.533,"ratio":0.9230401967268469,"roundLoads":[4.45,4.52,4.36,4.45,4.15]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'third backtick at the end of line 2' 29804ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.1678  5,828.51  6,153.61  5,960.43  5,988.37  6,153.61  6,153.61  6,153.61  ±2.58%        5
+other-lines-time {"key":"empty|4097|third backtick closing a fence mid-text","roundMediansMs":[121.91802499999176,121.16804600000614,118.90814100002171,118.20441800000845,126.29776200000197],"medianOfRoundsMs":121.16804600000614,"baseMs":134.517,"ratio":0.9007638142391382,"roundLoads":[4.28,4.16,3.99,3.75,3.85]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'Backspace at the end of ``` on line 2' 50806ms
+     name         hz       min        max       mean        p75        p99       p995       p999     rme  samples
+   · settles  0.0984  9,637.84  10,567.65  10,160.64  10,278.70  10,567.65  10,567.65  10,567.65  ±4.16%        5
+other-lines-time {"key":"empty|4097|Backspace at the end of the closing ``` mid-text","roundMediansMs":[112.31129400001373,111.42772800003877,113.62041800003499,114.66541200003121,116.799914000032],"medianOfRoundsMs":113.62041800003499,"baseMs":119.491,"ratio":0.9508700906347339,"roundLoads":[3.89,3.66,3.77,3.62,3.81]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'third backtick closing a fence mid-te…' 36971ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.1353  7,136.90  7,640.19  7,393.24  7,627.85  7,640.19  7,640.19  7,640.19  ±3.82%        5
+other-lines-time {"key":"empty|4097|> typed making \">>> a\" on line 0","roundMediansMs":[188.13023900002008,190.23057400004473,189.7154430000228,192.9635169999674,196.22820499999216],"medianOfRoundsMs":190.23057400004473,"baseMs":245.904,"ratio":0.7735969077365343,"roundLoads":[3.67,4.1,4.25,4.23,4.05]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'Backspace at the end of the closing `…' 25820ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.1937  4,942.69  5,362.41  5,163.59  5,283.47  5,362.41  5,362.41  5,362.41  ±4.03%        5
+other-lines-time {"key":"empty|4097|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[199.31308199994965,190.64101199997822,195.6178100000252,213.12026500003412,216.9570170000079],"medianOfRoundsMs":199.31308199994965,"baseMs":240.916,"ratio":0.8273135947797143,"roundLoads":[4.29,4.18,3.92,4.01,4.08]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > '> typed making ">>> a" on line 0' 26554ms
+     name         hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settles  0.1883  5,152.03  5,518.49  5,310.33  5,443.97  5,518.49  5,518.49  5,518.49  ±3.77%        5
+history-time {"key":"emoji|1000|third backtick at the end of line 2","undoRoundsMs":[1771.4064690000378,1812.565208999964,1695.7423779999954,1836.7616079999134,1735.6910609999904],"redoRoundsMs":[576.1753470000112,598.0792140000267,570.2319299999508,613.0252360000741,572.8254040000029],"reading":{"undo":1771.4064690000378,"redo":576.1753470000112},"base":{"undo":1571.9915,"redo":519.3305},"roundLoads":[3.76,4.15,4.15,3.33,3.59]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'Backspace unmaking ">>> a" on line 0' 46647ms
+     name         hz       min        max      mean       p75        p99       p995       p999     rme  samples
+   · settles  0.1072  8,782.82  10,112.86  9,329.13  9,621.84  10,112.86  10,112.86  10,112.86  ±7.25%        5
+history-time {"key":"emoji|1000|Backspace at the end of ``` on line 2","undoRoundsMs":[585.0128489999333,621.6657689999556,574.5132369999774,564.388018000056,572.4971300000325],"redoRoundsMs":[1715.2364750000415,1831.1050670000259,1722.9624070000136,1673.0018120000605,1662.5307330000214],"reading":{"undo":574.5132369999774,"redo":1715.2364750000415},"base":{"undo":528.77,"redo":1561.324},"roundLoads":[3.49,3.38,3.66,4.49,4.28]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'third backtick at the end of line 2' over 1,000 lines holding an emoji 232501ms
+     name        hz        min        max       mean        p75        p99       p995       p999     rme  samples
+   · settle  0.0215  44,887.08  47,903.33  46,499.06  47,345.26  47,903.33  47,903.33  47,903.33  ±3.27%        5
+history-time {"key":"emoji|1000|third backtick closing a fence mid-text","undoRoundsMs":[159.50351000006776,149.41324300004635,158.36353500001132,155.76743799995165,150.92570199992042],"redoRoundsMs":[424.09734999993816,412.36931000009645,429.69472999998834,429.3593589999946,406.8516019999515],"reading":{"undo":155.76743799995165,"redo":424.09734999993816},"base":{"undo":145.1005,"redo":390.475},"roundLoads":[3.84,3.79,4.05,4.2,4.09]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'Backspace at the end of ``` on line 2' over 1,000 lines holding an emoji 161693ms
+     name        hz        min        max       mean        p75        p99       p995       p999     rme  samples
+   · settle  0.0309  31,221.91  33,999.67  32,337.82  32,732.30  33,999.67  33,999.67  33,999.67  ±4.20%        5
+history-time {"key":"emoji|1000|Backspace at the end of the closing ``` mid-text","undoRoundsMs":[410.8056309999665,404.4419179999968,407.4918619999662,417.2821489999769,411.7100550000323],"redoRoundsMs":[149.55797600001097,147.21009500010405,150.37065799999982,149.29129600001033,147.29068400000688],"reading":{"undo":410.8056309999665,"redo":149.29129600001033},"base":{"undo":392.499,"redo":142.3},"roundLoads":[4.01,3.86,3.72,3.76,3.79]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'third backtick closing a fence mid-te…' over 1,000 lines holding an emoji 41637ms
+     name        hz       min       max      mean       p75       p99      p995      p999     rme  samples
+   · settle  0.1201  8,102.43  8,590.73  8,326.77  8,430.58  8,590.73  8,590.73  8,590.73  ±3.04%        5
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'Backspace at the end of the closing `…' over 1,000 lines holding an emoji 54865ms
+     name        hz        min        max       mean        p75        p99       p995       p999     rme  samples
+   · settle  0.0911  10,789.42  11,257.46  10,972.71  10,958.58  11,257.46  11,257.46  11,257.46  ±1.95%        5
+
+ BENCH  Summary
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace unmaking ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 2048 of them > 'Backspace unmaking ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 200 of them > 'Backspace unmaking ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over emoji lines, filled with "a🙂", 1000 of them > 'Backspace unmaking ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 200 of them > 'Backspace unmaking ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over empty lines, filled with "", 4097 of them > 'Backspace unmaking ">>> a" on line 0'
+
+  |node| settle - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'third backtick at the end of line 2' over 1,000 lines holding an emoji
+
+  |node| settle - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'Backspace at the end of ``` on line 2' over 1,000 lines holding an emoji
+
+  |node| settle - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'third backtick closing a fence mid-te…' over 1,000 lines holding an emoji
+
+  |node| settle - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > the undo and the redo of 'Backspace at the end of the closing `…' over 1,000 lines holding an emoji
+

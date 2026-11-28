@@ -1,0 +1,31 @@
+open handoffs (Status Open, outside closed/): 44; matching: 15
+- 020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md [names-verdict,website-push]
+    Review-Trigger: "the first fire of reader B8R at least 15 minutes after the production push of website master carrying plan 020's release tip, with the Vercel platform read recorded"
+- fix-desktop-draft-as-typed-residue-2026-11-21.md [names-verdict]
+    Review-Trigger: "when the draft store (src/utils/messageDrafts.ts) or its 1 MiB bound is next changed, or when a report of typing lag in the message editor on desktop, or of a jumping caret in the embed author name or footer in Firefox or Safari, reaches the owner or a stage"
+- fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23.md [names-verdict]
+    Review-Trigger: When the website message editor's emoji insert path (the picker's insert handler or SlateEditor setOnInsert) is next edited, or when a signed-in guild session walk of the editor is next run.
+- plan-020-release-architecture-reconciliation-2026-11-27.md [names-verdict,website-push]
+    Review-Trigger: when website master moves to plan 020's release tip (plan 020 reaches Released)
+- project-utils-consumers-outside-workspace-lose-prisma-kysely-2026-11-22.md [website-push]
+    Review-Trigger: "when /usr/local/bin/hooks-deprecated/cdn, or any other tree outside /usr/local/bin/hooks/website that names project-utils, is next re-pinned or re-installed against project-utils master"
+- pusher-message-update-channels-are-public-2026-11-19.md [website-push]
+    Review-Trigger: when website src/server/api/routers/shared.ts or src/providers/MessageProvider/usePusher.ts is next edited, or when the next chain touching website access control opens
+- send-check-validity-excluded-toast-and-file-upload-2026-11-11.md [names-verdict]
+    Review-Trigger: "when the owner rules on plan 016's Exclusions X-1 or X-2; when src/utils/sendWebhook.ts's toast or the File component's editor or add-menu entry is next edited; when a user reports a send failing with only the generic toast; or when the existing-items queue of his prompt-2 ruling is done (steering/queue-hooks-rulings.md, selections 1 to 4) and new feature work is next planned"
+- slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md [names-verdict]
+    Review-Trigger: when `src/components/SlateEditor/utils/codeFence.ts` `afterLine`, `getInitialValue.ts` `buildLines` or `withNormalizeNode.ts` `resolveLine` is next edited after plan 019's release
+- slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md [names-verdict]
+    Review-Trigger: "when the editor rebuild effort opens: its scoping determination, before the planner writes the plan's acceptance criteria"
+- slate-formatting-rollback-stored-emoji-read-2026-11-25.md [website-push]
+    Review-Trigger: "a revert of website master past 48eb60a (plan 019's release) is decided"
+- slate-formatting-unwalked-browser-behaviour-2026-11-25.md [names-verdict]
+    Review-Trigger: "the first user report about the editor or the preview after plan 019's or plan 020's release, or when the next chain touching src/components/SlateEditor/** or src/components/DiscordContentEditor/** opens"
+- slate-smart-quote-repair-untested-2026-11-24.md [names-verdict]
+    Review-Trigger: when `website/src/components/SlateEditor/withNormalizeNode.ts` `handleElement`'s smart-quote repair is next edited, or when a chain next opens that file's normaliser for change after plan 019 closes
+- slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md [names-verdict]
+    Review-Trigger: "the editor rebuild's scoping determination; or, earlier, when src/components/SlateEditor/index.tsx is next edited outside that rebuild"
+- website-018-standing-risks-save-toast-and-lint-stack-2026-11-20.md [names-verdict]
+    Review-Trigger: "for RK-3: a user report, or an observation by a stage, of the editor's 'Error. Failed to save message. Please try again.' toast on a message the user did not just paste, or the next edit to the editor's Save error handling; for RK-5: when a lint dependency (eslint, eslint-config-airbnb, eslint-plugin-react, typescript-eslint, eslint-config-next) next fails to install or load, or is next bumped"
+- website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md [website-push]
+    Review-Trigger: After chain 018's release, when website's src/pages/api/trpc/[trpc].ts, src/middleware.ts, src/app/_navigation/Redirects/Server.tsx or a dependency entry of package.json is next edited, when a tRPC procedure with a list in its input is added, when @trpc/server or zod next changes version, or when website's hosting changes (ecosystem.config.json or vercel.json is next edited, or a deployment that runs next start is proposed), whichever comes first.

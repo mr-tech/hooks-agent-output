@@ -1,0 +1,111 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/29b2a728-c130-42b3-a092-bb50bfb14fb2/scratchpad/x4dc
+
+keystroke-time {"name":"plain lines","lines":200,"roundMediansMs":[1.120300000000043,0.742178000000024,0.7584850000000642,0.6403080000000045,0.7658030000000053],"medianOfRoundsMs":0.7584850000000642,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+keystroke-time {"name":"\"> \" quote lines","lines":200,"roundMediansMs":[0.9463759999999866,0.8431570000000193,0.7995160000000396,0.715893000000051,0.7340299999999615],"medianOfRoundsMs":0.7995160000000396,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 200 lines, through the flush that hands the message its text
+     name          hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  1,062.40  0.3802  5.8014  0.9413  0.9944  4.0425  5.6009  5.8014  ±8.42%      250
+keystroke-time {"name":"lines after a \">>> \" marker","lines":200,"roundMediansMs":[0.7620139999999083,0.7365680000000339,0.6439679999998589,0.7366729999998824,0.633429999999862],"medianOfRoundsMs":0.7365680000000339,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 200 lines, through the flush that hands the message its text 308ms
+     name          hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  1,066.40  0.4305  3.3447  0.9377  1.0263  2.8648  3.1512  3.3447  ±6.40%      250
+keystroke-time {"name":"plain lines","lines":400,"roundMediansMs":[1.1773480000001655,1.0495150000001559,0.9280699999999342,0.9512839999999869,0.9739199999999073],"medianOfRoundsMs":0.9739199999999073,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 200 lines, through the flush that hands the message its text
+     name          hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  1,211.28  0.3822  4.3804  0.8256  0.9105  2.9841  4.3009  4.3804  ±7.58%      250
+keystroke-time {"name":"\"> \" quote lines","lines":400,"roundMediansMs":[1.2115510000000995,1.1205750000001444,1.0214599999999336,1.025229999999965,1.1005589999999756],"medianOfRoundsMs":1.1005589999999756,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 400 lines, through the flush that hands the message its text
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  888.86  0.6538  6.1229  1.1250  1.2602  2.7087  3.6282  6.1229  ±5.44%      250
+keystroke-time {"name":"lines after a \">>> \" marker","lines":400,"roundMediansMs":[1.0520140000000993,0.9781789999999546,0.9601130000000921,0.9898760000000948,0.9207910000000084],"medianOfRoundsMs":0.9781789999999546,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 400 lines, through the flush that hands the message its text 405ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  823.18  0.7720  4.7176  1.2148  1.2800  3.6467  4.0191  4.7176  ±4.95%      250
+keystroke-time {"name":"plain lines","lines":1000,"roundMediansMs":[2.009907000000112,1.9384519999998702,1.947627999999895,1.909497999999985,2.1560420000000704],"medianOfRoundsMs":1.947627999999895,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 400 lines, through the flush that hands the message its text
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  935.54  0.6689  4.6788  1.0689  1.1496  2.7592  3.4812  4.6788  ±4.90%      250
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 1000 lines, through the flush that hands the message its text 545ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  466.83  1.5226  5.0637  2.1421  2.3075  4.6463  4.6507  5.0637  ±3.20%      250
+keystroke-time {"name":"\"> \" quote lines","lines":1000,"roundMediansMs":[2.4713120000001254,2.2571459999999206,2.2428490000002057,2.6845780000003288,2.4932380000000194],"medianOfRoundsMs":2.4713120000001254,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+keystroke-time {"name":"lines after a \">>> \" marker","lines":1000,"roundMediansMs":[1.940121999999974,1.9998189999996612,1.8874419999997372,1.8793940000000475,1.8752050000002782],"medianOfRoundsMs":1.8874419999997372,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 1000 lines, through the flush that hands the message its text 942ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  377.21  1.8219  8.0209  2.6511  2.9522  5.8369  5.8419  8.0209  ±3.68%      250
+keystroke-time {"name":"plain lines","lines":2048,"roundMediansMs":[3.733453000000736,3.6398269999999684,3.740370999999868,3.8760940000001938,3.7879430000002685],"medianOfRoundsMs":3.740370999999868,"roundLoads":[6.02,6.02,6.02,6.02,6.02]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 1000 lines, through the flush that hands the message its text 585ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  472.18  1.5134  4.2920  2.1178  2.3977  4.0825  4.1800  4.2920  ±2.80%      250
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 2048 lines, through the flush that hands the message its text 1021ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  248.52  3.0584  7.7224  4.0239  4.3802  6.3626  6.4776  7.7224  ±2.33%      250
+keystroke-time {"name":"\"> \" quote lines","lines":2048,"roundMediansMs":[5.1770839999999225,4.749054000000797,4.758143000000018,4.302384000000529,4.786956999999347],"medianOfRoundsMs":4.758143000000018,"roundLoads":[5.86,5.86,5.86,5.86,5.86]}
+keystroke-time {"name":"lines after a \">>> \" marker","lines":2048,"roundMediansMs":[3.7789939999993294,3.765846999999667,3.8935180000007676,3.844594999999572,3.9586550000003626],"medianOfRoundsMs":3.844594999999572,"roundLoads":[5.86,5.86,5.86,5.86,5.86]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 2048 lines, through the flush that hands the message its text 1794ms
+     name        hz     min      max    mean     p75     p99    p995     p999     rme  samples
+   · passes  196.82  3.4786  12.0008  5.0809  5.7066  9.4201  9.5071  12.0008  ±2.82%      250
+keystroke-time {"name":"lines that each hold an emoji","lines":1000,"roundMediansMs":[3.8467099999998027,3.659558000001198,3.6808820000005653,3.7059790000002977,3.4941729999991367],"medianOfRoundsMs":3.6808820000005653,"roundLoads":[5.86,5.86,5.86,5.86,5.86]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 2048 lines, through the flush that hands the message its text 1207ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  235.27  3.1079  7.4456  4.2504  4.8736  6.7392  6.9103  7.4456  ±2.51%      250
+keystroke-time {"name":"empty lines","lines":4097,"roundMediansMs":[7.789539000001241,7.915234000000055,7.844488999999157,7.327854000001025,7.510402000001704],"medianOfRoundsMs":7.789539000001241,"roundLoads":[5.86,5.86,5.86,5.71,5.71]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines that each hold an emoji, 1000 lines, through the flush that hands the message its text 1025ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  256.82  2.7807  8.4951  3.8938  4.4157  6.6461  7.1952  8.4951  ±2.90%      250
+keystroke-time {"name":"fenced blocks of three lines between plain lines","lines":1364,"roundMediansMs":[2.8243099999999686,2.7045749999997497,2.6162719999992987,2.746526000000813,2.607308999999077],"medianOfRoundsMs":2.7045749999997497,"roundLoads":[5.71,5.71,5.71,5.71,5.71]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in empty lines, 4097 lines, through the flush that hands the message its text 2039ms
+     name        hz     min      max    mean     p75      p99     p995     p999     rme  samples
+   · passes  124.48  6.0568  14.7437  8.0333  8.7286  11.9273  13.7723  14.7437  ±2.08%      250
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in fenced blocks of three lines between plain lines, 1364 lines, through the flush that hands the message its text 763ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  343.70  2.1493  6.1591  2.9095  3.1559  4.6106  4.9141  6.1591  ±2.37%      250
+
+ BENCH  Summary
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 200 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 200 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 200 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 400 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 400 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 400 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 1000 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 1000 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 1000 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 2048 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in "> " quote lines, 2048 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines after a ">>> " marker, 2048 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines that each hold an emoji, 1000 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in empty lines, 4097 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in fenced blocks of three lines between plain lines, 1364 lines, through the flush that hands the message its text
+
