@@ -1,7 +1,7 @@
 ---
 UUID: 2c3854bf
-Status: Open
-Status-Detail: "Plan 020's one post-deploy row, QA register B-8 (a backtick in a long embed description raises no error; a typed it’s keeps U+2019), read on production hooks.gg by the scheduled reader B8R once website master carries plan 020's release tip and devops's Vercel read shows it serving. Gates nothing of the release act."
+Status: Addressed
+Status-Detail: "Plan 020's one post-deploy row, QA register B-8, read PASS on production hooks.gg by the scheduled reader B8R at 2026-11-28T04:37Z, 20 minutes after the push of website master 4dcbf7d (Result line; run-B8R-complete row; output verification/020/post-deploy/kit/out/B8R.20261128T0437Z.json). Its two crontab lines are removed. Nothing is owed by this document."
 Owning-Stage: "the headless QA reader B8R, scheduled by crontab (kit verification/020/post-deploy/kit/); a failed read goes to steering as a block"
 Review-Trigger: "the first fire of reader B8R at least 15 minutes after the production push of website master carrying plan 020's release tip, with the Vercel platform read recorded"
 ---
@@ -93,3 +93,4 @@ Discharging-document cell, "`handoff/<name>.md`, created by devops at Stage 1").
 |---|---|---|---|
 | 2026-11-28T03:44 | devops-hooks-020 | Created at Stage 1 with B-8 carried in full, the production base read and the local dry run by the scheduled script, the gate, the kit and the schedule. Disclosed: the record's stamp gate refused this row's first, typed stamp; it is replaced by the `date -u` minute. | created |
 | 2026-11-28T04:37 | B8R | Read B-8 once on production hooks.gg (status 200, signed out, nothing saved): limb 1, 200 lines, caret at the end of line 1, planted control captured, 0 errors after the key, backtick on line 1; limb 2, description U+0069 U+0074 U+2019 U+0073, control U+2019 delivered. PASS, recorded on the Result line; output `verification/020/post-deploy/kit/out/B8R.20261128T0437Z.json`. | run-B8R-complete |
+| 2026-11-28T20:52 | steering-hooks-cleanup | Document closed. Status: Addressed, on the PASS above (the B-8 row is decided; the gate passes nothing further to read). Both B8R crontab lines (28-30 November, December) removed by the project cleanup, as the Schedule section directs; the removed lines are recorded verbatim in `steering/cleanup-2026-11-28.md` § Pass 6. | closed |
