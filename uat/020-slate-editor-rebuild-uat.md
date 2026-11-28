@@ -361,3 +361,20 @@ The caret and drag rows of AC-2.6 do not hold in the browser for emoji (B-14, B-
   - The test account's local session cookies on `127.0.0.1`, the fixture copy included, stay in the kept profile. They are dead with their database.
   - The hooks.gg draft was cleared.
   - Nothing was saved on production. Any local save event went out on `message-update-900000000000001`, inside the moved range.
+
+## Resumption State
+
+Written 2026-11-28 at steering's /checkpoint (steering-020), at a seam after the release approval.
+
+- **Done.** Two passes. The first, at website `e97cc3b`, was NOT APPROVED (record `105686e2`). His rulings were recorded at `278545df`. The fix round pass at `4dcbf7d` is APPROVED FOR RELEASE (record `e2f21989`; plan R-44 and Status UAT Approved at `1901cd1c`). Steering has the devops spawn cue and UAT-6 and UAT-7. Steering routed UAT-6 to the planner. UAT-7 is answered by his standing ruling (`steering/020-rulings.md` block 2026-11-27T11:48Z, cited in block 2026-11-28T03:32Z); a later pass records that line under UAT-7.
+- **Next.** Nothing until the pipeline needs this stage. A change to production code after `4dcbf7d` expires this verdict, and a re-walk then runs at the new SHA on a rebuilt stack, with the rows its diff reaches. Any later plan revision is read as a diff from revision 13 (`46df734c`). Only a revision that changes a criterion, a milestone or a release condition this verdict verified expires it.
+- **Approach for a re-walk.**
+  - **Build.** `git archive <sha>` into the scratchpad, copy `website/.env.local` in without reading it, then `pnpm install --frozen-lockfile --prefer-offline` (scope MemoryMax 4G) and `pnpm build` (scope MemoryMax 6G).
+  - **Serve.** `systemd-run --user --unit=uat020-next ... next start -H 127.0.0.1 -p 3000`.
+  - **Database.** `tools/uat-local-stack.sh up`.
+  - **Walks.** `browser-walker` helpers, with the scripts under `verification/020/uat/walk/*/scripts/` and `fix-round/walk/*/scripts/`. The outside drop is `fix-round/look/outside-drop-*.js`.
+  - **Teardown.** `systemctl --user stop uat020-next`, then `uat-local-stack.sh down`, then delete the export.
+- **Trees.** Website `chain/020-slate-editor-rebuild` at `4dcbf7d`; read only, never moved. Nothing of this stage's is uncommitted, apart from the `INBOX.md` entry (2026-11-28, uat-hooks-020), left uncommitted by the inbox rule.
+- **Evidence.** All recorded under `verification/020/uat/`. Screenshots are untracked by ruling.
+- **Box.** The server is stopped, the container removed, the browser closed with no holder, the caches emptied, and the scratchpad empty.
+- **Questions out.** None open.
