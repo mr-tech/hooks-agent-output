@@ -43,7 +43,7 @@ read after the deploy. Plan 020 M3, "Post-deploy observable" and "Post-deploy ob
 - **Deadline.** The first fire at least 15 minutes after the push with E-PLATFORM-READ filled. An unread result (no browser, no page,
   no editor, a control that did not fire) is not a verdict; the next fire reads again.
 
-**Result:** not yet read
+**Result:** **PASS** (2026-11-28T04:37Z): limb 1 no error after the key, backtick on line 1; limb 2 U+0069 U+0074 U+2019 U+0073; output `verification/020/post-deploy/kit/out/B8R.20261128T0437Z.json`; read 20 min after the push
 
 ## Event ledger
 
@@ -92,3 +92,4 @@ Discharging-document cell, "`handoff/<name>.md`, created by devops at Stage 1").
 | Date | Author | Change | Token |
 |---|---|---|---|
 | 2026-11-28T03:44 | devops-hooks-020 | Created at Stage 1 with B-8 carried in full, the production base read and the local dry run by the scheduled script, the gate, the kit and the schedule. Disclosed: the record's stamp gate refused this row's first, typed stamp; it is replaced by the `date -u` minute. | created |
+| 2026-11-28T04:37 | B8R | Read B-8 once on production hooks.gg (status 200, signed out, nothing saved): limb 1, 200 lines, caret at the end of line 1, planted control captured, 0 errors after the key, backtick on line 1; limb 2, description U+0069 U+0074 U+2019 U+0073, control U+2019 delivered. PASS, recorded on the Result line; output `verification/020/post-deploy/kit/out/B8R.20261128T0437Z.json`. | run-B8R-complete |
