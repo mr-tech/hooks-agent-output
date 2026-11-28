@@ -3,7 +3,7 @@ UUID: 1db173d3
 Status: Open
 Status-Detail: "Pusher channels message-update-<id> are public and carry a save hash only. Left out of the access-defects fixer chain; no stage owns it yet."
 Owning-Stage: steering thread for the website access surfaces (to route it to a stage)
-Review-Trigger: when website src/server/api/routers/shared.ts or src/providers/MessageProvider/usePusher.ts is next edited, or when the next chain touching website access control opens
+Review-Trigger: when website src/server/api/utils/shared.ts (its Pusher trigger in the save path) or src/providers/MessageProvider/usePusher.ts is next edited, or when the next chain touching website access control opens
 ---
 
 # Pusher message-update channels are public
@@ -39,3 +39,4 @@ Raised by the scoping determination of the chain `fix-personal-message-access` (
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-19T22:36 | helper for steering-roadmap-hooks | Created. |
+| 2026-11-28T20:59 | steering-hooks-cleanup | `Review-Trigger` replaced (project cleanup; its author has exited): it named `src/server/api/routers/shared.ts`, a path absent from website at the handoff's creation (`git show 75f1543:src/server/api/routers/shared.ts` fails) and at `origin/master` `4dcbf7d`, so that limb could never fire. The save path's Pusher trigger is in `src/server/api/utils/shared.ts` (line 301 at `4dcbf7d`, `git grep`); the body's line 13 citation (`:265-275`) matches neither path: at `75f1543`, the website tree of the creation day, the trigger is `src/server/api/utils/shared.ts:291-299` (`new Pusher`, `pusher.trigger(genMessageChannelKey(…), 'message-update', …)`). Found by the cleanup's handoff sweep. |

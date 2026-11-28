@@ -1,9 +1,9 @@
 ---
 UUID: b8d8f875
 Status: Open
-Status-Detail: "The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so the load and the normaliser disagree on the next line. Owed: a fence count that agrees with the engine. Blocks nothing in plan 019, where it is AC-6.9's residue."
+Status-Detail: "The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so on 12 texts the editor shows code where the preview does not (plan 020 AC-2.8's residue, X-14). Since plan 020 a load runs the same passes as an edit (`withPasses.ts` `runPasses`), so a load and an edit no longer disagree. Owed: a fence count that agrees with the engine. Blocks nothing."
 Owning-Stage: implementer
-Review-Trigger: when `src/components/SlateEditor/utils/codeFence.ts` `afterLine`, `getInitialValue.ts` `buildLines` or `withNormalizeNode.ts` `resolveLine` is next edited after plan 019's release
+Review-Trigger: when website `src/components/SlateEditor/utils/codeFence.ts` `afterLine`, or `src/components/SlateEditor/utils/withPasses.ts` `codePass` or `carriesMarker`, is next edited after plan 020's release (website master `4dcbf7d`)
 ---
 
 # The editor counts a non-fence triple backtick as a fence, so its load and normaliser disagree
@@ -59,3 +59,4 @@ Plan 019 (`planning/019-slate-formatting-discord-engine.md`), M6 Fix Round 4, Ou
 | 2026-11-25T06:00 | planner-019 | Re-aimed at plan 019 Revision 24, from AN-9 (record `00c91e3`): the cause is `afterLine`'s count of a non-fence triple backtick, and the normaliser's state is the engine's. The 6 suppression-caused keystrokes move to Revision 24's AC-6.9. R-114's claim that the skip did not cause them was the planner's error (R-118). |
 | 2026-11-25T06:07 | planner-019 | Folded the architect's CF-36 form (record `6a5aa33`): fence state from the engine's `code_block` spans. |
 | 2026-11-28T04:24 | steering-020 | `Review-Trigger` fired: plan 020, the editor rebuild, rewrote the files it names. Disposition (`planning/closed/020-slate-editor-rebuild.md`, § Fired handoffs): AC-2.1 and AC-2.2 are in scope, and the 12 members load as they type. It is not discharged, because code state keeps the fence count (AN-3, AN-7), so on the 12 members the editor still shows code where the preview does not (AC-2.8's residue; X-14). Released at website master `4dcbf7d`. Stays `Open`. `withNormalizeNode.ts` is absent from that tree, so the trigger's file names are stale; its Owning-Stage restates them at its next touch. |
+| 2026-11-28T20:59 | steering-hooks-cleanup | `Status-Detail` and `Review-Trigger` replaced (project cleanup; the author has exited), on `architect-hooks-020`'s read at website `e97cc3b`, which reached this handoff through the record's `INBOX.md` (entry 2026-11-27) rather than a stage document: `getInitialValue.ts` `buildLines` and `withNormalizeNode.ts` `resolveLine` do not exist, and the load runs `withPasses.ts` `runPasses`, so the two can no longer disagree; what is owed is the fence count against the engine. Re-aimed at `codeFence.ts` `afterLine` and `withPasses.ts` `codePass` and `carriesMarker`, each present at `origin/master` `4dcbf7d` (`git grep`). The title keeps its words of the day. |
