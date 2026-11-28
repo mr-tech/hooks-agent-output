@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Committed
-Status-Detail: "Committed for website master at release tip 4dcbf7d (release identifier: website master 4dcbf7d, one release; devops Stage 1, R-46, deployment/020-slate-editor-rebuild-deployment.md). Not yet released: QA Phase 3 on 4dcbf7d, then his release answer in the devops session. B-8 is read after the deploy from its carrier."
+Status: Released
+Status-Detail: "Released: website master 48eb60a -> 4dcbf7d at origin 2026-11-28T04:16:44Z on his release answer; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (R-47, deployment/020-slate-editor-rebuild-deployment.md). B-8 is read from its carrier, its reader armed."
 Revision: 15
 Target-Release: "website master → Vercel production, from 48eb60a to the chain tip; one release"
 Epic-Alignment: "The editor rebuild, opened on his word (steering/020-rulings.md block 2026-11-26T02:12Z); follows plan 019 (Released); no roadmap epic (roadmap/ holds no document)"
@@ -78,6 +78,7 @@ Lane: full
 | 2026-11-28T03:37 | 15 | planner-hooks-020 | Folds his OQ-10 selection of 03:36Z (rulings block 03:36Z, record `75c3d7fc`) as D-14. The Value Statement's browser figure reads "about 72 ms from key to screen, the same as the released editor"; OQ-10 is resolved, and X-21 and the UAT-6 batch row point at D-14. Taken at once while the critic reads revision 14, so that one cycle reads both. Gate rounds: none beyond revision 14's (the critic, the architect's closing pass). Scope delta: none; the Value Statement's figure is restated by his selection. Size against the ask: unchanged. |
 | 2026-11-28T03:39 | R-45 | planner-hooks-020 | Registered the critique cycle 8 passes 1 and 2 on revisions 14 and 15: APPROVED on both, F-30 resolved, F-31 declined by his 03:36Z selection, and F-32 LOW parked as a Planner batch row with its readings and fate (`critiques/020-slate-editor-rebuild-critique.md`, record `1b1ae183`). The architect's closing pass is next. |
 | 2026-11-28T03:50 | R-46 | devops-hooks-020 | Stage 1 committed at website `4dcbf7d` on `chain/020-slate-editor-rebuild` (local only), release identifier website `master` `4dcbf7d`: step 2c held at revision 15 (critique `01e7ee23`, architect `f19b01da`); register terminal but B-8, carried by `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md` with its reader armed; install, build, rollback and release-move dry run pass at the tip; analysis, implementation, code review, QA and UAT closed Committed (`944f2e99`). Owed re-verdicts rows for revisions 14 and 15 still read the architect open; the architect approved at `f19b01da`. Status: Committed. Record `deployment/020-slate-editor-rebuild-deployment.md`. |
+| 2026-11-28T04:20 | R-47 | devops-hooks-020 | Released (Phase 2D). QA Phase 3 Release Verified at `4dcbf7d` (`qa/closed/website-4dcbf7d-release-tip-qa.md`, record `83505c41`); his release answer "release now" by selection prompt in the devops session; `release-move.js --qa-record` moved website `master` `48eb60a` -> `4dcbf7d` at origin, 04:16:44Z. Platform read: Vercel deployment `dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d` Ready, build log `Commit: 4dcbf7d`, aliases include `hooks.gg`; served wasm sha256 equals the tip's build. Status: Released. Record `deployment/020-slate-editor-rebuild-deployment.md`. |
 
 ## Resumption State
 
