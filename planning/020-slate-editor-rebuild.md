@@ -79,18 +79,22 @@ Lane: full
 
 ## Resumption State
 
-Written 2026-11-27 by `planner-hooks-020` (spawned fresh, brief `steering/020-brief-planner-m3.md`), at the seam after M2's QA
-Phase 2. Website read only, on `chain/020-slate-editor-rebuild` at `e97cc3b`. The record repository is on `master`.
+Checkpointed 2026-11-28T03:38Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 15 committed (`bce6bf1e`). Website
+read only, on `chain/020-slate-editor-rebuild` at `4dcbf7d`. The record repository is on `master`. Nothing in the plan is
+uncommitted, nothing is mutated, no scratchpad entry is kept, and no process is running.
 
-- **Done:** revisions 9 and 10 re-argued M3 (approved, R-30). Revision 11 folded UAT-3 and UAT-4 as stated limits, with D-9 and
-  D-10. Revision 12 folds critique cycle 6 pass 1 (F-28, F-29) with his 17:21Z selection (D-11). UAT-2 joins the fix round under
-  AC-2.4's update-depth member, X-20 is withdrawn, and the cap is a recorded constraint. No owner question is open.
-  Revision 13 folds his 21:59Z selections (D-12, D-13) into AC-2.6's click, arrow and other-route rows. Revision 14 folds every open
-  Planner batch row and UAT-6 at the seam after the fix round's QA Phase 2 (R-43) and UAT's approval (R-44).
-  Revision 15 lands his OQ-10 answer (D-14).
-- **Next:** the critic reads revisions 14 and 15 in one cycle, then the architect's closing pass. Devops Stage 1 waits on both.
-- **Approach notes:** the planner's design choices stand as argued in M2's Design constraints. Revision 14 changes no M2 criterion's
-  member set. AC-2.4's member gains a no-hiding limb that QA's B-15 already read, and its wording is corrected.
+- **Done:**
+  - Revisions 9 and 10 re-argued M3 (approved, R-30).
+  - Revisions 11 to 13 folded UAT-1 to UAT-4 and his rulings D-9 to D-13. Each was approved by the critic and re-keyed by QA
+    (R-33, R-34, R-36, R-37).
+  - Revision 14 folded every Planner batch row and UAT-6 at the seam after the fix round's QA Phase 2 (R-43) and UAT's approval
+    (R-44). The batch holds no undischarged row.
+  - Revision 15 landed his OQ-10 answer (D-14). No owner question is open.
+- **Next:** the critic reads revisions 14 and 15 in one cycle: sent 03:35Z and 03:38Z to `critic-hooks-020`, verdict pending. The
+  architect's closing pass follows, and devops Stage 1 waits on both. On a critic REQUEST REVISION, fold. On APPROVED, register it as
+  an R-row. A finding below HIGH on M2 still goes to the Planner batch under the cap until M2 closes.
+- **Approach notes:** the planner's design choices stand as argued in M2's Design constraints. Revisions 14 and 15 change no M2
+  criterion's member set.
 
 ## Reading Order
 
