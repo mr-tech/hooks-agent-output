@@ -45,3 +45,4 @@ Plan 019's closure at devops Stage 1: items whose only carrier was a chain docum
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-25T16:53 | devops-019 | Written at Stage 1 closure from the chain's forward-item sweep. |
+| 2026-11-28T04:24 | steering-020 | `Review-Trigger` fired: plan 020, the editor rebuild, opened as a chain touching the formatting region. Disposition: excluded by scope, as X-4 (`planning/closed/020-slate-editor-rebuild.md`, § Fired handoffs). Plan 020 was released at website master `4dcbf7d`. Stays `Open`, and the trigger stands for the next pin change or the next region chain. |

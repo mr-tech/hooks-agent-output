@@ -39,3 +39,4 @@ QA Phase 2, `Verified-At` `0411d3b`; raised as a handoff by devops Stage 1, step
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-23T08:26 | `devops-fix-emoji-pretransform-widths` | Created at Stage 1; delivered to `steering-hooks-fixer` in the Stage 1 hand-off message. |
+| 2026-11-28T04:24 | steering-020 | `Review-Trigger` fired: plan 020, the editor rebuild, edited the editor's emoji insert path. Item 1, a guild emoji chosen from the picker, is discharged: the signed-in walk passed (B-5; AC-2.13). Item 2, mobile composition (IME), is excluded as X-11 and stays carried here (`planning/closed/020-slate-editor-rebuild.md`, § Fired handoffs; `deployment/closed/020-slate-editor-rebuild-deployment.md`, § Handoffs the chain answered). Released at website master `4dcbf7d`. Stays `Open` for item 2. |

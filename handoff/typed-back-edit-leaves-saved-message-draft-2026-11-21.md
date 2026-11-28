@@ -65,3 +65,4 @@ here on `steering-hooks`' instruction before the chain's closure.
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-21T11:39 | qa-fix-desktop-draft-as-typed | Created on steering-hooks' instruction: cases 1 (mechanism read) and 2 (not read), Owning-Stage planner. |
+| 2026-11-28T04:24 | steering-020 | `Review-Trigger` fired: plan 020, the editor rebuild, was scoped as a website editing effort. Disposition (`planning/closed/020-slate-editor-rebuild.md`, § Fired handoffs): case 2 is excluded as X-7 (AN-6 point 5), and AC-2.16 stays as a property the rebuild keeps; case 1 is excluded as X-6. Plan 020 was released at website master `4dcbf7d`. Stays `Open`, and the trigger stands. |
