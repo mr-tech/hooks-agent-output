@@ -21,6 +21,7 @@ Status-Detail: >-
 | 2026-11-08T01:48 | researcher | Findings 1–5 and 7, ratings, open questions and gaps written; editor-component sweep pending | Active |
 | 2026-11-08T01:50 | researcher | Editor sweep folded in (F-38–F-50, H-1–H-8); typecheck result recorded; G-2 resolved, G-5 added | Active |
 | 2026-11-08T04:07 | researcher | Owner answers to OQ-1–3 recorded verbatim; OQ-1 is no defect; F-28 intent corrected (`ManageGuild` alone, not `\|`, researcher's error); RBAC remark routed; G-3 resolved | Active |
+| 2026-11-28T21:38 | researcher | Recommendation 3 and gap G-4 re-pointed from `pm2 show` to `verification/015/pig-host-read.sh`, discharging `handoff/bug-evaluation-research-pm2-show-lines-2026-11-10.md` (commissioned by steering-hooks-cleanup); a dated note at each place keeps the first wording. The command's behaviour was executed here, not taken from the handoff: it prints the managed process's environment values, where the handoff says the invoking shell's, and never `kill_timeout` (detail at Recommendation 3). Class: `grep -c 'pm2 show'` on this file was 2 before and is 4 after (the two struck originals, Recommendation 3's note, this row), none of them advice. Record sweep before this edit, `grep -rnE 'pm2 (show\|describe\|desc\|info\|env\|jlist\|prettylist\|dump)\b'` over `*.md`, `*.sh`, `*.js` and `*.txt`: 27 lines in 17 files. No other open document advises the command for a host read: the remaining open hits are steering's records and captures quoting the handoff, and the handoff itself. Two closed documents are not edited and are lodged in `INBOX.md`: `qa/closed/015-bug-evaluation-fixes-qa.md` names `pm2 describe <app>` (the same command) on 2 lines, and the closed analysis words the mechanism as the handoff does. No finding, rating or gap state changed; H-1 to H-8 untouched. | Active |
 
 ## Question
 
@@ -238,8 +239,37 @@ filter, which are today the system's only two role gates.
    against Postgres to see the syntax error. Both are owner-side acts (live DB or live account).
 2. F-28's effect is observable only in Discord: check whether a Manage-Server moderator sees the
    `Get Message` context command. Owner-side.
-3. F-31 turns on PM2's kill sequence; `pm2 show <name>` on the production host would confirm the
-   `kill_timeout` in force. Read-only, owner-sanctioned host access.
+3. F-31 turns on PM2's kill sequence; ~~`pm2 show <name>` on the production host~~ a read of the PM2
+   daemon's own files on the production host — `verification/015/pig-host-read.sh`, streamed to the
+   host as `claude-ro`, which runs no `pm2` command — would confirm the `kill_timeout` in force.
+   Read-only, owner-sanctioned host access.
+
+   _Corrected 2026-11-28T21:38 — this item first advised `pm2 show <name>` for that read. When written, that
+   rested on an assumption that PM2's describe command lists a process's stored stop configuration;
+   its renderer had not been read. It is wrong on two counts. **Verified** by executing the renderer
+   (the export of PM2's `lib/API/UX/pm2-describe.js`, called on a fabricated process object carrying
+   marker values; no daemon, no host) in PM2 5.2.0, 5.3.0, 5.4.3 and 6.0.8 as installed on this box:
+   (a) with `kill_timeout` set on the object, the output never contains it, so the command could not
+   have confirmed the value; (b) the output carries environment values: a `node env` row, and a
+   "Divergent env variables from local env" table that lists, for each variable name set in both the
+   invoking shell and the managed process with different values, the **managed process's** value.
+   The shell's own value is not printed, nor is a variable only one side has, nor one equal on both.
+   In 5.2.0 and 5.3.0 the value is cut to terminal width − 60, so it is blank when stdout is not a
+   terminal (the name still prints) and present under one; 5.4.3 and 6.0.8 print it without a
+   terminal too. The host's daemon is 5.2.2 (`steering/015-rulings.md`, block 2026-11-08T05:20Z), a
+   version not on this box: for it, (a) and (b) are a **High-confidence inference** from 5.2.0 and
+   5.3.0, whose table code is byte-identical (`cmp`); the same call on a packed `pm2@5.2.2` would
+   settle it. `pm2 describe`, `pm2 desc` and `pm2 info` are the same command (`lib/binaries/CLI.js`,
+   5.3.0). The replacement was read whole at record commit `008468b7`. It prints process command
+   lines from `ps`; three named fields per app from the daemon's saved dump (`name`, `kill_timeout`,
+   `shutdown_with_message`, the values as of the last `pm2 save`); and fixed-shape lines and counts
+   from `pm2.log` and the app's logs, where PM2's `still alive after <n>ms` line (`lib/God/Methods.js`,
+   5.2.0 and 5.3.0) carries the timeout the daemon applied at that stop. It opens no
+   `/proc/<pid>/environ` and prints no environment value. Its route and limits are the owner's
+   rulings in `steering/015-rulings.md`, blocks 2026-11-08T05:21Z and 05:24Z: reads only, never a
+   `pm2` command, the dump only through that extract. Chain 015 took this read on
+   2026-11-08T05:25:52Z; `analysis/closed/015-bug-evaluation-fixes-analysis.md` § M8-0 run 1 is the
+   authority on what it returned._
 4. ~~OQ-1 needs the owner's sentence~~ — answered 2026-11-08: the username requirement is intended; nothing to plan on the `valid` column from this research.
 
 ## Remaining Gaps
@@ -250,4 +280,4 @@ filter, which are today the system's only two role gates.
 | G-2 | ~~Whether the editor-component sweep surfaces further defects.~~ **Resolved** — § Findings 6 (F-38–F-50, H-1–H-8). | — | — | — |
 | G-5 | Which of H-1…H-8 are live. | Each needs a running editor (browser or the vitest DOM project with Slate mounted); not executed in this run. | Run the disconfirming test in each row of the hypotheses table; H-1 and H-2 first (highest severity if true). | planner / qa |
 | G-3 | ~~The intent behind OQ-1/OQ-2/OQ-3.~~ **Resolved** 2026-11-08 by the owner — § Open Questions. | — | — | — |
-| G-4 | Whether F-31's cut-off actually truncates drains in production (drains may finish well inside 5 s). | Needs host observation. | `pm2 show` + a timed restart log read over `claude-ro`. | owner / devops |
+| G-4 | Whether F-31's cut-off actually truncates drains in production (drains may finish well inside 5 s). | Needs host observation. | ~~`pm2 show` + a timed restart log read over `claude-ro`.~~ `verification/015/pig-host-read.sh` streamed over `claude-ro`: the stored `kill_timeout`, and the timed stop sequence in `pm2.log` and the app's out log. _Corrected 2026-11-28T21:38 — the struck text is this cell's first wording; why, and what the replacement prints, at Recommendation 3._ | owner / devops |
