@@ -985,3 +985,22 @@ raising this concern to me". The concern: the hooks.gg key `HOOKS_API_KEY`, plai
 his answers "Leave it in the workflows" and "Don't rotate" (the coordinator's relay). Effect here: no stage of this chain raises
 its exposure, rotation or re-homing to him; a stage that meets it cites the coordinator's block and moves on. This chain's plan and
 steering files name the key nowhere (`grep -l HOOKS_API_KEY`, 02:46Z). Carried to devops in its Stage 1 brief.
+
+## 2026-11-28T03:32Z — UAT APPROVED FOR RELEASE at 4dcbf7d; the fold briefed; devops spawned; UAT-6 to him after a check
+
+From `uat-hooks-020` (SendMessage 03:3xZ). Read this turn: UAT Status UAT Complete, Status-Detail APPROVED FOR RELEASE at website
+`4dcbf7d` (`e2f21989`, R-44); its § UAT-6 and § UAT-7 (lines 108-116).
+- **UAT-6 MEDIUM:** the alternating-run medians at 2,000 lines are 72.05 ms local and 72.0 ms production, so D-9's sentence ("faster
+  than the released editor's 60 to 83 ms") and X-21's reason are wrong. D-9's wording was his selection (block 2026-11-27T16:32Z, Q3).
+  planner.md (Revisions) puts a restated value statement to him as its own text, so the planner drafts it as an OPEN QUESTION in the
+  fold (briefed 03:3xZ), and it goes to him on the result of a `general-purpose-sonnet` refutation helper (started 03:3xZ: it
+  recomputes UAT's medians from the raw files and runs walk F against production; the tip is not served, and standing up the stack
+  carries the Pusher hazard). The premise his 16:31Z answer rested on, "faster", was a single reading at `e97cc3b` that was not taken
+  alternately with production. An alternating run would have caught it. He is told so plainly.
+- **UAT-7 INFO:** `secret-file-gate-hook` refused walk E's grep, naming `preview-image-generator/.github/workflows/prod.yml`, which the
+  grep never targeted. A first re-issue was refused too, and a second (`grep -l`, absolute paths) was allowed. No secret was read. His
+  ruling's own words answer it (block 2026-11-27T11:48Z: "false positive anything inside of a GitHub workflow file is not a secret"),
+  so it is cited and not put to him as a question. The block is told to him, as CLAUDE.md requires.
+- **Devops** spawned on UAT's cue (`tmux-agent spawn slate-editor-rebuild devops devops-hooks-020`, exit 0), brief
+  `steering/020-brief-devops.md` (`5d7e5ad7`). Its Stage 1 waits at step 2c on the fold, the critic's read of it, and the architect's
+  closing pass. UAT (338K) is asked to `/checkpoint` at its next idle.
