@@ -1,0 +1,11 @@
+repo     /usr/local/bin/hooks/website
+ref      master
+target   4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8
+remote   origin/master 48eb60a02f4af4f27f1a5426bbe7e58301b1d148
+local    master 48eb60a02f4af4f27f1a5426bbe7e58301b1d148
+untracked 17 path(s) left alone
+evidence none: a real move refuses without --qa-record or --reason
+checks   ff-from-remote ok; sibling serving refs (none) on one line ok
+workflows none — /usr/local/bin/hooks/website/.github/workflows absent: a push to master triggers no GitHub Actions workflow in this repository
+DRY RUN: every check passed; nothing moved
+exit=0 at 2026-11-28T03:44:40Z
