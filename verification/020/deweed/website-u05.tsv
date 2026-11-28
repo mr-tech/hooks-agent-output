@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+1651	6	remove	-	yes	1621	passes run again are a no-op: quote typed on line 0 only; the surface feeds only the emoji parse and the fill has no emoji, so this repeats the content fixture
+1652	6	remove	-	yes	1623	collapsed selection: quote typed on line 0 only; the surface feeds only the emoji parse and the fill has no emoji, so this repeats the content fixture
+1653	6	remove	-	yes	1623	next character lands at the caret: quote typed on line 0 only; the surface feeds only the emoji parse and the fill has no emoji, so this repeats the content fixture
+1654	5	remove	-	yes	1618	raises no error: one-line quote edit, nothing scales with the 122 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1655	5	remove	-	yes	1619	line shapes equal a fresh load: one-line quote edit, nothing scales with the 122 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1656	5	remove	-	yes	1620	forced normalise is a no-op: one-line quote edit, nothing scales with the 122 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1657	5	remove	-	yes	1621	passes run again are a no-op: one-line quote edit, nothing scales with the 122 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1658	5	remove	-	yes	1623	collapsed selection: one-line quote edit, nothing scales with the 122 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1659	5	remove	-	yes	1623	next character lands at the caret: one-line quote edit, nothing scales with the 122 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1660	5	remove	-	yes	1618	raises no error: one-line quote edit, nothing scales with the 123 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1661	5	remove	-	yes	1619	line shapes equal a fresh load: one-line quote edit, nothing scales with the 123 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1662	5	remove	-	yes	1620	forced normalise is a no-op: one-line quote edit, nothing scales with the 123 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1663	5	remove	-	yes	1621	passes run again are a no-op: one-line quote edit, nothing scales with the 123 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1664	5	remove	-	yes	1623	collapsed selection: one-line quote edit, nothing scales with the 123 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1665	5	remove	-	yes	1623	next character lands at the caret: one-line quote edit, nothing scales with the 123 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1666	5	remove	-	yes	1618	raises no error: one-line quote edit, nothing scales with the 200 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1667	5	remove	-	yes	1619	line shapes equal a fresh load: one-line quote edit, nothing scales with the 200 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1668	5	remove	-	yes	1620	forced normalise is a no-op: one-line quote edit, nothing scales with the 200 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1669	5	remove	-	yes	1621	passes run again are a no-op: one-line quote edit, nothing scales with the 200 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1670	5	remove	-	yes	1623	collapsed selection: one-line quote edit, nothing scales with the 200 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1671	5	remove	-	yes	1623	next character lands at the caret: one-line quote edit, nothing scales with the 200 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1672	5	remove	-	yes	1618	raises no error: one-line quote edit, nothing scales with the 1000 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1673	5	remove	-	yes	1619	line shapes equal a fresh load: one-line quote edit, nothing scales with the 1000 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1674	5	remove	-	yes	1620	forced normalise is a no-op: one-line quote edit, nothing scales with the 1000 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1675	5	remove	-	yes	1621	passes run again are a no-op: one-line quote edit, nothing scales with the 1000 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1676	5	remove	-	yes	1623	collapsed selection: one-line quote edit, nothing scales with the 1000 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1677	5	remove	-	yes	1623	next character lands at the caret: one-line quote edit, nothing scales with the 1000 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1678	5	remove	-	yes	1618	raises no error: one-line quote edit, nothing scales with the 2048 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1679	5	remove	-	yes	1619	line shapes equal a fresh load: one-line quote edit, nothing scales with the 2048 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1680	5	remove	-	yes	1620	forced normalise is a no-op: one-line quote edit, nothing scales with the 2048 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1681	5	remove	-	yes	1621	passes run again are a no-op: one-line quote edit, nothing scales with the 2048 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1682	5	remove	-	yes	1623	collapsed selection: one-line quote edit, nothing scales with the 2048 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1683	5	remove	-	yes	1623	next character lands at the caret: one-line quote edit, nothing scales with the 2048 lines (the many-line budget boundary does not apply); repeats the 40-line content fixture
+1684	7	kept	-	yes	-	first fixture of the space-after-> keystroke (caret inside the marker the quote pass hides); sync throw from the edit path (Slate apply/normalise, Backspace handler) is caught only here
+1685	7	kept	-	yes	-	first fixture of the space-after-> keystroke (caret inside the marker the quote pass hides); differential of the incremental passes against a fresh load of the literal changed text; fails when the edit path leaves stale code/quote/emoji state
+1686	7	kept	-	yes	-	first fixture of the space-after-> keystroke (caret inside the marker the quote pass hides); only limb that shows the settled tree is a Slate fixed point (writes that bypass dirty paths)
+1687	7	kept	-	yes	-	first fixture of the space-after-> keystroke (caret inside the marker the quote pass hides); idempotence of the passes; overlaps the fresh-load limb only in part (carried flag, emoji bounds are outside the shapes)
+1688	6	remove	-	yes	1689	collapsed selection is implied by the next-character limb of the same fixture: an expanded or null selection changes the typed-z text
+1689	7	kept	-	yes	-	first fixture of the space-after-> keystroke (caret inside the marker the quote pass hides); literal text and caret position after the edit; fails on caret drift or lost text
+1690	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1691	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1692	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1693	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1694	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1695	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1696	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1697	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1698	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1699	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1700	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1701	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1702	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1703	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1704	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1705	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1706	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1707	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1708	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1709	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1710	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1711	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1712	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1713	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1714	6	remove	-	yes	1684	raises no error: space-after-> edit on line 0; surface feeds only the emoji parse and the fill has no emoji, repeats the content fixture
+1715	6	remove	-	yes	1685	line shapes equal a fresh load: space-after-> edit on line 0; surface feeds only the emoji parse and the fill has no emoji, repeats the content fixture
+1716	6	remove	-	yes	1686	forced normalise is a no-op: space-after-> edit on line 0; surface feeds only the emoji parse and the fill has no emoji, repeats the content fixture
+1717	6	remove	-	yes	1687	passes run again are a no-op: space-after-> edit on line 0; surface feeds only the emoji parse and the fill has no emoji, repeats the content fixture
+1718	6	remove	-	yes	1689	collapsed selection: space-after-> edit on line 0; surface feeds only the emoji parse and the fill has no emoji, repeats the content fixture
+1719	6	remove	-	yes	1689	next character lands at the caret: space-after-> edit on line 0; surface feeds only the emoji parse and the fill has no emoji, repeats the content fixture
+1720	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1721	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1722	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1723	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1724	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1725	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 122 lines; repeats the 40-line content fixture
+1726	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1727	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1728	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1729	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1730	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1731	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 123 lines; repeats the 40-line content fixture
+1732	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1733	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1734	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1735	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1736	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1737	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 200 lines; repeats the 40-line content fixture
+1738	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1739	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1740	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1741	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1742	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1743	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 1000 lines; repeats the 40-line content fixture
+1744	5	remove	-	yes	1684	raises no error: one-line quote edit, nothing scales with the 2048 lines; repeats the 40-line content fixture
+1745	5	remove	-	yes	1685	line shapes equal a fresh load: one-line quote edit, nothing scales with the 2048 lines; repeats the 40-line content fixture
+1746	5	remove	-	yes	1686	forced normalise is a no-op: one-line quote edit, nothing scales with the 2048 lines; repeats the 40-line content fixture
+1747	5	remove	-	yes	1687	passes run again are a no-op: one-line quote edit, nothing scales with the 2048 lines; repeats the 40-line content fixture
+1748	5	remove	-	yes	1689	collapsed selection: one-line quote edit, nothing scales with the 2048 lines; repeats the 40-line content fixture
+1749	5	remove	-	yes	1689	next character lands at the caret: one-line quote edit, nothing scales with the 2048 lines; repeats the 40-line content fixture
+1750	7	kept	-	yes	-	fence opened on line 2 (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; sync throw from the edit path (Slate apply/normalise, Backspace handler) is caught only here
+1751	7	kept	-	yes	-	fence opened on line 2 (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; differential of the incremental passes against a fresh load of the literal changed text; fails when the edit path leaves stale code/quote/emoji state
+1752	7	kept	-	yes	-	fence opened on line 2 (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; only limb that shows the settled tree is a Slate fixed point (writes that bypass dirty paths)
+1753	7	kept	-	yes	-	fence opened on line 2 (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; idempotence of the passes; overlaps the fresh-load limb only in part (carried flag, emoji bounds are outside the shapes)
+1754	6	remove	-	yes	1755	collapsed selection is implied by the next-character limb of the same fixture: an expanded or null selection changes the typed-z text
+1755	7	kept	-	yes	-	fence opened on line 2 (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; literal text and caret position after the edit; fails on caret drift or lost text
+1756	5	remove	-	yes	1750	raises no error: fence opened on line 2 (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1757	5	remove	-	yes	1751	line shapes equal a fresh load: fence opened on line 2 (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1758	5	remove	-	yes	1752	forced normalise is a no-op: fence opened on line 2 (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1759	5	remove	-	yes	1753	passes run again are a no-op: fence opened on line 2 (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1760	5	remove	-	yes	1755	collapsed selection: fence opened on line 2 (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1761	5	remove	-	yes	1755	next character lands at the caret: fence opened on line 2 (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1762	7	kept	-	yes	-	fence on line 2 unmade (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; sync throw from the edit path (Slate apply/normalise, Backspace handler) is caught only here
+1763	7	kept	-	yes	-	fence on line 2 unmade (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; differential of the incremental passes against a fresh load of the literal changed text; fails when the edit path leaves stale code/quote/emoji state
+1764	7	kept	-	yes	-	fence on line 2 unmade (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; only limb that shows the settled tree is a Slate fixed point (writes that bypass dirty paths)
+1765	7	kept	-	yes	-	fence on line 2 unmade (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; idempotence of the passes; overlaps the fresh-load limb only in part (carried flag, emoji bounds are outside the shapes)
+1766	6	remove	-	yes	1767	collapsed selection is implied by the next-character limb of the same fixture: an expanded or null selection changes the typed-z text
+1767	7	kept	-	yes	-	fence on line 2 unmade (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; literal text and caret position after the edit; fails on caret drift or lost text
+1768	5	remove	-	yes	1762	raises no error: fence on line 2 unmade (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1769	5	remove	-	yes	1763	line shapes equal a fresh load: fence on line 2 unmade (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1770	5	remove	-	yes	1764	forced normalise is a no-op: fence on line 2 unmade (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1771	5	remove	-	yes	1765	passes run again are a no-op: fence on line 2 unmade (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1772	5	remove	-	yes	1767	collapsed selection: fence on line 2 unmade (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1773	5	remove	-	yes	1767	next character lands at the caret: fence on line 2 unmade (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1774	7	kept	-	yes	-	closing fence completed mid-text (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; sync throw from the edit path (Slate apply/normalise, Backspace handler) is caught only here
+1775	7	kept	-	yes	-	closing fence completed mid-text (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; differential of the incremental passes against a fresh load of the literal changed text; fails when the edit path leaves stale code/quote/emoji state
+1776	7	kept	-	yes	-	closing fence completed mid-text (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; only limb that shows the settled tree is a Slate fixed point (writes that bypass dirty paths)
+1777	7	kept	-	yes	-	closing fence completed mid-text (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; idempotence of the passes; overlaps the fresh-load limb only in part (carried flag, emoji bounds are outside the shapes)
+1778	6	remove	-	yes	1779	collapsed selection is implied by the next-character limb of the same fixture: an expanded or null selection changes the typed-z text
+1779	7	kept	-	yes	-	closing fence completed mid-text (emoji lines below lifted again), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; literal text and caret position after the edit; fails on caret drift or lost text
+1780	5	remove	-	yes	1774	raises no error: closing fence completed mid-text (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1781	5	remove	-	yes	1775	line shapes equal a fresh load: closing fence completed mid-text (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1782	5	remove	-	yes	1776	forced normalise is a no-op: closing fence completed mid-text (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1783	5	remove	-	yes	1777	passes run again are a no-op: closing fence completed mid-text (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1784	5	remove	-	yes	1779	collapsed selection: closing fence completed mid-text (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1785	5	remove	-	yes	1779	next character lands at the caret: closing fence completed mid-text (emoji lines below lifted again); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1786	7	kept	-	yes	-	closing fence unmade mid-text (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; sync throw from the edit path (Slate apply/normalise, Backspace handler) is caught only here
+1787	7	kept	-	yes	-	closing fence unmade mid-text (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; differential of the incremental passes against a fresh load of the literal changed text; fails when the edit path leaves stale code/quote/emoji state
+1788	7	kept	-	yes	-	closing fence unmade mid-text (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; only limb that shows the settled tree is a Slate fixed point (writes that bypass dirty paths)
+1789	7	kept	-	yes	-	closing fence unmade mid-text (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; idempotence of the passes; overlaps the fresh-load limb only in part (carried flag, emoji bounds are outside the shapes)
+1790	6	remove	-	yes	1791	collapsed selection is implied by the next-character limb of the same fixture: an expanded or null selection changes the typed-z text
+1791	7	kept	-	yes	-	closing fence unmade mid-text (emoji lines below become code), emoji fill drives the code pass's emoji strip/lift that plain fill cannot; literal text and caret position after the edit; fails on caret drift or lost text
+1792	5	remove	-	yes	1786	raises no error: closing fence unmade mid-text (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1793	5	remove	-	yes	1787	line shapes equal a fresh load: closing fence unmade mid-text (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1794	5	remove	-	yes	1788	forced normalise is a no-op: closing fence unmade mid-text (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1795	5	remove	-	yes	1789	passes run again are a no-op: closing fence unmade mid-text (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1796	5	remove	-	yes	1791	collapsed selection: closing fence unmade mid-text (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1797	5	remove	-	yes	1791	next character lands at the caret: closing fence unmade mid-text (emoji lines below become code); the rewrite is linear in line count and 200 is already past the many-line boundary, so 1000 repeats the 200-line fixture
+1798	7	kept	-	yes	-	first fixture of the inline-code family (backtick on line 0 pairing with one on the last emoji line, content, 5 lines); sync throw from the edit path (Slate apply/normalise, Backspace handler) is caught only here
+1799	7	kept	-	yes	-	first fixture of the inline-code family (backtick on line 0 pairing with one on the last emoji line, content, 5 lines); differential of the incremental passes against a fresh load of the literal changed text; fails when the edit path leaves stale code/quote/emoji state
+1800	7	kept	-	yes	-	first fixture of the inline-code family (backtick on line 0 pairing with one on the last emoji line, content, 5 lines); only limb that shows the settled tree is a Slate fixed point (writes that bypass dirty paths)

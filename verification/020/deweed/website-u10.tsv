@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+4240	7	kept	-	yes	-	emojiLayout on an unknown :name: lists nothing; a name-lookup row reached here first on this route, shared in part with the load-route case later
+4241	8	kept	-	no	-	boundary: a custom id past 2^53 must come through the engine parse as exact digits; emojiSrc alone is covered elsewhere, the parse-to-src path only here
+4242	7	kept	-	yes	-	no span inside inline code, on emojiLayout directly; the earliest literal for this input
+4243	7	kept	-	yes	-	no span in a masked link label under content's mask; earliest literal for this input
+4244	7	kept	-	yes	-	no span in a bare link address under content's mask; earliest literal for this input
+4245	7	kept	-	yes	-	no span inside a fenced block when a multi-line unit is parsed whole; the editor's per-line route never passes this shape, so overlap is partial
+4246	7	kept	-	no	-	spans on both sides of a code span keep their offsets and the inside is skipped; overlaps the inline-code row in part
+4247	8	kept	-	no	-	only assertion of the span-to-element field mapping (src, alt, title, custom, void child); a swapped field fails nowhere else
+4248	8	kept	-	yes	-	class test on load for content: lifted ranges against an oracle that parses with the frozen mask literal, so a wrong surface mask or line offset on this surface fails here alone
+4249	8	kept	-	yes	-	class test on load for embedDescription: lifted ranges against an oracle that parses with the frozen mask literal, so a wrong surface mask or line offset on this surface fails here alone
+4250	8	kept	-	yes	-	class test on load for fieldValue: lifted ranges against an oracle that parses with the frozen mask literal, so a wrong surface mask or line offset on this surface fails here alone
+4251	8	kept	-	yes	-	class test on load for embedTitle: lifted ranges against an oracle that parses with the frozen mask literal, so a wrong surface mask or line offset on this surface fails here alone
+4252	8	kept	-	yes	-	class test on load for embedTitleWithUrl: lifted ranges against an oracle that parses with the frozen mask literal, so a wrong surface mask or line offset on this surface fails here alone
+4253	8	kept	-	yes	-	class test on load for v2Text: lifted ranges against an oracle that parses with the frozen mask literal, so a wrong surface mask or line offset on this surface fails here alone
+4254	8	kept	-	yes	-	literal control of the class test: ranges on both sides of a fenced block, independent of the loaded code flags the class oracle leans on
+4255	7	kept	-	yes	-	literal range for an emoji after a fence that opens the text; overlaps the both-sides control in part
+4256	8	kept	-	yes	-	literal control: nothing lifted inside a fenced block on load; the class oracle skips code lines by the loaded flag and cannot see this
+4257	7	kept	-	yes	-	literal ranges across two fenced blocks, the fence state toggling twice; overlaps the single-block controls in part
+4259	7	kept	-	no	-	empty message loads as one plain line; boundary input, though most editor cases would also break on it
+4260	8	kept	-	no	-	literal loaded shape of a fenced block: code, lang and startCodeBlock per line, the closing fence included
+4261	8	kept	-	no	-	literal stored shape of a quote line: marker held in quotePrefix and absent from the text; other cases compare against a fresh load, not a literal
+4262	8	kept	-	no	-	decision row: after >>> every line is a quote, marker on the first and an empty prefix on the rest
+4263	8	kept	-	no	-	decision row: a code line inside a fence opened on a quote line keeps its marker as text and is a plain div
+4264	7	kept	-	no	-	children split around an emoji on a plain line and none on a code line; overlaps the range literals in part, adds the child shape
+4265	8	kept	-	no	-	per-line decision on load: inline code broken across lines does not hide the emoji; the load-route literal for this rule
+4266	6	remove	-	no	433	a loaded curly quote kept as stored is already asserted through the mounted editor; getInitialValue has no code that would touch it
+4267	8	kept	-	no	-	partial field on load: quote marker and fence stay plain lines; other partial cases assert text only or the typed route
+4339	6	remove	-	yes	780	control with no pass work: a plain typed character followed by another; any typed-text case fails first
+4340	6	remove	-	yes	1191	third backtick of a fence then z is the keystroke table's own caret limb, on other line counts
+4341	6	remove	-	yes	1821	backtick at a line end then z repeats the inline-code keystroke caret limb on a plain line where no pass acts
+4342	6	remove	-	yes	2073	a typed backslash on a plain line triggers no pass; the caret after a backslash is asserted by the keystroke table
+4343	6	remove	-	yes	1863	Backspace of a plain character triggers no pass; caret after Backspace is asserted on lines the passes rewrite
+4344	6	remove	-	yes	385	Delete of a plain character triggers no pass; caret after Delete is asserted on the harder emoji case
+4345	6	remove	-	yes	384	same text, caret and key as the mounted case, which reaches the same handler and deleteBackward
+4346	6	remove	-	yes	385	same text, caret and key as the mounted case
+4347	7	kept	-	yes	-	caret after Backspace joins two lines; join cases elsewhere assert text and line kinds, not the caret
+4348	7	kept	-	yes	-	caret after Delete joins two lines, the forward merge; overlaps the Backspace join in part
+4349	6	remove	-	yes	1455	identical edit and expected text to the keystroke table's '>> a' member, minus filler lines
+4350	6	remove	-	yes	1719	quote made at a line start then z repeats the single-quote keystroke caret limbs with other text
+4351	7	kept	-	yes	-	caret after Backspace unmakes a single '> ' quote through the key handler; the table's caret limb covers only the >>> form
+4352	7	kept	-	yes	-	caret lands after an emoji completed by the last typed character on a held line; typed-form cases overlap in part
+4353	8	kept	-	yes	-	boundary: Delete of an escaping backslash lifts an emoji at offset 0 and the caret must stay in front of it
+4354	7	kept	-	yes	-	caret at the start of the new line after Enter mid-line; the mounted Enter case asserts text and line count only
+4355	8	kept	-	yes	-	after Enter on a quote line the next character lands behind the carried marker and keeps it; elsewhere only the text after Enter is asserted
+4356	7	kept	-	yes	-	same through insertSoftBreak, the second wrapped split; overlaps the Enter case in part
+4357	7	kept	-	yes	-	caret after a multi-line paste mid-line; the only caret limb for a paste elsewhere is at the start of an empty editor
+4358	6	remove	-	yes	2335	same base text, paste and expected landing as the quote-table case, on another full-markdown surface
+4359	6	remove	-	yes	1863	a range deleted from plain text triggers no pass; the caret after a deletion is asserted where the passes act
+4360	6	remove	-	yes	2364	select-all then Delete leaving a plain line where z lands is asserted on '> pq'; this adds a second line only
+4361	7	kept	-	yes	-	caret after a paste over the whole text; no other case types after a select-all paste
+4362	7	kept	-	yes	-	caret after a whole emoji inserted mid-line with text behind it; overlaps the typed-name case in part
+4363	8	kept	-	yes	-	decision row: a caret inside the source of an emoji the edit completes moves to the element's end
+4364	8	kept	-	yes	-	same move computed past an earlier emoji element, so the source offset must count that element's width
+4365	7	kept	-	yes	-	same move with an emoji element later on the line; overlaps the two rows above in part
+4366	7	kept	-	yes	-	caret held inside an emoji element while an edit elsewhere on the line makes a new one; the element-path branch is also reached by the revert-to-text caret cases
+4367	8	kept	-	no	-	only expanded-range case: anchor on another line stays, focus moves after the completed element
+4368	7	kept	-	yes	-	literal code flags for a fenced block, also pinning the engine-reading oracle the corpus case uses; overlaps the loaded-shape literal in part
+4369	9	kept	-	yes	-	discriminating control of the corpus class test: indented text is not a code line, by both the engine reading and the load; asserted nowhere else
+4370	8	kept	-	no	-	class test: loaded code flags against the engine's own code-block spans over 200+ corpus texts, an oracle independent of the fence count
+4371	6	remove	-	no	4256	no emoji element on a loaded code line, with a second token on the line; the fenced-block literal fails first
+4372	7	kept	-	yes	-	literal ranges for a character emoji followed at once by a name; adjacency is the engine's tokenisation, not decidable from the editor code
+4373	7	kept	-	yes	-	literal ranges for a name followed at once by a character emoji
+4374	7	kept	-	yes	-	literal ranges for two character emoji side by side, an empty text node between elements
+4375	7	kept	-	yes	-	emoji lifted after an escaped asterisk on load, range literal
+4376	7	kept	-	yes	-	emoji lifted after an escaped underscore mid-word on load; engine escape handling differs by delimiter
+4377	8	kept	-	yes	-	decision row: an emoji absent from the site's own table is still lifted, by the engine's reading; ranges asserted nowhere else
+4378	7	kept	-	yes	-	emoji inside bold lifted at its literal range; the mounted bold case asserts saved text only
+4379	6	remove	-	yes	4242	same input and outcome as the emojiLayout inline-code row, which load calls unchanged for a one-line text
+4380	5	remove	-	yes	4256	same input, route and outcome as the fenced-block load literal
+4381	7	kept	-	yes	-	an escaped emoji stays text and the next is lifted at its offset past the backslash; load-route literal
+4382	7	kept	-	yes	-	emoji on the second line of a bold run opened on the first, range counted from its own line
+4383	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: a character emoji then a name; overlaps the loaded row and the typed class test in part
+4384	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: a name then a character emoji; overlaps the loaded row and the typed class test in part
+4385	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: two character emoji side by side; overlaps the loaded row and the typed class test in part
+4386	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji after an escaped asterisk; overlaps the loaded row and the typed class test in part
+4387	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji after an escaped underscore; overlaps the loaded row and the typed class test in part
+4388	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji newer than the site's table; overlaps the loaded row and the typed class test in part
+4389	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji in bold; overlaps the loaded row and the typed class test in part
+4390	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji in inline code, lifted then put back when the closing backtick arrives; overlaps the loaded row and the typed class test in part
+4391	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji in a code block, lines made by Enter; overlaps the loaded row and the typed class test in part
+4392	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an escaped emoji then an emoji; overlaps the loaded row and the typed class test in part
+4393	7	kept	-	yes	-	typed route, each key settling in place on a held line, to hand-written ranges: an emoji on the second line of a bold run; overlaps the loaded row and the typed class test in part
+4394	2	remove	-	no	left unasserted: that the frozen table still holds 84 rows	counts a test data file; exercises no production code
+4395	7	kept	-	yes	-	frozen engine row under content's mask: a Unicode character in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4396	6	remove	-	yes	4244	same input and outcome as the emojiLayout bare-link row, which load calls unchanged for a one-line text
+4397	7	kept	-	yes	-	frozen engine row under content's mask: a Unicode character in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4398	6	remove	-	yes	4239	same input and outcome as the emojiLayout backslash row, which load calls unchanged for a one-line text
+4399	6	remove	-	yes	4243	same input and outcome as the emojiLayout masked-link row, which load calls unchanged for a one-line text
+4400	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a ZWJ sequence in a link's address is lifted whole
+4401	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a ZWJ sequence in a bare link is lifted whole
+4402	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a ZWJ sequence in an angle-bracket link is lifted whole
+4403	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a backslash escapes only the first member of a ZWJ sequence and the rest is lifted
+4404	7	kept	-	yes	-	frozen engine row under content's mask: a ZWJ sequence as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4405	7	kept	-	yes	-	frozen engine row under content's mask: a skin-tone sequence in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4406	7	kept	-	yes	-	frozen engine row under content's mask: a skin-tone sequence in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4407	7	kept	-	yes	-	frozen engine row under content's mask: a skin-tone sequence in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4408	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a backslash escapes the base and the skin-tone modifier alone is lifted
+4409	7	kept	-	yes	-	frozen engine row under content's mask: a skin-tone sequence as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4410	7	kept	-	yes	-	frozen engine row under content's mask: a keycap in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4411	7	kept	-	yes	-	frozen engine row under content's mask: a keycap in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4412	7	kept	-	yes	-	frozen engine row under content's mask: a keycap in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4413	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a keycap after a backslash is still lifted
+4414	7	kept	-	yes	-	frozen engine row under content's mask: a keycap as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4415	7	kept	-	yes	-	frozen engine row under content's mask: a flag in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4416	7	kept	-	yes	-	frozen engine row under content's mask: a flag in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4417	7	kept	-	yes	-	frozen engine row under content's mask: a flag in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4418	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a backslash escapes the first regional indicator and the second is lifted
+4419	7	kept	-	yes	-	frozen engine row under content's mask: a flag as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4420	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a tag sequence in a link's address is lifted whole
+4421	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a tag sequence in a bare link is lifted whole
+4422	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a tag sequence in an angle-bracket link is lifted whole
+4423	7	kept	-	yes	-	frozen engine row under content's mask: a tag sequence after a backslash lifts nothing; agrees with its column, kept as the pinned value for this form
+4424	7	kept	-	yes	-	frozen engine row under content's mask: a tag sequence as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4425	7	kept	-	yes	-	frozen engine row under content's mask: VS-16 presentation in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4426	7	kept	-	yes	-	frozen engine row under content's mask: VS-16 presentation in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4427	7	kept	-	yes	-	frozen engine row under content's mask: VS-16 presentation in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4428	7	kept	-	yes	-	frozen engine row under content's mask: VS-16 presentation after a backslash lifts nothing; agrees with its column, kept as the pinned value for this form
+4429	7	kept	-	yes	-	frozen engine row under content's mask: VS-16 presentation as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4430	7	kept	-	yes	-	frozen engine row under content's mask: an emoji newer than the site's table in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4431	7	kept	-	yes	-	frozen engine row under content's mask: an emoji newer than the site's table in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4432	7	kept	-	yes	-	frozen engine row under content's mask: an emoji newer than the site's table in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4433	7	kept	-	yes	-	frozen engine row under content's mask: an emoji newer than the site's table after a backslash lifts nothing; agrees with its column, kept as the pinned value for this form
+4434	7	kept	-	yes	-	frozen engine row under content's mask: an emoji newer than the site's table as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4435	7	kept	-	yes	-	frozen engine row under content's mask: a name in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4436	7	kept	-	yes	-	frozen engine row under content's mask: a name in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4437	7	kept	-	yes	-	frozen engine row under content's mask: a name in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4438	7	kept	-	yes	-	frozen engine row under content's mask: a name after a backslash lifts nothing; agrees with its column, kept as the pinned value for this form
+4439	7	kept	-	yes	-	frozen engine row under content's mask: a name as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4440	7	kept	-	yes	-	frozen engine row under content's mask: a name holding an emoji in a link's address lifts nothing; agrees with its column, kept as the pinned value for this form
+4441	7	kept	-	yes	-	frozen engine row under content's mask: a name holding an emoji in a bare link lifts nothing; agrees with its column, kept as the pinned value for this form
+4442	7	kept	-	yes	-	frozen engine row under content's mask: a name holding an emoji in an angle-bracket link lifts nothing; agrees with its column, kept as the pinned value for this form
+4443	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: the emoji inside an escaped :name: is lifted
+4444	7	kept	-	yes	-	frozen engine row under content's mask: a name holding an emoji as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4445	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a custom emoji in a link's address is lifted
+4446	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a custom emoji in a bare link is lifted
+4447	8	kept	-	yes	-	frozen engine row under content's mask where the outcome departs from its column: a custom emoji in an angle-bracket link is lifted
+4448	7	kept	-	yes	-	frozen engine row under content's mask: a custom emoji after a backslash lifts nothing; agrees with its column, kept as the pinned value for this form
+4449	7	kept	-	yes	-	frozen engine row under content's mask: a custom emoji as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4450	7	kept	-	yes	-	frozen engine row under content's mask: an animated custom emoji in a link's address is lifted; same outcome as the still custom row, a different token form
+4451	7	kept	-	yes	-	frozen engine row under content's mask: an animated custom emoji in a bare link is lifted; same outcome as the still custom row, a different token form
+4452	7	kept	-	yes	-	frozen engine row under content's mask: an animated custom emoji in an angle-bracket link is lifted; same outcome as the still custom row, a different token form
+4453	7	kept	-	yes	-	frozen engine row under content's mask: an animated custom emoji after a backslash lifts nothing; agrees with its column, kept as the pinned value for this form
+4454	7	kept	-	yes	-	frozen engine row under content's mask: an animated custom emoji as a link's label lifts nothing; agrees with its column, kept as the pinned value for this form
+4455	8	kept	-	yes	-	url-variant title mask: an emoji as a link's label is lifted, the opposite of content and of embedTitle; the conjunct this surface alone decides
+4456	8	kept	-	yes	-	url-variant title mask: an emoji in a bare link is lifted, the opposite of content and of embedTitle
+4457	7	kept	-	yes	-	url-variant title mask: an emoji in an angle-bracket link is lifted; overlaps the bare-link row in part
+4458	8	kept	-	yes	-	boundary: an emoji straight after a host with no slash, lifted on the url variant
+4459	7	kept	-	yes	-	url-variant title mask: a name as a link's label is lifted; name form of the label row
+4460	7	kept	-	yes	-	url-variant title mask: a name in a bare link is lifted; name form of the bare-link row
+4461	7	kept	-	yes	-	url-variant title mask: a name in an angle-bracket link is lifted; name form of the angle-bracket row

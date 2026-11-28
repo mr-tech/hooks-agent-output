@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+2251	6	remove	-	yes	2295	text kept for a character at the end of the quote line; the ordinary insert path, which the seeded each-offset property also drives
+2252	7	kept	-	yes	-	x before the opening fence unmakes the block under a quote line; code state of two lines flips and the text must survive it
+2253	6	remove	-	yes	2266	text typed after the opening fence becomes its language; 2266 asserts the same edit with the language as well as the text
+2254	6	remove	-	yes	2295	character at the start of a code line; no state change, text-only assertion repeated by the seeded each-offset property
+2255	6	remove	-	yes	2295	character at the end of a code line; same path as 2254 with another offset
+2256	7	kept	-	yes	-	x before the closing fence leaves the block unclosed; closing line turns into a code line and the text must survive it
+2257	6	remove	-	yes	2295	character after the closing fence; text-only, repeated by the seeded each-offset property
+2258	7	kept	-	no	-	typing in a code line under a multi-line quote marker; the code conjunct of the quote pass must keep the line unquoted and the text whole
+2259	7	kept	-	yes	-	a fence language holding + gives no language and settles; overlaps 2262 only on the c++ token
+2260	8	kept	-	yes	-	decision row: a space between the fence and the language gives no language, asserted nowhere else
+2261	8	kept	-	yes	-	decision row: a line with two fences inside a js block is no code line and the block's language carries past it
+2262	8	kept	-	yes	-	decision row: the language of a closed block does not leak into a following block whose own tag is no language
+2263	7	kept	-	no	-	every line after a multi-line marker stays a quote line through a forced normalise; three lines where the load-shape case has two
+2264	7	kept	-	yes	-	typed multi-line marker becomes a hidden stored marker; overlaps the keystroke-table member only in part (types and visible string asserted here)
+2265	7	kept	-	yes	-	typed single marker becomes a hidden stored marker; visible string and type asserted directly
+2266	8	kept	-	no	-	language typed onto an existing opening fence reaches the code line; asserted nowhere else
+2267	7	kept	-	no	-	startCodeBlock flags of fence lines flip when a fence opens above them; literal before and after
+2268	7	kept	-	no	-	typed multi-line marker over an existing quote line keeps that line's marker and writes text to line 0 only; the operation filter is the only watch on marker rewrites
+2269	8	kept	-	no	-	split inside the opening line of a multi-line quote gives a quoted line with no marker; text and both line types asserted
+2270	8	kept	-	no	-	decision row: a multi-line marker inside a code block opens no quote for the lines after it; asserted nowhere else
+2271	8	kept	-	yes	-	stored data: the hidden marker of a quote line is written back as text when an edit turns the line into a code line
+2272	7	kept	-	yes	-	same write-back for a multi-line marker; a different marker string through setMarker
+2273	7	kept	-	yes	-	write-back with the fence state of two later lines flipping in the same edit; undecidable from the code whether 2271 fails first
+2274	8	kept	-	no	-	decision row: a later multi-line marker under a newly opened one is kept as text, asserted nowhere else
+2275	8	kept	-	no	-	Backspace at the text start of the opening line of a multi-line quote unquotes every line after it; first of two identical cases
+2276	7	kept	-	yes	-	loaded corpus is a fixed point of the passes and of a forced normalise in a full box; the idempotence limb is asserted in this group only
+2277	7	kept	-	yes	-	same fixed point over the link inputs; emoji inside link syntax is its own input class
+2278	7	kept	-	yes	-	same fixed point over 1,000 generator inputs; inline-layer combinations
+2279	7	kept	-	yes	-	same fixed point over the probe corpus; emoji-name edge tokens and fenced pairs
+2280	7	kept	-	yes	-	same fixed point over every join of two block atoms; exhaustive over the quote and fence markers
+2281	7	kept	-	yes	-	same fixed point over 3,000 seeded block-layer texts; up to six lines of markers
+2282	7	kept	-	yes	-	single-line box: corpus is a fixed point with the block passes off
+2283	7	kept	-	yes	-	single-line box over the link inputs; the emoji pass is the only pass and links are where it must not lift
+2284	7	kept	-	yes	-	single-line box over generator inputs; inline combinations through the emoji pass alone
+2285	7	kept	-	yes	-	single-line box over the probe corpus; emoji-name tokens are what the one running pass decides
+2286	6	remove	-	yes	2282	single-line box runs no block pass, so block atoms are plain text here; one atom holds an emoji
+2287	6	remove	-	yes	2282	single-line box runs no block pass and the seeded block texts hold no emoji; nothing but the base fixed point is exercised
+2288	8	kept	-	yes	-	pasted lines after a quote line are stripped of the inherited quote and typed as a load types them; line shapes asserted, where the paste table asserts text only (oracle is the fresh load)
+2289	7	kept	-	yes	-	pasted quote, plain, quote lines after a quote line; alternating types against the fresh load
+2290	7	kept	-	yes	-	paste below a code block with a heading, a quote and a subtext line; code state above must not move
+2291	8	kept	-	yes	-	paste of a quoted fence into the opening line of a multi-line quote; quote and code passes meet on the pasted lines
+2292	7	kept	-	yes	-	same paste from a continued line with an empty stored marker; a different line kind at the caret
+2293	8	kept	-	yes	-	boundary: a single-line box makes no quote line from a typed marker; the typed route is asserted nowhere else
+2294	6	remove	-	yes	2293	same gate as 2293 with the multi-line marker; the partial flag skips the whole quote pass
+2295	7	kept	-	no	-	one character at every offset of every line of 800 seeded block texts keeps the text; broad property with an independent expected string
+2296	8	kept	-	yes	-	Enter at the end of a quote line carries the marker to the new line; the base row of the table
+2297	7	kept	-	yes	-	Enter mid quote line; the moved text is quoted once
+2298	8	kept	-	yes	-	decision row: moved text that itself starts with a marker is taken in by the carried marker, not doubled
+2299	5	remove	-	yes	2269	same input and split as 2269, which also asserts the line types
+2300	7	kept	-	yes	-	no marker carried on a continued line of a multi-line quote
+2301	9	kept	-	yes	-	the fixture where the continued conjunct alone decides: the line starts with a marker and is outside a fence, and no marker is carried
+2302	6	remove	-	yes	2301	2301 with a line after it; the following line plays no part in the decision
+2303	7	kept	-	yes	-	control: Enter on a plain line adds an empty plain line
+2304	6	remove	-	yes	2303	2303 with a line after it
+2305	6	remove	-	yes	2296	2296 with a plain line after it
+2306	6	remove	-	yes	2303	2303 with a quote line after it; the split line is plain
+2307	6	remove	-	yes	2303	plain line split mid-text above two quote lines; the split line is plain
+2308	9	kept	-	yes	-	the fixture where the fence conjunct alone decides: a marker-led code line in a fence opened on a plain line carries nothing
+2309	6	remove	-	yes	2308	2308 with the fence left open and a line after it
+2310	9	kept	-	yes	-	the fixture where the quoted-fence conjunct alone decides: a code line in a fence opened on a quote line carries the marker
+2311	8	kept	-	yes	-	boundary: the quote line that opens the fence carries the marker, read before the fence state moves
+2312	7	kept	-	yes	-	second marker-led code line in a plain-opened fence carries nothing; fails an implementation that reads the line above instead of the opening line
+2313	8	kept	-	yes	-	the one row that shows insertSoftBreak is wrapped: Shift+Enter carries the marker
+2314	5	remove	-	yes	2313	soft-break twin of 2297; one wrapper serves both breaks
+2315	5	remove	-	yes	2313	soft-break twin of 2298
+2316	5	remove	-	yes	2313	soft-break twin of 2299
+2317	5	remove	-	yes	2313	soft-break twin of 2300
+2318	5	remove	-	yes	2313	soft-break twin of 2301
+2319	5	remove	-	yes	2313	soft-break twin of 2302
+2320	5	remove	-	yes	2313	soft-break twin of 2303
+2321	5	remove	-	yes	2313	soft-break twin of 2304
+2322	5	remove	-	yes	2313	soft-break twin of 2305
+2323	5	remove	-	yes	2313	soft-break twin of 2306
+2324	5	remove	-	yes	2313	soft-break twin of 2307
+2325	5	remove	-	yes	2313	soft-break twin of 2308
+2326	5	remove	-	yes	2313	soft-break twin of 2309
+2327	5	remove	-	yes	2313	soft-break twin of 2310
+2328	5	remove	-	yes	2313	soft-break twin of 2311
+2329	5	remove	-	yes	2313	soft-break twin of 2312
+2330	8	kept	-	yes	-	a pasted line break in a quote line adds no marker to the line it makes; the strip after paste
+2331	6	remove	-	yes	2330	same paste into the opening line of a multi-line quote; saved text cannot show the strip
+2332	6	remove	-	yes	2330	same paste into a continued line
+2333	6	remove	-	yes	2330	same paste into a code line; nothing to strip
+2334	6	remove	-	yes	2330	same paste into a plain line; the control
+2335	8	kept	-	no	-	paste at the start of a quote line lands after the stored marker and leaves the caret after it; first of the two cases on this input
+2336	8	kept	-	yes	-	boundary: a break with no selection must not reach the strip, which would unquote line 0
+2337	5	remove	-	yes	2336	soft-break twin of 2336 through the same wrapper guard
+2338	8	kept	-	no	-	the only case on the expanded-selection branch of Backspace at a quote line's text start
+2339	8	kept	-	yes	-	Backspace at the text start of a quote line unquotes it and deletes nothing
+2340	5	remove	-	yes	2275	same input, key and assertion as 2275
+2341	7	kept	-	yes	-	Backspace at the start of a continued line joins it; the empty stored marker must not trigger the unquote branch
+2342	7	kept	-	yes	-	Backspace joining a code line onto its opening fence; code state of both lines after the join
+2343	6	remove	-	yes	2341	plain join; the control row
+2344	7	kept	-	yes	-	carried marker removed, then plain text typed
+2345	8	kept	-	yes	-	typed marker on a carried marker is taken in once, key by key through the bare angle bracket
+2346	8	kept	-	yes	-	decision row: a second typed marker after the taken-in one is kept as text
+2347	7	kept	-	yes	-	carried marker removed, then two angle brackets typed; no quote is made of them
+2348	8	kept	-	no	-	Backspace on a carried quote line leaves an empty plain line
+2349	8	kept	-	no	-	Backspace after the carried marker of a code line deletes both its characters; the non-quote branch of the key handler
+2350	8	kept	-	no	-	typed marker on a carried marker inside a quoted fence is taken in; the text-marker branch of the carried pass
+2351	7	kept	-	no	-	carried quote line turned into a code line by a fence typed above still takes a typed marker in
+2352	6	remove	-	yes	2345	flag read directly; 2345 fails first if Enter does not set it
+2353	6	remove	-	yes	2350	flag read directly on the code-line form; 2350 fails first if Enter does not set it
+2354	7	kept	-	yes	-	flag cleared once text follows the marker; no other case would show a stale flag on a quote line
+2355	7	kept	-	yes	-	same clearing on the code-line form, the other branch of the carried pass
+2356	6	remove	-	yes	2345	flag kept for a bare angle bracket; 2345 types through that state and fails first
+2357	6	remove	-	yes	2350	code-line form of 2356; 2350 types through that state
+2358	8	kept	-	no	-	marker deleted by a direct range delete clears the flag; the marker-gone branch of the carried pass, text asserted too
+2359	6	remove	-	no	2349	same input and key as 2349; the flag is cleared twice over, by the key handler and by the pass, so one mutation cannot turn it red
+2360	7	kept	-	no	-	carried line as line 0 after the line above is removed; index boundary of the pass
+2361	8	kept	-	no	-	boundary: the caret inside the carried marker deletes one character, not the marker
+2362	9	kept	-	no	-	the fixture where the first-text-node conjunct alone decides: offset 2 in a second text node deletes one character
+2363	9	kept	-	no	-	the fixture where the whole-message conjunct alone decides: a deletion from the start that leaves text keeps the stored marker
+2364	8	kept	-	no	-	select-all then Delete on a quote line leaves a plain line and plain typing; first of the cases on the strip after a whole deletion
+2365	7	kept	-	no	-	paste of a quote line after a whole deletion is saved once, not doubled by a leftover marker
+2366	7	kept	-	no	-	paste over a selected quote line keeps the stored marker and saves the pasted one as text; whether the doubled marker is intended is not decidable from the code
+2367	8	kept	-	no	-	undo and redo of a forward join of two quote lines restore markers and caret; the history skip of the passes on quote lines
+2368	8	kept	-	no	-	undo and redo of a range deletion across a multi-line opening and a quote line; stored marker of the removed line comes back
+4201	8	kept	-	no	-	literal labels for bold carried across an emoji element; the offset of the text node after the element
+4202	7	kept	-	no	-	delimiters that touch the emoji on both sides stay syntax; one-character nodes
+4203	8	kept	-	no	-	italic across an emoji on a quote line; the stored marker's width enters the offset
+4204	5	remove	Self-referential oracle	yes	4201	same input shape as 4201 with the expectation taken from the decorator's own one-node output
+4205	6	remove	Self-referential oracle	yes	4201	italic with text on both sides; other example data for 4201
+4206	6	remove	Self-referential oracle	yes	4201	strikethrough; other example data for 4201
+4207	6	remove	Self-referential oracle	yes	4201	underline; other example data for 4201
+4208	6	remove	Self-referential oracle	yes	4201	spoiler; other example data for 4201
+4209	5	remove	Self-referential oracle	yes	4201	no mark on either side; both sides are unlabelled
+4210	7	kept	Self-referential oracle	yes	-	subtext marker before an emoji at the line's end; no literal case holds a line marker with an emoji
+4211	7	kept	Self-referential oracle	yes	-	emoji on the second line of a two-line unit; the only case where a line start and an element width combine
+4212	5	remove	Self-referential oracle	yes	4203	same shape as 4203, which asserts literals
+4213	7	kept	Self-referential oracle	yes	-	emoji on a quoted second line of a unit; stored marker, line start and element width together
+4214	5	remove	Self-referential oracle	yes	4201	heading line carries no colour, so both sides are unlabelled
+4215	6	remove	Self-referential oracle	yes	4201	marks after an emoji after a list marker; other example data for 4201
+4216	8	kept	-	no	-	every frozen native-box input against the decorator, with floors on the compared and the emoji-holding counts; literals independent of the code
+4217	8	kept	-	no	-	the one input left out of 4216, asserted as a literal: a fence that closes and reopens on one line
+4218	7	kept	-	no	-	one engine parse for a unit of 51 text nodes; a per-node parse is the regression and the call count is the named behaviour
+4219	7	kept	-	no	-	unit boundary at a code line: two parses for two runs
+4220	7	kept	-	no	-	after an edit only the edited unit is parsed, with its new text
+4221	5	remove	-	no	4222	512 units drawn twice parse none again; 4222 fails first on any limit below 512 and 4220 shows reuse
+4222	7	kept	-	no	-	the 513th unit evicts the oldest and keeps the second; fails if eviction is dropped or its order changes
+4230	8	kept	-	no	-	cache key holds surface and text; a key without the surface would serve one surface's emoji to another
+4231	7	kept	-	no	-	the 257th unit evicts the oldest and the newest is kept; fails if eviction is dropped
+4232	8	kept	-	yes	-	literal span, image address and alt for a unicode emoji
+4233	8	kept	-	yes	-	a typed name gives a span around the name and the character as alt
+4234	7	kept	-	yes	-	skin-tone sequence is one span with the joined code points in the address
+4235	8	kept	-	yes	-	still custom emoji: png address, source as alt, name as title
+4236	7	kept	-	yes	-	animated custom emoji: gif address; overlaps 4235 on the rest
+4237	7	kept	-	yes	-	text-presentation signs are no emoji
+4238	7	kept	-	yes	-	a heart without the presentation selector is no emoji
+4239	8	kept	-	yes	-	an escaped emoji is no emoji

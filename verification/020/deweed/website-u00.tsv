@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+363	7	kept	-	yes	-	mounted keydown route: one Left stops between emoji and letter; catches an arrow that overshoots the emoji
+364	8	kept	-	yes	-	one press crosses an emoji: fails when the emoji element becomes selectable (isSelectable override), boundary first asserted here
+365	7	kept	-	yes	-	Right direction of the same move; forward path through Transforms.move, overlaps 363 in part
+366	8	kept	-	yes	-	one Right crosses an emoji; forward half of the isSelectable boundary
+367	5	remove	-	yes	363	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+368	5	remove	-	yes	364	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+369	5	remove	-	yes	365	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+370	5	remove	-	yes	366	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+371	5	remove	-	yes	363	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+372	5	remove	-	yes	364	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+373	5	remove	-	yes	365	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+374	5	remove	-	yes	366	arrow handling takes no surface or single-line input (withLineModel is surface-blind); same text and keys as the content row
+375	5	remove	-	yes	363	one Left over a plain letter is the first press of 363 (Left over b); no emoji code decides it
+376	8	kept	-	yes	-	two adjacent emoji: caret must stop in the empty text between them, boundary asserted nowhere earlier
+377	7	kept	-	yes	-	third press crosses the second emoji; catches undershoot where 376 catches overshoot
+378	7	kept	-	yes	-	forward direction between adjacent emoji; overlaps 376 in part
+379	7	kept	-	yes	-	forward direction across both adjacent emoji; overlaps 377 in part
+380	8	kept	-	yes	-	line break next to an emoji at line end: caret lands after the emoji, a boundary of the void-at-line-edge shape
+381	7	kept	-	yes	-	break then emoji in two presses; catches an extra stop in the trailing empty text
+382	8	kept	-	yes	-	forward across a break onto a line that starts with an emoji; caret must land before it
+383	7	kept	-	yes	-	forward across break and leading emoji in two presses
+384	8	kept	-	yes	-	Backspace beside an emoji removes the whole element in one press; collapsed-caret deletion of a void asserted nowhere earlier
+385	8	kept	-	yes	-	Delete before an emoji removes it in one press; forward deletion path
+386	7	kept	-	yes	-	code line class and spellcheck=false from renderElementFactory through the mounted editor
+387	7	kept	-	yes	-	quote container, divider and blockquote wrapper rendered for a quote line
+388	7	kept	-	yes	-	emoji drawn as inline void wrapper with the visualizer image class; earlier than the direct-render case 1118
+389	7	kept	-	yes	-	plain line carries no class: fails when the default branch gains a code or quote class, which 386/387 do not see
+390	5	remove	-	yes	386	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+391	5	remove	-	yes	387	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+392	5	remove	-	yes	388	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+393	5	remove	-	yes	389	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+394	5	remove	-	yes	386	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+395	5	remove	-	yes	387	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+396	5	remove	-	yes	388	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+397	5	remove	-	yes	389	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+398	5	remove	-	yes	386	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+399	5	remove	-	yes	387	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+400	5	remove	-	yes	388	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+401	5	remove	-	yes	389	renderElementFactory takes no surface; same text as the content row, only the surface label differs
+402	8	kept	-	yes	-	click on the picture selects exactly the emoji so the next key replaces it and the caret follows; first assertion of onClick selection
+403	7	kept	-	yes	-	Backspace on the click selection removes the emoji and leaves the caret in place; deleteFragment backward
+404	7	kept	-	yes	-	Delete on the click selection; forward deleteFragment and caret afterwards, overlaps 403 in part
+405	5	remove	-	yes	402	onClick takes no surface or single-line input; same text and clicks as the content row
+406	5	remove	-	yes	403	onClick takes no surface or single-line input; same text and clicks as the content row
+407	5	remove	-	yes	404	onClick takes no surface or single-line input; same text and clicks as the content row
+408	5	remove	-	yes	402	onClick takes no surface or single-line input; same text and clicks as the content row
+409	5	remove	-	yes	403	onClick takes no surface or single-line input; same text and clicks as the content row
+410	5	remove	-	yes	404	onClick takes no surface or single-line input; same text and clicks as the content row
+411	8	kept	-	yes	-	first of two adjacent emoji: range bounded by Path.previous/Path.next must not swallow the neighbour
+412	7	kept	-	yes	-	second of two adjacent emoji; the mirror bound of 411
+413	8	kept	-	yes	-	emoji at line start: Path.previous resolves to the leading empty text, a boundary of the range computation
+414	7	kept	-	yes	-	emoji at line end: Path.next resolves to the trailing empty text
+415	6	remove	-	yes	402	same selection on line index 1; findPath is generic over the line, no code branches on the line
+416	5	remove	-	yes	402	same text, surface, click and key as 402, expecting the same avb; the picture count adds nothing 402 does not require
+417	7	kept	-	yes	-	named emoji: the multi-character source :smile: is replaced whole by one key, and is drawn as one picture
+418	7	kept	-	yes	-	custom emoji source <:n:123> lifted to one picture and replaced whole
+419	5	remove	-	yes	418	animated custom form is the custom case with one more source character; no click code differs
+420	8	kept	-	no	-	detail 2 sits below TRIPLE_CLICK and still selects the emoji: the lower row of the click-count guard
+421	9	kept	-	no	-	the one fixture where the detail >= TRIPLE_CLICK conjunct decides: without it the triple click selects the emoji, not the line
+422	7	kept	-	yes	-	click whose target resolves to the editor node itself must select nothing; the only fixture reaching the Editor.isEditor arm
+423	7	kept	-	yes	-	click on a text leaf must select nothing; fails when the emoji test in onClick is loosened or dropped
+424	5	remove	-	yes	423	same text-leaf target as 423 with another line; neighbours are not read by onClick
+425	5	remove	-	yes	363	typing after an emoji without a click keeps it: 363 asserts the same on the same text (a, emoji, key, b)
+426	5	remove	-	yes	364	typing before an emoji without a click keeps it: 364 asserts the same on the same text (a, key, emoji, b)
+430	7	kept	-	yes	-	typed curly quote reaches the message unchanged through the passes; fails on a quote normalisation in the insert path
+431	7	kept	-	yes	-	pasted curly quote through the paste event and insertTextData; a distinct entry route from typing
+432	7	kept	-	yes	-	loaded curly quote survives a re-pass of its line after a typed character; load route plus line rebuild
+433	5	remove	-	yes	432	a load that altered the quote already fails 432; the single-write-on-open half repeats the opening-writes cases with other text
+434	5	remove	-	yes	430	no code reads the quote character and the single-line flag does not touch inline text; repeats 430
+435	5	remove	-	yes	431	single-line repeat of the paste case; one-line paste takes the same branch
+436	5	remove	-	yes	432	single-line repeat of the loaded-then-typed case
+437	5	remove	-	yes	432	single-line repeat of the loaded-alone case, itself covered by 432
+438	5	remove	-	yes	432	typing on another line leaves the quote line untouched by the passes; weaker than 432, which re-passes the quote line itself
+439	7	kept	-	yes	-	quote line turned into a code line and back by a fence above it: the line-replacement path (writeLines) is reached by no other curly case
+440	5	remove	-	yes	470	right single quote, typed: no production code reads which curly quote it is; 470 types this code point on content
+441	5	remove	-	yes	431	right single quote, pasted: no production code reads which curly quote it is; same route as 431 with another code point
+442	5	remove	-	yes	432	right single quote, loaded then typed: no production code reads which curly quote it is; same route as 432 with another code point
+443	5	remove	-	yes	432	right single quote, loaded alone: no production code reads which curly quote it is; same route as 432 with another code point
+444	5	remove	-	yes	470	right single quote, typed, single-line: no production code reads which curly quote it is; 470 types this code point on content
+445	5	remove	-	yes	431	right single quote, pasted, single-line: no production code reads which curly quote it is; same route as 431 with another code point
+446	5	remove	-	yes	432	right single quote, loaded then typed, single-line: no production code reads which curly quote it is; same route as 432 with another code point
+447	5	remove	-	yes	432	right single quote, loaded alone, single-line: no production code reads which curly quote it is; same route as 432 with another code point
+448	5	remove	-	yes	432	right single quote, typed on another line: no production code reads which curly quote it is; same route as 432 with another code point
+449	5	remove	-	yes	439	right single quote, fence above: no production code reads which curly quote it is; same route as 439 with another code point
+450	5	remove	-	yes	470	left double quote, typed: no production code reads which curly quote it is; 470 types this code point on content
+451	5	remove	-	yes	431	left double quote, pasted: no production code reads which curly quote it is; same route as 431 with another code point
+452	5	remove	-	yes	432	left double quote, loaded then typed: no production code reads which curly quote it is; same route as 432 with another code point
+453	5	remove	-	yes	432	left double quote, loaded alone: no production code reads which curly quote it is; same route as 432 with another code point
+454	5	remove	-	yes	470	left double quote, typed, single-line: no production code reads which curly quote it is; 470 types this code point on content
+455	5	remove	-	yes	431	left double quote, pasted, single-line: no production code reads which curly quote it is; same route as 431 with another code point
+456	5	remove	-	yes	432	left double quote, loaded then typed, single-line: no production code reads which curly quote it is; same route as 432 with another code point
+457	5	remove	-	yes	432	left double quote, loaded alone, single-line: no production code reads which curly quote it is; same route as 432 with another code point
+458	5	remove	-	yes	432	left double quote, typed on another line: no production code reads which curly quote it is; same route as 432 with another code point
+459	5	remove	-	yes	439	left double quote, fence above: no production code reads which curly quote it is; same route as 439 with another code point
+460	5	remove	-	yes	470	right double quote, typed: no production code reads which curly quote it is; 470 types this code point on content
+461	5	remove	-	yes	431	right double quote, pasted: no production code reads which curly quote it is; same route as 431 with another code point
+462	5	remove	-	yes	432	right double quote, loaded then typed: no production code reads which curly quote it is; same route as 432 with another code point
+463	5	remove	-	yes	432	right double quote, loaded alone: no production code reads which curly quote it is; same route as 432 with another code point
+464	5	remove	-	yes	470	right double quote, typed, single-line: no production code reads which curly quote it is; 470 types this code point on content
+465	5	remove	-	yes	431	right double quote, pasted, single-line: no production code reads which curly quote it is; same route as 431 with another code point
+466	5	remove	-	yes	432	right double quote, loaded then typed, single-line: no production code reads which curly quote it is; same route as 432 with another code point
+467	5	remove	-	yes	432	right double quote, loaded alone, single-line: no production code reads which curly quote it is; same route as 432 with another code point
+468	5	remove	-	yes	432	right double quote, typed on another line: no production code reads which curly quote it is; same route as 432 with another code point
+469	5	remove	-	yes	439	right double quote, fence above: no production code reads which curly quote it is; same route as 439 with another code point
+470	7	kept	-	yes	-	types the right single and both double quotes on content: the one kept typed case for those three code points
+471	5	remove	-	yes	470	same typed text as 470 on another surface; the insert path does not read the surface for these characters
+472	5	remove	-	yes	470	same typed text as 470 on another surface; the insert path does not read the surface for these characters
+473	5	remove	-	yes	470	same typed text as 470 on another surface; the insert path does not read the surface for these characters
+474	5	remove	-	yes	470	same typed text as 470 on another surface; the insert path does not read the surface for these characters
+475	5	remove	-	yes	470	same typed text as 470 on another surface; the insert path does not read the surface for these characters
+476	8	kept	-	no	-	drag writes text/plain as the flattened fragment with the emoji by its source: the setFragmentData override, first asserted here
+477	7	kept	-	no	-	drag of code-line text: fragment of a code line flattened as it stands; overlaps 476 in part
+478	8	kept	-	yes	-	drop inserts the dragged text through insertTextData and leaves load-shaped lines; message text moved, asserted on this route only
+479	7	kept	-	yes	-	drop of code-line text out of a fence onto a plain line; line states must re-settle to the fresh-load shape
+480	8	kept	-	no	-	drop of a range ending in a carried marker: stripCreated after insert must clear the carried flag on created lines
+481	9	kept	-	no	-	the one fixture where insertFragmentData = () => false decides: a foreign Slate fragment would otherwise insert a carried quote node
+482	8	kept	-	no	-	cut of a range hands the clipboard bc and removes it from the message; mounted route, earlier than the unit case 1113
+483	7	kept	-	yes	-	copy of a range with an emoji hands copy() the source text and leaves the message
+484	7	kept	-	yes	-	copy across two lines joins with a newline; overlaps 483 in part
+485	7	kept	-	yes	-	collapsed copy must not write to the event clipboard: guards the FRAGMENT_FORMAT check in the setFragmentData override
+486	8	kept	-	yes	-	collapsed copy on a quote line: an empty-text guard in place of the fragment guard would write the marker here and pass 485
+487	9	kept	-	yes	-	the one mounted fixture where cut with a caret and no void decides: without the expanded-or-void conjunct a character is deleted
+488	5	remove	-	yes	487	quote-line repeat of the collapsed cut; the deletion guard is 487 and the clipboard guard on a quote line is 486
+489	7	kept	-	no	-	dragstart on the picture selects the void and writes its source as text/plain; void route distinct from 476
+490	7	kept	-	no	-	picture drag dropped at the end moves the emoji and leaves load-shaped lines
+491	8	kept	-	yes	-	copy with a collapsed caret inside the emoji void hands the clipboard its source and leaves the text
+492	9	kept	-	yes	-	the one mounted fixture where the Editor.void conjunct of the cut guard decides: collapsed cut on an emoji removes it
+628	5	remove	-	no	3766	asserts the fixture state rather than the editor: parseLossless returning nothing before the engine resolves is 3766
+629	7	kept	-	yes	-	mounted editor with no engine keeps typed emoji as text, lifts nothing, and still reports the text
+630	5	remove	-	yes	629	with parseLossless returning nothing for every surface the surface cannot decide; same typed text as 629
+631	5	remove	-	yes	629	with parseLossless returning nothing for every surface the surface cannot decide; same typed text as 629
+632	5	remove	-	yes	629	with parseLossless returning nothing for every surface the surface cannot decide; same typed text as 629
+633	5	remove	-	yes	629	with parseLossless returning nothing for every surface the surface cannot decide; same typed text as 629
+634	5	remove	-	yes	629	with parseLossless returning nothing for every surface the surface cannot decide; same typed text as 629
+635	7	kept	-	yes	-	stored emoji loads as text and a later edit of its line lifts nothing; load route plus re-pass without the engine
+636	5	remove	-	yes	635	with no parse the surface cannot decide; same stored text and edit as 635
+637	5	remove	-	yes	635	with no parse the surface cannot decide; same stored text and edit as 635
+638	5	remove	-	yes	635	with no parse the surface cannot decide; same stored text and edit as 635
+639	5	remove	-	yes	635	with no parse the surface cannot decide; same stored text and edit as 635
+640	5	remove	-	yes	635	with no parse the surface cannot decide; same stored text and edit as 635
+641	7	kept	-	no	-	code and quote lines still build and a quote marker carries on Enter with no engine; mounted, earlier than the unit case 1153
+642	7	kept	-	yes	-	corpus typed with no engine reaches the message and load shape; wide inputs over the block layer the emoji cases do not reach
+643	7	kept	-	yes	-	single-line corpus with no engine: the partialMarkdown branch of the passes, overlaps 642 in part
+753	5	remove	-	no	431	one-line paste into an empty full editor reaching the message is 431 with other text
+754	7	kept	-	no	-	multi-line paste with a fence kept as lines; stripCreated over the created lines in insertTextData
+755	8	kept	-	no	-	single-line editor refuses a multi-line paste with its message and leaves the text; user-visible failure path asserted here only
+756	8	kept	-	yes	-	6,001 characters refused with its message: upper side of the MAX_PASTE_LENGTH boundary
+757	7	kept	-	yes	-	single-line editor with no line break must still reach the length check; fails if the else-if is nested under the multi-line branch
+758	8	kept	-	yes	-	6,000 characters accepted: lower side of the boundary, catches > turned into >=; first of the two identical blocks in the file
+759	5	remove	-	yes	758	single-line repeat of the accepting side; a one-line paste under the limit takes no branch 758 does not

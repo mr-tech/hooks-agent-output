@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+1201	6	remove	-	yes	1159	repeats 1159 (passes run again apply nothing) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1202	6	remove	-	yes	1160	repeats 1160 (selection left collapsed) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1203	6	remove	-	yes	1161	repeats 1161 (next character lands at the caret) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1204	6	remove	-	yes	1168	repeats 1168 (no error raised) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1205	6	remove	-	yes	1169	repeats 1169 (line shapes equal a fresh load) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1206	6	remove	-	yes	1158	repeats 1158 (forced normalise finds a fixed point) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1207	6	remove	-	yes	1159	repeats 1159 (passes run again apply nothing) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1208	6	remove	-	yes	1160	repeats 1160 (selection left collapsed) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1209	6	remove	-	yes	1161	repeats 1161 (next character lands at the caret) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1210	6	remove	-	yes	1168	repeats 1168 (no error raised) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1211	6	remove	-	yes	1169	repeats 1169 (line shapes equal a fresh load) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1212	6	remove	-	yes	1158	repeats 1158 (forced normalise finds a fixed point) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1213	6	remove	-	yes	1159	repeats 1159 (passes run again apply nothing) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1214	6	remove	-	yes	1160	repeats 1160 (selection left collapsed) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1215	6	remove	-	yes	1161	repeats 1161 (next character lands at the caret) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1216	5	remove	-	yes	1168	repeats 1168 (no error raised) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1217	5	remove	-	yes	1169	repeats 1169 (line shapes equal a fresh load) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1218	5	remove	-	yes	1158	repeats 1158 (forced normalise finds a fixed point) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1219	5	remove	-	yes	1159	repeats 1159 (passes run again apply nothing) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1220	5	remove	-	yes	1160	repeats 1160 (selection left collapsed) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1221	5	remove	-	yes	1161	repeats 1161 (next character lands at the caret) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1222	7	kept	-	yes	-	first fixture of "fence on line 2 removed by Backspace": no error raised, through the editor's public keystroke path; other limbs overlap only in part
+1223	7	kept	-	yes	-	first fixture of "fence on line 2 removed by Backspace": line shapes equal a fresh load, through the editor's public keystroke path; other limbs overlap only in part
+1224	7	kept	-	yes	-	first fixture of "fence on line 2 removed by Backspace": forced normalise finds a fixed point, through the editor's public keystroke path; other limbs overlap only in part
+1225	7	kept	-	yes	-	first fixture of "fence on line 2 removed by Backspace": passes run again apply nothing, through the editor's public keystroke path; other limbs overlap only in part
+1226	7	kept	-	yes	-	first fixture of "fence on line 2 removed by Backspace": selection left collapsed, through the editor's public keystroke path; other limbs overlap only in part
+1227	7	kept	-	yes	-	first fixture of "fence on line 2 removed by Backspace": next character lands at the caret, through the editor's public keystroke path; other limbs overlap only in part
+1228	6	remove	-	yes	1222	repeats 1222 (no error raised) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1229	6	remove	-	yes	1223	repeats 1223 (line shapes equal a fresh load) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1230	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1231	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1232	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1233	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1234	8	kept	-	yes	-	first size at which "fence on line 2 removed by Backspace" retypes more lines than slate's normalise ceiling allows a 3-path keystroke: the thrown error a user would see, asserted nowhere else
+1235	7	kept	-	yes	-	first size past the normalise ceiling for "fence on line 2 removed by Backspace": every retyped line equals a fresh load, which a silent partial retype fails without raising; overlaps 1223 only in part
+1236	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1237	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1238	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1239	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1240	6	remove	-	yes	1234	repeats 1234 (no error raised) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1241	6	remove	-	yes	1235	repeats 1235 (line shapes equal a fresh load) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1242	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1243	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1244	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1245	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1246	5	remove	-	yes	1234	repeats 1234 (no error raised) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1247	5	remove	-	yes	1235	repeats 1235 (line shapes equal a fresh load) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1248	5	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1249	5	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1250	5	remove	-	yes	1226	repeats 1226 (selection left collapsed) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1251	5	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1252	6	remove	-	yes	1222	repeats 1222 (no error raised) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1253	6	remove	-	yes	1223	repeats 1223 (line shapes equal a fresh load) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1254	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1255	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1256	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1257	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1258	6	remove	-	yes	1222	repeats 1222 (no error raised) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1259	6	remove	-	yes	1223	repeats 1223 (line shapes equal a fresh load) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1260	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1261	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1262	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1263	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1264	6	remove	-	yes	1234	repeats 1234 (no error raised) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1265	6	remove	-	yes	1235	repeats 1235 (line shapes equal a fresh load) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1266	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1267	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1268	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1269	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1270	6	remove	-	yes	1234	repeats 1234 (no error raised) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1271	6	remove	-	yes	1235	repeats 1235 (line shapes equal a fresh load) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1272	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1273	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1274	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1275	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1276	6	remove	-	yes	1234	repeats 1234 (no error raised) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1277	6	remove	-	yes	1235	repeats 1235 (line shapes equal a fresh load) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1278	6	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1279	6	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1280	6	remove	-	yes	1226	repeats 1226 (selection left collapsed) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1281	6	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1282	5	remove	-	yes	1234	repeats 1234 (no error raised) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1283	5	remove	-	yes	1235	repeats 1235 (line shapes equal a fresh load) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1284	5	remove	-	yes	1224	repeats 1224 (forced normalise finds a fixed point) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1285	5	remove	-	yes	1225	repeats 1225 (passes run again apply nothing) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1286	5	remove	-	yes	1226	repeats 1226 (selection left collapsed) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1287	5	remove	-	yes	1227	repeats 1227 (next character lands at the caret) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1288	7	kept	-	yes	-	first fixture of "fence closed mid-text": no error raised, through the editor's public keystroke path; other limbs overlap only in part
+1289	7	kept	-	yes	-	first fixture of "fence closed mid-text": line shapes equal a fresh load, through the editor's public keystroke path; other limbs overlap only in part
+1290	7	kept	-	yes	-	first fixture of "fence closed mid-text": forced normalise finds a fixed point, through the editor's public keystroke path; other limbs overlap only in part
+1291	7	kept	-	yes	-	first fixture of "fence closed mid-text": passes run again apply nothing, through the editor's public keystroke path; other limbs overlap only in part
+1292	7	kept	-	yes	-	first fixture of "fence closed mid-text": selection left collapsed, through the editor's public keystroke path; other limbs overlap only in part
+1293	7	kept	-	yes	-	first fixture of "fence closed mid-text": next character lands at the caret, through the editor's public keystroke path; other limbs overlap only in part
+1294	6	remove	-	yes	1288	repeats 1288 (no error raised) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1295	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1296	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1297	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1298	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1299	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at content, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1300	6	remove	-	yes	1288	repeats 1288 (no error raised) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1301	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1302	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1303	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1304	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1305	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at content, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1306	6	remove	-	yes	1288	repeats 1288 (no error raised) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1307	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1308	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1309	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1310	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1311	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at content, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1312	8	kept	-	yes	-	first size at which "fence closed mid-text" retypes more lines than slate's normalise ceiling allows a 3-path keystroke: the thrown error a user would see, asserted nowhere else
+1313	7	kept	-	yes	-	first size past the normalise ceiling for "fence closed mid-text": every retyped line equals a fresh load, which a silent partial retype fails without raising; overlaps 1289 only in part
+1314	5	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1315	5	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1316	5	remove	-	yes	1292	repeats 1292 (selection left collapsed) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1317	5	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at content, 1000 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1318	6	remove	-	yes	1288	repeats 1288 (no error raised) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1319	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1320	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1321	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1322	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1323	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at embedDescription, 40 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1324	6	remove	-	yes	1288	repeats 1288 (no error raised) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1325	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1326	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1327	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1328	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1329	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at embedDescription, 122 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1330	6	remove	-	yes	1288	repeats 1288 (no error raised) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1331	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1332	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1333	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1334	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1335	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at embedDescription, 123 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1336	6	remove	-	yes	1288	repeats 1288 (no error raised) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1337	6	remove	-	yes	1289	repeats 1289 (line shapes equal a fresh load) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1338	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1339	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1340	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1341	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at embedDescription, 200 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1342	6	remove	-	yes	1312	repeats 1312 (no error raised) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1343	6	remove	-	yes	1313	repeats 1313 (line shapes equal a fresh load) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1344	6	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1345	6	remove	-	yes	1291	repeats 1291 (passes run again apply nothing) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1346	6	remove	-	yes	1292	repeats 1292 (selection left collapsed) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1347	6	remove	-	yes	1293	repeats 1293 (next character lands at the caret) at embedDescription, 1000 lines; plain "a" lines read the same on either surface and the size crosses no further boundary
+1348	5	remove	-	yes	1312	repeats 1312 (no error raised) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1349	5	remove	-	yes	1313	repeats 1313 (line shapes equal a fresh load) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary
+1350	5	remove	-	yes	1290	repeats 1290 (forced normalise finds a fixed point) at embedDescription, 2048 lines, a growth probe past the field's limit; plain "a" lines read the same on either surface and the size crosses no further boundary

@@ -1,0 +1,119 @@
+id	score	disposition	class	generated	covering	reason
+4762	5	remove	-	yes	4760	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4763	7	kept	-	yes	-	keystroke merges or splits lines across a fence or quote boundary; fails if the changed text cascades down the message; overlaps the fixture's first cell in part
+4764	5	remove	-	yes	4760	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4765	5	remove	-	yes	4760	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4766	5	remove	-	yes	4760	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4767	5	remove	-	yes	4760	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4768	7	kept	-	yes	-	keystroke merges or splits lines across a fence or quote boundary; fails if the changed text cascades down the message; overlaps the fixture's first cell in part
+4769	7	kept	-	yes	-	Enter inside a quoted fence: the carried marker decides whether the split cascades; overlaps the fixture's first cell in part
+4770	5	remove	-	yes	4769	repeats Enter at the line's start at another caret place
+4771	5	remove	-	yes	4769	repeats Enter at the line's start at another caret place
+4772	8	kept	-	yes	-	first cell of its fixture: only assertion that a keystroke's operations do not grow with message size on this line kind (alternating fences, top 1364)
+4773	5	remove	-	yes	4772	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4774	7	kept	-	yes	-	keystroke merges or splits lines across a fence or quote boundary; fails if the changed text cascades down the message; overlaps the fixture's first cell in part (code line merged into its opening fence)
+4775	5	remove	-	yes	4772	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4776	5	remove	-	yes	4772	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4777	7	kept	-	yes	-	keystroke merges or splits lines across a fence or quote boundary; fails if the changed text cascades down the message; overlaps the fixture's first cell in part (code line merged with its closing fence)
+4778	7	kept	-	yes	-	Enter splits a code line between fences; fails if the new line flips the fence state below; overlaps the first cell in part
+4779	5	remove	-	yes	4778	repeats Enter at the line's start at another caret place
+4780	8	kept	-	yes	-	first cell of its fixture: only assertion that a keystroke's operations do not grow with message size on this line kind (empty lines, top 4097)
+4781	7	kept	-	yes	-	Backspace merges two empty lines at the largest size; overlaps the first cell in part
+4782	7	kept	-	yes	-	Delete on an empty line merges the next line into it; overlaps the first cell in part
+4783	7	kept	-	yes	-	Enter splits an empty line, through the split wrapper; overlaps the first cell in part
+4784	8	kept	-	yes	-	first cell of its fixture: only assertion that a keystroke's operations do not grow with message size on this line kind (lines holding an emoji element; the emoji pass must skip unchanged lines)
+4785	5	remove	-	yes	4784	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4786	7	kept	-	yes	-	Backspace merges two lines holding emoji elements; fails if the emoji pass rewrites lines it did not change; overlaps the first cell in part
+4787	5	remove	-	yes	4784	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4788	5	remove	-	yes	4784	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4789	7	kept	-	yes	-	Delete merges the next emoji line into this one; overlaps the first cell in part
+4790	7	kept	-	yes	-	Enter splits a line holding an emoji element; overlaps the first cell in part
+4791	5	remove	-	yes	4790	repeats Enter at the line's start at another caret place
+4792	8	kept	-	yes	-	first cell of its fixture: only assertion that a keystroke's operations do not grow with message size on this line kind (code lines inside one open fence; the code-state comparison on code lines)
+4793	5	remove	-	yes	4792	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4794	5	remove	-	yes	4792	same size-independence assertion as the kept cell of its fixture, other key or caret place inside the line, no line boundary crossed
+4795	7	kept	-	yes	-	Enter splits a code line inside a fence; the new line must take code state without touching the lines below; overlaps the first cell in part
+4796	8	kept	-	yes	-	only bound on worse-than-linear operations and parses when a fence opens over emoji lines
+4797	8	kept	-	yes	-	only bound on worse-than-linear operations and parses when a fence is removed and every line below is parsed for emoji again
+4798	6	remove	-	yes	4797	fence closing mid-text returns the lines below to non-code, the growth bound 4797 holds, at another position
+4799	6	remove	-	yes	4796	removing the closing fence mid-text turns the lines below to code, the growth bound 4796 holds, at another position
+4800	8	kept	-	yes	-	only bound on worse-than-linear work when the quote pass takes every line into a multi-line quote
+4801	7	kept	-	yes	-	quote removal through the Backspace key handler, growth bound in the opposite direction; overlaps 4800 in part
+4802	8	kept	-	yes	-	only growth bound on the paste path, with a floor of one operation a line
+4803	7	kept	-	yes	-	paste of emoji lines sends every pasted line through the emoji pass; overlaps 4802 in part
+4804	9	kept	-	yes	-	discriminating control of the growth bounds: the counter sees an operation for each line below the fence, so an upper bound is not vacuous
+4805	7	kept	-	yes	-	the same control on the fence removal member, which 4797 leans on; overlaps 4804 in part
+4806	8	kept	-	yes	-	pins at most two pass operations a changed line when a fence opens over emoji lines; a second rewrite by the emoji pass fails it
+4807	8	kept	-	yes	-	pins at most two pass operations a line when a removed fence returns lines to emoji elements, the direction where code and emoji passes could both write
+4808	7	kept	-	yes	-	bound counted over the half below the closing fence only; fails if lines above the fence are also written; overlaps 4807 in part
+4809	7	kept	-	yes	-	bound counted over the half below the removed closing fence only; fails if lines above are also written; overlaps 4806 in part
+4810	5	remove	-	yes	4806	same bound and member over plain lines, where no emoji pass write can add to the count
+4811	5	remove	-	yes	4807	same bound and member over plain lines, where no emoji pass write can add to the count
+4812	5	remove	-	yes	4808	same bound and member over plain lines, where no emoji pass write can add to the count
+4813	5	remove	-	yes	4809	same bound and member over plain lines, where no emoji pass write can add to the count
+4814	6	remove	-	yes	4806	same bound and member over empty lines, a weaker fill for the same count
+4815	6	remove	-	yes	4807	same bound and member over empty lines, a weaker fill for the same count
+4816	6	remove	-	yes	4808	same bound and member over empty lines, a weaker fill for the same count
+4817	6	remove	-	yes	4809	same bound and member over empty lines, a weaker fill for the same count
+4818	8	kept	-	yes	-	only case of undo, an edit elsewhere, undo and redo: no pass after undo, text restored, redo returns the typed character
+4819	7	kept	-	yes	-	same sequence over emoji lines, where the undo must restore lifted emoji elements without a pass; overlaps 4818 in part
+4820	8	kept	-	yes	-	only history row for a fence cascade: pass operations in the edit's one batch, undo and redo without a pass
+4821	7	kept	-	yes	-	fence removal through history; overlaps 4820 in part
+4822	7	kept	-	yes	-	fence closed under an open fence through history; overlaps 4820 in part
+4823	7	kept	-	yes	-	closing fence removed through history; overlaps 4820 in part
+4824	8	kept	-	yes	-	only history row for the quote pass taking lines into a multi-line quote
+4825	8	kept	-	yes	-	only history row for quote removal through the Backspace key handler and the marker rewrite
+4826	8	kept	-	yes	-	baseline history row: a non-cascading keystroke saves one batch and undo, redo run no pass
+4827	8	kept	-	yes	-	only history row for a line merge by Backspace
+4828	7	kept	-	yes	-	line merge by Delete through history; overlaps 4827 in part
+4829	8	kept	-	yes	-	only history row for the Enter wrapper's carried marker landing in the edit's batch
+4830	8	kept	-	yes	-	only history row for the soft-break wrapper
+4831	8	kept	-	yes	-	only history row for the paste wrapper stripping created lines, with a fence cascade from the pasted text
+4832	7	kept	-	yes	-	single-line paste making a quote line through history; overlaps 4831 in part
+4833	8	kept	-	yes	-	only history row for the whole-message delete wrapper
+4834	8	kept	-	yes	-	only history row for a paste replacing the whole message
+4835	7	kept	-	yes	-	fence open on line 2 over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4820 in part
+4836	7	kept	-	yes	-	fence removed on line 2 over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4821 in part
+4837	7	kept	-	yes	-	fence closed mid-text over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4822 in part
+4838	7	kept	-	yes	-	closing fence removed mid-text over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4823 in part
+4839	7	kept	-	yes	-	multi-line quote made over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4824 in part
+4840	7	kept	-	yes	-	multi-line quote unmade over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4825 in part
+4841	6	remove	-	yes	4826	edited line's emoji is unchanged, so the passes apply nothing more than over plain lines
+4842	7	kept	-	yes	-	Backspace at a line start over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4827 in part
+4843	7	kept	-	yes	-	Delete at a line end over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4828 in part
+4844	5	remove	-	yes	4829	the edited quote line is the same; the fill differs only on lines the edit does not reach
+4845	5	remove	-	yes	4830	the edited quote line is the same; the fill differs only on lines the edit does not reach
+4846	7	kept	-	yes	-	paste with a line break over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4831 in part
+4847	7	kept	-	yes	-	paste without a line break over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4832 in part
+4848	7	kept	-	yes	-	select-all Delete over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4833 in part
+4849	7	kept	-	yes	-	select-all paste over emoji lines: undo and redo must restore emoji elements with no pass; overlaps 4834 in part
+4850	5	remove	-	yes	4820	repeats 4820 at 200 lines, same member and fill
+4851	5	remove	-	yes	4821	repeats 4821 at 200 lines, same member and fill
+4852	5	remove	-	yes	4822	repeats 4822 at 200 lines, same member and fill
+4853	5	remove	-	yes	4823	repeats 4823 at 200 lines, same member and fill
+4854	5	remove	-	yes	4824	repeats 4824 at 200 lines, same member and fill
+4855	5	remove	-	yes	4825	repeats 4825 at 200 lines, same member and fill
+4856	5	remove	-	yes	4826	repeats 4826 at 200 lines, same member and fill
+4857	5	remove	-	yes	4827	repeats 4827 at 200 lines, same member and fill
+4858	5	remove	-	yes	4828	repeats 4828 at 200 lines, same member and fill
+4859	5	remove	-	yes	4829	repeats 4829 at 200 lines, same member and fill
+4860	5	remove	-	yes	4830	repeats 4830 at 200 lines, same member and fill
+4861	5	remove	-	yes	4831	repeats 4831 at 200 lines, same member and fill
+4862	5	remove	-	yes	4832	repeats 4832 at 200 lines, same member and fill
+4863	5	remove	-	yes	4833	repeats 4833 at 200 lines, same member and fill
+4864	5	remove	-	yes	4834	repeats 4834 at 200 lines, same member and fill
+4865	5	remove	-	yes	4835	repeats 4835 at 200 lines, same member
+4866	5	remove	-	yes	4836	repeats 4836 at 200 lines, same member
+4867	5	remove	-	yes	4837	repeats 4837 at 200 lines, same member
+4868	5	remove	-	yes	4838	repeats 4838 at 200 lines, same member
+4869	5	remove	-	yes	4839	repeats 4839 at 200 lines, same member
+4870	5	remove	-	yes	4840	repeats 4840 at 200 lines, same member
+4871	5	remove	-	yes	4826	repeats 4826 at 200 lines, same member
+4872	5	remove	-	yes	4842	repeats 4842 at 200 lines, same member
+4873	5	remove	-	yes	4843	repeats 4843 at 200 lines, same member
+4874	5	remove	-	yes	4829	repeats 4829 at 200 lines, same member
+4875	5	remove	-	yes	4830	repeats 4830 at 200 lines, same member
+4876	5	remove	-	yes	4846	repeats 4846 at 200 lines, same member
+4877	5	remove	-	yes	4847	repeats 4847 at 200 lines, same member
+4878	5	remove	-	yes	4848	repeats 4848 at 200 lines, same member
+4879	5	remove	-	yes	4849	repeats 4849 at 200 lines, same member

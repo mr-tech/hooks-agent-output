@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+4612	6	remove	-	yes	4609	two-line text whose line 0 opens a fence mid-line, the structure of the earlier named text at 4609, with other inline data
+4613	6	remove	-	yes	4610	escaped-opener text with a double-backtick line and a closing fence, the structure of 4610 and 4603 with other data
+4614	6	remove	-	yes	4611	three-line text whose line 1 ends in a fence opener, the structure of 4611 with other data
+4615	7	kept	-	yes	-	only named text whose fence opener sits mid-line on the last line with an emoji after it and no code line below; differential against fresh load through typed keys and undo
+4616	7	kept	-	yes	-	the real fence with a language: typed backtick and backslash reach the stray-backtick and escaped-opener states by keystroke, and a typed letter changes the language of the code line
+4617	8	kept	-	yes	-	only assertion that a quote-led paste at the start of a multi-line quote lands after the stored marker with the text kept; the marker rewrite in setMarker runs on stored text
+4618	7	kept	-	yes	-	multi-line paste: the created line is stripped then re-read as a continued quote line
+4619	7	kept	-	yes	-	nested marker: only one marker is absorbed into the stored prefix, the second stays as text
+4620	5	remove	-	yes	4617	single-line paste with inline markdown after the marker, same path as the plain word
+4621	7	kept	-	yes	-	two spaces after the marker: the prefix takes one space and the text keeps the other
+4622	7	kept	-	yes	-	leading space before the marker: the optional-space branch of the marker pattern under a stored >>> prefix
+4623	5	remove	-	yes	4617	single-line paste with a heading after the marker, same path as the plain word
+4624	5	remove	-	yes	4617	single-line paste with a list marker after the marker, same path as the plain word
+4625	5	remove	-	yes	4617	bare marker pasted before existing text gives the same line state as the plain word
+4626	8	kept	-	yes	-	a second >>> on a continued line is not re-opened and stays as text; this decision row is asserted nowhere else
+4627	5	remove	-	yes	4617	the plain-word paste again with a longer word
+4628	5	remove	-	yes	4618	two-line paste with no emoji and no fence, same path as the two-line plain paste
+4629	7	kept	-	yes	-	three-line paste with a lifted emoji on a created quote line and a fence opener on its last line
+4630	5	remove	-	yes	4617	single-line paste of inline code with no emoji, same path as the plain word
+4631	6	remove	-	yes	4635	single-line paste whose emoji is lifted in place on the quote line, as the two-emoji line does
+4632	6	remove	-	yes	4629	multi-line paste with inline code and emoji, the paths of the three-line emoji paste
+4633	6	remove	-	yes	4629	two-line paste with emoji on both lines, the paths of the three-line emoji paste
+4634	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line
+4635	7	kept	-	yes	-	single-line paste with two emoji on the held quote line: in-place insertion of several spans and the caret after the last
+4636	6	remove	-	yes	4629	three-line paste with emoji on created lines, the paths of the three-line emoji paste; line shapes do not tell a custom emoji from a unicode one
+4637	6	remove	-	yes	4635	single-line paste with one emoji in a link label, in-place lift on the quote line
+4638	6	remove	-	yes	4629	three-line paste with emoji on created lines, other data
+4639	6	remove	-	yes	4629	three-line paste with a keycap emoji on a created line, other data
+4640	5	remove	-	yes	4617	single-line paste with no emoji, same path as the plain word
+4641	6	remove	-	yes	4635	single-line paste with one custom emoji, in-place lift on the quote line
+4642	5	remove	-	yes	4617	single-line paste whose only emoji sits in a URL, same path as the plain word
+4643	6	remove	-	yes	4629	three-line paste with emoji on created lines, other data
+4644	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line
+4645	6	remove	-	yes	4635	single-line paste with one keycap emoji, in-place lift on the quote line
+4646	6	remove	-	yes	4687	balanced one-line fence pasted with no line below it: the fence count has nothing to act on here
+4647	6	remove	-	yes	4629	two-line paste with emoji on both lines, other data
+4648	5	remove	-	yes	4618	two-line paste with no emoji, same path as the two-line plain paste
+4649	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line
+4650	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line
+4651	6	remove	-	yes	4629	two-line paste with emoji on a created line, other data
+4652	5	remove	-	yes	4618	two-line paste whose only emoji sits in a URL, same path as the two-line plain paste
+4653	5	remove	-	yes	4618	two-line paste with no emoji, same path as the two-line plain paste
+4654	5	remove	-	yes	4617	single-line paste of a keycap inside inline code, same path as the plain word
+4655	6	remove	-	yes	4629	two-line paste with emoji on a created line, other data
+4656	5	remove	-	yes	4617	single-line paste with no emoji, same path as the plain word
+4657	6	remove	-	yes	4629	two-line paste with emoji on a created line, other data
+4658	6	remove	-	yes	4617	single-line paste above an existing continued line that the paste never touches
+4659	7	kept	-	yes	-	multi-line paste above an existing continued line: created lines are stripped and re-read while the line below keeps its empty stored prefix
+4660	5	remove	-	yes	4619	same paste as the single-line-base case with an untouched continued line below
+4661	5	remove	-	yes	4617	single-line paste with inline markdown after the marker, same path as the plain word; base with a second line changes nothing the paste touches
+4662	5	remove	-	yes	4621	same paste as the single-line-base case with an untouched continued line below
+4663	5	remove	-	yes	4622	same paste as the single-line-base case with an untouched continued line below
+4664	5	remove	-	yes	4617	single-line paste with a heading after the marker, same path as the plain word; base with a second line changes nothing the paste touches
+4665	5	remove	-	yes	4617	single-line paste with a list marker after the marker, same path as the plain word; base with a second line changes nothing the paste touches
+4666	5	remove	-	yes	4617	bare marker pasted before existing text gives the same line state as the plain word; base with a second line changes nothing the paste touches
+4667	6	remove	-	yes	4626	the second->>> row again with an untouched continued line below
+4668	5	remove	-	yes	4617	the plain-word paste again with a longer word; base with a second line changes nothing the paste touches
+4669	5	remove	-	yes	4618	two-line paste with no emoji and no fence, same path as the two-line plain paste; base with a second line changes nothing the paste touches
+4670	8	kept	-	yes	-	only fixture where a pasted fence opener turns the existing continued quote line below into a code line; text and line shape both asserted
+4671	5	remove	-	yes	4617	single-line paste of inline code with no emoji, same path as the plain word; base with a second line changes nothing the paste touches
+4672	6	remove	-	yes	4635	single-line paste whose emoji is lifted in place on the quote line, as the two-emoji line does; base with a second line changes nothing the paste touches
+4673	6	remove	-	yes	4629	multi-line paste with inline code and emoji, the paths of the three-line emoji paste; base with a second line changes nothing the paste touches
+4674	6	remove	-	yes	4629	two-line paste with emoji on both lines, the paths of the three-line emoji paste; base with a second line changes nothing the paste touches
+4675	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4676	6	remove	-	yes	4635	same paste as the single-line-base case with an untouched continued line below
+4677	6	remove	-	yes	4629	three-line paste with emoji on created lines, the paths of the three-line emoji paste; line shapes do not tell a custom emoji from a unicode one; base with a second line changes nothing the paste touches
+4678	6	remove	-	yes	4635	single-line paste with one emoji in a link label, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4679	6	remove	-	yes	4629	three-line paste with emoji on created lines, other data; base with a second line changes nothing the paste touches
+4680	6	remove	-	yes	4629	three-line paste with a keycap emoji on a created line, other data; base with a second line changes nothing the paste touches
+4681	5	remove	-	yes	4617	single-line paste with no emoji, same path as the plain word; base with a second line changes nothing the paste touches
+4682	6	remove	-	yes	4635	single-line paste with one custom emoji, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4683	5	remove	-	yes	4617	single-line paste whose only emoji sits in a URL, same path as the plain word; base with a second line changes nothing the paste touches
+4684	6	remove	-	yes	4629	three-line paste with emoji on created lines, other data; base with a second line changes nothing the paste touches
+4685	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4686	6	remove	-	yes	4635	single-line paste with one keycap emoji, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4687	7	kept	-	yes	-	only paste fixture where a balanced one-line fence sits above a continued quote line, which must stay quoted
+4688	6	remove	-	yes	4629	two-line paste with emoji on both lines, other data; base with a second line changes nothing the paste touches
+4689	5	remove	-	yes	4618	two-line paste with no emoji, same path as the two-line plain paste; base with a second line changes nothing the paste touches
+4690	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4691	6	remove	-	yes	4635	single-line paste with one emoji, in-place lift on the quote line; base with a second line changes nothing the paste touches
+4692	6	remove	-	yes	4629	two-line paste with emoji on a created line, other data; base with a second line changes nothing the paste touches
+4693	5	remove	-	yes	4618	two-line paste whose only emoji sits in a URL, same path as the two-line plain paste; base with a second line changes nothing the paste touches
+4694	5	remove	-	yes	4618	two-line paste with no emoji, same path as the two-line plain paste; base with a second line changes nothing the paste touches
+4695	5	remove	-	yes	4617	single-line paste of a keycap inside inline code, same path as the plain word; base with a second line changes nothing the paste touches
+4696	6	remove	-	yes	4629	two-line paste with emoji on a created line, other data; base with a second line changes nothing the paste touches
+4697	5	remove	-	yes	4617	single-line paste with no emoji, same path as the plain word; base with a second line changes nothing the paste touches
+4698	6	remove	-	yes	4629	two-line paste with emoji on a created line, other data; base with a second line changes nothing the paste touches
+4699	6	remove	-	yes	432	lone curly quote kept when a character is typed after it; the mounted own-line case covers the code point and the line shape holds no emoji
+4700	5	remove	-	yes	438	the mounted case input and edit again: the same text with a character typed on the other line, then on its own
+4701	6	remove	-	yes	432	curly quote at the line start, same path as the mounted own-line case
+4702	6	remove	-	yes	432	curly quote at the line end beside the typed character, same path as the mounted own-line case
+4703	6	remove	-	yes	432	curly quote inside inline code, same path as the mounted own-line case
+4704	5	remove	-	yes	439	the quote sits on a code line neither edit touches; the mounted fence case turns its line into code and back
+4705	6	remove	-	yes	442	lone curly quote kept when a character is typed after it; the mounted own-line case covers the code point and the line shape holds no emoji
+4706	5	remove	-	yes	448	the mounted case input and edit again: the same text with a character typed on the other line, then on its own
+4707	6	remove	-	yes	442	curly quote at the line start, same path as the mounted own-line case
+4708	6	remove	-	yes	442	curly quote at the line end beside the typed character, same path as the mounted own-line case
+4709	6	remove	-	yes	442	curly quote inside inline code, same path as the mounted own-line case
+4710	5	remove	-	yes	449	the quote sits on a code line neither edit touches; the mounted fence case turns its line into code and back
+4711	6	remove	-	yes	452	lone curly quote kept when a character is typed after it; the mounted own-line case covers the code point and the line shape holds no emoji
+4712	5	remove	-	yes	458	the mounted case input and edit again: the same text with a character typed on the other line, then on its own
+4713	6	remove	-	yes	452	curly quote at the line start, same path as the mounted own-line case
+4714	6	remove	-	yes	452	curly quote at the line end beside the typed character, same path as the mounted own-line case
+4715	6	remove	-	yes	452	curly quote inside inline code, same path as the mounted own-line case
+4716	5	remove	-	yes	459	the quote sits on a code line neither edit touches; the mounted fence case turns its line into code and back
+4717	6	remove	-	yes	462	lone curly quote kept when a character is typed after it; the mounted own-line case covers the code point and the line shape holds no emoji
+4718	5	remove	-	yes	468	the mounted case input and edit again: the same text with a character typed on the other line, then on its own
+4719	6	remove	-	yes	462	curly quote at the line start, same path as the mounted own-line case
+4720	6	remove	-	yes	462	curly quote at the line end beside the typed character, same path as the mounted own-line case
+4721	6	remove	-	yes	462	curly quote inside inline code, same path as the mounted own-line case
+4722	5	remove	-	yes	469	the quote sits on a code line neither edit touches; the mounted fence case turns its line into code and back
+4723	2	remove	-	no	4724	asserts at least one operation for a typed character, which every generated case of the file asserts first; no production change short of dropping the insert makes it fail
+4724	7	kept	-	yes	-	operation count of a typed character independent of size on plain lines; fails when a pass writes every line
+4725	6	remove	-	yes	4724	typed character at another offset of the same line on plain lines, same operations
+4726	6	remove	-	yes	4724	typed character at another offset of the same line on plain lines, same operations
+4727	7	kept	-	yes	-	Backspace at the line start merges two lines on plain lines; count independent of size across a line removal
+4728	7	kept	-	yes	-	character removal on plain lines; count independent of size
+4729	6	remove	-	yes	4728	character removal at another offset on plain lines
+4730	6	remove	-	yes	4728	forward character removal on plain lines, the same remove-text path as Backspace mid-line
+4731	6	remove	-	yes	4728	forward character removal on plain lines, the same remove-text path as Backspace mid-line
+4732	7	kept	-	yes	-	Delete at the line end merges the next line up on plain lines; count independent of size
+4733	7	kept	-	yes	-	Enter splits a line on plain lines; count independent of size across a line insertion
+4734	6	remove	-	yes	4733	Enter at another offset on plain lines; the split differs only in which half is empty
+4735	6	remove	-	yes	4733	Enter at another offset on plain lines; the split differs only in which half is empty
+4736	7	kept	-	yes	-	operation count of a typed character independent of size on quote lines; fails when a pass writes every line
+4737	6	remove	-	yes	4736	typed character at another offset of the same line on quote lines, same operations
+4738	6	remove	-	yes	4736	typed character at another offset of the same line on quote lines, same operations
+4739	7	kept	-	yes	-	Backspace at the line start merges two lines on quote lines; count independent of size across a line removal
+4740	7	kept	-	yes	-	character removal on quote lines; count independent of size
+4741	6	remove	-	yes	4740	character removal at another offset on quote lines
+4742	6	remove	-	yes	4740	forward character removal on quote lines, the same remove-text path as Backspace mid-line
+4743	6	remove	-	yes	4740	forward character removal on quote lines, the same remove-text path as Backspace mid-line
+4744	7	kept	-	yes	-	Delete at the line end merges the next line up on quote lines; count independent of size
+4745	7	kept	-	yes	-	Enter splits a line on quote lines; count independent of size across a line insertion
+4746	6	remove	-	yes	4745	Enter at another offset on quote lines; the split differs only in which half is empty
+4747	6	remove	-	yes	4745	Enter at another offset on quote lines; the split differs only in which half is empty
+4748	7	kept	-	yes	-	operation count of a typed character independent of size on lines under a multi-line quote; fails when a pass writes every line
+4749	6	remove	-	yes	4748	typed character at another offset of the same line on lines under a multi-line quote, same operations
+4750	6	remove	-	yes	4748	typed character at another offset of the same line on lines under a multi-line quote, same operations
+4751	7	kept	-	yes	-	Backspace at the line start merges two lines on lines under a multi-line quote; count independent of size across a line removal
+4752	7	kept	-	yes	-	character removal on lines under a multi-line quote; count independent of size
+4753	6	remove	-	yes	4752	character removal at another offset on lines under a multi-line quote
+4754	6	remove	-	yes	4752	forward character removal on lines under a multi-line quote, the same remove-text path as Backspace mid-line
+4755	6	remove	-	yes	4752	forward character removal on lines under a multi-line quote, the same remove-text path as Backspace mid-line
+4756	7	kept	-	yes	-	Delete at the line end merges the next line up on lines under a multi-line quote; count independent of size
+4757	7	kept	-	yes	-	Enter splits a line on lines under a multi-line quote; count independent of size across a line insertion
+4758	6	remove	-	yes	4757	Enter at another offset on lines under a multi-line quote; the split differs only in which half is empty
+4759	6	remove	-	yes	4757	Enter at another offset on lines under a multi-line quote; the split differs only in which half is empty
+4760	7	kept	-	yes	-	typed character on a code line inside a quoted fence; count independent of size where the code and quote passes both read the line
+4761	6	remove	-	yes	4760	typed character at another offset of the same quoted-fence code line

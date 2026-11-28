@@ -1058,3 +1058,18 @@ Effect: D-9 is restated (a planner revision). Told: `planner-hooks-020` (fold OQ
 - **Stopped** (`tmux-agent stop`, exit 0 each, about 04:25Z): planner, critic, architect, implementer, code-reviewer, qa, uat and devops
   `-hooks-020`. The retrospective (`retrospective-020`) and the test-case listing helper were started as subagents.
 - OWNER-QUEUE.md holds no 020 item, so nothing awaits him from this chain.
+
+## 2026-11-28T04:37Z — test-case scoring of 020's test files; the retrospective written
+
+- **Retrospective:** `retrospectives/020-slate-editor-rebuild-retrospective.md`, `949fcc31`, Active, waits on pi (pi runs on his word
+  alone and is not raised). Value delivered: YES. The handoff limb it flagged (d065ca61 limb 1) is lodged as an FYI in agent-output
+  `INBOX.md`, uncommitted, for the architect.
+- **Pass:** website `4dcbf7d` (the release tip), in a clean export with its own install. The offline suite, projects node and dom, was
+  listed by `vitest list` at 5609 cases. Marked are the cases in test files changed in `48eb60a..4dcbf7d`: 2068, in 32 files. 3 changed
+  files are deleted at the tip. 14 `deweeder` units of up to 150 ids each.
+- **Merged** (`verification/020/deweed/website-merged.tsv`, by `<scratchpad>/deweed-020/merge.py`): 2068 rows, 0 duplicates, 0 missing,
+  0 extra. **Cases scored 2068. Below 7: 1321, 63.9%** (score 2: 6, 4: 1, 5: 914, 6: 400; 7: 488, 8: 240, 9: 19). Most below-7 rows are
+  `it.each` size and surface repeats in `withPasses.fence-and-quote-keystrokes-settle.test.tsx` (1088 marked cases).
+- **Covering cells:** 1248 name a kept case; 67 name a cover that its own unit scored below 7 (column "cover check" = `cover-below-7`);
+  2 (ids 628, 800) name a case outside the pass, marked `unchecked`; 4 are `left unasserted`. Nothing is deleted on this. A deletion is
+  a later chain's, behind a mutation re-run.

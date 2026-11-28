@@ -1,0 +1,151 @@
+id	score	disposition	class	generated	covering	reason
+760	5	remove	-	yes	758	second copy of the same it.each block in the file: same code, same input as 758
+761	5	remove	-	yes	759	second copy of the same it.each block in the file: same code, same input as 759
+762	7	kept	-	yes	-	mounted paste of the corpus in full markdown, written text and line shapes against a load; overlaps the typed sweeps only in part (insertTextData route)
+763	7	kept	-	yes	-	mounted paste of single-line corpus texts with the code and quote passes off; the partialMarkdown side of 762
+764	7	kept	-	yes	-	mounted paste of 400 generated texts; inline-markdown inputs the corpus does not hold
+765	7	kept	-	yes	-	single-line generated texts pasted with the block passes off; overlaps 763 in part
+766	7	kept	-	yes	-	pasted joins of block atoms: fence and quote line pairs through stripCreated and the passes
+767	7	kept	-	yes	-	single block atoms pasted into a single-line editor: quote and fence markers must stay text
+768	7	kept	-	yes	-	300 seeded block-layer texts pasted; multi-line fence and quote mixes beyond the atom joins
+769	7	kept	-	yes	-	single-line block-layer texts pasted with passes off; overlap with 767 not decidable from the code
+776	8	kept	-	yes	-	real key events against a message that stores each write: update-depth error and pending changes are a failure a user would see, asserted nowhere else
+777	7	kept	-	yes	-	same settle property through the Enter key and insertBreak route; overlaps 776 in part
+778	5	remove	-	no	780	last write after one typed character; 780 asserts the whole write sequence on the same editor
+779	6	remove	-	no	789	one character typed in a single-line editor; the embedTitle corpus sweep types single-line texts through the same route
+780	7	kept	-	no	-	exact write sequence for two typed characters: one write per character, none repeated
+781	6	remove	-	no	803	Enter at the end of a line makes a second line; 803 asserts the same split at a caret and is the control of 801
+782	4	remove	-	no	780	asserts when slate flushes onChange relative to a synchronous act, a framework timing; its last line repeats 780
+783	9	kept	-	no	-	the one fixture where the unchanged-text conjunct of changeValue alone decides: an edit happens and no write may follow
+784	8	kept	-	no	-	write goes to the onChange of the latest render; a stale handler is asserted nowhere else
+785	7	kept	-	yes	-	corpus typed one character at a time on content, text and line shapes against a load
+786	7	kept	-	yes	-	same sweep under embedDescription mask; surfaces have distinct masks in the engine
+787	7	kept	-	yes	-	same sweep under fieldValue mask; distinct mask
+788	7	kept	-	yes	-	same sweep under v2Text mask; distinct mask
+789	7	kept	-	yes	-	single-line sweep under embedTitle mask with block passes off
+790	7	kept	-	yes	-	single-line sweep under embedTitleWithUrl mask; distinct mask
+791	6	remove	-	yes	792	type and delete on a plain line; 792 to 794 hold the same round trip on lines with a marker, an emoji element and a fence
+792	7	kept	-	yes	-	type and delete on a quote line: the stored marker must come back in the written text
+793	7	kept	-	yes	-	type and delete after an emoji element: the element source must survive the edit
+794	7	kept	-	yes	-	type and delete at the end of a fenced message; the caret sits on the closing fence line, so the fence state is toggled and restored
+795	8	kept	-	yes	-	mounted Backspace at the text start of a quote line unquotes it: a row of the keydown table through the real key event
+796	7	kept	-	yes	-	mounted Backspace on the opening line of a multi-line quote; overlaps the settle file keystroke on the same text in part
+797	8	kept	-	yes	-	row where the line is inside a multi-line quote and has no marker of its own: default merge must apply
+798	8	kept	-	yes	-	row for a code line inside a fence: merge into the fence line, shapes as a load builds
+799	7	kept	-	yes	-	plain-line row: the handler must not intercept, default merge applies
+800	6	remove	-	no	770	types "> a", Enter, Backspace on the carried marker, then b; the atom-join typed sweep types "> a\na" through the same helper path
+801	8	kept	-	yes	-	Enter in a single-line editor is refused: the partialMarkdown row of the keydown handler
+802	8	kept	-	yes	-	Shift+Enter in a single-line editor is refused too: a handler that checked only plain Enter would pass 801
+803	9	kept	-	no	-	discriminating control of 801 and 802: the same key in a full-markdown editor does add a line
+804	9	kept	-	no	-	discriminating control of the load-comparison oracle the sweeps use: a code flag the load lacks must be reported
+1090	2	remove	-	no	1092	asserts the length of highlight.js's own language list; no production code runs, and 1092 carries its own population floor
+1091	7	kept	-	no	-	literal class set for a nested scope through the decorator; independent of the highlight.js HTML oracle 1092 uses
+1092	7	kept	-	no	-	every character of ten snippets in every language against the HTML highlight.js writes, parsed by the DOM
+1093	7	kept	-	no	-	no empty or out-of-node range in any language; 1092 reads characters and would not see an empty range
+1094	7	kept	-	no	-	second text node of a code line takes its offset from the first; overlaps 1095 in part
+1095	8	kept	-	no	-	third text node: offset is the sum of all earlier siblings, a boundary 1094 cannot tell from previous-sibling only
+1096	8	kept	-	no	-	unknown language draws nothing instead of throwing from highlight.js: a failure path a user would see
+1097	7	kept	-	yes	-	editor colours against the preview on embedDescription over 2,500 inputs, with named exemptions held to an exact list
+1098	7	kept	-	yes	-	same comparison under fieldValue mask; distinct mask
+1099	7	kept	-	yes	-	same comparison on embedTitle, single-line, its own exemption list and count
+1100	7	kept	-	yes	-	same comparison on embedTitleWithUrl, its own count and no exemptions
+1101	7	kept	-	yes	-	same comparison under v2Text mask; distinct mask
+1102	5	remove	-	yes	483	copy of a range holding an emoji element by its source, the smiley; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1103	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a ZWJ sequence; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1104	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a skin tone; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1105	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a keycap; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1106	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a flag; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1107	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a tag sequence; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1108	5	remove	-	yes	483	copy of a range holding an emoji element by its source, VS-16; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1109	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a name; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1110	5	remove	-	yes	483	copy of a range holding an emoji element by its source, a custom emoji; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1111	5	remove	-	yes	483	copy of a range holding an emoji element by its source, an animated custom emoji; the source is opaque to flattenNodeText, and 483 asserts it mounted with slate's own fragment writer
+1112	5	remove	-	no	487	cut with a collapsed caret leaves the text; 487 asserts it through the mounted cut event
+1113	5	remove	-	no	482	cut of a range copies and removes it; 482 asserts it mounted, where this case stubs setFragmentData
+1114	5	remove	-	no	483	copy of a range leaves the text; 483 asserts it mounted
+1115	5	remove	-	no	492	cut on an emoji element removes and copies it; 492 asserts it mounted
+1116	7	kept	-	no	-	alt, title, src and 22 px size of the drawn emoji image from the element
+1117	9	kept	-	no	-	custom alone and embed alone each give 18 px: the two fixtures where one conjunct of the size rule decides
+1118	7	kept	-	no	-	wrapper classes with the embed marker only in an embed; the class-contract file asserts the wrapper only without the marker
+1119	7	kept	-	yes	-	literal children for an emoji in a long plain line inserted whole
+1120	7	kept	-	yes	-	literal children for an emoji after an escaped asterisk
+1121	7	kept	-	yes	-	escaped emoji stays text and the next one becomes an element
+1122	7	kept	-	yes	-	two elements on one line after a partial name; span order and both insertions
+1123	7	kept	-	yes	-	a name between letters becomes an element
+1124	7	kept	-	yes	-	custom emoji at the start of a line: empty leading text node kept
+1125	7	kept	-	no	-	emoji typed into a code line stays text: the code row of spansOf
+1126	7	kept	-	no	-	element to text and back as backticks are typed and removed, with literal children; overlaps 1144 in part
+1127	7	kept	-	no	-	emoji arriving as an inserted text node on a settled line is still found by the changed-line set
+1128	8	kept	-	no	-	element replaced by the longer emoji when a skin tone follows: revert and insert on one line, asserted nowhere else
+1129	7	kept	-	yes	-	emoji decided per line: a backtick on the next line must not pair across the break
+1130	6	remove	-	yes	1129	the same per-line decision with one plain line prepended
+1131	7	kept	-	yes	-	emoji in a completed link label goes back to text; overlaps 1145 in part
+1132	9	kept	-	yes	-	discriminating control of 1131: an unfinished "](" keeps the element
+1133	7	kept	-	no	-	element goes back to text when an address is typed in front of it; overlaps 1148 in part
+1134	7	kept	-	no	-	emoji element inserted on a code line is put back to text with the message text unchanged
+1135	5	remove	-	no	1134	the same revert on the first code line of a shorter block; same path as 1134
+1136	7	kept	-	yes	-	caret before the reverted element stays at offset 0
+1137	7	kept	-	yes	-	caret at the insertion point of the backtick moves with it
+1138	8	kept	-	yes	-	caret inside the void element: the only row through the nested-path branch of sourceOffsetOf
+1139	7	kept	-	yes	-	caret right after the element with a single edit
+1140	7	kept	-	yes	-	caret after the element and the second backtick
+1141	8	kept	-	yes	-	caret on a second element that stays an element after the first is reverted
+1142	8	kept	-	yes	-	caret at a text end in front of a kept element: text nodes merge and the offset is recomputed
+1143	2	remove	-	no	left unasserted: the 700-token floor of the probe population 1144 and 1145 loop over	counts test data only: probe helper, frozen JSON and a helper filter; no production code runs
+1144	7	kept	-	no	-	element set against the engine over each line after four backtick edits, over the whole probe
+1145	7	kept	-	no	-	element set against the engine as a link is built around each emoji and removed
+1146	7	kept	-	yes	-	each probe token typed inside a code span
+1147	7	kept	-	yes	-	each probe token typed inside a link address
+1148	7	kept	-	yes	-	each probe token typed inside a bare address
+1149	7	kept	-	yes	-	each probe token typed after a backslash
+1150	7	kept	-	yes	-	each probe token typed in plain text: the positive side of 1146 to 1149
+1151	7	kept	-	no	-	existing emoji element kept when the layout is undefined; whether an element can exist before the engine loads is not decidable from the code
+1152	6	remove	-	no	629	typed emoji stays text with no engine; 629 asserts it through the mounted editor
+1153	6	remove	-	no	641	fence and quote lines without the engine, and a carried marker on Enter; 641 asserts it mounted
+1154	9	kept	-	no	-	discriminating control of the passes-again limb: an unsettled emoji line must count an operation through runPasses
+1155	9	kept	-	no	-	discriminating control of the forced-normalise limb: a line that is not a fixed point must count an operation
+1156	7	kept	-	yes	-	raises no error after the fence-opening backtick, 40 lines on content: the base size of this keystroke
+1157	7	kept	-	yes	-	shapes equal a fresh load after the fence-opening backtick, 40 lines on content: the base size of this keystroke
+1158	7	kept	-	yes	-	forced normalise finds nothing after the fence-opening backtick, 40 lines on content: the base size of this keystroke
+1159	7	kept	-	yes	-	passes run again change nothing after the fence-opening backtick, 40 lines on content: the base size of this keystroke
+1160	7	kept	-	yes	-	collapsed selection after the fence-opening backtick, 40 lines on content: the base size of this keystroke
+1161	7	kept	-	yes	-	next character lands at the caret after the fence-opening backtick, 40 lines on content: the base size of this keystroke
+1162	5	remove	-	yes	1174	raises no error at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1163	5	remove	-	yes	1175	shapes equal a fresh load at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1164	5	remove	-	yes	1176	forced normalise finds nothing at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1165	5	remove	-	yes	1177	passes run again change nothing at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1166	5	remove	-	yes	1160	collapsed selection does not depend on the line count; repeats the 40-line case
+1167	5	remove	-	yes	1161	next character lands at the caret does not depend on the line count; repeats the 40-line case
+1168	5	remove	-	yes	1174	raises no error at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1169	5	remove	-	yes	1175	shapes equal a fresh load at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1170	5	remove	-	yes	1176	forced normalise finds nothing at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1171	5	remove	-	yes	1177	passes run again change nothing at a size between 40 and 200; withPasses has no branch on line count and the 200-line case covers growth
+1172	5	remove	-	yes	1160	collapsed selection does not depend on the line count; repeats the 40-line case
+1173	5	remove	-	yes	1161	next character lands at the caret does not depend on the line count; repeats the 40-line case
+1174	7	kept	-	yes	-	raises no error at 200 lines, the largest in-limit content size: fails on a size-dependent regression the 40-line case cannot see
+1175	7	kept	-	yes	-	shapes equal a fresh load at 200 lines, the largest in-limit content size: fails on a size-dependent regression the 40-line case cannot see
+1176	7	kept	-	yes	-	forced normalise finds nothing at 200 lines, the largest in-limit content size: fails on a size-dependent regression the 40-line case cannot see
+1177	7	kept	-	yes	-	passes run again change nothing at 200 lines, the largest in-limit content size: fails on a size-dependent regression the 40-line case cannot see
+1178	5	remove	-	yes	1160	collapsed selection does not depend on the line count; repeats the 40-line case
+1179	5	remove	-	yes	1161	next character lands at the caret does not depend on the line count; repeats the 40-line case
+1180	6	remove	-	yes	1174	raises no error at 1,000 lines, which the file itself labels a growth probe past the field's limit
+1181	6	remove	-	yes	1175	shapes equal a fresh load at 1,000 lines, which the file itself labels a growth probe past the field's limit
+1182	6	remove	-	yes	1176	forced normalise finds nothing at 1,000 lines, which the file itself labels a growth probe past the field's limit
+1183	6	remove	-	yes	1177	passes run again change nothing at 1,000 lines, which the file itself labels a growth probe past the field's limit
+1184	5	remove	-	yes	1160	collapsed selection does not depend on the line count; repeats the 40-line case
+1185	5	remove	-	yes	1161	next character lands at the caret does not depend on the line count; repeats the 40-line case
+1186	5	remove	-	yes	1156	raises no error on embedDescription at 40 lines of "a": the surface reaches only the emoji layout, which finds nothing here; repeats content
+1187	5	remove	-	yes	1157	shapes equal a fresh load on embedDescription at 40 lines of "a": the surface reaches only the emoji layout, which finds nothing here; repeats content
+1188	5	remove	-	yes	1158	forced normalise finds nothing on embedDescription at 40 lines of "a": the surface reaches only the emoji layout, which finds nothing here; repeats content
+1189	5	remove	-	yes	1159	passes run again change nothing on embedDescription at 40 lines of "a": the surface reaches only the emoji layout, which finds nothing here; repeats content
+1190	5	remove	-	yes	1160	collapsed selection on embedDescription at 40 lines of "a": the surface reaches only the emoji layout, which finds nothing here; repeats content
+1191	5	remove	-	yes	1161	next character lands at the caret on embedDescription at 40 lines of "a": the surface reaches only the emoji layout, which finds nothing here; repeats content
+1192	5	remove	-	yes	1174	raises no error on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1193	5	remove	-	yes	1175	shapes equal a fresh load on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1194	5	remove	-	yes	1176	forced normalise finds nothing on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1195	5	remove	-	yes	1177	passes run again change nothing on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1196	5	remove	-	yes	1160	collapsed selection on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1197	5	remove	-	yes	1161	next character lands at the caret on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1198	5	remove	-	yes	1174	raises no error on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1199	5	remove	-	yes	1175	shapes equal a fresh load on embedDescription at a middle size with no emoji in the text; repeats the content cases
+1200	5	remove	-	yes	1176	forced normalise finds nothing on embedDescription at a middle size with no emoji in the text; repeats the content cases
