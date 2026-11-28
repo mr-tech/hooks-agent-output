@@ -1,13 +1,7 @@
 ---
 UUID: 215003eb
-Status: Open
-Status-Detail: >-
-  A test file (`website/src/utils/__tests__/message-init-route0.test.ts`) pinned a bug in its own
-  transcription of MessageProvider's route-0 mount-effect logic, not in the production module
-  itself — the file imported nothing from `~/` or `bot/`. The pin is deleted by plan 014 (D2: delete
-  the pin, log the bug, no bug fixes in a test-cleanup chain). Whether the defect is live in
-  production was NOT verified by chain 014 (out of scope by ruling); an informal, non-authoritative
-  observation is recorded below and should not be read as a verification.
+Status: Addressed
+Status-Detail: "Discharged by plan 017 M3-a (released 2026-11-19, website master 787bec5): a signed-out draft at route 0 is restored unchanged, its test red at 1ad625e; planning/closed/017-existing-items-backlog.md lines 655-661 and its fired-handoffs row at line 1349. Nothing is owed by this document."
 Owning-Stage: >-
   Unassigned. Next step, if anyone picks this up: read `src/providers/MessageProvider/index.tsx`'s
   route-0 mount effect against the informal observation below and decide whether a fix is still
@@ -76,3 +70,9 @@ route-0 mount-effect initialization logic specifically (checked: `grep -rl 'Mess
 src --include='*.test.ts*'` names six files, none of which cover this effect — they cover hash
 parity, toast rendering, and a JSON editor repair path). This surface is recorded here per plan 014
 AC3 rather than silently dropped.
+
+## Changelog
+
+| Date | Author | Change |
+|---|---|---|
+| 2026-11-28T20:58 | steering-hooks-cleanup | Document closed (project cleanup 2026-11-28). Status: Addressed. Plan 017 fired this handoff's trigger (a new test for MessageProvider's route-0 initialisation) and recorded it discharged by M3-a (`planning/closed/017-existing-items-backlog.md` lines 655-661, 1349); 017 is Released. The former `Status-Detail` (the deleted pin, the defect's production state unverified by chain 014) is kept in the body above; the "Surface with no covering test" section is superseded by M3-a's test. The file had no changelog until this row. |
