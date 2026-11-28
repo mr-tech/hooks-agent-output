@@ -1035,3 +1035,26 @@ OQ-10).
 - Words the prompt replaced: OQ-10, D-9, UAT-6, X-21, B-3, AC-2.10, `4dcbf7d`, revision 14. Not offered: the planner's "keep the
   current text" without a recorded limit, since it is known wrong.
 Effect: D-9 is restated (a planner revision). Told: `planner-hooks-020` (fold OQ-10 as chosen), and the critic reads it.
+
+## 2026-11-28T04:26Z — released: his "release now" in devops's session; the chain's closure run; sessions stopped
+
+- **His answer, by selection** in `devops-hooks-020`'s own session: "Agent: release now (Recommended)". Ledger: hooks
+  `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T04:16Z — devops-hooks-020". The question and options are devops's.
+- **The release, read 04:22Z:** `git -C website ls-remote origin master` gives `4dcbf7da0e38`; the tree is on master; the one porcelain
+  entry is `.playwright-mcp/`, untracked. The record is `deployment/closed/020-slate-editor-rebuild-deployment.md` (`3cb0a9e9`):
+  release-move.js moved 48eb60a to 4dcbf7d at 04:16:44Z, and Vercel production is Ready from 4dcbf7d. Plan R-47 Released (`bce4463c`).
+  The coordinator's go (statbot `steering/coordinator-rulings.md` block 03:52:56Z, `a24ddc93f6`) was used as written. The coordinator
+  was told the website tree is free.
+- **Gate order before it:** critic cycle 8 APPROVED revisions 14 and 15 (`1b1ae183`, R-45). The architect's second closing pass was
+  APPROVED at 4dcbf7d (`f19b01da`). Devops Stage 1 was committed (`e338a5ee`), and QA Phase 3 Release Verified at 4dcbf7d.
+- **Clears:** planner (03:40Z, `5f947d11`) and devops (04:00Z, `5f435346`), each past its threshold at a seam.
+- **Closure:** the fired reconciliation handoff `d7d4ca5c` went to the architect and is closed Addressed (`ad04a27d`). Three answered
+  handoffs were closed Addressed: c9255485 `4591f5b7`, 67001740 `485186bf`, e11d87d1 `c81ab7d6`. Each discharge was read at
+  its source. Fired-trigger dispositions were written into b8d8f875, 260045f1, ffab0db5, the bug-evaluation handoff and 5b19c3e4
+  (`6a4c96cf`); each stays Open. B-8's carrier `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md` and 612ecc22 stay
+  Open. The latter's owner field rests with its TODO.md item, per the coordinator.
+- **This thread's error:** the eight changelog stamps were typed as "04:25" when the clock read 04:24. stamp-gate-hook flagged all eight,
+  and they were set from `date -u` before any commit.
+- **Stopped** (`tmux-agent stop`, exit 0 each, about 04:25Z): planner, critic, architect, implementer, code-reviewer, qa, uat and devops
+  `-hooks-020`. The retrospective (`retrospective-020`) and the test-case listing helper were started as subagents.
+- OWNER-QUEUE.md holds no 020 item, so nothing awaits him from this chain.
