@@ -997,6 +997,9 @@ Under `agent-output/verification/020/code-review/round3/cr11/`, committed with t
 - **To QA** (`qa-hooks-020`): M2 at `8aa08a7`. Round 3's routed items carry: word moves and Shift+Arrow, the
   `withPasses.ts:314:not` timeout kill, and Round 3's and this sub-entry's Assumption Not Checked, both for UAT at B-14.
 - **To steering**: the foreign uncommitted hunks in three website test files, recorded only.
+  - Reconcile note, 2026-11-28T00:36: `qa-hooks-020` says these hunks are its work in progress, a test-only case for Phase 2's
+    Q-5 survivor (the stale-`onChange` mutant) and the lift of `closedPicker` into the helper at its third copy. QA will commit them
+    by pathspec and send the SHA, which takes a Round 3 sub-entry. This does not move the verdict.
 
 ## Verdict
 
