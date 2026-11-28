@@ -35,6 +35,24 @@ The option text he chose from said "each you pick becomes its own small fixer ch
   `uatLocalStack.test.js`, `website-dependency-audit.js`, `websiteDependencyAudit.test.js` and two JSON files; the stack's usage header names
   `up [--seed]`, `down`, `status` only; the test's docker hits are its stub (a refutation helper's read, 2026-11-28T22:0xZ).
 
+## Carried from the walk-runner research (2026-11-28)
+
+`research/closed/hooks-walk-runner-2026-11-28.md` closed Answered on his selection of a small shared harness
+(`steering/hooks-cleanup-rulings.md`, block 2026-11-28T22:39:23Z). By that block the Save-flow runner named in item 1 is not built. The
+research leaves these items for item 1's scoping, each written here in full:
+
+- **Production writes: an owner question, not yet put to him.** May a harness step file save, delete or send on production hooks.gg as
+  a test account on a standing basis, or only on his word per chain as now? 29 production walk rows in 10 chains did one (the research's
+  Appendix A, shapes S3 and S4). Until he answers, a production step file writes nothing by default.
+- **Order against item 3.** 94 of the 182 tallied walks need a locally served build, and 71 of those state setup done by hand. Until
+  `serve <sha>` exists the harness reaches the shapes of the 72 production rows only. Which build goes first is the scoping's to set.
+- **Borrowed Playwright.** At least 33 of the 61 browser-driving scripts under `verification/` load Playwright from a hard-coded cache
+  path: `~/.cache/qa-083-harness`, and two `~/.npm/_npx/` folders that are the `@playwright/mcp` server's own installs. The harness's
+  pinned install covers new scripts. The existing ones stay exposed to a cache clean or a change of the walker's pin.
+- **Not verified by the research.** That the small pieces of Statbot's runner it names (its finding R-6) copy cleanly. That a sign-in
+  pre-check and a result file written by the script prevent the profile-state and transcription failures (its hypothesis H-2, 28 rows
+  in its Appendix B).
+
 ## Origin
 
 The sixteen record decisions (`handoff/closed/record-decisions-carried-from-the-inbox-2026-11-25.md`), group 4, put to him by
@@ -45,3 +63,4 @@ The sixteen record decisions (`handoff/closed/record-decisions-carried-from-the-
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-28T22:11 | steering-hooks-cleanup | Created from his group-4 selection. |
+| 2026-11-28T22:41 | researcher-hooks-walk-runner | Added the section 'Carried from the walk-runner research': the items that research leaves for item 1's scoping, written at its closure. No other line changed. |
