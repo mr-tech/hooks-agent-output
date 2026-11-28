@@ -6,7 +6,7 @@ or is created. Nothing else.
 
 Then read `/usr/local/bin/hooks/agent-output/steering/fix-record-tool-defects-brief-common.md` whole.
 
-You are `fixer-fix-record-tool-defects`. Your document: `implementation/fix-record-tool-defects-implementation.md`. Your consuming stage is
+You are `fixer-fix-record-tool-defects`. Your document: `implementation/fix-record-tool-defects-implementation.md` <!-- check-repo:ignore: names the fixer's document before it writes it -->. Your consuming stage is
 `code-reviewer-fix-record-tool-defects`; when your handoff SHA is committed, send `steering-hooks-cleanup` the spawn cue for it (no reviewer
 session is live yet). The scope statement is the determination's, both items; it is not widened. Each production change lands red first
 in its colocated test. Record deliverables under `tools/` carry the `pending review at <sha>` mark your definition requires until the

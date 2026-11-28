@@ -35,3 +35,25 @@ a `general-purpose-sonnet` refutation ran the tool with its writes sent to scrat
 volume limb was read from code (lines 152, 199, 297), not run; pi-batch's probe is cited, not re-run. (2) the handoff read whole.
 (3) `grep -n 'pm2 show'` lines 241 and 253; researcher documents after 2026-11-10 by the handoff helper's `git log --diff-filter=A`.
 (4) `git branch --merged master --format=… %(upstream:short)` at website `master` `4dcbf7d`: three carry an upstream.
+
+## 2026-11-28T21:39:03Z — SELECTION, the sixteen proposals, group 1 of 4 (the record's own files), answered by selection
+
+Put about 21:37Z, answered 21:38Z; ledger `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T21:38Z — steering-hooks-cleanup".
+Carrier: `handoff/record-decisions-carried-from-the-inbox-2026-11-25.md`. Words his: none beyond the labels; option texts this thread's.
+1. Evidence logs — "Agent: keep them (Recommended)" (add Statbot's exception; commit the 554 existing logs once, about 1.7 MB) / "Agent: keep
+   ignoring them". **Chosen: keep them.** Replaces: `.gitignore` line 21 `*.log`; the statbot record's `!verification/**/*.log`.
+2. Inbox header — "Agent: reword the header (Recommended)" / "Agent: leave it as is". **Chosen: reword.** Replaces: `INBOX.md` line 11
+   against `~/.claude/skills/inbox-entry/SKILL.md` "Committing it".
+3. Red tool test — "Agent: switch both checks on (Recommended)" (from today; about 1 closure in 8 would have failed on 12 November) /
+   "Agent: narrow the test instead" / "Agent: leave it failing". **Chosen: switch both on.** Replaces: `tools/check-repo.js` settings
+   `headingInstant`, `resumptionStateInstant`; `tools/recordEntrypoints.test.js` line 117's case; planner-PI007's options (a), (b), (c).
+4. Old records — "Agent: add correction notes (Recommended)" / "Agent: leave them". **Chosen: add notes.** Replaces:
+   `implementation/closed/017-existing-items-backlog-m7-implementation.md` ("does not lint") and `code-review/closed/017-existing-items-backlog-code-review.md`
+   ("30 modified or renamed files").
+Premises read this turn, and a `general-purpose-sonnet` refutation (21:3xZ): (1) PARTLY — 554 `*.log` under `verification/`, 1,741,073
+bytes, 0 tracked, all matched by `.gitignore:21`; the negation un-ignored two sample files in a scratch copy, not run on the record's
+tree; two over 200 KB by this thread's python count. (2) CONFIRMED. (3) CONFIRMED (14 of 15 pass; the one failure is the "not armed"
+assertion); the statbot record sets both instants (its `tools/check-repo.js` lines 20-21); "1 in 8" is planner-PI007's 11 of 84 (12
+November, the statbot record's `verification/PI007/planning/rev3/recent-closures-rs-rerun.out`, not re-run). (4) PARTLY — the lint limb
+holds (`verification/017/qa-m7/base-reproduction.out`: 454 files re-linted, 0 differing); the count is 31 modified or renamed (A 30,
+M 27, R 4 by `git diff --name-status -M 1ad625e 4b8db9c`), 29 of them lintable — the carrier's own "M 25, R 4" is also wrong.

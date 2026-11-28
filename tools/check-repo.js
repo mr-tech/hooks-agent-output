@@ -19,6 +19,8 @@ const SETTINGS = {
   vocabularyInstant: '2026-11-10T09:01:13Z',
   documentRules: true,
   gateInstant: '2026-11-10T09:01:13Z',
+  headingInstant: '2026-11-28T21:40:00Z',
+  resumptionStateInstant: '2026-11-28T21:40:00Z',
   releaseJoinExemption: true,
   notADocument: new Set(['WORKING-NOTES.md', 'INDEX.md', '.gitkeep']),
   duplicateBasenameExceptions: new Map([

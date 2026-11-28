@@ -50,7 +50,7 @@ today. Retrospective: joins this thread's next fixer batch.
    expectations follow, red first.
 **The chain's paths** (shared record repository, on `master`; whole paths), each production path with its colocated test:
 `tools/website-dependency-audit.js` with `tools/websiteDependencyAudit.test.js`; `tools/uat-local-stack.sh` with `tools/uatLocalStack.test.js`;
-the chain's stage documents (`implementation/fix-record-tool-defects-implementation.md`, `code-review/fix-record-tool-defects-code-review.md`)
+the chain's stage documents (`implementation/fix-record-tool-defects-implementation.md`, `code-review/fix-record-tool-defects-code-review.md`) <!-- check-repo:ignore: names the chain's documents before their stages write them -->
 and `verification/fix-record-tool-defects/`. Standing tests naming these paths or basenames: none beyond the two colocated ones
 (`git grep -l -E 'website-dependency-audit|websiteDependencyAudit|uat-local-stack|uatLocalStack' -- tools`, at record `087e3d09`: the four
 paths above and `tools/website-audit-dispositions.json`, a data file, a named exclusion).
