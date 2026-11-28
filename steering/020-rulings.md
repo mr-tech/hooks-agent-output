@@ -976,3 +976,12 @@ the last 45 min are `implementer-statbot-084`'s (`a0d1837a`, MemoryMax=2800M and
 His words, typed in `steering-coordinator`'s session at 01:44Z and relayed verbatim (its block "2026-11-28T01:44:46Z" in statbot
 `steering/coordinator-rulings.md`, commit `ddb2277b5`, read this turn): "the 98% gate lift is ended". Effect: block
 2026-11-27T22:58Z is spent; the 98% weekly close (steering.md § Usage gates) applies to this chain again. Weekly 10% at 01:29Z.
+
+## 2026-11-28T02:46Z — his command, relayed by the coordinator: HOOKS_API_KEY is not raised to him again
+
+His words, typed in `steering-coordinator`'s session at 02:45Z and relayed verbatim (its block "2026-11-28T02:45:40Z" in statbot
+`steering/coordinator-rulings.md`, commit `6e3f0e8bb1`, read this turn): "I'm done with this. Ship the answers as given and stop
+raising this concern to me". The concern: the hooks.gg key `HOOKS_API_KEY`, plaintext in the statbot-api workflows and not rotated;
+his answers "Leave it in the workflows" and "Don't rotate" (the coordinator's relay). Effect here: no stage of this chain raises
+its exposure, rotation or re-homing to him; a stage that meets it cites the coordinator's block and moves on. This chain's plan and
+steering files name the key nowhere (`grep -l HOOKS_API_KEY`, 02:46Z). Carried to devops in its Stage 1 brief.
