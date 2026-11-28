@@ -1,0 +1,354 @@
+▶ website dependency audit
+  ✖ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (123.339791ms)
+  ✖ adds no entry on a second run while the advisory stays undispositioned (117.024684ms)
+  ✖ leaves the inbox unchanged when every advisory is dispositioned (116.20659ms)
+  ✖ does not fail when a dispositioned or reported advisory has left the audit (114.016769ms)
+  ✖ treats a bare module key or a version-line key as no disposition of an advisory (119.955509ms)
+  ✖ treats a disposition with an empty assessment as no disposition (124.926828ms)
+  ✖ writes nothing on an unreadable audit and reports the advisory on the next readable run (199.342446ms)
+  ✖ separates the entry by a blank line from an inbox that lacks a final newline (118.195542ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (78.338752ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (221.464935ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (188.025933ms)
+  ✖ adds a new failure entry for a streak that starts after a run succeeded (185.497073ms)
+  ✖ adds one entry per pair when the local released ref differs from the remote head, moving no ref (162.432808ms)
+  ✖ fails, reporting no advisory, when the remote has no head for the released branch (130.537699ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (87.341783ms)
+  ✔ fails on an argument it does not know, and writes nothing (81.218373ms)
+  ✖ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (197.48106ms)
+  ✖ adds one entry for each of two undispositioned advisories, and none on a second run (129.276551ms)
+  ✖ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (163.232667ms)
+  ✖ adds one failure entry for a streak that starts after an advisory was reported (116.807827ms)
+  ✖ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (187.112972ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (70.942712ms)
+  ✔ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (183.772961ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (137.443999ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (129.90799ms)
+  ✔ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (91.191616ms)
+  ✖ removes the lockfile export after a readable and after an unreadable run (121.980069ms)
+✖ website dependency audit (3699.766121ms)
+ℹ tests 27
+ℹ suites 1
+ℹ pass 10
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3767.032459
+
+✖ failing tests:
+
+test at tools/websiteDependencyAudit.test.js:147:3
+✖ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (123.339791ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:150:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:166:3
+✖ adds no entry on a second run while the advisory stays undispositioned (117.024684ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:168:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:175:3
+✖ leaves the inbox unchanged when every advisory is dispositioned (116.20659ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:178:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:184:3
+✖ does not fail when a dispositioned or reported advisory has left the audit (114.016769ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:189:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:193:3
+✖ treats a bare module key or a version-line key as no disposition of an advisory (119.955509ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:196:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:202:3
+✖ treats a disposition with an empty assessment as no disposition (124.926828ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:205:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:209:3
+✖ writes nothing on an unreadable audit and reports the advisory on the next readable run (199.342446ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:217:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:223:3
+✖ separates the entry by a blank line from an inbox that lacks a final newline (118.195542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:226:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:264:3
+✖ adds a new failure entry for a streak that starts after a run succeeded (185.497073ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:268:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:274:3
+✖ adds one entry per pair when the local released ref differs from the remote head, moving no ref (162.432808ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:279:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:297:3
+✖ fails, reporting no advisory, when the remote has no head for the released branch (130.537699ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /has no head/. Input:
+  
+  '2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  \n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:302:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  \n',
+    expected: /has no head/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:322:3
+✖ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (197.48106ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:42Z website-dependency-audit failed: pnpm audit gave no advisories (exit 8):  
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:332:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:336:3
+✖ adds one entry for each of two undispositioned advisories, and none on a second run (129.276551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:338:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:349:3
+✖ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (163.232667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:353:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:368:3
+✖ adds one failure entry for a streak that starts after an advisory was reported (116.807827ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:370:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:379:3
+✖ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (187.112972ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:382:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:436:3
+✖ removes the lockfile export after a readable and after an unreadable run (121.980069ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-2/tools/websiteDependencyAudit.test.js:438:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

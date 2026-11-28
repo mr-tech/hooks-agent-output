@@ -1,0 +1,37 @@
+[
+  {
+    "id": "required-paths-made-optional",
+    "file": "tools/website-dependency-audit.js",
+    "old": "  const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL), 'git ls-tree')).split('\\n').filter(Boolean);\n  const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...REQUIRED, ...present), 'git archive');",
+    "new": "  const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...REQUIRED, ...OPTIONAL), 'git ls-tree')).split('\\n').filter(Boolean);\n  const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...present), 'git archive');",
+    "tests": ["tools/websiteDependencyAudit.test.js"]
+  },
+  {
+    "id": "present-optional-paths-not-exported",
+    "file": "tools/website-dependency-audit.js",
+    "old": "sha, ...REQUIRED, ...present), 'git archive'",
+    "new": "sha, ...REQUIRED), 'git archive'",
+    "tests": ["tools/websiteDependencyAudit.test.js"]
+  },
+  {
+    "id": "ls-tree-failure-unchecked",
+    "file": "tools/website-dependency-audit.js",
+    "old": "String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL), 'git ls-tree'))",
+    "new": "String(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL).stdout)",
+    "tests": ["tools/websiteDependencyAudit.test.js"]
+  },
+  {
+    "id": "undo-removal-keeps-volumes",
+    "file": "tools/uat-local-stack.sh",
+    "old": "rm -fv \"$id\"",
+    "new": "rm -f \"$id\"",
+    "tests": ["tools/uatLocalStack.test.js"]
+  },
+  {
+    "id": "down-removal-keeps-volumes",
+    "file": "tools/uat-local-stack.sh",
+    "old": "rm -fv \"$NAME\"",
+    "new": "rm -f \"$NAME\"",
+    "tests": ["tools/uatLocalStack.test.js"]
+  }
+]

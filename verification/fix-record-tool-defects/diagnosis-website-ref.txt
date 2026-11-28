@@ -1,0 +1,13 @@
+$ git -C /usr/local/bin/hooks/website rev-parse origin/master
+4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8
+package.json: present
+pnpm-lock.yaml: present
+pnpm-workspace.yaml: absent
+patches: absent
+$ git -C /usr/local/bin/hooks/website archive --format=tar origin/master package.json pnpm-lock.yaml pnpm-workspace.yaml patches >/dev/null
+fatal: pathspec 'pnpm-workspace.yaml' did not match any files
+exit 128
+$ git -C website log -1 --diff-filter=D --format='%h %s' origin/master -- patches pnpm-workspace.yaml
+4897f1c refactor(website): simple-markdown leaves the product, with its rules, its patch and its interactive parsers
+$ git -C website ls-tree --name-only origin/master -- pnpm-workspace.yaml patches  (empty = neither present)
+[end]

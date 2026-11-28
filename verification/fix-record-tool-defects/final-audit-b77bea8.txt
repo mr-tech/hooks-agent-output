@@ -1,0 +1,37 @@
+▶ website dependency audit
+  ✔ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (131.827227ms)
+  ✔ adds no entry on a second run while the advisory stays undispositioned (205.745111ms)
+  ✔ leaves the inbox unchanged when every advisory is dispositioned (131.06656ms)
+  ✔ does not fail when a dispositioned or reported advisory has left the audit (127.639716ms)
+  ✔ treats a bare module key or a version-line key as no disposition of an advisory (111.348945ms)
+  ✔ treats a disposition with an empty assessment as no disposition (122.050799ms)
+  ✔ writes nothing on an unreadable audit and reports the advisory on the next readable run (190.686672ms)
+  ✔ separates the entry by a blank line from an inbox that lacks a final newline (118.451109ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (75.367464ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (213.604222ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (180.98105ms)
+  ✔ adds a new failure entry for a streak that starts after a run succeeded (321.642322ms)
+  ✔ adds one entry per pair when the local released ref differs from the remote head, moving no ref (387.980368ms)
+  ✔ fails, reporting no advisory, when the remote has no head for the released branch (121.598472ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (103.115946ms)
+  ✔ fails on an argument it does not know, and writes nothing (78.251256ms)
+  ✔ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (210.729168ms)
+  ✔ adds one entry for each of two undispositioned advisories, and none on a second run (202.896722ms)
+  ✔ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (237.001619ms)
+  ✔ adds one failure entry for a streak that starts after an advisory was reported (262.282331ms)
+  ✔ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (263.800322ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (69.038785ms)
+  ✔ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (159.760972ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (127.568189ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (124.746262ms)
+  ✔ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (86.351362ms)
+  ✔ removes the lockfile export after a readable and after an unreadable run (206.405577ms)
+✔ website dependency audit (4574.797649ms)
+ℹ tests 27
+ℹ suites 1
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4639.448356

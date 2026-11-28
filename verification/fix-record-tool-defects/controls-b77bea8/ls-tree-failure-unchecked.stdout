@@ -1,0 +1,57 @@
+▶ website dependency audit
+  ✔ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (140.518652ms)
+  ✔ adds no entry on a second run while the advisory stays undispositioned (206.392844ms)
+  ✔ leaves the inbox unchanged when every advisory is dispositioned (125.476667ms)
+  ✔ does not fail when a dispositioned or reported advisory has left the audit (128.073733ms)
+  ✔ treats a bare module key or a version-line key as no disposition of an advisory (127.743213ms)
+  ✔ treats a disposition with an empty assessment as no disposition (129.661058ms)
+  ✔ writes nothing on an unreadable audit and reports the advisory on the next readable run (206.441142ms)
+  ✔ separates the entry by a blank line from an inbox that lacks a final newline (134.271427ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (75.557326ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (231.568361ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (195.152942ms)
+  ✔ adds a new failure entry for a streak that starts after a run succeeded (279.843015ms)
+  ✔ adds one entry per pair when the local released ref differs from the remote head, moving no ref (399.984858ms)
+  ✔ fails, reporting no advisory, when the remote has no head for the released branch (131.472841ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (74.081192ms)
+  ✔ fails on an argument it does not know, and writes nothing (78.473204ms)
+  ✔ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (206.168901ms)
+  ✔ adds one entry for each of two undispositioned advisories, and none on a second run (213.408017ms)
+  ✔ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (256.200786ms)
+  ✔ adds one failure entry for a streak that starts after an advisory was reported (284.945953ms)
+  ✔ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (275.062509ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (72.643353ms)
+  ✔ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (182.65325ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (129.685155ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (128.289564ms)
+  ✖ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (88.213631ms)
+  ✔ removes the lockfile export after a readable and after an unreadable run (202.239219ms)
+✖ website dependency audit (4706.901525ms)
+ℹ tests 27
+ℹ suites 1
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4773.183869
+
+✖ failing tests:
+
+test at tools/websiteDependencyAudit.test.js:426:3
+✖ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (88.213631ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /git ls-tree/. Input:
+  
+  '2026-11-28T21:42Z website-dependency-audit failed: git archive: exit 128 fatal: not a tree object: 713b6cde2a69c19a009e685fa002ebaf95f6e611\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/41ea9151-3013-4880-a22b-fa065c76554b/scratchpad/cw2/run-3/tools/websiteDependencyAudit.test.js:432:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-11-28T21:42Z website-dependency-audit failed: git archive: exit 128 fatal: not a tree object: 713b6cde2a69c19a009e685fa002ebaf95f6e611\n',
+    expected: /git ls-tree/,
+    operator: 'match',
+    diff: 'simple'
+  }

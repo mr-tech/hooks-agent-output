@@ -1,0 +1,33 @@
+▶ website dependency audit
+  ✔ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (134.208687ms)
+  ✔ adds no entry on a second run while the advisory stays undispositioned (189.784983ms)
+  ✔ leaves the inbox unchanged when every advisory is dispositioned (120.50907ms)
+  ✔ does not fail when a dispositioned or reported advisory has left the audit (124.332688ms)
+  ✔ treats a bare module key or a version-line key as no disposition of an advisory (125.605258ms)
+  ✔ treats a disposition with an empty assessment as no disposition (115.035436ms)
+  ✔ writes nothing on an unreadable audit and reports the advisory on the next readable run (194.084862ms)
+  ✔ separates the entry by a blank line from an inbox that lacks a final newline (123.962929ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (77.113722ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (216.835304ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (192.191ms)
+  ✔ adds a new failure entry for a streak that starts after a run succeeded (263.53211ms)
+  ✔ adds one entry per pair when the local released ref differs from the remote head, moving no ref (351.56267ms)
+  ✔ fails, reporting no advisory, when the remote has no head for the released branch (120.486633ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (71.667195ms)
+  ✔ fails on an argument it does not know, and writes nothing (71.960916ms)
+  ✔ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (191.117793ms)
+  ✔ adds one entry for each of two undispositioned advisories, and none on a second run (192.624128ms)
+  ✔ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (229.401771ms)
+  ✔ adds one failure entry for a streak that starts after an advisory was reported (252.81707ms)
+  ✔ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (273.935088ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (74.801347ms)
+  ✔ removes the lockfile export after a readable and after an unreadable run (187.354141ms)
+✔ website dependency audit (3897.640156ms)
+ℹ tests 23
+ℹ suites 1
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3963.501385

@@ -1,0 +1,8 @@
+docker create --name fix-rtd-probe-f postgres:16 -> mounts volume:0be5163ed7e4f1ec485e86ef8a564110fdd4d888ba4b953a163c0144e10988bc:/var/lib/postgresql/data
+docker rm -f fix-rtd-probe-f -> exit 0
+volume 0be5163ed7e4f1ec485e86ef8a564110fdd4d888ba4b953a163c0144e10988bc after rm -f: PRESENT
+  probe cleanup: volume 0be5163ed7e4f1ec485e86ef8a564110fdd4d888ba4b953a163c0144e10988bc removed
+docker create --name fix-rtd-probe-fv postgres:16 -> mounts volume:7e822b48ab56795a3d09147ef00cf2d9d9506f412bc852f7f8da47ab7a123805:/var/lib/postgresql/data
+docker rm -fv fix-rtd-probe-fv -> exit 0
+volume 7e822b48ab56795a3d09147ef00cf2d9d9506f412bc852f7f8da47ab7a123805 after rm -fv: GONE
+leftover probe containers: 0

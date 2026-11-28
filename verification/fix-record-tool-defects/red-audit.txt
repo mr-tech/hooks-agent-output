@@ -1,0 +1,57 @@
+▶ website dependency audit
+  ✔ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (136.003193ms)
+  ✔ adds no entry on a second run while the advisory stays undispositioned (196.730806ms)
+  ✔ leaves the inbox unchanged when every advisory is dispositioned (124.391498ms)
+  ✔ does not fail when a dispositioned or reported advisory has left the audit (123.376911ms)
+  ✔ treats a bare module key or a version-line key as no disposition of an advisory (120.334684ms)
+  ✔ treats a disposition with an empty assessment as no disposition (123.178261ms)
+  ✔ writes nothing on an unreadable audit and reports the advisory on the next readable run (192.461629ms)
+  ✔ separates the entry by a blank line from an inbox that lacks a final newline (122.946727ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (77.475343ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (208.002457ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (190.701595ms)
+  ✔ adds a new failure entry for a streak that starts after a run succeeded (269.041094ms)
+  ✔ adds one entry per pair when the local released ref differs from the remote head, moving no ref (362.382177ms)
+  ✔ fails, reporting no advisory, when the remote has no head for the released branch (120.503903ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (69.938106ms)
+  ✔ fails on an argument it does not know, and writes nothing (72.585749ms)
+  ✔ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (192.492056ms)
+  ✔ adds one entry for each of two undispositioned advisories, and none on a second run (201.299404ms)
+  ✔ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (258.240055ms)
+  ✔ adds one failure entry for a streak that starts after an advisory was reported (282.086379ms)
+  ✔ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (289.70929ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (82.117388ms)
+  ✖ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (141.510489ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (136.557559ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (137.021632ms)
+  ✔ removes the lockfile export after a readable and after an unreadable run (192.137888ms)
+✖ website dependency audit (4426.270698ms)
+ℹ tests 26
+ℹ suites 1
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4494.010854
+
+✖ failing tests:
+
+test at tools/websiteDependencyAudit.test.js:396:3
+✖ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (141.510489ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:39Z website-dependency-audit failed: git archive: exit 128 fatal: pathspec 'pnpm-workspace.yaml' did not match any files
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/websiteDependencyAudit.test.js:400:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

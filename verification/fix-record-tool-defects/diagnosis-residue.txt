@@ -1,0 +1,18 @@
+$ docker volume ls -q --filter dangling=true | wc -l
+0
+$ docker ps -a --filter name=hooks-postgres-local --format '{{.ID}} {{.Status}}'
+$ state file keys
+{"failing":"2026-11-26T06:43","reported":0,"stale":0}
+$ crontab line
+80:# 2026-11-21 (devops-fix-website-dependency-audit; owner Q2 'yes', steering/website-deps-review-rulings.md 23:44Z; record entry only, steering/fix-website-dependency-audit-rulings.md 23:58Z): daily pnpm audit of website origin/master joined with tools/website-audit-dispositions.json; new undispositioned advisories, the start of a failure streak and a clone behind its remote go to INBOX.md once each. Installed with the tool as at record master 5d0baf8 (the line runs the file in the record's tree). Remove when the owner retires the audit.
+81:43 6 * * * cd /usr/local/bin/hooks/agent-output && PATH=/usr/local/bin:/usr/bin:/bin /usr/local/bin/node tools/website-dependency-audit.js --pnpm /home/dev/.local/share/pnpm/pnpm >> /home/dev/.local/state/website-dependency-audit/cron.log 2>&1 # fix-website-dependency-audit
+$ grep -c 'website-dependency-audit (crontab' /usr/local/bin/hooks/agent-output/INBOX.md
+0
+$ grep -c '' <docker volume ls --filter dangling=true, written to a file>
+0
+$ grep -c '' <docker volume ls, all, written to a file>
+0
+$ tail -n 3 ~/.local/state/website-dependency-audit/cron.log
+2026-11-26T06:43Z website-dependency-audit failed: git archive: exit 128 fatal: pathspec 'pnpm-workspace.yaml' did not match any files
+2026-11-27T06:43Z website-dependency-audit failed: git archive: exit 128 fatal: pathspec 'pnpm-workspace.yaml' did not match any files
+2026-11-28T06:43Z website-dependency-audit failed: git archive: exit 128 fatal: pathspec 'pnpm-workspace.yaml' did not match any files
