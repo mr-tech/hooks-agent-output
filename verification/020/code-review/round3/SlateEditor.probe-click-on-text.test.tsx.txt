@@ -1,0 +1,26 @@
+import { act } from 'react';
+import {
+  afterEach, describe, expect, it,
+} from 'vitest';
+
+import {
+  mountEditor, pressCharacter, unmountEditor,
+} from './helpers/mountedEditor';
+
+afterEach(() => { unmountEditor(); });
+
+const strings = (element: HTMLElement) => [...element.querySelectorAll('[data-slate-string]')] as HTMLElement[];
+
+describe('a click on a line\'s text, by where the text sits beside emoji', () => {
+  it.each([
+    ['the first text of the line', 'a\u{1F642}b\u{1F642}c', 0, 'a\u{1F642}b\u{1F642}cv'],
+    ['a text between two emoji', 'a\u{1F642}b\u{1F642}c', 1, 'a\u{1F642}b\u{1F642}cv'],
+    ['the last text of the line', 'a\u{1F642}b\u{1F642}c', 2, 'a\u{1F642}b\u{1F642}cv'],
+  ] as const)('on %s leaves the caret where it was', async (_name, text, index, expected) => {
+    const mounted = mountEditor(text, false, 'content');
+    const target = strings(mounted.element)[index];
+    await act(async () => { target.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })); });
+    await pressCharacter(mounted, 'v');
+    expect(mounted.writes.at(-1)).toBe(expected);
+  });
+});

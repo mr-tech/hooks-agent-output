@@ -1,0 +1,73 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks/678c8fb5-0433-4fb4-9e26-4bfc827ad5c4/scratchpad/ct/no-guard
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.probe-click-on-text.test.tsx (3 tests | 1 failed) 166ms
+     × on a text between two emoji leaves the caret where it was 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.probe-click-on-text.test.tsx > a click on a line's text, by where the text sits beside emoji > on a text between two emoji leaves the caret where it was
+AssertionError: expected 'a🙂b🙂c' to be 'a🙂b🙂cv' // Object.is equality
+
+Expected: "a🙂b🙂cv"
+Received: "a🙂b🙂c"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.probe-click-on-text.test.tsx:24:35
+     22|     await act(async () => { target.dispatchEvent(new MouseEvent('click…
+     23|     await pressCharacter(mounted, 'v');
+     24|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     25|   });
+     26| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot get the previous path of a first child path [0,0] because it would result in a negative index.
+ ❯ Object.previous ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:278:13
+ ❯ src/components/SlateEditor/utils/onClick.ts:14:42
+ ❯ isEventHandled ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4280:35
+ ❯ ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:3749:59
+ ❯ executeDispatch ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.probe-click-on-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "on the first text of the line leaves the caret where it was". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot find a descendant at path [0,5] in node: {"children":[{"type":"div","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":"a"},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":"b"},{"type":"emoji","code":false,"lang":"","startCodeBlock":false,"children":[{"type":"span","text":""}],"source":"🙂","src":"https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f642.svg","alt":"🙂","title":"","custom":false},{"type":"span","text":"c"}]}],"operations":[{"type":"set_selection","properties":null,"newProperties":{"anchor":{"path":[0,4],"offset":1},"focus":{"path":[0,4],"offset":1}}}],"selection":{"anchor":{"path":[0,4],"offset":1},"focus":{"path":[0,4],"offset":1}},"marks":null,"history":{"undos":[],"redos":[]}}
+ ❯ Object.get ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:963:13
+ ❯ Object.first ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:894:18
+ ❯ point ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:3902:30
+ ❯ Object.point$1 [as point] ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6435:20
+ ❯ Object.point ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1796:19
+ ❯ start ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:4288:17
+ ❯ Object.start$1 [as start] ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:6525:20
+ ❯ Object.start ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:1826:19
+ ❯ src/components/SlateEditor/utils/onClick.ts:15:65
+ ❯ isEventHandled ../../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4280:35
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.probe-click-on-text.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "on the last text of the line leaves the caret where it was". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+     Errors  2 errors
+   Start at  00:19:57
+   Duration  2.18s (transform 414ms, setup 24ms, import 1.21s, tests 166ms, environment 646ms)
+

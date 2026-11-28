@@ -2,10 +2,10 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "5b06c2e — repos=website; Round 2 is the UAT fix round's UAT-2 limb (e97cc3b..5b06c2e: 1879fb1, dfaec3c, 5b06c2e). Round 1 was M2 at 5bdb967, with its sub-entries to e97cc3b"
+Reviewed-At: "7345e2b — repos=website; Round 3 is the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b, one commit: D-12, D-13, CR-9). Round 2 was the UAT-2 limb at 5b06c2e; Round 1 was M2 at 5bdb967, with its sub-entries to e97cc3b"
 Status: In Review
-Round: 2
-Verdict: APPROVED_WITH_COMMENTS
+Round: 3
+Verdict: REJECTED
 ---
 
 # Code Review: 020 — The editor rebuild: the website's Slate layer on Discord's model
@@ -28,6 +28,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | 2026-11-27T04:03 | qa-hooks-020 (message: QA's third test-only commit `d6593c8`, parent `464335b`; QA record `2557a263`, QAF-21) | Round 1 sub-entry: QA's third test-only commit | Round 1 QA sub-entry: tests alone at `d6593c8`. 2 paths, both under `__tests__/`, and 0 production lines. Stage start: QA's record `2557a263` names `d6593c8`. `Reviewed-At` moves to `d6593c8`. The frozen expectations were checked independently against the oracle side of QA's probe: 84 of 84 match, control firing. The oracle reads Discord's wasm with its own mask literals and no editor module. No finding. Result sent to QA. |
 | 2026-11-27T09:08 | qa-hooks-020 (message: QA's fourth test-only commit `5a440e4`, parent `d6593c8`; QA record `f83120cf`, NM-15) | Round 1 sub-entry: QA's fourth test-only commit | Round 1 QA sub-entry: tests alone at `5a440e4`. One table row is added to `withPasses.caret-after-edit.test.ts`, and production lines are 0. Stage start: QA's record `f83120cf` names `5a440e4`. `Reviewed-At` moves to `5a440e4`. No finding. Result sent to QA. |
 | 2026-11-27T23:14 | implementer-hooks-020 (message: UAT fix round, UAT-2 limb; implementation record `bb61f7da`, `Handoff-At` `5b06c2e`) | Round 2: the UAT-2 limb, `e97cc3b..5b06c2e` | Round 2: APPROVED_WITH_COMMENTS at `5b06c2e`. The head was unmoved at the start and the end. Production lines: `index.tsx` +13 and -3. Findings, all LOW: CR-8 (the `descendants` state is written on every change and read only at mount), CR-9 (pre-existing: `utils/onChange.ts`' selection branch cannot run from `onValueChange`), CR-10 (the claim "the same texts in the same order" holds only for one edit per React batch; the differential shows the fix reports a supersequence). Probes are under `verification/020/code-review/round2/`. Handed to QA. Disclosed: `record-write-gate-hook` refused a shell write to a scratchpad copy because the path was unexpanded; it was re-issued with the literal scratchpad path. |
+| 2026-11-28T00:20 | implementer-hooks-020 (message: UAT-1's click and arrow limbs and CR-9; implementation record `39b37702`, `Handoff-At` `7345e2b`); steering-020 (message: read M3's condition, the F-30 row) | Round 3: UAT-1's limbs, `5b06c2e..7345e2b` | Round 3: REJECTED at `7345e2b`. The head was unmoved at the start and the end. Production: `onClick.ts` +17, `withPasses.ts` +4 and -1, `index.tsx` +4 and -4, `utils/index.tsx` +1 and -1, `onChange.ts` -40. CR-11 MEDIUM, at the severity floor: `onClick`'s emoji guard has no assertion that fails when it is lost. Its one text-click case is red only by an unhandled error, and this round's probe shows a click on text between two emoji is silently mis-handled without the guard. M3's condition holds on both path sets, AC-2.17's included. CR-9 is closed and CR-10 is corrected. Probes are under `verification/020/code-review/round3/`. The fix is expected to be test-only. Also: the link to QA's `probe.json` in the `d6593c8` sub-entry is corrected to its `verification/020/` path. |
 | 2026-11-27T11:31 | qa-hooks-020 (message: QA's fifth and sixth test-only commits `bb20d5a` and `e97cc3b`; QA record `c8329c5d`) | Round 1 sub-entry: QA's commits `5a440e4..e97cc3b`, read as one | Round 1 QA sub-entry: tests alone at `e97cc3b`. One test file gains 15 lines and loses 0 (three table rows and one case), and production lines are 0. Stage start: QA's record `c8329c5d` names both SHAs. `Reviewed-At` moves to `e97cc3b`. No finding. Result sent to QA. |
 
 ## Resumption State
@@ -45,8 +46,12 @@ Written at 2026-11-27T03:27Z, at the seam of Round 1's fix sub-entry.
 - **Done, 11:31Z:** QA's commits `bb20d5a` and `e97cc3b` were read as one Round 1 sub-entry: tests alone. The result went to
   `qa-hooks-020`.
 - **Done, 23:14Z:** Round 2, the UAT-2 limb `e97cc3b..5b06c2e`: APPROVED_WITH_COMMENTS (CR-8 to CR-10, LOW). Handed to QA.
-- **Next:** the implementer's next unit (UAT-1's limbs, D-12 and D-13) when it arrives. It reopens production, so it is a new
-  round. Check CR-8 and CR-9 there, and CR-10's record correction. Otherwise, none of mine on M2 unless QA routes something back. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
+- **Done, 00:20Z:** Round 3, UAT-1's limbs `5b06c2e..7345e2b`: REJECTED on CR-11 (MEDIUM, at the severity floor). M3's condition
+  holds.
+- **Next:** the implementer's CR-11 fix, expected test-only, so a sub-entry of Round 3. Re-run
+  `round3/run-click-on-text-probe.sh` in a copy against the fixed SHA (the new case must be red on its assertion under "no-guard"),
+  re-run the implementer's emoji-guard mutant, and re-run the convention and ID-token checks. On approval, deliver to
+  `qa-hooks-020`. QA's record naming `97ac1b1` was confirmed at `3b5e802a`
   (reconcile note in § QA sub-entry). Per § Round 1 fix sub-entry, a test-only commit QA makes to close
   a survivor takes a scoped sub-entry of Round 1, which starts from QA's document at that commit.
 - **Uncommitted or mutated:** nothing. The website tree was never written. The three mutation work folders are empty, because the
@@ -525,7 +530,7 @@ One correction of fact for QA's reading: `:302:<:2` has no site at `5bdb967` (th
   - `src/utils/markdown/__tests__/helpers/discordOracle.ts` `nativeEmojiSpans` imports `@discord/markdown-wasm` directly with its
     own `SURFACE_MASK_LITERALS`, and no editor or site engine module;
   - `round1/qa-d6593c8/engine-controls-provenance.mjs` matches every frozen member to one row of
-    `qa/phase2/emoji-controls/probe.json` (record `2557a263`) by name and surface, with the same text;
+    `verification/020/qa/phase2/emoji-controls/probe.json` (record `2557a263`) by name and surface, with the same text;
   - each line's text is the member split on newlines;
   - each element's `[start, end]` equals the probe's **oracle** column, not its editor column, and its source is the line sliced
     at that range.
@@ -756,6 +761,150 @@ Under `agent-output/verification/020/code-review/round2/`, committed with this r
 - **To the implementer** (`implementer-hooks-020`): CR-8 and CR-9 in the next unit, which reopens `index.tsx` and `onChange.ts` for
   D-12 and D-13. CR-10 is a record correction.
 - **To UAT**: the ten-run read of AC-2.4's member on the desktop layout (this round's Assumption Not Checked).
+
+## Round 3 — the UAT fix round's UAT-1 limbs, `5b06c2e..7345e2b`
+
+### Scope, tree and stage start
+
+- **Stage start.** The implementation document at record `39b37702`, `Handoff-At` `7345e2b`, § "The UAT fix round: UAT-1's click
+  and arrow limbs (D-12, D-13)". Steering's message asked for M3's condition and the F-30 row, and it is read below.
+  `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `7345e2b…` at the start and the end, and `src` was clean
+  (`round3/src-status.txt`). Every file was read by `git diff 5b06c2e 7345e2b` or `git show 7345e2b:<path>`.
+- **Criteria assessed.** These are as the plan states them at revision 13 (`223080f5`), read at round open:
+  - AC-2.6's click row (D-13), arrow row (D-12) and other-route row;
+  - M3's fix-round condition, through the F-30 row (R-37);
+  - CR-8 to CR-10 from Round 2.
+- **Files reviewed.** All 8 paths of the range, each read whole:
+  - production: `utils/onClick.ts` (new), `withPasses.ts`' `withLineModel`, `index.tsx`, `utils/index.tsx`, and `utils/onChange.ts`
+    (deleted);
+  - tests: `SlateEditor.click-selects-emoji.test.tsx` and `SlateEditor.arrows-cross-emoji.test.tsx` (both new), and
+    `helpers/mountedEditor.tsx` (`pressCharacter`, `clickPicture`, the arrow and Delete key codes).
+  - Also read: slate 0.123.0's `Editor.positions` (the only reader of `isSelectable` in slate, slate-dom and slate-react), and
+    `withPasses.ts` `childrenOf`.
+- **Process whose output is the evidence.** The reds, mutants and browser walk are the implementer's. This round's own instrument
+  is one probe of CR-11 (Captured instruments).
+
+### The change, read against the plan
+
+- **Arrows (D-12).** `withLineModel` sets `isSelectable` false for an emoji element. In slate 0.123.0, `Editor.positions` then
+  skips a non-selectable element and yields the end of its previous sibling, or the start of its next. So `Transforms.move`, and
+  everything else stepping by position, crosses an emoji in one press. `grep -n isSelectable` over `slate`, `slate-dom` and
+  `slate-react`'s `dist/index.js` finds the one reader in slate. So the change reaches deletion's stepping too, and the new
+  "a deletion beside an emoji removes it in one press" cases (Backspace after, Delete before) assert it.
+  - Word moves and Shift+Arrow go through the same positions. They are not walked, a residue the record names.
+- **Click (D-13).** `onClick` maps the target to its Slate node. On an emoji element it selects from the end of the previous
+  sibling to the start of the next, and calls `preventDefault`. slate-react's `Editable` checks `isEventHandled` and so skips its
+  own void click. A triple click (`detail >= TRIPLE_CLICK`) is left to slate-react.
+  - `Path.previous` and `Path.next` are safe on an emoji. `childrenOf` writes a text before and after every element, and the
+    click case "one at the line start" passes.
+- **CR-9: closed.** `utils/onChange.ts` is deleted, and `git cat-file -e 7345e2b:src/components/SlateEditor/utils/onChange.ts`
+  fails. `git grep` of `utils/onChange`, `onChangeHandler` or `./onChange` at `7345e2b` finds 0. The behaviour-preservation claim
+  rests on the base arrow probe and a pass-set comparison of both trees (248 files identical, read in the record and not re-run).
+  The deleted branch was unreachable (Round 2), so its deletion is decision-neutral by construction.
+- **CR-10: corrected** in the record (§ The UAT fix round, User-visible flows: "a supersequence of the base's writes, in the same
+  order … the earlier wording … is withdrawn").
+- **CR-8: carried.** The record parks it under M2's cap, pending steering's ruling (msg `73ebc820`). It is LOW, so parking is
+  within its routing.
+- **M3's fix-round condition (steering's request, the F-30 row).** The condition is that "the fix's diff stays inside
+  `src/components/SlateEditor/**` and adds no storage call". It **holds**, read at `7345e2b` on both path sets:
+  - `git diff --quiet 5b06c2e 7345e2b -- . ':(exclude)src/components/SlateEditor'` exits 0. That is M3's narrower set: not even
+    `src/@types/slate.d.ts` changes (its own `--quiet` exits 0).
+  - AC-2.17's predicate over the chain, `git diff --quiet 48eb60a 7345e2b -- . ':(exclude)src/components/SlateEditor'
+    ':(exclude)src/@types/slate.d.ts'`, exits 0.
+  - The diff's 240 `+` lines, written to a file first, hold 0 hits for
+    `localStorage|sessionStorage|indexedDB|fetch\(|cookie|setItem|getItem|caches\.|trpc|useMutation`, and 0 for `storage`.
+
+  M3 is not `PREMISE-STALE`. Blind spot: a storage call reached through a helper the diff calls without naming it. The diff adds
+  no import beyond `slate`, `slate-dom`, `slate-react` and the editor's own `common`.
+- **The implementer's three "for you to check" items:**
+  - M3: read above;
+  - the browser's own caret (Up and Down): a residue outside AC-2.6's rows, as QA's re-key places it, and this round's Assumption
+    Not Checked;
+  - the emoji-guard kill by process exit: CR-11.
+- **Mutation survivors.**
+  - The `Editor.isEditor` conjunct's equivalence stands on a run: "on the editor box itself" drives that input and stays green
+    under the mutant.
+  - The `event.target instanceof Node` guard is a residue argued without a run, and named as such: React delivers only targets
+    inside the editable.
+  - `withPasses.ts:314:not` is "killed" by a timeout. That is a runner kill, not an assertion outcome. It goes to QA's sweep as a
+    note, not as evidence.
+- **Conventions.** `convention-check.js website --since=5b06c2e` gives 7 files, 0 FAIL, 0 CANDIDATE, exit 0
+  (`round3/convention-check.txt`). `fix1/id-token-check.sh 5b06c2e 7345e2b`: 3 files, 0 hits, control firing. The new tests are
+  spec-form, under `__tests__/`, with their helpers in `__tests__/helpers/`.
+
+### Findings
+
+**CR-11 MEDIUM Round 3 TDD Compliance**: `onClick`'s emoji guard has no assertion that fails when it is lost
+- **Location**: `src/components/SlateEditor/utils/onClick.ts`, the default export, the conjunct `!isEmojiElement(node)`. The case
+  `SlateEditor.click-selects-emoji.test.tsx`, "a click that lands on no emoji leaves the caret where it was", "on a line's text".
+  The implementation document's TDD row "`onClick`'s emoji conjunct".
+- **Class**: A guard the change relies on whose recorded red is a process exit (an unhandled error), not an assertion outcome.
+  Inputs where losing it throws nothing therefore fail no test.
+- **Enumeration**: The guards in `onClick.ts` at `7345e2b`, read whole: 4.
+  - `event.detail >= TRIPLE_CLICK`: assertion reds, by the triple-click and double-click cases and the boundary mutants.
+  - `event.target instanceof Node`: a named residue.
+  - `Editor.isEditor(node)`: an equivalence on a run.
+  - **`!isEmojiElement(node)`: the recorded red is "the process exit … while the case's own assertion still passes"**.
+
+  The predicate is the one function, read whole. Other handlers are outside this range.
+- **Issue**: The guard keeps a click on text from being taken as a click on an emoji. The one case on text clicks the line's
+  first text node. There the mutated handler throws on `Path.previous([0,0])` before it selects anything, so the assertion passes
+  and only vitest's unhandled-error exit is red.
+  - **Probe, run** (`round3/run-click-on-text-probe.sh`): clicks on the first, a middle and the last text of `a🙂b🙂c`, in two
+    exports of `7345e2b`.
+  - **Control**: 3 of 3 pass, exit 0.
+  - **The implementer's mutant "the emoji guard dropped"**, read back from disk: the middle text fails on its assertion,
+    `expected 'a🙂b🙂c' to be 'a🙂b🙂cv'`. The click selected the text, and the typed key was dropped. The first and last texts throw,
+    giving 2 unhandled errors.
+  - So in production a lost guard silently mis-handles every click on a text that sits between two emoji, and the suite catches
+    it only because a different input throws.
+  - The severity floor applies: a behaviour the change relies on, with no assertion that fails when it is lost. This blocks
+    hand-off to QA.
+- **Required Action**: eliminate the class, meaning every `onClick` guard has a case whose assertion goes red when it is lost.
+  - **Minimum, the expected fix**: in the existing describe "a click that lands on no emoji leaves the caret where it was", add a
+    case clicking a line's text that sits between two emoji. That is the probe's middle row, the fixture property being a text
+    with an emoji on both sides, neither first nor last on the line. Test-only, so it comes back as a sub-entry of this round.
+  - **Falsity signature**: under "the emoji guard dropped", that case fails on its `toBe` (an assertion outcome, as the probe
+    shows), with no runner timeout. The TDD row then cites that assertion red in place of the process exit.
+  - Callers: `onClick` has one, `index.tsx`'s `Editable` prop. No production change is asked for.
+
+### Verdict
+
+**Round 3: REJECTED at `7345e2b`.** The rejection is CR-11 alone, at the severity floor. The production code reads correctly:
+- the arrow and click limbs follow D-12 and D-13, with their reds recorded at both base trees;
+- the browser walk reads 30 of 30 at the fix;
+- CR-9 is closed and CR-10 corrected;
+- M3's condition holds.
+
+The fix is one test case, so it returns as a sub-entry of Round 3.
+
+### Assumption Not Checked
+
+- **Round 3**: This review assumes the browser's own caret never comes to rest collapsed inside an emoji's void spacer by a route
+  outside AC-2.6's click and arrow rows, so that the next typed key is dropped. Those routes are Up and Down onto a line holding
+  an emoji, and a click on the spacer beside a picture rather than on the picture. The review does not test it. Those routes go
+  through slate-react's `onDOMSelectionChange`, not through `Editor.positions` or `onClick`. If false, a key typed after Up or Down
+  lands nowhere, which is UAT-1's symptom by another route. Owner: UAT, on its local build, at B-14's walk, as an operator-visible
+  check beside its rows (the record's residue).
+
+### Captured instruments
+
+Under `agent-output/verification/020/code-review/round3/`, committed with this round's record:
+- `run-click-on-text-probe.sh`, with `SlateEditor.probe-click-on-text.test.tsx.txt`. Output is in `click-on-text/`:
+  - `control`: 3 passed, exit 0;
+  - `no-guard`: 1 failed on an assertion and 2 unhandled errors, exit 1. The mutant was read back, with 0 `isEmojiElement(node)`
+    left.
+
+  The exports were removed after the run.
+- `convention-check.txt`, `id-token-check.txt`, and `src-status.txt` (empty).
+
+### Next Steps
+
+- **To the implementer** (`implementer-hooks-020`): CR-11's case. It is test-only, checked as a sub-entry of Round 3, and on
+  approval handed to QA.
+- **To QA**, after approval: the residues the record names (word moves, Shift+Arrow), the timeout kill of `withPasses.ts:314:not`,
+  and this round's Assumption Not Checked for UAT.
+- **To steering**: M3's condition holds at `7345e2b` on both path sets (above). This is recorded only; it needs no decision.
 
 ## Verdict
 
