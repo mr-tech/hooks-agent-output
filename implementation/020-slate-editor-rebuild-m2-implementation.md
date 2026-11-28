@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Handoff-At: "7345e2b — repos=website; the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b: D-12, D-13, CR-9) handed to code review; UAT-2's limb was reviewed at 5b06c2e (chain/020-slate-editor-rebuild, from 48eb60a)"
+Handoff-At: "8aa08a7 — repos=website; code review Round 3's CR-11 case (7345e2b..8aa08a7, one test-only commit) on the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b: D-12, D-13, CR-9), handed to code review; UAT-2's limb was reviewed at 5b06c2e (chain/020-slate-editor-rebuild, from 48eb60a)"
 ---
 
 # Implementation: 020 M2 — The Slate layer on Discord's model
@@ -33,6 +33,7 @@ read whole by this stage.
 | 2026-11-27T03:07 | implementer-hooks-020 | Resumed after a `/clear`, from the Resumption State at `386b1c33`; re-verified the tree (chain branch, HEAD `5bdb967`, clean but `.playwright-mcp/`), the review, and that the plan stays at revision 8. Round 1's fix for code review REJECTED (CR-1 to CR-6), test files only: website `6d30cf3` and `e75fb7c`. Mutants at the tip: 14 of 14 killed. Suite at `e75fb7c`: 5,368 of 5,368, exit 0. `6d30cf3` alone exited 1, two files not loading, and `e75fb7c` fixes it (self-diagnosis in Outstanding Items). Class Sweep, TDD rows and a reconcile note on NM-21 written. `Handoff-At` moved to `e75fb7c`. Disclosed: the Resumption State was replaced by an ad-hoc python write, against the rule that a record document is written with the file-editing tools or `record-edit.js`. Its text was read back whole after the write (§ Resumption State) and is as intended. Every other write this round used the Edit tool. |
 | 2026-11-27T23:09 | implementer-hooks-020 | The UAT fix round (a fresh session on Opus), first limb. UAT-2 (React #185) was reproduced on a development build of `e97cc3b` and the loop named: effect-scheduled updates per keystroke, with keys one per task. Fixed in `SlateEditor/index.tsx` at website `1879fb1`, with tests at `dfaec3c` and `5b06c2e`. Red 4 of 4 at the base and green 4 of 4 at the fix; browser 0 warnings in 6 of 6 dev runs at the fix, against 8 of 8 at the base; suite 5,560 of 5,560, exit 0. The desktop path's `usePassedProp` hop is a stated limit (steering 22:07Z). UAT-1 was held, then re-aimed by D-12 and D-13 (revision 13); its limbs open the next unit. Two gate refusals are disclosed in § The UAT fix round. `Handoff-At` set to `5b06c2e`. |
 | 2026-11-28T00:17 | implementer-hooks-020 | Disclosed first: the record's stamp gate refused this row's typed stamp, and it was replaced by the `date -u` minute. Resumed after a `/clear`, from the Resumption State at `276b01d8`. UAT-1's click and arrow limbs (D-12, D-13) on revision 13 are at website `7345e2b`. A click on a picture selects the range over its element (`utils/onClick.ts`), and emoji elements are not selectable (`withLineModel`). Code review's CR-9 is fixed: the dead `utils/onChange.ts` is deleted. The reds fail on assertions, 25 of 47 at `5b06c2e` and at `e97cc3b`; they pass 47 of 47 at the fix. Suite 5,607 of 5,607, exit 0. In the dev browser walk, 30 of 30 rows pass at the fix and 15 of 30 at `5b06c2e`. Mutants: named 9 of 11, generated 8 of 9; the 3 survivors each get an equivalence or a residue. CR-10 corrected in § The UAT fix round (it said "the same texts in the same order"; that was stated from the mechanism, one report per text change, and the reviewer's differential refutes it). The class of neutrality claims in this document was swept with `grep -n -i -E "changes no \|unchanged\|the same (text\|order\|behaviour\|write)\|identical"`: 10 hits. CR-10 is the one corrected; the others are structural or carried by a run. CR-8 is parked under the cap, pending steering. Repaired: the M2 test-execution table had lost its heading and header row; both are restored as § Test Execution Results (M2). Disclosed: three replacements in this document (`Handoff-At`, Milestones Completed, Next Steps) were made by an ad-hoc python write, against the rule that a record document is written with the file-editing tools. Each anchor was asserted unique before the write, and the results were read back in the committed diff. `Handoff-At` moved to `7345e2b`. |
+| 2026-11-28T00:29 | implementer-hooks-020 | Code review Round 3 REJECTED on CR-11 (record `5287d580`, plan R-41). The fix is test-only, at website `8aa08a7`: "a click that lands on no emoji leaves the caret where it was" gains the case "on a line's text with an emoji on each side" (`a🙂b🙂c`, the middle text). Under the named mutant "the emoji guard dropped" it fails on its `toBe` (`expected 'a🙂b🙂c' to be 'a🙂b🙂cv'`) in 4.4 s, with no timeout. The TDD row now cites that red. Class sweep: kills with no assertion failure in the 7345e2b mutation runs, 3 hits. 2 are fixed (the guard's named mutant and `onClick.ts:12:\|\|`, each now killed by that `toBe`) and 1 is not applicable with its reason (`withPasses.ts:314:not`). Suite 5,608 of 5,608, exit 0, in an export of `8aa08a7`. Another session's uncommitted edits to two test files appeared in the shared tree during the round; they are left untouched and kept out of every run (§ CR-11). `Handoff-At` moved to `8aa08a7`. |
 
 ## Implementation Summary
 
@@ -56,7 +57,8 @@ upkeep runs in normalisation, and a load and a typed text are built by one path,
 ## Milestones Completed
 
 M2, at website `5bdb967`, with Round 1's fix at `e75fb7c` (test files only). The UAT fix round's UAT-2 limb is at `5b06c2e`
-(code review Round 2 APPROVED_WITH_COMMENTS), and its UAT-1 limbs (D-12, D-13) with CR-9 are at `7345e2b`, with code review pending.
+(code review Round 2 APPROVED_WITH_COMMENTS). Its UAT-1 limbs (D-12, D-13) with CR-9 are at `7345e2b` (Round 3 REJECTED on CR-11).
+CR-11's test-only case is at `8aa08a7`, with code review pending.
 
 ## Entry Conditions
 
@@ -108,19 +110,20 @@ Round 1's fix touches no user-visible surface: it changes test files only.
 
 Kept current at each checkpoint; the latest only.
 
-Written 2026-11-28T00:17Z, at the UAT-1 hand-off seam.
+Written 2026-11-28T00:29Z, at the CR-11 hand-off seam.
 
-- **Done:** the UAT fix round, both limbs. UAT-2 at website `5b06c2e` (code review Round 2 APPROVED_WITH_COMMENTS, record `45b7bfb`,
-  plan R-39; handed to QA by the reviewer). UAT-1's click and arrow limbs (D-12, D-13) with CR-9 at `7345e2b`, one commit on
-  `chain/020-slate-editor-rebuild`, HEAD `7345e2b`, clean but for the carried `.playwright-mcp/`. Handed to `code-reviewer-hooks-020`
-  naming this document at its committed record SHA. Plan Status In Progress (R-35).
-- **Next:** code review's verdict on `5b06c2e..7345e2b`, then any fix round it asks for. Nothing else is mine on M2 unless QA or UAT
-  routes it back.
+- **Done:** the UAT fix round, both limbs. UAT-2 is at website `5b06c2e` (code review Round 2 APPROVED_WITH_COMMENTS, record
+  `45b7bfb`, plan R-39; handed to QA by the reviewer). UAT-1's click and arrow limbs (D-12, D-13) with CR-9 are at `7345e2b`, and
+  Round 3 REJECTED them on CR-11 alone (record `5287d580`). CR-11's test-only case is at `8aa08a7` (§ CR-11). HEAD is `8aa08a7` on
+  `chain/020-slate-editor-rebuild`. The tree also holds the carried `.playwright-mcp/` and two foreign test-file hunks, held (§ CR-11).
+  The work is handed to `code-reviewer-hooks-020`, naming this document at its committed record SHA. Plan Status is In Progress
+  (R-35).
+- **Next:** code review's verdict on the sub-entry `7345e2b..8aa08a7`. Nothing else is mine on M2 unless QA or UAT routes it back.
 - **CR-8 ruled:** parked as a stated limit under the cap (steering, rulings block 2026-11-28T00:18Z), answering my question of
   23:2xZ (msg `73ebc820`). No question of mine is open. The hand-off went to `code-reviewer-hooks-020` (msg `2ccf5bd7`) and to
   steering (msg `7f6c2649`).
-- **Nothing running, no evidence unrecorded.** Every run cited is under `verification/020/implementation/fix-uat/`, committed at
-  `39b37702`. The dev units `impl020-dev-fix` and `impl020-dev-base` are stopped. The scratchpad is emptied at this checkpoint,
+- **Nothing running, no evidence unrecorded.** Every run cited is under `verification/020/implementation/fix-uat/` (CR-11's under
+  `fix-uat/cr11/`), committed with this record. The dev units `impl020-dev-fix` and `impl020-dev-base` are stopped. The scratchpad is emptied at this checkpoint,
   and nothing in it is kept. A fix round re-creates its exports with `git archive` (§ UAT-1's limbs, Browser check).
 - **Approach notes for a fix round:** the walk is `fix-uat/scripts/walk-click-arrows.js <base-url> <run> <out.json>`, run against
   a dev unit started as in § The UAT fix round, Test execution. The mutants files are `fix-uat/mutation/mutants-7345e2b.json` and
@@ -527,7 +530,7 @@ Discord's box does. Minimal change: one new file of 17 lines (`utils/onClick.ts`
 | `withLineModel` `isSelectable` (an emoji element is not selectable, so an arrow crosses it in one press) | `__tests__/SlateEditor.arrows-cross-emoji.test.tsx`: `a🙂b` read press by press on `content`, `embedDescription` and `embedTitle` (End or Home by selection, then 1 or 2 presses, then a key); the controls (`ab` one Left; `a🙂🙂b` two and three presses each way; a line break each way); Backspace after and Delete before an emoji in one press | Yes | Yes. At `5b06c2e` and at `e97cc3b`, in exports with only the test files copied in: 15 arrow cases fail at each, exit 1 (`red/uat1-click-arrows-5b06c2e-final.json`, `red/uat1-click-arrows-e97cc3b-final.json`) | AssertionError: `expected 'a🙂b' to be 'ay🙂b'`, and the same for every second press (the key typed with the caret inside the void is dropped) | Yes, 47 of 47 across both files (`green/uat1-click-arrows-fix-1.json`); suite at `7345e2b` |
 | `onClick` (a click on an emoji picture selects the range over its element) | `__tests__/SlateEditor.click-selects-emoji.test.tsx`: click then `v` then `z` on three surfaces; click then Backspace and click then Delete, then `z`; the first and the second of two side by side; at the line start, at the line end, on a second line; four emoji forms drawn as pictures (Unicode, a name, custom, animated); a double click | Yes | Yes, the same two runs: 10 click cases fail at each | AssertionError: `expected [ 'a🙂b', 'a🙂b' ] to deeply equal [ 'avb', 'avzb' ]` (the typed key dropped) | Yes |
 | `onClick`'s detail guard (`event.detail >= TRIPLE_CLICK`): a triple click keeps slate-react's line selection | the same file: "a triple click on the picture selects its whole line" (detail 3, just outside) and "a double click on the picture selects the emoji" (detail 2, just inside) | Yes | At the pre-change code, a triple click is slate-react's own and passes, so the red is the stand-in mutant "a triple click handled as a single click (the detail guard dropped)", KILLED at `7345e2b` (`mutation/run-named-7345e2b/`). The boundary pair's mutants, `>` for `>=` and `TRIPLE_CLICK - 1`, are KILLED by the triple-click and the double-click case respectively | AssertionError under the mutant (the triple click selects the emoji alone) | Yes |
-| `onClick`'s emoji conjunct (`!isEmojiElement(node)`): a click on text is left to slate-react | the same file: "a click that lands on no emoji leaves the caret where it was", on a line's text | Yes | Stand-in mutant "the emoji guard dropped", KILLED. The kill is the process exit: the handler throws (`Path.previous` of `[0,0]`) as an unhandled error, while the case's own assertion still passes | Unhandled Error: `Cannot get the previous path of a first child path [0,0]` (exit 1) | Yes |
+| `onClick`'s emoji conjunct (`!isEmojiElement(node)`): a click on text is left to slate-react | the same file: "a click that lands on no emoji leaves the caret where it was", "on a line's text with an emoji on each side" (`a🙂b🙂c`, the middle text; added at `8aa08a7` for CR-11), beside "on a line's text" (the first text) | Yes | Stand-in mutant "the emoji guard dropped", KILLED at `8aa08a7` on an assertion: 1 failed, 24 passed, no timeout (`fix-uat/cr11/run-named-8aa08a7/`). The first-text case still passes its assertion under the mutant, because the handler throws there (`Path.previous` of `[0,0]`). At `7345e2b` that throw, an unhandled error, was the only red, as Round 3's CR-11 records | AssertionError: `expected 'a🙂b🙂c' to be 'a🙂b🙂cv'` (the click selected the text, and the typed key was dropped) | Yes, 25 of 25 in the file; suite at `8aa08a7` |
 | `onClick`'s editor conjunct (`Editor.isEditor(node)`) and target guard (`event.target instanceof Node`) | the same file: "on the editor box itself" drives a click whose node is the editor | Yes | Both survive. They are dispositioned in § Mutation self-check below | not owed (equivalence and residue below) | Yes |
 | The click and arrow controls (no click and a key beside the emoji; a click on no emoji; Backspace and Delete after a click) | both files | Yes | They pass at the base, as controls should. The Backspace and Delete limbs after a click also pass at the base: Slate removes a void whose start holds the caret. QA's "every click and arrow member is seen red" therefore holds for them only by mutation. "The click puts a collapsed caret after the element" is KILLED by the Delete limb, and "before the element" by the Backspace limb | AssertionError under each mutant | Yes |
 
@@ -613,6 +616,75 @@ basename checks are covered by the row above.
 **Infrastructure this unit set up and removed:** exports `ex-5b06c2e`, `ex-e97cc3b`, `ex-fix`, a clone `ex-tip-git` (for
 `mutant-gen.js --range`), and the helper's mutation work directories, all under this session's scratchpad. The user units
 `impl020-dev-fix` and `impl020-dev-base` (port 3120) were stopped after their walks, and each `is-active` reads inactive.
+
+### CR-11 (code review Round 3): the emoji guard's assertion red
+
+This section answers code review Round 3 (record `5287d580`, § Round 3, CR-11 MEDIUM), which is routed back as a sub-entry of
+that round. Website `7345e2b..8aa08a7` is one commit, test-only:
+`SlateEditor.click-selects-emoji.test.tsx`, +8 −5. Its captures are under `verification/020/implementation/fix-uat/cr11/`.
+
+- **The covering test, tightened instead of a sibling added.** The describe "a click that lands on no emoji leaves the caret where
+  it was" now takes each row's text and expected value. It gains "on a line's text with an emoji on each side": the middle text of
+  `a🙂b🙂c`, neither the first nor the last on its line. That is the reviewer's probe's middle row. The first text and the editor
+  box stay as they were. The expected values are literals: the mount puts the caret at the end, so the key lands after the text.
+- **The red.** The named mutant is "the emoji guard dropped", run by a helper with `fix1/run-mutants.sh` in an export of `8aa08a7`,
+  narrowed to the file (`mutants-8aa08a7.json`, `run-named-8aa08a7/`).
+  - Control: 25 of 25.
+  - Mutant: KILLED, with 1 failed and 24 passed, exit 1, in 4.4 s. `timedOut` is false.
+  - The failing case is the new one. It fails on `AssertionError: expected 'a🙂b🙂c' to be 'a🙂b🙂cv'`.
+  - The first-text case's throw still shows as one unhandled error beside it. The kill no longer rests on that throw.
+- **Who ran what, checked at the tree.** The helper ran the two mutant runs and `mutant-gen.js`. Its reports were read against the
+  tables, using `kill-kinds.py` (below) and the stderr's `AssertionError` lines. After each report, `git -C website status` and
+  `HEAD` were read: HEAD stayed at `8aa08a7`, and the helper wrote nothing to the tree.
+
+**Class Sweep (CR-11)**
+
+The class is a guard the change relies on whose recorded red is a process exit or a runner kill, not an assertion outcome. The
+surface is every mutant kill recorded for the UAT-1 limbs. The reviewer's enumeration covers the 4 guards of `onClick.ts`, read
+whole. Mine is derived, because the finding names the class over guards and the kill tables are where a red is recorded.
+`kill-kinds.py <run dir>` reads each mutant's outcome from the mutation table, then counts `AssertionError` and `Unhandled` in that
+mutant's stdout and stderr.
+
+| Finding | Enumeration command | Hit count and the output's path under `verification/020/` | Disposition of every hit |
+|---------|---------------------|----------------------------------|--------------------------|
+| CR-11, the reviewer's enumeration: `onClick.ts`'s guards | read whole at `7345e2b` (unchanged at `8aa08a7`) | 4 guards (the review's list) | `event.detail >= TRIPLE_CLICK`: assertion reds (triple-click and double-click cases), not applicable. `event.target instanceof Node`: the named residue, unchanged (§ Mutation self-check). `Editor.isEditor(node)`: the equivalence on a run, unchanged. `!isEmojiElement(node)`: **fixed**, with the assertion red above. Residual: 0 guards whose only red is a process exit |
+| CR-11, derived: every KILLED mutant over `5b06c2e..7345e2b` whose output holds no `AssertionError` | `python3 fix-uat/cr11/kill-kinds.py fix-uat/mutation/run-named-7345e2b fix-uat/mutation/run-generated-7345e2b` | 20 mutants. 3 hits (`implementation/fix-uat/cr11/kill-kinds-7345e2b.txt`): named "the emoji guard dropped" (unhandled 1), generated `onClick.ts:12:\|\|` (`\|\|` to `&&`, unhandled 1), generated `withPasses.ts:314:not` (the 1,200 s timeout) | "The emoji guard dropped": **fixed**, killed on the assertion above. `onClick.ts:12:\|\|`: **fixed**. On a text node it behaves as the dropped guard, and re-run at `8aa08a7` (`class-8aa08a7.json`, `run-class-8aa08a7/`) it is KILLED in 3.9 s with no timeout, on the same `toBe`. `withPasses.ts:314:not`: **not applicable**. Its guard, `isSelectable`'s emoji conjunct, carries assertion reds from two other mutants in the same runs: named "emoji elements selectable again" (8 `AssertionError`) and generated `withPasses.ts:314:&&` (8). The `not` mutant makes every line unselectable, and the timeout is the runner's kill of that mutant, which the review routes to QA as a note |
+| The same class in this document's text: kills recorded as an exit or a timeout | `grep -n -i -E "process exit\|unhandled\|killed by the timeout\|by a timeout\|by timeout\|runner kill"` over this document, before the edit | 8 lines (`implementation/fix-uat/cr11/class-sweep-cr11-doc.txt`) | 201, 338, 687 and 688: not applicable, since "unhandled" there names a key the handler leaves to Slate, not a kill. 530, the TDD row, and 744 and 745, the outstanding item: **corrected** to the assertion red. 566, the `withPasses.ts:314:not` timeout: as the row above |
+
+Residual, re-run after the fix: `kill-kinds.py` over `run-named-8aa08a7` and `run-class-8aa08a7` reads `assertion=1` for each of the
+2 mutants, so 0 kills without an assertion. Over the 4 guards, 0 rest on a process exit.
+
+**Mutation self-check over `7345e2b..8aa08a7`.** `mutant-gen.js --range 7345e2b..8aa08a7`, run in a clone at `8aa08a7`, writes 0
+mutants and logs `skipped …click-selects-emoji.test.tsx (test file)` (`mutant-gen-8aa08a7.log`, exit 0). The diff has no production
+line to mutate. QA's `Named mutants` lines: the diff touches no guard, so none is re-run. The review names one mutant, and it is run
+above.
+
+**Test execution (CR-11)**
+
+| Command | Result | Exit | Capture |
+|---|---|---|---|
+| the click file, working tree before the commit (`run-vitest.sh`) | 25 of 25 | 0 | `cr11/green-file-worktree.*` |
+| named mutant and class mutant at `8aa08a7` (`fix1/run-mutants.sh`, narrowed) | control 25 of 25 each; 1 of 1 killed each, on an assertion | 0, 0 (runner) | `cr11/run-named-8aa08a7/`, `cr11/run-class-8aa08a7/` |
+| offline suite at `8aa08a7`, in a `git archive` export with `node_modules` linked (`run-vitest.sh`, 4 workers, capped, offline), run while no sweep was running | 251 files, 5,608 of 5,608, 0 pending, 0 failed suites (5,607 at `7345e2b`, plus the 1 case) | 0 | `cr11/suite-8aa08a7.json`, `.exit`, `.box` |
+| `pnpm run typecheck` (both programs), at the tree committed as `8aa08a7` (run at 00:24Z, before the foreign hunks below) | no error | 0 | `cr11/typecheck-worktree.log`, `.exit` |
+| `eslint --max-warnings=0` (no `--fix`) over the changed test file | 0 errors, 0 warnings | 0 | `cr11/eslint-1.log`, `.exit` |
+| `convention-check.js website --since=7345e2b`, and `--since=48eb60a` | 1 file examined, 0 FAIL, 0 CANDIDATE, 18 SKIP; and 50 files examined, 0 FAIL, 1 CANDIDATE, 28 SKIP | 0, 0 | `cr11/convention-8aa08a7.txt`, `cr11/convention-48eb60a-8aa08a7.txt` |
+| ID-token and basename checks (`fix1/id-token-check.sh 7345e2b 8aa08a7`) | 1 file, no hit; the control fires on `QAF-8` and `020` | 0 | `cr11/id-token-check-8aa08a7.txt` |
+
+- **The CANDIDATE** is the one already dispositioned: the task boundary in `SlateEditor.typed-keys-settle.test.tsx`, which has no
+  wall-clock wait. It reads at line 50 here, not 52. The checker reads the working tree, and that file carries another session's
+  uncommitted hunk (below).
+- **The SKIPs**: the 17 images under the untracked `.playwright-mcp/`, and the ID-token and basename checks, which the row above
+  covers. From the chain base they also cover 3 JSON data files and 7 deleted files.
+- **Not claimed.** A per-file pass-set comparison against `7345e2b` was attempted with `fix1/pass-set-compare.js`. It keys on
+  absolute paths, so an export's run and a working-tree run share no key. Its output was discarded. The suite claim rests on the
+  file count and the case count above.
+
+**Foreign hunks in the shared tree, held.** At 00:26Z, during this round, `git -C website status` began to show two modified test
+files I did not write: `SlateEditor.typed-keys-settle.test.tsx` (+1 −3) and `helpers/mountedEditor.tsx` (`closedPicker` exported).
+Their mtimes are 00:26:05 and 00:26:08. The one busy 020 session listed then was `qa-hooks-020`. Neither file is in my commit, and
+I have not staged, reverted or investigated either. The suite ran in an export of `8aa08a7`, so neither hunk is in any result above.
+The convention check from the chain base did read them (the CANDIDATE's line).
 
 ## Test Execution Results (M2)
 
@@ -741,9 +813,12 @@ a planted `QAF-8` title, a `020` token and a basename carrying `m2`, and stay qu
   The first two go through `Transforms.move` and so through the same `isSelectable` skip; that is read from code, not run.
 - **UAT-1's limbs: the Backspace and Delete limbs after a click have no Discord reading** (QAF-24, B-14's oracle limb). Their
   expected values are D-13's wording. They pass at the base and at the fix in jsdom and in the browser.
-- **UAT-1's limbs: the emoji-guard kill is a process exit, not an assertion.** "A click that lands on no emoji … on a line's text"
-  passes its own assertion under that mutant, while the handler throws inside the event. The run exits 1 (an unhandled error), which
-  the workspace's exit-code rule counts. A case that asserted the error's absence would make the kill an assertion.
+- **UAT-1's limbs: the emoji-guard kill was a process exit, not an assertion** (closed at `8aa08a7`, § CR-11). "A click that lands
+  on no emoji … on a line's text" passes its own assertion under that mutant, because the handler throws inside the event. Code
+  review's CR-11 found that a lost guard silently mis-handles a click on a text between two emoji. The case "with an emoji on each
+  side" now fails there on its `toBe`. **Self-diagnosis, at the level of method:** I took the mutant's KILLED outcome as the red
+  without reading how it was killed. I then wrote down the process exit as a known limit, instead of asking which input the guard
+  decides and fixing a case to that input. A kill is evidence for an assertion only when the failing case's message shows it.
 - **UAT-1's limbs: the browser evidence is a development build** read from the editor's DOM, not UAT's JSON view on a production
   build. B-14's walk is UAT's.
 - **Self-diagnosis, the walk's first run.** I read a row's keys without first checking that its start state was the case's text,
@@ -755,5 +830,5 @@ a planted `QAF-8` title, a `020` token and a basename carrying `m2`, and stay qu
 
 ## Next Steps
 
-Code review (`code-reviewer-hooks-020`) of the UAT-1 limbs, `5b06c2e..7345e2b`. Then QA Phase 2's refresh over the fix round, and
-UAT's B-14 and B-15.
+Code review (`code-reviewer-hooks-020`) of CR-11's case, `7345e2b..8aa08a7`, as a sub-entry of Round 3. Then QA Phase 2's refresh
+over the fix round, and UAT's B-14 and B-15.

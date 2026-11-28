@@ -1,0 +1,11 @@
+[
+ {
+  "id": "the emoji guard dropped (any clicked node is selected as if an emoji)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "new": "if (Editor.isEditor(node)) return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx"
+  ]
+ }
+]

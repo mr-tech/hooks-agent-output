@@ -1,0 +1,14 @@
+[
+ {
+  "id": "onClick.ts:12:||",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": ") || !",
+  "new": ") && !",
+  "op": "||",
+  "line": 12,
+  "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx"
+  ]
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "sha": "8aa08a71113037fc314051af62e2852919fd6ef8",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/cr11/mutants-8aa08a7.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/cr11/mutants-8aa08a7.json",
+   "blob": "c6532936e5010e4b458e14f7856204aba325ea57"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[\"src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx\"]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/cr11/run-named-8aa08a7/8aa08a71113037fc314051af62e2852919fd6ef8-20261128T002519Z-p221123-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/cr11/run-named-8aa08a7/8aa08a71113037fc314051af62e2852919fd6ef8-20261128T002519Z-p221123-control-1.stderr",
+   "seconds": 4.8,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 25,
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "the emoji guard dropped (any clicked node is selected as if an emoji)",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 25,
+   "control_tests_run": 25,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click that lands on no emoji leaves the caret where it was > on a line's text with an emoji on each side"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.38,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/cr11/run-named-8aa08a7/8aa08a71113037fc314051af62e2852919fd6ef8-20261128T002519Z-p221123-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/implementation/fix-uat/cr11/run-named-8aa08a7/8aa08a71113037fc314051af62e2852919fd6ef8-20261128T002519Z-p221123-mutant-1.stderr"
+  }
+ ],
+ "score": "1 of 1 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-8aa08a7.json (blob c6532936e5010e4b458e14f7856204aba325ea57))"
+}
