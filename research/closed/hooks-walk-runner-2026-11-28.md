@@ -1,7 +1,7 @@
 ---
 UUID: a877d6a4
-Status: Active
-Status-Detail: "Findings written. Reuse of Statbot's runner is determined: it cannot drive hooks.gg. Whether to build a hooks runner, and which of the options in § Options, is the owner's choice, put by steering-hooks-cleanup; this document closes Answered when that choice is recorded."
+Status: Answered
+Status-Detail: "Answered. Statbot's runner cannot drive hooks.gg. The owner chose the small shared harness (Option 2) by selection, rulings block 2026-11-28T22:39:23Z; the Save-flow runner is not built. The items left for the harness's scoping are carried by handoff/record-tool-builds-chosen-2026-11-28.md."
 ---
 
 # Should the hooks record get a scripted runner for repeat browser walks of hooks.gg, and in what shape?
@@ -12,6 +12,7 @@ Status-Detail: "Findings written. Reuse of Statbot's runner is determined: it ca
 |---|---|---|---|
 | 2026-11-28T22:32 | researcher-hooks-walk-runner | Document created | Brief `steering/hooks-cleanup-briefs/researcher-walk-runner.md`; the owner's selection is rulings block "2026-11-28T22:17:00Z" (`steering/hooks-cleanup-rulings.md`), read at this write. Three helper tallies combined; one helper Bash call was not completed. Appendix A was appended with `record-edit.js`, which printed "edit 1: append at end after line 275 (+189)". |
 | 2026-11-28T22:36 | researcher-hooks-walk-runner | Appendix B appended; scratch tallies named | The trouble and re-run cells behind P-4 and P-6 were only in scratch files a reboot clears; Appendix B holds them. No finding changed. |
+| 2026-11-28T22:41 | researcher-hooks-walk-runner | Document closed | Status: Answered. His selection, rulings block '2026-11-28T22:39:23Z' at record commit `b8336d56`, read whole at this write on `steering-hooks-cleanup`'s message. Retired on disposition, the argument staying in record commit `86827c6b`: the Open Questions table (it carried each question's text, whose it was and what would close it; OQ-4's and OQ-5's text now lives in the handoff named there), the Remaining Gaps table (each unknown's blocker and required action; gaps 3 and H-2 now live in the same handoff) and the three recommendations' wording. That block's premise line gives 17 driver commands; `COMMANDS.length` in `commands.js` is 14, as R-2 says, and an `INBOX.md` entry carries the difference. No finding was re-run or changed. |
 
 ## Question
 
@@ -34,6 +35,7 @@ The deliverable is a recommendation with the options the owner would choose betw
   The case for a runner is reliability and repeatability, and it holds only for a small build.
 - **Recommendation: Option 2 in § Options**, a small shared harness in the hooks record, with the Save-flow runner left as an open
   question (OQ-2) until the `serve <sha>` build exists.
+- **Outcome: the owner chose Option 2** by selection at 2026-11-28T22:39Z. The Save-flow runner is not built (§ Open Questions).
 
 ## Context
 
@@ -246,37 +248,39 @@ and it does not depend on the other two builds. Option 4 is ruled out by Part 1.
 
 ## Open Questions
 
-| # | Question | Whose | What would close it |
-|---|---|---|---|
-| OQ-1 | Which option? | Owner | His selection, recorded in `steering/hooks-cleanup-rulings.md`. |
-| OQ-2 | **OPEN QUESTION: does the Save-flow runner he chose need building at all, now or later?** His selection named it beside the walk runner. Its sibling capabilities in this research are the shared harness (Option 2), `serve <sha>` and the local stack (carrier item 3). P-5 shows no later chain used its seed script, and H-1 says its parameters may be too narrow; neither is a determination that it needs nothing. | Owner, after H-1 | H-1's desk test, then his word: build after `serve <sha>`, defer to the next Save-path chain, or drop. |
-| OQ-3 | Where does a runner live? This record's retrospective of 2026-11-20 says "a new runner under `agent-output/tools/`"; the batch retrospective `fixes-2026-11-23-steering-hooks-fixer` says "A pinned runner under `~/.claude/tools/` would take a step file and a base URL and write per-step JSON". The carrier and TODO Y-4 say the hooks record. Statbot's folders hold 81 walker runs of their own (C-1). | Owner, through steering or pi | His word on one home. |
-| OQ-4 | May a scripted walk save, delete or send on production as a test account on a standing basis, or on his word per chain as now? 29 production rows in 10 chains state a save, delete, send or other state change. | Owner | His word; until then a runner's production step files write nothing by default. |
-| OQ-5 | Does `serve <sha>` (carrier item 3) go before the runner? 94 of 182 walks need a served build. | Steering's scoping | The order set when the carrier's next build is scoped. |
+Each closed on the owner's selection of 2026-11-28T22:39:23Z (`steering/hooks-cleanup-rulings.md`), read at the closing write.
+
+- OQ-1 (which option) RESOLVED: he chose Option 2, the small shared harness, by selection.
+- OQ-2 (does the Save-flow runner need building) RESOLVED: not built. The rulings block records it as answered by his choice of Option 2
+  over Option 3.
+- OQ-3 (where a runner lives) RESOLVED for this build: the option he chose reads "one record tool", the hooks record's `tools/`. The
+  `~/.claude/tools/` proposal of the `fixes-2026-11-23-steering-hooks-fixer` retrospective was not among the options.
+- OQ-4 (production writes by a scripted walk, standing or per chain) ROUTED, not put to him: `handoff/record-tool-builds-chosen-2026-11-28.md`,
+  section "Carried from the walk-runner research", for the harness's scoping.
+- OQ-5 (whether `serve <sha>` goes before the harness) ROUTED: the same section of the same handoff.
 
 ## Remaining Gaps
 
-| # | Unknown | Blocker | Required action | Owner |
-|---|---|---|---|---|
-| 1 | Whether the tallies are complete. Helper P said it may have missed looks; it read the 016 and 017 deployment records by headings and `grep` only. | Classification by helpers over about 5 MB of documents; eight rows checked by me. | A second pass over those two records, or a cross-check of every `walk*` folder under `verification/` (42) against Appendix A. | Researcher, if the count is disputed |
-| 2 | Cost of the stage's own share of a walk. | Not separable in the economics database (C-2). | A label on walk turns, or timing a walk done both ways. | Unassigned |
-| 3 | Whether R-6's pieces copy cleanly. | Nothing was built. | The build's own first step, if Option 2 is chosen. | The stage that builds |
-| 4 | H-1 and H-2. | Desk tests not run. | The tests named under each. | Researcher, on steering's word |
-| 5 | Walker runs after 2026-11-28T04:23Z. | The database's last collection. | Re-run C-1's query after `econ.py collect`. | Anyone |
-| 6 | The 11 owner-driven rows of chains 012 and 013 are outside the 182. | Excluded by the combining rule. | None needed for the choice. | Deferred |
-| 7 | 70 of 134 troubled rows match no keyword class in P-6. | A keyword rule over helper-written cells. | Read and class them by hand. | Researcher, if P-6 is disputed |
+- Gap 1 (whether the tallies are complete) DEFERRED by the researcher: his choice did not turn on the count, and nobody disputed it.
+  Appendix A is the list a later cross-check would start from.
+- Gap 2 (the stage's own share of a walk's cost) DEFERRED by the researcher: no instrument separates it (C-2); the harness's own runs
+  would be the first comparison.
+- Gap 3 (whether R-6's pieces copy cleanly) ROUTED: the handoff section above, "Not verified by the research".
+- Gap 4, H-1 (the Save-flow runner's fit) LAPSED: that runner is not built. H-2 ROUTED: the handoff section above.
+- Gap 5 (walker runs after 2026-11-28T04:23Z) DEFERRED by the researcher: C-1's query is in § Methodology and re-runs after a collection.
+- Gap 6 (the 11 owner-driven rows of chains 012 and 013) DEFERRED by the researcher: outside the question.
+- Gap 7 (70 troubled rows in no keyword class) DEFERRED by the researcher: Appendix B holds the cells; P-6 was not disputed.
 
 ## Recommendations (investigation only)
 
-1. Put OQ-1 to the owner with OQ-2 beside it; OQ-3 to OQ-5 do not block his choice.
-2. If Option 2 or 3 is chosen, run H-1's desk test before the Save-flow runner is scoped.
-3. Whatever is chosen, the borrowed Playwright paths (System Weaknesses) are a standing risk to the scheduled post-deploy kits'
-   re-runs and are worth an `INBOX.md` entry from steering.
+1. Put OQ-1 with OQ-2 beside it: done by steering, block 2026-11-28T22:39:23Z.
+2. Run H-1's desk test before a Save-flow runner is scoped: lapsed with OQ-2.
+3. The borrowed Playwright paths: carried in the handoff section above, in place of the inbox entry first proposed.
 
 ## Handoff
 
-No stage consumes this document. `steering-hooks-cleanup` reads it and puts the choice to the owner. If he chooses a build, steering's
-scoping decides the route; a planner would mint its own ID and cite this document by name.
+Closed. The harness build is item 1 of `handoff/record-tool-builds-chosen-2026-11-28.md`; steering scopes it, and a planner or fixer
+that takes it cites this document by name.
 
 ## Appendix A: the 182 browser-walk rows
 
