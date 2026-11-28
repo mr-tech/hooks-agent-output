@@ -11,6 +11,7 @@ Status-Detail: "Findings written. Reuse of Statbot's runner is determined: it ca
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
 | 2026-11-28T22:32 | researcher-hooks-walk-runner | Document created | Brief `steering/hooks-cleanup-briefs/researcher-walk-runner.md`; the owner's selection is rulings block "2026-11-28T22:17:00Z" (`steering/hooks-cleanup-rulings.md`), read at this write. Three helper tallies combined; one helper Bash call was not completed. Appendix A was appended with `record-edit.js`, which printed "edit 1: append at end after line 275 (+189)". |
+| 2026-11-28T22:36 | researcher-hooks-walk-runner | Appendix B appended; scratch tallies named | The trouble and re-run cells behind P-4 and P-6 were only in scratch files a reboot clears; Appendix B holds them. No finding changed. |
 
 ## Question
 
@@ -70,7 +71,10 @@ The deliverable is a recommendation with the options the owner would choose betw
   "unfixed read" (they are in P), less the 11 from chains 012 and 013 (the owner's own walkthroughs and rows not run): 43. All of Q:
   77. Total 182. P counts each retry as a row and U groups some, so the total counts recorded runs, not distinct sittings.
 - **Checked.** I read every row of U, Q and P's 62 browser rows, and read eight cited passages against their rows; all eight matched.
-  The aggregates are computed by script over the helpers' files. Appendix A lists the 182 rows with their sources.
+  The aggregates are computed by script over the helpers' files. Appendix A lists the 182 rows with their sources and Appendix B
+  their trouble and re-run cells. The helpers' full tallies (`sweep-postdeploy.tsv`, `sweep-postdeploy-2.tsv`, `sweep-uat.tsv`,
+  `sweep-qa-other.tsv`) and the combining script (`combine.py`) are kept in this session's scratchpad, which a reboot clears; the
+  117 non-browser rows of tally P exist only there.
 - **Not done.** No signed-out probe of hooks.gg was run: no question here turned on one. Nothing was saved, sent or signed out.
 - **Process fact.** One helper Bash call was not completed. Nothing in the record was written by a helper (`git diff --quiet HEAD --
   handoff deployment qa uat verification`, exit 0).
@@ -462,3 +466,167 @@ Generated from the three helper tallies by the combining rule in § Methodology.
 | 180 | Q | fix-import-save-conflict | qa-phase2 | 2026-11-21 08:xx | S5 | walker steps | PASS | `qa/closed/fix-import-save-conflict-qa.md:89-110` |
 | 181 | Q | fix-message-link-import-empty | qa-phase2 | 2026-11-21 10:34 | S2 | by hand | PASS | `qa/closed/fix-message-link-import-empty-production-read.md:39-58` |
 | 182 | Q | fix-personal-message-access | qa-phase2 | 2026-11-19 | S1 | by hand | unknown | `qa/closed/fix-personal-message-access-qa.md:339-340` |
+
+## Appendix B: trouble and re-run cells of the Appendix A rows
+
+The helpers' own words, for the rows where either cell is stated; `#` is the Appendix A row. P-4's count of re-runs and P-6's classes are computed over these cells. P-6's keyword rule, case-insensitive, per class in its order: input not landing `typ|click|caret|hydrat|key|land|race|clear|outran|unpaced`; profile or session state `signed.?(in|out)|session|profile|held|lock|cookie|sign-in|log ?out`; result not captured by the walk `transcri|lost|could not write|no file access|not captured|summary not verbatim|label|written from`; selector or predicate `selector|predicate|script lacked|did not discriminate|sampler|classifier|read .*truncat`; tooling absent `disconnect|no playwright|no browser|had no|tools`.
+
+| # | Trouble stated | Re-run or port of |
+|---|---|---|
+| 4 | test account lost hooks.gg session (local-build Log out suspected) | - |
+| 5 | re-signed in via Discord authorise page first | re-read of 13:38 read |
+| 7 | session found signed out | - |
+| 8 | chosen messages absent from hydration; blank shell | re-run of walk.md |
+| 9 | eviction at 11 not exercised | re-run of walk-2.md |
+| 11 | script lacked caret-at-end check; run superseded | first scripted base run |
+| 12 | - | re-run of 03:37 base run |
+| 13 | serving commit unread at time of read, closed later by steering read | - |
+| 15 | 6008 draft cleared by hand; browser-local draft write only | - |
+| 16 | - | repeat of the 11:28 baseline steps |
+| 18 | failed first attempt; not evidence | first attempt before S3 success |
+| 20 | - | repeat of the 10:01:25 minting read |
+| 21 | Message Link limb blank content upstream of release; serving build confirmed | - |
+| 23 | absent-number limb failed (500); other limbs passed; later fixed by next chain | - |
+| 24 | signed-in unfixed value never read | - |
+| 27 | blank editor shell while query retried at 8 s read | repeat of 2026-11-19 walk |
+| 28 | Claude server held no message to show; serving build not established | - |
+| 29 | - | re-run of 06:46 read after owner selection A |
+| 32 | text line outside 192x224 crop | - |
+| 33 | - | repeat of 14:07 unfixed read |
+| 34 | V2 click before hydration | - |
+| 35 | editor step failure; empty Text Displays piled up in client state | re-run of first try |
+| 36 | returning to editor failed | re-run of second try |
+| 37 | HTTP 200 not captured; shown by message existing | re-run after three stopped tries |
+| 38 | - | repeat of 14:11 unfixed read |
+| 39 | assumed production served af3d95a; superseded by 16:41 baseline | - |
+| 40 | - | repeat of QA 2026-11-23 reading |
+| 41 | beforeunload dialog blocked walker; output lost | - |
+| 42 | beforeunload dialog blocked walker; output lost | re-run of first blocked run |
+| 43 | auto-accept dialog added after blocks; flow 1 shape not constructible | re-run of blocked runs |
+| 44 | run output is walker summary not verbatim | - |
+| 45 | run output is walker summary not verbatim | - |
+| 46 | 6012 frames not captured; flow 2 not executable | - |
+| 47 | F-4 bucket listing unverified (no access) | - |
+| 48 | name input did not take typed text; runs void | - |
+| 49 | - | re-run of void attempt 1 |
+| 50 | text typed in open editor lost on reload (stated limit) | - |
+| 51 | shared browser profile was signed in; /message/m/new showed server picker | - |
+| 52 | helper deviation: clean headless Chrome run by devops itself | re-run of 18:39 helper walk |
+| 53 | helper browser profile signed in as test account | - |
+| 54 | ran on deployment alias hooks-gg-website-hooks-gg.vercel.app, not hooks.gg | re-run of 20:16 walk |
+| 55 | helper profile signed in, not signed out as briefed; first runs lost listeners | - |
+| 56 | loading-dots entry unplaced against clicks; non-GET requests route-aborted | - |
+| 57 | page load itself posts updatePreferences (6 on production over flows 2-4) | - |
+| 58 | page load posts updatePreferences | - |
+| 59 | page load posts updatePreferences | - |
+| 61 | save leg not exercised in this run | - |
+| 62 | - | follow-on to 22:38 list read |
+| 63 | no browser tools (Claude-in-Chrome extension declined) | - |
+| 64 | screenshots missed transient toast; limb 2 blocked at auth guard, owner attestation | 014 flows F4 F5 NOT-RUN row |
+| 65 | permission classifier blocked pg_dump of remote DB (reported, not retried) | 014 flow F6 NOT-RUN row |
+| 66 | sign-in failed (error=Callback, no Postgres); b13 isVisible predicate wrong; b04 CodeMirror read truncated | - |
+| 67 | upload dialog opens nothing (UAT-4); test account administers three servers | first walk |
+| 68 | owner solved hCaptcha on bot-authorize page; script on previously visited message did not discriminate | second walk |
+| 69 | dialog does not open; cause not established; Playwright click and DOM click both failed | second walk, third walk |
+| 70 | base red not reproduced (phantom AAAA server, UAT-6) | - |
+| 71 | production dialog fails on fresh load; next start returns 401 on bot load so rows ran under next dev | fourth walk |
+| 72 | Unable to accept invite | - |
+| 73 | owner instruction for test bot refused by Discord so role made in UI | - |
+| 74 | - | B-7 post-deploy read |
+| 75 | MCP browser server disconnected; A7 FAIL as written was brief error (webhook selection) | - |
+| 77 | hand-transcribed reads, screenshot labels shifted by one page | - |
+| 78 | run after MCP browser server disconnected | Part A |
+| 79 | - | Part C (replaces it) |
+| 80 | saw own-save notice once at ~09:23:45Z, not captured | - |
+| 81 | - | walk 1 |
+| 82 | helper crashed tab A twice via synthetic clicks; typed text not committed in M3-b step | walk 1, walk 2 |
+| 83 | reload control typed into open editor; first R1 typed word did not land | walk 3 |
+| 84 | earlier prompt expectation was brief error | walk 3 M3-b step |
+| 85 | notice recurred in 2 of 15 runs; control K planted a 500 | walk 3, walk 4 |
+| 86 | W2 and W3 void (typed word did not land) | walk 6 |
+| 87 | returns transcribed by hand; first L1 attempt lost before-state | walks 1-2 |
+| 88 | helper files are transcriptions | - |
+| 89 | cache cleanup find -delete refused under rtk, re-run by literal path | walk A |
+| 90 | first B-9 read never mounted the editor (v2 runs cited) | - |
+| 91 | r5-throttle-sampler.js first form read selectors the site lacks | - |
+| 92 | - | walk C |
+| 93 | sampler did not fail on plant (UAT-2) | walk C |
+| 94 | B-10 first attempts missed the line; one B-4 caret misplacement redone; B-7 limb 1 without page-error listeners | - |
+| 95 | - | B-1 Chrome rows |
+| 97 | B-14 emoji click drops keystroke; B-13 emoji drag fails; Ctrl+A Delete unpaced script outran browser | - |
+| 98 | run-code has no file access so JSON written from returns | walk A |
+| 99 | React error 185 raised in 2 of 4 caret-walk runs | walk B |
+| 100 | - | walk A |
+| 101 | brief error: reopening editor puts caret at end | walks A and B (pass 1) |
+| 102 | secret-file-gate-hook refused a grep; re-issued by absolute path (UAT-7) | walk B (pass 1) |
+| 103 | - | walk B B1 timing |
+| 104 | - | look (pass 1) |
+| 105 | two typing misses landed in wrong fields before save | - |
+| 106 | Turbopack panicked on symlinked node_modules; used next dev --webpack; fonts fell back | - |
+| 107 | one browser context reused; embeds persisted across reload; cells c/d contaminated | - |
+| 108 | selector errors; second attempt partial | - |
+| 109 | Enter on Clear not run | - |
+| 110 | only logged-out panel reachable | - |
+| 111 | redirected to /message/m/0/edit on first render; folder page never shown | run.cjs |
+| 112 | SessionProvider starts null; same redirect; stub session not accepted by server | run2.cjs |
+| 113 | dialog closes (defect reproduced); no page exception | - |
+| 114 | dialog closes | upload-dialog turbo b96e364 |
+| 115 | dialog closes | upload-dialog turbo b96e364 |
+| 116 | dialog closes | upload-dialog turbo b96e364 |
+| 117 | dialog closed by useOnDisappear (mechanism read) | upload-dialog turbo b96e364 |
+| 118 | dialog stays open | upload-dialog instrumented |
+| 119 | dialog opens | upload-dialog turbo b96e364 |
+| 120 | only robots.txt GETs; not the Discord app UI | - |
+| 121 | snapshot written under .playwright-mcp; browser closed, caches emptied | - |
+| 123 | no leave dialog (expected red); header link QAF-8 not found | - |
+| 124 | no link A to B in editor | - |
+| 125 | no search control; /message lists only A | b15 unfixed walk 1 |
+| 126 | 2 sockets open at B (expected on unfixed) | b15 unfixed walk 2 |
+| 127 | 1 open 1 closed at B | b15 unfixed walk 3 |
+| 128 | Turbopack/network: next build ran with network | - |
+| 129 | - | AN-1 Chrome load |
+| 130 | - | generator launch options copied |
+| 133 | text inserted, picker not used | - |
+| 137 | 0 pageerrors | - |
+| 138 | 0 pageerrors | AN-8 limb 4 pageerror-prod |
+| 139 | - | AN-2 generator capture |
+| 140 | posted in #general not #slate-oracle-walk (QA error, own server) | - |
+| 141 | cap error raised once (expected on unfixed) | - |
+| 142 | cap error raised once | phase1-rev21 K1a |
+| 143 | cap error raised once | phase1-rev21 K1a |
+| 144 | script written; unfixed browser value predicted, not run | phase1-rev21 K1a (3 lines changed) |
+| 145 | caret check defeated by reading JSON before z; B-11 re-specified | phase1-rev21 K1a |
+| 146 | caret misplaced in 2 of 4 throwing runs; base half invalid | - |
+| 148 | native drag moved nothing; not exercised | - |
+| 149 | synthetic events, not native | m6 native drag |
+| 150 | first in-page classifier read DIFFER (case-sensitive test), redone offline | AN-3 per-surface DOM read |
+| 151 | two editables matched selector; narrowed | - |
+| 153 | - | prod instrument look 02:38 |
+| 154 | nothing sent, draft cleared | - |
+| 155 | walk's back-to-back clear races (key delivery) | verification/019/qa/m6/fix/browser/gt-caret-walk.js via 020 uat copy sha 51f7a110 |
+| 156 | same clear race | b15 first read |
+| 157 | race present at both trees | b15 first read |
+| 158 | 8 of 8 raised update-depth; Control+Home rows failed | verification/019/qa/m6/fix/browser/gt-caret-walk.js |
+| 159 | three setters trip same warning | fix-uat base repro walk-dev |
+| 160 | 1126 fires for 1125 changes; no runaway | fix-uat base repro walk-dev |
+| 161 | - | fix-uat base repro walk-dev |
+| 162 | 0 update-depth in 6 | fix-uat base repro walk-dev |
+| 163 | 0 update-depth but walk rows fail | fix-uat base repro walk-dev |
+| 164 | 15 of 30 rows pass | - |
+| 165 | 29 of 30; box clear had failed | walk-click-arrows base |
+| 166 | 30 of 30 | walk-click-arrows fix run 1 |
+| 167 | 185 in 2 of 6 runs; tip not run | UAT gt-caret-walk.js |
+| 168 | A1 second case not decisive; nothing sent | - |
+| 169 | A1' A2 A2'' keys dropped; first clear left residue, cells redone | arrow-oracle walkA Discord |
+| 170 | helper had no playwright tools; ran nothing; twice | arrow-oracle walkA Discord |
+| 171 | 2 hydration errors on /message both builds; cells left open closed by own look | - |
+| 172 | synthetic-event probe read false everywhere, withdrawn; run_code refused filename | fix-desktop-draft-as-typed walker flows 1-4 |
+| 173 | /preview mounts no editor; 3 harness fixes; usage gate stopped walk | - |
+| 174 | walker could not write files; JSON written from readings | C5 first attempt |
+| 175 | Enter in box does not save (QAF-2, also at base) | - |
+| 176 | waited a minute for browser profile | walk at e94baf7 |
+| 177 | - | walk at 48c5e87 |
+| 178 | hooks Pusher app possibly production's; ids ...001-010 | - |
+| 179 | aborted-request visibility unproven; caret landed on closing fence first click | - |
+| 180 | QAF-2 preview red line observed | - |
+| 181 | profile held by another session until 10:34 | - |
