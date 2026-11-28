@@ -1070,6 +1070,30 @@ Under `agent-output/verification/020/code-review/round3/qa-c993b19/`:
 - `convention-check.txt` (`--since=8aa08a7`: 0 FAIL, 0 CANDIDATE, exit 0; its ID-token check SKIPs as before);
 - `src-status.txt` (empty).
 
+### CR-12 fold sub-entry — `c993b19..4dcbf7d`
+
+- **Tree.** `git -C website rev-parse HEAD chain/020-slate-editor-rebuild` read `4dcbf7d…` at the start and the end, and `src`
+  is clean. 3 paths, all under `__tests__/`. `git diff --quiet c993b19 4dcbf7d -- . ':(exclude)**/__tests__/**'` exits 0, so
+  production lines are 0.
+- **The change.** `attachMounted(root: ParentNode)` in `helpers/mountedEditor.tsx` is the three lines verbatim. `mountEditor` and
+  the latest-onChange case pass `document`, and `typed-keys-settle` passes `host`, so each caller's root is unchanged. The
+  now-unused `ELEMENT_TO_NODE` imports are removed from both test files.
+- **Sweep, re-run with three predicates** (`qa-4dcbf7d/attach-sequence-sweep.txt`). `ELEMENT_TO_NODE.get(`, `isContentEditable',
+  { value: true }` and `[data-slate-editor]` each find 1 file, the helper. `attachMounted` has 3 call sites plus its definition.
+- **Breaking the predicate.** A copy phrased through `ReactEditor` or `toSlateNode` was probed: 3 lines, all in
+  `drag-drop-and-copy` (`toDOMNode` twice and `insertData`). All go from the editor to the DOM, the opposite direction, so none
+  is a member.
+- **Per-file pass sets.** QA reports 251 files identical between `c993b19` and `4dcbf7d` by path membership. That is QA's run, not
+  re-run here.
+- **Conventions.** ID-token check: 3 files, 0 hits, control firing (`qa-4dcbf7d/id-token-check.txt`). `convention-check
+  --since=c993b19`: 0 FAIL and 0 CANDIDATE, exit 0.
+- **CR-12: closed.** The class is gone. The check that fails if it returns is the predicates in
+  `qa-4dcbf7d/attach-sequence-sweep.txt`: `no test`, since a duplicated helper is a convention matter that no suite case asserts.
+- **Stage start.** QA's committed document is still `5d38d784`, which names no SHA past `5b06c2e`. QA says its pass commit names
+  `4dcbf7d` as `Verified-At`. The result is bound to the website SHA until then.
+- **Record.** The record commit `11a0bde5` landed without this section, because its edit had failed to apply; it was added in
+  the next commit.
+
 ## Verdict
 
 **Round 1 fix sub-entry at `e75fb7c`: APPROVED.** CR-1 to CR-6 are closed with captured checks. The fix touches no production line,
