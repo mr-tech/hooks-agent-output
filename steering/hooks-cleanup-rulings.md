@@ -83,3 +83,19 @@ the alias swap, so its measurement is unconfirmed (said so in the option). (3) t
 production's, and that revoking ends the live session, inferred (a count of the id in hooks.gg's HTML was 0, which settles nothing; said
 "likely but not proven"). (4) run: export, `pnpm install --frozen-lockfile --offline --ignore-scripts` exit 0, `SKIP_ENV_VALIDATION=1 next build`
 exit 0; offline only because this box's store holds every package.
+
+## 2026-11-28T22:05:10Z — SELECTION, the sixteen proposals, group 3 of 4 (more website test rules), answered by selection
+
+Put about 22:02Z, answered 22:04Z; ledger `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T22:04Z — steering-hooks-cleanup".
+Words his: none beyond the labels; option texts this thread's. All four taken:
+1. Delegation — "Agent: add the rule (Recommended)" / "Agent: leave it". **Chosen: add.** Replaces: entry 2026-11-21 `steering-hooks` item (2);
+   `retrospectives/closed/fixes-2026-11-21-steering-hooks-4-retrospective.md` lines 126-129; fix-api-secret-compare CR-2.
+2. Stand-ins — "Agent: add both points (Recommended)" / "Agent: only the callbacks point" / "Agent: leave it". **Chosen: both.** Replaces:
+   entry 2026-11-23 `steering-hooks-fixer` (fix-image-uploader-url QAF-1; `react-hooks/exhaustive-deps` off at `eslint.config.mjs:135`) and entry
+   2026-11-12 `pi-batch` item (4) (fix-website-save-gate-embeds CR-4).
+3. Fake libraries — "Agent: add the rule (Recommended)" / "Agent: leave it". **Chosen: add.** Replaces: 2026-11-25 `pi-batch` (a), h017#3
+   (chain 017 UAT-1, pusher-js 8.3.0 `JSON.parse` of a number-shaped hash).
+4. Editor diffs — "Agent: add the rule (Recommended)" / "Agent: leave it". **Chosen: add.** Replaces: 2026-11-25 `pi-batch` (d), G41.
+Premises (a `general-purpose-sonnet` refutation this turn): (1) PARTLY — fits CR-2 (5 of 5 probe mutants survived); QAF-1 is a missing
+assertion, so the option named the code-review case only. (2) CONFIRMED both. (3) CONFIRMED. (4) PARTLY — the row cites two retrospectives
+and quotes "fourth sighting"; the option said "only two are on record".

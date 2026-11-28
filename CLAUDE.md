@@ -205,7 +205,21 @@ than a DOM global that is simply absent — an absent API is at least visibly un
 present-but-inert one lets a component take its "capability present" branch and then assert nothing
 ever ran. A substitute browser environment is adopted for this suite only where a measured behaviour
 has been checked to match a real browser; where it does not, the test does not assert that path, and
-the surface is recorded as an outstanding item instead of asserted against a fake that lies.
+the surface is recorded as an outstanding item instead of asserted against a fake that lies. The same holds for
+a fake of a network or transport library: at least one case per payload shape passes a frame through the real library's
+decode, since a fake that skips decoding passes over the values the real library misreads.
+
+**A test host behaves as the real parents do.** A host component in a test passes callbacks as stable as every real consumer's
+(`react-hooks/exhaustive-deps` is off, so a host that rebuilds them each render can hide a lost dependency), and a hook that
+writes provider state is mounted inside the real provider, never alone with no-op setters.
+
+**A delegation property is shown in both directions.** A test of "X decides through Y" uses fixtures where Y's answer differs from
+the naive answer one way and the other, plus a negative control that replaces Y inside X and fails; a fixture where the two
+answers agree passes whether or not X asks Y.
+
+**A change to the editor's markdown grammar is diffed before handoff.** For a change to a function over the editor's formatting
+grammar (`src/components/SlateEditor/**`, `src/utils/markdown/**`), the fixer or implementer runs a seeded differential of the
+base against the fix over every node kind and hands off only with a right-to-wrong count of 0, the run recorded in its document.
 
 ## Local builds of `website` — before the first save
 
