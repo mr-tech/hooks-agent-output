@@ -1,7 +1,7 @@
 ---
 UUID: 67001740
-Status: Open
-Status-Detail: "Eight eslint errors in website src/components/SlateEditor/index.tsx, present since before plan 019 began. Plan 019 shipped them listed, at website master 48eb60a (2026-11-25T17:39Z); QA's release-tip read still counts 8. The fix goes to the editor rebuild, which rewrites this file. Its sizing document (planning/slate-editor-rebuild-sizing-2026-11-25.md) names this handoff for the rebuild plan to disposition at entry."
+Status: Addressed
+Status-Detail: "Discharged by plan 020's release (website master 4dcbf7d, 2026-11-28) through AC-2.18: QA Phase 2 read eslint --max-warnings=0, without --fix, over src/components/SlateEditor at 0 errors and 0 warnings, exit 0, against 8 errors at the base."
 Owning-Stage: steering thread for the Slate formatting effort (steering-hooks-fixer), to route the fix (a fixer round or the effort's next plan)
 Review-Trigger: "the editor rebuild's scoping determination; or, earlier, when src/components/SlateEditor/index.tsx is next edited outside that rebuild"
 ---
@@ -57,3 +57,4 @@ the errors as a `BLOCKED` question with two options. He chose, by selection, "Ag
 |---|---|---|
 | 2026-11-24T03:47 | steering-hooks-fixer | Created on his selection, from the M5 hand-off's BLOCKED question; the evidence is the helper's three eslint captures. |
 | 2026-11-25T17:43 | steering-hooks-fixer | The trigger fired at plan 019's production deploy (website `master` `48eb60a`, 17:39Z). Read: `qa/closed/website-48eb60a-release-tip-qa.md` still counts 8 errors. Disposition: the fix is routed to the editor rebuild, whose sizing document names this handoff (§ What it does to 019, the four open handoffs). The trigger now points at that rebuild. |
+| 2026-11-28T04:24 | steering-020 | Document closed. Status: Addressed. The rebuild's plan took it as AC-2.18 (`planning/closed/020-slate-editor-rebuild.md`, § Fired handoffs). QA Phase 2 records eslint over the directory at 73 files, 0 errors, 0 warnings, exit 0 (`qa/closed/020-slate-editor-rebuild-qa.md`, line 864). Released at website master `4dcbf7d`. Listed for closure by devops (`deployment/closed/020-slate-editor-rebuild-deployment.md`). |
