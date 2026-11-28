@@ -1,0 +1,13 @@
+comment-gate — cg
+  scope    named files only (3) — every comment in scope
+  files    3 named, tests included
+  skipped  outside root, extension outside EXT, missing, test files without --tests
+  SKIP /tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/cg/tools/uat-local-stack.sh — extension .sh is outside the examined set
+
+  2 prose comments in 1 files — 2 lines, 230 chars (~58 tokens)
+  0 tool-directed comments left alone
+
+   share   lines  file
+      0%       2  tools/uatLocalStack.test.js
+                  └ L182, 1 lines: Signals the script once the stub has made the change (its ma…
+

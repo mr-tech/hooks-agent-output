@@ -1,0 +1,15 @@
+# P2: docker rm without -v, tools/ at b77bea8 (git grep)
+count: 0
+# P2: docker rm -fv sites
+b77bea8:tools/uat-local-stack.sh:156:      if "$DOCKER" rm -fv "$id" >/dev/null 2>&1; then gone=1; else echo "container $id could not be removed (docker rm failed); it is left behind"; fi
+b77bea8:tools/uat-local-stack.sh:301:  "$DOCKER" rm -fv "$NAME" >/dev/null 2>&1 || fail "docker rm failed"
+# P2 second instrument: every docker invocation verb 'rm' in tools (any flags)
+b77bea8:tools/uat-local-stack.sh:156:      if "$DOCKER" rm -fv "$id" >/dev/null 2>&1; then gone=1; else echo "container $id could not be removed (docker rm failed); it is left behind"; fi
+b77bea8:tools/uat-local-stack.sh:301:  "$DOCKER" rm -fv "$NAME" >/dev/null 2>&1 || fail "docker rm failed"
+# containers started without --rm
+b77bea8:tools/uat-local-stack.sh:203:    POSTGRES_PASSWORD=$DB_PASS POSTGRES_USER=$DB_USER POSTGRES_DB=$DB_NAME "$DOCKER" run -d --name "$NAME" \
+b77bea8:tools/uat-local-stack.sh:210:        fail "docker run failed; the container named $NAME was not created by this call and is left as found"
+b77bea8:tools/uat-local-stack.sh:212:      fail "docker run failed"
+# P1: git archive / show / checkout with literal paths in tools/ (non-test)
+b77bea8:tools/website-dependency-audit.js:65:  const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL), 'git ls-tree')).split('\n').filter(Boolean);
+b77bea8:tools/website-dependency-audit.js:66:  const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...REQUIRED, ...present), 'git archive');

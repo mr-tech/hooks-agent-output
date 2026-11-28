@@ -1,0 +1,275 @@
+▶ uat-local-stack.sh
+  ▶ arguments
+    ✔ exits 2 for [], names the usage and touches nothing (33.652926ms)
+    ✔ exits 2 for ["bogus"], names the usage and touches nothing (26.501725ms)
+    ✔ exits 2 for ["up","--bogus"], names the usage and touches nothing (23.299554ms)
+    ✔ exits 2 for ["down","--seed"], names the usage and touches nothing (23.459987ms)
+    ✔ exits 2 for ["status","extra"], names the usage and touches nothing (23.53918ms)
+    ✔ exits 2 for ["up","up"], names the usage and touches nothing (25.155548ms)
+    ✔ exits 2 for ["up","--seed","--seed"], names the usage and touches nothing (22.962004ms)
+    ✔ -h prints the usage, exits 0 and touches nothing (23.513654ms)
+    ✔ --help prints the usage, exits 0 and touches nothing (25.713699ms)
+  ✔ arguments (228.907347ms)
+  ▶ AC-9.2 local only
+    ✔ refuses 0.0.0.0 with exit 2 before any docker, prisma or network act, and says "local only" (94.102497ms)
+    ✔ refuses 192.168.1.5 with exit 2 before any docker, prisma or network act, and says "local only" (94.938882ms)
+    ✔ refuses db.internal with exit 2 before any docker, prisma or network act, and says "local only" (96.006078ms)
+    ✔ refuses 10.0.0.7 with exit 2 before any docker, prisma or network act, and says "local only" (95.096084ms)
+    ✔ refuses railway.app with exit 2 before any docker, prisma or network act, and says "local only" (89.666999ms)
+    ✔ takes localhost as local: the verb proceeds to the docker act (34.847276ms)
+    ✔ takes [::1] as local: the verb proceeds to the docker act (36.036724ms)
+    ✔ takes 127.0.0.2 as local: the verb proceeds to the docker act (34.885276ms)
+    ✔ takes 127.0.0.1 as local: the verb proceeds to the docker act (32.188501ms)
+    ✔ takes localhost as local through up: the container is published on 127.0.0.1, and status then finds it there (114.59675ms)
+    ✔ takes [::1] as local through up: the container is published on [::1], and status then finds it there (123.981229ms)
+    ✔ takes 127.0.0.2 as local through up: the container is published on 127.0.0.2, and status then finds it there (123.993706ms)
+    ✔ a URL with no port takes 5432 (36.589797ms)
+    ✔ refuses a DATABASE_URL that cannot be parsed without echoing any part of it (25.138513ms)
+    ✔ refuses a URL that is not a postgres URL, or has no user, password or database (99.393016ms)
+    ✔ takes the last DATABASE_URL line, with an export prefix and single quotes read off (71.391586ms)
+    ✔ refuses a file with no DATABASE_URL line (28.589414ms)
+    ✔ reads the "# production"-labelled line of the real file shape: a loopback host there is taken, a remote host there is refused (62.61758ms)
+  ✔ AC-9.2 local only (1295.012535ms)
+  ▶ AC-9.1a up, by the state it finds
+    ✔ no container, port free: creates it labelled, publishes the URL host and port, passes the password by name, waits ready, pushes with --skip-generate and prints the count (63.90679ms)
+    ✔ never passes --accept-data-loss, and carries the password in no argv (64.921314ms)
+    ✔ up --seed on an empty container this call created applies seed.sql after the push (69.803016ms)
+    ✔ up on a container it creates: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (61.784369ms)
+    ✔ up --seed: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (72.566168ms)
+    ✔ up reusing the tool's running container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (64.926821ms)
+    ✔ up starting the tool's stopped container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (71.925649ms)
+    ✔ a reused database whose ids are already past the floor keeps counting from its own next id (73.490812ms)
+    ✔ the tool's container running: up reuses it (no run, no start), pushes and counts (65.522791ms)
+    ✔ the tool's container running: up --seed exits 2 before any act (no push, no seed, no mutation) (35.906288ms)
+    ✔ the tool's container stopped: up starts it, pushes and counts (72.123391ms)
+    ✔ the tool's container stopped: up --seed exits 2 without starting it (33.256711ms)
+    ✔ a container of that name without the tool's label: up exits 2 before any act and removes nothing (32.772432ms)
+    ✔ a container of that name without the tool's label: up --seed exits 2 before any act and removes nothing (32.307401ms)
+    ✔ the URL's port held by a stub listener, no container: up exits 2 and the prisma argv log is empty (64.783974ms)
+    ✔ the tool's container running but not publishing the URL's host and port: up exits 2 and the prisma argv log is empty (37.890782ms)
+    ✔ the tool's container stopped while a stub holds the port: up exits 2 without starting it (37.219311ms)
+  ✔ AC-9.1a up, by the state it finds (955.886059ms)
+  ▶ AC-9.5 a failed up leaves nothing it started
+    ✔ a container this call created is removed when the schema push fails, and the call reports it (63.717862ms)
+    ✔ a container this call created is removed when it never becomes ready (66.985529ms)
+    ✔ a container this call created is removed when the seed fails (67.394793ms)
+    ✔ a refused docker run leaves no container and reports the failure (60.919561ms)
+    ✔ a container the call only reused is left in place when the push fails (47.297416ms)
+    ✔ a container the call started is stopped again when the push fails (67.043584ms)
+    ✔ cleanup removes only a container carrying this call's label: one relabelled after run is left, and the call says so (62.562175ms)
+    ✔ the tool's stopped container that starts but does not publish the URL's host and port: up fails, stops it again and pushes nothing (58.974628ms)
+    ✔ an empty table count after the push fails the call, and the container it created is removed (76.939614ms)
+    ✔ a sequence move that fails fails the call before any table count, and the container it created is removed (71.674069ms)
+    ✔ a sequence read back inside production's range fails the call before any table count, and the container it created is removed (76.878248ms)
+    ✔ a sequence read back that is not a number fails the call before any table count, and the container it created is removed (73.654954ms)
+    ✔ a seed that leaves a message below the floor fails up --seed before the sequence move, and the container it created is removed (73.692914ms)
+    ✔ a seed whose low-id count is not a number fails up --seed before the sequence move, and the container it created is removed (71.343308ms)
+    ✔ up reusing the tool's running container that holds a message below the floor fails before the sequence move and leaves the container as found (53.821735ms)
+    ✔ up starting the tool's stopped container that holds a message below the floor fails before the sequence move and leaves the container as found (70.691519ms)
+    ✔ a sequence move that fails on a container the call started stops it again (80.485271ms)
+    ✔ a docker start that fails is named as that, exits 1, and has nothing to stop (42.3436ms)
+    ✔ cleanup stops a container it started only while it carries the label: one relabelled after start is left, and the call says so (66.385019ms)
+    ✔ every verb writes nothing in website, project-utils, the record or TMPDIR (363.540931ms)
+  ✔ AC-9.5 a failed up leaves nothing it started (1617.242899ms)
+  ▶ AC-9.3 status
+    ✔ no container: five lines, each naming the missing piece, none reporting ready (35.070314ms)
+    ✔ a running, ready container with a redis that answers PING: all five lines read ready, the readiness taken by pg_isready inside the container (84.248998ms)
+    ✔ a running container that is not accepting connections: ready names it, tables are unknown (44.456721ms)
+    ✔ a stopped container is named stopped and not reported ready (39.49055ms)
+    ✔ a container without the tool's label is named as not the tool's (37.936251ms)
+    ✔ a running container of the tool's that does not publish the URL's host and port, with a stub holding the port, reads as another listener (52.532979ms)
+    ✔ a stub holding the port with no container reads as another listener (34.306712ms)
+    ✔ a redis that needs AUTH is answered with REDISPASSWORD sent, not by a bare PING (75.236526ms)
+    ✔ a redis that replies with an error is named as an error, not as no answer and not as ready (60.059192ms)
+    ✔ a REDISHOST that is not loopback is not contacted and is named (32.970855ms)
+    ✔ missing REDISHOST or REDISPORT is named, not reported ready (35.490966ms)
+    ✔ a redis that does not answer is named, not reported ready (32.476524ms)
+  ✔ AC-9.3 status (565.044989ms)
+  ▶ AC-9.4 down
+    ✔ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (73.139964ms)
+    ✔ refuses to remove a same-named container it did not label, with exit 2 (33.235694ms)
+    ✔ with no container, reports that and exits 0 without a removal (32.401659ms)
+  ✔ AC-9.4 down (138.995996ms)
+  ▶ AC-9.5 / CR-6, CR-7
+    ✔ a docker run that creates the container and then fails leaves none behind and says so (63.464186ms)
+    ✖ a docker run that creates the container and then fails removes it by the label value unique to the call, never by the name (60.297758ms)
+    ✔ a same-named, tool-labelled container another session created in the gap is left as found, and the call fails naming it (56.549406ms)
+    ✖ a docker run that succeeds and prints no id is found by the call's label, and removed when the push fails (61.503664ms)
+    ✔ text on the failed docker run's stdout that is not an id identifies nothing: another session's container is left as found (57.553333ms)
+    ✔ a removal docker refuses is not reported as done, is reported as left behind by id, and the container is still there (59.750526ms)
+    ✔ when one of two containers carrying the call's label is removed and the other refused, the refused one is named (61.728341ms)
+    ✔ a stop docker refuses is reported as left running, with the container named, and the call still fails (66.256579ms)
+    ✖ a lookup line that is not a container id is never handed to docker rm (61.541096ms)
+    ✔ a docker run that fails before creating anything reports no removal and removes nothing (62.264015ms)
+    ✖ a SIGTERM while docker run is in flight removes the container that call created, and says so (104.620892ms)
+    ✔ a SIGTERM while docker start is in flight stops the container that call started, and says so (58.702291ms)
+    ✖ a SIGINT while docker run is in flight removes the container that call created, and says so (103.413896ms)
+    ✔ a SIGINT while docker start is in flight stops the container that call started, and says so (106.747902ms)
+    ✖ a SIGHUP while docker run is in flight removes the container that call created, and says so (107.362329ms)
+    ✔ a SIGHUP while docker start is in flight stops the container that call started, and says so (116.019989ms)
+    ✔ the poison docker on the children's PATH fires when the override is ignored, so the guard is observed to work (29.940947ms)
+  ✖ AC-9.5 / CR-6, CR-7 (1238.733942ms)
+  ▶ AC-9.1 prints no credential
+    ✔ across every verb, success and failure path, no output carries the password (either form) or the URL, and the fixture file does (592.17253ms)
+  ✔ AC-9.1 prints no credential (592.275555ms)
+  ▶ AC-9.1 prints no credential: each failure path of up
+    ✔ a non-loopback host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (27.562136ms)
+    ✔ a LAN host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (24.130129ms)
+    ✔ an unparsable URL: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (26.245547ms)
+    ✔ a URL with no scheme: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (22.746274ms)
+    ✔ a docker run that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (57.779218ms)
+    ✔ a docker run that creates and then fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (55.864137ms)
+    ✔ a docker run that meets another session's container: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (60.884943ms)
+    ✔ a schema push that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (61.9403ms)
+    ✔ a seed that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (76.013552ms)
+    ✔ a container that never becomes ready: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (73.537581ms)
+    ✔ an empty table count: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (84.345781ms)
+    ✔ a sequence move that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (74.991951ms)
+    ✔ a seed that leaves a message below the floor: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (78.334528ms)
+  ✔ AC-9.1 prints no credential: each failure path of up (725.035144ms)
+  ▶ AC-8.8 / D-16 stubs are found whatever the temp path holds
+    ✔ with the fixture under a folder named with a colon, every docker and prisma the verbs run is the fixture stub (157.198827ms)
+  ✔ AC-8.8 / D-16 stubs are found whatever the temp path holds (157.299874ms)
+✖ uat-local-stack.sh (7571.002871ms)
+ℹ tests 111
+ℹ suites 11
+ℹ pass 105
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7639.814052
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:869:5
+✖ a docker run that creates the container and then fails removes it by the label value unique to the call, never by the name (60.297758ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -f stubcontainerid'
+  -   'rm -fv stubcontainerid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-4/tools/uatLocalStack.test.js:878:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -f stubcontainerid' ],
+    expected: [ 'rm -fv stubcontainerid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:896:5
+✖ a docker run that succeeds and prints no id is found by the call's label, and removed when the push fails (61.503664ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -f stubcontainerid'
+  -   'rm -fv stubcontainerid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-4/tools/uatLocalStack.test.js:900:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -f stubcontainerid' ],
+    expected: [ 'rm -fv stubcontainerid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:940:5
+✖ a lookup line that is not a container id is never handed to docker rm (61.541096ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -f stubcontainerid'
+  -   'rm -fv stubcontainerid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-4/tools/uatLocalStack.test.js:944:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -f stubcontainerid' ],
+    expected: [ 'rm -fv stubcontainerid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:957:7
+✖ a SIGTERM while docker run is in flight removes the container that call created, and says so (104.620892ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -f stubcontainerid'
+  -   'rm -fv stubcontainerid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-4/tools/uatLocalStack.test.js:963:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -f stubcontainerid' ],
+    expected: [ 'rm -fv stubcontainerid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:957:7
+✖ a SIGINT while docker run is in flight removes the container that call created, and says so (103.413896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -f stubcontainerid'
+  -   'rm -fv stubcontainerid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-4/tools/uatLocalStack.test.js:963:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -f stubcontainerid' ],
+    expected: [ 'rm -fv stubcontainerid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:957:7
+✖ a SIGHUP while docker run is in flight removes the container that call created, and says so (107.362329ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -f stubcontainerid'
+  -   'rm -fv stubcontainerid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-4/tools/uatLocalStack.test.js:963:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -f stubcontainerid' ],
+    expected: [ 'rm -fv stubcontainerid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

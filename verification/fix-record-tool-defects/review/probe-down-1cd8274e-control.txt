@@ -1,0 +1,21 @@
+volumes before: 0
+== case absent
+down: no container named hooks-postgres-local
+exit 0
+== case label=none
+anon volume: 1c174f9d97ca
+uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); not removed
+exit 2
+container: PRESENT  anon: PRESENT  named: PRESENT  bind marker: keep
+== case label=other
+anon volume: 74182bf38259
+uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); not removed
+exit 2
+container: PRESENT  anon: PRESENT  named: PRESENT  bind marker: keep
+== case label=tool
+anon volume: e3900d7d6335
+down: removed hooks-postgres-local (the image stays)
+exit 0
+container: GONE  anon: PRESENT  named: PRESENT  bind marker: keep
+== residue: containers 0 named-volume 0
+volumes after: 0

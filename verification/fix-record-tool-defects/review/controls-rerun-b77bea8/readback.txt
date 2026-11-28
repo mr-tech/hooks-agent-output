@@ -1,0 +1,27 @@
+--- run-1 tools/website-dependency-audit.js
+65,66c65,66
+<   const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL), 'git ls-tree')).split('\n').filter(Boolean);
+<   const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...REQUIRED, ...present), 'git archive');
+---
+>   const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...REQUIRED, ...OPTIONAL), 'git ls-tree')).split('\n').filter(Boolean);
+>   const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...present), 'git archive');
+--- run-2 tools/website-dependency-audit.js
+66c66
+<   const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...REQUIRED, ...present), 'git archive');
+---
+>   const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...REQUIRED), 'git archive');
+--- run-3 tools/website-dependency-audit.js
+65c65
+<   const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL), 'git ls-tree')).split('\n').filter(Boolean);
+---
+>   const present = String(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL).stdout).split('\n').filter(Boolean);
+--- run-4 tools/uat-local-stack.sh
+156c156
+<       if "$DOCKER" rm -fv "$id" >/dev/null 2>&1; then gone=1; else echo "container $id could not be removed (docker rm failed); it is left behind"; fi
+---
+>       if "$DOCKER" rm -f "$id" >/dev/null 2>&1; then gone=1; else echo "container $id could not be removed (docker rm failed); it is left behind"; fi
+--- run-5 tools/uat-local-stack.sh
+301c301
+<   "$DOCKER" rm -fv "$NAME" >/dev/null 2>&1 || fail "docker rm failed"
+---
+>   "$DOCKER" rm -f "$NAME" >/dev/null 2>&1 || fail "docker rm failed"

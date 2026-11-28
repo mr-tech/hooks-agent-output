@@ -1,0 +1,69 @@
+▶ website dependency audit
+  ✔ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (138.814281ms)
+  ✔ adds no entry on a second run while the advisory stays undispositioned (190.410197ms)
+  ✔ leaves the inbox unchanged when every advisory is dispositioned (110.406417ms)
+  ✔ does not fail when a dispositioned or reported advisory has left the audit (113.275152ms)
+  ✔ treats a bare module key or a version-line key as no disposition of an advisory (122.672019ms)
+  ✔ treats a disposition with an empty assessment as no disposition (125.941354ms)
+  ✔ writes nothing on an unreadable audit and reports the advisory on the next readable run (192.932126ms)
+  ✔ separates the entry by a blank line from an inbox that lacks a final newline (121.08678ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (76.850449ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (212.90912ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (178.328332ms)
+  ✔ adds a new failure entry for a streak that starts after a run succeeded (263.112663ms)
+  ✔ adds one entry per pair when the local released ref differs from the remote head, moving no ref (383.82593ms)
+  ✔ fails, reporting no advisory, when the remote has no head for the released branch (122.480173ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (68.912201ms)
+  ✔ fails on an argument it does not know, and writes nothing (70.956645ms)
+  ✔ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (195.698329ms)
+  ✔ adds one entry for each of two undispositioned advisories, and none on a second run (196.296382ms)
+  ✔ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (240.570784ms)
+  ✔ adds one failure entry for a streak that starts after an advisory was reported (277.976973ms)
+  ✔ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (261.709673ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (70.104554ms)
+  ✔ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (155.572991ms)
+  ✖ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (162.685794ms)
+  ✖ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (160.441019ms)
+  ✔ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (80.533566ms)
+  ✔ removes the lockfile export after a readable and after an unreadable run (195.628966ms)
+✖ website dependency audit (4492.456516ms)
+ℹ tests 27
+ℹ suites 1
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4555.771823
+
+✖ failing tests:
+
+test at tools/websiteDependencyAudit.test.js:408:3
+✖ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (162.685794ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 0
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-1/tools/websiteDependencyAudit.test.js:412:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:417:3
+✖ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (160.441019ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 0
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/ctl/run-1/tools/websiteDependencyAudit.test.js:421:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,76 @@
+▶ website dependency audit
+  ✔ adds exactly one inbox entry for an advisory with no disposition, naming every installed version (132.933028ms)
+  ✔ adds no entry on a second run while the advisory stays undispositioned (190.330525ms)
+  ✔ leaves the inbox unchanged when every advisory is dispositioned (119.947558ms)
+  ✔ does not fail when a dispositioned or reported advisory has left the audit (113.55291ms)
+  ✔ treats a bare module key or a version-line key as no disposition of an advisory (110.02357ms)
+  ✔ treats a disposition with an empty assessment as no disposition (117.174924ms)
+  ✔ writes nothing on an unreadable audit and reports the advisory on the next readable run (189.985115ms)
+  ✔ separates the entry by a blank line from an inbox that lacks a final newline (116.024591ms)
+  ✔ fails naming git when the released ref does not exist, and reports no advisory (76.669131ms)
+  ✔ adds one inbox entry when a streak of failed runs starts, and none for the rest of the streak (202.944776ms)
+  ✔ starts no streak when the failure entry cannot be written, and adds it on the next failure (169.83329ms)
+  ✔ adds a new failure entry for a streak that starts after a run succeeded (241.927428ms)
+  ✔ adds one entry per pair when the local released ref differs from the remote head, moving no ref (345.296039ms)
+  ✔ fails, reporting no advisory, when the remote has no head for the released branch (118.857011ms)
+  ✔ prints the procedure for adding a disposition on --help, and writes nothing (71.133404ms)
+  ✔ fails on an argument it does not know, and writes nothing (71.103937ms)
+  ✔ keeps no reported key when the inbox cannot be written, and reports the advisory on the next run (192.047151ms)
+  ✔ adds one entry for each of two undispositioned advisories, and none on a second run (185.798977ms)
+  ✔ reports a stale clone and an undispositioned advisory once each when they occur together, naming the audited tree (218.297105ms)
+  ✔ adds one failure entry for a streak that starts after an advisory was reported (252.741324ms)
+  ✔ ends a streak on a recovery that reports an advisory, so the next streak adds its own entry (250.107546ms)
+  ✔ fails on a bare argument without its dashes, and writes nothing (64.176061ms)
+  ✖ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (114.580158ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml (110.939847ms)
+  ✔ fails naming git archive and the path, reporting no advisory, when the released ref has no package.json (109.765475ms)
+  ✖ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (77.4633ms)
+  ✔ removes the lockfile export after a readable and after an unreadable run (179.749427ms)
+✖ website dependency audit (4145.775695ms)
+ℹ tests 27
+ℹ suites 1
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4210.470188
+
+✖ failing tests:
+
+test at tools/websiteDependencyAudit.test.js:396:3
+✖ audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory (114.580158ms)
+  AssertionError [ERR_ASSERTION]: 2026-11-28T21:47Z website-dependency-audit failed: git archive: exit 128 fatal: pathspec 'pnpm-workspace.yaml' did not match any files
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/exp/red/tools/websiteDependencyAudit.test.js:400:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/websiteDependencyAudit.test.js:426:3
+✖ fails naming git ls-tree, reporting no advisory, when the released ref's tree cannot be read (77.4633ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /git ls-tree/. Input:
+  
+  '2026-11-28T21:47Z website-dependency-audit failed: git archive: exit 128 fatal: not a tree object: 4900068ec4dc92fdecbe421cc081a1a660a1c0a0\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/1b9e7145-7475-4796-9d88-d212a7e01461/scratchpad/exp/red/tools/websiteDependencyAudit.test.js:432:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2026-11-28T21:47Z website-dependency-audit failed: git archive: exit 128 fatal: not a tree object: 4900068ec4dc92fdecbe421cc081a1a660a1c0a0\n',
+    expected: /git ls-tree/,
+    operator: 'match',
+    diff: 'simple'
+  }
