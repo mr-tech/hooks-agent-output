@@ -116,11 +116,15 @@ Written 2026-11-28T00:17Z, at the UAT-1 hand-off seam.
   naming this document at its committed record SHA. Plan Status In Progress (R-35).
 - **Next:** code review's verdict on `5b06c2e..7345e2b`, then any fix round it asks for. Nothing else is mine on M2 unless QA or UAT
   routes it back.
-- **Open with steering:** CR-8, parked under the cap on my reading; I asked at 23:2xZ (msg `73ebc820`), with no answer yet. If
-  steering rules it in, the preferred form is the reviewer's: hold the initial value without state and drop `setDescendants`.
-- **Nothing running, no evidence unrecorded.** Every run cited is under `verification/020/implementation/fix-uat/`, committed with
-  this document. The dev units `impl020-dev-fix` and `impl020-dev-base` are stopped. The scratchpad exports are kept only until the
-  review's verdict and are not evidence.
+- **CR-8 ruled:** parked as a stated limit under the cap (steering, rulings block 2026-11-28T00:18Z), answering my question of
+  23:2xZ (msg `73ebc820`). No question of mine is open. The hand-off went to `code-reviewer-hooks-020` (msg `2ccf5bd7`) and to
+  steering (msg `7f6c2649`).
+- **Nothing running, no evidence unrecorded.** Every run cited is under `verification/020/implementation/fix-uat/`, committed at
+  `39b37702`. The dev units `impl020-dev-fix` and `impl020-dev-base` are stopped. The scratchpad is emptied at this checkpoint,
+  and nothing in it is kept. A fix round re-creates its exports with `git archive` (§ UAT-1's limbs, Browser check).
+- **Approach notes for a fix round:** the walk is `fix-uat/scripts/walk-click-arrows.js <base-url> <run> <out.json>`, run against
+  a dev unit started as in § The UAT fix round, Test execution. The mutants files are `fix-uat/mutation/mutants-7345e2b.json` and
+  `generated-7345e2b-narrowed.json`, with the driver `fix1/run-mutants.sh`.
 - **Still owed to QA Phase 2 from M2:** the timed limbs' full runs; AN-9's fence members in the history row; AC-2.7's link-URL,
   url-variant and 22 link emoji members (not added).
 
