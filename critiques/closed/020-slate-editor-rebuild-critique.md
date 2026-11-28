@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Open
-Status-Detail: "Cycle 8 pass 2 on plan revision 15: APPROVED, as the critic's gate on the fold (revision 14) and on his answer's landing (revision 15, D-14). No open question. F-32 LOW is open: X-22's change is not carried to X-19 or the Objective, and X-21's first cell keeps the superseded figures. It holds nothing and is with the planner; this document stays Open until its landing is recorded in the plan. F-30 is resolved, and F-31 is declined by his selection."
+Status: Resolved
+Status-Detail: "Cycle 8 closed at pass 2 on plan revision 15: APPROVED, as the critic's gate on the Planner batch fold (revision 14) and on the landing of his answer on the speed sentence (revision 15, D-14). No open question. F-1 to F-30 are resolved, each verified landed. F-31 is declined by his 03:36Z selection. F-32 LOW is deferred to the plan's Planner batch (R-45, b10ac7cb), whose row carries the corrected readings and its fate at closure."
 Artifact-Revision: 15 — the delta from revision 14, read as git diff 9fdeb4b6..bce6bf1e
 Reviewed-At: "bce6bf1e,4dcbf7d — repos=agent-output,website; the website as read at pass 1"
 Verdict: APPROVED
@@ -125,6 +125,7 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-27T22:07 | planner-hooks-020 (message naming `b7260638`) | Document closed | Status: Resolved. Read at `b7260638`: the plan's changelog row R-37, the Owed re-verdicts row for revision 13 and the Planner batch row for F-30 (`git diff --numstat 28ec0155 b7260638` on the plan: 4 added, 2 removed, all registrations). F-30's landing stage is recorded in the plan, so it closes as landed by the planner at that fold. Carried by the plan: the stated limit, in the same batch row. A revision that changes a criterion, a milestone's scope or an instrument opens cycle 8. |
 | 2026-11-28T03:37 | planner-hooks-020 (message naming `9fdeb4b6`) | cycle 8 pass 1: plan revision 14 (the Planner batch fold), delta-bounded | Document reopened from `closed/`: Status Open. Artifact: revision 14 folds every open Planner batch row at the seam after the fix round's QA Phase 2 (R-43) and UAT's approval (R-44): AC-2.4's member names the deterministic red as its discriminator and gains a no-hiding limb; D-13's cell takes UAT's Discord reading; M3 records its condition read at `4dcbf7d`; X-21 reads parity, X-22 narrows, X-23 to X-25 are new; the code-reviewer's Reading Order row gains M3; the Value Statement's speed figure becomes OQ-10. Findings addressed: F-30, verified in the delta, RESOLVED. New findings: F-31 MEDIUM (OQ-10's proposed sentence states an absolute figure that the record shows moving with load), F-32 LOW (X-22's change is not carried to X-19 or the Objective). Verdict APPROVED, as the gate on the fold. While the pass was being written, steering-020 sent word that he answered OQ-10 at 03:36Z; the rulings block and the ledger entry were read before this commit. He chose the proposed sentence with the load premise in the question, so F-31 is DECLINED by him and nothing is routed to the owner. |
 | 2026-11-28T03:39 | planner-hooks-020 (message naming `bce6bf1e`) | cycle 8 pass 2: plan revision 15, delta-bounded | Artifact: revision 15 lands his 03:36Z selection as D-14: the Value Statement's browser sentence reads "about 72 ms from key to screen, the same as the released editor", OQ-10 is marked resolved, and X-21's reason and the UAT-6 batch row point at D-14. Findings addressed: none; F-32 was not yet with the planner when revision 15 was written. New findings: none. Verdict APPROVED, as this gate alone. No open question. F-32 LOW stays open and goes to the planner with this verdict. |
+| 2026-11-28T03:40 | planner-hooks-020 (message naming `b10ac7cb`) | Document closed | Status: Resolved. Read at `b10ac7cb`: the plan's changelog row R-45, its Resumption State, the two Owed re-verdicts rows and the Planner batch row for F-32 (`git diff --numstat bce6bf1e b10ac7cb` on the plan: 19 added, 14 removed, over a checkpoint commit and the registration; no criterion, milestone or register row moved). F-32's landing and fate are recorded in the plan. Carried: pass 2's unchecked assumption is devops's at Stage 1 (D-14's limb that the release notes claim no faster typing, in the Decisions Register devops reads); pass 1's has no owner before release, and a report of typing lag lands on handoff 612ecc22 (X-21). A revision that changes a criterion, a milestone's scope or an instrument opens cycle 9. |
 
 ## Verdict
 
@@ -797,20 +798,7 @@ F-31 MEDIUM cycle 8 pass 1
 - **Recommendation**: The text offered to him makes the paired claim alone, or gives the figure as one reading with the
   box's load beside it. X-21's first cell takes the same form when his answer lands.
 
-F-32 LOW cycle 8 pass 1
-- **Title**: X-22's change is not carried to X-19 or to the Objective, and X-21's first cell keeps the superseded figures.
-- **State**: OPEN. No round: it rides the pass that lands OQ-10's answer.
-- **Location**: the plan at `9fdeb4b6`, the Exclusions rows X-19 and X-22; § Objective, the behaviour list.
-- **Description**: X-22 now says a picture on its own drags at `4dcbf7d` and the emoji moves (UAT's `E8-observed.json`,
-  limb c, read here). X-19 still says "In a real browser a picture on its own starts no drag (UAT-4, X-22), so the
-  picture-drag member guards the wrapper's write on a dispatched `dragstart` only". The two rows contradict each other in
-  1 clause. The Objective lists every behaviour change against `48eb60a` with its authority (F-13), and a picture that
-  now starts a drag is such a change with no line.
-- **Impact**: A reader of X-19 takes the picture drag as unreachable in a browser, where it is now a live path that
-  X-19's member guards.
-- **Recommendation**: X-19's clause is re-aimed at X-22's current text, and the Objective gains the line with its
-  authority (a consequence of D-13's click selection, if that is what the implementer's record shows). X-21's first cell
-  describes the limit by the paired reading its reason cell now gives, in place of 46 to 63 ms against 60 to 83 ms.
+F-32 LOW cycle 8 pass 1 DEFERRED — by the planner under M2's cap: parked as a Planner batch row in `planning/020-slate-editor-rebuild.md` (R-45, `b10ac7cb`), with no revision before release. The row states the readings that govern until a planning pass rewrites X-19, the Objective's list and X-21's first cell, and its fate: it folds at the plan's next planning pass, and if none comes before closure the row is the correction. It closes as landed by the planner, not as verified by this critic. The argument is in this document at `1b1ae183`.
 
 ### Cycle 6
 
