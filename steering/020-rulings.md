@@ -961,3 +961,12 @@ Dispositions (this thread's, under M2's cap, block 2026-11-27T14:09Z; both below
 inside an emoji (Up and Down; outside AC-2.6's click and arrow rows; not probed). Both sent to `planner-hooks-020` for the Planner
 batch (00:18Z). Sent to `code-reviewer-hooks-020` (00:18Z, this round reads M3's condition at `7345e2b`): F-30's batch row, and its
 document line 525's unresolved `probe.json` link. The implementer (298K, past 225K) gets its `/checkpoint` ask at its next idle.
+
+## 2026-11-28T01:29Z — standing check: out-of-memory kills 34 → 44, none from this chain's runs
+
+`grep -c 'invoked oom-killer' /var/log/kern.log` 44 at 01:29Z (docket 34). The ten new kills, 01:19:12Z-01:20:15Z, fall in two
+`run-r….scope` cgroups (`CONSTRAINT_MEMCG`), four and six `MainThread` workers each, anon-rss 208-303 MB: capped multi-worker runs
+killed at their cap. Read this turn: the only `systemd-run … MemoryMax=` tool calls issued 01:10Z-01:21Z in any transcript changed in
+the last 45 min are `implementer-statbot-084`'s (`a0d1837a`, MemoryMax=2800M and 2500M). Attribution is a candidate, as at block
+2026-11-27T23:30Z. No chain-020 session is told to stop a run. `plan-usage.py --json` live again (session 36%, weekly_all 10%), after
+00:59Z's non-live reading.
