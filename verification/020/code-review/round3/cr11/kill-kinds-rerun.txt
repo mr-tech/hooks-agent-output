@@ -1,0 +1,23 @@
+run-named-7345e2b	1	KILLED	assertion=8	unhandled=0	emoji elements selectable again, as at 5b06c2e
+run-named-7345e2b	2	KILLED	assertion=11	unhandled=0	the click handler not wired into the editable
+run-named-7345e2b	3	KILLED	assertion=1	unhandled=0	a triple click handled as a single click (the detail guard dropped)
+run-named-7345e2b	4	KILLED	assertion=1	unhandled=0	the detail guard's boundary moved up (> instead of >=)
+run-named-7345e2b	5	KILLED	assertion=1	unhandled=0	the detail guard's boundary moved down (a double click not handled)
+run-named-7345e2b	6	SURVIVED	assertion=0	unhandled=0	the target-is-a-node guard dropped
+run-named-7345e2b	7	SURVIVED	assertion=0	unhandled=0	the editor-node guard dropped
+run-named-7345e2b	8	KILLED	assertion=0	unhandled=1	the emoji guard dropped (any clicked node is selected as if an emoji)
+run-named-7345e2b	9	KILLED	assertion=12	unhandled=0	the click puts a collapsed caret after the element
+run-named-7345e2b	10	KILLED	assertion=12	unhandled=0	the click puts a collapsed caret before the element
+run-named-7345e2b	11	KILLED	assertion=11	unhandled=0	the click handled but left to slate-react (no preventDefault)
+run-generated-7345e2b	1	KILLED	assertion=1	unhandled=0	onClick.ts:10:if-false
+run-generated-7345e2b	2	KILLED	assertion=1	unhandled=0	onClick.ts:10:>=
+run-generated-7345e2b	3	KILLED	assertion=1	unhandled=0	onClick.ts:10:||
+run-generated-7345e2b	4	KILLED	assertion=11	unhandled=0	onClick.ts:10:not
+run-generated-7345e2b	5	SURVIVED	assertion=0	unhandled=0	onClick.ts:12:if-false
+run-generated-7345e2b	6	KILLED	assertion=0	unhandled=1	onClick.ts:12:||
+run-generated-7345e2b	7	KILLED	assertion=11	unhandled=1	onClick.ts:12:not
+run-generated-7345e2b	8	KILLED	assertion=0	unhandled=0	withPasses.ts:314:not
+run-generated-7345e2b	9	KILLED	assertion=8	unhandled=0	withPasses.ts:314:&&
+run-survivors-full-7345e2b	1	SURVIVED	assertion=0	unhandled=0	the target-is-a-node guard dropped
+run-survivors-full-7345e2b	2	SURVIVED	assertion=0	unhandled=0	the editor-node guard dropped
+run-survivors-full-7345e2b	3	SURVIVED	assertion=0	unhandled=0	onClick.ts:12:if-false
