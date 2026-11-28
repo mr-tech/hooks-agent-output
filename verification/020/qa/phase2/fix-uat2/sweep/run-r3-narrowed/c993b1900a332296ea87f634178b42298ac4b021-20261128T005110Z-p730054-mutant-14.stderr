@@ -1,0 +1,25 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands a write to the onChange the editor was last rendered with, not the one it was mounted with
+AssertionError: expected [ 'mounted', 'a' ] to deeply equal [ 'rendered since', 'a' ]
+
+- Expected
++ Received
+
+  [
+-   "rendered since",
++   "mounted",
+    "a",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:86:27
+     84|     act(() => { Transforms.select(editor, Editor.end(editor, [])); });
+     85|     await typeText({ writes: [], editor, element }, 'a');
+     86|     expect(writes.at(-1)).toEqual(['rendered since', 'a']);
+       |                           ^
+     87|   });
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

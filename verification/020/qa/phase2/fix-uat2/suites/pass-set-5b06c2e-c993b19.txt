@@ -1,0 +1,8 @@
+control self-comparison moved 0
+files 249 251
+only base []
+only fix ['src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx', 'src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx']
+moved src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx 26 -> 27
+  added ['typing into a mounted editor, read as the message receives it hands a write to the onChange the editor was last rendered with, not the one it was mounted with']
+  removed []
+total passed 5560 5609

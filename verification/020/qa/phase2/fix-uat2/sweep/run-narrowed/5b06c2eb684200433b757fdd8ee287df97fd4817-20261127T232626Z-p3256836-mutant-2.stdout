@@ -1,0 +1,309 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/1192abe9-a509-4b54-85c0-6999ccc4b40c/scratchpad/sweep-work/narrowed/20261127T232626Z-p3256836/mutant-2
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (26 tests | 19 failed) 36766ms
+     × hands the message a write of a after a is typed into an empty full-markdown editor 81ms
+     × hands the message a write of a after a is typed into an empty single-line editor 30ms
+     × hands the message one write per typed character, each the text so far 47ms
+     × hands the message a line break typed as a new line 36ms
+     × hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns 16ms
+     × hands the message no further write when a paste over the whole text leaves the text as it was 22ms
+     × hands the message that text on content, and leaves the lines a load of that text builds 7529ms
+     × hands the message that text on embedDescription, and leaves the lines a load of that text builds 6281ms
+     × hands the message that text on fieldValue, and leaves the lines a load of that text builds 5963ms
+     × hands the message that text on v2Text, and leaves the lines a load of that text builds 6150ms
+     × hands the message that text on embedTitle, and leaves the lines a load of that text builds 4625ms
+     × hands the message that text on embedTitleWithUrl, and leaves the lines a load of that text builds 5754ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 12ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 17ms
+     × Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 14ms
+     × Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds 16ms
+     × Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds 13ms
+     × Backspace on a carried quote marker removes the marker, so the next line holds the text typed on it 24ms
+     × Enter in a full-markdown editor adds a line at the caret 15ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-generated-text-reaches-the-message.test.tsx (2 tests | 2 failed) 53517ms
+     × hands the message that text in a full-markdown editor 45855ms
+     × hands the message that text in a single-line editor 7660ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-block-text-reaches-the-message.test.tsx (4 tests | 4 failed) 21507ms
+     × hands the message that text in a full-markdown editor 10652ms
+     × hands the message that text in a single-line editor 191ms
+     × hands the message that text in a full-markdown editor 10124ms
+     × hands the message that text in a single-line editor 538ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.inline-code-keystrokes-reach-the-message.test.tsx (56 tests | 56 failed) 22671ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 139ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 301ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 465ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 19ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 196ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 467ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1559ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 29ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 243ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 348ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 15ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 185ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 462ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1734ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 19ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 144ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 285ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 23ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 211ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 489ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1484ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 20ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 203ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 322ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 14ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 144ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 338ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1691ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 49ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 130ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 343ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 23ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 369ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 443ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1376ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 28ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 223ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 308ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 12ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 139ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 290ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1839ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 26ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 128ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 270ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 18ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 199ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 346ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1635ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 5 lines 27ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 100 lines 141ms
+     × hands the message the changed text, and leaves no error for a timer, on content in a message of 200 lines 269ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 5 lines 12ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 100 lines 166ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 200 lines 576ms
+     × hands the message the changed text, and leaves no error for a timer, on embedDescription in a message of 1000 lines 1734ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.pasted-text-reaches-the-message.test.tsx (17 tests | 14 failed) 20467ms
+     × hands the message a pasted word after an empty editor 92ms
+     × keeps a multi-line paste as lines in a full-markdown editor 59ms
+     × accepts a paste of 6,000 characters in a full-markdown editor 17ms
+     × accepts a paste of 6,000 characters in a single-line editor 14ms
+     × accepts a paste of 6,000 characters in a full-markdown editor 14ms
+     × accepts a paste of 6,000 characters in a single-line editor 13ms
+     × hands the message that text in a full-markdown editor 3307ms
+     × hands the message that text in a single-line editor 2237ms
+     × hands the message that text in a full-markdown editor 4688ms
+     × hands the message that text in a single-line editor 1689ms
+     × hands the message that text in a full-markdown editor 3878ms
+     × hands the message that text in a single-line editor 150ms
+     × hands the message that text in a full-markdown editor 3861ms
+     × hands the message that text in a single-line editor 396ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.fence-and-quote-keystrokes-reach-the-message.test.tsx (42 tests | 42 failed) 22996ms
+     × hands the message the changed text on content, in a message of 40 lines 213ms
+     × hands the message the changed text on content, in a message of 122 lines 236ms
+     × hands the message the changed text on content, in a message of 123 lines 242ms
+     × hands the message the changed text on content, in a message of 200 lines 280ms
+     × hands the message the changed text on content, in a message of 1000 lines 959ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 1806ms
+     × hands the message the changed text on content, in a message of 40 lines 71ms
+     × hands the message the changed text on content, in a message of 122 lines 111ms
+     × hands the message the changed text on content, in a message of 123 lines 137ms
+     × hands the message the changed text on content, in a message of 200 lines 164ms
+     × hands the message the changed text on content, in a message of 1000 lines 745ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 1933ms
+     × hands the message the changed text on content, in a message of 40 lines 51ms
+     × hands the message the changed text on content, in a message of 122 lines 84ms
+     × hands the message the changed text on content, in a message of 123 lines 122ms
+     × hands the message the changed text on content, in a message of 200 lines 144ms
+     × hands the message the changed text on content, in a message of 1000 lines 528ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 1228ms
+     × hands the message the changed text on content, in a message of 40 lines 20ms
+     × hands the message the changed text on content, in a message of 122 lines 63ms
+     × hands the message the changed text on content, in a message of 123 lines 72ms
+     × hands the message the changed text on content, in a message of 200 lines 104ms
+     × hands the message the changed text on content, in a message of 1000 lines 660ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 1307ms
+     × hands the message the changed text on content, in a message of 40 lines 42ms
+     × hands the message the changed text on content, in a message of 122 lines 148ms
+     × hands the message the changed text on content, in a message of 123 lines 119ms
+     × hands the message the changed text on content, in a message of 200 lines 282ms
+     × hands the message the changed text on content, in a message of 1000 lines 1022ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 2302ms
+     × hands the message the changed text on content, in a message of 40 lines 67ms
+     × hands the message the changed text on content, in a message of 122 lines 174ms
+     × hands the message the changed text on content, in a message of 123 lines 154ms
+     × hands the message the changed text on content, in a message of 200 lines 193ms
+     × hands the message the changed text on content, in a message of 1000 lines 1011ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 1974ms
+     × hands the message the changed text on content, in a message of 40 lines 90ms
+     × hands the message the changed text on content, in a message of 122 lines 148ms
+     × hands the message the changed text on content, in a message of 123 lines 171ms
+     × hands the message the changed text on content, in a message of 200 lines 179ms
+     × hands the message the changed text on content, in a message of 1000 lines 1195ms
+     × hands the message the changed text on embedDescription, in a message of 2048 lines 2440ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.engine-unavailable.test.tsx (16 tests | 15 failed) 13436ms
+     × on content keeps a typed emoji as text, makes no emoji element, and hands the message the text 89ms
+     × on embedDescription keeps a typed emoji as text, makes no emoji element, and hands the message the text 38ms
+     × on fieldValue keeps a typed emoji as text, makes no emoji element, and hands the message the text 33ms
+     × on v2Text keeps a typed emoji as text, makes no emoji element, and hands the message the text 31ms
+     × on embedTitle keeps a typed emoji as text, makes no emoji element, and hands the message the text 36ms
+     × on embedTitleWithUrl keeps a typed emoji as text, makes no emoji element, and hands the message the text 31ms
+     × on content loads a stored emoji as text and makes no element when its line is edited 19ms
+     × on embedDescription loads a stored emoji as text and makes no element when its line is edited 16ms
+     × on fieldValue loads a stored emoji as text and makes no element when its line is edited 17ms
+     × on v2Text loads a stored emoji as text and makes no element when its line is edited 15ms
+     × on embedTitle loads a stored emoji as text and makes no element when its line is edited 14ms
+     × on embedTitleWithUrl loads a stored emoji as text and makes no element when its line is edited 16ms
+     × still builds code and quote lines, which take no engine input, and carries a quote marker 56ms
+     × hands the message each text of the corpus typed on content 7387ms
+     × hands the message each text of the corpus typed on embedTitle 5550ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.emoji-forms-reach-the-message.test.tsx (135 tests | 90 failed) 5705ms
+     × equals a Unicode emoji typed one character at a time 33ms
+     × equals a ZWJ sequence typed one character at a time 48ms
+     × equals a skin-tone sequence typed one character at a time 33ms
+     × equals a keycap typed one character at a time 37ms
+     × equals a flag typed one character at a time 42ms
+     × equals a tag sequence typed one character at a time 85ms
+     × equals a heart with emoji presentation typed one character at a time 87ms
+     × equals a heart with text presentation typed one character at a time 30ms
+     × equals an emoji newer than the site's table typed one character at a time 34ms
+     × equals an emoji typed as a name typed one character at a time 74ms
+     × equals a skin-toned name typed one character at a time 173ms
+     × equals a colon-wrapped emoji typed one character at a time 43ms
+     × equals a custom emoji typed one character at a time 88ms
+     × equals an animated custom emoji typed one character at a time 98ms
+     × equals an emoji in a link label typed one character at a time 190ms
+     × equals an emoji in a link address typed one character at a time 158ms
+     × equals a name in a link address typed one character at a time 149ms
+     × equals an emoji between words typed one character at a time 50ms
+     × equals two emoji side by side typed one character at a time 31ms
+     × equals an emoji inside bold typed one character at a time 87ms
+     × equals an emoji inside inline code typed one character at a time 59ms
+     × equals an emoji inside a code block typed one character at a time 127ms
+     × equals an emoji after a backslash typed one character at a time 31ms
+     × equals a Unicode emoji pasted whole 23ms
+     × equals a ZWJ sequence pasted whole 28ms
+     × equals a skin-tone sequence pasted whole 33ms
+     × equals a keycap pasted whole 24ms
+     × equals a flag pasted whole 29ms
+     × equals a tag sequence pasted whole 20ms
+     × equals a heart with emoji presentation pasted whole 30ms
+     × equals a heart with text presentation pasted whole 21ms
+     × equals an emoji newer than the site's table pasted whole 21ms
+     × equals an emoji typed as a name pasted whole 24ms
+     × equals a skin-toned name pasted whole 28ms
+     × equals a colon-wrapped emoji pasted whole 24ms
+     × equals a custom emoji pasted whole 26ms
+     × equals an animated custom emoji pasted whole 39ms
+     × equals an emoji in a link label pasted whole 34ms
+     × equals an emoji in a link address pasted whole 26ms
+     × equals a name in a link address pasted whole 24ms
+     × equals an emoji between words pasted whole 36ms
+     × equals two emoji side by side pasted whole 33ms
+     × equals an emoji inside bold pasted whole 28ms
+     × equals an emoji inside inline code pasted whole 50ms
+     × equals an emoji inside a code block pasted whole 35ms
+     × equals an emoji after a backslash pasted whole 29ms
+     × equals a Unicode emoji typed one character at a time 24ms
+     × equals a ZWJ sequence typed one character at a time 51ms
+     × equals a skin-tone sequence typed one character at a time 37ms
+     × equals a keycap typed one character at a time 33ms
+     × equals a flag typed one character at a time 35ms
+     × equals a tag sequence typed one character at a time 84ms
+     × equals a heart with emoji presentation typed one character at a time 27ms
+     × equals a heart with text presentation typed one character at a time 29ms
+     × equals an emoji newer than the site's table typed one character at a time 23ms
+     × equals an emoji typed as a name typed one character at a time 69ms
+     × equals a skin-toned name typed one character at a time 198ms
+     × equals a colon-wrapped emoji typed one character at a time 45ms
+     × equals a custom emoji typed one character at a time 83ms
+     × equals an animated custom emoji typed one character at a time 89ms
+     × equals an emoji in a link label typed one character at a time 139ms
+     × equals an emoji in a link address typed one character at a time 159ms
+     × equals a name in a link address typed one character at a time 128ms
+     × equals an emoji between words typed one character at a time 45ms
+     × equals two emoji side by side typed one character at a time 35ms
+     × equals an emoji inside bold typed one character at a time 57ms
+     × equals an emoji inside inline code typed one character at a time 41ms
+     × equals an emoji after a backslash typed one character at a time 18ms
+     × equals a Unicode emoji pasted whole 18ms
+     × equals a ZWJ sequence pasted whole 19ms
+     × equals a skin-tone sequence pasted whole 21ms
+     × equals a keycap pasted whole 23ms
+     × equals a flag pasted whole 26ms
+     × equals a tag sequence pasted whole 23ms
+     × equals a heart with emoji presentation pasted whole 20ms
+     × equals a heart with text presentation pasted whole 29ms
+     × equals an emoji newer than the site's table pasted whole 40ms
+     × equals an emoji typed as a name pasted whole 39ms
+     × equals a skin-toned name pasted whole 59ms
+     × equals a colon-wrapped emoji pasted whole 51ms
+     × equals a custom emoji pasted whole 42ms
+     × equals an animated custom emoji pasted whole 52ms
+     × equals an emoji in a link label pasted whole 61ms
+     × equals an emoji in a link address pasted whole 38ms
+     × equals a name in a link address pasted whole 54ms
+     × equals an emoji between words pasted whole 42ms
+     × equals two emoji side by side pasted whole 43ms
+     × equals an emoji inside bold pasted whole 67ms
+     × equals an emoji inside inline code pasted whole 47ms
+     × equals an emoji after a backslash pasted whole 31ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx (2 tests | 2 failed) 1852ms
+     × 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending 788ms
+     × 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending 1063ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx (46 tests | 38 failed) 687ms
+       × typed is saved as typed 86ms
+       × pasted is saved as pasted 16ms
+       × loaded is kept when another character of its line is typed 29ms
+       × typed is saved as typed 18ms
+       × pasted is saved as pasted 12ms
+       × loaded is kept when another character of its line is typed 10ms
+     × loaded is kept when a character is typed on another line 14ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 21ms
+       × typed is saved as typed 23ms
+       × pasted is saved as pasted 13ms
+       × loaded is kept when another character of its line is typed 10ms
+       × typed is saved as typed 14ms
+       × pasted is saved as pasted 9ms
+       × loaded is kept when another character of its line is typed 9ms
+     × loaded is kept when a character is typed on another line 11ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 14ms
+       × typed is saved as typed 18ms
+       × pasted is saved as pasted 9ms
+       × loaded is kept when another character of its line is typed 9ms
+       × typed is saved as typed 13ms
+       × pasted is saved as pasted 11ms
+       × loaded is kept when another character of its line is typed 8ms
+     × loaded is kept when a character is typed on another line 11ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 25ms
+       × typed is saved as typed 16ms
+       × pasted is saved as pasted 8ms
+       × loaded is kept when another character of its line is typed 9ms
+       × typed is saved as typed 14ms
+       × pasted is saved as pasted 9ms
+       × loaded is kept when another character of its line is typed 9ms
+     × loaded is kept when a character is typed on another line 10ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 16ms
+     × is saved as inserted on content 19ms
+     × is saved as inserted on embedDescription 22ms
+     × is saved as inserted on fieldValue 24ms
+     × is saved as inserted on v2Text 23ms
+     × is saved as inserted on embedTitle 24ms
+     × is saved as inserted on embedTitleWithUrl 20ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 7 failed) 545ms
+     × of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds 65ms
+     × of a code line's text inserts the copied text at the drop point, leaving lines a fresh load builds 23ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 50ms
+     × of data carrying a Slate fragment from elsewhere inserts its plain text alone 10ms
+     × copies the range's text and removes it from the message 15ms
+     × dropped at the end moves the emoji there, leaving lines a fresh load builds 35ms
+     × hands the clipboard the emoji's source and leaves the text the key leaves 23ms
+
+ Test Files  11 failed | 32 passed (43)
+      Tests  289 failed | 2067 passed (2356)
+   Start at  23:31:03
+   Duration  171.52s (transform 3.14s, setup 211ms, import 22.02s, tests 292.70s, environment 19.54s)
+

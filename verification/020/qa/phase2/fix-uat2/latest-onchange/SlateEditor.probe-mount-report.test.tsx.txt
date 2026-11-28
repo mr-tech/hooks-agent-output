@@ -1,0 +1,36 @@
+// QA probe (plan 020, Q-7's equivalence): which onChange receives the editor's mount report when the parent renders a new
+// onChange before the mount's passive effect runs? Drives that input: a layout effect on mount renames the handler.
+import { writeFileSync } from 'node:fs';
+
+import { act, useLayoutEffect, useState } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+
+import SlateEditor from '..';
+
+import { closedPicker } from './helpers/mountedEditor';
+
+import { mountDom, unmountDom } from '~/components/__tests__/helpers/dom';
+import { EmojiPickerContext } from '~/components/EmojiPicker/utils';
+
+vi.mock('~/env.mjs', () => ({ env: {} }));
+vi.mock('~/providers/MarkdownProvider', async () => (await import('./helpers/markdownProviderMock')).default(true));
+
+describe('probe: the mount report', () => {
+  it('records which handler receives it', async () => {
+    const writes: Array<[string, string]> = [];
+    const Message = () => {
+      const [name, setName] = useState('mounted');
+      useLayoutEffect(() => { setName('renamed in a layout effect'); }, []);
+      return (
+        <EmojiPickerContext value={closedPicker}>
+          <SlateEditor initialValue='x' onChange={(value) => { writes.push([name, value]); }} surface='content' aria-label='message content' />
+        </EmojiPickerContext>
+      );
+    };
+    mountDom(<Message />);
+    await act(async () => { await Promise.resolve(); });
+    writeFileSync(process.env.PROBE_OUT as string, JSON.stringify(writes));
+    unmountDom();
+    expect(writes.length).toBeGreaterThan(0);
+  });
+});

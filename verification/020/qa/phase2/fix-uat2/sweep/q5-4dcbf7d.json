@@ -1,0 +1,20 @@
+[
+ {
+  "id": "Q-5 the onChange of the first render, not the latest",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    latestOnChange.current(text);\n  }, []);",
+  "new": "    onChange(text);\n  }, []);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ },
+ {
+  "id": "Q-7 the mount report from the first render's onChange",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "  useEffect(() => { latestOnChange.current(reported.current); }, []);",
+  "new": "  useEffect(() => { onChange(reported.current); }, []);",
+  "tests": [
+   "src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx"
+  ]
+ }
+]

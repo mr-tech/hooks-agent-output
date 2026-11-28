@@ -1,0 +1,164 @@
+[
+ {
+  "id": "onClick.ts:10:if-false",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " if (e",
+  "new": " if (false && e",
+  "op": "if-false",
+  "line": 10,
+  "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "onClick.ts:10:>=",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": ">=",
+  "new": ">",
+  "op": ">=",
+  "line": 10,
+  "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "onClick.ts:10:||",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "K || !",
+  "new": "K && !",
+  "op": "||",
+  "line": 10,
+  "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "onClick.ts:10:not",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " !(",
+  "new": " (",
+  "op": "not",
+  "line": 10,
+  "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "onClick.ts:12:if-false",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " if (E",
+  "new": " if (false && E",
+  "op": "if-false",
+  "line": 12,
+  "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "onClick.ts:12:||",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": ") || !",
+  "new": ") && !",
+  "op": "||",
+  "line": 12,
+  "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "onClick.ts:12:not",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " !i",
+  "new": " i",
+  "op": "not",
+  "line": 12,
+  "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "withPasses.ts:314:not",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": " !i",
+  "new": " i",
+  "op": "not",
+  "line": 314,
+  "text": "editor.isSelectable = (element) => !isEmojiElement(element) && isSelectable(element);",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "withPasses.ts:314:&&",
+  "file": "src/components/SlateEditor/utils/withPasses.ts",
+  "old": "t) && is",
+  "new": "t) || is",
+  "op": "&&",
+  "line": 314,
+  "text": "editor.isSelectable = (element) => !isEmojiElement(element) && isSelectable(element);",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "R-1 the selection made backwards (anchor after the emoji)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "Transforms.select(editor, Editor.range(editor, before, Editor.start(editor, Path.next(path))));",
+  "new": "Transforms.select(editor, { anchor: Editor.start(editor, Path.next(path)), focus: before });",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "R-2 the default not prevented, so slate-react's void click runs too",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "  event.preventDefault();\n",
+  "new": "\n",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "R-3 only the void selected, not the range around it",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "Transforms.select(editor, Editor.range(editor, before, Editor.start(editor, Path.next(path))));",
+  "new": "void before; Transforms.select(editor, Editor.range(editor, path));",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "R-4 the Node guard dropped",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " || !(event.target instanceof Node)) return;",
+  "new": ") return;",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "Q-5 the onChange of the first render, not the latest",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "    latestOnChange.current(text);\n  }, []);",
+  "new": "    onChange(text);\n  }, []);",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ },
+ {
+  "id": "Q-7 the mount report from the first render's onChange",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "  useEffect(() => { latestOnChange.current(reported.current); }, []);",
+  "new": "  useEffect(() => { onChange(reported.current); }, []);",
+  "tests": [
+   "src/components/SlateEditor"
+  ]
+ }
+]

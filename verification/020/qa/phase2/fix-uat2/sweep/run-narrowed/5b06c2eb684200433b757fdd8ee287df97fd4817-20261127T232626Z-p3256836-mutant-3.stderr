@@ -1,0 +1,532 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n‘' to be '``\n‘' // Object.is equality
+
+- Expected
++ Received
+
+- ``
++ ```
+  ‘
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:71:35
+     69|     await pressKey(mounted, 'Backspace');
+     70|     await act(async () => { await Promise.resolve(); });
+     71|     expect(mounted.writes.at(-1)).toBe(`\`\`\n${quote}`);
+       |                                   ^
+     72|   });
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n’' to be '``\n’' // Object.is equality
+
+- Expected
++ Received
+
+- ``
++ ```
+  ’
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:71:35
+     69|     await pressKey(mounted, 'Backspace');
+     70|     await act(async () => { await Promise.resolve(); });
+     71|     expect(mounted.writes.at(-1)).toBe(`\`\`\n${quote}`);
+       |                                   ^
+     72|   });
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n“' to be '``\n“' // Object.is equality
+
+- Expected
++ Received
+
+- ``
++ ```
+  “
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:71:35
+     69|     await pressKey(mounted, 'Backspace');
+     70|     await act(async () => { await Promise.resolve(); });
+     71|     expect(mounted.writes.at(-1)).toBe(`\`\`\n${quote}`);
+       |                                   ^
+     72|   });
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > loaded is kept when a fence typed above it turns its line into a code line and back
+AssertionError: expected '```\n”' to be '``\n”' // Object.is equality
+
+- Expected
++ Received
+
+- ``
++ ```
+  ”
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx:71:35
+     69|     await pressKey(mounted, 'Backspace');
+     70|     await act(async () => { await Promise.resolve(); });
+     71|     expect(mounted.writes.at(-1)).toBe(`\`\`\n${quote}`);
+       |                                   ^
+     72|   });
+     73| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds
+AssertionError: expected [ 'xa🙂by\nz', [] ] to deeply equal [ 'xy\nza🙂b', [] ]
+
+- Expected
++ Received
+
+  [
+-   "xy
+- za🙂b",
++   "xa🙂by
++ z",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:94:98
+     92|     const data = await drag(mounted, dragged);
+     93|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+     94|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a code line's text inserts the copied text at the drop point, leaving lines a fresh load builds
+AssertionError: expected [ '```\nab\n```\nz', [] ] to deeply equal [ '```\n\n```\nzab', [] ]
+
+- Expected
++ Received
+
+  [
+    "```
+-
++ ab
+  ```
+- zab",
++ z",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:94:98
+     92|     const data = await drag(mounted, dragged);
+     93|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+     94|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     95|   });
+     96|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds
+AssertionError: expected [ '> a\n> >\nz', [] ] to deeply equal [ '> \nz> a\n> >', [] ]
+
+- Expected
++ Received
+
+  [
+-   "> 
+- z> a
+- > >",
++   "> a
++ > >
++ z",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:106:98
+    104|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    105|     const expected = '> \nz> a\n> >';
+    106|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    107|   });
+    108|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of data carrying a Slate fragment from elsewhere inserts its plain text alone
+AssertionError: expected [ 'z', [] ] to deeply equal [ 'zp', [] ]
+
+- Expected
++ Received
+
+  [
+-   "zp",
++   "z",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:117:94
+    115|     const { data } = dataTransfer({ 'text/plain': 'p', [FRAGMENT]: enc…
+    116|     await drop(mounted, range([[0, 0], 1], [[0, 0], 1]), (editor) => E…
+    117|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, 'zp…
+       |                                                                                              ^
+    118|   });
+    119| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut of a selected range in the mounted editor > copies the range's text and removes it from the message
+AssertionError: expected [ [ 'bc' ], 'abcd' ] to deeply equal [ [ 'bc' ], 'ad' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "bc",
+    ],
+-   "ad",
++   "abcd",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:126:88
+    124|     await act(async () => { Transforms.select(mounted.editor, range([[…
+    125|     await clipboardEvent(mounted, 'cut', dataTransfer().data);
+    126|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    127|   });
+    128| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > dropped at the end moves the emoji there, leaving lines a fresh load builds
+AssertionError: expected [ 'a🙂b', [] ] to deeply equal [ 'ab🙂', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab🙂",
++   "a🙂b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:176:98
+    174|     await drop(mounted, dragged, (editor) => Editor.end(editor, []), d…
+    175|     const expected = 'ab\u{1F642}';
+    176|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+    177|   });
+    178| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with the caret on an emoji element > hands the clipboard the emoji's source and leaves the text the key leaves
+AssertionError: expected [ [ '🙂' ], 'a🙂b' ] to deeply equal [ [ '🙂' ], 'ab' ]
+
+- Expected
++ Received
+
+  [
+    [
+      "🙂",
+    ],
+-   "ab",
++   "a🙂b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx:185:88
+    183|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+    184|     await clipboardEvent(mounted, kind, dataTransfer().data);
+    185|     expect([vi.mocked(copy).mock.calls.map((call) => call[0]), mounted…
+       |                                                                                        ^
+    186|   });
+    187| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending
+AssertionError: expected { updateDepth: +0, …(2) } to deeply equal { updateDepth: +0, …(2) }
+
+- Expected
++ Received
+
+  {
+    "pending": {
+-     "changes": 0,
+-     "commits": 0,
++     "changes": 1,
++     "commits": 1,
+    },
+    "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "updateDepth": 0,
+  }
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx:88:8
+     86|         commits: counts.commits - settled.commits,
+     87|       },
+     88|     }).toEqual({ updateDepth: 0, text: expected, pending: { changes: 0…
+       |        ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending
+AssertionError: expected { updateDepth: +0, …(2) } to deeply equal { updateDepth: +0, …(2) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "pending": {
+-     "changes": 0,
+-     "commits": 0,
++     "changes": 1,
++     "commits": 1,
+    },
+    "text": "
+  a
+  a
+  a
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx:88:8
+     86|         commits: counts.commits - settled.commits,
+     87|       },
+     88|     }).toEqual({ updateDepth: 0, text: expected, pending: { changes: 0…
+       |        ^
+     89|   });
+     90| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns
+AssertionError: expected '' to be 'a' // Object.is equality
+
+- Expected
++ Received
+
+- a
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:46:35
+     44|     expect(mounted.writes).toEqual(['']);
+     45|     await act(async () => { await Promise.resolve(); });
+     46|     expect(mounted.writes.at(-1)).toBe('a');
+       |                                   ^
+     47|   });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a plain line after a character is typed and deleted
+AssertionError: expected 'abx' to be 'ab' // Object.is equality
+
+Expected: "ab"
+Received: "abx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:77:35
+     75|     await pressKey(mounted, 'Backspace');
+     76|     await act(async () => { await Promise.resolve(); });
+     77|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     78|   });
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a quote line after a character is typed and deleted
+AssertionError: expected '> abx' to be '> ab' // Object.is equality
+
+Expected: "> ab"
+Received: "> abx"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:77:35
+     75|     await pressKey(mounted, 'Backspace');
+     76|     await act(async () => { await Promise.resolve(); });
+     77|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     78|   });
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a line holding an emoji after a character is typed and deleted
+AssertionError: expected 'a🙂x' to be 'a🙂' // Object.is equality
+
+Expected: "a🙂"
+Received: "a🙂x"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:77:35
+     75|     await pressKey(mounted, 'Backspace');
+     76|     await act(async () => { await Promise.resolve(); });
+     77|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     78|   });
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a code line after a character is typed and deleted
+AssertionError: expected '```\nab\n```x' to be '```\nab\n```' // Object.is equality
+
+- Expected
++ Received
+
+  ```
+  ab
+- ```
++ ```x
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:77:35
+     75|     await pressKey(mounted, 'Backspace');
+     76|     await act(async () => { await Promise.resolve(); });
+     77|     expect(mounted.writes.at(-1)).toBe(text);
+       |                                   ^
+     78|   });
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '> ab', [] ] to deeply equal [ 'ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
++   "> ab",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:92:98
+     90|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     91|     await pressKey(mounted, 'Backspace');
+     92|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '>>> a\nb', [] ] to deeply equal [ 'a\nb', [] ]
+
+- Expected
++ Received
+
+  [
+-   "a
++   ">>> a
+  b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:92:98
+     90|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     91|     await pressKey(mounted, 'Backspace');
+     92|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '>>> a\nb', [] ] to deeply equal [ '>>> ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   ">>> ab",
++   ">>> a
++ b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:92:98
+     90|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     91|     await pressKey(mounted, 'Backspace');
+     92|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ '```\nx\n```', [] ] to deeply equal [ '```x\n```', [] ]
+
+- Expected
++ Received
+
+  [
+-   "```x
++   "```
++ x
+  ```",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:92:98
+     90|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     91|     await pressKey(mounted, 'Backspace');
+     92|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds
+AssertionError: expected [ 'a\nb', [] ] to deeply equal [ 'ab', [] ]
+
+- Expected
++ Received
+
+  [
+-   "ab",
++   "a
++ b",
+    [],
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:92:98
+     90|     await act(async () => { Transforms.select(mounted.editor, Editor.s…
+     91|     await pressKey(mounted, 'Backspace');
+     92|     expect([mounted.writes.at(-1), loadedShapeDifferences(mounted, exp…
+       |                                                                                                  ^
+     93|   });
+     94|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a full-markdown editor adds a line at the caret
+AssertionError: expected [ 'ab', 2 ] to deeply equal [ 'a\nb', 2 ]
+
+- Expected
++ Received
+
+  [
+-   "a
+- b",
++   "ab",
+    2,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:114:69
+    112|     await pressKey(mounted, 'Enter');
+    113|     await act(async () => { await Promise.resolve(); });
+    114|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+    115|   });
+    116| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
+

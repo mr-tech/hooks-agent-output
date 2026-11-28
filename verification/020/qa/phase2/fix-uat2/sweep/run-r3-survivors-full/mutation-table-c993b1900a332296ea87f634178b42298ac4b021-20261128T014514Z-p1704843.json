@@ -1,0 +1,132 @@
+{
+ "sha": "c993b1900a332296ea87f634178b42298ac4b021",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/r3-survivors-full-c993b19.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/r3-survivors-full-c993b19.json",
+   "blob": "83908456a17e503368a2e5ade31ee1fecf0b0ed5"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-control-1.stderr",
+   "seconds": 252.75,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 5609,
+   "tests": [],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "onClick.ts:12:if-false",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 12,
+    "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5609,
+   "control_tests_run": 5609,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 238.68,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-1.stderr"
+  },
+  {
+   "id": "R-1 the selection made backwards (anchor after the emoji)",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5609,
+   "control_tests_run": 5609,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 241.49,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-2.stderr"
+  },
+  {
+   "id": "R-4 the Node guard dropped",
+   "run": "mutant-3",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5609,
+   "control_tests_run": 5609,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 266.89,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-3.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-3.stderr"
+  },
+  {
+   "id": "Q-7 the mount report from the first render's onChange",
+   "run": "mutant-4",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 5609,
+   "control_tests_run": 5609,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 263.13,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-4.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-survivors-full/c993b1900a332296ea87f634178b42298ac4b021-20261128T014514Z-p1704843-mutant-4.stderr"
+  }
+ ],
+ "score": "0 of 4 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; r3-survivors-full-c993b19.json (blob 83908456a17e503368a2e5ade31ee1fecf0b0ed5))"
+}

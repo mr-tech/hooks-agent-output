@@ -1,0 +1,495 @@
+{
+ "sha": "c993b1900a332296ea87f634178b42298ac4b021",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/r3-c993b19.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/r3-c993b19.json",
+   "blob": "7a595d400dc16d78b97569088d5d55db3ae72d5d"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[\"src/components/SlateEditor\"]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-control-1.stderr",
+   "seconds": 137.92,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 2405,
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "onClick.ts:10:if-false",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 10,
+    "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a triple click on the picture selects its whole line"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 147.63,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-1.stderr"
+  },
+  {
+   "id": "onClick.ts:10:>=",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": ">=",
+    "line": 10,
+    "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a triple click on the picture selects its whole line"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 138.85,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-2.stderr"
+  },
+  {
+   "id": "onClick.ts:10:||",
+   "run": "mutant-3",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 10,
+    "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a triple click on the picture selects its whole line"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 132.68,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-3.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-3.stderr"
+  },
+  {
+   "id": "onClick.ts:10:not",
+   "run": "mutant-4",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "not",
+    "line": 10,
+    "text": "if (event.detail >= TRIPLE_CLICK || !(event.target instanceof Node)) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on content selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedDescription selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedTitle selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the first of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the second of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line start",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line end",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one on a second line",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a Unicode emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an emoji typed as a name drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an animated custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a double click on the picture selects the emoji"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 131.68,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-4.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-4.stderr"
+  },
+  {
+   "id": "onClick.ts:12:if-false",
+   "run": "mutant-5",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 12,
+    "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 131.73,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-5.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-5.stderr"
+  },
+  {
+   "id": "onClick.ts:12:||",
+   "run": "mutant-6",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 12,
+    "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click that lands on no emoji leaves the caret where it was > on a line's text with an emoji on each side"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 133.03,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-6.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-6.stderr"
+  },
+  {
+   "id": "onClick.ts:12:not",
+   "run": "mutant-7",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "not",
+    "line": 12,
+    "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on content selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedDescription selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedTitle selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the first of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the second of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line start",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line end",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one on a second line",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a Unicode emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an emoji typed as a name drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an animated custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a double click on the picture selects the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click that lands on no emoji leaves the caret where it was > on a line's text with an emoji on each side"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 132.1,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-7.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-7.stderr"
+  },
+  {
+   "id": "withPasses.ts:314:not",
+   "run": "mutant-8",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "not",
+    "line": 314,
+    "text": "editor.isSelectable = (element) => !isEmojiElement(element) && isSelectable(element);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": null,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "failing_titles": [],
+   "exit": -9,
+   "timedOut": true,
+   "seconds": 1200.2,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-8.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-8.stderr"
+  },
+  {
+   "id": "withPasses.ts:314:&&",
+   "run": "mutant-9",
+   "file": "src/components/SlateEditor/utils/withPasses.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "&&",
+    "line": 314,
+    "text": "editor.isSelectable = (element) => !isEmojiElement(element) && isSelectable(element);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press beside an emoji on content, read press by press by the key typed after it > a second Left crosses the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press beside an emoji on embedDescription, read press by press by the key typed after it > a second Left crosses the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press beside an emoji on embedTitle, read press by press by the key typed after it > a second Left crosses the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press beside an emoji on content, read press by press by the key typed after it > a second Right crosses the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press beside an emoji on embedDescription, read press by press by the key typed after it > a second Right crosses the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press beside an emoji on embedTitle, read press by press by the key typed after it > a second Right crosses the emoji",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press costs one press per character and one per emoji > two Lefts from the end of two emoji side by side stop between them",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press costs one press per character and one per emoji > three Lefts from the end of two emoji side by side cross both",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press costs one press per character and one per emoji > two Rights from the start of two emoji side by side stop between them",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press costs one press per character and one per emoji > three Rights from the start of two emoji side by side cross both",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press costs one press per character and one per emoji > two Lefts from a line start cross the line break and the emoji before it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.arrows-cross-emoji.test.tsx > an arrow press costs one press per character and one per emoji > two Rights from a line end cross the line break and the emoji after it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 130.28,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-9.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-9.stderr"
+  },
+  {
+   "id": "R-1 the selection made backwards (anchor after the emoji)",
+   "run": "mutant-10",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 125.23,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-10.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-10.stderr"
+  },
+  {
+   "id": "R-2 the default not prevented, so slate-react's void click runs too",
+   "run": "mutant-11",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on content selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedDescription selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedTitle selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the first of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the second of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line start",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line end",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one on a second line",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a Unicode emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an emoji typed as a name drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an animated custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a double click on the picture selects the emoji"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 125.22,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-11.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-11.stderr"
+  },
+  {
+   "id": "R-3 only the void selected, not the range around it",
+   "run": "mutant-12",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on content selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedDescription selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedTitle selects the emoji > a key typed next replaces it, and the key after lands after the first",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the first of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the second of two side by side",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line start",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line end",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one on a second line",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a Unicode emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an emoji typed as a name drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an animated custom emoji drawn as a picture selects it",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a double click on the picture selects the emoji"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 138.42,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-12.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-12.stderr"
+  },
+  {
+   "id": "R-4 the Node guard dropped",
+   "run": "mutant-13",
+   "file": "src/components/SlateEditor/utils/onClick.ts",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 125.95,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-13.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-13.stderr"
+  },
+  {
+   "id": "Q-5 the onChange of the first render, not the latest",
+   "run": "mutant-14",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands a write to the onChange the editor was last rendered with, not the one it was mounted with"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 138.99,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-14.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-14.stderr"
+  },
+  {
+   "id": "Q-7 the mount report from the first render's onChange",
+   "run": "mutant-15",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2405,
+   "control_tests_run": 2405,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 140.49,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-15.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-r3-narrowed/c993b1900a332296ea87f634178b42298ac4b021-20261128T005110Z-p730054-mutant-15.stderr"
+  }
+ ],
+ "score": "11 of 15 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; r3-c993b19.json (blob 7a595d400dc16d78b97569088d5d55db3ae72d5d))"
+}

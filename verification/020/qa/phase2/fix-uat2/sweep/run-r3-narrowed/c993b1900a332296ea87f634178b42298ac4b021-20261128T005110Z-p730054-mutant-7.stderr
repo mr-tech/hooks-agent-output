@@ -1,0 +1,256 @@
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on content selects the emoji > a key typed next replaces it, and the key after lands after the first
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedDescription selects the emoji > a key typed next replaces it, and the key after lands after the first
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click on an emoji picture on embedTitle selects the emoji > a key typed next replaces it, and the key after lands after the first
+AssertionError: expected [ 'a🙂b', 'a🙂b' ] to deeply equal [ 'avb', 'avzb' ]
+
+- Expected
++ Received
+
+  [
+-   "avb",
+-   "avzb",
++   "a🙂b",
++   "a🙂b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:26:47
+     24|     const replaced = mounted.writes.at(-1);
+     25|     await pressCharacter(mounted, 'z');
+     26|     expect([replaced, mounted.writes.at(-1)]).toEqual(['avb', 'avzb']);
+       |                                               ^
+     27|   });
+     28|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the first of two side by side
+AssertionError: expected 'a🙂🙂b' to be 'av🙂b' // Object.is equality
+
+Expected: "av🙂b"
+Received: "a🙂🙂b"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:50:35
+     48|     await clickPicture(mounted, index);
+     49|     await pressCharacter(mounted, 'v');
+     50|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > the second of two side by side
+AssertionError: expected 'a🙂🙂b' to be 'a🙂vb' // Object.is equality
+
+Expected: "a🙂vb"
+Received: "a🙂🙂b"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:50:35
+     48|     await clickPicture(mounted, index);
+     49|     await pressCharacter(mounted, 'v');
+     50|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line start
+AssertionError: expected '🙂b' to be 'vb' // Object.is equality
+
+Expected: "vb"
+Received: "🙂b"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:50:35
+     48|     await clickPicture(mounted, index);
+     49|     await pressCharacter(mounted, 'v');
+     50|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one at the line end
+AssertionError: expected 'a🙂' to be 'av' // Object.is equality
+
+Expected: "av"
+Received: "a🙂"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:50:35
+     48|     await clickPicture(mounted, index);
+     49|     await pressCharacter(mounted, 'v');
+     50|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > one on a second line
+AssertionError: expected 'a\nb🙂c' to be 'a\nbvc' // Object.is equality
+
+- Expected
++ Received
+
+  a
+- bvc
++ b🙂c
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:50:35
+     48|     await clickPicture(mounted, index);
+     49|     await pressCharacter(mounted, 'v');
+     50|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     51|   });
+     52|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a Unicode emoji drawn as a picture selects it
+AssertionError: expected [ 1, 'a🙂b' ] to deeply equal [ 1, 'avb' ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   "avb",
++   "a🙂b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:63:44
+     61|     await clickPicture(mounted, 0);
+     62|     await pressCharacter(mounted, 'v');
+     63|     expect([drawn, mounted.writes.at(-1)]).toEqual([1, 'avb']);
+       |                                            ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an emoji typed as a name drawn as a picture selects it
+AssertionError: expected [ 1, 'a:smile:b' ] to deeply equal [ 1, 'avb' ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   "avb",
++   "a:smile:b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:63:44
+     61|     await clickPicture(mounted, 0);
+     62|     await pressCharacter(mounted, 'v');
+     63|     expect([drawn, mounted.writes.at(-1)]).toEqual([1, 'avb']);
+       |                                            ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on a custom emoji drawn as a picture selects it
+AssertionError: expected [ 1, 'a<:n:123>b' ] to deeply equal [ 1, 'avb' ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   "avb",
++   "a<:n:123>b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:63:44
+     61|     await clickPicture(mounted, 0);
+     62|     await pressCharacter(mounted, 'v');
+     63|     expect([drawn, mounted.writes.at(-1)]).toEqual([1, 'avb']);
+       |                                            ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a click on an animated custom emoji drawn as a picture selects it
+AssertionError: expected [ 1, 'a<a:n:123>b' ] to deeply equal [ 1, 'avb' ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   "avb",
++   "a<a:n:123>b",
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:63:44
+     61|     await clickPicture(mounted, 0);
+     62|     await pressCharacter(mounted, 'v');
+     63|     expect([drawn, mounted.writes.at(-1)]).toEqual([1, 'avb']);
+       |                                            ^
+     64|   });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click selects only the emoji it lands on > a double click on the picture selects the emoji
+AssertionError: expected 'a🙂b' to be 'avb' // Object.is equality
+
+Expected: "avb"
+Received: "a🙂b"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:70:35
+     68|     await clickPicture(mounted, 0, 2);
+     69|     await pressCharacter(mounted, 'v');
+     70|     expect(mounted.writes.at(-1)).toBe('avb');
+       |                                   ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx > a click that lands on no emoji leaves the caret where it was > on a line's text with an emoji on each side
+AssertionError: expected 'a🙂b🙂c' to be 'a🙂b🙂cv' // Object.is equality
+
+Expected: "a🙂b🙂cv"
+Received: "a🙂b🙂c"
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx:92:35
+     90|     await act(async () => { target(mounted.element).dispatchEvent(new …
+     91|     await pressCharacter(mounted, 'v');
+     92|     expect(mounted.writes.at(-1)).toBe(expected);
+       |                                   ^
+     93|   });
+     94| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: Cannot get the previous path of a first child path [0,0] because it would result in a negative index.
+ ❯ Object.previous node_modules/.pnpm/slate@0.123.0/node_modules/slate/dist/index.js:278:13
+ ❯ src/components/SlateEditor/utils/onClick.ts:14:42
+ ❯ isEventHandled node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:4280:35
+ ❯ node_modules/.pnpm/slate-react@0.123.0_react-dom@19.2.4_react@19.2.4__react@19.2.4_slate-dom@0.123.0_slate@0.123.0__slate@0.123.0/node_modules/slate-react/dist/index.js:3749:59
+ ❯ executeDispatch node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19116:9
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:874:13
+ ❯ processDispatchQueue node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19166:19
+ ❯ node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19767:9
+ ❯ batchedUpdates$1 node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:3255:40
+ ❯ dispatchEventForPluginEventSystem node_modules/.pnpm/react-dom@19.2.4_react@19.2.4/node_modules/react-dom/cjs/react-dom-client.development.js:19320:7
+
+This error originated in "src/components/SlateEditor/__tests__/SlateEditor.click-selects-emoji.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "on a line's text". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+

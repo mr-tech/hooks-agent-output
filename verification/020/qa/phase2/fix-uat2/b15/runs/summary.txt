@@ -1,0 +1,18 @@
+base runs 10 live 10 width [1280] mobileUA 0
+  limb1 #185 page errors per run [0, 0, 0, 3, 0, 3, 1, 2, 0, 1] runs with any 5
+  limb2 #185 console errors per run [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  limb3 fallback per run [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  limb4 consistent rows per run [10, 10, 10, 10, 10, 10, 10, 10, 10, 10] of [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  Control+Home reached line 0, rows per run [2, 2, 1, 2, 2, 0, 1, 1, 0, 1]
+  clean runs 5
+  page-error messages ['Minified React error #185; visit https://react.dev/errors/185 for the full message or use ']
+  walk sha256 ['51f7a110b3eb']
+fix runs 10 live 10 width [1280] mobileUA 0
+  limb1 #185 page errors per run [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] runs with any 0
+  limb2 #185 console errors per run [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  limb3 fallback per run [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  limb4 consistent rows per run [10, 10, 10, 10, 10, 9, 10, 10, 10, 9] of [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  Control+Home reached line 0, rows per run [10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+  clean runs 8
+  page-error messages []
+  walk sha256 ['51f7a110b3eb']

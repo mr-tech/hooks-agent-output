@@ -1,0 +1,38 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/1192abe9-a509-4b54-85c0-6999ccc4b40c/scratchpad/sweep-work/narrowed/20261127T232626Z-p3256836/mutant-6
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (26 tests | 12 failed) 30080ms
+     × hands the message one write per typed character, each the text so far 43ms
+     × hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns 12ms
+     × hands the message the loaded text of a plain line after a character is typed and deleted 16ms
+     × hands the message the loaded text of a quote line after a character is typed and deleted 8ms
+     × hands the message the loaded text of a line holding an emoji after a character is typed and deleted 12ms
+     × hands the message the loaded text of a code line after a character is typed and deleted 14ms
+     × Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds 10ms
+     × Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 9ms
+     × Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds 10ms
+     × Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds 8ms
+     × Enter in a full-markdown editor adds a line at the caret 9ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx (2 tests | 2 failed) 1705ms
+     × 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending 662ms
+     × 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending 1042ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx (46 tests | 4 failed) 748ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 38ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 26ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 36ms
+     × loaded is kept when a fence typed above it turns its line into a code line and back 21ms
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx (17 tests | 7 failed) 502ms
+     × of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds 52ms
+     × of a code line's text inserts the copied text at the drop point, leaving lines a fresh load builds 22ms
+     × of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds 44ms
+     × of data carrying a Slate fragment from elsewhere inserts its plain text alone 9ms
+     × copies the range's text and removes it from the message 15ms
+     × dropped at the end moves the emoji there, leaving lines a fresh load builds 32ms
+     × hands the clipboard the emoji's source and leaves the text the key leaves 26ms
+
+ Test Files  4 failed | 39 passed (43)
+      Tests  25 failed | 2331 passed (2356)
+   Start at  23:41:29
+   Duration  139.31s (transform 2.11s, setup 152ms, import 19.09s, tests 234.44s, environment 17.79s)
+

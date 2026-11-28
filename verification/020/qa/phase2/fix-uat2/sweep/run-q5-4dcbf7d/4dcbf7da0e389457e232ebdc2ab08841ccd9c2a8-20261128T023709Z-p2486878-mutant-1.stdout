@@ -1,0 +1,11 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/1192abe9-a509-4b54-85c0-6999ccc4b40c/scratchpad/sweep-work-q5/20261128T023709Z-p2486878/mutant-1
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (27 tests | 1 failed) 27746ms
+     × hands a write to the onChange the editor was last rendered with, not the one it was mounted with 18ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  02:37:44
+   Duration  29.97s (transform 492ms, setup 22ms, import 1.35s, tests 27.75s, environment 692ms)
+

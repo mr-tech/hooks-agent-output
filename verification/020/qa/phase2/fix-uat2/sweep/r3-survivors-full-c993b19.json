@@ -1,0 +1,29 @@
+[
+ {
+  "id": "onClick.ts:12:if-false",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " if (E",
+  "new": " if (false && E",
+  "op": "if-false",
+  "line": 12,
+  "text": "if (Editor.isEditor(node) || !isEmojiElement(node)) return;"
+ },
+ {
+  "id": "R-1 the selection made backwards (anchor after the emoji)",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": "Transforms.select(editor, Editor.range(editor, before, Editor.start(editor, Path.next(path))));",
+  "new": "Transforms.select(editor, { anchor: Editor.start(editor, Path.next(path)), focus: before });"
+ },
+ {
+  "id": "R-4 the Node guard dropped",
+  "file": "src/components/SlateEditor/utils/onClick.ts",
+  "old": " || !(event.target instanceof Node)) return;",
+  "new": ") return;"
+ },
+ {
+  "id": "Q-7 the mount report from the first render's onChange",
+  "file": "src/components/SlateEditor/index.tsx",
+  "old": "  useEffect(() => { latestOnChange.current(reported.current); }, []);",
+  "new": "  useEffect(() => { onChange(reported.current); }, []);"
+ }
+]

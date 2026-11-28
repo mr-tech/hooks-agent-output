@@ -1,0 +1,321 @@
+{
+ "sha": "5b06c2eb684200433b757fdd8ee287df97fd4817",
+ "repo": "/usr/local/bin/hooks/website",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/narrowed-5b06c2e.json",
+ "command": [
+  "npx",
+  "vitest",
+  "run",
+  "--project",
+  "node",
+  "--project",
+  "dom",
+  "--maxWorkers=2"
+ ],
+ "env": {},
+ "deps": [
+  "node_modules"
+ ],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 1200.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/narrowed-5b06c2e.json",
+   "blob": "480e734b50f48fac403a43a6afd4973871ad4e22"
+  },
+  {
+   "kind": "dep",
+   "path": "node_modules",
+   "blob": null,
+   "note": "directory, not hashed"
+  }
+ ],
+ "controls": {
+  "[\"src/components/SlateEditor\"]": {
+   "id": "control-1",
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-control-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-control-1.stderr",
+   "seconds": 131.39,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 2356,
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "index.tsx:68:if-false",
+   "run": "mutant-1",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 68,
+    "text": "if (text === reported.current) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no further write when a paste over the whole text leaves the text as it was"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 143.46,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-1.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-1.stderr"
+  },
+  {
+   "id": "index.tsx:68:===",
+   "run": "mutant-2",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 68,
+    "text": "if (text === reported.current) return;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": null,
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 173.01,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-2.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-2.stderr"
+  },
+  {
+   "id": "Q-1 the report arrives two tasks late",
+   "run": "mutant-3",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "AC-2.4 member limb (b): a report still pending after one task must redden the settle case"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a code line's text inserts the copied text at the drop point, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of data carrying a Slate fragment from elsewhere inserts its plain text alone",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut of a selected range in the mounted editor > copies the range's text and removes it from the message",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > dropped at the end moves the emoji there, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with the caret on an emoji element > hands the clipboard the emoji's source and leaves the text the key leaves",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a plain line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a quote line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a line holding an emoji after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a code line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a full-markdown editor adds a line at the caret"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 166.75,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-3.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-3.stderr"
+  },
+  {
+   "id": "Q-2 the report inside a transition",
+   "run": "mutant-4",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "QAF-22 deferral form: startTransition"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 139.12,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-4.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-4.stderr"
+  },
+  {
+   "id": "Q-3 the report deferred to a microtask",
+   "run": "mutant-5",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "QAF-22 deferral form; the implementer's survivor, re-run"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 145.97,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-5.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-5.stderr"
+  },
+  {
+   "id": "Q-4 the effect hop restored behind a timer",
+   "run": "mutant-6",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "QAF-22 hiding form: the passive-effect report, deferred to a timer"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left single quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right single quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a left double quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.curly-quotes-kept.test.tsx > a right double quote > loaded is kept when a fence typed above it turns its line into a code line and back",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range holding an emoji element inserts the copied text at the drop point, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a code line's text inserts the copied text at the drop point, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of a range ending in a carried quote marker inserts no carried marker, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drop inside the mounted editor > of data carrying a Slate fragment from elsewhere inserts its plain text alone",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut of a selected range in the mounted editor > copies the range's text and removes it from the message",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a drag of one emoji picture in the mounted editor > dropped at the end moves the emoji there, leaving lines a fresh load builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.drag-drop-and-copy.test.tsx > a cut with the caret on an emoji element > hands the clipboard the emoji's source and leaves the text the key leaves",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 200 letters reach the message with no update past React's nested-update limit, and leave no change or commit pending",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-keys-settle.test.tsx > keys typed into an editor whose message stores each text it reports, each key in its own task as a browser delivers them > 100 line breaks, each followed by a letter reach the message with no update past React's nested-update limit, and leave no change or commit pending",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message one write per typed character, each the text so far",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message no write for a character typed in a synchronous act, because the editor reports its change after the act returns",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a plain line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a quote line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a line holding an emoji after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing back to the loaded text > hands the message the loaded text of a code line after a character is typed and deleted",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a quote line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of the opening line of a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a line inside a multi-line quote hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a code line inside a fence opened on a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Backspace at the start of the text of a plain line hands the message the text the quote table gives, in the lines a load of it builds",
+    "|dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > keys pressed on the mounted editable, read as the message receives them > Enter in a full-markdown editor adds a line at the caret"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 140.65,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-6.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-6.stderr"
+  },
+  {
+   "id": "Q-5 the onChange of the first render, not the latest",
+   "run": "mutant-7",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "useLatest's guard: the report reaches the parent's current onChange"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 145.48,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-7.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-7.stderr"
+  },
+  {
+   "id": "Q-6 the text remembered after the report, not before",
+   "run": "mutant-8",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "coupling: reported.current set before the call (a re-entrant report)"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 141.72,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-8.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-8.stderr"
+  },
+  {
+   "id": "Q-7 the mount report from the first render's onChange",
+   "run": "mutant-9",
+   "file": "src/components/SlateEditor/index.tsx",
+   "tests": [
+    "src/components/SlateEditor"
+   ],
+   "carried": {
+    "why": "the mount report reads the latest onChange"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 2356,
+   "control_tests_run": 2356,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 133.48,
+   "stdout": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-9.stdout",
+   "stderr": "/usr/local/bin/hooks/agent-output/verification/020/qa/phase2/fix-uat2/sweep/run-narrowed/5b06c2eb684200433b757fdd8ee287df97fd4817-20261127T232626Z-p3256836-mutant-9.stderr"
+  }
+ ],
+ "score": "4 of 9 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; narrowed-5b06c2e.json (blob 480e734b50f48fac403a43a6afd4973871ad4e22))"
+}
