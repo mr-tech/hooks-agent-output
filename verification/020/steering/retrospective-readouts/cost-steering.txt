@@ -1,0 +1,44 @@
+chain: sessions matching '*steering-020' or '*steering-020-<n>' from 2026-11-26T02:15 to 2026-11-28T04:17
+9 of 10 resolved from the registry cache (live entry gone): steering-020, steering-020, steering-020, steering-020, steering-020, steering-020, steering-020, steering-020, steering-020
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+steering-020 [8cba4a2f]       claude-opus,claude-sonn     65       144  12,086,615    103,714    44,897     3.87
+  own                         claude-opus                 55       124  11,833,878     69,103    39,118     3.70
+  general-purpose-sonnet      claude-sonn                 10        20     252,737     34,611     5,779     0.17
+                                main 55 req $3.70 · subagent 10 req $0.17 · cached seen 2026-11-26T02:39:37Z
+steering-020 [e7130837]       claude-opus,claude-sonn    187       444  25,315,330    325,551   100,049     8.54
+  own                         claude-opus                149       362  24,216,818    183,417    76,483     7.84
+  general-purpose-sonnet      claude-sonn                 38        82   1,098,512    142,134    23,566     0.70
+                                main 149 req $7.84 · subagent 38 req $0.70 · cached seen 2026-11-26T02:42:23Z
+steering-020 [1de36833]       claude-opus,claude-sonn    214       518  31,304,186    670,880   110,213    10.80
+  own                         claude-opus                167       406  28,758,508    207,792    86,621     9.15
+  general-purpose-sonnet      claude-sonn                 47       112   2,545,678    463,088    23,592     1.65
+                                main 167 req $9.15 · subagent 47 req $1.65 · cached seen 2026-11-26T06:20:18Z
+steering-020 [efd0fd40]       claude-opus,claude-sonn    129       306  22,084,245    219,083    79,946     7.58
+  own                         claude-opus                125       298  22,022,356    191,507    77,075     7.48
+  general-purpose-sonnet      claude-sonn                  4         8      61,889     27,576     2,871     0.10
+                                main 125 req $7.48 · subagent 4 req $0.10 · cached seen 2026-11-26T13:24:02Z
+steering-020 [306a1349]       claude-opus                155       368  25,547,148    195,640    83,741     8.35
+                                main 155 req $8.35 · cached seen 2026-11-26T17:52:24Z
+steering-020 [81da4376]       claude-opus                141       340  23,321,389    191,601    69,944     7.60
+                                main 141 req $7.60 · cached seen 2026-11-27T03:14:49Z
+steering-020 [6abbc9e0]       claude-opus,claude-sonn    167       369  25,722,541    277,368    99,815     8.82
+  own                         claude-opus                143       321  25,178,974    211,880    87,174     8.48
+  general-purpose-sonnet      claude-sonn                 24        48     543,567     65,488    12,641     0.34
+                                main 143 req $8.48 · subagent 24 req $0.34 · cached seen 2026-11-27T12:29:09Z
+steering-020 [4bdc5c87]       claude-opus,claude-sonn    223       520  35,975,050    372,491   122,993    11.56
+  own                         claude-opus                182       434  34,687,282    238,081   102,334    10.89
+  browser-walker              claude-sonn                 32        68   1,104,461    106,622    16,140     0.54
+  general-purpose-sonnet      claude-sonn                  9        18     183,307     27,788     4,519     0.13
+                                main 182 req $10.89 · subagent 41 req $0.67 · cached seen 2026-11-27T14:29:21Z
+steering-020 [b783f6e9]       claude-opus,claude-sonn    167       393  27,849,903    236,960    92,080     9.10
+  own                         claude-opus                157       373  27,645,020    209,784    88,064     8.97
+  general-purpose-sonnet      claude-sonn                 10        20     204,883     27,176     4,016     0.13
+                                main 157 req $8.97 · subagent 10 req $0.13 · cached seen 2026-11-27T22:29:36Z
+steering-020 [e8967a0d]       claude-opus                 65       162   7,416,127     92,146    27,308     2.77
+                                main 65 req $2.77 · cached seen 2026-11-28T03:37:47Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                     1513     3,564 236,622,534  2,685,434   830,986    78.99
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp

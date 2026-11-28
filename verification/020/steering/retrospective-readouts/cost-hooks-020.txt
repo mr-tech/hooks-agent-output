@@ -1,0 +1,106 @@
+chain: sessions matching '*hooks-020' or '*hooks-020-<n>' from 2026-11-26T02:15 to 2026-11-28T04:17
+33 of 33 resolved from the registry cache (live entry gone): analyst-hooks-020, analyst-hooks-020, analyst-hooks-020, architect-hooks-020, architect-hooks-020, architect-hooks-020, code-reviewer-hooks-020, code-reviewer-hooks-020, code-reviewer-hooks-020, critic-hooks-020, critic-hooks-020, critic-hooks-020, critic-hooks-020, critic-hooks-020, devops-hooks-020, devops-hooks-020, implementer-hooks-020, implementer-hooks-020, implementer-hooks-020, implementer-hooks-020, implementer-hooks-020, implementer-hooks-020, planner-hooks-020, planner-hooks-020, planner-hooks-020, planner-hooks-020, planner-hooks-020, planner-hooks-020, qa-hooks-020, qa-hooks-020, qa-hooks-020, qa-hooks-020, uat-hooks-020
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+analyst-hooks-020 [99eee77b]  claude-haik,claude-opus    209       426  45,410,729    585,785   206,055    16.06
+  own                         claude-opus                142       292  42,728,803    422,123   161,402    15.15
+  browser-walker              claude-sonn                 41        82   1,908,888     73,415    21,271     0.59
+  general-purpose             claude-haik                 11        22     282,091     36,684    10,938     0.01
+  general-purpose-sonnet      claude-sonn                 15        30     490,947     53,563    12,444     0.31
+                                main 142 req $15.15 · subagent 67 req $0.91 · cached seen 2026-11-26T03:15:33Z
+analyst-hooks-020 [9e920de9]  claude-opus,claude-sonn    208       480  43,047,405    341,312   151,685    14.26
+  own                         claude-opus                206       476  43,029,362    322,038   151,141    14.21
+  general-purpose-sonnet      claude-sonn                  2         4      18,043     19,274       544     0.06
+                                main 206 req $14.21 · subagent 2 req $0.06 · cached seen 2026-11-26T03:55:04Z
+analyst-hooks-020 [fcb4c1c2]  claude-opus                 93       231  10,671,780     98,367    21,860     3.36
+                                main 93 req $3.36 · cached seen 2026-11-26T10:11:40Z
+architect-hooks-02 [08015234] claude-opus                125       274  32,324,878    356,585    86,255    11.04
+                                main 125 req $11.04 · cached seen 2026-11-26T02:34:06Z
+architect-hooks-02 [2dbeb1ac] claude-opus                 80       186  13,277,890    189,616    37,390     4.92
+                                main 80 req $4.92 · cached seen 2026-11-26T06:44:15Z
+architect-hooks-02 [ab8a772a] claude-opus                131       300  26,918,129    249,035    55,873     8.49
+                                main 131 req $8.49 · cached seen 2026-11-27T13:24:43Z
+code-reviewer-hook [017e1e33] claude-opus                105       222  25,956,640    312,839    97,897     9.65
+                                main 105 req $9.65 · cached seen 2026-11-27T02:06:07Z
+code-reviewer-hook [678c8fb5] claude-opus                235       546  58,066,687    355,696   133,060    17.12
+                                main 235 req $17.12 · cached seen 2026-11-27T02:55:25Z
+code-reviewer-hook [7254f5b9] claude-opus                 76       171   9,244,453    124,902    43,120     3.71
+                                main 76 req $3.71 · cached seen 2026-11-28T00:30:16Z
+critic-hooks-020 [fda0a97e]   claude-fabl,claude-haik     96       196  19,414,316    664,684   257,317    35.68
+  own                         claude-fabl                 53       110  17,840,720    432,963   171,272    35.06
+  general-purpose             claude-haik                 33        66   1,118,424    133,237    58,984     0.06
+  general-purpose-sonnet      claude-sonn                 10        20     455,172     98,484    27,061     0.56
+                                main 53 req $35.06 · subagent 43 req $0.62 · cached seen 2026-11-26T02:34:06Z
+critic-hooks-020 [3e5d5b06]   claude-fabl                 95       222  25,522,975    356,149    94,665    37.38
+                                main 95 req $37.38 · cached seen 2026-11-26T03:03:29Z
+critic-hooks-020 [6c304a90]   claude-fabl                113       274  26,721,530    233,392    60,360    34.41
+                                main 113 req $34.41 · cached seen 2026-11-26T10:47:30Z
+critic-hooks-020 [b389448d]   claude-fabl                 85       192  21,641,128    303,848    81,841    31.81
+                                main 85 req $31.81 · cached seen 2026-11-27T13:14:31Z
+critic-hooks-020 [41154119]   claude-fabl                 63       146  13,814,610    259,461    64,213    22.22
+                                main 63 req $22.22 · cached seen 2026-11-27T17:53:54Z
+devops-hooks-020 [a5fe1420]   claude-sonn                176       365  36,577,173    593,225   137,195     6.93
+  own                         claude-sonn                117       245  26,159,269    276,543    89,653     4.62
+  general-purpose-sonnet      claude-sonn                 59       120  10,417,904    316,682    47,542     2.31
+                                main 117 req $4.62 · subagent 59 req $2.31 · cached seen 2026-11-28T03:32:45Z
+devops-hooks-020 [1dd260cf]   claude-sonn                 25        52   2,450,768    115,306    12,708     0.80
+  own                         claude-sonn                 21        44   2,395,386     95,509    10,710     0.73
+  general-purpose-sonnet      claude-sonn                  4         8      55,382     19,797     1,998     0.08
+                                main 21 req $0.73 · subagent 4 req $0.08 · cached seen 2026-11-28T04:00:04Z
+implementer-hooks- [0517b96a] claude-haik,claude-opus    502     1,053 160,525,513    938,950   403,453    41.97
+  own                         claude-opus                320       681 148,305,509    678,673   334,567    41.78
+  general-purpose             claude-haik                182       372  12,220,004    260,277    68,886     0.19
+                                main 320 req $41.78 · subagent 182 req $0.19 · cached seen 2026-11-26T17:19:09Z
+implementer-hooks- [86760c6f] claude-haik,claude-opus    191       404  39,830,295    441,698   147,883    12.93
+  own                         claude-opus                150       322  38,984,098    335,733   120,559    12.90
+  general-purpose             claude-haik                 41        82     846,197    105,965    27,324     0.04
+                                main 150 req $12.90 · subagent 41 req $0.04 · cached seen 2026-11-27T02:07:54Z
+implementer-hooks- [8aaa8787] claude-opus                 35        90   2,553,467     45,478     4,631     0.97
+                                main 35 req $0.97 · cached seen 2026-11-27T03:14:26Z
+implementer-hooks- [e4ba4099] claude-haik,claude-opus    252       526  61,410,477    476,219   195,083    18.65
+  own                         claude-opus                209       438  59,499,777    406,794   172,498    18.61
+  general-purpose             claude-haik                 43        88   1,910,700     69,425    22,585     0.04
+                                main 209 req $18.61 · subagent 43 req $0.04 · cached seen 2026-11-27T21:27:51Z
+implementer-hooks- [0b71bc46] claude-haik,claude-opus    150       315  27,540,999    352,741   117,449     9.35
+  own                         claude-opus                120       253  25,875,155    270,342    98,546     9.31
+  general-purpose             claude-haik                 30        62   1,665,844     82,399    18,903     0.04
+                                main 120 req $9.31 · subagent 30 req $0.04 · cached seen 2026-11-27T23:11:33Z
+implementer-hooks- [7cc796c2] claude-haik,claude-opus     70       152   7,973,437    170,657    41,654     3.28
+  own                         claude-opus                 57       124   7,642,843    136,449    32,189     3.26
+  general-purpose             claude-haik                 13        28     330,594     34,208     9,465     0.01
+                                main 57 req $3.26 · subagent 13 req $0.01 · cached seen 2026-11-28T00:20:03Z
+planner-hooks-020 [12a867f5]  claude-haik,claude-opus    106       229  23,024,549    394,260   115,258     8.99
+  own                         claude-opus                 85       187  22,205,600    335,095    92,222     8.97
+  general-purpose             claude-haik                 21        42     818,949     59,165    23,036     0.03
+                                main 85 req $8.97 · subagent 21 req $0.03 · cached seen 2026-11-26T02:28:50Z
+planner-hooks-020 [32260d60]  claude-opus                166       364  41,494,690    339,744   132,223    13.66
+                                main 166 req $13.66 · cached seen 2026-11-26T02:44:24Z
+planner-hooks-020 [6faf2d1a]  claude-opus                188       450  45,802,205    335,177   140,356    14.65
+                                main 188 req $14.65 · cached seen 2026-11-26T06:18:12Z
+planner-hooks-020 [48e22a78]  -                            0         0           0          0         0     0.00
+                                 · cached seen 2026-11-26T13:49:13Z
+planner-hooks-020 [9dd4b21e]  claude-opus                221       512  57,545,834    331,465   127,931    16.72
+                                main 221 req $16.72 · cached seen 2026-11-27T13:04:30Z
+planner-hooks-020 [cab2b349]  -                            0         0           0          0         0     0.00
+                                 · cached seen 2026-11-28T03:40:15Z
+qa-hooks-020 [c0ca8ee9]       claude-opus                139       304  30,737,537    312,676    91,527    10.48
+                                main 139 req $10.48 · cached seen 2026-11-26T02:34:06Z
+qa-hooks-020 [2f4e3387]       claude-haik,claude-opus    775     1,678 199,059,418  1,030,417   434,307    42.33
+  own                         claude-opus                388       894 153,949,108    623,613   299,146    41.77
+  general-purpose             claude-haik                387       784  45,110,310    406,804   135,161     0.57
+                                main 388 req $41.77 · subagent 387 req $0.57 · cached seen 2026-11-26T06:44:30Z
+qa-hooks-020 [1192abe9]       claude-haik,claude-opus    345       780  73,347,891    584,659   216,381    21.33
+  own                         claude-opus                305       694  72,383,934    381,384   187,387    21.28
+  general-purpose             claude-haik                 40        86     963,957    203,275    28,994     0.05
+                                main 305 req $21.28 · subagent 40 req $0.05 · cached seen 2026-11-27T13:05:38Z
+qa-hooks-020 [29b2a728]       claude-opus                 55       118   6,830,588    123,929    28,249     2.92
+                                main 55 req $2.92 · cached seen 2026-11-28T02:42:18Z
+uat-hooks-020                 claude-opus,claude-sonn    621     1,323  91,032,895  1,322,164   305,265    22.75
+  own                         claude-opus                178       427  44,545,692    330,307   101,686    13.59
+  browser-walker              claude-sonn                443       896  46,487,203    991,857   203,579     9.17
+                                main 178 req $13.59 · subagent 443 req $9.17 · cached seen 2026-11-27T13:04:30Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                     5731    12,5811,279,770,886 12,340,436 4,043,144   498.85
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp
