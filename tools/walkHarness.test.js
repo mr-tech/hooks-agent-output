@@ -190,6 +190,13 @@ describe('walk-harness arguments', () => {
     assert.throws(() => harness.parseArgs([...base, '--mode', 'kept', '--step-timeout', '0']), /--step-timeout must be a positive number/);
   });
 
+  it('reads the value flags and refuses a flag with no value', () => {
+    const o = harness.parseArgs([...base, '--mode', 'kept', '--headless', '--served-commit', 'abc1234', '--step-timeout', '5']);
+    assert.deepStrictEqual([o.headed, o.servedCommit, o.stepTimeout], [false, 'abc1234', 5]);
+    assert.strictEqual(harness.parseArgs(['-h']).help, true);
+    assert.throws(() => harness.parseArgs([...base, '--mode']), /--mode needs a value/);
+  });
+
   it('reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin', () => {
     const k = harness.parseArgs([...base, '--mode', 'kept', '--param', 'message=12', '--param', 'marker=a=b']);
     assert.deepStrictEqual(k.params, { message: '12', marker: 'a=b' });
@@ -228,6 +235,13 @@ describe('walk-harness arguments', () => {
 describe('walk-harness step files', () => {
   it('refuses a module with no modes and steps', () => {
     assert.throws(() => harness.loadStepFile(stepFile('module.exports = { steps: [] };'), 'kept', {}), /exports no \{ modes, steps \}/);
+    assert.throws(() => harness.loadStepFile(stepFile('module.exports = null;'), 'kept', {}), /exports no \{ modes, steps \}/);
+    assert.throws(() => harness.loadStepFile(stepFile("module.exports = { modes: { kept: { signedIn: true } }, steps: 'a' };"), 'kept', {}), /exports no \{ modes, steps \}/);
+  });
+
+  it('refuses a sign-in declaration that is not true or false', () => {
+    const f = stepFile(`module.exports = { modes: { kept: { signedIn: 'yes' } }, steps: [{ id: 'a', run: async () => ({ pass: true }) }] };`);
+    assert.throws(() => harness.loadStepFile(f, 'kept', {}), /declares no signedIn state for mode kept \(it declares: kept\)/);
   });
 
   it('refuses a step file that declares no sign-in state for the mode', () => {
@@ -243,6 +257,7 @@ describe('walk-harness step files', () => {
   it('refuses a step with no id or no run function, and a repeated id', () => {
     assert.throws(() => harness.loadStepFile(stepFile(`module.exports = { modes: { kept: { signedIn: true } }, steps: [{ id: 'a' }] };`), 'kept', {}), /every step needs an id and a run function/);
     assert.throws(() => harness.loadStepFile(stepFile(`module.exports = { modes: { kept: { signedIn: true } }, steps: [{ run: async () => ({}) }] };`), 'kept', {}), /every step needs an id and a run function/);
+    assert.throws(() => harness.loadStepFile(stepFile(`module.exports = { modes: { kept: { signedIn: true } }, steps: [null] };`), 'kept', {}), /every step needs an id and a run function/);
     const dup = `module.exports = { modes: { kept: { signedIn: true } }, steps: [{ id: 'a', run: async () => ({}) }, { id: 'a', mode: 'second-account', run: async () => ({}) }] };`;
     assert.throws(() => harness.loadStepFile(stepFile(dup), 'kept', {}), /step id a is repeated/);
   });
@@ -273,11 +288,14 @@ describe('walk-harness step files', () => {
     assert.throws(() => harness.loadStepFile(editor, 'kept', {}), /declares no signedIn state/);
   });
 
-  it('refuses an out directory that is not empty', async () => {
+  it('refuses an out directory that is not empty, and an out path that is a file', async () => {
     const out = freshOut();
     fs.mkdirSync(out);
     fs.writeFileSync(path.join(out, 'old.json'), '{}');
     await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { out }), internal()), /is not empty/);
+    const file = freshOut();
+    fs.writeFileSync(file, '');
+    await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { out: file }), internal()), /is not a directory/);
   });
 });
 
@@ -291,6 +309,11 @@ describe('walk-harness launch modes', () => {
   it('reports a profile mode unavailable when test-estate.json gives no usable profile', () => {
     assert.match(harness.resolveProfile('kept', path.join(tmp, 'no-estate.json')).unavailable, /test-estate\.json not readable/);
     assert.match(harness.resolveProfile('kept', estate([{ name: 'test account 2', chrome_profile: tmp }])).unavailable, /names no chrome_profile for test account 1/);
+    assert.match(harness.resolveProfile('kept', estate([{ name: 'test account 1' }])).unavailable, /names no chrome_profile for test account 1/);
+    const noAccounts = path.join(tmp, `estate-${++n}.json`);
+    fs.writeFileSync(noAccounts, '{}');
+    assert.match(harness.resolveProfile('kept', noAccounts).unavailable, /names no chrome_profile for test account 1/);
+    assert.match(harness.resolveProfile('second-account', estate([{ name: 'test account 1', chrome_profile: tmp }, { name: 'test account 2' }])).unavailable, /names no second-account profile/);
     assert.match(harness.resolveProfile('kept', estate([{ name: 'test account 1', chrome_profile: path.join(tmp, 'gone') }])).unavailable, /the kept profile .* does not exist/);
     const f = estate([{ name: 'test account 1', chrome_profile: tmp }, { name: 'test account 2', chrome_profile: path.join(tmp, 'absent-profile') }]);
     assert.match(harness.resolveProfile('second-account', f).unavailable, /no second-account profile exists on disk/);
@@ -313,6 +336,7 @@ describe('walk-harness launch modes', () => {
     fs.writeFileSync(path.join(home, '.claude', 'skills', 'discord-test-browser', 'test-estate.json'), JSON.stringify({ accounts: [{ name: 'test account 1', chrome_profile: tmp }] }));
     const r = spawnSync(process.execPath, [HARNESS, '--steps', f, '--base', `http://127.0.0.1:${port}`, '--mode', 'second-account', '--out', out], { encoding: 'utf8', env: { ...process.env, HOME: home } });
     assert.strictEqual(r.status, 3, r.stderr);
+    assert.match(r.stdout, /^status unavailable: unavailable: test-estate\.json names no second-account profile; writes 0; result /);
     const result = JSON.parse(fs.readFileSync(path.join(out, 'result.json'), 'utf8'));
     assert.strictEqual(result.status, 'unavailable');
     assert.strictEqual(result.stopReason.kind, 'unavailable');
@@ -334,6 +358,9 @@ describe('walk-harness launch modes', () => {
     assert.match(r.header.browser, /^Chrome\//);
     assert.strictEqual(r.header.playwrightCore, JSON.parse(fs.readFileSync(path.join(HARNESS_DIR, 'package.json'), 'utf8')).dependencies['playwright-core']);
     assert.deepStrictEqual(r.cleanup, { contextClosed: true });
+    assert.strictEqual(r.header.stepFile, path.relative(process.cwd(), f));
+    assert.strictEqual(r.header.stepFileName, path.basename(f));
+    assert.deepStrictEqual([r.header.account, r.header.profile, r.header.production], [null, null, false]);
     assert.strictEqual(r.steps[0].result, 'PASS');
     assert.strictEqual(r.steps[0].observed, `http://127.0.0.1:${port}/`);
     assert.ok(fs.statSync(path.join(o.out, r.steps[0].evidence)).size > 0);
@@ -348,7 +375,29 @@ describe('walk-harness launch modes', () => {
     assert.strictEqual(r.stopReason.kind, 'sign-in-state');
     assert.strictEqual(r.header.signIn.state, 'signed-in');
     assert.strictEqual(r.header.signIn.userId, '42');
+    assert.strictEqual(r.header.served.commit, null);
     assert.deepStrictEqual(r.steps.map((s) => s.result), ['NOT RUN']);
+  });
+
+  it('reads a signed-in session that carries no user id as signed in, with no id', async () => {
+    state.session = { user: { name: 'n' } };
+    const r = await harness.runWalk(opts(stepFile(ONE_STEP), { mode: 'kept' }), internal({ profile: fs.mkdtempSync(path.join(tmp, 'profile-')) }));
+    state.session = {};
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual([r.header.signIn.state, r.header.signIn.userId], ['signed-in', null]);
+  });
+
+  it('reports a browser that will not launch as a stopped run', async () => {
+    const r = await harness.runWalk(opts(stepFile(ONE_STEP)), internal({ chrome: path.join(tmp, 'no-such-chrome') }));
+    assert.strictEqual(r.status, 'stopped');
+    assert.strictEqual(r.stopReason.kind, 'harness-error');
+    assert.deepStrictEqual(r.steps, []);
+  });
+
+  it('opens a headless page at 1300 by 900 unless headed', async () => {
+    const f = signedOutSteps(`{ id: 'look', run: async (c) => ({ pass: true, observed: await c.page.evaluate(() => [navigator.userAgent.includes('HeadlessChrome'), innerWidth, innerHeight]) }) }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual(r.steps[0].observed, [true, 1300, 900]);
   });
 
   it('stops before any step when the session cannot be read', async () => {
@@ -423,9 +472,11 @@ describe('walk-harness launch modes', () => {
     const saved = process.env.DISPLAY;
     delete process.env.DISPLAY;
     try {
-      const r = await harness.runWalk(opts(stepFile(ONE_STEP), { headed: true }), internal());
+      const f = signedOutSteps(`{ id: 'look', run: async (c) => ({ pass: true, observed: await c.page.evaluate(() => navigator.userAgent.includes('HeadlessChrome')) }) }`);
+      const r = await harness.runWalk(opts(f, { headed: true }), internal());
       assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
       assert.strictEqual(r.header.headed, true);
+      assert.strictEqual(r.steps[0].observed, false);
     } finally {
       if (saved !== undefined) process.env.DISPLAY = saved;
     }
@@ -483,14 +534,30 @@ describe('walk-harness steps and stops', () => {
     assert.ok(!state.hits.some((h) => h.includes('/acted-after')), state.hits.join('\n'));
   });
 
+  it('stops on a human check in a page the walk opens', async () => {
+    const f = signedOutSteps(`{ id: 'popup', run: async (c) => { await c.page.goto(c.url('/')); const [p] = await Promise.all([c.context.waitForEvent('page'), c.page.evaluate(() => window.open('/challenge'))]); if (!c.page.isClosed()) await c.page.waitForEvent('close', { timeout: 10000 }).catch(() => {}); return { pass: true, observed: p.url() }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.strictEqual(r.status, 'stopped');
+    assert.strictEqual(r.stopReason.kind, 'challenge');
+  });
+
+  it('writes the result after each step, so a later step can read the earlier rows', async () => {
+    const f = signedOutSteps(`{ id: 'first', run: async () => ({ pass: true }) }, { id: 'second', run: async (c) => ({ pass: true, observed: JSON.parse(require('fs').readFileSync(require('path').join(c.params.out, 'result.json'), 'utf8')).steps.map((s) => s.result) }) }`);
+    const o = opts(f);
+    o.params = { out: o.out };
+    const r = await harness.runWalk(o, internal());
+    assert.deepStrictEqual(r.steps[1].observed, ['PASS']);
+  });
+
   it('stops on a Discord sign-in page it did not expect', async () => {
-    const f = signedOutSteps(`{ id: 'open', run: async (c) => { await c.page.goto(c.url('/to-login')).catch(() => {}); return { pass: true }; } }`);
+    const f = signedOutSteps(`{ id: 'open', run: async (c) => { await c.page.goto(c.url('/to-login')).catch(() => {}); if (!c.page.isClosed()) await c.page.waitForEvent('close', { timeout: 10000 }).catch(() => {}); await c.page.title(); return { pass: true }; } }`);
     const o = opts(f);
     const r = await harness.runWalk(o, internal());
     assert.strictEqual(r.status, 'stopped');
     assert.strictEqual(r.stopReason.kind, 'signin');
     assert.match(r.stopReason.detail, /discord\.com\/login/);
     assert.strictEqual(r.steps[0].result, 'STOPPED');
+    assert.match(r.steps[0].error, /closed/);
     assert.deepStrictEqual(fs.readdirSync(o.out), ['result.json']);
   });
 
@@ -503,18 +570,22 @@ describe('walk-harness steps and stops', () => {
   });
 
   it('fails a step that does not return pass true, and one that throws, and runs on', async () => {
-    const f = signedOutSteps(`{ id: 'no', run: async () => ({ pass: false, observed: 'seen' }) }, { id: 'truthy', run: async () => ({ pass: 1 }) }, { id: 'throws', run: async () => { throw new Error('boom'); } }, { id: 'yes', run: async () => ({ pass: true }) }`);
-    const r = await harness.runWalk(opts(f), internal());
+    const f = signedOutSteps(`{ id: 'no', run: async () => ({ pass: false, observed: 'seen' }) }, { id: 'truthy', run: async () => ({ pass: 1 }) }, { id: 'nothing', run: async () => {} }, { id: 'throws', run: async () => { throw new Error('boom'); } }, { id: 'plain', run: () => { throw 'words'; } }, { id: 'yes', run: async () => ({ pass: true }) }`);
+    const o = opts(f);
+    const r = await harness.runWalk(o, internal());
     assert.strictEqual(r.status, 'fail');
     assert.strictEqual(r.stopReason, null);
-    assert.deepStrictEqual(r.steps.map((s) => [s.result, s.observed, s.error]), [['FAIL', 'seen', null], ['FAIL', null, null], ['FAIL', null, 'boom'], ['PASS', null, null]]);
+    assert.deepStrictEqual(r.steps.map((s) => [s.result, s.observed, s.error]), [['FAIL', 'seen', null], ['FAIL', null, null], ['FAIL', null, null], ['FAIL', null, 'boom'], ['FAIL', null, 'words'], ['PASS', null, null]]);
+    assert.deepStrictEqual(r.steps.map((s) => [s.does, s.expect]), Array(6).fill([null, null]));
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(o.out, 'result.json'), 'utf8')), JSON.parse(JSON.stringify(r)));
+    assert.deepStrictEqual(r.steps.map((s) => s.evidence), ['01-no.png', '02-truthy.png', '03-nothing.png', '04-throws.png', '05-plain.png', '06-yes.png']);
   });
 
   it('exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line', async () => {
     state.session = {};
     const run = (f, out) =>
       new Promise((resolve) => {
-        const child = spawn(process.execPath, [HARNESS, '--steps', f, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', out], { stdio: ['ignore', 'pipe', 'pipe'] });
+        const child = spawn(process.execPath, [HARNESS, '--steps', f, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', out], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000 });
         let stdout = '';
         let stderr = '';
         child.stdout.on('data', (d) => (stdout += d));
@@ -524,9 +595,12 @@ describe('walk-harness steps and stops', () => {
     const pass = await run(stepFile(ONE_STEP), freshOut());
     assert.strictEqual(pass.status, 0, pass.stderr);
     assert.match(pass.stdout, /^open PASS\nstatus pass; writes 0; result /);
-    const fail = await run(signedOutSteps(`{ id: 'no', run: async () => ({ pass: false }) }`), freshOut());
+    const fail = await run(signedOutSteps(`{ id: 'no', run: async () => { throw new Error('boom'); } }`), freshOut());
     assert.strictEqual(fail.status, 1, fail.stderr);
-    assert.match(fail.stdout, /status fail/);
+    assert.match(fail.stdout, /^no FAIL \(boom\)\nstatus fail; writes 0; /);
+    const broken = await run(stepFile('module.exports = {'), freshOut());
+    assert.strictEqual(broken.status, 1);
+    assert.match(broken.stderr, /SyntaxError/);
     const out = freshOut();
     fs.mkdirSync(out);
     fs.writeFileSync(path.join(out, 'x'), '');

@@ -168,7 +168,7 @@ function emptyCaches(profile) {
     const dir = path.join(profile, d);
     if (!fs.existsSync(dir)) continue;
     for (const ent of fs.readdirSync(dir, { recursive: true, withFileTypes: true })) {
-      if (ent.isFile()) fs.rmSync(path.join(ent.parentPath || ent.path, ent.name), { force: true });
+      if (ent.isFile()) fs.rmSync(path.join(ent.parentPath, ent.name), { force: true });
     }
   }
   return 'emptied';
@@ -195,7 +195,7 @@ function loadStepFile(file, mode, params) {
   const text = fs.readFileSync(abs);
   const sha256 = crypto.createHash('sha256').update(text).digest('hex');
   const spec = require(abs);
-  if (!spec || typeof spec !== 'object' || !Array.isArray(spec.steps) || !spec.modes) throw new Refusal(`${file} exports no { modes, steps }`);
+  if (!spec || !Array.isArray(spec.steps) || !spec.modes) throw new Refusal(`${file} exports no { modes, steps }`);
   const decl = spec.modes[mode];
   if (!decl || typeof decl.signedIn !== 'boolean') throw new Refusal(`${file} declares no signedIn state for mode ${mode} (it declares: ${Object.keys(spec.modes).join(', ')})`);
   const missing = (spec.params || []).filter((p) => !(p in params));
@@ -220,7 +220,7 @@ function withTimeout(promise, seconds, what) {
 }
 
 function safeName(s) {
-  return String(s).replace(/[^A-Za-z0-9._-]+/g, '-').slice(0, 80);
+  return String(s).replace(/[^A-Za-z0-9._-]+/g, '-');
 }
 
 async function runWalk(opts, internal = {}) {
@@ -234,7 +234,7 @@ async function runWalk(opts, internal = {}) {
     tool: 'walk-harness',
     review: REVIEW,
     header: {
-      stepFile: path.relative(process.cwd(), step.abs) || step.abs,
+      stepFile: path.relative(process.cwd(), step.abs),
       stepFileName: step.name,
       stepFileSha256: step.sha256,
       base: opts.base,
@@ -275,7 +275,7 @@ async function runWalk(opts, internal = {}) {
   const launch = {
     executablePath: internal.chrome || CHROME,
     headless: !opts.headed,
-    args: internal.chromeArgs || [],
+    args: internal.chromeArgs,
     env,
   };
   const ctxOpts = { viewport: { width: 1300, height: 900 } };
@@ -287,7 +287,7 @@ async function runWalk(opts, internal = {}) {
   };
   const halt = (reason) => {
     setStop(reason);
-    if (context) context.close().catch(() => {});
+    context.close().catch(() => {});
   };
   const origin = opts.base;
 
@@ -304,7 +304,7 @@ async function runWalk(opts, internal = {}) {
       async (route) => {
         const req = route.request();
         if (req.method() === 'GET') return route.fallback();
-        const entry = { method: req.method(), url: req.url().slice(0, 300), at: new Date().toISOString(), aborted: production };
+        const entry = { method: req.method(), url: req.url(), at: new Date().toISOString(), aborted: production };
         result.writes.count += 1;
         result.writes.requests.push(entry);
         if (production) {
@@ -327,16 +327,13 @@ async function runWalk(opts, internal = {}) {
     await cdp.detach();
 
     const probe = await context.newPage();
-    const fetchIn = (p, redirect) =>
-      probe.evaluate(
-        async ([u, r]) => {
-          const res = await fetch(u, { credentials: 'include', redirect: r });
-          return { status: res.status, url: res.url, text: await res.text() };
-        },
-        [new URL(p, origin).href, redirect],
-      );
+    const fetchIn = (p) =>
+      probe.evaluate(async (u) => {
+        const res = await fetch(u);
+        return { status: res.status, url: res.url, text: await res.text() };
+      }, new URL(p, origin).href);
     const getJson = async (p) => {
-      const res = await fetchIn(p, 'manual');
+      const res = await fetchIn(p);
       let body;
       try {
         body = JSON.parse(res.text);
@@ -346,12 +343,12 @@ async function runWalk(opts, internal = {}) {
       return { status: res.status, body };
     };
 
-    const landed = await probe.goto(`${origin}/api/auth/session`, { waitUntil: 'domcontentloaded' }).catch((e) => ({ error: e }));
-    if (!landed || landed.error) {
-      result.header.served.status = `unreachable: ${String(landed ? landed.error.message : 'no response').split('\n')[0]}`;
+    const landed = await probe.goto(`${origin}/api/auth/session`).catch((e) => ({ error: e }));
+    if (landed.error) {
+      result.header.served.status = `unreachable: ${String(landed.error.message).split('\n')[0]}`;
       setStop({ kind: 'unreachable', detail: `${origin} did not answer` });
     } else {
-      const root = await fetchIn('/', 'follow').catch((e) => ({ status: `unreadable: ${String(e.message).split('\n')[0]}`, url: null }));
+      const root = await fetchIn('/');
       result.header.served.url = root.url;
       result.header.served.status = root.status;
     }
@@ -360,7 +357,7 @@ async function runWalk(opts, internal = {}) {
     if (!stop) {
       const s = await getJson('/api/auth/session');
       result.header.signIn.status = s.status;
-      const user = s.body && typeof s.body === 'object' ? s.body.user : null;
+      const user = s.body?.user;
       const signedIn = s.status === 200 && !!user;
       result.header.signIn.state = s.status === 200 ? (signedIn ? 'signed-in' : 'signed-out') : 'unreadable';
       result.header.signIn.userId = signedIn && user.id != null ? String(user.id) : null;
@@ -397,13 +394,13 @@ async function runWalk(opts, internal = {}) {
         continue;
       }
       try {
-        const out = await withTimeout(Promise.resolve().then(() => s.run(ctx)), opts.stepTimeout, `step ${s.id}`);
+        const out = await withTimeout(s.run(ctx), opts.stepTimeout, `step ${s.id}`);
         row.observed = out && 'observed' in out ? out.observed : null;
         row.result = stop ? 'STOPPED' : out && out.pass === true ? 'PASS' : 'FAIL';
       } catch (e) {
         row.error = String((e && e.message) || e).split('\n')[0].slice(0, 300);
         row.result = stop ? 'STOPPED' : 'FAIL';
-        if (!stop && /^step .* timed out after/.test(row.error)) halt({ kind: 'step-timeout', detail: row.error });
+        if (/^step .* timed out after/.test(row.error)) halt({ kind: 'step-timeout', detail: row.error });
       }
       if (!stop) {
         const file = path.join(opts.out, `${String(i + 1).padStart(2, '0')}-${safeName(s.id)}.png`);
@@ -420,12 +417,8 @@ async function runWalk(opts, internal = {}) {
   } catch (e) {
     setStop({ kind: 'harness-error', detail: String((e && e.message) || e).split('\n')[0].slice(0, 300) });
   } finally {
-    try {
-      if (context) await context.close();
-      if (browser) await browser.close();
-    } catch (e) {
-      setStop({ kind: 'close-failed', detail: String(e.message).split('\n')[0] });
-    }
+    if (context) await context.close();
+    if (browser) await browser.close();
     result.cleanup = resolved.profile ? { profileClosed: true, caches: emptyCaches(resolved.profile) } : { contextClosed: true };
     result.stopReason = stop;
     result.status = stop ? 'stopped' : result.steps.every((r) => r.result === 'PASS') ? 'pass' : 'fail';
@@ -458,7 +451,7 @@ async function main(argv) {
     throw e;
   }
   for (const r of result.steps) process.stdout.write(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\n`);
-  process.stdout.write(`status ${result.status}${result.stopReason ? `: ${result.stopReason.kind ? `${result.stopReason.kind}: ${result.stopReason.detail}` : result.stopReason}` : ''}; writes ${result.writes.count}; result ${path.join(opts.out, 'result.json')}\n`);
+  process.stdout.write(`status ${result.status}${result.stopReason ? `: ${result.stopReason.kind}: ${result.stopReason.detail}` : ''}; writes ${result.writes.count}; result ${path.join(opts.out, 'result.json')}\n`);
   if (result.status === 'unavailable') return 3;
   return result.status === 'pass' ? 0 : 1;
 }
