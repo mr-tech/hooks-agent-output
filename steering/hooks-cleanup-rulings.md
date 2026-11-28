@@ -159,3 +159,11 @@ CONFIRMED from code (17 commands in `commands.js` `SCHEMAS`, none clicks, types 
 the save itself is HTTP, the socket carries the update notice (`usePusher.ts`), which the option text states; P-4 CONFIRMED (41 `walk*`
 folders, 9 sampled: launch and helpers re-pasted, `closeModal` in 32 scripts); C-1 CONFIRMED (python `sqlite3` read-only over
 `~/.claude/tools/economics.db`: 63 browser-walker transcripts, $36.45 list, 2026-11-11 to 2026-11-28).
+
+## 2026-11-28T22:45:31Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 22:4xZ: prefix 505K past the 225K at which it clears a subordinate thread);
+acted, decision report sent. Resumption State: this thread's docket,
+`~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository; this block is its committed pointer).
+In flight at the checkpoint: fixer chain `record-walk-harness` (`fixer-record-walk-harness` live); one uncommitted `INBOX.md` entry
+(`researcher-hooks-walk-runner`); standing check one-shot `b68a6a0a` (22:49Z). Record `master` `cca9ef4b` pushed before this block.
