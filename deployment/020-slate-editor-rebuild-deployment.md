@@ -15,6 +15,7 @@ Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-sla
 | 2026-11-28T03:44 | steering-020 (brief `steering/020-brief-devops.md`; its resume message after step 2c) | Stage 1 for plan 020 from website `4dcbf7d` | Stage start re-derived. Work that did not depend on step 2c ran first, while the plan's fold was in progress: packaging, rollback, release-move report and dry run, the B-8 carrier and reader. Step 2c then held at source (plan revision 15, critique cycle 8, the architect's second closing pass). Readiness block and runbook written below. |
 | 2026-11-28T03:51 | devops-hooks-020 | Step 8 and step 9 | Owed-items sweep: seven uncarried items, each now carried (above). Analysis, implementation, code review, QA and UAT closed Committed (`944f2e99`); plan R-46, Committed and closed (`5d532c2d`, `fe237098`). Stage 1 committed. |
 | 2026-11-28T03:53 | steering-020 (relay of the coordinator's block 03:52:56Z, `a24ddc93f6`) | R-2, the go for the website release act | GO recorded at R-2, read at its source. It holds on QA Phase 3 (R-1) and his yes (R-3). |
+| 2026-11-28T03:59 | steering-020 (checkpoint ask) | Wrap up for a clear | Resumption State written; wake deleted. |
 
 ## Plan Reference
 
@@ -220,3 +221,25 @@ Not yet released. Post-deploy row: B-8, in `handoff/020-slate-editor-rebuild-pos
 
 - QA Phase 3 on `4dcbf7d` (`qa-hooks-020`).
 - Steering: the coordinator's go for the website push; then his release answer in this session.
+
+## Resumption State
+
+Checkpointed at steering-020's ask (context size), at a seam: Stage 1 committed, R-2 recorded (`1fff7ed2`).
+
+- **Done.** Stage 1, every step: the record above, plan R-46 Committed and closed, chain documents closed (`944f2e99`, `fe237098`).
+  B-8 carrier, reader kit and crontab lines armed, with a passing `--smoke` (`9326b109`). R-2 GO recorded.
+- **Waiting on.** R-1: `qa-hooks-020`'s Phase 3 release-tip record at `Release Verified` for `4dcbf7d`, cued 2026-11-28T03:5xZ (message to
+  `qa-hooks-020`). Steering messages this session, naming this section, when it lands.
+- **Next, in order.** Read QA's release-tip record (path, `Phase: 3`, `Status: Release Verified`, `Verified-At: 4dcbf7d`, committed at
+  the record's HEAD) and fill R-1. Re-read the coordinator's block 03:52:56Z conditions. Then R-3: his release question by selection
+  prompt in this session (Escalation Form; read `references/escalation.md` first). The summary is § Release Summary, including the
+  no-faster-typing line (UAT-6), the stated limits and the rollback with its limit. Then R-4 (`ls-remote` reads `48eb60a`, else back to
+  the coordinator through steering), R-5 dry run with `--qa-record`, R-6 the move, R-7 the after-read and the B-8 carrier's
+  E-WEBSITE-PUSH, R-8 the Vercel read (`vercel ls --prod` from `website/`, then `vercel inspect <url>`), E-PLATFORM-READ, `--smoke`.
+  Then Phase 2D (`release-procedures/references/deployment-record.md`).
+- **Tree.** Website `chain/020-slate-editor-rebuild` at `4dcbf7d`, untracked `.playwright-mcp/` only (the chain's; it stays). Origin
+  `master` `48eb60a`. Record repository on `master` at `1fff7ed2` before this write; nothing of this stage's left uncommitted.
+- **Processes and scratch.** No process of this stage runs (the units `devops020-pkg` and `devops020-next` are inactive). The
+  scratchpad is emptied; nothing in it is kept. The owed-items sweep report is kept at `verification/020/devops/stage1-owed-items-sweep.md`.
+- **Messages sent, awaiting nothing but QA's record.** To steering: the 612ecc22 `Owning-Stage` note (retired owner), and the five
+  handoffs for its chain-end closure.
