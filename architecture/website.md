@@ -396,19 +396,21 @@ inference, the UTC rule keeps the first client render equal to the server's.
 
 ### A-11 — Editor behaviour is added by wrapping Slate's editor methods in one plugin, and key gestures live in one handler
 
-**Grade**: agent-designed. Read at website `e97cc3b` (plan 020's release tree on `chain/020-slate-editor-rebuild`, unreleased;
-production serves `48eb60a` until plan 020's release) by architect-hooks-020, in plan 020's closing pass (findings
-`architecture/020-slate-editor-rebuild-architecture-findings.md`). It records no intent of his. Cited as authority, not as intent:
-his selections "Agent: per line, like Discord (Recommended)" (emoji, plan 020 D-2, narrowed by D-6) and "Agent: hidden, like Discord
-(Recommended)" (the quote marker, D-3), and 019's D-22 for the quote behaviour, all among options agents composed. Re-verify
-against the code.
+**Grade**: agent-designed. Read at website `4dcbf7d` (plan 020's release tree on `chain/020-slate-editor-rebuild`, unreleased;
+production serves `48eb60a` until plan 020's release) by architect-hooks-020, in plan 020's closing passes (findings
+`architecture/closed/020-slate-editor-rebuild-architecture-findings.md`). It records no intent of his. Cited as authority, not as
+intent: his selections "Agent: per line, like Discord (Recommended)" (emoji, plan 020 D-2, narrowed by D-6), "Agent: hidden, like
+Discord (Recommended)" (the quote marker, D-3), "Agent: one press, like Discord (Recommended)" (arrows, D-12) and "Agent: select it,
+like Discord (Recommended)" (a click on an emoji, D-13), and 019's D-22 for the quote behaviour, all among options agents composed.
+Re-verify against the code.
 
 **Mechanism.**
 - One plugin, `src/components/SlateEditor/utils/withPasses.ts` `withPasses`, composed in `SlateEditor/index.tsx` as
   `withPasses(withHistory(withReact(createEditor())), partialMarkdown, surface)`. It wraps the editor's own methods. Slate's
   `normalizeNode` is not overridden.
-- `withLineModel` (called by `withPasses`, and by `getInitialValue.ts` on a bare editor) makes an emoji element inline and void, and
-  makes `getDirtyPaths` return `[]` while `writeLines` replaces whole lines (`remove_node` then `insert_node`).
+- `withLineModel` (called by `withPasses`, and by `getInitialValue.ts` on a bare editor) makes an emoji element inline, void and not
+  selectable, so Slate's caret moves cross it in one step. It also makes `getDirtyPaths` return `[]` while `writeLines` replaces whole
+  lines (`remove_node` then `insert_node`).
 - Line structure comes from one builder, `runPasses`: `codePass` (code state from `codeFence.ts`), `quotePass` (the marker into
   `quotePrefix`, from `quoteMarker.ts` `splitQuote`), `carriedPass`, and `emojiPass` (one line's text through `emojiLayout`). The load
   (`getInitialValue.ts`) splits the text into plain lines and runs the same passes, so a load and an edit build the same lines.
@@ -426,9 +428,13 @@ against the code.
 - Line shape (`src/@types/slate.d.ts` `CustomElement`): `type` is `'div'` or `'blockQuote'`; `code`, `lang` and `startCodeBlock` are
   required and derived from the text; `quotePrefix?` holds a hidden marker; `carried?` is session state. An emoji is an `EmojiElement`
   (`type: 'emoji'`, `source` holding its text).
-- Key gestures are in `onKeyDown.ts`. Backspace just after a carried marker deletes the marker. Backspace at the text start of a
-  `blockQuote` with a marker turns it into a `div` and clears the marker. Partial mode refuses Enter. `SlateEditor/index.tsx`
-  `onPaste` only refuses a paste (multi-line in partial mode, or over `MAX_PASTE_LENGTH`).
+- Gestures are DOM handlers on `Editable`, one file each. `onKeyDown.ts`: Backspace just after a carried marker deletes the marker;
+  Backspace at the text start of a `blockQuote` with a marker turns it into a `div` and clears the marker; partial mode refuses Enter.
+  `onClick.ts`: a single or double click on an emoji picture selects the range over the element. `SlateEditor/index.tsx` `onPaste`
+  only refuses a paste (multi-line in partial mode, or over `MAX_PASTE_LENGTH`).
+- The text reaches the mount from Slate's `onValueChange`, in `SlateEditor/index.tsx` `changeValue`. It flattens the lines and calls
+  the latest `onChange` prop (`react-use` `useLatest`) only when the text differs from the last one reported. A mount effect reports
+  the loaded text once. No effect is keyed on the text.
 
 **Consequence a change must carry**:
 - Structure derived from the text is rebuilt in the passes after a change, never in `normalizeNode`.
@@ -438,6 +444,8 @@ against the code.
   replays a batch as recorded, so an unsaved structural operation, or one applied after a history step, leaves the next undo aimed at
   stale paths.
 - Per-line state the saved text does not hold is an optional field on `CustomElement` in `src/@types/slate.d.ts`, beside `carried`.
+- The text is reported from the change handler, never from an effect keyed on it: an effect per change adds a render hop, and under
+  one key per task such hops pass React's nested-update limit (plan 020 UAT-2, D-11).
 
 ### A-12 — The editor's rendered class names are a contract with the shared stylesheet and the lint whitelist
 
@@ -489,3 +497,4 @@ test green, so the change carries a look at a code line and a quote line beside 
 | 2026-11-26T02:42 | 23 | architect-hooks-020 | Added `A-12` (agent-designed), read at website `48eb60a` in the plan 020 conformance pass (AF-2): the editor's rendered class names are read by `markdown.scss` and by the lint whitelist, outside the editor. No selection of his shaped it. `A-11` is not restated at `48eb60a`; plan 020 replaces its mechanism, and its restatement or retirement is that chain's closing pass. |
 | 2026-11-26T06:17 | 24 | architect-hooks-020 | `A-12` gains the emoji image's class `discord-visualizer__emoji` and its stylesheet, read at website `48eb60a` (plan 020 QAF-13, delta pass on revision 4). Agent-designed. |
 | 2026-11-27T13:28 | 25 | architect-hooks-020 | `A-11` restated in place from website `e97cc3b` (plan 020's release tree, unreleased), plan 020's closing pass. The mechanism it described at `2e36107` and `48eb60a` (`withNormalizeNode.ts`, structure rebuilt from `apply` and `normalizeNode`; `codeBlock` as an element type; `empty`) is gone at `e97cc3b` (`git cat-file -e`: absent). It now names `withPasses.ts`: one builder shared by load and edit, the passes on `onChange`, the history flag, the carry on `insertBreak` and `insertSoftBreak`, fragment insertion off, and the `setFragmentData` wrapper. The consequence keeps its two sentences and gains the passes rule and the undo rule (plan 020 AF-1, AF-5, AF-7, AF-8, AF-9). Agent-designed; his selections D-2, D-3 and 019's D-22 are cited as authority. |
+| 2026-11-28T03:40 | 26 | architect-hooks-020 | `A-11` re-read at website `4dcbf7d`, plan 020's release tree after its UAT fix round (second closing pass). It gains the emoji element's `isSelectable` override, `onClick.ts`, and the text reported from `onValueChange` (`changeValue`); `utils/onChange.ts` is gone. The consequence gains the reporting rule (UAT-2, D-11). Agent-designed; his selections D-12 and D-13 are cited as authority. |

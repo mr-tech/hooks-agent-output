@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Resolved
-Status-Detail: "Closing pass on plan 020 revisions 9 and 10 (record cba39e48) and the release tree website e97cc3b: APPROVED, no new finding. AF-1 to AF-10 resolved. A-11 restated and the Header notes' Problem Areas landed. Owed: the release reconciliation, carried by handoff/plan-020-release-architecture-reconciliation-2026-11-27.md."
+Status-Detail: "Second closing pass on plan 020 revisions 11 to 15 (record bce6bf1e) and the release tree website 4dcbf7d: APPROVED, no new finding; the first, on revisions 9 and 10 at e97cc3b, likewise. AF-1 to AF-10 resolved. A-11 restated and the Header notes' Problem Areas landed. Owed: the release reconciliation, carried by handoff/plan-020-release-architecture-reconciliation-2026-11-27.md."
 ---
 
 # 020 — architecture conformance: the editor rebuild
@@ -16,6 +16,8 @@ Closed 2026-11-27T13:31 as `Resolved` after the closing pass; open items and the
 
 | Date (UTC) | Agent | Change | Notes |
 |---|---|---|---|
+| 2026-11-28T03:41 | architect-hooks-020 | Document closed | Status: Resolved |
+| 2026-11-28T03:41 | architect-hooks-020 | Second closing pass on plan 020 revisions 11 to 15 (record `bce6bf1e`) and the release tree website `4dcbf7d`; § Second closing pass. APPROVED, no new finding. A-11 re-read; master rows re-anchored, one gains a case, one added; the reconciliation handoff re-aimed. Reopened for this pass in `closed/` | Commissioned by `steering/020-brief-architect-closing-2.md` (record `d8aa474d`), after the critic's cycle 8 (record `1b1ae183`). Read as `git diff cba39e48 bce6bf1e` on the plan and `git diff e97cc3b 4dcbf7d` on the website. Nothing was run in the shared tree. |
 | 2026-11-27T13:31 | architect-hooks-020 | Document closed | Status: Resolved |
 | 2026-11-27T13:30 | architect-hooks-020 | Closing pass on plan 020 revisions 9 and 10 (record `cba39e48`) and the release tree website `e97cc3b`; § Closing pass. APPROVED, no new finding. `website.md` A-11 restated in place; `system-architecture.md` Problem Areas restated and one added. Closed `Resolved` | Commissioned by `steering/020-brief-architect-closing.md`. Read as `git diff 2db817c6 cba39e48` on the plan, and website `e97cc3b` through `git show` and exit-code checks. Nothing was run in the shared tree. |
 | 2026-11-26T13:43 | architect-hooks-020 | Delta pass on plan 020 revision 8 (record `2db817c6`); § Delta pass, revision 8. APPROVED, no new finding | From `planner-hooks-020`'s message, under steering's block 13:41Z. Read as `git diff 058fac70 2db817c6` on the plan. Nothing was run. |
@@ -525,6 +527,57 @@ timing was taken.
   "release tree `e97cc3b`" and name production's `48eb60a` until then. A tip moved by M3's housekeeping commit is read there. Carrier:
   `handoff/plan-020-release-architecture-reconciliation-2026-11-27.md` (Owning-Stage architect).
 - Handoff b8d8f875's re-aim: `INBOX.md`, entry 2026-11-27 by architect-hooks-020.
+
+## Second closing pass (revisions 11 to 15; release tree website `4dcbf7d`)
+
+Read as `git diff cba39e48 bce6bf1e -- planning/020-slate-editor-rebuild.md` (revision 10 to revision 15). Website read at `4dcbf7d`
+through `git diff e97cc3b 4dcbf7d` (5 production files, all under `src/components/SlateEditor/`; `package.json`, the lockfile,
+`next.config.js`, `src/utils`, `src/app` and `DiscordContentEditor/` unchanged, `git diff --quiet`, exit 0), `onClick.ts` and
+`index.tsx` whole in the diff, and `src/utils/hooks/index.ts` `usePassedProp`. Nothing was run in the shared tree, and no timing was
+taken. I reopened this document in `closed/` for this pass alone, and it closes again with it.
+
+**The fix round's forms (revisions 11 to 13; the code at `4dcbf7d`).**
+- **The text reported from the change handler (UAT-2, D-11; AC-2.4's update-depth member).** This conforms, and it is the better
+  form. At `e97cc3b` the text reached the mount through an effect keyed on the flattened string, which adds a render hop on every
+  change. At `4dcbf7d`, `SlateEditor/index.tsx` `changeValue` (Slate's `onValueChange`) flattens the lines and calls the latest
+  `onChange` once per distinct text. It uses `react-use` `useLatest`, the shared pattern for a latest callback: 18 other production
+  files name `useLatest` (`git grep -l` at `4dcbf7d`, tests left out, 19 files with this one; counted by `grep -c` on the saved list). `utils/onChange.ts`, whose selection branch was unreachable (CR-9), is deleted. The rule is landed as
+  A-11's new consequence.
+- **The click and arrow behaviour (D-12, D-13; AC-2.6's rows).**
+  - The arrow form is an editor-method override, `isSelectable` false for an emoji element, in `withLineModel` beside `isInline` and
+    `isVoid`. That is A-11's plugin pattern, and it reaches every caret move that goes through `Transforms.move`, which is why X-25's
+    Shift and Ctrl arrows are read from code to take the same skip.
+  - The click form is a DOM handler, `onClick.ts`, passed to `Editable` like `onKeyDown` and `onCopy`. That follows the current
+    split: gestures as DOM handlers in their own files, structure as editor-method overrides. It reads slate-dom's `TRIPLE_CLICK`, so
+    a triple click keeps Slate's line selection.
+  - Both are landed in A-11's mechanism.
+- **M3's fix-round paragraph.** Its condition holds at `4dcbf7d` on my read, and the rollback's "no stored representation changed"
+  still holds: the fix moves the selection and the moment the string is reported, not its form.
+
+**The batch fold and D-14 (revisions 14 and 15).**
+- X-21 (parity at 72 ms), X-22 (the range drag), X-24 (`descendants` written and unread) and X-25 (the unwalked caret moves) are stated
+  limits with carriers, and they add no form. D-14 restates a figure.
+- **X-23, a "could be better" observation, lodged as a Problem Area.** The desktop content editor's second hop is `usePassedProp`,
+  a shared hook that copies a prop into local state with an effect. That is the same shape the fix removed from the editor, and it
+  has 4 call sites at `4dcbf7d`. Keeping it outside this chain is right: the scope statement holds the mounts, and B-15 reads clean in
+  the browser. But the class outlives the instance. It is now `system-architecture.md` Problem Area "Controlled values are mirrored
+  into local state by an effect", with X-23 as the carrier of the desktop instance.
+- **Observability.** UAT-2 is the measured case for the Problem Area "Editor exceptions in production leave no signal": production
+  raised #185 in 2 of 6 walks, and no record saw it until a walk did. The row now cites it. Nothing in this plan changes that, and
+  AC-2.4 still forbids catching the error in the editor.
+
+**Verdict on revisions 11 to 15 and the tree at `4dcbf7d`:** APPROVED. No new finding, and nothing for the planner.
+
+**Record updates.**
+- `website.md` A-11, re-read at `4dcbf7d` (row 26): the grade line names `4dcbf7d` and cites D-12 and D-13 as authority; the mechanism
+  gains `isSelectable`, `onClick.ts` and `changeValue`; the consequence gains the reporting rule.
+- `system-architecture.md`: the hand-regex row and the build-identity row are re-anchored at `4dcbf7d`, with their content unchanged,
+  since the fix round touched none of what they state. The error-signal row is re-anchored and gains the #185 case. The undo-replay
+  row keeps QA's `e97cc3b` reading, because the history path is unchanged in the diff. There is one new row (above), and a changelog row.
+- `handoff/plan-020-release-architecture-reconciliation-2026-11-27.md` is re-aimed at `4dcbf7d` and lists the new row.
+
+**Open items at close, each with its carrier.** As in § Closing pass, with the reconciliation handoff re-aimed at `4dcbf7d`. The
+`usePassedProp` class is carried by its Problem Area, and the desktop instance by X-23.
 
 ## Verdict
 
