@@ -131,7 +131,7 @@ I ask". **Chosen: start now**, by selection; ledger block "2026-11-28T22:15Z —
 Scoping read (this thread, this turn): the estate's one browser runner is the statbot record's `tools/agent-run/` (QA and UAT run it by
 `runbooks/agent-run-validation.md`), built for the Statbot website's dashboard rungs R0 to R2s (`dashboardAccessLevel`, the test guild,
 beta and production of that site); the runbook names hooks.gg nowhere (`grep -i hooks.gg`: 0). It came from statbot plan 064
-(`planning/closed/064-agent-run-validation-harness.md`, Status Released, Revision 98, 7 milestones by `grep -c '^### M[0-9]'`). The hooks
+(`statbot:planning/closed/064-agent-run-validation-harness.md`, Status Released, Revision 98, 7 milestones by `grep -c '^### M[0-9]'`). The hooks
 record holds no runner (`ls tools/`). A hooks.gg walk runner therefore has a specification to settle — which walks, signed in or out, which
 surfaces, whether Statbot's runner can be pointed at hooks.gg — so it does not fit the fixer route (fixer.md: no specification uncertainty).
 Put back to him as the re-scope the option promised.

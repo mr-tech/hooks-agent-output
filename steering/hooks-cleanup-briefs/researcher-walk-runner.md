@@ -12,7 +12,7 @@ item 1 of `handoff/record-tool-builds-chosen-2026-11-28.md`, read it). The recor
 Should the hooks record get a scripted runner for repeat browser walks of hooks.gg (and a parameterised Save-flow runner), and if so, what
 shape? Two things decide it, and both are yours to establish:
 1. **Reuse.** The statbot record's `tools/agent-run/` is a pinned browser runner for the Statbot website, run by QA and UAT through
-   `/usr/local/bin/statbot/agent-output/runbooks/agent-run-validation.md` (statbot plan 064, `planning/closed/064-agent-run-validation-harness.md`,
+   `/usr/local/bin/statbot/agent-output/runbooks/agent-run-validation.md` (statbot plan 064, `statbot:planning/closed/064-agent-run-validation-harness.md`,
    Revision 98, 7 milestones). Can it, or a part of it, drive hooks.gg walks, and at what change? Read it there; it is that record's, so read
    only — no edit, no commit there.
 2. **Population.** Which hooks walks recur, how often, at what cost each time, and which a runner would replace. Start from the record:
