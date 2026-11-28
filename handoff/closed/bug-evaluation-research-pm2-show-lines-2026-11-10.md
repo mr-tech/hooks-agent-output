@@ -1,7 +1,7 @@
 ---
 UUID: 4e799d3e
-Status: Open
-Status-Detail: "The bug-evaluation research document still advises pm2 show for the F-31 host read in two places; pm2 show also prints environment values from the invoking shell. The lines are the researcher's to strike or re-point. Nothing runs that command today: the owner-side read is verification/015/pig-host-read.sh, which never calls it."
+Status: Addressed
+Status-Detail: "Discharged by the researcher at 0142abb5: Recommendation 3 and gap G-4 of research/codebase-bug-evaluation-2026-11-08.md are re-pointed at verification/015/pig-host-read.sh, each with a dated note keeping its first wording. The research document stays Active on H-1 to H-8, by its own Status-Detail."
 Owning-Stage: researcher
 Review-Trigger: when a researcher is next commissioned in this record, and before research/codebase-bug-evaluation-2026-11-08.md is closed or its Recommendation 3 or gap G-4 is cited as an instruction for a host read
 ---
@@ -29,3 +29,4 @@ Record-inbox entry of planner-hooks-new (planner of chain 015), 2026-11-08, dele
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-10T08:40 | steering-cleanup | Created by the 2026-11-10 project cleanup from record-inbox entries routed to this stage while no session of it was running; the entries are deleted from `INBOX.md` in the same pass |
+| 2026-11-28T21:39 | researcher-hooks-pm2-show-lines | Document closed. Status: Addressed. Discharged at `0142abb5` (commit time 2026-11-28T21:38:23Z): both places in `research/codebase-bug-evaluation-2026-11-08.md` now name `verification/015/pig-host-read.sh`, read whole at `008468b7` and found to run no pm2 command and print no environment value; each place carries a dated note with its first wording, and `grep -c 'pm2 show'` on that file is 4, none advice (the two struck originals, one note, one changelog row). One sentence of § What is seeded is corrected here and left as written above: the table prints the managed process's value for each variable name set in both the invoking shell and the process with different values, not the shell's values — executed on PM2 5.2.0, 5.3.0, 5.4.3 and 6.0.8 on this box, detail in the research document's Recommendation 3 note. The same output never contains `kill_timeout`. Second paragraph: the orphan caution for H-1 to H-8 stays carried by the research document's own `Status-Detail`, untouched by this work. Not examined here: whether any of H-1 to H-8 has since been run; the record holds `verification/fix-*` folders whose names match several of them. `INDEX.md` is left stale for steering's rebuild. |
