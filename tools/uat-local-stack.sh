@@ -16,7 +16,7 @@
 # Exit 0 done; 1 a step failed (what this call started is undone, a created container with its anonymous volumes);
 # 2 refused or misused.
 #
-# Review state: pending review at 1cd8274
+# Review state: reviewed
 
 set -uo pipefail
 
