@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-803 documents · 19 numbered chains · 585 unnumbered.
+854 documents · 20 numbered chains · 627 unnumbered.
 
 ---
 
@@ -203,6 +203,20 @@ closed. A document's path changes when it closes; its name does not.
 | retrospective | `retrospectives/closed/019-slate-formatting-discord-engine-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | UAT | `uat/closed/019-slate-formatting-discord-engine-uat.md` | Committed — Committed at website 48eb60a (devops Stage 1, 2026-11-25), awaiting release. |
 
+### 020 — 0 open, 9 closed
+
+| Stage | Location | Status |
+|---|---|---|
+| analysis | `analysis/closed/020-slate-editor-rebuild-analysis.md` | Released — Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md). |
+| architecture | `architecture/closed/020-slate-editor-rebuild-architecture-findings.md` | Resolved — Second closing pass on plan 020 revisions 11 to 15 (record bce6bf1e) and the release tree website 4dcbf7d: APPROVED, no new finding; the first, on revisions 9 and 10 at e97cc3b, likewise. AF-1 to AF-10 resolved. A-11 restated and the Header notes' Problem Areas landed. Owed: the release reconciliation, carried by handoff/plan-020-release-architecture-reconciliation-2026-11-27.md. |
+| code review | `code-review/closed/020-slate-editor-rebuild-code-review.md` | Released — Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md); Round 3 APPROVED at 4dcbf7d. |
+| critique | `critiques/closed/020-slate-editor-rebuild-critique.md` | Resolved — Cycle 8 closed at pass 2 on plan revision 15: APPROVED, as the critic's gate on the Planner batch fold (revision 14) and on the landing of his answer on the speed sentence (revision 15, D-14). No open question. F-1 to F-30 are resolved, each verified landed. F-31 is declined by his 03:36Z selection. F-32 LOW is deferred to the plan's Planner batch (R-45, b10ac7cb), whose row carries the corrected readings and its fate at closure. |
+| deployment | `deployment/closed/020-slate-editor-rebuild-deployment.md` | Released — Released: website master 48eb60a -> 4dcbf7d at origin 2026-11-28T04:16:44Z on his release answer; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d. B-8 is read by its armed reader from handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md. |
+| implementation | `implementation/closed/020-slate-editor-rebuild-m2-implementation.md` | Released — Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md). Its unverified known-set assumption is carried by handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md. |
+| plan | `planning/closed/020-slate-editor-rebuild.md` | Released — Released: website master 48eb60a -> 4dcbf7d at origin 2026-11-28T04:16:44Z on his release answer; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (R-47, deployment/020-slate-editor-rebuild-deployment.md). B-8 is read from its carrier, its reader armed. |
+| QA | `qa/closed/020-slate-editor-rebuild-qa.md` | Released — Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md). Post-deploy row B-8 is carried by handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md, its reader armed. Phase 3: qa/closed/website-4dcbf7d-release-tip-qa.md. |
+| UAT | `uat/closed/020-slate-editor-rebuild-uat.md` | Released — Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md); APPROVED FOR RELEASE at 4dcbf7d. |
+
 ### 1 — 0 open, 8 closed
 
 | Stage | Location | Status |
@@ -393,8 +407,9 @@ they are the ID-less artifacts that root new efforts.
 | deployment | `deployment/closed/fix-website-dependency-audit-deployment.md` | Released — Crontab line installed 2026-11-21T01:11Z; no push and no serving ref (record origin deploys nothing). The first scheduled run (06:43Z) and both Assumptions Not Checked are carried on handoff/fix-website-dependency-audit-first-run-2026-11-21.md and read by reader R1. |
 | deployment | `deployment/closed/fix-website-save-gate-embeds-deployment.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903 on origin (release-move.js exit 0; ls-remote read back). Fix branch merged and deleted. The owner's hooks.gg check and optional live-database read ride handoff/save-gate-embeds-owner-checks-on-hooks-gg-2026-11-11.md; they do not hold this record open. |
 | handoff | `handoff/017-existing-items-backlog-post-deploy-2026-11-19.md` | Open · priority normal — Carrier of plan 017's post-deploy rows B-6 to B-11 (QA's register) and the forward items that only production can decide, opened at devops Stage 1; both releases are live (E-WEBSITE-PUSH 2026-11-19T20:11Z, E-GENERATOR-PUSH 20:14Z, E-GENERATOR-START 20:15Z) and B-11 is executed; B-6 to B-10 are unread but B-7's first post-website read is 0 failures. B-7 is read by the scheduled headless reader B7R and B-10 by B10R (kit verification/017/post-deploy/kit/); B-6, B-8 and B-9 were moved to a test-account session by his selection (017 rulings block 2026-11-20T02:41Z) and executed PASS on 2026-11-20 (aaccb15), their item handoffs closed Addressed; B-11 is devops's at each deploy. Open: B-7 and B-10. No row gates the release act or the commit. |
+| handoff | `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md` | Open · priority normal — Plan 020's one post-deploy row, QA register B-8 (a backtick in a long embed description raises no error; a typed it’s keeps U+2019), read on production hooks.gg by the scheduled reader B8R once website master carries plan 020's release tip and devops's Vercel read shows it serving. Gates nothing of the release act. |
 | handoff | `handoff/anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` | Open · priority normal — The red test for a portaled popover's first load inside an open dialog discriminates only while its first case is the file's first render of Child.tsx. Owed: make every case a first load. Blocks nothing; the fix it guards is a static import. |
-| handoff | `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Nineteen architecture-record obligations that chains lodged in INBOX.md and no architect pass has landed (counts in Evidence): Problem Areas, dependency and release reconciliations for website releases 1ad625e to 48eb60a, and the 019 evergreen updates. Nothing here blocks a chain. |
+| handoff | `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Nineteen architecture-record obligations that chains lodged in INBOX.md and no architect pass has landed (counts in Evidence): Problem Areas, dependency and release reconciliations for website releases 1ad625e to 48eb60a, and the 019 evergreen updates. Nothing here blocks a chain. 2026-11-26: devops-019's entry and architect-019 limb (3) discharged; limb (1) moved to plan 020's closing pass; the rest open (Changelog). |
 | handoff | `handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md` | Open · priority normal — Two chain-012 items were each explicitly routed to "handoff material under D18" and no handoff was ever created, so both survived only inside documents that are now in `closed/`. This document is that destination, written after the fact. Both concern the same file - `src/scripts/backfillValid.ts` in `website` - and both are unclosed for the same underlying reason: **no DB-backed instrument exists in this environment**, so neither can be settled by the unit suite that closed everything else on chain 012. Neither is a defect in shipped behaviour; chain 012 released with both known, bounded and accepted on the record. Nothing here reopens chain 012 or amends any of its findings. A third item, from chain 013, was added on 2026-11-11 by owner selection (Item 3). |
 | handoff | `handoff/bug-evaluation-fixes-unclosed-assumptions-2026-11-08.md` | Open · priority normal — Eight Assumption Not Checked items from chain 015's QA and code-review documents that no later document closes and no other carrier holds, found by the Phase 2D sweep and re-read at their sources. Each names the instrument that would close it and the signature of its falsity. None gates anything shipped. |
 | handoff | `handoff/bug-evaluation-research-pm2-show-lines-2026-11-10.md` | Open · priority normal — The bug-evaluation research document still advises pm2 show for the F-31 host read in two places; pm2 show also prints environment values from the invoking shell. The lines are the researcher's to strike or re-point. Nothing runs that command today: the owner-side read is verification/015/pig-host-read.sh, which never calls it. |
@@ -430,14 +445,18 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/closed/message-valid-field-for-statbot-2026-08-23.md` | Addressed · priority normal — Owner-directed work on the hooks.gg side, agreed in shape but not yet built. A `valid` boolean is to be added to stored message records so Statbot can refuse messages hooks.gg already knows cannot be sent. The shape below was proposed by statbot chain 023's planner and accepted by the owner unaltered on 2026-08-23; statbot chain 023 is proceeding in parallel against it as a settled contract. This document records what was agreed and why, so the hooks.gg implementation is not re-derived from a conversation. TERMINAL 2026-08-26: chain 012 is RELEASED and closed out, and the owner declared the field live in production - registered verbatim as plan 012 register row D29. The release act and its identity are recorded in `deployment/closed/012-message-valid-field-deployment.md`, which is the authority for them and is not restated here. Both open questions below were dispositioned in plan 012, as this document's own changelog already records; the second of them - a spot-check of the backfill against the composer UI before Statbot is told the field is live - was met by the owner-reviewed distribution report that gated the declaration. Nothing in the agreed shape is re-derived, revisited or amended by this closure. |
 | handoff | `handoff/closed/newmessagemodal-persist-gate-choice-unreachable-2026-08-27.md` | Addressed · priority normal — Discharged by fixer chain fix-import-save-conflict, released to website master b829314 at 2026-11-21T08:53:57Z: the new-message dialog settles a conflicting imported draft the way the JSON tab does (row E offers the choice), Save writes the settled or chosen draft, with the owed test. Post-deploy PD-1 closed on its read (handoff/closed/fix-import-save-conflict-post-deploy-2026-11-21.md); its Message Link limb is carried by handoff/message-link-import-returns-empty-message-2026-11-21.md. |
 | handoff | `handoff/closed/open-content-editor-text-not-drafted-until-close-2026-11-20.md` | Addressed · priority low — Addressed by fixer chain fix-desktop-draft-as-typed on his selection 'save as you type' (effort rulings block 2026-11-21T05:50Z, reach block 05:59Z): desktop content editor, embed author name and footer text reach the draft as typed; released website master b68f94c 2026-11-21T11:33Z; post-deploy row P-1 HOLDS on production (handoff/closed/fix-desktop-draft-as-typed-post-deploy-2026-11-21.md, c673ee77). |
+| handoff | `handoff/closed/plan-020-release-architecture-reconciliation-2026-11-27.md` | Addressed · priority normal — Discharged: system-architecture.md and website.md A-11 reconciled to website master 4dcbf7d, plan 020's release (2026-11-28T04:16:44Z), which equals the release tree the closing passes read. |
 | handoff | `handoff/closed/preview-image-failure-shows-broken-not-stale-2026-08-24.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 and generator 8512a1d on 2026-11-19) and its post-deploy row B-6, executed PASS on live hooks.gg on 2026-11-20 02:47-02:50Z by uat-hooks-017-looks as a test account: two saves on one message each updated the list card preview about 6 s later and kept it; no Invalid message data image and no frozen preview. F-4 (the bucket listing) stays unverified: no access. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-6, record aaccb15. |
 | handoff | `handoff/closed/providers-query-params-header-decode-throws-2026-11-08.md` | Addressed · priority low — Discharged by fixer chain fix-message-page-header-decode, released at website 7923a1d (2026-11-20T02:34:40Z): Providers.tsx no longer reads or decodes x-query-params; getMessage is removed. Red test Providers.request-headers.test.ts was 4/4 red at the base (a URIError on a malformed header) and is green at the fix. middleware.ts still sets the now-unread header; that residue is carried in steering/website-deps-review-rulings.md block 02:11Z. |
 | handoff | `handoff/closed/save-gate-embeds-owner-checks-on-hooks-gg-2026-11-11.md` | Addressed · priority normal — Released 2026-11-11T10:13Z (website master 0e3d903). Check 1 (the Save flows on hooks.gg) is closed by the owner's selection of 2026-11-11T21:18Z on an agent's run: ordinary saves passed, the two named flows NOT EXECUTED because the live editor cannot build their shapes; they stay unobserved on hooks.gg. Check 2 (his optional live-database read) was dropped on his word the same day ('drop it'): not run, no count taken. Nothing is owed. |
 | handoff | `handoff/closed/save-originating-tab-raises-its-own-update-prompt-2026-08-25.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 on 2026-11-19) and its post-deploy row B-8, executed PASS 5 of 5 on live hooks.gg on 2026-11-20 02:55-02:56Z by uat-hooks-017-looks as a test account: with two tabs on one message, the saving tab never showed Message Update Detected while typing 38-263 ms after the save, and the other tab showed it 0.64-0.71 s after each save. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-8, record aaccb15. |
 | handoff | `handoff/closed/send-check-validity-post-deploy-2026-11-11.md` | Addressed · priority normal — Addressed: B-3, B-4 and B-6 EXECUTED and PASS on hooks.gg at website master 395510e (uat, 18:35Z to 18:43Z; commit 798ecc6). Carried chain 016's three post-deploy-observable register rows from devops Stage 1, 2026-11-11T14:17Z. Released: website master read 395510e at 2026-11-11T18:29:49Z (Review-Trigger met); the rows are decidable now. UAT is cued through steering as a spawn cue. The reader is the UAT stage (a session, not a scheduled run); the owner is the fallback only. |
+| handoff | `handoff/closed/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | Addressed · priority normal — Discharged by plan 020, the editor rebuild: its three seeds are M2's Stops (planning/closed/020-slate-editor-rebuild.md, Stops for M2 and § Fired handoffs). Plan 020 was released at website master 4dcbf7d on 2026-11-28. |
 | handoff | `handoff/closed/slate-fence-close-cost-typographic-quote-lines-2026-11-25.md` | Addressed · priority normal — Discharged in plan 019's M6 Fix Round 5 at website 40947a6: the fence close over 1,000 typographic-quote lines measures 38.4 / 44.4 ms (code review, record 32670053) and 40.9 / 44.9 ms (implementer, record ccfa46d7), against 18.5 s at a7ad3f2. Steering ruled CR-29 cleared (effort rulings block 2026-11-25T09:50Z). |
 | handoff | `handoff/closed/slate-formatting-link-targets-post-deploy-2026-11-25.md` | Addressed · priority normal — Plan 019's one post-deploy row, QA register B-5 (link targets keep their emoji on production), PASSED at its first gated fire, 2026-11-25T18:23Z, 43 minutes after the website master push at 17:39Z: both hrefs equal the row's 'Predicted, fixed' values, no error. Closed by steering-coordinator, which took B-5 from the retired steering-hooks-fixer; its crontab lines are removed. |
 | handoff | `handoff/closed/slate-quote-marker-normalize-iteration-cap-2026-11-24.md` | Superseded · priority normal — Superseded by plan 019 AC-6.9 (revision 21, D-24): the owner chose to fix the throw inside chain 019 before its release, so an open chain now carries the fix. |
+| handoff | `handoff/closed/slate-smart-quote-repair-untested-2026-11-24.md` | Addressed · priority normal — Discharged by plan 020's release (website master 4dcbf7d, 2026-11-28): under D-7 and AN-8 the smart-quote repair is removed, so the editor keeps every curly quote, as Discord's box does (AC-2.15). withNormalizeNode.ts is absent from the released tree, so the untested code this handoff named is gone. |
+| handoff | `handoff/closed/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | Addressed · priority normal — Discharged by plan 020's release (website master 4dcbf7d, 2026-11-28) through AC-2.18: QA Phase 2 read eslint --max-warnings=0, without --fix, over src/components/SlateEditor at 0 errors and 0 warnings, exit 0, against 8 errors at the base. |
 | handoff | `handoff/closed/uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` | Addressed · priority normal — Addressed 2026-11-11 by fix-uat-local-stack-id-sequence's third round at 7d59233 (steering's ruling 7cb07bc), and verified at code review Round 1 sub-entry 1. Original detail: tools/uat-local-stack.sh `up` exits 0 when it reuses its own container while \"Messages\" already holds an id below 900000000000001. Only `--seed` (fresh containers only) checks for low ids. Raised as CR-1 LOW in code-review/fix-uat-local-stack-id-sequence-code-review.md and routed here. |
 | handoff | `handoff/closed/unsaved-change-guards-disabled-for-unauthenticated-users-2026-08-24.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 on 2026-11-19) and its post-deploy row B-9, executed PASS on live hooks.gg on 2026-11-20 02:56-03:07Z by uat-hooks-017-looks as a test account: a signed-out draft survived reload, a new tab and signing in; an unsaved edit came back after a forced sign-out; the Servers link raised the unsaved-changes prompt (Cancel kept the edits, Leave Page navigated). Stated limit, carried by handoff/open-content-editor-text-not-drafted-until-close-2026-11-20.md: text in a still-open content editor is drafted only when the editor closes. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-9, record aaccb15. |
 | handoff | `handoff/closed/update-preferences-recent-message-ids-accepts-non-int8-2026-11-19.md` | Addressed · priority normal — Discharged by fixer chain fix-recent-message-ids, released to website master 6f76c6d at 2026-11-21T06:45:05Z: updatePreferences refuses a recentMessageIds element that is not a valid message number, and the hydration drops one stored before the fix. |
@@ -452,6 +471,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/fix-desktop-draft-as-typed-residue-2026-11-21.md` | Open · priority normal — Two limits that fix-desktop-draft-as-typed ships with, unmeasured and unobserved: the per-keystroke draft-write cost on desktop, and caret behaviour in browsers other than Chrome. Neither gates the release; neither is a finding of the chain. |
 | handoff | `handoff/fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23.md` | Open · priority normal — Two unverified paths of the emoji fix: a guild (custom) emoji chosen from the picker, and mobile keyboard composition (IME). Neither can be driven from the pipeline's box. Open until a signed-in guild session or a phone walk reads them. |
 | handoff | `handoff/fix-import-save-conflict-unchecked-hazards-2026-11-21.md` | Open · priority normal — Hazard lines the scoping sweep of fixer chain fix-import-save-conflict did not cover and no stage of the chain checked; the chain is released (website master b829314). Nothing here is known broken. |
+| handoff | `handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` | Open · priority normal — Nineteen of plan 019's Planner batch rows, on the preview, the engine adapter, the Discord oracle and their tests, left open when 019 released. Plan 020 (the editor rebuild) excludes them by scope. Owed: each row's change, or its stated limit, by the next chain that edits those files. Blocks nothing. |
 | handoff | `handoff/hydrated-recent-ids-not-canonicalised-2026-11-21.md` | Open · priority normal — A stored recent-message id in non-canonical digits (leading zeros) passes the hydration's filter unchanged, so the recent strip cannot match its row; owed: the hydration passes on messageIdShape's canonical output, with duplicates removed. Blocks nothing. |
 | handoff | `handoff/message-edit-header-preexisting-lint-findings-2026-11-21.md` | Open · priority normal — Five eslint findings in website src/app/message/m/[id]/_layout/Navigation.tsx (2 errors, 3 warnings) were already present at b829314. fix-get-one-absent-not-found left them untouched: shipped as is, recorded as debt. A later chain fixes them. Until then, convention-check reports 5 FAIL for any chain that touches the file. |
 | handoff | `handoff/message-init-cached-edits-lost-2026-08-27.md` | Open · priority normal — A test file (`website/src/utils/__tests__/message-init-route0.test.ts`) pinned a bug in its own transcription of MessageProvider's route-0 mount-effect logic, not in the production module itself — the file imported nothing from `~/` or `bot/`. The pin is deleted by plan 014 (D2: delete the pin, log the bug, no bug fixes in a test-cleanup chain). Whether the defect is live in production was NOT verified by chain 014 (out of scope by ruling); an informal, non-authoritative observation is recorded below and should not be read as a verification. |
@@ -470,12 +490,9 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/record-decisions-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Sixteen inbox entries that each ask this record to take or decline an edit to its own convention file (CLAUDE.md), tools, settings, preamble or a closed document, plus one notice whose verbatim owner quote exists nowhere else. None is taken or declined yet; none blocks a chain. |
 | handoff | `handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` | Open · priority normal — Two items plan 016 excludes and does not discharge: the generic failure toast on a refused send (research F-14), and a File component's upload path (with removing File from the add menu). Neither blocks plan 016. The owner is shown both with plan 016 revision 1's Exclusions register. |
 | handoff | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | Open · priority normal — The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so the load and the normaliser disagree on the next line. Owed: a fence count that agrees with the engine. Blocks nothing in plan 019, where it is AC-6.9's residue. |
-| handoff | `handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | Open · priority normal — Three process conditions from plan 019's retrospective for the editor rebuild's plan. They bind only that effort's planning, and nothing waits on them until it opens. |
 | handoff | `handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md` | Open · priority normal — Six small items plan 019 left on the formatting engine, its Discord test oracle and the embed residue count (RK-9). None holds 019's release. |
 | handoff | `handoff/slate-formatting-rollback-stored-emoji-read-2026-11-25.md` | Open · priority normal — Only if plan 019 is rolled back: whether the old site previews and sends a message the new editor saved with emoji characters has not been read. |
 | handoff | `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md` | Open · priority normal — Behaviour plan 019 shipped that no one read in a real browser, and where a user report about it is recorded. None holds the release. |
-| handoff | `handoff/slate-smart-quote-repair-untested-2026-11-24.md` | Open · priority normal — The Slate editor's smart-quote repair has no test, and a mutant that swaps its two replacements survives the whole suite. Owed: a test that reddens on that swap. Blocks nothing. |
-| handoff | `handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | Open · priority normal — Eight eslint errors in website src/components/SlateEditor/index.tsx, present since before plan 019 began. Plan 019 shipped them listed, at website master 48eb60a (2026-11-25T17:39Z); QA's release-tip read still counts 8. The fix goes to the editor rebuild, which rewrites this file. Its sizing document (planning/slate-editor-rebuild-sizing-2026-11-25.md) names this handoff for the rebuild plan to disposition at entry. |
 | handoff | `handoff/source-defects-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Five website test-hygiene findings (two files with comments outside the comment-gate allowlist, a test that mocks react, a load-sensitive timeout, a real-time sleep, a second load-sensitive timeout) and one seeded edge-import-graph suite test, lodged in INBOX.md and carried by no handoff. None blocks a chain. |
 | handoff | `handoff/statbot-api-key-env-schema-2026-11-21.md` | Open · priority normal — STATBOT_API_KEY is read from process.env directly by the two Statbot API handlers rather than through src/env.mjs. Owed only when env.mjs next enters a scope; blocks nothing. |
 | handoff | `handoff/typed-back-edit-leaves-saved-message-draft-2026-11-21.md` | Open · priority normal — Pre-existing, seen before and after fix-desktop-draft-as-typed: on a saved message, typing an edit back to the saved text and clicking away leaves the draft, and a reload still raises the leave prompt. One mechanism is read: an emptied author name stays {name:''}. A second, content-only case is unexplained. Blocks nothing; owed to the planner as a scoping input. |
@@ -510,7 +527,7 @@ they are the ID-less artifacts that root new efforts.
 | implementation | `implementation/closed/fix-v1-guild-messages-auth-implementation.md` | Committed — Committed for release on website fix/v1-guild-messages-auth at ddbd750 (devops Stage 1, 2026-10-10). The owner's key check returned 'match'. Release (merge to master, push) awaits the owner's approval. |
 | implementation | `implementation/closed/fix-website-dependency-audit-implementation.md` | Released — Code review APPROVED at c5508c7 (bf39906); QA Complete at ead3ea1 (8762f1b); review markers reviewed at 67f0285. Crontab line installed 2026-11-21T01:11Z, no push. The first scheduled run (06:43Z) is read by reader R1 on handoff/fix-website-dependency-audit-first-run-2026-11-21.md. |
 | implementation | `implementation/closed/fix-website-save-gate-embeds-implementation.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903ce98e108c7ca848b992ad89ac538f4b44 on origin; fix branch merged and deleted. Deployment record deployment/fix-website-save-gate-embeds-deployment.md. |
-| plan | `planning/slate-editor-rebuild-sizing-2026-11-25.md` | Active — He chose 'Agent: rebuild after 019 (Recommended)' (effort rulings block 2026-11-25T15:36Z). The rebuild of the editor's Slate layer on Discord's model is its own effort after plan 019's release. It does not open on that release: at the release, steering tells him it is ready, and it opens on his word, with a scoping determination then (block 2026-11-25T15:38Z). There is no ID and no plan until then. This document carries that decision until it opens, and is closed by the rebuild plan that cites it. At entry the rebuild takes the four Slate-layer handoffs named in § What it does to 019, and plan 019's unfolded Planner batch as it stands (D-33, 019 revision 26): every row with an open clause, read row by row, not a count (critic F-65); and UAT-1 from 019's UAT (§ Carried from plan 019). |
+| plan | `planning/closed/slate-editor-rebuild-sizing-2026-11-25.md` | Superseded — Superseded by plan 020 (planning/020-slate-editor-rebuild.md), the rebuild plan that cites it, which carries the decision (its D-1 to D-3), the four Slate-layer handoffs, plan 019's Planner batch read row by row, F-63 to F-65 and UAT-1. |
 | process improvement | `process-improvement/closed/012-013-batch7-agent-instruction-updates.md` | Applied — Mirror ledger. The analysis and the full ledger live in the statbot record: /usr/local/bin/statbot/agent-output/process-improvement/closed/023-012-013-batch7-*.md. First pi run over this repository; 012 and 013 retrospectives Processed and moved to closed/. |
 | process improvement | `process-improvement/closed/014-batch10-agent-instruction-updates.md` | Applied — Mirror ledger. The analysis and the full ledger live in the statbot record: /usr/local/bin/statbot/agent-output/process-improvement/closed/014-batch10-*.md. Retrospective 014 Processed and moved to closed/. Definitions ~/.claude/agents 96a3980; skill ~/.claude/agent-skills c6dd817. |
 | QA | `qa/closed/fix-api-secret-compare-qa.md` | Released — Phase 2 PASS at website 0c14d5b, released to origin/master 2026-11-21T18:35Z (the release-tip verdict: the tip's tree is this record's Verified-At tree); register B-1 (post-deploy, devops) carried by handoff/fix-api-secret-compare-post-deploy-2026-11-21.md. |
@@ -536,6 +553,7 @@ they are the ID-less artifacts that root new efforts.
 | QA | `qa/closed/website-2026-11-11-release-tip-qa.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903 on origin (devops, deployment/fix-website-save-gate-embeds-deployment.md). The Assumption Not Checked (remote master unmoved until the push) is closed there: ls-remote 6d78b19 at 10:13:23Z and release-move's fast-forward check passed. |
 | QA | `qa/closed/website-395510e-release-tip-qa.md` | Released — Release Verified at website 395510e (tree 28b8af26), a fast-forward of origin/master 0e3d903. Step 1b: 0 of 22 open handoffs are triggered by this verdict or a website production push. Step 2: this workspace has no gated time-based set. Pushed 2026-11-11T18:29:46Z on the owner's release answer; origin/master read back 395510e. |
 | QA | `qa/closed/website-48eb60a-release-tip-qa.md` | Released — Released: website master 48eb60a, pushed 2026-11-25T17:39Z. R-1 verdict: offline 4,785 of 4,785 and test:discord 41 of 41, both exit 0; generator 17 of 17; B-6 passed. |
+| QA | `qa/closed/website-4dcbf7d-release-tip-qa.md` | Released — Released: website master 48eb60a -> 4dcbf7d at origin 2026-11-28T04:16:44Z, the tip this record verified; Vercel production built from 4dcbf7d, Ready on hooks.gg (deployment/020-slate-editor-rebuild-deployment.md). Release Verified at 4dcbf7d: offline 5,609 of 5,609 and test:discord 41 of 41, both exit 0. |
 | QA | `qa/closed/website-6f76c6d-release-tip-qa.md` | Released — Release-tip verdict for website master 76da25c -> 6f76c6d. Steps 1b and 2 ran. Of 32 open handoffs, 1 names a website release (a lockfile pin check), which ran and holds. There is no gated time-based set. Released: website master moved to 6f76c6d on 2026-11-21T06:45:05Z (deployment/fix-recent-message-ids-deployment.md). |
 | QA | `qa/closed/website-7293a35-generator-8512a1d-release-tip-qa.md` | Superseded — Superseded by qa/closed/website-787bec5-generator-8512a1d-release-tip-qa.md (Release Verified, agent-output c09fd41) after the test-only fix for QAF-29 and QAF-30; closed by devops Phase 2D. Anchor fields above keep the values the document was written at. |
 | QA | `qa/closed/website-787bec5-983681c-release-tip-qa.md` | Released — Released 2026-11-20T01:33:58Z: website master 787bec5 -> 983681c on origin (release-move.js exit 0 with this record as --qa-record; ls-remote read back 983681c). Closed by devops at release. |
@@ -598,6 +616,23 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/019-brief-implementer.md` | — |
 | steering | `steering/019-brief-qa.md` | — |
 | steering | `steering/019-brief-uat.md` | — |
+| steering | `steering/020-brief-analyst.md` | — |
+| steering | `steering/020-brief-architect-closing-2.md` | — |
+| steering | `steering/020-brief-architect-closing.md` | — |
+| steering | `steering/020-brief-architect.md` | — |
+| steering | `steering/020-brief-code-reviewer.md` | — |
+| steering | `steering/020-brief-common.md` | — |
+| steering | `steering/020-brief-critic-rev9.md` | — |
+| steering | `steering/020-brief-critic.md` | — |
+| steering | `steering/020-brief-devops.md` | — |
+| steering | `steering/020-brief-implementer-uat1.md` | — |
+| steering | `steering/020-brief-implementer.md` | — |
+| steering | `steering/020-brief-planner-m3.md` | — |
+| steering | `steering/020-brief-planner.md` | — |
+| steering | `steering/020-brief-qa.md` | — |
+| steering | `steering/020-brief-uat.md` | — |
+| steering | `steering/020-rulings.md` | — |
+| steering | `steering/020-standing.md` | — |
 | steering | `steering/backlog-2026-11-18-briefs/analyst-hooks-017.md` | — |
 | steering | `steering/backlog-2026-11-18-briefs/architect-hooks-017-closing.md` | — |
 | steering | `steering/backlog-2026-11-18-briefs/architect-hooks-017-release-tip-delta.md` | — |
@@ -790,6 +825,8 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/selection-ledger/2026-11-23.md` | — |
 | steering | `steering/selection-ledger/2026-11-24.md` | — |
 | steering | `steering/selection-ledger/2026-11-25.md` | — |
+| steering | `steering/selection-ledger/2026-11-26.md` | — |
+| steering | `steering/selection-ledger/2026-11-27.md` | — |
 | steering | `steering/slate-editor-design-brief-researcher.md` | — |
 | steering | `steering/slate-editor-rebuild-steering-brief.md` | — |
 | steering | `steering/slate-formatting-brief-common.md` | — |
@@ -854,6 +891,23 @@ they are the ID-less artifacts that root new efforts.
 | verification | `verification/019/retrospective/impl-extract.md` | — |
 | verification | `verification/019/retrospective/plan-extract.md` | — |
 | verification | `verification/019/retrospective/qa-uat-extract.md` | — |
+| verification | `verification/020/analysis/an2/slate-changelog-range.md` | — |
+| verification | `verification/020/analysis/an2/slate-dom-changelog-range.md` | — |
+| verification | `verification/020/analysis/an2/slate-history-changelog-range.md` | — |
+| verification | `verification/020/analysis/an2/slate-react-changelog-range.md` | — |
+| verification | `verification/020/analysis/an8-code/served-code-read.md` | — |
+| verification | `verification/020/critic/019-batch-vs-020-groups.md` | — |
+| verification | `verification/020/critic/open-handoffs-vs-plan.md` | — |
+| verification | `verification/020/critic/website-48eb60a-locations.md` | — |
+| verification | `verification/020/devops/stage1-owed-items-sweep.md` | — |
+| verification | `verification/020/planning/entry/handoff-matches.md` | — |
+| verification | `verification/020/post-deploy/kit/briefs/B8R.md` | — |
+| verification | `verification/020/qa/phase1/rev5/discord-box-copy-types.md` | — |
+| verification | `verification/020/steering/an7-stop-refutation.md` | — |
+| verification | `verification/020/steering/ios-autocorrect-refutation.md` | — |
+| verification | `verification/020/steering/ios-quote-route-refutation.md` | — |
+| verification | `verification/020/steering/quote-paste-refutation.md` | — |
+| verification | `verification/020/steering/smart-quote-refutation.md` | — |
 | verification | `verification/access-defects/scoping/refutation.md` | — |
 | verification | `verification/access-defects/scoping/residue-refutation.md` | — |
 | verification | `verification/access-defects/scoping/sweep.md` | — |
@@ -915,6 +969,8 @@ they are the ID-less artifacts that root new efforts.
 | verification | `verification/fix-website-dependency-audit/post-deploy/kit/briefs/R1.md` | — |
 | verification | `verification/fixer-queue-2026-11-21/scoping/inventory.md` | — |
 | verification | `verification/fixer-queue-2026-11-21/scoping/refutation-decision-items.md` | — |
+| verification | `verification/slate-editor-rebuild/scoping/code-sweep.md` | — |
+| verification | `verification/slate-editor-rebuild/scoping/record-hits.md` | — |
 | verification | `verification/slate-formatting-effort/scoping/inventory.md` | — |
 | verification | `verification/website-deps-review/scoping/sweep-next-upgrade.md` | — |
 | verification | `verification/website-deps-review/scoping/sweep-unbounded-input.md` | — |
@@ -1143,6 +1199,7 @@ they are the ID-less artifacts that root new efforts.
 | `018-next-upgrade-save-size-cap-uat.md` | `uat/closed/018-next-upgrade-save-size-cap-uat.md` |
 | `018-next-upgrade-save-size-cap.md` | `planning/closed/018-next-upgrade-save-size-cap.md` |
 | `018-rulings.md` | `steering/018-rulings.md` |
+| `019-batch-vs-020-groups.md` | `verification/020/critic/019-batch-vs-020-groups.md` |
 | `019-brief-analyst.md` | `steering/019-brief-analyst.md` |
 | `019-brief-architect.md` | `steering/019-brief-architect.md` |
 | `019-brief-code-reviewer.md` | `steering/019-brief-code-reviewer.md` |
@@ -1170,6 +1227,33 @@ they are the ID-less artifacts that root new efforts.
 | `019-slate-formatting-discord-engine-retrospective.md` | `retrospectives/closed/019-slate-formatting-discord-engine-retrospective.md` |
 | `019-slate-formatting-discord-engine-uat.md` | `uat/closed/019-slate-formatting-discord-engine-uat.md` |
 | `019-slate-formatting-discord-engine.md` | `planning/closed/019-slate-formatting-discord-engine.md` |
+| `020-brief-analyst.md` | `steering/020-brief-analyst.md` |
+| `020-brief-architect-closing-2.md` | `steering/020-brief-architect-closing-2.md` |
+| `020-brief-architect-closing.md` | `steering/020-brief-architect-closing.md` |
+| `020-brief-architect.md` | `steering/020-brief-architect.md` |
+| `020-brief-code-reviewer.md` | `steering/020-brief-code-reviewer.md` |
+| `020-brief-common.md` | `steering/020-brief-common.md` |
+| `020-brief-critic-rev9.md` | `steering/020-brief-critic-rev9.md` |
+| `020-brief-critic.md` | `steering/020-brief-critic.md` |
+| `020-brief-devops.md` | `steering/020-brief-devops.md` |
+| `020-brief-implementer-uat1.md` | `steering/020-brief-implementer-uat1.md` |
+| `020-brief-implementer.md` | `steering/020-brief-implementer.md` |
+| `020-brief-planner-m3.md` | `steering/020-brief-planner-m3.md` |
+| `020-brief-planner.md` | `steering/020-brief-planner.md` |
+| `020-brief-qa.md` | `steering/020-brief-qa.md` |
+| `020-brief-uat.md` | `steering/020-brief-uat.md` |
+| `020-rulings.md` | `steering/020-rulings.md` |
+| `020-slate-editor-rebuild-analysis.md` | `analysis/closed/020-slate-editor-rebuild-analysis.md` |
+| `020-slate-editor-rebuild-architecture-findings.md` | `architecture/closed/020-slate-editor-rebuild-architecture-findings.md` |
+| `020-slate-editor-rebuild-code-review.md` | `code-review/closed/020-slate-editor-rebuild-code-review.md` |
+| `020-slate-editor-rebuild-critique.md` | `critiques/closed/020-slate-editor-rebuild-critique.md` |
+| `020-slate-editor-rebuild-deployment.md` | `deployment/closed/020-slate-editor-rebuild-deployment.md` |
+| `020-slate-editor-rebuild-m2-implementation.md` | `implementation/closed/020-slate-editor-rebuild-m2-implementation.md` |
+| `020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md` | `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md` |
+| `020-slate-editor-rebuild-qa.md` | `qa/closed/020-slate-editor-rebuild-qa.md` |
+| `020-slate-editor-rebuild-uat.md` | `uat/closed/020-slate-editor-rebuild-uat.md` |
+| `020-slate-editor-rebuild.md` | `planning/closed/020-slate-editor-rebuild.md` |
+| `020-standing.md` | `steering/020-standing.md` |
 | `2026-04-07-plan-005.md` | `deployment/closed/2026-04-07-plan-005.md` |
 | `2026-04-07-plan-006.md` | `deployment/closed/2026-04-07-plan-006.md` |
 | `2026-04-07-plan-007.md` | `deployment/closed/2026-04-07-plan-007.md` |
@@ -1187,7 +1271,10 @@ they are the ID-less artifacts that root new efforts.
 | `2026-11-23.md` | `steering/selection-ledger/2026-11-23.md` |
 | `2026-11-24.md` | `steering/selection-ledger/2026-11-24.md` |
 | `2026-11-25.md` | `steering/selection-ledger/2026-11-25.md` |
+| `2026-11-26.md` | `steering/selection-ledger/2026-11-26.md` |
+| `2026-11-27.md` | `steering/selection-ledger/2026-11-27.md` |
 | `an3-table.md` | `verification/019/analysis/an3/an3-table.md` |
+| `an7-stop-refutation.md` | `verification/020/steering/an7-stop-refutation.md` |
 | `analyst-hooks-017.md` | `steering/backlog-2026-11-18-briefs/analyst-hooks-017.md` |
 | `anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` | `handoff/anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` |
 | `architect-016-brief.md` | `steering/queue-hooks-briefs/architect-016-brief.md` |
@@ -1202,6 +1289,7 @@ they are the ID-less artifacts that root new efforts.
 | `B10R.md` | `verification/017/post-deploy/kit/briefs/B10R.md` |
 | `B5R.md` | `verification/019/post-deploy/kit/briefs/B5R.md` |
 | `B7R.md` | `verification/017/post-deploy/kit/briefs/B7R.md` |
+| `B8R.md` | `verification/020/post-deploy/kit/briefs/B8R.md` |
 | `backfill-report-1787522824426-i0womw.md` | `verification/012/backfill-report-1787522824426-i0womw.md` |
 | `backfill-report-1787522866564-i3s31k.md` | `verification/012/backfill-report-1787522866564-i3s31k.md` |
 | `backfill-report-1787644022885-3k0xp8.md` | `verification/012/backfill-report-1787644022885-3k0xp8.md` |
@@ -1221,6 +1309,7 @@ they are the ID-less artifacts that root new efforts.
 | `code-reviewer-hooks-017.md` | `steering/backlog-2026-11-18-briefs/code-reviewer-hooks-017.md` |
 | `code-reviewer-save-gate-embeds-brief.md` | `steering/queue-hooks-briefs/code-reviewer-save-gate-embeds-brief.md` |
 | `code-reviewer-uat-local-stack-brief.md` | `steering/queue-hooks-briefs/code-reviewer-uat-local-stack-brief.md` |
+| `code-sweep.md` | `verification/slate-editor-rebuild/scoping/code-sweep.md` |
 | `codebase-bug-evaluation-2026-11-08.md` | `research/codebase-bug-evaluation-2026-11-08.md` |
 | `comment-sweep-code-reviewer-brief.md` | `steering/comment-sweep-briefs/comment-sweep-code-reviewer-brief.md` |
 | `comment-sweep-devops-brief.md` | `steering/comment-sweep-briefs/comment-sweep-devops-brief.md` |
@@ -1249,6 +1338,7 @@ they are the ID-less artifacts that root new efforts.
 | `devops-save-gate-embeds-brief.md` | `steering/queue-hooks-briefs/devops-save-gate-embeds-brief.md` |
 | `deweed.md` | `verification/016/deweed.md` |
 | `deweeder-016-brief.md` | `steering/queue-hooks-briefs/deweeder-016-brief.md` |
+| `discord-box-copy-types.md` | `verification/020/qa/phase1/rev5/discord-box-copy-types.md` |
 | `disposition-table.md` | `verification/014/disposition-table.md` |
 | `editor-error-lines-render-text-unasserted-2026-11-11.md` | `handoff/closed/editor-error-lines-render-text-unasserted-2026-11-11.md` |
 | `editor-shows-blank-shell-when-personal-message-load-is-refused-2026-11-20.md` | `handoff/closed/editor-shows-blank-shell-when-personal-message-load-is-refused-2026-11-20.md` |
@@ -1501,9 +1591,11 @@ they are the ID-less artifacts that root new efforts.
 | `fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` |
 | `fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` |
 | `fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` |
+| `formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` | `handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` |
 | `gap-dispositions.md` | `verification/015/effort-final/gap-dispositions.md` |
 | `get-one-absent-number-fails-without-not-found-2026-11-19.md` | `handoff/closed/get-one-absent-number-fails-without-not-found-2026-11-19.md` |
 | `get-one-absent-number-still-500-in-production-2026-11-21.md` | `handoff/closed/get-one-absent-number-still-500-in-production-2026-11-21.md` |
+| `handoff-matches.md` | `verification/020/planning/entry/handoff-matches.md` |
 | `handoffs-survey.md` | `verification/cleanup-2026-11-10/handoffs-survey.md` |
 | `hydrated-recent-ids-not-canonicalised-2026-11-21.md` | `handoff/hydrated-recent-ids-not-canonicalised-2026-11-21.md` |
 | `hydrated-recent-list-returns-guild-message-rows-2026-11-19.md` | `handoff/closed/hydrated-recent-list-returns-guild-message-rows-2026-11-19.md` |
@@ -1513,6 +1605,8 @@ they are the ID-less artifacts that root new efforts.
 | `implementer-hooks-017.md` | `steering/backlog-2026-11-18-briefs/implementer-hooks-017.md` |
 | `inventory.md` | `verification/fixer-queue-2026-11-21/scoping/inventory.md` |
 | `inventory.md` | `verification/slate-formatting-effort/scoping/inventory.md` |
+| `ios-autocorrect-refutation.md` | `verification/020/steering/ios-autocorrect-refutation.md` |
+| `ios-quote-route-refutation.md` | `verification/020/steering/ios-quote-route-refutation.md` |
 | `json-editor-bad-configurations-2026-08-23.md` | `handoff/closed/json-editor-bad-configurations-2026-08-23.md` |
 | `json-editor-flag-mint-2026-08-23.md` | `research/closed/json-editor-flag-mint-2026-08-23.md` |
 | `known-differences.md` | `verification/019/qa/m3-refresh/discord-reports-e58f2ed/known-differences.md` |
@@ -1537,11 +1631,13 @@ they are the ID-less artifacts that root new efforts.
 | `one-hooks-user-several-discord-accounts-2026-11-08.md` | `handoff/one-hooks-user-several-discord-accounts-2026-11-08.md` |
 | `open-content-editor-text-not-drafted-until-close-2026-11-20.md` | `handoff/closed/open-content-editor-text-not-drafted-until-close-2026-11-20.md` |
 | `open-documents-survey.md` | `verification/cleanup-2026-11-10/open-documents-survey.md` |
+| `open-handoffs-vs-plan.md` | `verification/020/critic/open-handoffs-vs-plan.md` |
 | `owner-steps-generator-runner.md` | `verification/017/owner-steps-generator-runner.md` |
 | `p1-after-read.md` | `verification/fix-desktop-draft-as-typed/qa/p1-after-read.md` |
 | `P1R.md` | `verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md` |
 | `part1-results.md` | `verification/017/uat/walk-4/part1-results.md` |
 | `pd1-steps.md` | `verification/fix-import-save-conflict/qa/pd1/pd1-steps.md` |
+| `plan-020-release-architecture-reconciliation-2026-11-27.md` | `handoff/closed/plan-020-release-architecture-reconciliation-2026-11-27.md` |
 | `plan-extract.md` | `verification/019/retrospective/plan-extract.md` |
 | `planner-016-respawn-brief.md` | `steering/queue-hooks-briefs/planner-016-respawn-brief.md` |
 | `planner-hooks-017-resume.md` | `steering/backlog-2026-11-18-briefs/planner-hooks-017-resume.md` |
@@ -1569,12 +1665,14 @@ they are the ID-less artifacts that root new efforts.
 | `qa-save-gate-embeds-brief.md` | `steering/queue-hooks-briefs/qa-save-gate-embeds-brief.md` |
 | `qa-uat-extract.md` | `verification/019/retrospective/qa-uat-extract.md` |
 | `queue-hooks-rulings.md` | `steering/queue-hooks-rulings.md` |
+| `quote-paste-refutation.md` | `verification/020/steering/quote-paste-refutation.md` |
 | `R1.md` | `verification/fix-website-dependency-audit/post-deploy/kit/briefs/R1.md` |
 | `README-code-review-instruments.md` | `verification/013/README-code-review-instruments.md` |
 | `record-decisions-carried-from-the-inbox-2026-11-25.md` | `handoff/record-decisions-carried-from-the-inbox-2026-11-25.md` |
 | `record-engine-code-reviewer-brief.md` | `steering/record-engine-briefs/record-engine-code-reviewer-brief.md` |
 | `record-engine-fixer-brief.md` | `steering/record-engine-briefs/record-engine-fixer-brief.md` |
 | `record-engine-qa-brief.md` | `steering/record-engine-briefs/record-engine-qa-brief.md` |
+| `record-hits.md` | `verification/slate-editor-rebuild/scoping/record-hits.md` |
 | `record-tools-shared-engine-rulings.md` | `steering/record-tools-shared-engine-rulings.md` |
 | `refutation-0411d3b.md` | `verification/fix-normalize-fence-loop/scoping/refutation-0411d3b.md` |
 | `refutation-af3d95a.md` | `verification/fix-image-uploader-url/scoping/refutation-af3d95a.md` |
@@ -1599,14 +1697,17 @@ they are the ID-less artifacts that root new efforts.
 | `security-hooks-017.md` | `steering/backlog-2026-11-18-briefs/security-hooks-017.md` |
 | `send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` | `handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` |
 | `send-check-validity-post-deploy-2026-11-11.md` | `handoff/closed/send-check-validity-post-deploy-2026-11-11.md` |
+| `served-code-read.md` | `verification/020/analysis/an8-code/served-code-read.md` |
 | `setup-edit-snapshot.md` | `verification/017/uat/walk-2/setup-edit-snapshot.md` |
 | `setup-snapshot.md` | `verification/017/uat/walk-2/setup-snapshot.md` |
 | `signed-out-guards-sweep.md` | `verification/backlog-2026-11-18/scoping/signed-out-guards-sweep.md` |
+| `slate-changelog-range.md` | `verification/020/analysis/an2/slate-changelog-range.md` |
 | `slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` |
+| `slate-dom-changelog-range.md` | `verification/020/analysis/an2/slate-dom-changelog-range.md` |
 | `slate-editor-design-2026-11-25.md` | `research/closed/slate-editor-design-2026-11-25.md` |
 | `slate-editor-design-brief-researcher.md` | `steering/slate-editor-design-brief-researcher.md` |
-| `slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | `handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` |
-| `slate-editor-rebuild-sizing-2026-11-25.md` | `planning/slate-editor-rebuild-sizing-2026-11-25.md` |
+| `slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` | `handoff/closed/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md` |
+| `slate-editor-rebuild-sizing-2026-11-25.md` | `planning/closed/slate-editor-rebuild-sizing-2026-11-25.md` |
 | `slate-editor-rebuild-steering-brief.md` | `steering/slate-editor-rebuild-steering-brief.md` |
 | `slate-fence-close-cost-typographic-quote-lines-2026-11-25.md` | `handoff/closed/slate-fence-close-cost-typographic-quote-lines-2026-11-25.md` |
 | `slate-formatting-brief-common.md` | `steering/slate-formatting-brief-common.md` |
@@ -1620,10 +1721,14 @@ they are the ID-less artifacts that root new efforts.
 | `slate-formatting-preview-brief-architect.md` | `steering/slate-formatting-preview-brief-architect.md` |
 | `slate-formatting-rollback-stored-emoji-read-2026-11-25.md` | `handoff/slate-formatting-rollback-stored-emoji-read-2026-11-25.md` |
 | `slate-formatting-unwalked-browser-behaviour-2026-11-25.md` | `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md` |
+| `slate-history-changelog-range.md` | `verification/020/analysis/an2/slate-history-changelog-range.md` |
 | `slate-quote-marker-normalize-iteration-cap-2026-11-24.md` | `handoff/closed/slate-quote-marker-normalize-iteration-cap-2026-11-24.md` |
-| `slate-smart-quote-repair-untested-2026-11-24.md` | `handoff/slate-smart-quote-repair-untested-2026-11-24.md` |
-| `slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | `handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` |
+| `slate-react-changelog-range.md` | `verification/020/analysis/an2/slate-react-changelog-range.md` |
+| `slate-smart-quote-repair-untested-2026-11-24.md` | `handoff/closed/slate-smart-quote-repair-untested-2026-11-24.md` |
+| `slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | `handoff/closed/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` |
+| `smart-quote-refutation.md` | `verification/020/steering/smart-quote-refutation.md` |
 | `source-defects-carried-from-the-inbox-2026-11-25.md` | `handoff/source-defects-carried-from-the-inbox-2026-11-25.md` |
+| `stage1-owed-items-sweep.md` | `verification/020/devops/stage1-owed-items-sweep.md` |
 | `statbot-api-key-env-schema-2026-11-21.md` | `handoff/statbot-api-key-env-schema-2026-11-21.md` |
 | `step1-edit-snapshot.md` | `verification/017/qa-phase1/g6-walk/step1-edit-snapshot.md` |
 | `summary.md` | `verification/018/planning/base-validation/summary.md` |
@@ -1703,7 +1808,9 @@ they are the ID-less artifacts that root new efforts.
 | `website-2026-10-10-release-tip-qa.md` | `qa/closed/website-2026-10-10-release-tip-qa.md` |
 | `website-2026-11-11-release-tip-qa.md` | `qa/closed/website-2026-11-11-release-tip-qa.md` |
 | `website-395510e-release-tip-qa.md` | `qa/closed/website-395510e-release-tip-qa.md` |
+| `website-48eb60a-locations.md` | `verification/020/critic/website-48eb60a-locations.md` |
 | `website-48eb60a-release-tip-qa.md` | `qa/closed/website-48eb60a-release-tip-qa.md` |
+| `website-4dcbf7d-release-tip-qa.md` | `qa/closed/website-4dcbf7d-release-tip-qa.md` |
 | `website-6f76c6d-release-tip-qa.md` | `qa/closed/website-6f76c6d-release-tip-qa.md` |
 | `website-7293a35-generator-8512a1d-release-tip-qa.md` | `qa/closed/website-7293a35-generator-8512a1d-release-tip-qa.md` |
 | `website-787bec5-983681c-release-tip-qa.md` | `qa/closed/website-787bec5-983681c-release-tip-qa.md` |
