@@ -2,7 +2,7 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Reviewed-At: "8aa08a7 — repos=website; Round 3's CR-11 sub-entry is 7345e2b..8aa08a7 (one test-only commit). Round 3 is the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b, one commit: D-12, D-13, CR-9). Round 2 was the UAT-2 limb at 5b06c2e; Round 1 was M2 at 5bdb967, with its sub-entries to e97cc3b"
+Reviewed-At: "c993b19 — repos=website; Round 3's QA sub-entry is 8aa08a7..c993b19 (QA's two test-only commits); its CR-11 sub-entry is 7345e2b..8aa08a7 (one test-only commit). Round 3 is the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b, one commit: D-12, D-13, CR-9). Round 2 was the UAT-2 limb at 5b06c2e; Round 1 was M2 at 5bdb967, with its sub-entries to e97cc3b"
 Status: In Review
 Round: 3
 Verdict: APPROVED
@@ -31,6 +31,7 @@ Verdict: APPROVED
 | 2026-11-28T00:20 | implementer-hooks-020 (message: UAT-1's click and arrow limbs and CR-9; implementation record `39b37702`, `Handoff-At` `7345e2b`); steering-020 (message: read M3's condition, the F-30 row) | Round 3: UAT-1's limbs, `5b06c2e..7345e2b` | Round 3: REJECTED at `7345e2b`. The head was unmoved at the start and the end. Production: `onClick.ts` +17, `withPasses.ts` +4 and -1, `index.tsx` +4 and -4, `utils/index.tsx` +1 and -1, `onChange.ts` -40. CR-11 MEDIUM, at the severity floor: `onClick`'s emoji guard has no assertion that fails when it is lost. Its one text-click case is red only by an unhandled error, and this round's probe shows a click on text between two emoji is silently mis-handled without the guard. M3's condition holds on both path sets, AC-2.17's included. CR-9 is closed and CR-10 is corrected. Probes are under `verification/020/code-review/round3/`. The fix is expected to be test-only. Also: the link to QA's `probe.json` in the `d6593c8` sub-entry is corrected to its `verification/020/` path. |
 | 2026-11-27T11:31 | qa-hooks-020 (message: QA's fifth and sixth test-only commits `bb20d5a` and `e97cc3b`; QA record `c8329c5d`) | Round 1 sub-entry: QA's commits `5a440e4..e97cc3b`, read as one | Round 1 QA sub-entry: tests alone at `e97cc3b`. One test file gains 15 lines and loses 0 (three table rows and one case), and production lines are 0. Stage start: QA's record `c8329c5d` names both SHAs. `Reviewed-At` moves to `e97cc3b`. No finding. Result sent to QA. |
 | 2026-11-28T00:36 | implementer-hooks-020 (message: CR-11's case at website `8aa08a7`; implementation record `16f200ff`, `Handoff-At` `8aa08a7`) | Round 3 sub-entry: CR-11's fix, `7345e2b..8aa08a7`, test-only | Round 3 CR-11 sub-entry: APPROVED at `8aa08a7`. Resumed after a `/clear` from the Resumption State at `1e682847`; nothing in it was carried unverified. The head was unmoved at the start and the end. One test file, +8 and -5, and 0 production lines (`git diff --quiet 7345e2b 8aa08a7 -- . ':(exclude)**/__tests__/**'` exits 0). The committed case is red on its `toBe` under both the named emoji-guard mutant and `||` to `&&`, and the control is 25 of 25. The kill-kinds sweep was re-run over all three `7345e2b` run folders: residual 0. CR-11 is closed. Probes are under `verification/020/code-review/round3/cr11/`. Handed to QA. Disclosed: this entry, the header and the Resumption State were first written by a `python3` heredoc. That is against the rule that a record document is written with the file-editing tools or `record-edit.js`, and no hook stopped it. `record-write-gate-hook` then refused a follow-up `sed` fix. The fix was re-issued with the Edit tool, and the shell-written text was read back in the diff before commit. |
+| 2026-11-28T02:15 | qa-hooks-020 (message: QA's test-only commits `ad0d18e` and `c993b19`, parent `8aa08a7`) | Round 3 sub-entry: QA's test-only commits | Round 3 QA sub-entry: tests alone at `c993b19`. 3 paths, all under `__tests__/`, and 0 production lines. `Reviewed-At` moves to `c993b19`. Stage start: at the read, QA's committed document (`5d38d784`) did not name `c993b19`, and its evidence folder is untracked. The result is bound to the website SHA, and QA's document naming it is owed. CR-12 LOW: the mounted-editor attach sequence (lookup, `isContentEditable`, `ELEMENT_TO_NODE`) reaches its third copy unlifted (3 files, against 2 at `8aa08a7`). It does not block. Result sent to QA. |
 
 ## Resumption State
 
@@ -45,6 +46,8 @@ Done lines below carry its history.
   `e97cc3b` (`97ac1b1`, `464335b`, `d6593c8`, `5a440e4`, `bb20d5a` and `e97cc3b`). Round 2 at `5b06c2e`: APPROVED_WITH_COMMENTS
   (CR-8 to CR-10). Round 3 at `7345e2b`: REJECTED on CR-11.
 - **Done, 00:36Z:** Round 3's CR-11 sub-entry at `8aa08a7`: APPROVED. The result was sent to `qa-hooks-020`.
+- **Done, 02:15Z:** Round 3's QA sub-entry, `8aa08a7..c993b19`: tests alone, with CR-12 LOW (a mount sequence at its third copy,
+  not lifted). The result was sent to `qa-hooks-020`. QA's document naming `c993b19` is still owed.
 - **Next:** a test-only commit QA makes is a sub-entry of Round 3, the latest round, starting from QA's document committed naming
   it. A production change opens Round 4.
 
@@ -1000,6 +1003,69 @@ Under `agent-output/verification/020/code-review/round3/cr11/`, committed with t
   - Reconcile note, 2026-11-28T00:36: `qa-hooks-020` says these hunks are its work in progress, a test-only case for Phase 2's
     Q-5 survivor (the stale-`onChange` mutant) and the lift of `closedPicker` into the helper at its third copy. QA will commit them
     by pathspec and send the SHA, which takes a Round 3 sub-entry. This does not move the verdict.
+
+## Round 3 sub-entry — QA's test-only commits `8aa08a7..c993b19`
+
+### Scope, tree and stage start
+
+- **Handoff.** `qa-hooks-020`'s message names `ad0d18e` and `c993b19`. `git -C website rev-parse HEAD
+  chain/020-slate-editor-rebuild` read `c993b19…` at the start and the end, and `src` is clean (`qa-c993b19/src-status.txt`,
+  empty).
+- **Stage start not met at the read.** The QA document committed in the record (`5d38d784`) does not name `c993b19`; `grep -c`
+  over HEAD's and the working copy gives 0 and 0. QA's evidence folder `verification/020/qa/phase2/fix-uat2/` is untracked. As
+  in the `97ac1b1` sub-entry, the result is bound to the committed website SHA, and QA's document naming it is owed.
+- **Scope.** 3 paths, all under `__tests__/`: `SlateEditor.typed-text-reaches-the-message.test.tsx` +35 and -2,
+  `SlateEditor.typed-keys-settle.test.tsx` +2 and -4, `helpers/mountedEditor.tsx` +1 and -1.
+  `git diff --quiet 8aa08a7 c993b19 -- . ':(exclude)**/__tests__/**'` exits 0. Production lines: 0. Tests alone, touching no
+  production path, so `Reviewed-At` moves to `c993b19`.
+
+### The change, read
+
+- **The new case**, "hands a write to the onChange the editor was last rendered with, not the one it was mounted with", mounts
+  a `Message` whose `onChange` closes over a `useState` name. It renames, types `a`, and expects
+  `['rendered since', 'a']`.
+  - The expectation is a literal pair, independent of the editor.
+  - It is spec-form, with no ID token.
+  - The fake timers are restored by the file's `afterEach` → `unmountEditor`, which calls `vi.useRealTimers()`.
+- **`c993b19`'s mocks** (`~/env.mjs` as `{ env: {} }`, and `markdownProviderMock(true)`) are the same form as the helper's own
+  `vi.mock` lines. They are hoisted in this file because the case imports `SlateEditor` directly. They are not a new double.
+- **`closedPicker`** is exported from the helper at its third copy, and `typed-keys-settle` imports it. This is the helper policy
+  applied.
+- The kill of Q-5 at `c993b19`, and the case being green at `5b06c2e`, are QA's runs. They were not re-run here: test adequacy is
+  QA's gate, and the sub-entry's question is whether the commits are tests alone.
+
+### Finding
+
+**CR-12 LOW Round 3**: the mounted-editor attach sequence reaches its third copy unlifted
+- **Location**: `SlateEditor.typed-text-reaches-the-message.test.tsx`, the case above (its
+  `querySelector('[data-slate-editor]')`, `isContentEditable` and `ELEMENT_TO_NODE.get` lines), added at `ad0d18e`. The other
+  copies are `helpers/mountedEditor.tsx` `mountEditor` and `SlateEditor.typed-keys-settle.test.tsx`.
+- **Class**: A test-helper sequence duplicated a third time without being lifted into `__tests__/helpers/` (workspace
+  `CLAUDE.md`, Helper policy).
+- **Enumeration**: `git -C website grep -c "ELEMENT_TO_NODE.get(" c993b19 -- 'src/**/__tests__/**'` finds 3 files, against 2 at
+  `8aa08a7`. The `isContentEditable', { value: true }` predicate gives the same 3 (`qa-c993b19/attach-sequence-enumeration.txt`).
+  Blind spot: a copy that reaches the Slate editor another way, for example through `ReactEditor` or a ref, or that leaves out
+  the `isContentEditable` stub.
+- **Required Action**: lift the attach step, meaning the element lookup, the `isContentEditable` stub and `ELEMENT_TO_NODE`, into
+  `helpers/mountedEditor.tsx` (for example, `attachMounted(root)` returning `{ editor, element }`).
+  - `mountEditor` and both test files then call it.
+  - Each caller's behaviour is unchanged: `typed-keys-settle` queries `host` and the others query `document`, so the helper takes
+    the root.
+  - Falsity signature: per-file case counts and pass sets are identical before and after.
+  - LOW, so not blocking. It is QA's to fold into an amend before QA Complete, or to route to the Planner batch.
+
+### Result
+
+**Tests alone at `c993b19`**, with CR-12 LOW. No production path is touched, and there is no finding against the case's
+adequacy. The result goes to `qa-hooks-020`.
+
+### Captured instruments
+
+Under `agent-output/verification/020/code-review/round3/qa-c993b19/`:
+- `attach-sequence-enumeration.txt`;
+- `id-token-check.txt` (`round1/fix1/id-token-check.sh 8aa08a7 c993b19`: 3 files, 0 hits, control firing);
+- `convention-check.txt` (`--since=8aa08a7`: 0 FAIL, 0 CANDIDATE, exit 0; its ID-token check SKIPs as before);
+- `src-status.txt` (empty).
 
 ## Verdict
 
