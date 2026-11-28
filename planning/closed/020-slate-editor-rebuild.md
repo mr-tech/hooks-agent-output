@@ -81,21 +81,7 @@ Lane: full
 
 ## Resumption State
 
-Checkpointed 2026-11-28T03:38Z by `planner-hooks-020` at steering-020's ask, at a seam: revision 15 committed (`bce6bf1e`). Website
-read only, on `chain/020-slate-editor-rebuild` at `4dcbf7d`. The record repository is on `master`. Nothing in the plan is
-uncommitted, nothing is mutated, no scratchpad entry is kept, and no process is running.
-
-- **Done:**
-  - Revisions 9 and 10 re-argued M3 (approved, R-30).
-  - Revisions 11 to 13 folded UAT-1 to UAT-4 and his rulings D-9 to D-13. Each was approved by the critic and re-keyed by QA
-    (R-33, R-34, R-36, R-37).
-  - Revision 14 folded every Planner batch row and UAT-6 at the seam after the fix round's QA Phase 2 (R-43) and UAT's approval
-    (R-44). The batch holds no undischarged row.
-  - Revision 15 landed his OQ-10 answer (D-14). No owner question is open.
-- **Next:** the critic approved revisions 14 and 15 (R-45, `1b1ae183`), and F-32 is parked with its readings. The architect's
-  closing pass is next, and devops Stage 1 waits on it. A finding below HIGH on M2 still goes to the Planner batch under the cap until M2 closes.
-- **Approach notes:** the planner's design choices stand as argued in M2's Design constraints. Revisions 14 and 15 change no M2
-  criterion's member set.
+Closed at devops Stage 1 (Committed, R-46); the last Resumption State is in record `5f947d11`.
 
 ## Reading Order
 
