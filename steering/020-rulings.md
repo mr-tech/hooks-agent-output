@@ -1019,3 +1019,19 @@ scratchpad `uat6-refute/`):
   Only a paired, alternating run compares the two editors, and UAT's is the one there is. Local versus production was not re-run (no
   server; the Pusher hazard). So UAT-6's parity stands as UAT's single paired measurement, not refuted and not reproduced.
 This is a premise for his question on the restated sentence: whatever figure it states is a reading under load, not a constant.
+
+## 2026-11-28T03:36Z — selection: OQ-10, the value statement's speed sentence says "the same as the released editor"
+
+Ledger: hooks `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T03:36Z — steering-020". Put 03:35Z, answered 03:36Z, by
+selection; question and option wording this thread's; the proposed sentence `planner-hooks-020`'s (plan revision 14, `9fdeb4b6`,
+OQ-10).
+- *Agent: same speed (Recommended)*: the planner's new sentence, "…a 2,000-line description takes about 72 ms from key to screen, the
+  same as the released editor."; the rest unchanged; release notes claim no faster typing. / *Agent: keep it, noted wrong*: keep
+  "faster than the released editor's 60 to 83 ms" with UAT-6 recorded beside it as a known limit; the sentence stays inaccurate.
+  **Chosen: "Agent: same speed (Recommended)"**.
+- Premises, read this turn: OQ-10 in revision 14 (`git log -1 9fdeb4b6`; plan `Revision: 14`); UAT-6 (uat lines 108-111); the helper's
+  result (block 03:34Z); the prompt gate on (`~/.claude/state/prompt-gate-off` absent, 03:35Z). The question told him plainly that his
+  11-27 pick rested on one-off readings.
+- Words the prompt replaced: OQ-10, D-9, UAT-6, X-21, B-3, AC-2.10, `4dcbf7d`, revision 14. Not offered: the planner's "keep the
+  current text" without a recorded limit, since it is known wrong.
+Effect: D-9 is restated (a planner revision). Told: `planner-hooks-020` (fold OQ-10 as chosen), and the critic reads it.
