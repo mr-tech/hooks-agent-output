@@ -135,3 +135,12 @@ beta and production of that site); the runbook names hooks.gg nowhere (`grep -i 
 record holds no runner (`ls tools/`). A hooks.gg walk runner therefore has a specification to settle — which walks, signed in or out, which
 surfaces, whether Statbot's runner can be pointed at hooks.gg — so it does not fit the fixer route (fixer.md: no specification uncertainty).
 Put back to him as the re-scope the option promised.
+
+## 2026-11-28T22:17:00Z — SELECTION: the walk runners are researched first
+
+Options: "Agent: research it first (Recommended)" (a researcher answers whether Statbot's runner can serve hooks.gg and which repeat walks a
+runner would replace; he then chooses whether to plan a build; a few hours of one session) / "Agent: plan the build now" / "Agent: drop the
+walk runners". **Chosen: research first**, by selection; ledger block "2026-11-28T22:16Z — steering-hooks-cleanup". Words his: none.
+Pipeline: research first (steering.md, Scoping determination), one ID-less research document under `research/`, researcher
+`researcher-hooks-walk-runner`, brief `steering/hooks-cleanup-briefs/researcher-walk-runner.md`. No plan, no ID. The other two builds stay
+queued on the carrier.
