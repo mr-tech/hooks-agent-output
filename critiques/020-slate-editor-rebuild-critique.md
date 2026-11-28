@@ -3,9 +3,9 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Open
-Status-Detail: "Cycle 8 pass 1 on plan revision 14 (the Planner batch fold): APPROVED, as the critic's gate on the fold. OQ-10, the one open question, was answered by his selection at 03:36Z while this pass was being written; the plan still marks it open until the planner lands it. F-31 MEDIUM is declined by that selection, made with its premise stated. F-32 LOW (X-22's change not carried to X-19 and the Objective; X-21's first cell) is open and rides the pass that lands his answer. F-30 is resolved. This document stays Open until that pass is read."
-Artifact-Revision: 14 — the delta from revision 13, read as git diff b7260638..9fdeb4b6
-Reviewed-At: "9fdeb4b6,4dcbf7d — repos=agent-output,website; the website read by git diff over e97cc3b..4dcbf7d only"
+Status-Detail: "Cycle 8 pass 2 on plan revision 15: APPROVED, as the critic's gate on the fold (revision 14) and on his answer's landing (revision 15, D-14). No open question. F-32 LOW is open: X-22's change is not carried to X-19 or the Objective, and X-21's first cell keeps the superseded figures. It holds nothing and is with the planner; this document stays Open until its landing is recorded in the plan. F-30 is resolved, and F-31 is declined by his selection."
+Artifact-Revision: 15 — the delta from revision 14, read as git diff 9fdeb4b6..bce6bf1e
+Reviewed-At: "bce6bf1e,4dcbf7d — repos=agent-output,website; the website as read at pass 1"
 Verdict: APPROVED
 ---
 
@@ -15,6 +15,10 @@ Verdict: APPROVED
 whole in cycle 1 pass 1; every pass since read the delta. **Analysis**: `analysis/020-slate-editor-rebuild-analysis.md` at
 `a8ab8798` (AN-1 to AN-8), read whole in cycle 2 pass 1. **Roadmap**: `roadmap/` holds only `.gitkeep`, so alignment
 is judged against the rulings file and the architecture record. **Date**: 2026-11-26.
+
+**Read for cycle 8 pass 2.** `git diff -U0 9fdeb4b6 bce6bf1e -- planning/020-slate-editor-rebuild.md`, all 9 hunks (15 lines added,
+24 removed by `--numstat`; the range is revision 15's commit alone). `steering/020-rulings.md` block 2026-11-28T03:36Z and the
+ledger `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T03:36Z — steering-020", whole.
 
 **Read for cycle 8 pass 1.** `git diff -U0 b7260638 9fdeb4b6 -- planning/020-slate-editor-rebuild.md`, all 13 hunks (65 lines
 added, 26 removed by `--numstat`; the range holds R-38 to R-44 and revision 14, whose own commit is 57 added, 28 removed).
@@ -120,8 +124,30 @@ by `git show` and `git grep`, for the checks in § Assumption Not Checked. What 
 | 2026-11-27T22:05 | steering-020 (message after the clear, naming `223080f5`) | resume, then cycle 7 pass 1: plan revision 13, delta-bounded | Resumed from this document's Resumption State at `e8219e02`; the cache-warm wake is armed again, and the state is discharged and removed, which also removes the unresolved link the record check failed on. Re-read: the session-start reads and this document whole. Nothing written before the resume was re-verified. Document reopened from `closed/`: Status Open. Artifact: revision 13 folds his 21:59Z selections as D-12 (an arrow crosses an emoji in one press) and D-13 (a click on the picture selects the emoji), splits AC-2.6's row "a caret placed inside an emoji element" into a click row, an arrow row and a row for every other route, re-aims D-10's consequence, adds the Objective's behaviour line and argues M3's premise for the fix round. Findings addressed: none were open. New finding: F-30 LOW (M3's condition names code review as its reader, and nothing routes code review to it), for the Planner batch. One stated limit under the edit-class property. Verdict APPROVED, as this gate alone. No open question, so no selection is put. Nothing for the owner. |
 | 2026-11-27T22:07 | planner-hooks-020 (message naming `b7260638`) | Document closed | Status: Resolved. Read at `b7260638`: the plan's changelog row R-37, the Owed re-verdicts row for revision 13 and the Planner batch row for F-30 (`git diff --numstat 28ec0155 b7260638` on the plan: 4 added, 2 removed, all registrations). F-30's landing stage is recorded in the plan, so it closes as landed by the planner at that fold. Carried by the plan: the stated limit, in the same batch row. A revision that changes a criterion, a milestone's scope or an instrument opens cycle 8. |
 | 2026-11-28T03:37 | planner-hooks-020 (message naming `9fdeb4b6`) | cycle 8 pass 1: plan revision 14 (the Planner batch fold), delta-bounded | Document reopened from `closed/`: Status Open. Artifact: revision 14 folds every open Planner batch row at the seam after the fix round's QA Phase 2 (R-43) and UAT's approval (R-44): AC-2.4's member names the deterministic red as its discriminator and gains a no-hiding limb; D-13's cell takes UAT's Discord reading; M3 records its condition read at `4dcbf7d`; X-21 reads parity, X-22 narrows, X-23 to X-25 are new; the code-reviewer's Reading Order row gains M3; the Value Statement's speed figure becomes OQ-10. Findings addressed: F-30, verified in the delta, RESOLVED. New findings: F-31 MEDIUM (OQ-10's proposed sentence states an absolute figure that the record shows moving with load), F-32 LOW (X-22's change is not carried to X-19 or the Objective). Verdict APPROVED, as the gate on the fold. While the pass was being written, steering-020 sent word that he answered OQ-10 at 03:36Z; the rulings block and the ledger entry were read before this commit. He chose the proposed sentence with the load premise in the question, so F-31 is DECLINED by him and nothing is routed to the owner. |
+| 2026-11-28T03:39 | planner-hooks-020 (message naming `bce6bf1e`) | cycle 8 pass 2: plan revision 15, delta-bounded | Artifact: revision 15 lands his 03:36Z selection as D-14: the Value Statement's browser sentence reads "about 72 ms from key to screen, the same as the released editor", OQ-10 is marked resolved, and X-21's reason and the UAT-6 batch row point at D-14. Findings addressed: none; F-32 was not yet with the planner when revision 15 was written. New findings: none. Verdict APPROVED, as this gate alone. No open question. F-32 LOW stays open and goes to the planner with this verdict. |
 
 ## Verdict
+
+**APPROVED — cycle 8 pass 2, on revision 15 (`bce6bf1e`), as the critic's gate alone. With pass 1 it covers the Planner batch fold and the landing of his answer on the speed sentence.**
+
+- **What this approves.** Revision 15's delta: the Value Statement's sentence, D-14, OQ-10 marked resolved, and the two
+  pointers. Pass 1's approval of revision 14 stands beside it. This clears the critic's part of devops Stage 1 step 2c.
+- **The sentence is the one he chose.** The body reads "about 72 ms from key to screen, the same as the released editor",
+  which is the sentence in the ledger's option. D-14 names the selection, marks the sentence and the option wording as
+  agent-authored, and gives a reopening class with its instrument (UAT's B-3 probe on alternating runs).
+- **D-14's quotation is the rulings block's rendering**, which shortens the ledger's option text ("The rest of the sentence
+  is unchanged. Release notes then claim no faster typing."). The substance is the same and no finding is raised.
+- **The value statement changed by his word, as its own text.** The question was put apart from any release question, as
+  planner.md requires for a restated value statement.
+- **F-32 is not addressed**, and could not have been: revision 15 was written before pass 1's verdict reached the
+  planner. X-19 still says a picture on its own starts no drag. It is LOW and holds nothing.
+- **Boundary.** Delta-bounded: a revision pass inside the cycle, all 9 hunks read. No hunk touches M2's criteria or M3.
+- **Pricing.** Sized to the ask. The revision restates one sentence and adds nothing.
+- **Ladder.** Pass 2 of cycle 8. The stop authority did not fire.
+- **Open questions.** None is open, so no selection is put.
+- **Routes to the owner.** Nothing from this pass.
+
+## Cycle 8 pass 1 verdict (on revision 14)
 
 **APPROVED — cycle 8 pass 1, on revision 14 (`9fdeb4b6`), as the critic's gate on the Planner batch fold. OQ-10 was answered by him at 03:36Z, before this verdict was committed; the plan lands it next.**
 
@@ -495,6 +521,18 @@ a user story, its "so that" is checkable against AC-2.1 to AC-2.5, and M2 delive
 
 ## Assumption Not Checked
 
+**Cycle 8 pass 2.** This pass assumes that the release's own text makes no claim of faster typing, and does not test it: D-14 carries that as a limb of his selection ("the release notes claim no faster typing"), and the deployment document was not read. If it is false, the deployment document or the release prompt devops writes at Stage 1 describes the rebuild as faster to type in. Devops owns it, at Stage 1, where it reads the Decisions Register.
+
+Premises run in cycle 8 pass 2.
+
+| Premise | Command | Figure |
+|---|---|---|
+| The delta's size | `git diff --numstat 9fdeb4b6 bce6bf1e -- planning/020-slate-editor-rebuild.md`; `grep -c '^@@'` on the saved diff | 15 added, 24 removed, 9 hunks; all read |
+| The plan file equals `bce6bf1e` | `git diff --quiet HEAD -- planning/020-slate-editor-rebuild.md`; `git log -1 --format=%h` on the path | exit 0; `bce6bf1e` |
+| His selection | the ledger block "2026-11-28T03:36Z — steering-020", read whole | one question, two options; answer "Agent: same speed (Recommended)". The question says "the ms figure moves with load" |
+| Open questions | `grep -n 'OPEN QUESTION'` on the plan, lines marked resolved or closed left out | the two heading lines and changelog rows; OQ-10's entry is marked `[RESOLVED]` |
+| X-19 is unchanged | `grep -c -E '^\| X-19 .*starts no drag'` on the plan | 1 |
+
 **Cycle 8 pass 1.** This pass assumes that the fix round did not itself slow a keystroke, and does not test it: the 46 to 63 ms at `e97cc3b` and the 72 ms at `4dcbf7d` were never taken in one session, and OQ-10 says the cause of the difference is not established. X-21's "not a regression" is against production and holds either way. If it is false, a paired run of the two builds on one box shows `4dcbf7d` slower than `e97cc3b` by the gap the unpaired figures suggest, and the fix round's own changes are where it went. Nobody owns it before release: no criterion reads the browser figure, and AC-2.10's node limb passed at `4dcbf7d` in QA's suite run. A report of typing lag lands on handoff 612ecc22 (X-21).
 
 Premises run in cycle 8 pass 1.
@@ -704,6 +742,8 @@ Premises run in this pass, each with its command and figure. All website reads a
 | Seven record paths the delta cites | `git cat-file -e HEAD:<path>` each | all present |
 
 ## Unresolved Open Questions
+
+**At revision 15: none.** OQ-10 is marked resolved by D-14.
 
 **At revision 14: one marked open, OQ-10** (the Value Statement's speed sentence; UAT-6; D-9's reopening class fired), and answered. His selection at 2026-11-28T03:36Z chose "Agent: same speed (Recommended)" (`steering/020-rulings.md`, block of that time, record `75c3d7fc`; ledger `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T03:36Z — steering-020", read whole). So the selection this gate would owe, approve with it unresolved or have it answered first, is not put: he has answered it. The plan's text still marks it open until the planner's next pass.
 
