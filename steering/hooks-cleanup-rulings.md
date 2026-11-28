@@ -122,3 +122,16 @@ header, the test's docker hits are all the stub). (3) PARTLY — the checks skip
 option states the read reason. (4) CONFIRMED — `GLOSSARY.md` lines 244-247, lifecycle `references/claims.md` line 44, `~/.claude/CLAUDE.md` line 122.
 Correction to my own premise in the group-4 option 2 text: whether these builds fit the fixer route is not yet scoped; a build with a
 specification to settle routes to a plan, which the scoping of each will say.
+
+## 2026-11-28T22:15:41Z — SELECTION: start the walk runners now; the scoping's first read
+
+Options: "Agent: start the walk runners now (Recommended)" (scope check; a fixer chain, or back to him if it needs a plan) / "Agent: wait until
+I ask". **Chosen: start now**, by selection; ledger block "2026-11-28T22:15Z — steering-hooks-cleanup". Carrier
+`handoff/record-tool-builds-chosen-2026-11-28.md` item 1.
+Scoping read (this thread, this turn): the estate's one browser runner is the statbot record's `tools/agent-run/` (QA and UAT run it by
+`runbooks/agent-run-validation.md`), built for the Statbot website's dashboard rungs R0 to R2s (`dashboardAccessLevel`, the test guild,
+beta and production of that site); the runbook names hooks.gg nowhere (`grep -i hooks.gg`: 0). It came from statbot plan 064
+(`planning/closed/064-agent-run-validation-harness.md`, Status Released, Revision 98, 7 milestones by `grep -c '^### M[0-9]'`). The hooks
+record holds no runner (`ls tools/`). A hooks.gg walk runner therefore has a specification to settle — which walks, signed in or out, which
+surfaces, whether Statbot's runner can be pointed at hooks.gg — so it does not fit the fixer route (fixer.md: no specification uncertainty).
+Put back to him as the re-scope the option promised.
