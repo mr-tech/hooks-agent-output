@@ -14,6 +14,7 @@ Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-sla
 |------|---------------|---------|---------|
 | 2026-11-28T03:44 | steering-020 (brief `steering/020-brief-devops.md`; its resume message after step 2c) | Stage 1 for plan 020 from website `4dcbf7d` | Stage start re-derived. Work that did not depend on step 2c ran first, while the plan's fold was in progress: packaging, rollback, release-move report and dry run, the B-8 carrier and reader. Step 2c then held at source (plan revision 15, critique cycle 8, the architect's second closing pass). Readiness block and runbook written below. |
 | 2026-11-28T03:51 | devops-hooks-020 | Step 8 and step 9 | Owed-items sweep: seven uncarried items, each now carried (above). Analysis, implementation, code review, QA and UAT closed Committed (`944f2e99`); plan R-46, Committed and closed (`5d532c2d`, `fe237098`). Stage 1 committed. |
+| 2026-11-28T03:53 | steering-020 (relay of the coordinator's block 03:52:56Z, `a24ddc93f6`) | R-2, the go for the website release act | GO recorded at R-2, read at its source. It holds on QA Phase 3 (R-1) and his yes (R-3). |
 
 ## Plan Reference
 
@@ -184,7 +185,7 @@ chain touching the region. Its record is the evidence the release move cites.
 | Row | Step | Predicted | Result | Abort |
 |---|---|---|---|---|
 | R-1 | QA Phase 3 on `4dcbf7d`: `pnpm test` offline, `pnpm test:discord`, and the open-handoff sweep (`qa-phase-3.md` step 1b) | Both commands exit 0; drift-alarm hashes equal or the outcome cause recorded | | Any non-zero exit the workspace table holds the gate on, or a release-tip record not at `Release Verified`: no push |
-| R-2 | Steering relays the coordinator's go for the website push (brief, Shared surface), naming the base `48eb60a` | go | | No go: no push |
+| R-2 | Steering relays the coordinator's go for the website push (brief, Shared surface), naming the base `48eb60a` | go | **GO** (statbot `steering/coordinator-rulings.md` block 2026-11-28T03:52:56Z, record `a24ddc93f6`, relayed by steering-020; read at source): R-4 to R-8 as written, dry run first, fast-forward only, no force, the tool's switch of the tree to `master`, before and after SHAs and time recorded. Held on R-1 (Release Verified at `4dcbf7d`) and R-3 (his yes). Origin `master` other than `48eb60a`, a tip other than `4dcbf7d`, or a revert push asks the coordinator again. `.playwright-mcp/` is this chain's and stays | No go: no push |
 | R-3 | His release answer, asked in this session | yes | | Anything but yes: no push, record "Aborted" |
 | R-4 | `git -C /usr/local/bin/hooks/website ls-remote origin refs/heads/master` | `48eb60a…` | | Another value: re-assemble the tip; the verdicts re-key |
 | R-5 | `node ~/.claude/tools/release-move.js /usr/local/bin/hooks/website master 4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 --dry-run --qa-record <the release-tip record>` | every check passed | Rehearsed 2026-11-28T03:44:40Z without evidence: every check passed, nothing moved | Any refusal: stop |
