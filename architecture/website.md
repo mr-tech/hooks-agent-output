@@ -396,8 +396,7 @@ inference, the UTC rule keeps the first client render equal to the server's.
 
 ### A-11 — Editor behaviour is added by wrapping Slate's editor methods in one plugin, and key gestures live in one handler
 
-**Grade**: agent-designed. Read at website `4dcbf7d` (plan 020's release tree on `chain/020-slate-editor-rebuild`, unreleased;
-production serves `48eb60a` until plan 020's release) by architect-hooks-020, in plan 020's closing passes (findings
+**Grade**: agent-designed. Read at website `master` `4dcbf7d` (plan 020's release, 2026-11-28T04:16:44Z) by architect-hooks-020, in plan 020's closing passes (findings
 `architecture/closed/020-slate-editor-rebuild-architecture-findings.md`). It records no intent of his. Cited as authority, not as
 intent: his selections "Agent: per line, like Discord (Recommended)" (emoji, plan 020 D-2, narrowed by D-6), "Agent: hidden, like
 Discord (Recommended)" (the quote marker, D-3), "Agent: one press, like Discord (Recommended)" (arrows, D-12) and "Agent: select it,
@@ -498,3 +497,4 @@ test green, so the change carries a look at a code line and a quote line beside 
 | 2026-11-26T06:17 | 24 | architect-hooks-020 | `A-12` gains the emoji image's class `discord-visualizer__emoji` and its stylesheet, read at website `48eb60a` (plan 020 QAF-13, delta pass on revision 4). Agent-designed. |
 | 2026-11-27T13:28 | 25 | architect-hooks-020 | `A-11` restated in place from website `e97cc3b` (plan 020's release tree, unreleased), plan 020's closing pass. The mechanism it described at `2e36107` and `48eb60a` (`withNormalizeNode.ts`, structure rebuilt from `apply` and `normalizeNode`; `codeBlock` as an element type; `empty`) is gone at `e97cc3b` (`git cat-file -e`: absent). It now names `withPasses.ts`: one builder shared by load and edit, the passes on `onChange`, the history flag, the carry on `insertBreak` and `insertSoftBreak`, fragment insertion off, and the `setFragmentData` wrapper. The consequence keeps its two sentences and gains the passes rule and the undo rule (plan 020 AF-1, AF-5, AF-7, AF-8, AF-9). Agent-designed; his selections D-2, D-3 and 019's D-22 are cited as authority. |
 | 2026-11-28T03:40 | 26 | architect-hooks-020 | `A-11` re-read at website `4dcbf7d`, plan 020's release tree after its UAT fix round (second closing pass). It gains the emoji element's `isSelectable` override, `onClick.ts`, and the text reported from `onValueChange` (`changeValue`); `utils/onChange.ts` is gone. The consequence gains the reporting rule (UAT-2, D-11). Agent-designed; his selections D-12 and D-13 are cited as authority. |
+| 2026-11-28T04:24 | 27 | architect-hooks-020 | `A-11` reconciled to website `master` `4dcbf7d`, plan 020's release (2026-11-28T04:16:44Z): the grade line names the released tree, which equals the release tree row 26 read (`git ls-remote origin master`), so the mechanism is unchanged. Handoff d7d4ca5c. |

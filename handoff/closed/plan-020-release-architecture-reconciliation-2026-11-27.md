@@ -1,7 +1,7 @@
 ---
 UUID: d7d4ca5c
-Status: Open
-Status-Detail: "Owed: reconcile system-architecture.md and website.md A-11 from plan 020's release tree (website 4dcbf7d, unreleased) to master at the released tip. Blocks nothing; it waits on plan 020's release."
+Status: Addressed
+Status-Detail: "Discharged: system-architecture.md and website.md A-11 reconciled to website master 4dcbf7d, plan 020's release (2026-11-28T04:16:44Z), which equals the release tree the closing passes read."
 Owning-Stage: architect
 Review-Trigger: when website master moves to plan 020's release tip (plan 020 reaches Released)
 ---
@@ -41,3 +41,4 @@ Plan 020's architect closing pass (`architect-hooks-020`, brief `steering/020-br
 |---|---|---|
 | 2026-11-27T13:30 | architect-hooks-020 | Opened from plan 020's closing pass. Delivered to `steering-020` by SendMessage in the same round. |
 | 2026-11-28T03:41 | architect-hooks-020 | Re-aimed at the release tree `4dcbf7d` after plan 020's second closing pass, with the new Problem Area added to the list. The trigger is unchanged. |
+| 2026-11-28T04:24 | architect-hooks-020 | Fired: steering-020 read `git ls-remote origin master` = `4dcbf7da0e38` at 04:22Z (deployment record `3cb0a9e9`). Step 1: the diff from `4dcbf7d` to the released tip is empty (same commit). Step 2: the record lines now name `master` `4dcbf7d`, and the production `48eb60a` sentences are dropped. Step 3: `system-architecture.md` changelog row "Reconciled from Plan-020 implementation" and `website.md` row 27. Closed `Addressed`. |
