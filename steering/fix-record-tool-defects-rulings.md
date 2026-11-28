@@ -60,3 +60,17 @@ trigger is restated to the next edit after this chain, by this thread, in the ro
 chains; running the audit for real (its next scheduled run does); `rm -fv` anywhere outside `tools/`.
 **Not covered by the sweep:** whether `pnpm audit` itself succeeds over today's lockfile once the export works (the first good run may
 surface advisories published since 2026-11-25, which is the tool's purpose, not a defect); a Docker API caller.
+
+## 2026-11-28T22:13:26Z — chain closed out
+
+- Fix `b77bea8` (16 production lines, fixer's count; no QA Phase 2), code review Round 1 APPROVED_WITH_COMMENTS at `b77bea8`, carried to the
+  marker-only `0c740df` by sub-entry 1.1, both suites re-run green there (27/27, 111/111, exit 0). Pushed: the record's `origin` `master`
+  `ab511ac5..aa3e255e` at 22:10:50Z (`git ls-remote` equals `HEAD`; no workflow directory, so nothing deploys).
+- Closed: `implementation/closed/fix-record-tool-defects-implementation.md` and `code-review/closed/fix-record-tool-defects-code-review.md`
+  (Released); `handoff/closed/record-tools-defects-carried-from-the-inbox-2026-11-28.md` (Addressed).
+- Routed handoff the chain created: `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` (CR-1 LOW, Owning-Stage fixer, open).
+  Fired handoff: `handoff/uat-local-stack-test-free-port-race-2026-11-11.md`, dispositioned (excluded, stands) and its trigger restated.
+- The review's Assumption Not Checked (a real `pnpm audit` over the reduced export returns advisories) has no reader of its own: if false,
+  the 06:43Z run appends the tool's own failure entry to `INBOX.md`.
+- Sessions `fixer-fix-record-tool-defects` and `code-reviewer-fix-record-tool-defects` stopped. No REJECTED round, QA Failed, re-scope or
+  owner block, so no batch-of-one retrospective: the chain joins this thread's next fixer batch (steering.md, Fixer).

@@ -3,7 +3,7 @@ UUID: 27ac53dc
 Status: Open
 Status-Detail: "The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated."
 Owning-Stage: fixer or implementer (the next chain that edits tools/uatLocalStack.test.js), with qa judging adequacy
-Review-Trigger: "when tools/uatLocalStack.test.js is next edited, or when a run of it next ends in EADDRINUSE or at a runner timeout"
+Review-Trigger: "when tools/uatLocalStack.test.js is next edited after fixer chain fix-record-tool-defects (its last edit 0c740df's parent b77bea8), or when a run of it next ends in EADDRINUSE or at a runner timeout"
 ---
 
 # Handoff — `uatLocalStack.test.js`: free-port race hangs the file
@@ -55,3 +55,4 @@ under "Findings (Round 1, all dispositioned)". Raised by
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-11T20:09 | code-reviewer-fix-uat-local-stack-id-sequence | Opened from code review Round 1 sub-entry 1's INFO, at steering's request that the INFO's route be named by path |
+| 2026-11-28T22:13 | steering-hooks-cleanup | Trigger fired: fixer chain `fix-record-tool-defects` edited `tools/uatLocalStack.test.js` at `b77bea8` (its `rm -fv` stub expectations). The race was excluded from that chain's scope (`steering/fix-record-tool-defects-rulings.md`, block 2026-11-28T21:35:27Z, Exclusions), so it stands; the reviewer's runs there went 111/111 without a hang. `Review-Trigger` restated to the next edit after that chain. |

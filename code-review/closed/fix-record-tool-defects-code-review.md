@@ -3,7 +3,8 @@ ID: n/a
 Origin: fix-record-tool-defects
 UUID: 59a3b783
 Reviewed-At: "0c740df — repos=agent-output; Round 1 at b77bea8, carried to 0c740df by sub-entry 1.1 (marker-only delta); the four chain paths are byte-identical at HEAD (git diff --quiet 0c740df HEAD -- <paths> = 0)"
-Status: In Review
+Status: Released
+Status-Detail: "Released 2026-11-28: Round 1 APPROVED_WITH_COMMENTS at b77bea8, carried to 0c740df (marker-only delta); pushed with the record's master aa3e255e by steering-hooks-cleanup. CR-1 LOW is carried by handoff/uat-local-stack-down-removes-by-name-2026-11-28.md. Nothing is owed by this document."
 Round: 1
 Verdict: APPROVED_WITH_COMMENTS
 ---
@@ -21,6 +22,7 @@ Verdict: APPROVED_WITH_COMMENTS
 |------|---------------|---------|---------|
 | 2026-11-28T21:51 | fixer-fix-record-tool-defects (brief `steering/fix-record-tool-defects-brief-code-reviewer.md`) | Round 1: review `b77bea8`, run both test files and the red tests | Round 1, APPROVED_WITH_COMMENTS at `b77bea8`. Both suites green (exit 0), red tests red at base, 5/5 controls reproduced, `down` attacked over real docker. 16 production lines. CR-1 LOW pre-existing, routed to `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` |
 | 2026-11-28T22:06 | steering-hooks-cleanup (message: delta b77bea8..0c740df, fixer document at 08fa5c6) | Round 1 sub-entry 1.1: does the verdict carry to 0c740df | Round 1 sub-entry 1.1: APPROVED_WITH_COMMENTS carries to `0c740df`, marker-only delta, suites re-run green; Reviewed-At moved to `0c740df` |
+| 2026-11-28T22:12 | steering-hooks-cleanup | Chain release | Document closed. Status: Released. The record's master pushed at `aa3e255e` (`git ls-remote` the same); no workflows, nothing deploys. |
 
 ## Scope and stage start
 

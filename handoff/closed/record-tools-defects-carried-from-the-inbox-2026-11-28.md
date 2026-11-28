@@ -1,7 +1,7 @@
 ---
 UUID: 7f7a22f1
-Status: Open
-Status-Detail: "Two defects in this record's own tools, lodged in INBOX.md: the daily website dependency audit has failed every run since 2026-11-26 (it exports pnpm-workspace.yaml and patches/, which website master no longer has), so no new advisory is being read; and tools/uat-local-stack.sh removes its postgres container with rm -f, leaving the image's anonymous data volume on the box. Owed: a fixer chain for each, or one for both."
+Status: Addressed
+Status-Detail: "Both defects fixed by fixer chain fix-record-tool-defects (fix b77bea8, review markers 0c740df; code review APPROVED_WITH_COMMENTS carried to 0c740df), pushed with the record's master aa3e255e. The audit's next scheduled run reads the export without pnpm-workspace.yaml and patches/; a failure there appends its own INBOX.md entry. Nothing is owed by this document."
 Owning-Stage: fixer (steering scopes the chain on the owner's word)
 Review-Trigger: "the owner's word opening a fixer chain on either item, or the next edit of tools/website-dependency-audit.js or tools/uat-local-stack.sh, whichever comes first"
 ---
@@ -50,3 +50,4 @@ pi-batch — FYI" (the `rm -fv` ask), processed by `steering-hooks-cleanup` in t
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-28T21:02 | steering-hooks-cleanup | Created from two inbox entries; whether to open a fixer chain now is put to the owner in the cleanup's closing prompt. |
+| 2026-11-28T22:13 | steering-hooks-cleanup | Document closed. Status: Addressed. Discharged by `implementation/closed/fix-record-tool-defects-implementation.md` and `code-review/closed/fix-record-tool-defects-code-review.md`; the review's Assumption Not Checked (a real `pnpm audit` over the reduced export returns advisories) surfaces, if false, as the tool's own failure entry in `INBOX.md` at the 06:43Z run. |

@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-record-tool-defects
 UUID: 59a3b783
-Status: Active
-Status-Detail: "fix at b77bea8, code review Round 1 APPROVED_WITH_COMMENTS (code-review/fix-record-tool-defects-code-review.md, e3b43bcb); review markers set to reviewed at 0c740df, awaiting the reviewer's read of that delta, then steering's push. No QA Phase 2: 16 production lines added."
+Status: Released
+Status-Detail: "Released 2026-11-28: fix b77bea8 and review markers 0c740df on the record's master, pushed by steering-hooks-cleanup (origin master aa3e255e, git ls-remote the same, 22:10:50Z; the record has no workflows, so nothing deploys). Code review Round 1 APPROVED_WITH_COMMENTS carried to 0c740df. The tools run in place from the record tree. Nothing is owed by this document."
 Handoff-At: b77bea8 — repos=agent-output
 Origin-Chain: "fix-website-dependency-audit PI006 — the audit's every-path export is 9fc299c5 (fix-website-dependency-audit), live as a defect since website 4897f1c removed pnpm-workspace.yaml and patches/; the container's rm -f is c45c69b1 (PI006 M9), its lines last touched at 65ea6191 and e4279f3a (PI006)"
 ---
@@ -184,3 +184,4 @@ None: both are record tools with no product surface. Operator-visible: the daily
 |---|---|---|
 | 2026-11-28T21:44 | fixer-fix-record-tool-defects | Document created; fix committed at `b77bea8` (commit time 21:40Z); diagnosis, red, green, controls recorded; handoff to code review |
 | 2026-11-28T22:01 | fixer-fix-record-tool-defects | Review markers in both tools set to `reviewed` at `0c740df` after Round 1 APPROVED_WITH_COMMENTS at `b77bea8`; SHA sent to steering |
+| 2026-11-28T22:12 | steering-hooks-cleanup | Document closed. Status: Released. Pushed with the record's master (`aa3e255e`); review verdict at `0c740df` (`code-review/closed/fix-record-tool-defects-code-review.md`). The audit's next scheduled run (06:43Z) is its first over the fixed export; a failure there appends its own `INBOX.md` entry. |
