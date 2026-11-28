@@ -65,13 +65,20 @@ function writeDispositions(entries) {
   fs.writeFileSync(files.dispositions, JSON.stringify({ _about: 'test', ...entries }));
 }
 
-function run(audit, { exitCode = 1, raw, ref = 'origin/master', extra = [] } = {}) {
+function run(audit, { exitCode = 1, raw, ref = 'origin/master', extra = [], want } = {}) {
   fs.writeFileSync(files.fixture, raw === undefined ? JSON.stringify(audit) : raw);
   return spawnSync(process.execPath, [TOOL,
     '--website', website, '--ref', ref,
     '--dispositions', files.dispositions, '--inbox', files.inbox, '--state', files.state,
     '--pnpm', files.pnpm, ...extra,
-  ], { encoding: 'utf8', env: { ...process.env, TMPDIR: tmp, FIXTURE: files.fixture, FIXTURE_EXIT: String(exitCode) }, timeout: 60000 });
+  ], { encoding: 'utf8', env: { ...process.env, TMPDIR: tmp, FIXTURE: files.fixture, FIXTURE_EXIT: String(exitCode), ...(want ? { WANT: want.join(',') } : {}) }, timeout: 60000 });
+}
+
+function releaseWithout(...paths) {
+  git('rm', '-rq', ...paths);
+  git('commit', '-q', '-m', `released tree without ${paths.join(', ')}`);
+  git('push', '-q', 'origin', 'master');
+  git('fetch', '-q', 'origin');
 }
 
 function moveOriginMaster(name) {
@@ -123,7 +130,7 @@ beforeEach(() => {
     '#!/usr/bin/env node',
     "const fs = require('fs');",
     "if (process.argv.slice(2).join(' ') !== 'audit --prod --json') process.exit(9);",
-    "const want = ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/pkg.patch'];",
+    "const want = process.env.WANT ? process.env.WANT.split(',') : ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches/pkg.patch'];",
     'if (!want.every((f) => fs.existsSync(f))) process.exit(8);',
     'process.stdout.write(fs.readFileSync(process.env.FIXTURE));',
     'process.exit(Number(process.env.FIXTURE_EXIT));',
@@ -384,6 +391,46 @@ describe('website dependency audit', () => {
     assert.notStrictEqual(r.status, 0);
     assert.match(r.stderr, /bad argument: website/);
     assert.strictEqual(inbox(), INBOX_HEAD);
+  });
+
+  it('audits a released ref that has no pnpm-workspace.yaml and no patches/, reporting its advisory', () => {
+    writeDispositions({});
+    releaseWithout('pnpm-workspace.yaml', 'patches');
+    const r = run(auditOf(NANOID_PREDICTABLE), { want: ['package.json', 'pnpm-lock.yaml'] });
+    assert.strictEqual(r.status, 0, r.stderr);
+    assert.match(r.stdout, /advisories 1, undispositioned 1, newly reported 1/);
+    const added = inbox().slice(INBOX_HEAD.length);
+    assert.strictEqual(headings(added).length, 1);
+    assert.match(added, /GHSA-mwcw-c2x4-8c55/);
+    assert.match(added, new RegExp(git('rev-parse', '--short', 'origin/master')));
+  });
+
+  it('fails naming git archive and the path, reporting no advisory, when the released ref has no pnpm-lock.yaml', () => {
+    writeDispositions({});
+    releaseWithout('pnpm-lock.yaml');
+    const r = run(auditOf(NANOID_PREDICTABLE), { want: ['package.json'] });
+    assert.notStrictEqual(r.status, 0);
+    assert.match(r.stderr, /git archive: .*pnpm-lock\.yaml/);
+    assert.doesNotMatch(inbox(), /GHSA-mwcw-c2x4-8c55/);
+  });
+
+  it('fails naming git archive and the path, reporting no advisory, when the released ref has no package.json', () => {
+    writeDispositions({});
+    releaseWithout('package.json');
+    const r = run(auditOf(NANOID_PREDICTABLE), { want: ['pnpm-lock.yaml'] });
+    assert.notStrictEqual(r.status, 0);
+    assert.match(r.stderr, /git archive: .*package\.json/);
+    assert.doesNotMatch(inbox(), /GHSA-mwcw-c2x4-8c55/);
+  });
+
+  it('fails naming git ls-tree, reporting no advisory, when the released ref\'s tree cannot be read', () => {
+    writeDispositions({});
+    const tree = git('rev-parse', 'origin/master^{tree}');
+    fs.rmSync(path.join(website, '.git', 'objects', tree.slice(0, 2), tree.slice(2)));
+    const r = run(auditOf(NANOID_PREDICTABLE));
+    assert.notStrictEqual(r.status, 0);
+    assert.match(r.stderr, /git ls-tree/);
+    assert.doesNotMatch(inbox(), /GHSA-mwcw-c2x4-8c55/);
   });
 
   it('removes the lockfile export after a readable and after an unreadable run', () => {

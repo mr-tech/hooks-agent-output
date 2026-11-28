@@ -1,6 +1,6 @@
 'use strict';
 
-const REVIEW = 'reviewed';
+const REVIEW = 'pending review at 1cd8274';
 
 const fs = require('node:fs');
 const os = require('node:os');
@@ -10,9 +10,9 @@ const { spawnSync } = require('node:child_process');
 const USAGE = `Usage: node tools/website-dependency-audit.js [--website <repo>] [--ref <ref>] [--dispositions <file>]
   [--inbox <file>] [--state <file>] [--pnpm <path>]
 
-Runs \`pnpm audit --prod --json\` over the package.json, pnpm-lock.yaml, pnpm-workspace.yaml and patches/
-of the website's released ref (an export made with \`git archive\`, which fails if any of them is missing;
-the website's own tree is never touched), and joins every advisory with the dispositions file. Each advisory with no disposition gets
+Runs \`pnpm audit --prod --json\` over the package.json and pnpm-lock.yaml of the website's released ref,
+with its pnpm-workspace.yaml and patches/ where the ref has them (an export made with \`git archive\`, which
+fails if package.json or pnpm-lock.yaml is missing; the website's own tree is never touched), and joins every advisory with the dispositions file. Each advisory with no disposition gets
 one entry appended to the record's INBOX.md, once: its key is then kept in the state file, and later
 runs do not repeat it. A run where every advisory is dispositioned writes only its log line. Keys in
 either file that match no advisory in the audit are ignored. A failed run exits non-zero and reports no
@@ -39,7 +39,8 @@ const DEFAULTS = {
   state: path.join(os.homedir(), '.local', 'state', 'website-dependency-audit', 'reported.json'),
   pnpm: 'pnpm',
 };
-const EXPORTED = ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'patches'];
+const REQUIRED = ['package.json', 'pnpm-lock.yaml'];
+const OPTIONAL = ['pnpm-workspace.yaml', 'patches'];
 
 function parseArgs(argv) {
   const opts = { ...DEFAULTS };
@@ -61,7 +62,8 @@ const gitIn = (opts, ...args) => spawnSync('git', ['-C', opts.website, ...args],
 
 function exportLockfile(opts, dir) {
   const sha = String(check(gitIn(opts, 'rev-parse', `${opts.ref}^{commit}`), 'git rev-parse')).trim();
-  const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...EXPORTED), 'git archive');
+  const present = String(check(gitIn(opts, 'ls-tree', '--name-only', sha, '--', ...OPTIONAL), 'git ls-tree')).split('\n').filter(Boolean);
+  const tar = check(gitIn(opts, 'archive', '--format=tar', sha, ...REQUIRED, ...present), 'git archive');
   check(spawnSync('tar', ['-x', '-C', dir], { input: tar }), 'tar');
   return sha;
 }

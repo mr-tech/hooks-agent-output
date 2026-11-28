@@ -10,9 +10,13 @@
 #                900000000000001, move "Messages_id_seq" past every stored id, print the next id and the table count
 #   up --seed    the same, applying seed.sql before the id check; only to an empty container this call created
 #   status       five lines: container, listener, ready, tables, redis. Changes nothing
-#   down         stop and remove the tool's container; the image stays. Refuses a same-named container it did not label
+#   down         stop and remove the tool's container with its anonymous volumes; the image stays. Refuses a same-named
+#                container it did not label
 #
-# Exit 0 done; 1 a step failed (what this call started is undone); 2 refused or misused.
+# Exit 0 done; 1 a step failed (what this call started is undone, a created container with its anonymous volumes);
+# 2 refused or misused.
+#
+# Review state: pending review at 1cd8274
 
 set -uo pipefail
 
@@ -149,7 +153,7 @@ undo() {
     for id in $("$DOCKER" ps -aq --filter "label=$CALL_KEY=$CALL_VAL" 2>/dev/null); do
       case "$id" in ''|*[!A-Za-z0-9]*) continue ;; esac
       mine=1
-      if "$DOCKER" rm -f "$id" >/dev/null 2>&1; then gone=1; else echo "container $id could not be removed (docker rm failed); it is left behind"; fi
+      if "$DOCKER" rm -fv "$id" >/dev/null 2>&1; then gone=1; else echo "container $id could not be removed (docker rm failed); it is left behind"; fi
     done
     if [ "$gone" = 1 ]; then echo "removed the container this call created"
     elif [ "$mine" = 0 ] && [ "$NOTED" = 0 ] && inspect; then echo "container $NAME not removed: it does not carry this call's label"; fi
@@ -294,7 +298,7 @@ cmd_status() {
 cmd_down() {
   if ! inspect; then echo "down: no container named $NAME"; return; fi
   [ "$LABELLED" = 1 ] || die "a container named $NAME exists and is not this tool's (no label); not removed"
-  "$DOCKER" rm -f "$NAME" >/dev/null 2>&1 || fail "docker rm failed"
+  "$DOCKER" rm -fv "$NAME" >/dev/null 2>&1 || fail "docker rm failed"
   echo "down: removed $NAME (the image stays)"
 }
 

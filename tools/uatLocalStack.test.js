@@ -826,12 +826,13 @@ describe('uat-local-stack.sh', () => {
   });
 
   describe('AC-9.4 down', () => {
-    it('stops and removes the tool\'s container, keeps the image, and status then reports no container and a free port', async () => {
+    it('stops and removes the tool\'s container with its anonymous volumes, keeps the image, and status then reports no container and a free port', async () => {
       await fresh();
       container('running');
       const r = run(['down']);
       assert.strictEqual(r.status, 0, r.out);
       assert.deepStrictEqual(mutating(), ['rm']);
+      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), [`rm -fv ${NAME}`]);
       assert.strictEqual(docker().some((l) => /^rmi\b|image rm/.test(l)), false);
       const s = run(['status']).stdout.split('\n');
       assert.match(s[0], /^container: no container/);
@@ -874,7 +875,7 @@ describe('uat-local-stack.sh', () => {
       assert.strictEqual(given.length, 1, 'run carries one per-call label');
       const looked = value(docker().filter((l) => l.startsWith('ps ')));
       assert.ok(looked.length >= 1 && looked.every((v) => v === given[0]), 'every lookup filters on the value run was given');
-      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -f stubcontainerid']);
+      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -fv stubcontainerid']);
       assert.doesNotMatch(r.out, /not created by this call/);
       await fresh();
       run(['up'], { STUB_RUN_CREATES_THEN_FAILS: '1' });
@@ -896,7 +897,7 @@ describe('uat-local-stack.sh', () => {
       await fresh();
       const r = run(['up'], { STUB_RUN_PRINTS_NOTHING: '1', STUB_PRISMA_EXIT: '1' });
       assert.notStrictEqual(r.status, 0);
-      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -f stubcontainerid']);
+      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -fv stubcontainerid']);
       assert.strictEqual(fs.existsSync(path.join(root, 'state', 'exists')), false);
     });
 
@@ -940,7 +941,7 @@ describe('uat-local-stack.sh', () => {
       await fresh();
       const r = run(['up'], { STUB_RUN_CREATES_THEN_FAILS: '1', STUB_PS_JUNK: '1' });
       assert.strictEqual(r.status, 1);
-      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -f stubcontainerid']);
+      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -fv stubcontainerid']);
     });
 
     it('a docker run that fails before creating anything reports no removal and removes nothing', async () => {
@@ -959,7 +960,7 @@ describe('uat-local-stack.sh', () => {
         assert.strictEqual(r.status, code, r.out);
         assert.strictEqual(fs.existsSync(path.join(root, 'state', 'exists')), false, 'the container the call created is left behind');
         assert.match(r.out, /removed the container this call created/);
-        assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -f stubcontainerid']);
+        assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -fv stubcontainerid']);
       });
 
       it(`a ${signal} while docker start is in flight stops the container that call started, and says so`, async () => {
