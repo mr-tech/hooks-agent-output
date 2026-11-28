@@ -1,0 +1,16 @@
+onClick.ts:10:if-false KILLED 147.63
+onClick.ts:10:>= KILLED 138.85
+onClick.ts:10:|| KILLED 132.68
+onClick.ts:10:not KILLED 131.68
+onClick.ts:12:if-false SURVIVED 131.73
+onClick.ts:12:|| KILLED 133.03
+onClick.ts:12:not KILLED 132.1
+withPasses.ts:314:not KILLED 1200.2
+withPasses.ts:314:&& KILLED 130.28
+R-1 the selection made backwards (anchor after the emoji) SURVIVED 125.23
+R-2 the default not prevented, so slate-react's void click runs too KILLED 125.22
+R-3 only the void selected, not the range around it KILLED 138.42
+R-4 the Node guard dropped SURVIVED 125.95
+Q-5 the onChange of the first render, not the latest KILLED 138.99
+Q-7 the mount report from the first render's onChange SURVIVED 140.49
+11 of 15 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; r3-c993b19.json (blob 7a595d400dc16d78b97569088d5d55db3ae72d5d))

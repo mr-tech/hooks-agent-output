@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |dom| src/providers/__tests__/MarkdownProvider.engine-state.test.tsx (4 tests | 1 failed) 39ms
+     × starts the engine when it mounts and shows pending until the engine is ready 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/providers/__tests__/MarkdownProvider.engine-state.test.tsx > MarkdownProvider engine state > starts the engine when it mounts and shows pending until the engine is ready
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ src/providers/__tests__/MarkdownProvider.engine-state.test.tsx:65:26
+     63|   it('starts the engine when it mounts and shows pending until the eng…
+     64|     mount();
+     65|     expect(engine.start).toHaveBeenCalledTimes(1);
+       |                          ^
+     66|     expect(shown()).toBe('pending');
+     67|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:49
+   Duration  1.46s (transform 1.19s, setup 10ms, import 2.81s, tests 449ms, environment 705ms)
+

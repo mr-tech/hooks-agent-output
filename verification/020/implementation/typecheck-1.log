@@ -1,0 +1,15 @@
+
+> website@ typecheck /usr/local/bin/hooks/website
+> tsc --noEmit && tsc --noEmit -p tsconfig.test.json
+
+src/components/SlateEditor/utils/__tests__/emojiLift.layout-cache.test.ts(29,39): error TS2554: Expected 2 arguments, but got 3.
+src/components/SlateEditor/utils/__tests__/withPasses.operation-counts.test.ts(220,65): error TS2345: Argument of type '{ anchor: BasePoint; focus: BasePoint; }' is not assignable to parameter of type 'Location'.
+  Type '{ anchor: BasePoint; focus: BasePoint; }' is not assignable to type 'CustomRange'.
+    Property 'classNames' is missing in type '{ anchor: BasePoint; focus: BasePoint; }' but required in type '{ classNames: string[]; syntax?: boolean | undefined; }'.
+src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx(50,65): error TS2345: Argument of type '{ anchor: BasePoint; focus: BasePoint; }' is not assignable to parameter of type 'Location'.
+  Type '{ anchor: BasePoint; focus: BasePoint; }' is not assignable to type 'CustomRange'.
+    Property 'classNames' is missing in type '{ anchor: BasePoint; focus: BasePoint; }' but required in type '{ classNames: string[]; syntax?: boolean | undefined; }'.
+src/components/SlateEditor/utils/__tests__/withPasses.quote-continues-on-enter.test.tsx(277,31): error TS2345: Argument of type '{ anchor: { path: number[]; offset: number; }; focus: { path: number[]; offset: number; }; }' is not assignable to parameter of type 'Location'.
+  Type '{ anchor: { path: number[]; offset: number; }; focus: { path: number[]; offset: number; }; }' is not assignable to type 'CustomRange'.
+    Property 'classNames' is missing in type '{ anchor: { path: number[]; offset: number; }; focus: { path: number[]; offset: number; }; }' but required in type '{ classNames: string[]; syntax?: boolean | undefined; }'.
+ ELIFECYCLE  Command failed with exit code 2.

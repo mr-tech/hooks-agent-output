@@ -1,0 +1,67 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/9066afa9-12a1-4e32-b077-a5a8cc254d6a/scratchpad/wt
+
+ ❯ |node| src/__tests__/middleware.request-headers.test.ts (5 tests | 4 failed) 16ms
+     × reaches the page at /message with x-pathname set to /message 9ms
+     × reaches the page at /message?guild_id=123 with x-pathname set to /message 1ms
+     × reaches the page at /message/m/1/edit with x-pathname set to /message/m/1/edit 2ms
+     × reaches the page at /message/f/123 with x-pathname set to /message/f/123 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request carrying a client-sent x-pathname header > reaches the page at /message with x-pathname set to /message
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request carrying a client-sent x-pathname header > reaches the page at /message?guild_id=123 with x-pathname set to /message
+AssertionError: expected '/message/m/0/edit' to be '/message' // Object.is equality
+
+Expected: "/message"
+Received: "/message/m/0/edit"
+
+ ❯ src/__tests__/middleware.request-headers.test.ts:33:60
+     33|     expect(seen.get('x-pathname')).toBe(pathname);
+     34|   });
+     35| });
+       |   ^
+     36|
+     37| describe('a message page request with a query string', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request carrying a client-sent x-pathname header > reaches the page at /message/m/1/edit with x-pathname set to /message/m/1/edit
+AssertionError: expected '/message/m/0/edit' to be '/message/m/1/edit' // Object.is equality
+
+Expected: "/message/m/1/edit"
+Received: "/message/m/0/edit"
+
+ ❯ src/__tests__/middleware.request-headers.test.ts:33:60
+     33|     expect(seen.get('x-pathname')).toBe(pathname);
+     34|   });
+     35| });
+       |   ^
+     36|
+     37| describe('a message page request with a query string', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request carrying a client-sent x-pathname header > reaches the page at /message/f/123 with x-pathname set to /message/f/123
+AssertionError: expected '/message/m/0/edit' to be '/message/f/123' // Object.is equality
+
+Expected: "/message/f/123"
+Received: "/message/m/0/edit"
+
+ ❯ src/__tests__/middleware.request-headers.test.ts:33:60
+     33|     expect(seen.get('x-pathname')).toBe(pathname);
+     34|   });
+     35| });
+       |   ^
+     36|
+     37| describe('a message page request with a query string', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 4 passed (8)
+   Start at  00:02:43
+   Duration  1.31s (transform 278ms, setup 0ms, import 407ms, tests 1.03s, environment 0ms)
+
+exit=1

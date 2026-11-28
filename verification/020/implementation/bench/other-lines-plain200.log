@@ -1,0 +1,50 @@
+Benchmarking is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v4.1.2 /usr/local/bin/hooks/website
+
+other-lines-time {"key":"plain|200|third backtick at the end of line 2","roundMediansMs":[6.156848999999966,5.4589189999999235,4.298299000000043,3.883644000000004,4.725309000000152],"medianOfRoundsMs":4.725309000000152,"baseMs":4.948,"ratio":0.9549937348423913,"roundLoads":[1.57,1.57,1.57,1.57,1.57]}
+other-lines-time {"key":"plain|200|Backspace at the end of ``` on line 2","roundMediansMs":[4.952589999999873,4.475423000000092,4.151237000000037,4.185958999999912,4.359380999999985],"medianOfRoundsMs":4.359380999999985,"baseMs":5.513,"ratio":0.7907456920007229,"roundLoads":[1.57,1.57,1.77,1.77,1.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick at the end of line 2' 807ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  6.4155  119.95  222.04  155.87  161.34  222.04  222.04  222.04  ±31.99%        5
+other-lines-time {"key":"plain|200|third backtick closing a fence mid-text","roundMediansMs":[2.5231619999999566,2.4192689999999857,2.271686000000045,2.3986269999995784,2.2899280000001454],"medianOfRoundsMs":2.3986269999995784,"baseMs":3.301,"ratio":0.7266364737956917,"roundLoads":[1.77,1.77,1.77,1.77,1.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of ``` on line 2' 824ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  6.0810  152.87  197.01  164.45  159.42  197.01  197.01  197.01  ±13.88%        5
+other-lines-time {"key":"plain|200|Backspace at the end of the closing ``` mid-text","roundMediansMs":[2.5521859999998924,2.488471000000118,2.5289309999998295,2.464538000000175,2.440309999999954],"medianOfRoundsMs":2.488471000000118,"baseMs":3.342,"ratio":0.74460532615204,"roundLoads":[1.77,1.77,1.77,1.77,1.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick closing a fence mid-te…' 528ms
+     name         hz      min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  9.4909  99.3116  118.53  105.36  108.80  118.53  118.53  118.53  ±9.81%        5
+other-lines-time {"key":"plain|200|> typed making \">>> a\" on line 0","roundMediansMs":[6.461953999999878,5.968768000000182,5.278495000000021,5.830479000000196,5.531878000000233],"medianOfRoundsMs":5.830479000000196,"baseMs":5.659,"ratio":1.0303019968192606,"roundLoads":[1.77,1.77,1.77,1.77,1.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of the closing `…' 509ms
+     name         hz      min     max    mean     p75     p99    p995    p999     rme  samples
+   · settles  9.8451  93.6014  110.93  101.57  109.57  110.93  110.93  110.93  ±9.90%        5
+other-lines-time {"key":"plain|200|Backspace unmaking \">>> a\" on line 0","roundMediansMs":[5.919694000000163,5.423976000000039,5.439354000000094,5.615840000000389,5.82143300000007],"medianOfRoundsMs":5.615840000000389,"baseMs":5.343,"ratio":1.0510649447876454,"roundLoads":[1.77,1.77,1.77,1.77,1.77]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > '> typed making ">>> a" on line 0' 889ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  5.6422  164.32  205.89  177.24  174.48  205.89  205.89  205.89  ±11.51%        5
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace unmaking ">>> a" on line 0' 1385ms
+     name         hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · settles  3.6288  251.61  315.00  275.57  299.85  315.00  315.00  315.00  ±13.34%        5
+
+ BENCH  Summary
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick at the end of line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of ``` on line 2'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'third backtick closing a fence mid-te…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace at the end of the closing `…'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > '> typed making ">>> a" on line 0'
+
+  |node| settles - src/components/SlateEditor/utils/__tests__/withPasses.fence-and-quote-time.bench.ts > an edit that changes other lines over plain lines, filled with "a", 200 of them > 'Backspace unmaking ">>> a" on line 0'
+

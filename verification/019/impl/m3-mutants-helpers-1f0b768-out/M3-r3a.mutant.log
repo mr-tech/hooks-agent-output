@@ -1,0 +1,26 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts (14 tests | 1 failed) 37ms
+     × matches the published reference value for seed 1 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts > mulberry32 > matches the published reference value for seed 1
+AssertionError: expected 0.7342509443406016 to be close to 0.6270739405881613, received difference is 0.10717700375244021, but expected 5e-13
+ ❯ src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts:56:29
+     54|
+     55|   it('matches the published reference value for seed 1', () => {
+     56|     expect(mulberry32(1)()).toBeCloseTo(0.6270739405881613, 12);
+       |                             ^
+     57|   });
+     58| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  20:58:47
+   Duration  272ms (transform 46ms, setup 0ms, import 84ms, tests 37ms, environment 0ms)
+

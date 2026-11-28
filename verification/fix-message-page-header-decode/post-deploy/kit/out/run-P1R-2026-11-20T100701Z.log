@@ -1,0 +1,6 @@
+== 2026-11-20T100701Z brief=/usr/local/bin/hooks/agent-output/verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md carrier=/usr/local/bin/hooks/agent-output/handoff/message-page-header-decode-post-deploy-2026-11-20.md
+Warning: this sign-in ends between 2026-11-24 and 2026-11-27 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+P1R has nothing to do on this fire, so I wrote nothing and made no read. The carrier already records P-1 as **PASS**, written at 2026-11-20T08:07:06Z: 200 `image/png`, 495 bytes, with a cache entry dated 06:29:00Z, which is after the 02:34:40Z push. The completion row with `run-P1R-complete` is also there. The result is decided, so a further read would only repeat it.
+
+The cron line stays installed until the carrier closes, which is the owner's or steering's step, not this reader's.
+== exit=0 2026-11-20T100708Z

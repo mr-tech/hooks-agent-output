@@ -1,0 +1,38 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts (9 tests | 1 failed) 41ms
+     × holds one entry for every declared member of the static mention kinds 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > holds one entry for every declared member of the static mention kinds
+AssertionError: expected [ 'browse', 'customize', 'home', …(1) ] to deeply equal [ Array(5) ]
+
+- Expected
++ Received
+
+  [
+    "browse",
+    "customize",
+-   "guide",
+    "home",
+    "linked_roles",
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:70:37
+     68|     ['static mention kinds', STATIC_MENTION_KINDS, DECLARED_STATIC_MEN…
+     69|   ])('holds one entry for every declared member of the %s', (_title, m…
+     70|     expect(Object.keys(map).sort()).toEqual([...declared].sort());
+       |                                     ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:18
+   Duration  1.43s (transform 1.14s, setup 8ms, import 2.74s, tests 361ms, environment 687ms)
+

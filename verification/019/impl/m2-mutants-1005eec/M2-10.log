@@ -1,0 +1,55 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.init-states.test.ts (6 tests | 2 failed) 30ms
+     × is pending until the wasm has loaded, and starts the load once however many surfaces ask 17ms
+     × is rejected when the wasm fails to load, with one failure line per document 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.init-states.test.ts > the engine init states > is pending until the wasm has loaded, and starts the load once however many surfaces ask
+AssertionError: expected "vi.fn()" to be called 1 times, but got 3 times
+ ❯ src/utils/markdown/__tests__/engine.init-states.test.ts:44:23
+     42|     void engine.startEngine();
+     43|     void engine.startEngine();
+     44|     expect(wasm.init).toHaveBeenCalledTimes(1);
+       |                       ^
+     45|     expect(engine.engineState()).toBe('pending');
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.init-states.test.ts > the engine init states > is rejected when the wasm fails to load, with one failure line per document
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "markdown-engine-init-failure version=0.16.0 reason=TypeError",
+    ],
++   [
++     "markdown-engine-init-failure version=0.16.0 reason=TypeError",
++   ],
++   [
++     "markdown-engine-init-failure version=0.16.0 reason=TypeError",
++   ],
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.init-states.test.ts:84:30
+     82|
+     83|     expect(engine.engineState()).toBe('rejected');
+     84|     expect(error.mock.calls).toEqual([['markdown-engine-init-failure v…
+       |                              ^
+     85|     expect(listener).toHaveBeenCalledTimes(1);
+     86|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 276 passed (278)
+   Start at  19:04:20
+   Duration  1.41s (transform 1.13s, setup 8ms, import 2.71s, tests 357ms, environment 677ms)
+

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export2
+
+ ❯ |discord-node| src/utils/markdown/__tests__/discord/discordLive.oracle-controls.test.ts (8 tests | 1 failed) 2636ms
+     × says the two are equal exactly when their hashes are 52ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |discord-node| src/utils/markdown/__tests__/discord/discordLive.oracle-controls.test.ts > the drift alarm > says the two are equal exactly when their hashes are
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/markdown/__tests__/discord/discordLive.oracle-controls.test.ts:85:26
+     83|   it('says the two are equal exactly when their hashes are', async () …
+     84|     const report = await driftReport(live);
+     85|     expect(report.match).toBe(report.served === report.pinned);
+       |                          ^
+     86|     expect(report.message).toContain(report.match ? 'equal' : 'DIFFERE…
+     87|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  21:08:14
+   Duration  3.52s (transform 144ms, setup 0ms, import 744ms, tests 2.64s, environment 0ms)
+

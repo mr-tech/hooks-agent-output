@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/9066afa9-12a1-4e32-b077-a5a8cc254d6a/scratchpad/wt
+
+ ❯ |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts (3 tests | 1 failed) 983ms
+     × answers a single call 47ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given the site's own link > answers a single call
+AssertionError: promise rejected "TRPCClientError: Batching is not enabled … { …(3) }" instead of resolving
+ ❯ src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts:75:52
+     73|     const { proxy } = await import('~/utils/api');
+     74|
+     75|     await expect(proxy.user.getPreferences.query()).resolves.toEqual({…
+       |                                                    ^
+     76|     expect(captured.queries.length).toBeGreaterThan(0);
+     77|   });
+
+Caused by: TRPCClientError: Batching is not enabled on the server
+ ❯ TRPCClientError.from ../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+client@11.10.0_@trpc+server@11.10.0_typescript@5.9.3__typescript@5.9.3/node_modules/@trpc/client/dist/TRPCClientError-apv8gw59.mjs:40:42
+ ❯ ../../../../../../usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+client@11.10.0_@trpc+server@11.10.0_typescript@5.9.3__typescript@5.9.3/node_modules/@trpc/client/dist/httpBatchLink-DpOHx07Q.mjs:228:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { shape: { message: 'Batching is not enabled on the server', code: -32600, data: { code: 'BAD_REQUEST', httpStatus: 400, stack: 'TRPCError: Batching is not enabled on the server\n    at resolveResponse (file:///usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+server@11.10.0_typescript@5.9.3/node_modules/@trpc/server/dist/resolveResponse-BVDlNZwN.mjs:1904:49)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+server@11.10.0_typescript@5.9.3/node_modules/@trpc/server/dist/node-http-DtA2iLK9.mjs:203:22' } }, data: { code: 'BAD_REQUEST', httpStatus: 400, stack: 'TRPCError: Batching is not enabled on the server\n    at resolveResponse (file:///usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+server@11.10.0_typescript@5.9.3/node_modules/@trpc/server/dist/resolveResponse-BVDlNZwN.mjs:1904:49)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+server@11.10.0_typescript@5.9.3/node_modules/@trpc/server/dist/node-http-DtA2iLK9.mjs:203:22' }, meta: { response: { constructor: 'Function<Response>', type: 'basic', url: 'http://localhost:46211/api/trpc/user.getPreferences?batch=1&input=%7B%220%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%2C%22v%22%3A1%7D%7D%7D', redirected: false, status: 400, ok: false, statusText: 'Bad Request', headers: { constructor: 'Function<Headers>', append: 'Function<append>', delete: 'Function<delete>', get: 'Function<get>', has: 'Function<has>', set: 'Function<set>', getSetCookie: 'Function<getSetCookie>', keys: 'Function<keys>', values: 'Function<values>', entries: 'Function<entries>', forEach: 'Function<forEach>' }, body: { constructor: 'Function<ReadableStream>', locked: true, cancel: 'Function<cancel>', getReader: 'Function<getReader>', pipeThrough: 'Function<pipeThrough>', pipeTo: 'Function<pipeTo>', tee: 'Function<tee>', values: 'Function<values>' }, bodyUsed: true, clone: 'Function<clone>', blob: 'Function<blob>', arrayBuffer: 'Function<arrayBuffer>', text: 'Function<text>', json: 'Function<json>', formData: 'Function<formData>', bytes: 'Function<bytes>' }, responseJSON: { error: { json: { message: 'Batching is not enabled on the server', code: -32600, data: { code: 'BAD_REQUEST', httpStatus: 400, stack: 'TRPCError: Batching is not enabled on the server\n    at resolveResponse (file:///usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+server@11.10.0_typescript@5.9.3/node_modules/@trpc/server/dist/resolveResponse-BVDlNZwN.mjs:1904:49)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///usr/local/bin/hooks/website/node_modules/.pnpm/@trpc+server@11.10.0_typescript@5.9.3/node_modules/@trpc/server/dist/node-http-DtA2iLK9.mjs:203:22' } } } } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:02:55
+   Duration  1.28s (transform 271ms, setup 0ms, import 400ms, tests 996ms, environment 0ms)
+
+exit=1

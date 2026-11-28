@@ -1,0 +1,56 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts (23 tests | 2 failed) 46ms
+     × admits mailto:a@b.c 5ms
+     × is handed an allowed scheme for every scheme the engine returns for a link 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > admits mailto:a@b.c
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/markdown/__tests__/engine.link-schemes.test.ts:30:35
+     28|     'sms:+15550100',
+     29|   ])('admits %s', (url) => {
+     30|     expect(isAllowedLinkUrl(url)).toBe(true);
+       |                                   ^
+     31|   });
+     32|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > is handed an allowed scheme for every scheme the engine returns for a link
+AssertionError: expected [ 'mailto:a@b.c', 'mailto:a@b.c' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "mailto:a@b.c",
++   "mailto:a@b.c",
++ ]
+
+ ❯ src/utils/markdown/__tests__/engine.link-schemes.test.ts:65:58
+     63|     const urls = inputs.flatMap(linkUrls);
+     64|     expect(urls.length).toBeGreaterThan(0);
+     65|     expect(urls.filter((url) => !isAllowedLinkUrl(url))).toEqual([]);
+       |                                                          ^
+     66|   });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 276 passed (278)
+   Start at  19:04:42
+   Duration  1.42s (transform 1.15s, setup 9ms, import 2.74s, tests 350ms, environment 653ms)
+

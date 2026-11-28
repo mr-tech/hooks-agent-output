@@ -1,0 +1,12 @@
+== 2026-11-25T191701Z brief=/usr/local/bin/hooks/agent-output/verification/017/post-deploy/kit/briefs/B7R.md carrier=/usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+B7R done: the 2026-11-25T19:17Z read was live with 0 failure lines, so I wrote nothing to the carrier; commit `a8cb8650`.
+
+- **Gate:** E-WEBSITE-PUSH is filled (2026-11-19T20:11:47Z), and the carrier has no `run-B7R-complete` row.
+- **Liveness:** both read exits were 0. The control read found 337 records in the window, 276 of them `/api/auth/session`.
+- **Failures:** 0 lines had the `preview-image-failure` prefix. The first live read is already recorded under B-7, and a later zero isn't recorded.
+- **Deadline:** not reached; it is 2026-12-19, 30 days after the push.
+- **Commit:** only this fire's four output files, which match `HEAD`.
+- **Record check:** `check-repo.js` exits 1 with 33 problems. The one line mentioning 017 that I found is a citation in `verification/fix-trpc-batch-limit/scoping/sweep.md`, not in B7R's carrier or outputs, so I changed nothing.
+- **Earlier outputs left uncommitted:** the files stamped `20261121T1917Z` and `20261123T0717Z` are still untracked. They belong to earlier fires, so I didn't commit them.
+- **Session rules:** as the reader protocol directs, I armed no cache-warm wake and sent no message.
+== exit=0 2026-11-25T191750Z

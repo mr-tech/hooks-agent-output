@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts (6 tests | 1 failed) 437ms
+     × enumerates the typed-edit differential as 15,480 edits over the first 800 block-layer texts, each at an offset of a line the loader keeps 409ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts > the input classes of the round-trip properties > enumerates the typed-edit differential as 15,480 edits over the first 800 block-layer texts, each at an offset of a line the loader keeps
+AssertionError: expected [ { …(4) }, { …(4) }, …(13215) ] to have a length of 15480 but got 13217
+
+- Expected
++ Received
+
+- 15480
++ 13217
+
+ ❯ src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts:42:19
+     40|   it('enumerates the typed-edit differential as 15,480 edits over the …
+     41|     const edits = blockLayerEdits(800);
+     42|     expect(edits).toHaveLength(15480);
+       |                   ^
+     43|     expect(edits.every((e) => e.offset >= 0 && e.expected.length === e…
+     44|     expect(edits[0]).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:00:03
+   Duration  2.41s (transform 914ms, setup 0ms, import 1.82s, tests 437ms, environment 0ms)
+

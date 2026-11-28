@@ -1,0 +1,126 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts (198 tests | 24 failed) 54ms
+     × embedTitle holds its Discord-derived literal 10ms
+     × embedTitle allows bit CUSTOM_EMOJI exactly where its literal does 1ms
+     × embedTitle allows bit COLON_EMOJI exactly where its literal does 2ms
+     × embedTitle allows bit UNICODE_EMOJI exactly where its literal does 1ms
+     × embedTitle allows bit MASKED_LINK exactly where its literal does 1ms
+     × embedTitle allows bit DETECTED_LINK exactly where its literal does 1ms
+     × embedTitle allows bit AUTO_LINK exactly where its literal does 0ms
+     × embedTitle allows bit CONTACT_LINK exactly where its literal does 1ms
+     × embedTitle allows bit CHANNEL_MENTION exactly where its literal does 1ms
+     × embedTitle allows bit COMMAND_MENTION exactly where its literal does 0ms
+     × embedTitle allows bit STATIC_MENTION exactly where its literal does 0ms
+     × embedTitle allows bit TIMESTAMP exactly where its literal does 0ms
+     × embedTitle allows bit CODE exactly where its literal does 0ms
+     × embedTitle allows bit DOUBLE_CODE exactly where its literal does 0ms
+     × embedTitle allows bit BOLD exactly where its literal does 1ms
+     × embedTitle allows bit ASTERISK_ITALIC exactly where its literal does 0ms
+     × embedTitle allows bit UNDERSCORE_ITALIC exactly where its literal does 0ms
+     × embedTitle allows bit UNDERLINE exactly where its literal does 0ms
+     × embedTitle allows bit STRIKETHROUGH exactly where its literal does 0ms
+     × embedTitle allows bit SPOILER exactly where its literal does 0ms
+     × embedTitle allows bit QUOTE exactly where its literal does 0ms
+     × embedTitle allows bit MULTILINE_QUOTE exactly where its literal does 0ms
+     × never hands the engine a mask of 0, which it reads as everything 1ms
+     × turns every link form off in the title when the embed has a url, and on when it has none 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle holds its Discord-derived literal
+AssertionError: expected +0 to be 436128127 // Object.is equality
+
+- Expected
++ Received
+
+- 436128127
++ 0
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:59:36
+     57|
+     58|   it.each(SURFACES)('%s holds its Discord-derived literal', (surface) …
+     59|     expect(SURFACE_MASKS[surface]).toBe(EXPECTED[surface]);
+       |                                    ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit CUSTOM_EMOJI exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit COLON_EMOJI exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit UNICODE_EMOJI exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit MASKED_LINK exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit DETECTED_LINK exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit AUTO_LINK exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit CONTACT_LINK exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit CHANNEL_MENTION exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit COMMAND_MENTION exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit STATIC_MENTION exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit TIMESTAMP exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit CODE exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit DOUBLE_CODE exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit BOLD exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit ASTERISK_ITALIC exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit UNDERSCORE_ITALIC exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit UNDERLINE exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit STRIKETHROUGH exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit SPOILER exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit QUOTE exactly where its literal does
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > embedTitle allows bit MULTILINE_QUOTE exactly where its literal does
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:67:52
+     65|
+     66|   it.each(CELLS)('%s allows bit %s exactly where its literal does', (s…
+     67|     expect((SURFACE_MASKS[surface] & value) !== 0).toBe((EXPECTED[surf…
+       |                                                    ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > never hands the engine a mask of 0, which it reads as everything
+AssertionError: expected +0 not to be +0 // Object.is equality
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:78:42
+     76|   it('never hands the engine a mask of 0, which it reads as everything…
+     77|     for (const surface of SURFACES) {
+     78|       expect(SURFACE_MASKS[surface]).not.toBe(0);
+       |                                          ^
+     79|     }
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > turns every link form off in the title when the embed has a url, and on when it has none
+AssertionError: expected +0 to be 120 // Object.is equality
+
+- Expected
++ Received
+
+- 120
++ 0
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:91:46
+     89|
+     90|   it('turns every link form off in the title when the embed has a url,…
+     91|     expect(SURFACE_MASKS.embedTitle & LINKS).toBe(LINKS);
+       |                                              ^
+     92|     expect(SURFACE_MASKS.embedTitleWithUrl & LINKS).toBe(0);
+     93|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  24 failed | 254 passed (278)
+   Start at  19:03:56
+   Duration  1.87s (transform 1.68s, setup 27ms, import 3.77s, tests 529ms, environment 810ms)
+

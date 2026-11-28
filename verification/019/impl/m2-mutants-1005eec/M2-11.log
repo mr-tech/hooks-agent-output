@@ -1,0 +1,67 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.init-states.test.ts (6 tests | 2 failed) 54ms
+     × is rejected when the wasm fails to load, with one failure line per document 9ms
+     × names a non-error rejection by a fixed reason 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.init-states.test.ts > the engine init states > is rejected when the wasm fails to load, with one failure line per document
+AssertionError: expected [ …(3) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "markdown-engine-init-failure version=0.16.0 reason=TypeError",
++     "markdown-engine-init-failure version=0.16.0 reason=Error",
++   ],
++   [
++     "markdown-engine-init-failure version=0.16.0 reason=Error",
++   ],
++   [
++     "markdown-engine-init-failure version=0.16.0 reason=Error",
+    ],
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.init-states.test.ts:84:30
+     82|
+     83|     expect(engine.engineState()).toBe('rejected');
+     84|     expect(error.mock.calls).toEqual([['markdown-engine-init-failure v…
+       |                              ^
+     85|     expect(listener).toHaveBeenCalledTimes(1);
+     86|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.init-states.test.ts > the engine init states > names a non-error rejection by a fixed reason
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "markdown-engine-init-failure version=0.16.0 reason=UnknownError",
++     "markdown-engine-init-failure version=0.16.0 reason=Error",
+    ],
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.init-states.test.ts:93:30
+     91|     const engine = await freshEngine();
+     92|     await engine.startEngine();
+     93|     expect(error.mock.calls).toEqual([['markdown-engine-init-failure v…
+       |                              ^
+     94|   });
+     95|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 276 passed (278)
+   Start at  19:04:23
+   Duration  1.40s (transform 1.11s, setup 8ms, import 2.68s, tests 379ms, environment 671ms)
+

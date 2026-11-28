@@ -1,0 +1,53 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts (198 tests | 2 failed) 35ms
+     × fieldValue holds its Discord-derived literal 7ms
+     × fieldValue allows bit HEADING exactly where its literal does 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > fieldValue holds its Discord-derived literal
+AssertionError: expected 1073741823 to be 1040187391 // Object.is equality
+
+- Expected
++ Received
+
+- 1040187391
++ 1073741823
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:59:36
+     57|
+     58|   it.each(SURFACES)('%s holds its Discord-derived literal', (surface) …
+     59|     expect(SURFACE_MASKS[surface]).toBe(EXPECTED[surface]);
+       |                                    ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > fieldValue allows bit HEADING exactly where its literal does
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:67:52
+     65|
+     66|   it.each(CELLS)('%s allows bit %s exactly where its literal does', (s…
+     67|     expect((SURFACE_MASKS[surface] & value) !== 0).toBe((EXPECTED[surf…
+       |                                                    ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 276 passed (278)
+   Start at  19:04:02
+   Duration  1.79s (transform 1.81s, setup 11ms, import 3.67s, tests 446ms, environment 801ms)
+

@@ -1,0 +1,7 @@
+== 2026-11-21T071301Z brief=/usr/local/bin/hooks/agent-output/verification/fix-website-dependency-audit/post-deploy/kit/briefs/R1.md carrier=/usr/local/bin/hooks/agent-output/handoff/fix-website-dependency-audit-first-run-2026-11-21.md
+R1 done: B-1 PASS. The first scheduled run logged `2026-11-21T06:43Z website 76da25c (origin/master; remote head 76da25c): advisories 81, undispositioned 0, newly reported 0 []`. That matches the prediction (N = 81, U = 0), and both Assumptions Not Checked close true. The carrier is `Addressed` and moved to `handoff/closed/`, commit 46c1ecc.
+
+The `read.sh` output also showed `state_file_present=no`. I did not record or act on it.
+
+`node tools/check-repo.js` still fails with 16 problems, none in my rows. The one that names this chain is in `steering/website-deps-review-rulings.md:385`. I left it unfixed.
+== exit=0 2026-11-21T071334Z

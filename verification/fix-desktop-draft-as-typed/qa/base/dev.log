@@ -1,0 +1,923 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3101
+- Network:       http://127.0.0.1:3101
+✓ Ready in 345ms
+✓ Running next.config.js took 20ms
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+○ Compiling /message ...
+ GET /message 200 in 6.9s (next.js: 6.4s, proxy.ts: 70ms, application-code: 414ms)
+ GET /message 200 in 122ms (next.js: 50ms, proxy.ts: 6ms, application-code: 66ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 1363ms (next.js: 1312ms, application-code: 51ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+ GET /message 200 in 1836ms (next.js: 114ms, proxy.ts: 6ms, application-code: 1716ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/message" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="en"
++                         className="dark bg-document text-default inter_5972bc34-module__OU16Qa__className"
+-                         className="bg-document text-default inter_5972bc34-module__OU16Qa__className"
+                        >
+                  ...
+ 
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 7ms (next.js: 0.6ms, application-code: 7ms)
+ GET /message/m/0/edit 200 in 3.0s (next.js: 2.8s, proxy.ts: 5ms, application-code: 192ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/message/m..." notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="en"
++                         className="dark bg-document text-default inter_5972bc34-module__OU16Qa__className"
+-                         className="bg-document text-default inter_5972bc34-module__OU16Qa__className"
+                        >
+                  ...
+ 
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 8ms (next.js: 0.9ms, application-code: 7ms)
+ GET /message/m/0/edit 200 in 269ms (next.js: 143ms, proxy.ts: 4ms, application-code: 122ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+⨯ unhandledRejection: MaxRetriesPerRequestError: Reached the max retries per request limit (which is 20). Refer to "maxRetriesPerRequest" option for details.
+    at ignore-listed frames
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 9ms (next.js: 0.5ms, application-code: 8ms)
+ GET /message/m/0/edit 200 in 196ms (next.js: 56ms, proxy.ts: 4ms, application-code: 136ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 10ms (next.js: 0.7ms, application-code: 9ms)
+ GET /message/m/0/edit 200 in 209ms (next.js: 60ms, proxy.ts: 5ms, application-code: 145ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 6ms (next.js: 0.4ms, application-code: 5ms)
+ GET /message/m/0/edit 200 in 169ms (next.js: 57ms, proxy.ts: 4ms, application-code: 108ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 15ms (next.js: 0.6ms, application-code: 14ms)
+ GET /message/m/0/edit 200 in 211ms (next.js: 42ms, proxy.ts: 6ms, application-code: 162ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 7ms (next.js: 0.5ms, application-code: 7ms)
+ GET /message/m/0/edit 200 in 233ms (next.js: 67ms, proxy.ts: 4ms, application-code: 162ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 11ms (next.js: 0.6ms, application-code: 11ms)
+ GET /message 200 in 172ms (next.js: 66ms, proxy.ts: 5ms, application-code: 102ms)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 9ms (next.js: 0.6ms, application-code: 8ms)
+ GET /message/m/0/edit 200 in 200ms (next.js: 93ms, proxy.ts: 2ms, application-code: 105ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 5ms (next.js: 0.5ms, application-code: 4ms)
+ GET /message/m/0/edit 200 in 155ms (next.js: 48ms, proxy.ts: 3ms, application-code: 104ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 6ms (next.js: 0.4ms, application-code: 6ms)
+ GET /message/m/0/edit 200 in 150ms (next.js: 44ms, proxy.ts: 3ms, application-code: 103ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 5ms (next.js: 0.4ms, application-code: 4ms)
+ GET /message/m/0/edit 200 in 163ms (next.js: 48ms, proxy.ts: 3ms, application-code: 113ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:1 {
+  message: 'connect ECONNREFUSED 127.0.0.1:1',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:1\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/809fed3e-93b3-4451-94be-33157ba424fc/scratchpad/exp-base/.next/dev/server/chunks/[root-of-the-server]__1cems0ax130gv._.js:502:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:1 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:1
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 6ms (next.js: 0.4ms, application-code: 5ms)
+ GET /message/m/0/edit 200 in 150ms (next.js: 44ms, proxy.ts: 3ms, application-code: 103ms)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[ioredis] Unhandled error event: Error: connect ECONNREFUSED 127.0.0.1:1
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1645:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17)
+[?25h

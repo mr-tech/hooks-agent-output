@@ -1,0 +1,35 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export2
+
+ ❯ |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts (19 tests | 1 failed) 107ms
+     × leads with the catalogue of one construct each, the unclosed fence among its first two hundred 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts > generateInputs > leads with the catalogue of one construct each, the unclosed fence among its first two hundred
+AssertionError: expected '🙂 https://x.y a\n# ~~<:hooks:1558266…' to be '🙂' // Object.is equality
+
+- Expected
++ Received
+
+- 🙂
++ 🙂 https://x.y a
++ # ~~<:hooks:1558266761101447248>~~
++ -# ||__[a [b] c](https://example.com) 🙂 https://x.y__ 👍🏽 \<x\<
+
+ ❯ src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts:72:42
+     70|
+     71|   it('leads with the catalogue of one construct each, the unclosed fen…
+     72|     expect(generateInputs(1, 1)[0].text).toBe('🙂');
+       |                                          ^
+     73|     expect(generateInputs(1, 200).map((g) => g.text)).toContain('```js…
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  21:08:02
+   Duration  349ms (transform 46ms, setup 0ms, import 90ms, tests 107ms, environment 0ms)
+

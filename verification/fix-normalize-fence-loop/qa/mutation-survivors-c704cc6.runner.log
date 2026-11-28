@@ -1,0 +1,12 @@
+withNormalizeNode.ts:15:if-false SURVIVED 3.32
+withNormalizeNode.ts:40:|| KILLED 3.36
+withNormalizeNode.ts:40:&& SURVIVED 3.43
+withNormalizeNode.ts:40:!== KILLED 3.45
+withNormalizeNode.ts:42:|| SURVIVED 3.46
+withNormalizeNode.ts:42:!== SURVIVED 3.49
+withNormalizeNode.ts:44:&& SURVIVED 3.44
+withNormalizeNode.ts:44:=== SURVIVED 3.68
+QM2-leading-space-marker-trimmed KILLED 3.63
+QM5-typed-multiline-marker-unread KILLED 3.56
+4 of 10 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-survivors-c704cc6.json (blob 68472ee71d175162fb0e9a32cc1a9aa78fd2617a))
+runner exit=0

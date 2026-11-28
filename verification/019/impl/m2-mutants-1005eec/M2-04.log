@@ -1,0 +1,73 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts (198 tests | 3 failed) 32ms
+     × content holds its Discord-derived literal 7ms
+     × content allows bit DEV_LINKS exactly where its literal does 1ms
+     × leaves DEV_LINKS off every surface 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > content holds its Discord-derived literal
+AssertionError: expected 2147483647 to be 1073741823 // Object.is equality
+
+- Expected
++ Received
+
+- 1073741823
++ 2147483647
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:59:36
+     57|
+     58|   it.each(SURFACES)('%s holds its Discord-derived literal', (surface) …
+     59|     expect(SURFACE_MASKS[surface]).toBe(EXPECTED[surface]);
+       |                                    ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > content allows bit DEV_LINKS exactly where its literal does
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:67:52
+     65|
+     66|   it.each(CELLS)('%s allows bit %s exactly where its literal does', (s…
+     67|     expect((SURFACE_MASKS[surface] & value) !== 0).toBe((EXPECTED[surf…
+       |                                                    ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.surface-masks.test.ts > the engine surface masks > leaves DEV_LINKS off every surface
+AssertionError: expected 1073741824 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1073741824
+
+ ❯ src/utils/markdown/__tests__/engine.surface-masks.test.ts:72:55
+     70|   it('leaves DEV_LINKS off every surface', () => {
+     71|     for (const surface of SURFACES) {
+     72|       expect(SURFACE_MASKS[surface] & BITS.DEV_LINKS).toBe(0);
+       |                                                       ^
+     73|     }
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  3 failed | 275 passed (278)
+   Start at  19:04:05
+   Duration  1.68s (transform 1.34s, setup 9ms, import 3.16s, tests 445ms, environment 811ms)
+

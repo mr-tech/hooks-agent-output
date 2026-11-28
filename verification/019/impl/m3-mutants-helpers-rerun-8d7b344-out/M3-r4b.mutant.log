@@ -1,0 +1,47 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export2
+
+ ❯ |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts (19 tests | 2 failed) 57ms
+     × writes the scheme and the host of a stored link target in lower case and keeps its path and query as typed 6ms
+     × gives a host-only stored link target the slash Discord stores, and keeps a title after it 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts > the canonical form as a comparator > writes the scheme and the host of a stored link target in lower case and keeps its path and query as typed
+AssertionError: expected 'https://Example.COM/Path?Q=1' to be 'https://example.com/Path?Q=1' // Object.is equality
+
+Expected: "https://example.com/Path?Q=1"
+Received: "https://Example.COM/Path?Q=1"
+
+ ❯ src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts:67:62
+     65|
+     66|   it('writes the scheme and the host of a stored link target in lower …
+     67|     expect(storedLinkTarget('HTTPS://Example.COM/Path?Q=1')).toBe('htt…
+       |                                                              ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts > the canonical form as a comparator > gives a host-only stored link target the slash Discord stores, and keeps a title after it
+AssertionError: expected 'http://Example.com/ "t"' to be 'http://example.com/ "t"' // Object.is equality
+
+Expected: "http://example.com/ "t""
+Received: "http://Example.com/ "t""
+
+ ❯ src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts:71:56
+     69|
+     70|   it('gives a host-only stored link target the slash Discord stores, a…
+     71|     expect(storedLinkTarget('http://Example.com "t"')).toBe('http://ex…
+       |                                                        ^
+     72|   });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  21:08:05
+   Duration  377ms (transform 128ms, setup 0ms, import 173ms, tests 57ms, environment 0ms)
+

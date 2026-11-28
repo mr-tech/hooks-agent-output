@@ -1,0 +1,118 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts (16 tests | 3 failed) 66ms
+     × reports exactly the 37 cases of Appendix A as different in the loose form, and no other 45ms
+     × reports 13 more cases in the strict form, all of them edge newlines of a code body, quote or list item 13ms
+     × keeps the strict form strict about a run's edge newlines, and the loose form loose about them 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts > the canonical form of the two Discord parsers, run over the 272 corpus > reports exactly the 37 cases of Appendix A as different in the loose form, and no other
+AssertionError: expected [ 6, 7, 11, 18, 21, 22, 35, 40, …(42) ] to deeply equal [ 6, 7, 11, 18, 21, 22, 35, 40, …(29) ]
+
+- Expected
++ Received
+
+@@ -18,22 +18,35 @@
+    99,
+    104,
+    105,
+    113,
+    121,
++   125,
++   126,
++   128,
++   129,
++   130,
++   131,
+    135,
+    136,
+    137,
++   144,
+    152,
++   153,
+    157,
+    158,
++   159,
++   169,
++   171,
+    177,
+    191,
+    214,
+    233,
+    245,
+    255,
++   258,
+    259,
+    260,
+    261,
++   269,
+    272,
+  ]
+
+ ❯ src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts:21:23
+     19|   it('reports exactly the 37 cases of Appendix A as different in the l…
+     20|     const differing = CORPUS.filter((c) => native(c.id) !== legacy(c.i…
+     21|     expect(differing).toEqual(APPENDIX_A_IDS);
+       |                       ^
+     22|   });
+     23|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts > the canonical form of the two Discord parsers, run over the 272 corpus > reports 13 more cases in the strict form, all of them edge newlines of a code body, quote or list item
+AssertionError: expected [] to deeply equal [ 125, 126, 128, 129, 130, 131, …(7) ]
+
+- Expected
++ Received
+
+- [
+-   125,
+-   126,
+-   128,
+-   129,
+-   130,
+-   131,
+-   144,
+-   153,
+-   159,
+-   169,
+-   171,
+-   258,
+-   269,
+- ]
++ []
+
+ ❯ src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts:26:41
+     24|   it('reports 13 more cases in the strict form, all of them edge newli…
+     25|     const strictOnly = CORPUS.filter((c) => native(c.id, false) !== le…
+     26|     expect(strictOnly.map((c) => c.id)).toEqual([125, 126, 128, 129, 1…
+       |                                         ^
+     27|   });
+     28|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts > the canonical form as a comparator > keeps the strict form strict about a run's edge newlines, and the loose form loose about them
+AssertionError: expected 'cb(|"b\n")' to be 'cb(|"b")' // Object.is equality
+
+Expected: "cb(|"b")"
+Received: "cb(|"b\n")"
+
+ ❯ src/utils/markdown/__tests__/canonicalForm.appendix-a.test.ts:59:63
+     57|   it('keeps the strict form strict about a run\'s edge newlines, and t…
+     58|     expect(canonFromNative(nativeParse('```\nb\n```'))).not.toBe(canon…
+     59|     expect(canonFromNative(nativeParse('```\nb\n```'), true)).toBe(can…
+       |                                                               ^
+     60|   });
+     61|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 13 passed (16)
+   Start at  20:58:59
+   Duration  427ms (transform 151ms, setup 0ms, import 200ms, tests 66ms, environment 0ms)
+

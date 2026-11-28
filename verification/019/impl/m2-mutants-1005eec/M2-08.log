@@ -1,0 +1,61 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts (9 tests | 2 failed) 47ms
+     × holds one entry for every declared member of the token leaf roles 7ms
+     × holds an entry for every node and token kind the engine returns over the input classes 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > holds one entry for every declared member of the token leaf roles
+AssertionError: expected [ 'atom', 'code_content', …(18) ] to deeply equal [ 'atom', 'code_content', …(19) ]
+
+- Expected
++ Received
+
+@@ -17,7 +17,6 @@
+    "quote_prefix",
+    "subtext_marker",
+    "text",
+    "title",
+    "url",
+-   "whitespace",
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:70:37
+     68|     ['static mention kinds', STATIC_MENTION_KINDS, DECLARED_STATIC_MEN…
+     69|   ])('holds one entry for every declared member of the %s', (_title, m…
+     70|     expect(Object.keys(map).sort()).toEqual([...declared].sort());
+       |                                     ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > holds an entry for every node and token kind the engine returns over the input classes
+AssertionError: expected [ 'whitespace' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "whitespace",
++ ]
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:76:71
+     74|     const { nodes, tokens } = observedKinds();
+     75|     expect([...nodes].filter((kind) => !(kind in NODE_RENDERERS))).toE…
+     76|     expect([...tokens].filter((kind) => !(kind in TOKEN_LEAF_ROLES))).…
+       |                                                                       ^
+     77|   });
+     78|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  2 failed | 276 passed (278)
+   Start at  19:04:16
+   Duration  1.43s (transform 1.07s, setup 10ms, import 2.69s, tests 370ms, environment 697ms)
+

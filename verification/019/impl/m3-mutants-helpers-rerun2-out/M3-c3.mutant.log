@@ -1,0 +1,35 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export3
+
+ ❯ |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts (5 tests | 1 failed) 1642ms
+     × reports a dynamic import it cannot resolve 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts > the import scan that confines the engine packages > reports a dynamic import it cannot resolve
+AssertionError: expected [ 'computed.ts', 'literal.ts' ] to deeply equal [ 'computed.ts' ]
+
+- Expected
++ Received
+
+  [
+    "computed.ts",
++   "literal.ts",
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.import-confinement.test.ts:60:31
+     58|     });
+     59|     const scan = importersOf(root, ENGINE_PACKAGES);
+     60|     expect(scan.unresolvable).toEqual(['computed.ts']);
+       |                               ^
+     61|     expect(scan.importers).toEqual(['literal.ts']);
+     62|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  21:10:27
+   Duration  2.21s (transform 155ms, setup 0ms, import 427ms, tests 1.64s, environment 0ms)
+

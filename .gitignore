@@ -19,3 +19,7 @@ Thumbs.db
 
 # Logs
 *.log
+# ...except verification captures: a capture silently dropped by *.log is evidence that
+# looks committed and is not. Owner's selection 2026-11-28 (steering/hooks-cleanup-rulings.md,
+# block 2026-11-28T21:39:03Z).
+!verification/**/*.log

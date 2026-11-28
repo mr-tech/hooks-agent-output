@@ -1,0 +1,64 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |dom| src/providers/__tests__/MarkdownProvider.engine-state.test.tsx (4 tests | 3 failed) 43ms
+     × shows resolved once the engine is ready 8ms
+     × shows rejected when the engine failed to load 3ms
+     × reads an engine that was already ready before the provider mounted 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/providers/__tests__/MarkdownProvider.engine-state.test.tsx > MarkdownProvider engine state > shows resolved once the engine is ready
+AssertionError: expected 'pending' to be 'resolved' // Object.is equality
+
+Expected: "resolved"
+Received: "pending"
+
+ ❯ src/providers/__tests__/MarkdownProvider.engine-state.test.tsx:72:21
+     70|     mount();
+     71|     act(() => { engine.set('resolved'); });
+     72|     expect(shown()).toBe('resolved');
+       |                     ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| src/providers/__tests__/MarkdownProvider.engine-state.test.tsx > MarkdownProvider engine state > shows rejected when the engine failed to load
+AssertionError: expected 'pending' to be 'rejected' // Object.is equality
+
+Expected: "rejected"
+Received: "pending"
+
+ ❯ src/providers/__tests__/MarkdownProvider.engine-state.test.tsx:78:21
+     76|     mount();
+     77|     act(() => { engine.set('rejected'); });
+     78|     expect(shown()).toBe('rejected');
+       |                     ^
+     79|   });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| src/providers/__tests__/MarkdownProvider.engine-state.test.tsx > MarkdownProvider engine state > reads an engine that was already ready before the provider mounted
+AssertionError: expected 'pending' to be 'resolved' // Object.is equality
+
+Expected: "resolved"
+Received: "pending"
+
+ ❯ src/providers/__tests__/MarkdownProvider.engine-state.test.tsx:84:21
+     82|     engine.set('resolved');
+     83|     mount();
+     84|     expect(shown()).toBe('resolved');
+       |                     ^
+     85|   });
+     86| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  3 failed | 275 passed (278)
+   Start at  19:04:51
+   Duration  1.45s (transform 1.11s, setup 10ms, import 2.82s, tests 358ms, environment 667ms)
+

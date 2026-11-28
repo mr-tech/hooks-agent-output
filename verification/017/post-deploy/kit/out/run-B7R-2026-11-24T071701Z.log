@@ -1,0 +1,9 @@
+== 2026-11-24T071701Z brief=/usr/local/bin/hooks/agent-output/verification/017/post-deploy/kit/briefs/B7R.md carrier=/usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+B7R done: the 2026-11-24T07:17Z read was live with 0 failure lines, so nothing was written under B-7, and the commit is c1bdf0e.
+
+- **Gate:** the E-WEBSITE-PUSH date is filled (2026-11-19T20:11:47Z). The 30-day deadline is 2026-12-19, so it hasn't been reached.
+- **Read:** both read exits were 0. The control read returned 385 records in the 23 h window, all of them `/api/auth/session` lines, so the read is live. `failure_lines_with_prefix` was 0.
+- **Record:** the first-live-read Interim line from 2026-11-20 is already under B-7, so I added nothing to the carrier.
+- **Commit:** only the four output files under `verification/017/post-deploy/kit/out/` were committed. Each path passes `git diff --quiet HEAD`, so the commit was made.
+- **Not run:** `check-repo.js`, because I changed no carrier row.
+== exit=0 2026-11-24T071735Z

@@ -1,0 +1,12 @@
+== 2026-11-28T071701Z brief=/usr/local/bin/hooks/agent-output/verification/017/post-deploy/kit/briefs/B7R.md carrier=/usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+B7R ran its scheduled fire at 2026-11-28T07:17:10Z. The production failure count was 0 and the logs were readable, so per the brief I wrote nothing to the handoff and made no commit.
+
+- **Gate:** the website push to production is recorded at 2026-11-19T20:11:47Z, so this fire was allowed to read.
+- **Is the log read working:** yes. Both reads exited 0, and the unfiltered same-window check saw 357 log records, 308 of them `/api/auth/session`.
+- **Failure lines:** 0 lines starting `preview-image-failure`, confirmed with `grep -c` on the saved output. This is not the first working read (that was 2026-11-20T07:17Z), so nothing goes under row B-7. A zero shows nothing either way; it's only a health check.
+- **Deadline:** not yet. The final result is due at the first fire on or after 2026-12-19.
+
+The outputs are saved under `verification/017/post-deploy/kit/out/` as `B7R.20261128T0717Z.*` and left uncommitted, the same as earlier zero-count fires. The previous fire (2026-11-27T19:17Z) couldn't read the failures because Vercel timed out with a 504. This fire reads cleanly with a 23-hour window, which covers most of that one's.
+
+B7R done: live, 0 failure lines, nothing written, no commit.
+== exit=0 2026-11-28T071738Z

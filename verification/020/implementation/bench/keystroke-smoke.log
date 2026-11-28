@@ -1,0 +1,29 @@
+Benchmarking is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+ RUN  v4.1.2 /usr/local/bin/hooks/website
+
+keystroke-time {"name":"plain lines","lines":200,"roundMediansMs":[1.1373859999999922,0.6815869999999791,0.8076889999999821,0.5734870000000001,0.5537459999999328],"medianOfRoundsMs":0.6815869999999791,"roundLoads":[4.45,4.45,4.45,4.45,4.45]}
+keystroke-time {"name":"lines that each hold an emoji","lines":1000,"roundMediansMs":[3.5268109999999524,3.330396999999948,3.929192999999941,3.489798999999948,3.4244079999998576],"medianOfRoundsMs":3.489798999999948,"roundLoads":[4.65,4.65,4.65,4.65,4.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 200 lines, through the flush that hands the message its text
+     name          hz     min     max    mean     p75     p99    p995    p999      rme  samples
+   · passes  1,105.87  0.3580  7.5280  0.9043  0.9854  6.1925  6.5543  7.5280  ±10.91%      250
+keystroke-time {"name":"empty lines","lines":4097,"roundMediansMs":[7.047824999999875,6.479289999999764,6.324470000000019,6.68839300000036,6.354657999999745],"medianOfRoundsMs":6.479289999999764,"roundLoads":[4.65,4.65,4.65,4.65,4.65]}
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines that each hold an emoji, 1000 lines, through the flush that hands the message its text 992ms
+     name        hz     min     max    mean     p75     p99    p995    p999     rme  samples
+   · passes  264.95  2.6238  9.6484  3.7744  4.1329  8.1437  8.6868  9.6484  ±3.41%      250
+
+ ✓ |node| src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in empty lines, 4097 lines, through the flush that hands the message its text 1775ms
+     name        hz     min      max    mean     p75      p99     p995     p999     rme  samples
+   · passes  142.87  5.5099  10.6309  6.9994  7.7889  10.1723  10.4719  10.6309  ±1.93%      250
+
+ BENCH  Summary
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in plain lines, 200 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in lines that each hold an emoji, 1000 lines, through the flush that hands the message its text
+
+  |node| passes - src/components/SlateEditor/utils/__tests__/withPasses.keystroke-time.bench.ts > one keystroke in empty lines, 4097 lines, through the flush that hands the message its text
+

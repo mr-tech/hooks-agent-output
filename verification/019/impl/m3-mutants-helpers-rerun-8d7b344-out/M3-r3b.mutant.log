@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export2
+
+ ❯ |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts (19 tests | 1 failed) 104ms
+     × draws ~~ both balanced and unbalanced 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts > generateInputs > draws ~~ both balanced and unbalanced
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts:79:45
+     77|     const counts = generateInputs(1, 1000).map((g) => g.text.split(del…
+     78|     expect(counts.some((n) => n > 0 && n % 2 === 0)).toBe(true);
+     79|     expect(counts.some((n) => n % 2 === 1)).toBe(true);
+       |                                             ^
+     80|   });
+     81|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  21:07:59
+   Duration  345ms (transform 48ms, setup 0ms, import 91ms, tests 104ms, environment 0ms)
+

@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts (6 tests | 1 failed) 244ms
+     × lists the probe corpus as twelve fixed lines, 1,500 token strings and 150 fenced lines 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts > the input classes of the round-trip properties > lists the probe corpus as twelve fixed lines, 1,500 token strings and 150 fenced lines
+AssertionError: expected [ Array(1612) ] to have a length of 1662 but got 1612
+
+- Expected
++ Received
+
+- 1662
++ 1612
+
+ ❯ src/components/SlateEditor/__tests__/roundTripInputs.classes.test.ts:13:19
+     11|   it('lists the probe corpus as twelve fixed lines, 1,500 token string…
+     12|     const lines = probeLines();
+     13|     expect(lines).toHaveLength(1662);
+       |                   ^
+     14|     expect(lines[0]).toBe('wow :o🙂 hi');
+     15|     expect(lines.slice(-1)[0]).toMatch(/\n```js\n.*\n```$/s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  20:59:57
+   Duration  1.76s (transform 587ms, setup 0ms, import 1.39s, tests 244ms, environment 0ms)
+

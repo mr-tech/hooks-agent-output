@@ -1,0 +1,15 @@
+▲ Next.js 16.4.6
+- Local:         http://localhost:39101
+- Network:       http://10.0.2.15:39101
+✓ Ready in 138ms
+✓ Running next.config.js took 17ms
+[ioredis] Unhandled error event: RangeError: Port should be >= 0 and < 65536. Received type number (NaN).
+    at lookupAndConnect (node:net:1338:5)
+    at Socket.connect (node:net:1293:5)
+    at connect (node:net:245:17)
+    at /tmp/claude-1000/-usr-local-bin-hooks-website/06c4b477-9641-44b6-b03f-01fded4dfa5b/scratchpad/exp-base/node_modules/.pnpm/ioredis@5.3.1/node_modules/ioredis/built/connectors/StandaloneConnector.js:54:66
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+⨯ unhandledRejection: RangeError: Port should be >= 0 and < 65536. Received type number (NaN).
+    at ignore-listed frames {
+  code: 'ERR_SOCKET_BAD_PORT'
+}

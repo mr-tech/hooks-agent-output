@@ -1,0 +1,14 @@
+== 2026-11-20T080701Z brief=/usr/local/bin/hooks/agent-output/verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md carrier=/usr/local/bin/hooks/agent-output/handoff/message-page-header-decode-post-deploy-2026-11-20.md
+Warning: this sign-in ends between 2026-11-24 and 2026-11-27 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+P-1 passed and I recorded it in the carrier. The 08:07:06Z read of `/_next/image` returned `HTTP/2 200`, `content-type: image/png`, 495 bytes, `server: Vercel`, with `curl_exit=0`.
+
+The response was still `x-vercel-cache: HIT`, but the cached entry's `date` is 06:29:00 GMT. That is after the 02:34:40Z push and after the pre-push entry expired, so the optimiser on `7923a1d` generated it. The earlier fires' HITs carried the pre-push `date` of 02:18:15Z.
+
+The read came 332 minutes after the push. The output is in `verification/fix-message-page-header-decode/post-deploy/kit/out/P1R.20261120T080706Z.txt`.
+
+I wrote the PASS `Result` line and the `run-P1R-complete` changelog row, and committed the carrier as `d15fa1f`.
+
+`node tools/check-repo.js` still fails (257 problems, 256 of them baselined). Neither remaining item is in the carrier, so neither is mine to fix:
+- **INDEX.md:** it is stale and needs `node tools/build-index.js --tracked`.
+- **Heading stamp:** `verification/018/planning/m2-tsconfig/README.md:38` has a placeholder stamp `T05:1x`.
+== exit=0 2026-11-20T080718Z

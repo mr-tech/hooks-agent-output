@@ -1,0 +1,49 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts (23 tests | 9 failed) 36ms
+     × refuses "javascript:alert(1)" 6ms
+     × refuses "JaVaScRiPt:alert(1)" 1ms
+     × refuses " javascript:alert(1)" 1ms
+     × refuses "java\tscript:alert(1)" 0ms
+     × refuses "data:text/html,x" 0ms
+     × refuses "vbscript:x" 0ms
+     × refuses "dev://branch/main" 0ms
+     × refuses "ftp://a.b/" 0ms
+     × refuses "file:///etc/passwd" 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "javascript:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "JaVaScRiPt:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses " javascript:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "java\tscript:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "data:text/html,x"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "vbscript:x"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "dev://branch/main"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "ftp://a.b/"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "file:///etc/passwd"
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/markdown/__tests__/engine.link-schemes.test.ts:46:35
+     44|     '',
+     45|   ])('refuses %j', (url) => {
+     46|     expect(isAllowedLinkUrl(url)).toBe(false);
+       |                                   ^
+     47|   });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  9 failed | 269 passed (278)
+   Start at  19:04:47
+   Duration  1.44s (transform 1.12s, setup 14ms, import 2.71s, tests 348ms, environment 666ms)
+

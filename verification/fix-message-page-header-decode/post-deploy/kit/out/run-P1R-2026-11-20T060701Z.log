@@ -1,0 +1,11 @@
+== 2026-11-20T060701Z brief=/usr/local/bin/hooks/agent-output/verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md carrier=/usr/local/bin/hooks/agent-output/handoff/message-page-header-decode-post-deploy-2026-11-20.md
+Warning: this sign-in ends between 2026-11-24 and 2026-11-27 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+P-1 is still undecided. I wrote no PASS or FAIL, and the next fire (08:07Z) reads again.
+
+- **Gate:** it was open. E-WEBSITE-PUSH was filled at 02:34:40Z and this read ran at 06:07Z, about 3.5 hours after the push.
+- **Read:** `curl_exit=0`, `HTTP/2 200`, `content-type: image/png`, 495 bytes. But `x-vercel-cache: HIT`, `age: 13732` and `date: 02:18:15 GMT`. That is steering's pre-push response, cached before the push at 02:34:40Z. It says nothing about the optimiser on `7923a1d`.
+- **Why not PASS:** the carrier's 04:07Z Interim already ruled that this state does not decide. The cache entry's `max-age` is 14400 s and its age was 13732 s at read time, so it should expire around 06:18Z. The 08:07Z read should then reach a fresh response from the new build.
+- **Carrier:** I added a changelog row with token `read-20261120T060707Z`. I wrote no new Interim line, because the state is the same as the 04:07Z one. Committed as `97b9da0`.
+- **Output file:** `verification/fix-message-page-header-decode/post-deploy/kit/out/P1R.20261120T060707Z.txt`.
+- **`check-repo.js`:** it fails with 4 problems (260 total, 256 baselined). The two I could see in the tail are HEADING-STAMP failures in `steering/018-rulings.md` and `verification/018/planning/m2-tsconfig/README.md`. Neither is the carrier, so I left them alone.
+== exit=0 2026-11-20T060719Z

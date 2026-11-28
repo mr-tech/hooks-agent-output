@@ -1,0 +1,37 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export3
+
+ ❯ |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx (7 tests | 1 failed) 10453ms
+     × hands the message a line break typed as a new line 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx > typing into a mounted editor, read as the message receives it > hands the message a line break typed as a new line
+AssertionError: expected [ 'a\nb', 1 ] to deeply equal [ 'a\nb', 2 ]
+
+- Expected
++ Received
+
+  [
+    "a
+  b",
+-   2,
++   1,
+  ]
+
+ ❯ src/components/SlateEditor/__tests__/SlateEditor.typed-text-reaches-the-message.test.tsx:35:69
+     33|     const mounted = mountEditor('', false);
+     34|     await typeText(mounted, 'a\nb');
+     35|     expect([mounted.writes.at(-1), mounted.editor.children.length]).to…
+       |                                                                     ^
+     36|   });
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:10:09
+   Duration  12.91s (transform 674ms, setup 24ms, import 1.59s, tests 10.45s, environment 716ms)
+

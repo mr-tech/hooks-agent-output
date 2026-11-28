@@ -1,0 +1,9 @@
+== 2026-11-26T071701Z brief=/usr/local/bin/hooks/agent-output/verification/017/post-deploy/kit/briefs/B7R.md carrier=/usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+B7R done: the read was live and found 0 failure lines. Commit `ee18f3d`.
+
+- **Gate:** open. The website push (E-WEBSITE-PUSH) is recorded at 2026-11-19T20:11:47Z, and B7R has not already completed.
+- **Read (fire 20261126T0717Z):** both reads exited 0. The unfiltered check found 355 log records in the 23-hour window, 287 of them `/api/auth/session`, so the logs were readable. 0 lines carried the `preview-image-failure` prefix.
+- **Record:** the carrier is unchanged. The first live read is already noted under B-7, and the brief says a zero fire writes nothing else. I committed only this fire's four output files under `verification/017/post-deploy/kit/out/`, and all four are confirmed in HEAD.
+- **Left alone:** output files from two earlier fires, 20261121T1917Z and 20261123T0717Z, are still uncommitted in `out/`. They are not this fire's files, so I did not commit them.
+- **Next:** the 30-day deadline fire is 2026-12-19T07:17Z, which writes B-7's Result line and the `run-B7R-complete` row.
+== exit=0 2026-11-26T071745Z

@@ -1,0 +1,61 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export2
+
+ ❯ |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts (5 tests | 2 failed) 1463ms
+     × reports a dynamic import it cannot resolve 9ms
+     × reports each dynamic import and each require whose specifier is not a literal, and no literal one 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts > the import scan that confines the engine packages > reports a dynamic import it cannot resolve
+AssertionError: expected [] to deeply equal [ 'computed.ts' ]
+
+- Expected
++ Received
+
+- [
+-   "computed.ts",
+- ]
++ []
+
+ ❯ src/utils/markdown/__tests__/engine.import-confinement.test.ts:60:31
+     58|     });
+     59|     const scan = importersOf(root, ENGINE_PACKAGES);
+     60|     expect(scan.unresolvable).toEqual(['computed.ts']);
+       |                               ^
+     61|     expect(scan.importers).toEqual(['literal.ts']);
+     62|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts > the import scan that confines the engine packages > reports each dynamic import and each require whose specifier is not a literal, and no literal one
+AssertionError: expected [] to deeply equal [ 'concatenated.ts', …(4) ]
+
+- Expected
++ Received
+
+- [
+-   "concatenated.ts",
+-   "nested.tsx",
+-   "require-concatenated.js",
+-   "require-variable.js",
+-   "variable.ts",
+- ]
++ []
+
+ ❯ src/utils/markdown/__tests__/engine.import-confinement.test.ts:77:61
+     75|       'method-named-require.ts': 'export const f = (o: { require(x: st…
+     76|     });
+     77|     expect(importersOf(root, ENGINE_PACKAGES).unresolvable).toEqual([
+       |                                                             ^
+     78|       'concatenated.ts', 'nested.tsx', 'require-concatenated.js', 'req…
+     79|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  21:09:18
+   Duration  2.04s (transform 153ms, setup 0ms, import 435ms, tests 1.46s, environment 0ms)
+

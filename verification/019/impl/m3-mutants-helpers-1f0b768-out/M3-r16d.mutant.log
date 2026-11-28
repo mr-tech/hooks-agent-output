@@ -1,0 +1,40 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts (19 tests | 1 failed) 35ms
+     × compares attributes as a set, whatever their order 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts > the per-character differences between the legacy box and the native box > compares attributes as a set, whatever their order
+AssertionError: expected [ { line: +0, char: +0, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "char": 0,
++     "legacy": "i+b",
++     "line": 0,
++     "native": "b+i",
++   },
++ ]
+
+ ❯ src/utils/markdown/__tests__/discordReports.report-forms.test.ts:78:49
+     76|     const legacy = [[entry('a', 0, 'em', 'strong')]];
+     77|     const native = [[entry('a', 0, 'strong', 'em')]];
+     78|     expect(boxDifferences(legacy, native, 'a')).toEqual([]);
+       |                                                 ^
+     79|   });
+     80|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  20:59:53
+   Duration  257ms (transform 57ms, setup 0ms, import 78ms, tests 35ms, environment 0ms)
+

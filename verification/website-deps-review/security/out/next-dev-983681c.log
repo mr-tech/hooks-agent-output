@@ -1,0 +1,21 @@
+▲ Next.js 16.1.6 (Turbopack)
+- Local:         http://127.0.0.1:39417
+- Network:       http://127.0.0.1:39417
+
+✓ Starting...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 947ms
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+○ Compiling /legal/terms ...
+ GET /legal/terms 200 in 4.4s (compile: 4.0s, render: 405ms)
+○ Compiling /message/m/[id]/edit ...
+ GET /message/m/0/edit 200 in 4.8s (compile: 4.5s, proxy.ts: 57ms, render: 278ms)
+ GET /message/m/0/edit 200 in 167ms (compile: 71ms, proxy.ts: 3ms, render: 94ms)
+ GET /message/m/0/edit 200 in 3.1s (compile: 6ms, proxy.ts: 4ms, render: 3.1s)
+ GET /message/m/0/edit 200 in 12.2s (compile: 153ms, proxy.ts: 7ms, render: 12.0s)
+ GET /message/m/0/edit 200 in 51s (compile: 79ms, proxy.ts: 3ms, render: 51s)
+ GET /message/m/0/edit 200 in 145ms (compile: 72ms, proxy.ts: 2ms, render: 71ms)
+ GET /message/m/0/edit?a=1 200 in 83ms (compile: 6ms, proxy.ts: 3ms, render: 74ms)
+[?25h

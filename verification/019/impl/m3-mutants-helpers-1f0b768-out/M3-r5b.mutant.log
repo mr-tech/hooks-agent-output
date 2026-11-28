@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts (11 tests | 1 failed) 198ms
+     × fails naming the predicate and the count when several modules match 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts > loading a served build and locating its modules by content > fails naming the predicate and the count when several modules match
+AssertionError: expected undefined to be 'predicate' // Object.is equality
+
+- Expected:
+"predicate"
+
++ Received:
+undefined
+
+ ❯ src/utils/markdown/__tests__/discordBuild.locators.test.ts:75:41
+     73|     const oracle = loadBuild(syntheticBuild(modules));
+     74|     const error = (() => { try { return locate(oracle, 'alpha module',…
+     75|     expect((error as OracleError).kind).toBe('predicate');
+       |                                         ^
+     76|     expect((error as OracleError).message).toContain('matched 2');
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  20:59:13
+   Duration  1.04s (transform 61ms, setup 0ms, import 672ms, tests 198ms, environment 0ms)
+

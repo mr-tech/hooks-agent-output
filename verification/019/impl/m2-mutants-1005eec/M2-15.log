@@ -1,0 +1,36 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts (9 tests | 1 failed) 52ms
+     × gives an unmapped kind no renderer and one warning per kind per document 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > gives an unmapped kind no renderer and one warning per kind per document
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   "markdown-engine-unmapped-kind kind=hologram version=0.16.0",
+-   "markdown-engine-unmapped-kind kind=mirage version=0.16.0",
+- ]
++ []
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:100:60
+     98|     expect(fresh.nodeRenderer('hologram')).toBeUndefined();
+     99|     expect(fresh.nodeRenderer('mirage')).toBeUndefined();
+    100|     expect(warn.mock.calls.map((call) => String(call[0]))).toEqual([
+       |                                                            ^
+    101|       'markdown-engine-unmapped-kind kind=hologram version=0.16.0',
+    102|       'markdown-engine-unmapped-kind kind=mirage version=0.16.0',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:32
+   Duration  1.43s (transform 1.08s, setup 8ms, import 2.66s, tests 368ms, environment 691ms)
+

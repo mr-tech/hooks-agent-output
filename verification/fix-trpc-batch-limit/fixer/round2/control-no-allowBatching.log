@@ -1,0 +1,36 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/9066afa9-12a1-4e32-b077-a5a8cc254d6a/scratchpad/b
+
+ ❯ |node| src/server/api/__tests__/trpc.batch-refusal.test.ts (2 tests | 2 failed) 1099ms
+     × refuses two calls with a bad-request status before any call reaches the database 1006ms
+     × refuses five hundred calls with a bad-request status before any call reaches the database 86ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/server/api/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses two calls with a bad-request status before any call reaches the database
+ FAIL  |node| src/server/api/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses five hundred calls with a bad-request status before any call reaches the database
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ src/server/api/__tests__/trpc.batch-refusal.test.ts:63:29
+     61|     const response = await fetch(`${origin}/api/trpc/${paths}?batch=1`…
+     62|
+     63|     expect(response.status).toBe(400);
+       |                             ^
+     64|     expect(captured.queries).toEqual([]);
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 1 passed (3)
+   Start at  00:34:38
+   Duration  2.11s (transform 482ms, setup 11ms, import 415ms, tests 2.15s, environment 656ms)
+
+exit=1

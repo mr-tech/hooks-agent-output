@@ -1,0 +1,167 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts (19 tests | 3 failed) 33ms
+     × names a bit when taking it away changes the parse 20ms
+     × names every bit a nested construct holds, in the generator's bit order 3ms
+     × names no bit for plain text 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts > which Syntax bits a text holds > names a bit when taking it away changes the parse
+AssertionError: expected [ Array(30) ] to deeply equal [ 'BOLD' ]
+
+- Expected
++ Received
+
+  [
+-   "BOLD",
++   "CUSTOM_EMOJI",
++   "COLON_EMOJI",
++   "UNICODE_EMOJI",
++   "MASKED_LINK",
++   "DETECTED_LINK",
++   "AUTO_LINK",
++   "CONTACT_LINK",
++   "USER_MENTION",
++   "CHANNEL_MENTION",
++   "ROLE_MENTION",
++   "GAME_MENTION",
++   "COMMAND_MENTION",
++   "EVERYONE_MENTION",
++   "HERE_MENTION",
++   "STATIC_MENTION",
++   "TIMESTAMP",
++   "CODE_BLOCK",
++   "CODE",
++   "DOUBLE_CODE",
++   "ASTERISK_ITALIC",
++   "UNDERSCORE_ITALIC",
++   "UNDERLINE",
++   "STRIKETHROUGH",
++   "SPOILER",
++   "HEADING",
++   "LIST",
++   "QUOTE",
++   "MULTILINE_QUOTE",
++   "SUBTEXT",
++   "DEV_LINKS",
+  ]
+
+ ❯ src/utils/markdown/__tests__/discordReports.report-forms.test.ts:12:35
+     10| describe('which Syntax bits a text holds', () => {
+     11|   it('names a bit when taking it away changes the parse', () => {
+     12|     expect(constructsOf('**a**')).toEqual(['BOLD']);
+       |                                   ^
+     13|     expect(constructsOf('||a||')).toEqual(['SPOILER']);
+     14|     expect(constructsOf('# a')).toEqual(['HEADING']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts > which Syntax bits a text holds > names every bit a nested construct holds, in the generator's bit order
+AssertionError: expected [ Array(29) ] to deeply equal [ 'BOLD', 'UNDERSCORE_ITALIC' ]
+
+- Expected
++ Received
+
+  [
+-   "BOLD",
+-   "UNDERSCORE_ITALIC",
++   "CUSTOM_EMOJI",
++   "COLON_EMOJI",
++   "UNICODE_EMOJI",
++   "MASKED_LINK",
++   "DETECTED_LINK",
++   "AUTO_LINK",
++   "CONTACT_LINK",
++   "USER_MENTION",
++   "CHANNEL_MENTION",
++   "ROLE_MENTION",
++   "GAME_MENTION",
++   "COMMAND_MENTION",
++   "EVERYONE_MENTION",
++   "HERE_MENTION",
++   "STATIC_MENTION",
++   "TIMESTAMP",
++   "CODE_BLOCK",
++   "CODE",
++   "DOUBLE_CODE",
++   "ASTERISK_ITALIC",
++   "UNDERLINE",
++   "STRIKETHROUGH",
++   "SPOILER",
++   "HEADING",
++   "LIST",
++   "QUOTE",
++   "MULTILINE_QUOTE",
++   "SUBTEXT",
++   "DEV_LINKS",
+  ]
+
+ ❯ src/utils/markdown/__tests__/discordReports.report-forms.test.ts:19:37
+     17|
+     18|   it('names every bit a nested construct holds, in the generator\'s bi…
+     19|     expect(constructsOf('**_a_**')).toEqual(['BOLD', 'UNDERSCORE_ITALI…
+       |                                     ^
+     20|     expect(constructsOf('> **a**')).toEqual(['BOLD', 'QUOTE']);
+     21|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts > which Syntax bits a text holds > names no bit for plain text
+AssertionError: expected [ Array(31) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "CUSTOM_EMOJI",
++   "COLON_EMOJI",
++   "UNICODE_EMOJI",
++   "MASKED_LINK",
++   "DETECTED_LINK",
++   "AUTO_LINK",
++   "CONTACT_LINK",
++   "USER_MENTION",
++   "CHANNEL_MENTION",
++   "ROLE_MENTION",
++   "GAME_MENTION",
++   "COMMAND_MENTION",
++   "EVERYONE_MENTION",
++   "HERE_MENTION",
++   "STATIC_MENTION",
++   "TIMESTAMP",
++   "CODE_BLOCK",
++   "CODE",
++   "DOUBLE_CODE",
++   "BOLD",
++   "ASTERISK_ITALIC",
++   "UNDERSCORE_ITALIC",
++   "UNDERLINE",
++   "STRIKETHROUGH",
++   "SPOILER",
++   "HEADING",
++   "LIST",
++   "QUOTE",
++   "MULTILINE_QUOTE",
++   "SUBTEXT",
++   "DEV_LINKS",
++ ]
+
+ ❯ src/utils/markdown/__tests__/discordReports.report-forms.test.ts:24:41
+     22|
+     23|   it('names no bit for plain text', () => {
+     24|     expect(constructsOf('plain words')).toEqual([]);
+       |                                         ^
+     25|   });
+     26| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+   Start at  20:59:50
+   Duration  247ms (transform 56ms, setup 0ms, import 75ms, tests 33ms, environment 0ms)
+

@@ -1,0 +1,10 @@
+== 2026-11-27T191701Z brief=/usr/local/bin/hooks/agent-output/verification/017/post-deploy/kit/briefs/B7R.md carrier=/usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+B7R done: UNREAD — the failure read failed this fire (control 287 records), commit 9528a33.
+
+- **What failed:** the `preview-image-failure` read exited 1 because Vercel's logs service answered 504 ("the query timed out"). The unfiltered control read worked and found 287 records. Under the brief's rule this fire's failure count says nothing. The read was not retried.
+- **What I wrote:** this is the first time B-7 has been UNREAD, so I added one `Interim` line under B-7 and one changelog row ending `read-20261127T1917Z`. The fire's output files are committed with them, and I checked each path against `HEAD` after the commit.
+- **What the record already showed:** the fifteen fires from 2026-11-20 07:17 to 2026-11-27 07:17 all had both reads exit 0.
+- **Gap:** each read looks back 23 hours, so the next fire at 2026-11-28 07:17 covers most of the hours this one missed.
+- **Repo check:** `check-repo.js` still shows 2 link failures, both in plan 020's code-review and critique documents. Neither is in this carrier, and I left them alone.
+- **Next:** B-7's Result line stays blank until the deadline fire, the first one at or after 2026-12-19, which is 30 days after the website push.
+== exit=0 2026-11-27T191819Z

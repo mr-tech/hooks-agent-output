@@ -1,0 +1,46 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts (11 tests | 2 failed) 195ms
+     × names the script and the status when a script is refused 6ms
+     × names the chunk and the status when a chunk is refused 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts > fetching Discord's served build > names the script and the status when a script is refused
+AssertionError: expected undefined to be 'fetch' // Object.is equality
+
+- Expected:
+"fetch"
+
++ Received:
+undefined
+
+ ❯ src/utils/markdown/__tests__/discordBuild.locators.test.ts:35:41
+     33|     );
+     34|     const error = await fetchBuild(serve).catch((e: unknown) => e);
+     35|     expect((error as OracleError).kind).toBe('fetch');
+       |                                         ^
+     36|     expect((error as OracleError).message).toContain('/assets/web.abc.…
+     37|     expect((error as OracleError).message).toContain('503');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts > the lazy chunks of a served build > names the chunk and the status when a chunk is refused
+TypeError: Cannot read properties of undefined (reading 'kind')
+ ❯ src/utils/markdown/__tests__/discordBuild.locators.test.ts:125:35
+    123|     const oracle = loadBuild(lazyBuild());
+    124|     const error = await loadLazyChunks(oracle, lazyBuild(), [['alpha']…
+    125|     expect((error as OracleError).kind).toBe('fetch');
+       |                                   ^
+    126|     expect((error as OracleError).message).toContain('/assets/');
+    127|     expect((error as OracleError).message).toContain('503');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  20:59:18
+   Duration  1.01s (transform 60ms, setup 0ms, import 664ms, tests 195ms, environment 0ms)
+

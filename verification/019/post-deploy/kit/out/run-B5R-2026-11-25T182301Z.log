@@ -1,0 +1,15 @@
+== 2026-11-25T182301Z brief=/usr/local/bin/hooks/agent-output/verification/019/post-deploy/kit/briefs/B5R.md carrier=/usr/local/bin/hooks/agent-output/handoff/slate-formatting-link-targets-post-deploy-2026-11-25.md
+**B-5 passed.** On production, both preview link targets keep their emoji after plan 019's release.
+
+- **Read:** one run at 2026-11-25T18:23Z, 43 minutes after the push. It exited 0 with HTTP 200 and recorded no errors.
+- **Link targets:** `https://x.xn--y-bz3s/` and `https://x.y/%F0%9F%99%82`. Neither contains `:slight_smile`.
+- **Recorded:** I filled in the carrier's Result line and added the `run-B5R-complete` changelog row. The carrier and `verification/019/post-deploy/kit/out/B5R.20261125T1823Z.json` are committed as `d637a59`.
+
+`node tools/check-repo.js` exits 1 with 33 failures and an "INDEX.md is stale" warning. None of the listed failures is in the carrier or the output file, so I left them.
+
+Still open on the carrier, outside what this run was allowed to change:
+- `Status` is still `Open`, and `Status-Detail` still says B-5 is unread.
+- The crontab line is to be removed when the carrier is closed. The gate script skips further reads now that the completion row exists.
+
+I sent no message, as briefed.
+== exit=0 2026-11-25T182349Z

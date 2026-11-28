@@ -1,0 +1,33 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts (23 tests | 1 failed) 34ms
+     × refuses "dev://branch/main" 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "dev://branch/main"
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/markdown/__tests__/engine.link-schemes.test.ts:46:35
+     44|     '',
+     45|   ])('refuses %j', (url) => {
+     46|     expect(isAllowedLinkUrl(url)).toBe(false);
+       |                                   ^
+     47|   });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:40
+   Duration  1.44s (transform 1.06s, setup 10ms, import 2.74s, tests 358ms, environment 675ms)
+

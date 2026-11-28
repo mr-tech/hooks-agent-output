@@ -1,0 +1,66 @@
+
+ RUN  v4.1.2 /usr/local/bin/hooks/website
+
+stderr | src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses two calls with a bad-request status before any call reaches the database
+[ioredis] Unhandled error event: RangeError: Port should be >= 0 and < 65536. Received type number (NaN).
+    at lookupAndConnect (node:net:1338:5)
+    at Socket.connect (node:net:1293:5)
+    at connect (node:net:245:17)
+    at /usr/local/bin/hooks/website/node_modules/.pnpm/ioredis@5.3.1/node_modules/ioredis/built/connectors/StandaloneConnector.js:54:66
+    at processTicksAndRejections (node:internal/process/task_queues:85:11)
+
+ ❯ |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts (3 tests | 2 failed) 1193ms
+     × refuses two calls with a bad-request status before any call reaches the database 1094ms
+     × refuses five hundred calls with a bad-request status before any call reaches the database 48ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses two calls with a bad-request status before any call reaches the database
+ FAIL  |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses five hundred calls with a bad-request status before any call reaches the database
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts:62:29
+     60|     const response = await fetch(`${origin}/api/trpc/${paths}?batch=1`…
+     61|
+     62|     expect(response.status).toBe(400);
+       |                             ^
+     63|     expect(captured.queries).toEqual([]);
+     64|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+RangeError: Port should be >= 0 and < 65536. Received type number (NaN).
+ ❯ lookupAndConnect node:net:1338:5
+ ❯ Socket.connect node:net:1293:5
+ ❯ connect node:net:245:17
+ ❯ node_modules/.pnpm/ioredis@5.3.1/node_modules/ioredis/built/connectors/StandaloneConnector.js:54:66
+ ❯ processTicksAndRejections node:internal/process/task_queues:85:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SOCKET_BAD_PORT' }
+This error originated in "src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "refuses two calls with a bad-request status before any call reaches the database". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+     Errors  1 error
+   Start at  00:01:08
+   Duration  1.48s (transform 288ms, setup 0ms, import 151ms, tests 1.19s, environment 0ms)
+
+exit=1

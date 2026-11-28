@@ -1,0 +1,39 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts (3 tests | 1 failed) 146ms
+     × finds every import form that names an engine package, and nothing else 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts > the import scan that confines the engine packages > finds every import form that names an engine package, and nothing else
+AssertionError: expected [ 'dynamic.ts', 'react.tsx', …(4) ] to deeply equal [ 'bot/script.ts', 'dynamic.ts', …(5) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  [
+-   "bot/script.ts",
+    "dynamic.ts",
+    "react.tsx",
+    "reexport.ts",
+    "static.ts",
+    "subpath.mjs",
+
+ ❯ src/utils/markdown/__tests__/engine.import-confinement.test.ts:48:58
+     46|       '.next/chunk.js': "import x from '@discord/markdown-wasm';\nexpo…
+     47|     });
+     48|     expect(importersOf(root, ENGINE_PACKAGES).importers).toEqual([
+       |                                                          ^
+     49|       'bot/script.ts', 'dynamic.ts', 'react.tsx', 'reexport.ts', 'stat…
+     50|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:56
+   Duration  1.39s (transform 1.13s, setup 8ms, import 2.66s, tests 344ms, environment 666ms)
+

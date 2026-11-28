@@ -1,0 +1,40 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts (19 tests | 1 failed) 36ms
+     × takes a marker character as a marker with no style, and reports a marker against a non-marker 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts > the per-character differences between the legacy box and the native box > takes a marker character as a marker with no style, and reports a marker against a non-marker
+AssertionError: expected [ { line: +0, char: +0, …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "char": 0,
++     "legacy": "b",
++     "line": 0,
++     "native": "",
++   },
++ ]
+
+ ❯ src/utils/markdown/__tests__/discordReports.report-forms.test.ts:93:113
+     91|
+     92|   it('takes a marker character as a marker with no style, and reports …
+     93|     expect(boxDifferences([[entry('*', 0, 'syntaxBefore', 'strong')]],…
+       |                                                                                                                 ^
+     94|     expect(boxDifferences([[entry('*', 0, 'syntaxBefore')]], [[entry('…
+     95|       line: 0, char: 0, legacy: '~', native: 'i',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  20:59:48
+   Duration  282ms (transform 74ms, setup 0ms, import 100ms, tests 36ms, environment 0ms)
+

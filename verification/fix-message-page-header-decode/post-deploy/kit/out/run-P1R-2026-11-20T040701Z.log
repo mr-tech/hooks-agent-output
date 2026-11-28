@@ -1,0 +1,10 @@
+== 2026-11-20T040701Z brief=/usr/local/bin/hooks/agent-output/verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md carrier=/usr/local/bin/hooks/agent-output/handoff/message-page-header-decode-post-deploy-2026-11-20.md
+Warning: this sign-in ends between 2026-11-24 and 2026-11-27 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+P-1 is not decided. The 04:07:06Z read returned `HTTP/2 200`, `image/png`, 495 bytes, `server: Vercel`, which meets the pass criterion on its face. I did not record PASS because the response was a cached copy from before the push.
+
+`x-vercel-cache: HIT` with `age: 6531`, and its `date` of 02:18:15Z is the time of steering's pre-push read. That is about 16 minutes before the push at 02:34:40Z. The cached entry has `max-age=14400`, so it expires around 06:18Z. Until then the request can't show whether the optimiser works on `7923a1d` without the direct `sharp`.
+
+- **Carrier:** I left P-1's `Result` blank and added an Interim line plus a changelog row with the token `read-20261120T040706Z`. There is no `run-P1R-complete` row, so later fires will read again. A fresh MISS, or a `date` after 02:34:40Z, will decide it. The carrier change is committed as `375a45f`.
+- **Output:** the read is saved at `verification/fix-message-page-header-decode/post-deploy/kit/out/P1R.20261120T040706Z.txt`.
+- **Record check:** `node tools/check-repo.js` reports one failure, a placeholder heading stamp at `steering/018-rulings.md:48`. That file isn't the carrier, so I left it.
+== exit=0 2026-11-20T040722Z

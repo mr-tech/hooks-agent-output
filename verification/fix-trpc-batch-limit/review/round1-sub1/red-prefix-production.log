@@ -1,0 +1,75 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/0ba81606-7dfb-4df7-8646-f581dc81e0ca/scratchpad/wt-r1
+
+ ❯ |node| src/__tests__/middleware.request-headers.test.ts (5 tests | 3 failed) 17ms
+     × reaches the page at /message with x-pathname set to /message 7ms
+     × reaches the page at /message?guild_id=123 with x-pathname set to /message 1ms
+     × reaches the page with no x-query-params header 2ms
+ ❯ |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts (2 tests | 2 failed) 1109ms
+     × refuses two calls with a bad-request status before any call reaches the database 1044ms
+     × refuses five hundred calls with a bad-request status before any call reaches the database 57ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request carrying a client-sent x-pathname header > reaches the page at /message with x-pathname set to /message
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request carrying a client-sent x-pathname header > reaches the page at /message?guild_id=123 with x-pathname set to /message
+AssertionError: expected '/message/m/0/edit' to be '/message' // Object.is equality
+
+Expected: "/message"
+Received: "/message/m/0/edit"
+
+ ❯ src/__tests__/middleware.request-headers.test.ts:33:60
+     33|     expect(seen.get('x-pathname')).toBe(pathname);
+     34|   });
+     35| });
+       |   ^
+     36|
+     37| describe('a message page request with a query string', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |node| src/__tests__/middleware.request-headers.test.ts > a message page request with a query string > reaches the page with no x-query-params header
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/__tests__/middleware.request-headers.test.ts:39:64
+     37| describe('a message page request with a query string', () => {
+     38|   it('reaches the page with no x-query-params header', async () => {
+     39|     const seen = await headersReachingPage('/message/m/1/edit?code=abc…
+       |                                                                ^
+     40|
+     41|     expect(seen.has('x-query-params')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses two calls with a bad-request status before any call reaches the database
+ FAIL  |node| src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts > the tRPC endpoint given one request naming several procedure calls > refuses five hundred calls with a bad-request status before any call reaches the database
+AssertionError: expected 200 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 200
+
+ ❯ src/pages/api/trpc/__tests__/trpc.batch-refusal.test.ts:63:29
+     61|     const response = await fetch(`${origin}/api/trpc/${paths}?batch=1`…
+     62|
+     63|     expect(response.status).toBe(400);
+       |                             ^
+     64|     expect(captured.queries).toEqual([]);
+     65|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  5 failed | 3 passed (8)
+   Start at  00:26:35
+   Duration  2.09s (transform 525ms, setup 8ms, import 756ms, tests 2.12s, environment 687ms)
+

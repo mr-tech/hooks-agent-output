@@ -1,0 +1,5 @@
+
+> build
+> tsc -b && rimraf dist && cp -r build dist
+
+npm run build exit=0

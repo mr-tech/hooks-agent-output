@@ -1,0 +1,10 @@
+== 2026-11-22T071701Z brief=/usr/local/bin/hooks/agent-output/verification/017/post-deploy/kit/briefs/B7R.md carrier=/usr/local/bin/hooks/agent-output/handoff/017-existing-items-backlog-post-deploy-2026-11-19.md
+Warning: this sign-in ends between 2026-11-24 and 2026-11-27 (in 2 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+B7R done: the 2026-11-22T07:17Z fire was live with 0 failure lines, so I wrote nothing to the carrier. Commit 5fa1c21e holds the four output files.
+
+- **Control read:** both read exits were 0, and the control window held 462 records (441 of them `/api/auth/session`), so the zero counts as a live read.
+- **Failure read:** `failure_lines_with_prefix` was 0, and `grep -c` on the `.failure.jsonl` also gave 0.
+- **B-7 and deadline:** the first-live `Interim` line already sits under B-7, so no `Interim` or `Member` line and no changelog row was written. The deadline (2026-12-19, E-WEBSITE-PUSH plus 30 days) is not reached, so no `Result` line and no completion row.
+- **Skipped steps:** I did not run `check-repo.js`, since I edited no carrier row.
+- **Other fires' files:** the 2026-11-21T19:17Z fire's output files are still untracked, and I left them alone because they are not mine.
+== exit=0 2026-11-22T071735Z

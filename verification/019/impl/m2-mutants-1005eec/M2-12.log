@@ -1,0 +1,30 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.init-states.test.ts (6 tests | 1 failed) 45ms
+     × is rejected when the wasm fails to load, with one failure line per document 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.init-states.test.ts > the engine init states > is rejected when the wasm fails to load, with one failure line per document
+AssertionError: expected 'pending' to be 'rejected' // Object.is equality
+
+Expected: "rejected"
+Received: "pending"
+
+ ❯ src/utils/markdown/__tests__/engine.init-states.test.ts:83:34
+     81|     await Promise.all([engine.startEngine(), engine.startEngine(), eng…
+     82|
+     83|     expect(engine.engineState()).toBe('rejected');
+       |                                  ^
+     84|     expect(error.mock.calls).toEqual([['markdown-engine-init-failure v…
+     85|     expect(listener).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:25
+   Duration  1.43s (transform 956ms, setup 9ms, import 2.67s, tests 372ms, environment 684ms)
+

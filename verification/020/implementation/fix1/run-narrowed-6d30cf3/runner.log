@@ -1,0 +1,14 @@
+CR probe: the editable's key-down handler not wired (Backspace column, carried marker, partial-mode Enter refusal) KILLED 31.67
+CR probe: the editable's copy handler not wired (a range copy falls to slate-dom's own write) KILLED 3.69
+CR probe AC-2.19: the engine called with no check of its state KILLED 13.79
+CR probe AC-2.24 (NM-21 as the plan names it): a pass that applies an operation after an undo or redo KILLED 14.12
+CR probe AC-2.7 controls: only a line's first emoji span made an element KILLED 1.59
+CR probe AC-2.7 controls: the emoji decision reads the line with its backslashes dropped KILLED 1.67
+emoji controls, bold: the emoji decision reads the line with its asterisks dropped KILLED 1.59
+emoji controls, a bold run across lines: the emoji decision reads the line as inside a bold run opened before it KILLED 1.61
+emoji controls, inline code: the emoji decision reads the line with its backticks dropped KILLED 1.87
+emoji controls, a code block: a code line's emoji decided as on any line KILLED 1.61
+emoji controls, the newer emoji: an emoji past the site's table made no element KILLED 1.6
+mounted Backspace column: a blockQuote line with no stored marker unquoted too (the quotePrefix conjunct dropped) KILLED 32.51
+mounted Backspace column: the key handler marks every Backspace handled, so Slate's own delete never runs KILLED 31.9
+13 of 13 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-fix1.json (blob e3759783da63064f72dc289e27734165103fd524))

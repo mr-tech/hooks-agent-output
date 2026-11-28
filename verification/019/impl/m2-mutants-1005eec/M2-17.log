@@ -1,0 +1,39 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts (23 tests | 4 failed) 43ms
+     × refuses "javascript:alert(1)" 8ms
+     × refuses "JaVaScRiPt:alert(1)" 1ms
+     × refuses " javascript:alert(1)" 1ms
+     × refuses "java\tscript:alert(1)" 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "javascript:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "JaVaScRiPt:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses " javascript:alert(1)"
+ FAIL  |node| src/utils/markdown/__tests__/engine.link-schemes.test.ts > the engine link scheme allow-list > refuses "java\tscript:alert(1)"
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/markdown/__tests__/engine.link-schemes.test.ts:46:35
+     44|     '',
+     45|   ])('refuses %j', (url) => {
+     46|     expect(isAllowedLinkUrl(url)).toBe(false);
+       |                                   ^
+     47|   });
+     48|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  4 failed | 274 passed (278)
+   Start at  19:04:37
+   Duration  1.43s (transform 1.19s, setup 10ms, import 2.66s, tests 353ms, environment 663ms)
+

@@ -1,0 +1,40 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.init-states.test.ts (6 tests | 1 failed) 55ms
+     × parses a surface under that surface's mask 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.init-states.test.ts > the engine init states > parses a surface under that surface's mask
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'x', 436128007 ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "x",
+-   436128007,
++   1073741823,
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/utils/markdown/__tests__/engine.init-states.test.ts:102:32
+    100|     await engine.startEngine();
+    101|     engine.parseLossless('embedTitleWithUrl', 'x');
+    102|     expect(wasm.parseLossless).toHaveBeenCalledWith('x', engine.SURFAC…
+       |                                ^
+    103|   });
+    104| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 277 passed (278)
+   Start at  19:04:10
+   Duration  1.80s (transform 1.78s, setup 11ms, import 3.70s, tests 465ms, environment 853ms)
+

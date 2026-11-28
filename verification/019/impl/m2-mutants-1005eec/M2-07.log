@@ -1,0 +1,90 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/509fc1c2-318e-4f35-9be6-f19bfb7c18dc/scratchpad/exp-1005eec
+
+ ❯ |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts (9 tests | 3 failed) 60ms
+     × holds one entry for every declared member of the node renderers 13ms
+     × holds an entry for every node and token kind the engine returns over the input classes 31ms
+     × gives a mapped kind its renderer without a warning 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > holds one entry for every declared member of the node renderers
+AssertionError: expected [ 'code', 'code_block', …(13) ] to deeply equal [ 'code', 'code_block', …(14) ]
+
+- Expected
++ Received
+
+@@ -3,11 +3,10 @@
+    "code_block",
+    "document",
+    "emoji",
+    "empty",
+    "heading",
+-   "link",
+    "list",
+    "list_item",
+    "mention",
+    "modifier",
+    "paragraph",
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:70:37
+     68|     ['static mention kinds', STATIC_MENTION_KINDS, DECLARED_STATIC_MEN…
+     69|   ])('holds one entry for every declared member of the %s', (_title, m…
+     70|     expect(Object.keys(map).sort()).toEqual([...declared].sort());
+       |                                     ^
+     71|   });
+     72|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > holds an entry for every node and token kind the engine returns over the input classes
+AssertionError: expected [ 'link' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "link",
++ ]
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:75:68
+     73|   it('holds an entry for every node and token kind the engine returns …
+     74|     const { nodes, tokens } = observedKinds();
+     75|     expect([...nodes].filter((kind) => !(kind in NODE_RENDERERS))).toE…
+       |                                                                    ^
+     76|     expect([...tokens].filter((kind) => !(kind in TOKEN_LEAF_ROLES))).…
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.kind-maps.test.ts > the engine kind maps > gives a mapped kind its renderer without a warning
+AssertionError: expected "warn" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st warn call:
+
+    Array [
+      "markdown-engine-unmapped-kind kind=link version=0.16.0",
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/utils/markdown/__tests__/engine.kind-maps.test.ts:90:22
+     88|     const warn = vi.spyOn(console, 'warn').mockImplementation(() => un…
+     89|     expect(nodeRenderer('link')).toBe(NODE_RENDERERS.link);
+     90|     expect(warn).not.toHaveBeenCalled();
+       |                      ^
+     91|   });
+     92|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  3 failed | 275 passed (278)
+   Start at  19:04:13
+   Duration  1.64s (transform 1.45s, setup 17ms, import 3.10s, tests 443ms, environment 753ms)
+

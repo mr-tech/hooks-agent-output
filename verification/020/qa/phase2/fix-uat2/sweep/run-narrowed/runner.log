@@ -1,0 +1,10 @@
+index.tsx:68:if-false KILLED 143.46
+index.tsx:68:=== KILLED 173.01
+Q-1 the report arrives two tasks late KILLED 166.75
+Q-2 the report inside a transition SURVIVED 139.12
+Q-3 the report deferred to a microtask SURVIVED 145.97
+Q-4 the effect hop restored behind a timer KILLED 140.65
+Q-5 the onChange of the first render, not the latest SURVIVED 145.48
+Q-6 the text remembered after the report, not before SURVIVED 141.72
+Q-7 the mount report from the first render's onChange SURVIVED 133.48
+4 of 9 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; narrowed-5b06c2e.json (blob 480e734b50f48fac403a43a6afd4973871ad4e22))

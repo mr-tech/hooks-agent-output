@@ -1,0 +1,23 @@
+NM-1 load straightens a curly quote KILLED 274.38
+NM-2 typed route skips the code and quote passes KILLED 255.95
+NM-3 code state re-decided only on the held lines KILLED 255.05
+NM-7 no carry on Shift+Enter KILLED 242.69
+NM-8 a paste's created lines not stripped KILLED 237.74
+NM-10 select-all then Delete keeps the stored marker KILLED 248.64
+NM-15 the caret left inside an emoji element SURVIVED 241.06
+NM-16 a rebuilt line's quotes straightened KILLED 246.92
+NM-17 passes after the inner onChange KILLED 250.62
+NM-20 a carried marker kept after its line changes KILLED 241.87
+NM-24 a fragment's nodes inserted whole KILLED 238.54
+NM-25 the drag's plain text from the DOM clone KILLED 233.84
+NM-26 code state by set_node, the emoji pass replacing KILLED 232.6
+NM-27a the code and quote passes outside withoutNormalizing SURVIVED 241.21
+NM-27b the emoji pass's replacements outside withoutNormalizing SURVIVED 238.32
+NM-28 a handled onDragStart prop KILLED 240.43
+NM-29 the drag wrapper keyed on an expanded selection KILLED 237.57
+NM-29b the drag wrapper writes on every return path KILLED 244.46
+NM-30 a replaced line's code state also by set_node KILLED 237.52
+NM-31 Backspace unquotes a line whose marker is not stored KILLED 235.03
+stub withPasses holds no body beyond withLineModel KILLED 220.76
+NM-22 emoji made from a parse the editor does not have KILLED 238.79
+19 of 22 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; named-e75fb7c.json (blob 3f173fe1ec99cd593c548ac6795169fe49e4de16))

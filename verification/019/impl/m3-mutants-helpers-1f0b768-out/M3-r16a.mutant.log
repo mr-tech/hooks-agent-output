@@ -1,0 +1,35 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts (19 tests | 1 failed) 33ms
+     × names each cell whose agree count is zero as unexamined, and no other 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordReports.report-forms.test.ts > the coverage table > names each cell whose agree count is zero as unexamined, and no other
+AssertionError: expected [] to deeply equal [ 'BOLD / embedTitle' ]
+
+- Expected
++ Received
+
+- [
+-   "BOLD / embedTitle",
+- ]
++ []
+
+ ❯ src/utils/markdown/__tests__/discordReports.report-forms.test.ts:45:24
+     43|   it('names each cell whose agree count is zero as unexamined, and no …
+     44|     const { markdown, unexamined } = coverageMarkdown(cells, surfaces);
+     45|     expect(unexamined).toEqual(['BOLD / embedTitle']);
+       |                        ^
+     46|     expect(markdown).toContain('unexamined: BOLD / embedTitle');
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  20:59:46
+   Duration  272ms (transform 63ms, setup 0ms, import 86ms, tests 33ms, environment 0ms)
+

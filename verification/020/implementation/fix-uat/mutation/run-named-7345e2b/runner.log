@@ -1,0 +1,12 @@
+emoji elements selectable again, as at 5b06c2e KILLED 4.31
+the click handler not wired into the editable KILLED 4.03
+a triple click handled as a single click (the detail guard dropped) KILLED 4.01
+the detail guard's boundary moved up (> instead of >=) KILLED 4.16
+the detail guard's boundary moved down (a double click not handled) KILLED 4.93
+the target-is-a-node guard dropped SURVIVED 4.87
+the editor-node guard dropped SURVIVED 5.06
+the emoji guard dropped (any clicked node is selected as if an emoji) KILLED 5.15
+the click puts a collapsed caret after the element KILLED 5.14
+the click puts a collapsed caret before the element KILLED 4.62
+the click handled but left to slate-react (no preventDefault) KILLED 4.56
+9 of 11 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-7345e2b.json (blob 327f1aaf74ec44329953aee352ee4f91d27c095f))

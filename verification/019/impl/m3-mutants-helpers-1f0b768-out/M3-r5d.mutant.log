@@ -1,0 +1,59 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts (11 tests | 3 failed) 186ms
+     × reads the chunk file names from the runtime's name table, the exceptions and the exponent-spelled ids included 4ms
+     × makes the modules of the chunks that hold a predicate's needles locatable, and leaves the chunks that hold only part of it unloaded 13ms
+     × names the chunk and the status when a chunk is refused 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts > the lazy chunks of a served build > reads the chunk file names from the runtime's name table, the exceptions and the exponent-spelled ids included
+OracleError: discord-oracle: predicate "lazy chunk name table" matched 0 tables
+ ❯ lazyChunkNames src/utils/markdown/__tests__/helpers/discordBuild.ts:125:11
+    123|   const tables = runtime.flatMap((code) => [...code.matchAll(CHUNK_HAS…
+    124|   if (tables.length !== 1) {
+    125|     throw new OracleError('predicate', `discord-oracle: predicate "laz…
+       |           ^
+    126|   }
+    127|   const exceptions = new Map(runtime.flatMap((code) => [...code.matchA…
+ ❯ src/utils/markdown/__tests__/discordBuild.locators.test.ts:95:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts > the lazy chunks of a served build > makes the modules of the chunks that hold a predicate's needles locatable, and leaves the chunks that hold only part of it unloaded
+OracleError: discord-oracle: predicate "lazy chunk name table" matched 0 tables
+ ❯ lazyChunkNames src/utils/markdown/__tests__/helpers/discordBuild.ts:125:11
+    123|   const tables = runtime.flatMap((code) => [...code.matchAll(CHUNK_HAS…
+    124|   if (tables.length !== 1) {
+    125|     throw new OracleError('predicate', `discord-oracle: predicate "laz…
+       |           ^
+    126|   }
+    127|   const exceptions = new Map(runtime.flatMap((code) => [...code.matchA…
+ ❯ loadLazyChunks src/utils/markdown/__tests__/helpers/discordBuild.ts:138:17
+ ❯ src/utils/markdown/__tests__/discordBuild.locators.test.ts:114:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/discordBuild.locators.test.ts > the lazy chunks of a served build > names the chunk and the status when a chunk is refused
+AssertionError: expected 'predicate' to be 'fetch' // Object.is equality
+
+Expected: "fetch"
+Received: "predicate"
+
+ ❯ src/utils/markdown/__tests__/discordBuild.locators.test.ts:125:41
+    123|     const oracle = loadBuild(lazyBuild());
+    124|     const error = await loadLazyChunks(oracle, lazyBuild(), [['alpha']…
+    125|     expect((error as OracleError).kind).toBe('fetch');
+       |                                         ^
+    126|     expect((error as OracleError).message).toContain('/assets/');
+    127|     expect((error as OracleError).message).toContain('503');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  20:59:22
+   Duration  1.01s (transform 52ms, setup 0ms, import 665ms, tests 186ms, environment 0ms)
+

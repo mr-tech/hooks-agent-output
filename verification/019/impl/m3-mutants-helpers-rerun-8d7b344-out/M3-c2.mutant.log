@@ -1,0 +1,38 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export2
+
+ ❯ |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts (5 tests | 1 failed) 1866ms
+     × reports each dynamic import and each require whose specifier is not a literal, and no literal one 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/engine.import-confinement.test.ts > the import scan that confines the engine packages > reports each dynamic import and each require whose specifier is not a literal, and no literal one
+AssertionError: expected [ 'concatenated.ts', …(2) ] to deeply equal [ 'concatenated.ts', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "concatenated.ts",
+    "nested.tsx",
+-   "require-concatenated.js",
+-   "require-variable.js",
+    "variable.ts",
+  ]
+
+ ❯ src/utils/markdown/__tests__/engine.import-confinement.test.ts:77:61
+     75|       'method-named-require.ts': 'export const f = (o: { require(x: st…
+     76|     });
+     77|     expect(importersOf(root, ENGINE_PACKAGES).unresolvable).toEqual([
+       |                                                             ^
+     78|       'concatenated.ts', 'nested.tsx', 'require-concatenated.js', 'req…
+     79|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  21:09:04
+   Duration  2.47s (transform 159ms, setup 0ms, import 431ms, tests 1.87s, environment 0ms)
+

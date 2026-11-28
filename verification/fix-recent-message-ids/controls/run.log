@@ -1,0 +1,10 @@
+auth-filter-removed KILLED 2.34
+auth-filter-drops-every-server-row KILLED 2.23
+auth-filter-drops-personal-rows KILLED 2.22
+query-guard-on-raw-list KILLED 2.1
+query-binds-raw-list KILLED 2.12
+input-element-bare-string KILLED 1.62
+session-preferences-as-stored KILLED 2.21
+session-preferences-cleaned-list-unused KILLED 2.22
+query-given-stored-list SURVIVED 2.26
+8 of 9 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; controls-mutants.json (blob 5f764cf0f6fc8399abb214ea7e57dd27fb1f184e))

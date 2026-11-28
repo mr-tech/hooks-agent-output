@@ -1,0 +1,10 @@
+onClick.ts:10:if-false KILLED 5.73
+onClick.ts:10:>= KILLED 4.85
+onClick.ts:10:|| KILLED 4.5
+onClick.ts:10:not KILLED 4.4
+onClick.ts:12:if-false SURVIVED 5.38
+onClick.ts:12:|| KILLED 4.16
+onClick.ts:12:not KILLED 3.97
+withPasses.ts:314:not KILLED 1200.13
+withPasses.ts:314:&& KILLED 4.31
+8 of 9 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; generated-7345e2b-narrowed.json (blob b5203da6166692b6e5ce8f7cc3571b2b547a939d))

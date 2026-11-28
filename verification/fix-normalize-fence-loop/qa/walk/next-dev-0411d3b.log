@@ -1,0 +1,229 @@
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3001
+- Network:       http://127.0.0.1:3001
+- Environments: .env.local
+✓ Ready in 631ms
+✓ Running next.config.js took 25ms
+
+✓ Generated AGENTS.md for AI agents. Set `agentRules: false` in next.config to disable.
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+○ Compiling /message/m/[id]/edit ...
+ GET /message/m/0/edit 200 in 9.1s (next.js: 8.5s, proxy.ts: 80ms, application-code: 535ms)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:5432 {
+  message: 'connect ECONNREFUSED 127.0.0.1:5432',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:5432\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/.next/dev/server/chunks/[root-of-the-server]__111kp14-ql3z1._.js:508:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:5432 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:5432
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 1226ms (next.js: 1177ms, application-code: 49ms)
+ GET /message/m/0/edit 200 in 1826ms (next.js: 216ms, proxy.ts: 10ms, application-code: 1599ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/message/m..." notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="en"
++                         className="dark bg-document text-default inter_5972bc34-module__OU16Qa__className"
+-                         className="bg-document text-default inter_5972bc34-module__OU16Qa__className"
+                        >
+                  ...
+ 
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:5432 {
+  message: 'connect ECONNREFUSED 127.0.0.1:5432',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:5432\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/.next/dev/server/chunks/[root-of-the-server]__111kp14-ql3z1._.js:508:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:5432 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:5432
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 7ms (next.js: 0.6ms, application-code: 6ms)
+ GET /message/m/0/edit 200 in 181ms (next.js: 57ms, proxy.ts: 5ms, application-code: 119ms)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:5432 {
+  message: 'connect ECONNREFUSED 127.0.0.1:5432',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:5432\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/.next/dev/server/chunks/[root-of-the-server]__111kp14-ql3z1._.js:508:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:5432 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:5432
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 6ms (next.js: 0.4ms, application-code: 6ms)
+ GET /message/m/0/edit 200 in 153ms (next.js: 44ms, proxy.ts: 4ms, application-code: 106ms)
+[next-auth][error][adapter_error_getSessionAndUser] 
+https://next-auth.js.org/errors#adapter_error_getsessionanduser connect ECONNREFUSED 127.0.0.1:5432 {
+  message: 'connect ECONNREFUSED 127.0.0.1:5432',
+  stack: 'Error: connect ECONNREFUSED 127.0.0.1:5432\n' +
+    '    at /tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/pg-pool@3.6.1_pg@8.11.1/node_modules/pg-pool/index.js:45:11\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async PostgresDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:21:24)\n' +
+    '    at async RuntimeDriver.acquireConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:31:28)\n' +
+    '    at async DefaultConnectionProvider.provideConnection (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:10:28)\n' +
+    '    at async DefaultQueryExecutor.executeQuery (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)\n' +
+    '    at async SelectQueryBuilder.execute (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1136:24)\n' +
+    '    at async SelectQueryBuilder.executeTakeFirst (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/select-query-builder.js:1144:26)\n' +
+    '    at async getSessionAndUser (/tmp/claude-1000/-usr-local-bin-hooks-website/03b40209-ef01-4951-991c-474258c9c16f/scratchpad/walk-0411d3b/.next/dev/server/chunks/[root-of-the-server]__111kp14-ql3z1._.js:508:28)',
+  name: 'Error'
+}
+[next-auth][error][SESSION_ERROR] 
+https://next-auth.js.org/errors#session_error connect ECONNREFUSED 127.0.0.1:5432 Error [GetSessionAndUserError]: connect ECONNREFUSED 127.0.0.1:5432
+    at async getSessionAndUser (src/kysely-adapter/index.ts:330:22)
+  328 |     },
+  329 |     async getSessionAndUser(sessionTokenArg) {
+> 330 |       const result = await db
+      |                      ^
+  331 |         .selectFrom('Sessions')
+  332 |         .innerJoin('Users', 'Users.id', 'Sessions.userId')
+  333 |         .selectAll('Users') {
+  code: 'ECONNREFUSED'
+}
+ GET /api/auth/session?hydrate=true 200 in 7ms (next.js: 0.5ms, application-code: 7ms)
+ GET /message/m/0/edit 200 in 149ms (next.js: 13ms, proxy.ts: 6ms, application-code: 130ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/message/m..." notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html
+                          lang="en"
++                         className="dark bg-document text-default inter_5972bc34-module__OU16Qa__className"
+-                         className="bg-document text-default inter_5972bc34-module__OU16Qa__className"
+                        >
+                  ...
+ 
+[browser] Uncaught Error: Could not completely normalize the editor after 126 iterations! This is usually due to incorrect normalization logic that leaves a node in an invalid state.
+    at div (<anonymous>)
+    at SlateEditor (src/components/SlateEditor/index.tsx:115:9)
+    at ContentEditorDesktop (src/components/DiscordContentEditor/Desktop.tsx:92:11)
+    at DiscordContentEditor (src/components/DiscordContentEditor/index.tsx:70:43)
+    at ContentBody (src/components/DiscordMessageEditor/components/ContentBody.tsx:21:7)
+    at DiscordMessageEditor (src/components/DiscordMessageEditor/index.tsx:268:13)
+    at Page (src/app/message/m/[id]/edit/page.tsx:166:29)
+  113 |         onValueChange={useCallback(onChangeHandler(editor, setDescendants), [])}
+  114 |       >
+> 115 |         <Editable
+      |         ^
+  116 |           {...inputProps}
+  117 |           id={id}
+  118 |           inputMode={showPicker ? 'none' : 'text'}
+ GET / 200 in 72ms (next.js: 10ms, application-code: 62ms)
+ GET / 200 in 43ms (next.js: 1.0ms, application-code: 42ms)
+[?25h

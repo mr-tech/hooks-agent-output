@@ -1,0 +1,57 @@
+
+ RUN  v4.1.2 /tmp/claude-1000/-usr-local-bin-hooks-website/2724148d-6c75-40ec-9563-410a679e60fe/scratchpad/export
+
+ ❯ |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts (14 tests | 2 failed) 60ms
+     × tags every Syntax bit at least once 11ms
+     × nests inline constructs to depth 3 and never deeper 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts > generateInputs > tags every Syntax bit at least once
+AssertionError: expected [ 'ASTERISK_ITALIC', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ASTERISK_ITALIC",
++   "UNDERSCORE_ITALIC",
++   "STRIKETHROUGH",
++ ]
+
+ ❯ src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts:73:53
+     71|   it('tags every Syntax bit at least once', () => {
+     72|     const seen = new Set(sample.flatMap((g) => g.bits));
+     73|     expect(SYNTAX_BITS.filter((b) => !seen.has(b))).toEqual([]);
+       |                                                     ^
+     74|   });
+     75|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts > generateInputs > nests inline constructs to depth 3 and never deeper
+AssertionError: expected 2 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 2
+
+ ❯ src/utils/markdown/__tests__/markdownGenerator.seeded-inputs.test.ts:82:53
+     80|
+     81|   it('nests inline constructs to depth 3 and never deeper', () => {
+     82|     expect(Math.max(...sample.map((g) => g.depth))).toBe(3);
+       |                                                     ^
+     83|     expect(sample.every((g) => g.depth >= 0 && g.depth <= 3)).toBe(tru…
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  20:58:53
+   Duration  354ms (transform 61ms, setup 0ms, import 122ms, tests 60ms, environment 0ms)
+

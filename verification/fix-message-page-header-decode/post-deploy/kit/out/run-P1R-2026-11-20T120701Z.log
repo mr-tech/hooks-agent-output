@@ -1,0 +1,8 @@
+== 2026-11-20T120701Z brief=/usr/local/bin/hooks/agent-output/verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md carrier=/usr/local/bin/hooks/agent-output/handoff/message-page-header-decode-post-deploy-2026-11-20.md
+Warning: this sign-in ends between 2026-11-24 and 2026-11-27 (in 4 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+P-1 is already decided, so I did not read the optimiser again this fire (12:07Z) and wrote nothing.
+
+The carrier's P-1 `Result` is **PASS**, written by the 08:07Z fire. It recorded 200 `image/png` with an optimiser entry dated 06:29Z, which is after the 02:34:40Z push to `7923a1d`. The changelog already carries the `run-P1R-complete` row.
+
+I did not run `check-repo.js`, because I made no edit to the carrier.
+== exit=0 2026-11-20T120708Z
