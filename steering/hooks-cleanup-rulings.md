@@ -167,3 +167,11 @@ acted, decision report sent. Resumption State: this thread's docket,
 `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository; this block is its committed pointer).
 In flight at the checkpoint: fixer chain `record-walk-harness` (`fixer-record-walk-harness` live); one uncommitted `INBOX.md` entry
 (`researcher-hooks-walk-runner`); standing check one-shot `b68a6a0a` (22:49Z). Record `master` `cca9ef4b` pushed before this block.
+
+## 2026-11-28T22:46:58Z — correction to my premise count in block 2026-11-28T22:39:23Z (R-2)
+
+That block's R-2 premise reads "17 commands in `commands.js` `SCHEMAS`". The mechanism gives 14: in the statbot record's
+`tools/agent-run/`, `COMMANDS = Object.keys(SCHEMAS)` (`commands.js` line 82) and `node -e "…require('./commands.js').COMMANDS.length"`
+prints 14 (run this turn by this thread), as `research/closed/hooks-walk-runner-2026-11-28.md` R-2 says. The 17 was this thread's
+(where it came from is not reconstructed; the helper's report is not on file). The conclusion (no command clicks, types or reads the page) and his selection stand.
+Route: `INBOX.md` entry 2026-11-28 `researcher-hooks-walk-runner`, resolved by this note and deleted.
