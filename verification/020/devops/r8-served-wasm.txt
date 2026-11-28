@@ -1,0 +1,14 @@
+2026-11-28T04:19:46Z
+first attempt: /_next/static/media/<name> returned 404 (9 bytes) on both hosts; served static media lives under /_next/static/immutable/media/ (references in https://hooks.gg/ and its 13 initial chunks)
+https://hooks.gg 404 0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+https://hooks-gg-website-599fhsdff-hooks-gg.vercel.app 404 0
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+
+2026-11-28T04:20:03Z
+second attempt: /_next/static/immutable/media/<local name> returned 404 (0 bytes) on both hosts. The served name was read from https://hooks.gg/message (HTTP 200) and its 22 initial chunks: one reference, /_next/static/immutable/media/discord_markdown_wasm_bg.0g4-dsbt98mfj.wasm
+https://hooks.gg 200 1230190
+da7b9e5e0d7d7eb610127d15cc5e81b51c0bcbcbc166d0a0ffcda16e8dd57fb0
+https://hooks-gg-website-599fhsdff-hooks-gg.vercel.app 200 1230190
+da7b9e5e0d7d7eb610127d15cc5e81b51c0bcbcbc166d0a0ffcda16e8dd57fb0
+expected (stage1-assets-4dcbf7d.txt): 1230190 bytes, da7b9e5e0d7d7eb610127d15cc5e81b51c0bcbcbc166d0a0ffcda16e8dd57fb0

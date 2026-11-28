@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Active
-Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-slate-editor-rebuild, local only; plan R-46): gates re-derived, install and build pass at the tip, rollback re-run, release move dry-runs clean, B-8 carrier and reader armed, chain documents closed Committed. QA Phase 3 Release Verified at 4dcbf7d (R-1) and the coordinator's go (R-2) recorded. Next: his release answer in this session (R-3)."
+Status: Released
+Status-Detail: "Released: website master 48eb60a -> 4dcbf7d at origin 2026-11-28T04:16:44Z on his release answer; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d. B-8 is read by its armed reader from handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md."
 ---
 
 # Deployment — plan 020, the editor rebuild (website `master`)
@@ -17,6 +17,7 @@ Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-sla
 | 2026-11-28T03:53 | steering-020 (relay of the coordinator's block 03:52:56Z, `a24ddc93f6`) | R-2, the go for the website release act | GO recorded at R-2, read at its source. It holds on QA Phase 3 (R-1) and his yes (R-3). |
 | 2026-11-28T03:59 | steering-020 (checkpoint ask) | Wrap up for a clear | Resumption State written; wake deleted. |
 | 2026-11-28T04:15 | qa-hooks-020 (message: Phase 3 Release Verified at `4dcbf7d`, record `83505c41`) | R-1 | Resumed after a clear from § Resumption State. R-1 filled from the record at source. The coordinator's block 03:52:56Z re-read at source: its conditions are R-1 (met) and his yes; origin `master` reads `48eb60a`, the tip `4dcbf7d` (`ls-remote`, `rev-parse`, this round). Next: R-3, his release answer. |
+| 2026-11-28T04:22 | devops-hooks-020 (his release answer, this session) | R-3 to R-8; Phase 2D | He answered "release now". R-4 read `48eb60a`; R-5 dry run with the QA record passed; R-6 moved `master` to `4dcbf7d` at 04:16:44Z; R-7 read `4dcbf7d` at origin. R-8: Vercel `dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d`, built from `4dcbf7d`, Ready on `hooks.gg`, and the served wasm is equal to the tip's build. B-8 ledger filled, smoke OK. Phase 2D: plan R-47 (`bce4463c`); chain documents Released (`323d705`); release-tip record closed (`bba59cfd`). The architecture line went to steering, since the inbox holds others' uncommitted entries. Status: Released; moved to `closed/`. |
 
 ## Plan Reference
 
@@ -31,7 +32,7 @@ Website `master` at **`4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8`**, once moved. 
 
 ## Release Date
 
-Not yet released.
+2026-11-28T04:16:44Z (the push; `verification/020/devops/r6-release-move.txt`).
 
 ## Execution Mode
 
@@ -188,12 +189,12 @@ chain touching the region. Its record is the evidence the release move cites.
 |---|---|---|---|---|
 | R-1 | QA Phase 3 on `4dcbf7d`: `pnpm test` offline, `pnpm test:discord`, and the open-handoff sweep (`qa-phase-3.md` step 1b) | Both commands exit 0; drift-alarm hashes equal or the outcome cause recorded | **PASS**, read at source 2026-11-28T04:15Z: `qa/website-4dcbf7d-release-tip-qa.md`, committed at record `83505c41` (`git diff --quiet HEAD` clean), `Phase: 3`, `Status: Release Verified`, `Verified-At: 4dcbf7da…`. Offline 5,609 of 5,609 exit 0; `test:discord` 41 of 41 exit 0, drift hashes equal, outcome cause none; typecheck exit 0; gated time-based set within bounds; step 1b: 15 of 44 open handoffs matched, none holds the release | Any non-zero exit the workspace table holds the gate on, or a release-tip record not at `Release Verified`: no push |
 | R-2 | Steering relays the coordinator's go for the website push (brief, Shared surface), naming the base `48eb60a` | go | **GO** (statbot `steering/coordinator-rulings.md` block 2026-11-28T03:52:56Z, record `a24ddc93f6`, relayed by steering-020; read at source): R-4 to R-8 as written, dry run first, fast-forward only, no force, the tool's switch of the tree to `master`, before and after SHAs and time recorded. Held on R-1 (Release Verified at `4dcbf7d`) and R-3 (his yes). Origin `master` other than `48eb60a`, a tip other than `4dcbf7d`, or a revert push asks the coordinator again. `.playwright-mcp/` is this chain's and stays | No go: no push |
-| R-3 | His release answer, asked in this session | yes | | Anything but yes: no push, record "Aborted" |
-| R-4 | `git -C /usr/local/bin/hooks/website ls-remote origin refs/heads/master` | `48eb60a…` | | Another value: re-assemble the tip; the verdicts re-key |
-| R-5 | `node ~/.claude/tools/release-move.js /usr/local/bin/hooks/website master 4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 --dry-run --qa-record <the release-tip record>` | every check passed | Rehearsed 2026-11-28T03:44:40Z without evidence: every check passed, nothing moved | Any refusal: stop |
-| R-6 | The same without `--dry-run` | `master` moves to `4dcbf7d` at origin and locally; the tree is switched to `master` | | Any refusal: stop, report, do not retry in another form |
-| R-7 | `git -C /usr/local/bin/hooks/website ls-remote origin refs/heads/master`; fill E-WEBSITE-PUSH in the B-8 carrier | `4dcbf7d…` | | Another value: stop and report |
-| R-8 | `vercel ls --prod`, then `vercel inspect <newest production url>`: built from `4dcbf7d`, Ready, serving the production alias; fill E-PLATFORM-READ; `post-deploy-launcher.js … --smoke` | Ready on the alias; SMOKE OK | | Errored or unserved: the record stays `Active`, steering told; still building: wait |
+| R-3 | His release answer, asked in this session | yes | **yes**: "Agent: release now (Recommended)", by selection prompt in this session, put after 04:15:21Z (R-1's commit `d44e4a5`) and answered before 04:16:33Z (R-4) | Anything but yes: no push, record "Aborted" |
+| R-4 | `git -C /usr/local/bin/hooks/website ls-remote origin refs/heads/master` | `48eb60a…` | `48eb60a02f4af4f27f1a5426bbe7e58301b1d148`, 04:16:33Z (`r4-ls-remote-before.txt`) | Another value: re-assemble the tip; the verdicts re-key |
+| R-5 | `node ~/.claude/tools/release-move.js /usr/local/bin/hooks/website master 4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 --dry-run --qa-record <the release-tip record>` | every check passed | Rehearsed 2026-11-28T03:44:40Z without evidence. With `--qa-record qa/website-4dcbf7d-release-tip-qa.md`, 04:16:34Z: ff-from-remote ok, no sibling serving refs, 17 untracked paths left alone, no workflows; "DRY RUN: every check passed; nothing moved", exit 0 (`r5-release-move-dryrun-qa-record.txt`) | Any refusal: stop |
+| R-6 | The same without `--dry-run` | `master` moves to `4dcbf7d` at origin and locally; the tree is switched to `master` | 04:16:40Z to 04:16:44Z: "OK moved master: 48eb60a… -> 4dcbf7da… on origin; tree on master", exit 0 (`r6-release-move.txt`). HEAD reflog 04:16:41Z: checkout from `chain/020-slate-editor-rebuild` to `master` | Any refusal: stop, report, do not retry in another form |
+| R-7 | `git -C /usr/local/bin/hooks/website ls-remote origin refs/heads/master`; fill E-WEBSITE-PUSH in the B-8 carrier | `4dcbf7d…` | `4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8`, 04:16:46Z; local `master` and HEAD the same; branch `master`; `status --porcelain` byte-identical before and after (`?? .playwright-mcp/`) (`r7-*.txt`). E-WEBSITE-PUSH filled, 2026-11-28T04:16:44Z | Another value: stop and report |
+| R-8 | `vercel ls --prod`, then `vercel inspect <newest production url>`: built from `4dcbf7d`, Ready, serving the production alias; fill E-PLATFORM-READ; `post-deploy-launcher.js … --smoke` | Ready on the alias; SMOKE OK | **PASS.** `vercel ls --prod`: the first call hung at "Retrieving project…" and was killed at 120 s (`r8-vercel-ls-prod-1.txt`); the same read again at 04:19:05Z, exit 0: newest production deployment `hooks-gg-website-599fhsdff-hooks-gg.vercel.app`, 2m, Ready (`r8-vercel-ls-prod-2.txt`). `vercel inspect`, 04:19:10Z: `dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d`, Ready, created 04:16:47Z, aliases `hooks.gg`, `www.hooks.gg`, `hooks-gg-website.vercel.app`, `hooks-gg-website-git-master-hooks-gg.vercel.app` (`r8-vercel-inspect.txt`). `vercel logs`: `Cloning github.com/hooks-gg/website (Branch: master, Commit: 4dcbf7d)`, pnpm 10.28.2, Build Completed (`r8-vercel-logs.txt`). Served wasm (QA Phase 3's Assumption Not Checked): `/message` names `discord_markdown_wasm_bg.0g4-dsbt98mfj.wasm`; from `hooks.gg` and the deployment URL, HTTP 200, 1,230,190 bytes, sha256 `da7b9e5e…57fb0`, equal to the tip's build (`r8-served-wasm.txt`; two earlier fetches under the local file name returned 404). E-PLATFORM-READ filled; `--smoke` SMOKE OK (`r8-launcher-smoke.txt`); the gate read 207 s since the push, under 900 | Errored or unserved: the record stays `Active`, steering told; still building: wait |
 
 ## Pre-Release Verification
 
@@ -201,45 +202,68 @@ chain touching the region. Its record is the evidence the release move cites.
 |---|---|
 | UAT approval | APPROVED FOR RELEASE at `4dcbf7d` |
 | QA approval | QA Complete at `4dcbf7d` (Phase 2) |
-| Release-tip verdict | Release Verified at `4dcbf7d` (QA Phase 3, record `83505c41`; R-1) |
+| Release-tip verdict | Release Verified at `4dcbf7d` (`qa/closed/website-4dcbf7d-release-tip-qa.md`, record `83505c41`; R-1); closed Released at Phase 2D |
 | Release consistency | Done (above) |
 | Packaging integrity | Install and build pass at the tip (above) |
 | Workspace cleanliness | Done (above) |
 
 ## User Confirmation
 
-Not yet asked.
+Put by selection prompt in this session (the prompt gate on: `~/.claude/state/prompt-gate-off` absent), after 04:15:21Z, answered before 04:16:33Z. The summary
+presented: the final test run green on the exact code that would ship; live for all users at once; code blocks, quotes and emoji as in
+Discord's box, the crash loop gone, a click on an emoji selects it; typing speed the same as today's, so the release notes do not claim
+faster typing; an undo is possible with his approval then, and messages saved meanwhile keep curly quotes until edited. Options:
+"Agent: release now (Recommended)" and "Agent: don't release". **Answer: "Agent: release now (Recommended)".** The premise (origin
+`master` at `48eb60a`, `4dcbf7d` a fast-forward of 21 commits and no merge, its tree `f4ccb541` the one QA verified, the QA record
+committed at Phase 3 Release Verified) was put to a `general-purpose-sonnet` refutation helper first: no limb refuted.
 
 ## Release Execution
 
-Not yet executed.
+Mode A, runbook R-4 to R-8 above (commands and outputs under `verification/020/devops/r4-*` to `r8-*`). Ref moved: website `master`,
+`48eb60a02f4af4f27f1a5426bbe7e58301b1d148` -> `4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8`, at origin and locally; the tree switched back to
+`master` by `release-move.js`. **Serving state, from the platform read:** Vercel deployment `dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d`, built
+from `master` `4dcbf7d`, Ready, serving `hooks.gg` and `www.hooks.gg`.
+
+**Deployed against verified.** The deployed ref is `master`, and the commit at it is `4dcbf7d` (pushed, read at origin; the platform's
+build log names `4dcbf7d`). The release-tip verdict's SHA is `4dcbf7d`: the same commit. No reconciliation diff is owed.
 
 ## Post-Release Status
 
-Not yet released. Post-deploy row: B-8, in `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md`.
+**Deployment Complete**, 2026-11-28T04:19Z (the platform read). Authorizer: the owner, by selection in this session. Environment: Vercel
+production. Included plans: 020.
+
+- **Post-deploy row.** B-8, carried by `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md`: both ledger events filled, the
+  reader's gate opens 15 minutes after the push, and the crontab reader fires hourly at minute 37. This record does not wait on it.
+- **Known issues.** These are the plan's stated limits: X-11, X-14, X-16 to X-18, X-21 to X-23 and X-25. Typing in a long description
+  is at parity with the released editor, not faster (D-14).
+- **Rollback.** `git revert --no-edit 48eb60a..4dcbf7d` on `master`, re-run on a scratch clone at Stage 1. It is pushed only on his
+  approval, it asks the coordinator again (block 03:52:56Z), and it is moved with `release-move.js --reason`. Its limit: messages saved by
+  the rebuild keep their curly quotes.
+- **Phase 2D.**
+  - The plan is Released (R-47, `bce4463c`). Analysis, implementation, code review, QA and UAT are Released (`323d705`). The release-tip
+    QA record is Released and moved to `qa/closed/` (`bba59cfd`).
+  - **Chain documents by `ID` 020**, with their terminal tokens: analysis Released; architecture findings Resolved; code review
+    Released; critique Resolved; implementation (M2) Released; plan Released; QA Released; UAT Released; this record Released. The
+    release-tip record (`ID: n/a`) is Released.
+  - **Fixer chains.** No open implementation document carries a `Handoff-At` the tip contains. The range is 020's 21 commits alone, so
+    no fix branch is owed a merge or a deletion. The chain branch `chain/020-slate-editor-rebuild` is left at `4dcbf7d`, local only;
+    deleting it is not this stage's step.
+  - **Architecture (step 5).** `handoff/plan-020-release-architecture-reconciliation-2026-11-27.md` (Owning-Stage architect) has fired:
+    its trigger is `master` reaching the tip. The architect's inbox entry of 2026-11-27 on
+    `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` (re-aim it at `codeFence.ts` `afterLine`) stays open.
+    **The inbox line was not lodged.** `INBOX.md` holds five other sessions' entries uncommitted (33 lines), so a pathspec commit would
+    sweep them in. The routing goes to steering by message this turn instead.
+  - **Roadmap (step 6).** No entry is lodged, because the plan header names no roadmap epic.
+  - **Forward items (step 5c).** These were swept at Stage 1 (`verification/020/devops/stage1-owed-items-sweep.md`), and each is
+    carried. QA Phase 3's Assumption Not Checked, that Vercel's install gives the bundle this box built, was read at R-8 and held. The
+    handoffs the chain answered stay `Open` for steering to close at the chain's closure (§ Stage 1, "Handoffs the chain answered").
 
 ## Next Actions
 
-- His release answer in this session (R-3); then R-4 to R-8 and Phase 2D.
+- B-8: the scheduled reader, from its carrier (no act of this stage).
+- Architect: the release reconciliation handoff has fired (routed through steering; see Post-Release Status).
+- Steering: closes the answered handoffs at the chain's closure, then the retrospective.
 
 ## Resumption State
 
-Checkpointed at steering-020's ask (context size), at a seam: Stage 1 committed, R-2 recorded (`1fff7ed2`).
-
-- **Done.** Stage 1, every step: the record above, plan R-46 Committed and closed, chain documents closed (`944f2e99`, `fe237098`).
-  B-8 carrier, reader kit and crontab lines armed, with a passing `--smoke` (`9326b109`). R-2 GO recorded.
-- **Waiting on.** R-1: `qa-hooks-020`'s Phase 3 release-tip record at `Release Verified` for `4dcbf7d`, cued 2026-11-28T03:5xZ (message to
-  `qa-hooks-020`). Steering messages this session, naming this section, when it lands.
-- **Next, in order.** Read QA's release-tip record (path, `Phase: 3`, `Status: Release Verified`, `Verified-At: 4dcbf7d`, committed at
-  the record's HEAD) and fill R-1. Re-read the coordinator's block 03:52:56Z conditions. Then R-3: his release question by selection
-  prompt in this session (Escalation Form; read `references/escalation.md` first). The summary is § Release Summary, including the
-  no-faster-typing line (UAT-6), the stated limits and the rollback with its limit. Then R-4 (`ls-remote` reads `48eb60a`, else back to
-  the coordinator through steering), R-5 dry run with `--qa-record`, R-6 the move, R-7 the after-read and the B-8 carrier's
-  E-WEBSITE-PUSH, R-8 the Vercel read (`vercel ls --prod` from `website/`, then `vercel inspect <url>`), E-PLATFORM-READ, `--smoke`.
-  Then Phase 2D (`release-procedures/references/deployment-record.md`).
-- **Tree.** Website `chain/020-slate-editor-rebuild` at `4dcbf7d`, untracked `.playwright-mcp/` only (the chain's; it stays). Origin
-  `master` `48eb60a`. Record repository on `master` at `1fff7ed2` before this write; nothing of this stage's left uncommitted.
-- **Processes and scratch.** No process of this stage runs (the units `devops020-pkg` and `devops020-next` are inactive). The
-  scratchpad is emptied; nothing in it is kept. The owed-items sweep report is kept at `verification/020/devops/stage1-owed-items-sweep.md`.
-- **Messages sent, awaiting nothing but QA's record.** To steering: the 612ecc22 `Owning-Stage` note (retired owner), and the five
-  handoffs for its chain-end closure.
+Closed at release: this record is Released and in `deployment/closed/`. Last Resumption State at `1fff7ed2`.
