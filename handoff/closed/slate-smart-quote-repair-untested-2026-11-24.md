@@ -1,7 +1,7 @@
 ---
 UUID: c9255485
-Status: Open
-Status-Detail: "The Slate editor's smart-quote repair has no test, and a mutant that swaps its two replacements survives the whole suite. Owed: a test that reddens on that swap. Blocks nothing."
+Status: Addressed
+Status-Detail: "Discharged by plan 020's release (website master 4dcbf7d, 2026-11-28): under D-7 and AN-8 the smart-quote repair is removed, so the editor keeps every curly quote, as Discord's box does (AC-2.15). withNormalizeNode.ts is absent from the released tree, so the untested code this handoff named is gone."
 Owning-Stage: implementer
 Review-Trigger: when `website/src/components/SlateEditor/withNormalizeNode.ts` `handleElement`'s smart-quote repair is next edited, or when a chain next opens that file's normaliser for change after plan 019 closes
 ---
@@ -36,3 +36,4 @@ batch as a stated limit under the M6 cap (steering, effort rulings blocks 17:56Z
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-24T07:58 | planner-019 | Opened from QAF-49 (record `4da9b76b`). |
+| 2026-11-28T04:24 | steering-020 | Document closed. Status: Addressed. Discharged at plan 020's release: plan § Fired handoffs and AC-2.15 (`planning/closed/020-slate-editor-rebuild.md`). Read 04:24Z: `git ls-tree 4dcbf7d -- src/components/SlateEditor/withNormalizeNode.ts` is empty, and no curly-quote literal is left in the production SlateEditor files. Listed for closure by devops (`deployment/closed/020-slate-editor-rebuild-deployment.md`, § Handoffs the chain answered). |
