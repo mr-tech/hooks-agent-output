@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Verified-At: "4dcbf7d — repos=website; M2 with the UAT fix round (e97cc3b..4dcbf7d): code review Round 2 (5b06c2e), Round 3 and its sub-entry (8aa08a7), and QA's three test-only commits (ad0d18e, c993b19, 4dcbf7d), read by code review (Reviewed-At 4dcbf7d); production byte-identical to 8aa08a7; plan revision 13. The earlier M2 verdict at e97cc3b (plan revision 8) is expired by this round"
-Status: Committed
-Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md). Post-deploy row B-8 is carried by handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md. Phase 3 writes its own release-tip record."
+Status: Released
+Status-Detail: "Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md). Post-deploy row B-8 is carried by handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md, its reader armed. Phase 3: qa/closed/website-4dcbf7d-release-tip-qa.md."
 Phase: 2
 ---
 
@@ -39,6 +39,7 @@ Phase: 2
 | 2026-11-27T23:18 | code-reviewer-hooks-020 (Round 2 APPROVED_WITH_COMMENTS at website `5b06c2e`, record `45b7bfb`, plan R-39) | Phase 2 on the UAT fix round's UAT-2 limb, `e97cc3b..5b06c2e` | Phase 2 refresh opened. The M2 verdict at `e97cc3b` is expired by the round's production change (`index.tsx` +13 and -3). Stage start re-derived: Reviewed-At `5b06c2e` and the chain branch at `5b06c2e`. TDD gate passed (implementation record `bb61f7da`, § TDD (this round): red 4 of 4 at `e97cc3b`, green at the fix). Status `Testing In Progress`. Steering's 22:14Z block names B-15 QA's read, so this pass runs it. |
 | 2026-11-28T02:39 | code-reviewer-hooks-020 (Reviewed-At `4dcbf7d`, records `45b7bfb`, `0037fd69`, `dcbe15e4`, `3d15358c`) | Phase 2 verdict on the UAT fix round, `e97cc3b..4dcbf7d` | **PASS at website `4dcbf7d`**, `QA Complete` (§ Phase 2 — the UAT fix round). Suites at `4dcbf7d`: offline 5,609 of 5,609, exit 0; Discord 41 of 41; typecheck and eslint 0. Sweep over the round's production diff (11 generated and 11 QA mutants): every survivor dispositioned. QAF-25 MEDIUM (the latest onChange had no assertion) is closed by QA's test-only commits `ad0d18e`, `c993b19` and `4dcbf7d`, which code review has read. B-15 EXECUTED and PASS by QA: 0 of 20 at the fix against 8 of 20 at the base, desktop layout, production builds. B-14 gains limbs (vi) to (viii) for UAT. One gate stop was disclosed. |
 | 2026-11-28T03:50 | devops-hooks-020 (Stage 1) | Close at Stage 1 | Document closed. Status: Committed for website master at 4dcbf7d. Register: every pre-release row terminal (deployment record § Stage 1); B-8 post-deploy, carried in full by handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md, its reader armed. Resumption State replaced (last at f226ed09; Phase 3 resumes from that record). |
+| 2026-11-28T04:20 | devops-hooks-020 (Phase 2D) | Release | Status: Released. website `master` `48eb60a` -> `4dcbf7d` at origin 04:16:44Z; Vercel production built from `4dcbf7d`, Ready on the production alias (deployment record § Release Execution). |
 
 ## Method, and what this pass ran
 

@@ -52,8 +52,8 @@ The reader's gate opens 15 minutes after the push, once both are filled.
 
 | Event | When (UTC) | Ref, SHA or deployment | Recorded by |
 |---|---|---|---|
-| E-WEBSITE-PUSH |  |  |  |
-| E-PLATFORM-READ |  |  |  |
+| E-WEBSITE-PUSH | 2026-11-28T04:16:44Z | website `master` `48eb60a` -> `4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8` at origin (`release-move.js`, `verification/020/devops/r6-release-move.txt`; `ls-remote` after, `r7-ls-remote-after.txt`) | devops-hooks-020 |
+| E-PLATFORM-READ | 2026-11-28T04:19:10Z | `dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d` (`hooks-gg-website-599fhsdff-hooks-gg.vercel.app`): Ready, created 04:16:47Z; the build log reads `Branch: master, Commit: 4dcbf7d`; aliases `hooks.gg`, `www.hooks.gg`, `hooks-gg-website-git-master-hooks-gg.vercel.app`; the served wasm is 1,230,190 bytes, sha256 `da7b9e5e…57fb0`, as built at the tip (`verification/020/devops/r8-*.txt`) | devops-hooks-020 |
 
 ## Schedule
 

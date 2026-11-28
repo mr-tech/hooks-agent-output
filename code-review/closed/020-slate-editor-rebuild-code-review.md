@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Reviewed-At: "4dcbf7d — repos=website; Round 3's QA sub-entries are 8aa08a7..c993b19 (QA's two test-only commits) and c993b19..4dcbf7d (CR-12's fold); its CR-11 sub-entry is 7345e2b..8aa08a7 (one test-only commit). Round 3 is the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b, one commit: D-12, D-13, CR-9). Round 2 was the UAT-2 limb at 5b06c2e; Round 1 was M2 at 5bdb967, with its sub-entries to e97cc3b"
-Status: Committed
-Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md); Round 3 APPROVED at 4dcbf7d; not yet released."
+Status: Released
+Status-Detail: "Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md); Round 3 APPROVED at 4dcbf7d."
 Round: 3
 Verdict: APPROVED
 ---
@@ -35,6 +35,7 @@ Verdict: APPROVED
 | 2026-11-28T02:15 | qa-hooks-020 (message: QA's test-only commits `ad0d18e` and `c993b19`, parent `8aa08a7`) | Round 3 sub-entry: QA's test-only commits | Round 3 QA sub-entry: tests alone at `c993b19`. 3 paths, all under `__tests__/`, and 0 production lines. `Reviewed-At` moves to `c993b19`. Stage start: at the read, QA's committed document (`5d38d784`) did not name `c993b19`, and its evidence folder is untracked. The result is bound to the website SHA, and QA's document naming it is owed. CR-12 LOW: the mounted-editor attach sequence (lookup, `isContentEditable`, `ELEMENT_TO_NODE`) reaches its third copy unlifted (3 files, against 2 at `8aa08a7`). It does not block. Result sent to QA. |
 | 2026-11-28T02:37 | qa-hooks-020 (message: CR-12 folded at `4dcbf7d`, parent `c993b19`) | Round 3 sub-entry: QA's CR-12 fold | Round 3 QA sub-entry: tests alone at `4dcbf7d`. 3 paths, all under `__tests__/`, and 0 production lines. `Reviewed-At` moves to `4dcbf7d`. CR-12 is closed: the sweep was re-run with three predicates (`ELEMENT_TO_NODE.get(`, the `isContentEditable` stub, the `[data-slate-editor]` lookup), and each finds only the helper. `attachMounted` has 3 callers. The blind-spot probe (`ReactEditor`/`toSlateNode`) finds 3 lines in `drag-drop-and-copy`, all editor-to-DOM, so none is a member. Stage start: QA's document still names no SHA past `5b06c2e` (`5d38d784`); QA says it lands with `Verified-At` `4dcbf7d`. Result sent to QA. |
 | 2026-11-28T03:50 | devops-hooks-020 (Stage 1) | Close at Stage 1 | Document closed. Status: Committed for website master at 4dcbf7d. Its Assumption Not Checked lines are closed by UAT (§ Fix round pass) and B-15. Resumption State replaced (last at 3d15358c). The changelog-order and link failures stay with the INBOX entry of 2026-11-28 (uat-hooks-020). |
+| 2026-11-28T04:20 | devops-hooks-020 (Phase 2D) | Release | Status: Released. website `master` `48eb60a` -> `4dcbf7d` at origin 04:16:44Z; Vercel production built from `4dcbf7d`, Ready on the production alias (deployment record § Release Execution). |
 
 ## Resumption State
 

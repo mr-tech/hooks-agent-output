@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Committed
-Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md); APPROVED FOR RELEASE at 4dcbf7d; not yet released."
+Status: Released
+Status-Detail: "Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md); APPROVED FOR RELEASE at 4dcbf7d."
 Verified-At: "4dcbf7d — repos=website; code review APPROVED Round 3 and QA Phase 2 QA Complete both at 4dcbf7d (record 54050732); plan revision 13 (record 46df734c). The pass at e97cc3b (NOT APPROVED, record 105686e2) is kept below as written"
 Release-Decision: APPROVED FOR RELEASE
 ---
@@ -24,6 +24,7 @@ Release-Decision: APPROVED FOR RELEASE
 | 2026-11-27T16:33 | steering-020 (his rulings, block 2026-11-27T16:32Z, record `d94f1956`) | Record his answers to this document's routes | UAT-5 is retired to its disposition line: not a workaround. UAT-1 goes to an implementer fix round on Opus, which waits on his launch; B-14 is re-walked at the fix's SHA once code review and QA re-verdict it. UAT-3 takes the planner's wording at its next pass. The release decision is unmoved: NOT APPROVED at `e97cc3b`. |
 | 2026-11-28T03:29 | qa-hooks-020 (QA Phase 2 PASS on the UAT fix round at `4dcbf7d`, record `54050732`) | Re-walk B-14 at the fix SHA, with its oracle limb and limbs (vi) to (viii); close QA's human-pace assumption | Fix round pass (§ Fix round pass at website `4dcbf7d`). The fix's production diff reaches every text write, so every saved-text row was re-walked, not B-14 alone. All pass; B-13's drop from outside is executed (by `Input.dispatchDragEvent`). **UAT Complete, APPROVED FOR RELEASE** at `4dcbf7d`. UAT-6 MEDIUM: typing parity with production (72.05 against 72.0 ms), so the plan's "faster" figure is wrong. UAT-7 INFO discloses a refused `grep` re-issued in a walker. |
 | 2026-11-28T03:50 | devops-hooks-020 (Stage 1) | Close at Stage 1 | Document closed. Status: Committed for website master at 4dcbf7d. UAT-6 folded by plan revision 15 (D-14); UAT-7 went to him through steering. Resumption State replaced (last at b08de898). |
+| 2026-11-28T04:20 | devops-hooks-020 (Phase 2D) | Release | Status: Released. website `master` `48eb60a` -> `4dcbf7d` at origin 04:16:44Z; Vercel production built from `4dcbf7d`, Ready on the production alias (deployment record § Release Execution). |
 
 ## Fix round pass at website `4dcbf7d` (2026-11-28)
 

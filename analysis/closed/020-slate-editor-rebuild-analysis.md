@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
-Status: Committed
-Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md); not yet released."
+Status: Released
+Status-Detail: "Released to website master at 4dcbf7d, pushed 2026-11-28T04:16:44Z; Vercel production deployment dpl_6apsTMzW9jeLP5WbSkCC1ac16i1d Ready on hooks.gg, built from 4dcbf7d (deployment/020-slate-editor-rebuild-deployment.md)."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
@@ -22,6 +22,7 @@ Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, d
 | 2026-11-26T03:56 | analyst-hooks-020 | Steering's rulings 03:55Z (`379adf04`) received: AN-8 point 3 revised (the iPhone route read from Apple's docs, re-fetched here, and WebKit; inference, not run on a device); AN-6 point 4's `> > pq` routed to the planner; gap 3 closed. |
 | 2026-11-26T06:09 | analyst-hooks-020 | AN-7 written (base, `changed`, `all`, a base supplement for the six rows its cap cut, and the engine-reading form with a paired fence control); AN-3 point 4 determined; AN-7's stop fires; gaps 1 and 2 closed (2 narrowed). Handed to the planner; the stop to steering. |
 | 2026-11-28T03:50 | devops-hooks-020 | Document closed. Status: Committed at devops Stage 1 for website master at 4dcbf7d; Resumption State replaced by its closing line (last at 8e7c9eb7) |
+| 2026-11-28T04:20 | devops-hooks-020 | Status: Released (Phase 2D). website `master` `48eb60a` -> `4dcbf7d` at origin 04:16:44Z; Vercel production built from `4dcbf7d`, Ready on the production alias (deployment record § Release Execution). |
 
 ## Value Statement and Business Objective
 
