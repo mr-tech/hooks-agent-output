@@ -1006,3 +1006,16 @@ From `uat-hooks-020` (SendMessage 03:3xZ). Read this turn: UAT Status UAT Comple
   closing pass. UAT (338K) is asked to `/checkpoint` at its next idle.
 - Correction (03:3xZ, this thread's error): UAT has no prefix threshold (steering.md, Standing check, "UAT has none"). The
   `/checkpoint` ask sent to `uat-hooks-020` was withdrawn in the same channel, and it is not cleared.
+
+## 2026-11-28T03:34Z — UAT-6's refutation helper: UAT's medians reproduce; production alone runs slower at higher load
+
+`general-purpose-sonnet` helper, briefed with UAT-6's conclusion alone (evidence copied: none; its files are in this thread's
+scratchpad `uat6-refute/`):
+- Run: UAT's raw `keydownToPaintMs` recomputed (`verification/020/uat/fix-round/walk/f/A1,A2,B1,B2-observed.json`, by `site` field):
+  local 72.05 ms, production 72.0 ms pooled over 20 keys each, as UAT states. Then a port of UAT's `f-prod.js` against production
+  hooks.gg, signed out, nothing saved, `MemoryMax=2G`: 5 runs, 50 keys, median 93.95 ms (per-run 90.95 to 95.9), load1m 3.11 to 4.34
+  against UAT's 2.02 to 2.32.
+- Reading: the absolute figures move with the box's load, so neither 72 ms nor the plan's 46-63 / 60-83 ms is a property of the code.
+  Only a paired, alternating run compares the two editors, and UAT's is the one there is. Local versus production was not re-run (no
+  server; the Pusher hazard). So UAT-6's parity stands as UAT's single paired measurement, not refuted and not reproduced.
+This is a premise for his question on the restated sentence: whatever figure it states is a reading under load, not a constant.
