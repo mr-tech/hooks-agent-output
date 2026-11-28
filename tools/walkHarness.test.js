@@ -18,7 +18,7 @@ const TIMED = process.env.WALK_HARNESS_TIMED === '1';
 const HAS_DISPLAY_0 = fs.existsSync('/tmp/.X11-unix/X0');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-test-'));
-const state = { session: {}, sessionStatus: 200, hits: [], posts: [] };
+const state = { session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '' };
 let server;
 let tlsServer;
 let port;
@@ -43,6 +43,15 @@ function handler(req, res) {
   if (url.pathname === '/api/auth/session') {
     res.writeHead(state.sessionStatus, { 'content-type': 'application/json' });
     return res.end(JSON.stringify(state.session));
+  }
+  if (url.pathname === '/api/trpc/message.getOne') {
+    res.writeHead(state.getOne.status, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify(state.getOne.body));
+  }
+  if (/^\/message\/m\/\d+\/edit$/.test(url.pathname)) {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    const input = encodeURIComponent(JSON.stringify({ json: url.pathname.split('/')[3] }));
+    return res.end(html(`<p>${state.editorText}</p><script>fetch('/api/trpc/message.getOne?input=${input}')</script>`));
   }
   if (url.pathname === '/text') {
     res.writeHead(200, { 'content-type': 'text/plain' });
@@ -607,6 +616,36 @@ describe('walk-harness steps and stops', () => {
     const refused = await run(stepFile(ONE_STEP), out);
     assert.strictEqual(refused.status, 2);
     assert.match(refused.stderr, /refused: --out .* is not empty/);
+  });
+});
+
+describe('the two-account access step file', () => {
+  const ACCESS = path.join(HARNESS_DIR, 'steps', 'access-two-account.js');
+  const MARK = 'access-marker-text';
+  const found = { status: 200, body: { result: { data: { json: { content: MARK } } } } };
+  const missing = { status: 404, body: { error: { json: { message: 'One of the provided messages does not exist.', data: { code: 'NOT_FOUND', httpStatus: 404 } } } } };
+  const runAs = async (mode, getOne, editorText) => {
+    state.session = { user: { id: mode === 'kept' ? '1' : '2' } };
+    state.getOne = getOne;
+    state.editorText = editorText;
+    const r = await harness.runWalk(opts(ACCESS, { mode, params: { message: '5', marker: MARK } }), internal({ profile: fs.mkdtempSync(path.join(tmp, 'profile-')) }));
+    state.session = {};
+    return r.steps.map((s) => [s.id, s.result]);
+  };
+
+  it('passes the owner who reads its message and its marker', async () => {
+    assert.deepStrictEqual(await runAs('second-account', found, MARK), [['owner-getOne', 'PASS'], ['owner-editor', 'PASS']]);
+  });
+
+  it('fails the owner run when the message read carries no marker', async () => {
+    const r = await runAs('second-account', { status: 200, body: { result: { data: { json: { content: 'other' } } } } }, MARK);
+    assert.deepStrictEqual(r[0], ['owner-getOne', 'FAIL']);
+  });
+
+  it('passes test account 1 refused the message, and fails it where the message or its page leaks', { skip: !TIMED && 'time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1' }, async () => {
+    assert.deepStrictEqual(await runAs('kept', missing, ''), [['other-getOne', 'PASS'], ['other-editor', 'PASS']]);
+    assert.deepStrictEqual(await runAs('kept', found, ''), [['other-getOne', 'FAIL'], ['other-editor', 'FAIL']]);
+    assert.deepStrictEqual(await runAs('kept', missing, MARK), [['other-getOne', 'PASS'], ['other-editor', 'FAIL']]);
   });
 });
 
