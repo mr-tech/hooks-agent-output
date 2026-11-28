@@ -98,4 +98,27 @@ Words his: none beyond the labels; option texts this thread's. All four taken:
 4. Editor diffs — "Agent: add the rule (Recommended)" / "Agent: leave it". **Chosen: add.** Replaces: 2026-11-25 `pi-batch` (d), G41.
 Premises (a `general-purpose-sonnet` refutation this turn): (1) PARTLY — fits CR-2 (5 of 5 probe mutants survived); QAF-1 is a missing
 assertion, so the option named the code-review case only. (2) CONFIRMED both. (3) CONFIRMED. (4) PARTLY — the row cites two retrospectives
-and quotes "fourth sighting"; the option said "only two are on record".
+and quotes "fourth sighting"; the option said "only two are on record". Written into `CLAUDE.md` at `71450a09`.
+
+## 2026-11-28T22:10:50Z — SELECTION, the sixteen proposals, group 4 of 4 (the record's own tooling), answered by selection
+
+Put about 22:06Z, answered 22:07Z; ledger `steering/selection-ledger/2026-11-28.md`, block "2026-11-28T22:07Z — steering-hooks-cleanup".
+Words his: none beyond the labels; option texts this thread's.
+1. Benchmarks — "Agent: add both (Recommended)" / "Agent: only the timeout" / "Agent: leave it". **Chosen: both.** Replaces: 2026-11-25
+   `pi-batch` first entry (asks 1 and 2); `withNormalizeNode.keystroke-time.bench.ts`; `verification/019/impl/m6-fix6-tip-2c0b182/loads.txt`.
+2. New tools (multi-select) — "Agent: walk runners" (scripted browser runner for repeat walks; parameterised Save-flow runner) / "Agent: shared
+   test database" (one real-Postgres driver) / "Agent: local stack extras" (`uat-local-stack.sh` `serve <sha>`, a loopback fixture image
+   server, an opt-in real-Docker test case) / "Agent: none of them". **Chosen: the first three.** The option text said "each you pick becomes
+   its own small fixer chain later, one at a time". Replaces: entries 2026-11-20 `steering-roadmap-hooks` (two), 2026-11-12 `pi-batch` items
+   (1), (2), (5), 2026-11-25 `pi-batch` (fixture image server).
+3. Checker — "Agent: leave it to the checker fix (Recommended)" / "Agent: write a conventions file here". **Chosen: leave it.** Replaces:
+   `~/.claude/tools/convention-check.js` (`conventionsFor`, line 161; it printed "SKIP id-token, basename: … states an ID-token class this
+   checker does not implement verbatim"); the tool half is `~/.claude/agents/INBOX.md` line 60.
+4. His words — "Agent: that's enough (Recommended)" / "Agent: add your words to the workspace rules". **Chosen: enough.** The quote stays
+   in the carrier, closing to `handoff/closed/`.
+Premises (the same refutation helper): (1) PARTLY — the 40-minute stall and exit 124 confirmed (`loads.txt`; the r1 log line 67); the
+earlier "about 40 of 105 minutes" had no source and was left out of the option. (2) PARTLY — no such tool exists (`ls tools/`, the usage
+header, the test's docker hits are all the stub). (3) PARTLY — the checks skip, for the class-text reason, not for a missing file; the
+option states the read reason. (4) CONFIRMED — `GLOSSARY.md` lines 244-247, lifecycle `references/claims.md` line 44, `~/.claude/CLAUDE.md` line 122.
+Correction to my own premise in the group-4 option 2 text: whether these builds fit the fixer route is not yet scoped; a build with a
+specification to settle routes to a plan, which the scoping of each will say.

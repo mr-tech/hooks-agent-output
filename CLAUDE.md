@@ -179,6 +179,13 @@ Lift a duplicated test helper into `src/**/__tests__/helpers/` (nearest to its c
 is itself an anti-pattern (for instance, a raw production-source reader used as an assertion oracle)
 is deleted along with the pattern it serves; it is never lifted into a shared helper.
 
+### Benchmarks
+
+A vitest bench run by a stage or a record driver carries its own timeout of 300 s, kept apart from any probe's longer timeout. A
+bench's ceiling is checked so that a miss fails the run and the process exits at once: an `expect` that fails inside the
+measured loop has left vitest idle until an outside timer killed it, so the ceiling is read from the bench's result after the
+loop, and the run is judged by its exit code.
+
 ### Before adding a test
 
 Name the existing test that already covers the surface, and tighten that test, before writing a new
