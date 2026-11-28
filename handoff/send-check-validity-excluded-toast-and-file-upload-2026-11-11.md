@@ -34,8 +34,8 @@ then, a user can add a File component and the send page refuses the message with
 ## Item 3 — an image in a Components V2 message can only be a link
 
 **Added:** 2026-11-28, on the owner's word ("write a handoff for hooks.gg to add support for what would
-be needed to attach them"), from a session preparing Statbot's Discord announcements (record
-`/usr/local/bin/statbot/agent-output`, `user-files/emoji-announcement/RESUMPTION.md`).
+be needed to attach them"), from a session preparing Statbot's Discord announcements (the Statbot
+record's `/usr/local/bin/statbot/agent-output/user-files/emoji-announcement/RESUMPTION.md`).
 
 **What is seeded.** A user can put an image in a Components V2 message only as a public URL. The work
 is to let a user pick an image file for each place a V2 message shows one, and have the send attach
