@@ -1,0 +1,83 @@
+{
+ "at": "2026-11-28T03:41:57.838Z",
+ "url": "http://127.0.0.1:3127/message/m/0/edit",
+ "library": "/home/dev/.cache/qa-083-harness/node_modules/playwright-core",
+ "browser": "143.0.7499.4",
+ "status": 200,
+ "errorsOnLoad": [
+  "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ],
+ "editorsOnPage": 1,
+ "limb1": {
+  "lineCount": 200,
+  "caretAttempts": [
+   {
+    "line": 0,
+    "atEnd": true
+   }
+  ],
+  "caretAtEndOfLine1": true,
+  "controlCaptured": true,
+  "errorsAfterKey": [],
+  "firstLines": [
+   "a\n﻿\n`",
+   "a\n﻿\n﻿"
+  ],
+  "jsonEditors": 1,
+  "descriptionHead": "a🙂`\\na🙂\\na🙂\\na🙂\\na🙂",
+  "descriptionHeadCodePoints": [
+   "U+0061",
+   "U+1F642",
+   "U+0060",
+   "U+005C",
+   "U+006E",
+   "U+0061",
+   "U+1F642",
+   "U+005C",
+   "U+006E",
+   "U+0061",
+   "U+1F642",
+   "U+005C",
+   "U+006E",
+   "U+0061",
+   "U+1F642",
+   "U+005C",
+   "U+006E",
+   "U+0061",
+   "U+1F642"
+  ],
+  "backtickOnLine1": true
+ },
+ "limb2": {
+  "typed": [
+   "U+0069",
+   "U+0074",
+   "U+2019",
+   "U+0073"
+  ],
+  "editorText": [
+   "U+0069",
+   "U+0074",
+   "U+2019",
+   "U+0073"
+  ],
+  "jsonEditors": 1,
+  "description": "it’s",
+  "descriptionCodePoints": [
+   "U+0069",
+   "U+0074",
+   "U+2019",
+   "U+0073"
+  ],
+  "utc": "2026-11-28T03:42:26.179Z",
+  "control": [
+   "U+007D",
+   "U+2019"
+  ],
+  "controlDelivered": true
+ },
+ "errorsAll": [
+  "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "console: b8-planted-control"
+ ]
+}

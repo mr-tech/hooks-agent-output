@@ -1,0 +1,12 @@
+{
+ "at": "2026-11-28T03:39:19.837Z",
+ "url": "http://127.0.0.1:3127/message/m/0/edit",
+ "library": "/home/dev/.cache/qa-083-harness/node_modules/playwright-core",
+ "browser": "143.0.7499.4",
+ "status": 200,
+ "errorsOnLoad": [
+  "console: ❌ Invalid environment variables: {NEXT_PUBLIC_PUSHER_KEY: Array(1), NEXT_PUBLIC_PUSHER_CLUSTER: Array(1), NEXT_PUBLIC_DISCORD_CLIENT_ID: Array(1)}",
+  "pageerror: Invalid environment variables"
+ ],
+ "unread": "locator.waitFor: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('article.discord-visualizer__embed-wrapper').first() to be visible\u001b[22m\n"
+}

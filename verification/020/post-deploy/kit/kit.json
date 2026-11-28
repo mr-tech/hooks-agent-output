@@ -1,0 +1,23 @@
+{
+  "carrier": "handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md",
+  "agent": "qa",
+  "allowedTools": [
+    "Bash(node verification/020/post-deploy/kit/b8-read.js:*)",
+    "Bash(git commit --only:*)",
+    "Bash(git add --intent-to-add:*)",
+    "Bash(git diff:*)",
+    "Bash(git status:*)",
+    "Bash(git log:*)",
+    "Bash(date:*)",
+    "Bash(ls:*)",
+    "Bash(mkdir:*)",
+    "Bash(node tools/check-repo.js:*)",
+    "Read",
+    "Write",
+    "Edit",
+    "Grep",
+    "Glob"
+  ],
+  "timeoutSeconds": 900,
+  "lock": "020-post-deploy"
+}
