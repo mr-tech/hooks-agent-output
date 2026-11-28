@@ -1,7 +1,7 @@
 ---
 UUID: e11d87d1
-Status: Open
-Status-Detail: "Three process conditions from plan 019's retrospective for the editor rebuild's plan. They bind only that effort's planning, and nothing waits on them until it opens."
+Status: Addressed
+Status-Detail: "Discharged by plan 020, the editor rebuild: its three seeds are M2's Stops (planning/closed/020-slate-editor-rebuild.md, Stops for M2 and § Fired handoffs). Plan 020 was released at website master 4dcbf7d on 2026-11-28."
 Owning-Stage: planner
 Review-Trigger: "when the editor rebuild effort opens: its scoping determination, before the planner writes the plan's acceptance criteria"
 ---
@@ -41,3 +41,4 @@ Retrospective 019 (`retrospective-019`), 2026-11-25. Its Recommendations 1, 2 an
 | Date | Author | Change |
 |------|--------|--------|
 | 2026-11-25T18:22 | retrospective-019 | Created with three seeds for the rebuild's plan. |
+| 2026-11-28T04:24 | steering-020 | Document closed. Status: Addressed. Plan 020 carried the three seeds as M2's Stops (`planning/closed/020-slate-editor-rebuild.md`, line 1063; § Fired handoffs, "Discharged by this revision"). Listed for closure by devops (`deployment/closed/020-slate-editor-rebuild-deployment.md`). |
