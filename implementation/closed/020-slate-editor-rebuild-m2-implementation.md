@@ -2,7 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: Active
+Status: Committed
+Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md); not yet released. Its unverified known-set assumption is carried by handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md."
 Handoff-At: "8aa08a7 — repos=website; code review Round 3's CR-11 case (7345e2b..8aa08a7, one test-only commit) on the UAT fix round's UAT-1 limbs (5b06c2e..7345e2b: D-12, D-13, CR-9), handed to code review; UAT-2's limb was reviewed at 5b06c2e (chain/020-slate-editor-rebuild, from 48eb60a)"
 ---
 
@@ -34,6 +35,7 @@ read whole by this stage.
 | 2026-11-27T23:09 | implementer-hooks-020 | The UAT fix round (a fresh session on Opus), first limb. UAT-2 (React #185) was reproduced on a development build of `e97cc3b` and the loop named: effect-scheduled updates per keystroke, with keys one per task. Fixed in `SlateEditor/index.tsx` at website `1879fb1`, with tests at `dfaec3c` and `5b06c2e`. Red 4 of 4 at the base and green 4 of 4 at the fix; browser 0 warnings in 6 of 6 dev runs at the fix, against 8 of 8 at the base; suite 5,560 of 5,560, exit 0. The desktop path's `usePassedProp` hop is a stated limit (steering 22:07Z). UAT-1 was held, then re-aimed by D-12 and D-13 (revision 13); its limbs open the next unit. Two gate refusals are disclosed in § The UAT fix round. `Handoff-At` set to `5b06c2e`. |
 | 2026-11-28T00:17 | implementer-hooks-020 | Disclosed first: the record's stamp gate refused this row's typed stamp, and it was replaced by the `date -u` minute. Resumed after a `/clear`, from the Resumption State at `276b01d8`. UAT-1's click and arrow limbs (D-12, D-13) on revision 13 are at website `7345e2b`. A click on a picture selects the range over its element (`utils/onClick.ts`), and emoji elements are not selectable (`withLineModel`). Code review's CR-9 is fixed: the dead `utils/onChange.ts` is deleted. The reds fail on assertions, 25 of 47 at `5b06c2e` and at `e97cc3b`; they pass 47 of 47 at the fix. Suite 5,607 of 5,607, exit 0. In the dev browser walk, 30 of 30 rows pass at the fix and 15 of 30 at `5b06c2e`. Mutants: named 9 of 11, generated 8 of 9; the 3 survivors each get an equivalence or a residue. CR-10 corrected in § The UAT fix round (it said "the same texts in the same order"; that was stated from the mechanism, one report per text change, and the reviewer's differential refutes it). The class of neutrality claims in this document was swept with `grep -n -i -E "changes no \|unchanged\|the same (text\|order\|behaviour\|write)\|identical"`: 10 hits. CR-10 is the one corrected; the others are structural or carried by a run. CR-8 is parked under the cap, pending steering. Repaired: the M2 test-execution table had lost its heading and header row; both are restored as § Test Execution Results (M2). Disclosed: three replacements in this document (`Handoff-At`, Milestones Completed, Next Steps) were made by an ad-hoc python write, against the rule that a record document is written with the file-editing tools. Each anchor was asserted unique before the write, and the results were read back in the committed diff. `Handoff-At` moved to `7345e2b`. |
 | 2026-11-28T00:29 | implementer-hooks-020 | Code review Round 3 REJECTED on CR-11 (record `5287d580`, plan R-41). The fix is test-only, at website `8aa08a7`: "a click that lands on no emoji leaves the caret where it was" gains the case "on a line's text with an emoji on each side" (`a🙂b🙂c`, the middle text). Under the named mutant "the emoji guard dropped" it fails on its `toBe` (`expected 'a🙂b🙂c' to be 'a🙂b🙂cv'`) in 4.4 s, with no timeout. The TDD row now cites that red. Class sweep: kills with no assertion failure in the 7345e2b mutation runs, 3 hits. 2 are fixed (the guard's named mutant and `onClick.ts:12:\|\|`, each now killed by that `toBe`) and 1 is not applicable with its reason (`withPasses.ts:314:not`). Suite 5,608 of 5,608, exit 0, in an export of `8aa08a7`. Another session's uncommitted edits to two test files appeared in the shared tree during the round; they are left untouched and kept out of every run (§ CR-11). `Handoff-At` moved to `8aa08a7`. |
+| 2026-11-28T03:50 | devops-hooks-020 | Document closed. Status: Committed at devops Stage 1 for website master at 4dcbf7d. Outstanding Items: the known-set assumption is carried by handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md (§ Plan 020); the stated limits by the plan X-rows. Resumption State replaced (last at 16f200ff) |
 
 ## Implementation Summary
 
@@ -108,28 +110,7 @@ Round 1's fix touches no user-visible surface: it changes test files only.
 
 ## Resumption State
 
-Kept current at each checkpoint; the latest only.
-
-Written 2026-11-28T00:29Z, at the CR-11 hand-off seam.
-
-- **Done:** the UAT fix round, both limbs. UAT-2 is at website `5b06c2e` (code review Round 2 APPROVED_WITH_COMMENTS, record
-  `45b7bfb`, plan R-39; handed to QA by the reviewer). UAT-1's click and arrow limbs (D-12, D-13) with CR-9 are at `7345e2b`, and
-  Round 3 REJECTED them on CR-11 alone (record `5287d580`). CR-11's test-only case is at `8aa08a7` (§ CR-11). HEAD is `8aa08a7` on
-  `chain/020-slate-editor-rebuild`. The tree also holds the carried `.playwright-mcp/` and two foreign test-file hunks, held (§ CR-11).
-  The work is handed to `code-reviewer-hooks-020`, naming this document at its committed record SHA. Plan Status is In Progress
-  (R-35).
-- **Next:** code review's verdict on the sub-entry `7345e2b..8aa08a7`. Nothing else is mine on M2 unless QA or UAT routes it back.
-- **CR-8 ruled:** parked as a stated limit under the cap (steering, rulings block 2026-11-28T00:18Z), answering my question of
-  23:2xZ (msg `73ebc820`). No question of mine is open. The hand-off went to `code-reviewer-hooks-020` (msg `2ccf5bd7`) and to
-  steering (msg `7f6c2649`).
-- **Nothing running, no evidence unrecorded.** Every run cited is under `verification/020/implementation/fix-uat/` (CR-11's under
-  `fix-uat/cr11/`), committed with this record. The dev units `impl020-dev-fix` and `impl020-dev-base` are stopped. The scratchpad is emptied at this checkpoint,
-  and nothing in it is kept. A fix round re-creates its exports with `git archive` (§ UAT-1's limbs, Browser check).
-- **Approach notes for a fix round:** the walk is `fix-uat/scripts/walk-click-arrows.js <base-url> <run> <out.json>`, run against
-  a dev unit started as in § The UAT fix round, Test execution. The mutants files are `fix-uat/mutation/mutants-7345e2b.json` and
-  `generated-7345e2b-narrowed.json`, with the driver `fix1/run-mutants.sh`.
-- **Still owed to QA Phase 2 from M2:** the timed limbs' full runs; AN-9's fence members in the history row; AC-2.7's link-URL,
-  url-variant and 22 link emoji members (not added).
+Closed at devops Stage 1 (Committed); the last Resumption State is in record `16f200ff`.
 
 ## Test files: dispositions
 

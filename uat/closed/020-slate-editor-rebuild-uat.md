@@ -2,8 +2,8 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: UAT Complete
-Status-Detail: "APPROVED FOR RELEASE at website 4dcbf7d (plan revision 13), § Fix round pass. Every pre-release register row is terminal; B-14 passes, with the Discord-box oracle. UAT-6 (the value statement's speed figure; parity with production) goes to the planner and does not gate the release. Next: devops Stage 1."
+Status: Committed
+Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md); APPROVED FOR RELEASE at 4dcbf7d; not yet released."
 Verified-At: "4dcbf7d — repos=website; code review APPROVED Round 3 and QA Phase 2 QA Complete both at 4dcbf7d (record 54050732); plan revision 13 (record 46df734c). The pass at e97cc3b (NOT APPROVED, record 105686e2) is kept below as written"
 Release-Decision: APPROVED FOR RELEASE
 ---
@@ -23,6 +23,7 @@ Release-Decision: APPROVED FOR RELEASE
 | 2026-11-27T14:06 | steering-020 (brief `steering/020-brief-uat.md`) | UAT on M2: walk the register's blocking release conditions B-1 to B-7 and B-10 to B-14, and the Assumption Not Checked lines routed here | Walked at website `e97cc3b` on a local production build: three browser-walker runs and one look of my own. B-14 FAILs: a keystroke after clicking an emoji picture is dropped. B-13 FAILs on its emoji drags, and B-3 misses its 16 ms prediction. B-14 and B-13 read the same on production. Every other row PASSes. **UAT Failed, NOT APPROVED**; routed to the implementer through steering. Disclosed: the record's stamp gate refused this row's first, typed stamp; it was replaced by the `date -u` minute. |
 | 2026-11-27T16:33 | steering-020 (his rulings, block 2026-11-27T16:32Z, record `d94f1956`) | Record his answers to this document's routes | UAT-5 is retired to its disposition line: not a workaround. UAT-1 goes to an implementer fix round on Opus, which waits on his launch; B-14 is re-walked at the fix's SHA once code review and QA re-verdict it. UAT-3 takes the planner's wording at its next pass. The release decision is unmoved: NOT APPROVED at `e97cc3b`. |
 | 2026-11-28T03:29 | qa-hooks-020 (QA Phase 2 PASS on the UAT fix round at `4dcbf7d`, record `54050732`) | Re-walk B-14 at the fix SHA, with its oracle limb and limbs (vi) to (viii); close QA's human-pace assumption | Fix round pass (§ Fix round pass at website `4dcbf7d`). The fix's production diff reaches every text write, so every saved-text row was re-walked, not B-14 alone. All pass; B-13's drop from outside is executed (by `Input.dispatchDragEvent`). **UAT Complete, APPROVED FOR RELEASE** at `4dcbf7d`. UAT-6 MEDIUM: typing parity with production (72.05 against 72.0 ms), so the plan's "faster" figure is wrong. UAT-7 INFO discloses a refused `grep` re-issued in a walker. |
+| 2026-11-28T03:50 | devops-hooks-020 (Stage 1) | Close at Stage 1 | Document closed. Status: Committed for website master at 4dcbf7d. UAT-6 folded by plan revision 15 (D-14); UAT-7 went to him through steering. Resumption State replaced (last at b08de898). |
 
 ## Fix round pass at website `4dcbf7d` (2026-11-28)
 
@@ -364,17 +365,4 @@ The caret and drag rows of AC-2.6 do not hold in the browser for emoji (B-14, B-
 
 ## Resumption State
 
-Written 2026-11-28 at steering's /checkpoint (steering-020), at a seam after the release approval.
-
-- **Done.** Two passes. The first, at website `e97cc3b`, was NOT APPROVED (record `105686e2`). His rulings were recorded at `278545df`. The fix round pass at `4dcbf7d` is APPROVED FOR RELEASE (record `e2f21989`; plan R-44 and Status UAT Approved at `1901cd1c`). Steering has the devops spawn cue and UAT-6 and UAT-7. Steering routed UAT-6 to the planner. UAT-7 is answered by his standing ruling (`steering/020-rulings.md` block 2026-11-27T11:48Z, cited in block 2026-11-28T03:32Z); a later pass records that line under UAT-7.
-- **Next.** Nothing until the pipeline needs this stage. A change to production code after `4dcbf7d` expires this verdict, and a re-walk then runs at the new SHA on a rebuilt stack, with the rows its diff reaches. Any later plan revision is read as a diff from revision 13 (`46df734c`). Only a revision that changes a criterion, a milestone or a release condition this verdict verified expires it.
-- **Approach for a re-walk.**
-  - **Build.** `git archive <sha>` into the scratchpad, copy `website/.env.local` in without reading it, then `pnpm install --frozen-lockfile --prefer-offline` (scope MemoryMax 4G) and `pnpm build` (scope MemoryMax 6G).
-  - **Serve.** `systemd-run --user --unit=uat020-next ... next start -H 127.0.0.1 -p 3000`.
-  - **Database.** `tools/uat-local-stack.sh up`.
-  - **Walks.** `browser-walker` helpers, with the scripts under `verification/020/uat/walk/*/scripts/` and `fix-round/walk/*/scripts/`. The outside drop is `fix-round/look/outside-drop-*.js`.
-  - **Teardown.** `systemctl --user stop uat020-next`, then `uat-local-stack.sh down`, then delete the export.
-- **Trees.** Website `chain/020-slate-editor-rebuild` at `4dcbf7d`; read only, never moved. Nothing of this stage's is uncommitted, apart from the `INBOX.md` entry (2026-11-28, uat-hooks-020), left uncommitted by the inbox rule.
-- **Evidence.** All recorded under `verification/020/uat/`. Screenshots are untracked by ruling.
-- **Box.** The server is stopped, the container removed, the browser closed with no holder, the caches emptied, and the scratchpad empty.
-- **Questions out.** None open.
+Closed at devops Stage 1 (Committed); the last Resumption State is in record `b08de898`.

@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Parent: slate-editor-design-2026-11-25
-Status: Active
-Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). AN-9 (a) determined: the fence-member and redo costs are the prototype's; rebuild-clean-sel-fold (48eb60a's whole-line, dirty-path-free form with code state carried in the replacement, the selection line excepted) matches 48eb60a's selection 30 of 30 and is within base plus a quarter on edits (8 of 8), undo and redo (4 of 4 each). Point 9: on the `a` and empty fills at 200, -fold reads 2.00/1.99 pass operations a changed line and -sel (NM-26's stand-in) 1.00, not 3. AN-9 (b) and (c) held by planner-hooks-020 (F-19). Handed to planner-hooks-020."
+Status: Committed
+Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md); not yet released."
 ---
 
 # 020 — Analysis before code: the editor rebuild (plan 020 M1)
@@ -21,6 +21,7 @@ Status-Detail: "M1 of plan 020. AN-1 to AN-8 determined (folded at revision 4). 
 | 2026-11-26T03:54 | analyst-hooks-020 | Checkpoint at steering-020's ask: Resumption State written; two owner items with steering (its rulings block 03:53Z). |
 | 2026-11-26T03:56 | analyst-hooks-020 | Steering's rulings 03:55Z (`379adf04`) received: AN-8 point 3 revised (the iPhone route read from Apple's docs, re-fetched here, and WebKit; inference, not run on a device); AN-6 point 4's `> > pq` routed to the planner; gap 3 closed. |
 | 2026-11-26T06:09 | analyst-hooks-020 | AN-7 written (base, `changed`, `all`, a base supplement for the six rows its cap cut, and the engine-reading form with a paired fence control); AN-3 point 4 determined; AN-7's stop fires; gaps 1 and 2 closed (2 narrowed). Handed to the planner; the stop to steering. |
+| 2026-11-28T03:50 | devops-hooks-020 | Document closed. Status: Committed at devops Stage 1 for website master at 4dcbf7d; Resumption State replaced by its closing line (last at 8e7c9eb7) |
 
 ## Value Statement and Business Objective
 
@@ -697,24 +698,7 @@ Every run was network-isolated (`unshare -rn`) under a capped `systemd-run`.
 
 ## Resumption State
 
-Written 2026-11-26T10:10Z at a checkpoint (steering-020's ask). Repository agent-output, branch `master`.
-- **Done:** AN-1 to AN-8, and AN-9 (a) with its two follow-ups. Point 7 (`rebuild-clean-sel`) and point 8 (the redo follow-up,
-  `rebuild-clean-sel-fold`, within base plus a quarter on edits, undo and redo) are committed at `88cc811e`. The planner has
-  points 7 and 8, the latter by message at 10:1xZ.
-- **Held:** AN-9 (b) and (c), until plan revision 5 withdraws or re-aims them (planner-hooks-020, 06:2xZ, after critique F-19).
-- **Point 9 (13:39Z):** the operations-per-changed-line registration, harness `an9a-opcount.test.ts` added to the export (its `.txt`
-  copy is in `prototype/src/`), with captures `an9/an9a-opcount-*`. Sent to planner-hooks-020.
-- **Next:** none in this stage unless the planner commissions more. Possible asks: `blockQuote` lines folded (point 8, not
-  measured) and the revision-5 re-aim of (b) or (c).
-- **Nothing running:** units `analyst-020-an9a` to `-an9f` have ended.
-- **Uncommitted:** nothing of this stage. Nothing in the website tree was touched.
-- **Export kept:** `/tmp/claude-1000/-usr-local-bin-hooks-website/99eee77b-7357-4dac-8123-b78f394ccca0/scratchpad/ex/` (session
-  99eee77b's scratchpad). Its `src/components/SlateEditor/proto/` holds the prototype with every env-gated form
-  (`AN7_CODE`, `AN9_PROFILE`, `AN9_EMOJI_FORM` = `transforms`, `rebuild`, `rebuild-line`, `rebuild-clean`, `rebuild-clean-sel`,
-  `rebuild-clean-sel-fold`) and the AN-9 harnesses. `.txt` copies of each are in `verification/020/analysis/prototype/src/`.
-  This session's own scratchpad holds nothing to keep.
-- **Questions sent:** none open. The kernel memory kill at 07:51Z that steering raised was shown not to be this stage's run
-  (AN-9 point 7).
+Closed at devops Stage 1 (Committed); the last Resumption State is in record `8e7c9eb7`.
 
 ## Open Questions and Remaining Gaps
 

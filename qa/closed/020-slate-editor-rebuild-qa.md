@@ -3,8 +3,8 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Verified-At: "4dcbf7d — repos=website; M2 with the UAT fix round (e97cc3b..4dcbf7d): code review Round 2 (5b06c2e), Round 3 and its sub-entry (8aa08a7), and QA's three test-only commits (ad0d18e, c993b19, 4dcbf7d), read by code review (Reviewed-At 4dcbf7d); production byte-identical to 8aa08a7; plan revision 13. The earlier M2 verdict at e97cc3b (plan revision 8) is expired by this round"
-Status: QA Complete
-Status-Detail: "QA Complete for M2 with its UAT fix round at website 4dcbf7d (plan revision 13; e97cc3b..4dcbf7d). The suites, the sweep over the round's production diff and B-15 (0 of 20 at the fix, 8 of 20 at the base) all hold. QAF-25 is closed by QA's reviewed test-only commits. UAT's blocking release condition is B-14 at the fix SHA, with limbs (vi) to (viii)."
+Status: Committed
+Status-Detail: "Committed for website master at release tip 4dcbf7d (plan 020, devops Stage 1, deployment/020-slate-editor-rebuild-deployment.md). Post-deploy row B-8 is carried by handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md. Phase 3 writes its own release-tip record."
 Phase: 2
 ---
 
@@ -38,6 +38,7 @@ Phase: 2
 | 2026-11-27T22:04 | planner-hooks-020 (revision 13, record `223080f5`) | Phase 1 re-key, AC-2.6's click and arrow rows (D-12, D-13), before they are coded | Phase 1 re-key (§ Phase 1 re-key on revision 13). The oracle is read: Discord crosses an emoji in one press and replaces it on click, and `48eb60a` drops the key in each case. No test at `e97cc3b` drives a click or an arrow, so none is superseded. Obligations set: drive slate-react's real click and keydown handlers, read each press, with controls in both directions. B-14 re-specified to the click and arrow rows with an oracle limb. The revision 12 UAT-1 obligation is superseded. Register swept (B-9 to B-11 cleared; B-13's re-read trigger noted). QAF-24 LOW: the click's Backspace and Delete limbs have no captured Discord reading. |
 | 2026-11-27T23:18 | code-reviewer-hooks-020 (Round 2 APPROVED_WITH_COMMENTS at website `5b06c2e`, record `45b7bfb`, plan R-39) | Phase 2 on the UAT fix round's UAT-2 limb, `e97cc3b..5b06c2e` | Phase 2 refresh opened. The M2 verdict at `e97cc3b` is expired by the round's production change (`index.tsx` +13 and -3). Stage start re-derived: Reviewed-At `5b06c2e` and the chain branch at `5b06c2e`. TDD gate passed (implementation record `bb61f7da`, § TDD (this round): red 4 of 4 at `e97cc3b`, green at the fix). Status `Testing In Progress`. Steering's 22:14Z block names B-15 QA's read, so this pass runs it. |
 | 2026-11-28T02:39 | code-reviewer-hooks-020 (Reviewed-At `4dcbf7d`, records `45b7bfb`, `0037fd69`, `dcbe15e4`, `3d15358c`) | Phase 2 verdict on the UAT fix round, `e97cc3b..4dcbf7d` | **PASS at website `4dcbf7d`**, `QA Complete` (§ Phase 2 — the UAT fix round). Suites at `4dcbf7d`: offline 5,609 of 5,609, exit 0; Discord 41 of 41; typecheck and eslint 0. Sweep over the round's production diff (11 generated and 11 QA mutants): every survivor dispositioned. QAF-25 MEDIUM (the latest onChange had no assertion) is closed by QA's test-only commits `ad0d18e`, `c993b19` and `4dcbf7d`, which code review has read. B-15 EXECUTED and PASS by QA: 0 of 20 at the fix against 8 of 20 at the base, desktop layout, production builds. B-14 gains limbs (vi) to (viii) for UAT. One gate stop was disclosed. |
+| 2026-11-28T03:50 | devops-hooks-020 (Stage 1) | Close at Stage 1 | Document closed. Status: Committed for website master at 4dcbf7d. Register: every pre-release row terminal (deployment record § Stage 1); B-8 post-deploy, carried in full by handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md, its reader armed. Resumption State replaced (last at f226ed09; Phase 3 resumes from that record). |
 
 ## Method, and what this pass ran
 
@@ -1303,29 +1304,4 @@ This pass assumes Playwright's key delivery reaches React's nested-update path a
 
 ## Resumption State
 
-Written 2026-11-28T02:41 at steering's /checkpoint request (steering-020), at a seam: QA Phase 2 on M2's UAT fix round has closed.
-
-- **Done.**
-  - **Phase 1.** Done on plan revisions 1 to 8, then re-keyed on revisions 12 (`94ad70b1`) and 13 (`d9a52874`). B-8 was amended at `dacc399e` with M3's curly-quote limb; the base reading on production at `48eb60a` was U+0027 with the control firing.
-  - **Phase 2 on M2.** PASS at `e97cc3b` (record `95d3309e`). The UAT fix round's production change expired that verdict.
-  - **Phase 2 on M2's UAT fix round.** **PASS at website `4dcbf7d`, QA Complete** (§ Phase 2 — the UAT fix round; record `54050732`; plan row R-43 at `46df734c`). It covers `e97cc3b..4dcbf7d` on plan revision 13.
-    - B-15 was executed by QA: 0 of 20 at the fix against 8 of 20 at the base.
-    - QAF-25 MEDIUM is closed by QA's test-only commits `ad0d18e`, `c993b19` and `4dcbf7d`, read by code review (Reviewed-At `4dcbf7d`, records `dcbe15e4` and `3d15358c`).
-  - Findings this effort: QAF-1 to QAF-25. QAF-22, QAF-23 and QAF-24 (LOW) are parked under M2's cap (R-34, R-36).
-- **Next.**
-  - UAT walks B-14 at the fix SHA: rows (i) to (v) and limbs (vi) to (viii). It also holds this pass's Assumption Not Checked: human-paced typing, read by its page-error capture.
-  - Any later production change on the chain expires the verdict at `4dcbf7d`. A refresh pass sweeps that round's production diff alone (owner ruling).
-  - Phase 3 comes when devops requests it at release readiness (`~/.claude/agent-skills/stage-procedures/qa-phase-3.md`).
-- **Approach for a refresh or for Phase 3.**
-  - Re-use `verification/020/qa/phase2/fix-uat2/`:
-    - `suites/run-suites.sh <sha> <export> <out>`: export, install, offline suite, eslint, Discord, build, then typecheck;
-    - `suites/pass-set-compare.py`;
-    - `sweep/make-qa-mutants.py` and `make-r3-mutants.py` with `qa/phase2/sweep/run-sweep.sh`, run by a helper;
-    - `b15/run-b15.sh <fix-export> <base-export> <out> 10` with `FIXLABEL`, after `b15/rebuild-public-env.sh` on each export.
-  - Before a B-15 run, rebuild the export with the placeholder client values. A bare export's client fails env validation.
-- **Trees.**
-  - Website: branch `chain/020-slate-editor-rebuild`, HEAD `4dcbf7d` at writing. This session never moved the tree. Its commits there are test-only: `ad0d18e`, `c993b19`, `4dcbf7d`. Only the carried `.playwright-mcp/` is untracked.
-  - Record: this stage's documents and captures are committed. Nothing is mutated and unrestored. The four exports are removed, and no server is listening on 3131 or 3132.
-- **Evidence.** All of it is committed under `verification/020/qa/phase2/fix-uat2/`. No run is unrecorded.
-- **Scratchpad.** Nothing kept.
-- **Questions out.** None to the owner. Steering and UAT have this pass's hand-off (SendMessage, after `46df734c`).
+Closed at devops Stage 1 (Committed); the last Resumption State is in record `f226ed09`.
