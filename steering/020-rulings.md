@@ -1073,3 +1073,21 @@ Effect: D-9 is restated (a planner revision). Told: `planner-hooks-020` (fold OQ
 - **Covering cells:** 1248 name a kept case; 67 name a cover that its own unit scored below 7 (column "cover check" = `cover-below-7`);
   2 (ids 628, 800) name a case outside the pass, marked `unchecked`; 4 are `left unasserted`. Nothing is deleted on this. A deletion is
   a later chain's, behind a mutation re-run.
+
+## 2026-11-28T04:40Z — close-out of steering-020
+
+- **Chain closed.** Plan 020 Released (R-47 `bce4463c`), its documents in `closed/`, retrospective `949fcc31`, scoring `b33c49c6`,
+  readouts `d8da0128`. This block is the close-out commit.
+- **Box:** the export (920316 KB) and this thread's scratch files are removed; scratchpad 5020 → 4 KB. No 020 container. The `postgres:16`
+  and `mariadb` images predate the chain and are kept. `docker volume prune -f` reclaimed 49.05MB. `/var/tmp` holds no 020 capture.
+  Dead session dirs: 15 of 257 candidates were removed by literal path, `du -s /tmp/claude-1000` 2282244 → 2268724, and none was kept
+  only because a record cites it.
+- **Carriers still open, none this thread's:** B-8 `handoff/020-slate-editor-rebuild-post-deploy-b8-2026-11-28.md` (crontab reader
+  hourly at :37, gate.sh); 612ecc22 (report carrier; owner field with `TODO.md` § Take over the hooks fixer queue); b8d8f875,
+  260045f1, ffab0db5, bug-evaluation, 5b19c3e4 item 2; d065ca61 limb 1 (FYI lodged in `INBOX.md`). The retrospective awaits pi on his
+  word.
+- **Left in place:** the website local branch `chain/020-slate-editor-rebuild` at 4dcbf7d; the untracked `.playwright-mcp/` in the
+  website tree (the coordinator: stays); the untracked screenshots `verification/020/steering/arrow-oracle/*.png` (captured media);
+  `steering/selection-ledger/2026-11-28.md`, which any steering thread commits whole once the UTC day ends.
+- **Done in this act:** the docket `docket-020.md` and its `dockets.md` line are deleted, and the standing check is deleted. OWNER-QUEUE
+  has no section of this thread's. The coordinator is told this thread is ready to stop.
