@@ -144,3 +144,18 @@ walk runners". **Chosen: research first**, by selection; ledger block "2026-11-2
 Pipeline: research first (steering.md, Scoping determination), one ID-less research document under `research/`, researcher
 `researcher-hooks-walk-runner`, brief `steering/hooks-cleanup-briefs/researcher-walk-runner.md`. No plan, no ID. The other two builds stay
 queued on the carrier.
+
+## 2026-11-28T22:39:23Z — SELECTION: build a small shared walk harness (research Option 2)
+
+Options (this thread's text, from `research/hooks-walk-runner-2026-11-28.md` § Options): "Agent: build a small shared harness (Recommended)"
+(one record tool for the setup every chain rewrites: a pinned browser, signed-out and signed-in profiles with a sign-in check, results as
+pass or fail per step; each chain keeps its own steps; similar record tools cost about $19 to $32 here) / "Agent: harness, then the
+save-flow runner" / "Agent: adapt Statbot's runner" (about $1,485) / "Agent: build nothing". **Chosen: the small shared harness**, by
+selection; ledger block "2026-11-28T22:39Z — steering-hooks-cleanup". Words his: none. The Save-flow runner is therefore not built (OQ-2
+answered by his choice of Option 2 over 3).
+Premises (a `general-purpose-sonnet` refutation, this turn): R-1 PARTLY — run: `agent-run.js` exits 1 "target is outside
+https://statbot.net" for a hooks.gg target, by an origin allowlist (`runArgs.js`, `egress.js` `ENVIRONMENTS`), no browser started; R-2
+CONFIRMED from code (17 commands in `commands.js` `SCHEMAS`, none clicks, types or reads the page); R-3 CONFIRMED from code, narrowed:
+the save itself is HTTP, the socket carries the update notice (`usePusher.ts`), which the option text states; P-4 CONFIRMED (41 `walk*`
+folders, 9 sampled: launch and helpers re-pasted, `closeModal` in 32 scripts); C-1 CONFIRMED (python `sqlite3` read-only over
+`~/.claude/tools/economics.db`: 63 browser-walker transcripts, $36.45 list, 2026-11-11 to 2026-11-28).
