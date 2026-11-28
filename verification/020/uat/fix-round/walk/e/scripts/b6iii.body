@@ -1,0 +1,6 @@
+await reset(); out.iii={clearAttempts:await clr()};
+await paste(T); await sleep(1500);
+Object.assign(out.iii,await rec()); await page.screenshot({path:W+'B6-iii-editor.png'});
+const j=await readJson(); out.iii.saved=j.content; out.iii.savedEqualsText=(j.content===T); out.iii.errs=errsNow();
+return out;
+}

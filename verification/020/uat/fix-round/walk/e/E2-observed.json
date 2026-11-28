@@ -1,0 +1,14 @@
+{"step":"E2","build":"4dcbf7d http://127.0.0.1:3000/message/m/new (fresh tab per run; A runs reloaded with beforeunload accepted, then B-11-A2-after-reload.js)",
+"A":{
+"K1a":{"expected":">>> za","zLine":["za"],"json":">>> za","afterReloadFirst3":[">>> za","a","a"],"lines":2000,"errs":[],"result":"PASS"},
+"K1b":{"expected":">>> zabc","zLine":["zabc"],"json":">>> zabc","afterReloadFirst3":[">>> zabc","a","a"],"lines":2000,"errs":[],"result":"PASS"},
+"K2":{"expected":"```z","zLine":["```z"],"caretAfterZ":{"line":2,"offset":4,"atEnd":true},"json":"```z","afterReloadFirst3":["a","a","```z"],"lines":2000,"errs":[],"result":"PASS"},
+"K3":{"expected":"``z","zLine":["``z"],"caretAfterZ":{"line":2,"offset":3,"atEnd":true},"json":"``z","afterReloadFirst3":["a","a","``z"],"lines":2000,"errs":[],"result":"PASS"},
+"K4":{"expected":"a🙂`z","zLine":["a\\n\\uFEFF\\n`z"],"caretAfterZ":{"line":0,"offset":3,"atEnd":true},"json":"a🙂`z","afterReloadFirst3":["a🙂`z","a🙂","a🙂"],"lines":200,"errs":[],"result":"PASS"}},
+"B":{
+"K1a":{"expected":">>> a","jsonLine":">>> a","lines":2000,"errs":[],"result":"PASS"},
+"K1b":{"expected":">>> abc","jsonLine":">>> abc","lines":2000,"errs":[],"result":"PASS"},
+"K2":{"expected":"```","jsonLine":"```","lines":2000,"errs":[],"result":"PASS"},
+"K3":{"expected":"``","jsonLine":"``","lines":2000,"errs":[],"result":"PASS"},
+"K4":{"expected":"a🙂`","jsonLine":"a🙂`","lines":200,"errs":[],"result":"PASS"}},
+"source":"values returned by run-code of scripts/B-11-K*-A/B.js and B-11-A2-after-reload.js, written with Write; screenshots B-11-K*-A-afterz.png"}

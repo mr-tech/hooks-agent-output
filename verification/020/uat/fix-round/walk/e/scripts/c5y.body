@@ -1,0 +1,13 @@
+await page.keyboard.press('Escape');
+await openEd(); await sleep(500);
+const cands=await page.evaluate(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const o=[];while(n=w.nextNode()){const t=n.textContent.trim();const p=n.parentElement;if(t.length>=3&&p.offsetParent&&!p.closest('[data-slate-editor],.cm-editor,[role=menu],[role=dialog]')){const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect();if(b.width>10&&b.y>=0&&b.y<700&&b.x>=0&&b.x<1200)o.push({t:t.slice(0,30),tag:p.tagName,x:b.x+b.width/2,y:b.y+b.height/2});}}return o.slice(0,25)});
+const res=[];
+for(const c of cands){
+  await openEd(); await sleep(300);
+  await page.mouse.move(c.x,c.y); await page.mouse.down(); await sleep(150);
+  const stay=await page.locator(ED).count(); await page.mouse.up(); await sleep(200);
+  res.push([c.t,c.tag,Math.round(c.x),Math.round(c.y),stay]);
+  if(stay) break;
+}
+return {res,errs:errsNow()};
+}

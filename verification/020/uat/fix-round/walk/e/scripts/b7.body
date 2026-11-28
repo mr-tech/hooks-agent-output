@@ -1,0 +1,18 @@
+await page.keyboard.press('Escape');
+const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();
+await page.getByRole('button',{name:'Edit',exact:true}).click(); await page.getByRole('button',{name:'JSON',exact:true}).click(); await sleep(500);
+await page.locator('.cm-content').click(); await page.keyboard.press('Control+a'); await page.keyboard.insertText('{"content":"seed","components":[],"flags":0,"embeds":[{"description":"seed"}]}');
+await page.getByRole('button',{name:'Load',exact:true}).first().click(); await sleep(400);
+await page.locator('button.bg-red-500').first().click(); await sleep(1500);
+const E2=()=>page.locator('[data-slate-editor="true"]').first();
+if(!(await page.locator('[data-slate-editor="true"]').count())){
+  const art=page.locator('article.discord-visualizer__embed-wrapper').first();
+  await art.locator('button',{hasText:/^seed$/}).first().click(); await sleep(1500); }
+out.editorLabel=await E2().getAttribute('aria-label');
+for(let i=0;i<4;i++){ await E2().click(); await sleep(400); await page.keyboard.press('Control+a'); await sleep(400); await page.keyboard.press('Delete'); await sleep(500); if((await E2().evaluate(e=>e.innerText)).replace(/[﻿\n]/g,'')==='') {out.clearAttempts=i+1;break;} }
+await page.keyboard.type('it’s'); await sleep(900);
+out.editorText=await E2().evaluate(e=>e.innerText.replace(/﻿/g,''));
+await page.screenshot({path:W+'B7-editor.png'});
+const j=await readJson(); const d=j.embeds&&j.embeds[0]&&j.embeds[0].description; out.description=d; out.codePointsHex=[...d].map(c=>c.codePointAt(0).toString(16).padStart(4,'0')); out.equalsExpected=(d==='it’s'); out.content=j.content;
+out.errs=errsNow(); return out;
+}

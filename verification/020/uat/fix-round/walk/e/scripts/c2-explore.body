@@ -1,0 +1,12 @@
+await page.keyboard.press('Escape');
+const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();
+await reset();
+await page.keyboard.type('abcd'); await sleep(300);
+await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await sleep(200);
+const sel=await page.evaluate(()=>{const s=getSelection();return {anchor:s.anchorNode.textContent,off:s.anchorOffset,coll:s.isCollapsed}});
+const btn=page.locator('button.font-twemoji'); const bc=await btn.count();
+await btn.first().click(); await sleep(1200);
+const pk=await page.evaluate(()=>{const all=[...document.querySelectorAll('[role=dialog],[role=listbox],[class*=picker],[class*=Picker]')].map(e=>e.tagName+':'+e.className.toString().slice(0,50)); const imgs=[...document.querySelectorAll('img[alt*="slate_oracle"],[title*="slate_oracle"],[aria-label*="slate_oracle"],[data-name*="slate_oracle"]')].map(e=>e.outerHTML.slice(0,200)); return {all,imgs}});
+await page.screenshot({path:W+'C2-explore-picker.png'});
+return {sel,bc,pk,errs:errsNow()};
+}

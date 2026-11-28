@@ -1,0 +1,6 @@
+await sleep(2500);
+await openEd(); await sleep(1200);
+out.ii=await rec(); await page.screenshot({path:W+'B6-ii-editor.png'});
+const j=await readJson(); out.ii.saved=j.content; out.ii.savedEqualsText=(j.content===T); out.ii.errs=errsNow();
+return out;
+}

@@ -1,0 +1,12 @@
+{"build":"4dcbf7d","script":"scripts/part1.js (limbs iv and v there failed on key names 'Left'/'Right', rerun in B14-part1b-observed.json)",
+"i":{"imgBox":{"x":451.83,"y":594,"w":22,"h":22},"clickCentre":[462.83,605],"selectionAfterClick":{"collapsed":false,"string":"U+FEFF","anchor":"#text 'a' (SPAN) off 1","focus":"#text 'b' off 0"},"selectedStyle":{"imgClass":"discord-visualizer__emoji","outline":"rgba(0,0,0,0) none 3px","boxShadow":"none","bg":"transparent","parentClass":"inline-element inline-void","parentBoxShadow":"none"},"savedAfterV":"avb","expected":"avb","caretAfterReopen":"collapsed, 'avb' offset 3 (end)","savedAfterReopenZ":"avbz","expectedZ":"avzb"},
+"ii":{"selectionAfterClick":"same as i","selectedStyle":"same as i (no outline, no shadow)","savedAfterBackspace":"ab","expected":"ab","caretAfterReopen":"'ab' offset 2 (end)","savedAfterReopenZ":"abz","expectedZ":"azb"},
+"iii":{"selectionAfterClick":"same as i","selectedStyle":"same as i","savedAfterDelete":"ab","expected":"ab","caretAfterReopen":"'ab' offset 2 (end)","savedAfterReopenZ":"abz","expectedZ":"azb"},
+"vi-down":{"text":"x / a🙂b","caretBeforeEndOfLine0":"'x' off 1","caretAfterArrowDown":"line 1 text node 'a' off 1 (after a, before the picture)","editorLines":["x","aq\n\nb"],"saved":"x\naq🙂b","imgs":1},
+"vi-up":{"text":"a🙂b / x","caretBeforeEndOfLine1":"'x' off 1","caretAfterArrowUp":"line 0 text node 'a' off 1 (after a, before the picture)","editorLines":["aq\n\nb","x"],"saved":"aq🙂b\nx","imgs":1},
+"vii-right":{"imgBox":{"x":451.83,"w":22},"clickX":475.33,"clickY":605,"offsetFromRightEdge":1.5,"selectionAfterClick":"'b' off 0 collapsed","saved":"a🙂kb","imgsAfter":1},
+"vii-left":{"clickX":450.33,"clickY":605,"offsetFromLeftEdge":-1.5,"selectionAfterClick":"'a' off 1 collapsed","saved":"ak🙂b","imgsAfter":1},
+"viii-centre":{"bBox":{"left":473.83,"right":482.28,"w":8.45},"clickX":478.05,"saved":"a🙂bn🙂c","selectionAfterClick":"'b' off 1"},
+"viii-leftthird":{"clickX":475.52,"saved":"a🙂nb🙂c","selectionAfterClick":"'b' off 0"},
+"viii-rightthird":{"clickX":480.59,"saved":"a🙂bn🙂c","selectionAfterClick":"'b' off 1"},
+"pageerrors":[],"consoleErrors":[],"roleAlerts":[]}

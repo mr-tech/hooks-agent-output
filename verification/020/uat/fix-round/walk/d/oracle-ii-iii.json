@@ -1,0 +1,5 @@
+{"channel":"https://discord.com/channels/1566742402180456559 (#emoji-announcement-assets), message box, nothing sent, box cleared at end (text is only U+FEFF)",
+"setup":"insertText a🙂b -> textContent 'a:slight_smile:\\uFEFFb', 1 img (alt :slight_smile:); real mouse click on image centre; selection after click non-collapsed, anchor 'a' off 1",
+"ii_backspace":"ab","ii_backspace_then_z":"azb","iii_delete":"ab","iii_delete_then_z":"azb",
+"expected":{"ii":"ab","ii_z":"azb","iii":"ab","iii_z":"azb"},
+"screenshots":["oracle-backspace.png","oracle-delete.png"]}

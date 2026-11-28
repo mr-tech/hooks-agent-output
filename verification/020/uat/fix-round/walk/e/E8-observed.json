@@ -1,0 +1,10 @@
+{"step":"E8","build":"4dcbf7d content editor, content a🙂b c",
+"a_selection_a_to_b_press_on_picture_drag_to_after_c":{"selection":{"text":"a\\uFEFFb","imgsInRange":1,"collapsed":false},"from":{"x":462.828125,"y":341},"to":{"x":491.48046875,"y":340.5},
+ "dragEvents":["dragstart:text/html|text/plain","dragover:text/plain|text/html|application/x-slate-fragment","drop:text/plain|text/html|application/x-slate-fragment"],
+ "editorAfterDrop":"ab c[IMG]","savedAfterDrop":"ab c🙂","savedAfterZ":"ab c🙂z","errors":{"pageerrors":[],"consoleErrors":[]},"walkB":"ab c🙂 (same)"},
+"b_press_on_letter_b":{"from":{"x":477.0546875,"y":340.5},"dragEvents":["dragstart:text/html|text/plain","dragover:text/plain|text/html|application/x-slate-fragment","drop:text/plain|text/html|application/x-slate-fragment"],
+ "editorAfterDrop":" ca[IMG]b","savedAfterDrop":" ca🙂b","savedAfterZ":" ca🙂bz","expected":" ca🙂b then  ca🙂bz","errors":{"pageerrors":[],"consoleErrors":[]}},
+"c_click_picture_alone_then_drag_to_after_c":{"afterClick":{"collapsed":false,"anchor":"#text \"a\" in SPAN","off":1},"dragEvents":["dragstart:text/html|text/plain","dragover:text/plain|text/html|application/x-slate-fragment","drop:text/plain|text/html|application/x-slate-fragment"],
+ "editorAfterDrop":"ab c[IMG]","imgs":1,"savedAfterDrop":"ab c🙂","savedAfterZ":"ab c🙂z","errors":{"pageerrors":[],"consoleErrors":[]},
+ "walkA":"no dragstart, text unchanged (a🙂b c); this build: dragstart fired, text changed to ab c🙂"},
+"source":"run-code returns of scripts/b8.js, b8b.js, a-run7ii.js (copy of walk A run7ii.js), written with Write; screenshots B8-*-editor.png B8b-*-editor.png A7ii-*-editor.png"}

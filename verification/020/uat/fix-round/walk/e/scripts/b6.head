@@ -1,0 +1,5 @@
+const T='> q\n>>> r\ns\n```\n🙂\n```\na🙂\nit’s';
+const rec=async()=>({lines:await ed().evaluate(e=>[...e.children].map(c=>{const cs=getComputedStyle(c);const cls=c.className.toString();return {cls,text:c.innerText.replace(/﻿/g,'').replace(/​/g,''),imgs:c.querySelectorAll('img').length,kind:/quote/i.test(cls)?'quote':/code/i.test(cls)?'code':'plain',borderLeftW:cs.borderLeftWidth,mono:/mono|courier|consolas/i.test(cs.fontFamily)}})),imgsTotal:await ed().evaluate(e=>e.querySelectorAll('img').length)});
+const clr=async()=>{ for(let i=0;i<4;i++){ await ed().click(); await sleep(400); await page.keyboard.press('Control+a'); await sleep(400); await page.keyboard.press('Delete'); await sleep(500); if((await ed().evaluate(e=>e.innerText)).replace(/[﻿\n]/g,'')==='') return i+1; } return -1; };
+await page.keyboard.press('Escape');
+const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();

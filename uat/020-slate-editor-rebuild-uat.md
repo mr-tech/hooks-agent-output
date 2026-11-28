@@ -2,10 +2,10 @@
 ID: 020
 Origin: 020
 UUID: 4b7e19c2
-Status: UAT Failed
-Status-Detail: "NOT APPROVED at website e97cc3b (plan revision 10). Register B-14 fails: a keystroke after clicking an emoji picture is dropped, the lost keystroke the value statement rules out. B-13 fails on its emoji drags, and B-3 misses its frame prediction. Both B-14 and B-13 read the same on production (48eb60a). Routed to the implementer through steering; the walk re-runs at the fix's SHA."
-Verified-At: "e97cc3b — repos=website; production byte-identical to code review's approved e75fb7c (git diff --quiet e75fb7c e97cc3b outside __tests__, exit 0), the tree QA Phase 2's verdict names; plan revision 10 (record cba39e48)"
-Release-Decision: NOT APPROVED
+Status: UAT Complete
+Status-Detail: "APPROVED FOR RELEASE at website 4dcbf7d (plan revision 13), § Fix round pass. Every pre-release register row is terminal; B-14 passes, with the Discord-box oracle. UAT-6 (the value statement's speed figure; parity with production) goes to the planner and does not gate the release. Next: devops Stage 1."
+Verified-At: "4dcbf7d — repos=website; code review APPROVED Round 3 and QA Phase 2 QA Complete both at 4dcbf7d (record 54050732); plan revision 13 (record 46df734c). The pass at e97cc3b (NOT APPROVED, record 105686e2) is kept below as written"
+Release-Decision: APPROVED FOR RELEASE
 ---
 
 # UAT Report: 020 — The editor rebuild (the website's Slate layer on Discord's model)
@@ -22,6 +22,142 @@ Release-Decision: NOT APPROVED
 |------|---------------|---------|---------|
 | 2026-11-27T14:06 | steering-020 (brief `steering/020-brief-uat.md`) | UAT on M2: walk the register's blocking release conditions B-1 to B-7 and B-10 to B-14, and the Assumption Not Checked lines routed here | Walked at website `e97cc3b` on a local production build: three browser-walker runs and one look of my own. B-14 FAILs: a keystroke after clicking an emoji picture is dropped. B-13 FAILs on its emoji drags, and B-3 misses its 16 ms prediction. B-14 and B-13 read the same on production. Every other row PASSes. **UAT Failed, NOT APPROVED**; routed to the implementer through steering. Disclosed: the record's stamp gate refused this row's first, typed stamp; it was replaced by the `date -u` minute. |
 | 2026-11-27T16:33 | steering-020 (his rulings, block 2026-11-27T16:32Z, record `d94f1956`) | Record his answers to this document's routes | UAT-5 is retired to its disposition line: not a workaround. UAT-1 goes to an implementer fix round on Opus, which waits on his launch; B-14 is re-walked at the fix's SHA once code review and QA re-verdict it. UAT-3 takes the planner's wording at its next pass. The release decision is unmoved: NOT APPROVED at `e97cc3b`. |
+| 2026-11-28T03:29 | qa-hooks-020 (QA Phase 2 PASS on the UAT fix round at `4dcbf7d`, record `54050732`) | Re-walk B-14 at the fix SHA, with its oracle limb and limbs (vi) to (viii); close QA's human-pace assumption | Fix round pass (§ Fix round pass at website `4dcbf7d`). The fix's production diff reaches every text write, so every saved-text row was re-walked, not B-14 alone. All pass; B-13's drop from outside is executed (by `Input.dispatchDragEvent`). **UAT Complete, APPROVED FOR RELEASE** at `4dcbf7d`. UAT-6 MEDIUM: typing parity with production (72.05 against 72.0 ms), so the plan's "faster" figure is wrong. UAT-7 INFO discloses a refused `grep` re-issued in a walker. |
+
+## Fix round pass at website `4dcbf7d` (2026-11-28)
+
+This section is the current verdict. The sections after it record the pass at `e97cc3b` as written (record `105686e2`).
+
+### Stage start and the tree
+
+- **Stage start.** QA's committed Phase 2 verdict on the UAT fix round, `qa/020-slate-editor-rebuild-qa.md` at record `54050732`:
+  - `QA Complete`, `Verified-At: 4dcbf7d`, plan revision 13;
+  - registered in the plan as R-43 (`46df734c`).
+
+  Code review is `APPROVED`, Round 3, `Reviewed-At: 4dcbf7d`. QA's message naming this stage was the handoff, not the start.
+- **Tree, re-derived.** The shared tree reads `4dcbf7d` on the chain branch. The production diff `e97cc3b..4dcbf7d` is 5 files under `src/components/SlateEditor/` (`git diff --stat`, `__tests__` excluded):
+  - the text is now reported from the change handler (`1879fb1`);
+  - a click on an emoji selects it and arrows cross it (`7345e2b`).
+
+  The first change reaches every flow that writes text, so every row reading saved text was re-walked, not B-14 alone. Any change to production code after `4dcbf7d` expires the predecessor verdicts and this one.
+- **Plan.** Read at revision 13 (`46df734c`): AC-2.6's click and arrow rows (D-12, D-13), D-9's value sentence, and the stated limits X-21 and X-22.
+- **Build.**
+  - **Install and build.** A `git archive` export of `4dcbf7d` with its own install, given a copy of `.env.local` whose values were not read. `pnpm build` ran capped at MemoryMax 6G and exited 0, BUILD_ID `N4d7bVzb610ZdX1wi-_Eh0` (`fix-round/build-4dcbf7d.log.txt`).
+  - **Server.** `next start` on 127.0.0.1:3000 as the user unit `uat020-next`.
+  - **Database.** `uat-local-stack.sh up`, the next id 900000000000001 (`fix-round/stack-up.txt`).
+  - **Walks.** Three `browser-walker` runs, D, E and F, in a desktop layout of width 1280 or more, with page-error capture on every page. I added one look of my own.
+
+### Flow Execution at `4dcbf7d`
+
+Evidence is under `verification/020/uat/fix-round/`.
+
+| Flow | Action | Expected | Observed | Result |
+|------|--------|----------|----------|--------|
+| B-14 (i) | click the picture in `a🙂b`, `v`, then `z` | `avb`, then `avzb` | `avb`, then `avzb` (`walk/d/B14-part1b-observed.json`) | PASS |
+| B-14 (ii) | click, Backspace, then `z` | `ab`, then `azb` | `ab`, then `azb` | PASS |
+| B-14 (iii) | click, Delete, then `z` | `ab`, then `azb` | `ab`, then `azb` | PASS |
+| B-14 selection | after the click | the emoji selected | an expanded range over the void; the picture shows the browser's selection highlight (`walk/d/i-v-after-click.png`) | PASS |
+| B-14 (iv) | End, Left, Left, `y` | `ay🙂b` | `ay🙂b` | PASS |
+| B-14 (v) | Home, Right, Right, `w` | `a🙂wb` | `a🙂wb` | PASS |
+| B-14 (vi) | Down from `x` onto `a🙂b`, `q`; Up likewise | the key lands | `x\naq🙂b`; `aq🙂b\nx` (`B14-part1-observed.json`) | PASS |
+| B-14 (vii) | click 1.5 px right of the picture, then left of it; `k` | the key lands | `a🙂kb`; `ak🙂b` | PASS |
+| B-14 (viii) | click on `b` in `a🙂b🙂c` (centre, left third, right third); `n` | lands at the click | `a🙂bn🙂c`, `a🙂nb🙂c`, `a🙂bn🙂c` | PASS |
+| B-14 oracle (QAF-24) | Discord's box on the test server, unsent: click the image, then Backspace or Delete, then `z` | `ab`, then `azb` | `ab`, then `azb`, for both (`walk/d/oracle-ii-iii.json`) | PASS |
+| B-1, B-2 | walk A's rows A1 to A3 and A5 | as at `e97cc3b` | the same (`walk/d/A1-A3`, `A5-observed.json`) | PASS |
+| CR ANC | walk A's A6, Backspace and Enter defaults | as at `e97cc3b` | the same (`A6-observed.json`) | PASS |
+| B-13 text drags | A7i, A7iv; E8b, a range grabbed by a letter | as at `e97cc3b` | the same (`A7i`, `A7iv`, `walk/e/E8-observed.json`) | PASS |
+| B-13 outside drop | a native drop of `hello` between `x` and `y` (`Input.dispatchDragEvent`), then `z` | lands at the drop point; `z` after it | `xhelloy`, then `xhellozy`, 0 errors; production reads the same (`look/outside-drop-results.json`) | PASS |
+| B-13 picture alone (X-22 (a)) | click the picture, drag it after `c` | recorded | a drag now starts, and `a🙂b c` becomes `ab c🙂`, then `ab c🙂z`: the emoji moves (`E8-observed.json`) | X-22 (a) no longer arises |
+| B-13 range grabbed by its picture (X-22 (b)) | as walk B's B8 | recorded | `ab c🙂`, as before, and as production (`walk/c/C4`) | stated limit X-22 (b) |
+| B-6 | A9, typed curly quotes; E7, `it’s` in an embed | U+2019 and the others kept | kept (`A9`, `E7-observed.json`) | PASS |
+| B-10 | A10 | img per line `[0,1]`; code text in the preview | the same (`A10-observed.json`) | PASS |
+| B-11 | A11, wasm aborted | as at `e97cc3b` | the same: one init-failure line, the network error, 0 page errors; the control shows a picture (`A11-observed.json`) | PASS |
+| B-12 | comparators | planted: case 104 only; real: 0 of 786 | the same, on a rerun after one run's harness clear failed at case 37 (`A12-observed.json`) | PASS |
+| B-4 | 019's K1a to K4, A and B runs, with the reload | as at `e97cc3b` | all 10 runs equal, 0 page errors (`E2-observed.json`) | PASS |
+| B-4 undo and redo | 1,000 `a🙂` lines, a fence on line 2 | text kept, no error | kept, with each step's sha256 equal to walk B's. Settle: 69, 65 and 230 ms; undo 1,914 ms; redo 576 ms (`E3-observed.json`) | PASS |
+| B-7 | `run-paste`, `run-drag`, `b1-firefox` | as walk B | equal (`E4-observed.json`) | PASS |
+| B-7 caret walk | `gt-caret-walk.js`, three runs | rows consistent; no #185 | 30 rows: Ctrl+Home reaches line 0, `>` makes `>>> a`, and `z` lands on line 0 (at `e97cc3b` the walk's Ctrl+Home missed). No #185 | PASS |
+| B-5 | sign-in, cookie fixture, test server, New Message; picker in content, code and quote lines | the text form at the caret | `ab<:slate_oracle:1574460051593240606>cd`; fence `x<…>y`; `> p<…>q`; 0 errors (`E9-observed.json`) | PASS |
+| Flow: fresh load | E6: load against reload against paste | identical | identical (`E6-observed.json`) | PASS |
+| Flow: escaped emoji | E5: `\🙂x`, Delete, then `z` | `🙂x`, then `z🙂x` | the same (`E5-observed.json`) | PASS |
+| QA's ANC, human pace | E10, signed in: 458 keys at ~120 ms, then 586 keys at ~51 ms, mixed structure | no #185, no page error, no fallback | none of the three (`E10-observed.json`) | PASS |
+| B-3 timing | E1; then F's alternating runs: local, production, local, production, at width 1400 | recorded (X-21) | E1: 60 to 146 ms. F, medians of 20 keys each: **local 72.05 ms, production 72.0 ms**, at a load of 2.0 to 2.3 (`walk/f/*-observed.json`) | X-21; finding UAT-6 |
+
+Instrument notes:
+- **B-14's follow-up `z`, my brief's error.** The brief said to reopen the editor after the JSON read. Reopening puts the caret at the end, giving `avbz`, `abz` and `abz`. Typed straight after, as the row means, `z` lands as predicted (`B14-part1b-observed.json`). This was the brief's error, not the build's.
+- **Page errors.** None in any step of D, E or F. No #185, "Maximum update depth" or `[role=alert]` fallback was seen anywhere. The console held only the build's two Speed Insights 404s per load.
+
+### Register at `4dcbf7d`
+
+Authority: QA's register, re-read at this write (`qa/020-slate-editor-rebuild-qa.md`, record `54050732`).
+
+| Row | Terminal state |
+|---|---|
+| B-1, B-2, B-4, B-5, B-6, B-7, B-10, B-11, B-12 | EXECUTED 2026-11-28 at `4dcbf7d`, PASS |
+| B-14 | EXECUTED 2026-11-28, PASS: limbs (i) to (viii) and the oracle limb |
+| B-13 | EXECUTED 2026-11-28. The text drags and the drop from outside PASS. The picture-alone limb now moves the emoji, which is the row's original prediction. A range grabbed by its picture stays stated limit X-22 (b) (QA, closed) |
+| B-3 | Closed by QA as stated limit X-21. Re-read here at parity with production; the figure X-21 quotes is UAT-6 |
+| B-15 | EXECUTED by QA, PASS (its register; steering block 22:14Z). Corroborated here: no #185 in any walk |
+| B-8 | post-deploy-observable, QA's row with the D-8 limb. Approved conditionally; it gates nothing of the release act. Its carrier is the handoff devops writes at Stage 1 |
+| B-9 | WITHDRAWN at minting |
+
+The assumption QA routed here (human-paced typing on the desktop layout reaching #185) is closed **TRUE**, by E10.
+
+### Findings at `4dcbf7d`
+
+UAT-6 MEDIUM — `agent-output/planning/020-slate-editor-rebuild.md`, Value Statement (D-9) and X-21
+- **What.** At the release tree, a keystroke in a 2,000-line description costs the same as production. On alternating runs, the medians were 72.05 ms local and 72.0 ms production (walk F). The plan states "about 46 to 63 ms from key to screen, faster than the released editor's 60 to 83 ms", and X-21 gives "the rebuild is faster" as its reason. Those were `e97cc3b`'s single readings, not taken in one session with production's; the cause of the difference is not established.
+- **Effect.** No release criterion requires the browser figure: B-3 is a stated limit, and AC-2.10 is met in node. "Not a regression" still holds, because the two are at parity. The sentence is wrong, and the release notes must not claim faster typing.
+- **Routed.** To the planner, through steering: restate D-9's figure and X-21's reason to the `4dcbf7d` reading. The wording was his selection (D-9), so whether the restatement needs him is steering's call.
+
+UAT-7 INFO — disclosure of a refused command in walk E
+- **What.** The walker's `grep` for 019's cookie fixture note was refused by `secret-file-gate-hook`. The refusal named `preview-image-generator/.github/workflows/prod.yml`, which the command never targeted. A first re-issue with `grep -l` on relative paths was refused too. A second, with `grep -l` on absolute paths, was allowed. The walker then read the permitted note (`019/uat/walk/B-4-observed.json`) with Read. No secret was read.
+- **Routed.** This is a re-issue in the form that shows the control its true target (CLAUDE.md), disclosed here. It is reported to him through steering for his ruling, as UAT-5 was.
+
+UAT-1 HIGH and UAT-2 MEDIUM RESOLVED at `4dcbf7d`: B-14 and B-15 PASS, and no #185 appears in any walk. UAT-3 and UAT-4 were dispositioned by the plan as X-21 and X-22 (revision 11). X-22 (a) no longer arises.
+
+### Release Decision at `4dcbf7d`
+
+**Final Status**: APPROVED FOR RELEASE
+
+**Rationale.**
+- **Predecessor verdicts.** Code review APPROVED at `4dcbf7d`, and QA Phase 2 is QA Complete at `4dcbf7d`, with B-15 executed.
+- **Register.** Every pre-release row is now terminal: executed and passed, closed by QA as a stated limit, or withdrawn.
+- **The value statement is delivered in a real browser:**
+  - structure kept after every edit;
+  - no error at script or human pace;
+  - no lost keystroke on any route walked, including the emoji click that failed at `e97cc3b`;
+  - loads equal to typing.
+
+  Its remaining limits are the plan's own: X-21 and X-22 (b). The speed sentence's figure is wrong (UAT-6), but the claim it backs, no slower than today, holds.
+- **Tree identity.** The verdict is reached at website `4dcbf7d`, plan revision 13. Any change to production code expires the code review and QA verdicts and this one.
+
+**Recommended Version**: none to bump. The package has no `version` field. As a change it is minor.
+
+**Key Changes for Changelog** (these replace the list at `e97cc3b`):
+- The message editor keeps code blocks, quote lines and emoji right after every edit, with no "Could not completely normalize" error on long messages.
+- Clicking an emoji selects it: typing replaces it, and Backspace or Delete removes it. Arrow keys cross an emoji in one press. Both work as in Discord's box.
+- Select-all then Delete over a quote line now clears it, and a paste after it no longer doubles the marker.
+- Curly quotes (‘ ’ “ ”) are kept as typed, pasted or loaded.
+- Emoji are recognised per line, as in Discord's box.
+- Delete before a `\` that escapes an emoji at a line's start leaves the caret where the `\` was.
+- A drag inside the editor inserts what a copy of the range would write, and a single emoji can now be dragged.
+- A rare "Maximum update depth" error while typing is fixed.
+- No operator-visible signal changed.
+
+### Next Actions at `4dcbf7d`
+
+*Point-in-time list — later stage documents are authoritative on these items' current state.*
+- **Devops** prepares the release: Stage 1, with QA Phase 3 on the tip. B-8's handoff is written at Stage 1.
+- **Steering** routes UAT-6 to the planner and UAT-7 to him.
+- **Set up and removed.**
+  - The `uat020-next` unit was stopped, leaving no listener on port 3000.
+  - `hooks-postgres-local` was removed (0 containers), and with it local message 900000000000001 and the sign-in rows.
+  - The export was deleted, and the scratchpad is empty.
+  - The stage Chrome was closed with no holder on the profile lock. The caches were emptied, and the page files of this pass were deleted.
+  - The test account's local session cookies on 127.0.0.1 stay in the profile, dead with their database.
+  - The `message` and `messageDrafts` keys were cleared on both origins.
+  - Nothing was saved on production, and nothing was sent in Discord.
 
 ## Stage start and the tree
 
@@ -186,6 +322,8 @@ The caret and drag rows of AC-2.6 do not hold in the browser for emoji (B-14, B-
 **Drift detected.** None in scope: no surface changed outside the editor, and the class contract is identical to production (B-1's style row). The gaps are claimed behaviours that the node drive could not reach.
 
 ## Release Decision
+
+*Reconciled 2026-11-28: superseded by § Release Decision at `4dcbf7d` above. This section is the decision at `e97cc3b` as written (record `105686e2`).*
 
 **Final Status**: NOT APPROVED
 

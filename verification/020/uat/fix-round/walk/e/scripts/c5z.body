@@ -1,0 +1,16 @@
+await page.keyboard.press('Escape');
+const res=[];
+const targets=[['time','time'],['error text','text=This username is too short'],['Components V2 label','text=Components V2'],['page blank area',null]];
+for(const [name,sel] of targets){
+  await page.goto('http://127.0.0.1:3000/message/m/900000000000001/edit'); await page.waitForTimeout(2500);
+  await page.keyboard.press('Escape');
+  const later=page.getByRole('button',{name:"I'll do it later"}); if(await later.count()) await later.click();
+  await loadSeed(); await openEd(); await sleep(400);
+  const before=await page.locator(ED).count();
+  let x=700,y=700; if(sel){const b=await page.locator(sel).first().boundingBox(); if(b){x=b.x+b.width/2;y=b.y+b.height/2;} else {res.push([name,'not found']);continue;}}
+  await page.mouse.move(x,y); await page.mouse.down(); await sleep(200);
+  const stay=await page.locator(ED).count(); await page.mouse.up(); await sleep(200);
+  res.push([name,Math.round(x),Math.round(y),'editorBefore',before,'editorAfterMousedown',stay]);
+}
+return {res,errs:errsNow()};
+}

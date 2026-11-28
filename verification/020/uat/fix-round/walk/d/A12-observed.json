@@ -1,0 +1,4 @@
+{"planted":{"cases":65,"charsCompared":786,"casesDifferingIds":[104],"diff":{"line":0,"char":1,"ch":"a","expected":"-","chrome":"emText"},"pageErrors":[]},
+"real_run1":{"cases":65,"charsCompared":786,"casesDifferingIds":[40,44,51,58,66,67,70,73,74,78,83,88,89,92,93],"cause":"text contamination: after case 37 (pasted text) the editor was not cleared by Ctrl+A/Delete, so later pastes accumulated (chrome text began '[text](https://example.com)[two](https...' on case 40 and later cases); cleared by itself from case 95. Not a colour label mismatch. Pasted at case 40 onward until 93.","pageErrors":[]},
+"real_run2_identical_script_rerun":{"cases":65,"charsCompared":786,"casesDiffering":[],"pageErrors":[]},
+"setup":"editor opened beforehand by focusing the content button + Enter; scripts unedited (ORIGIN unchanged)"}
