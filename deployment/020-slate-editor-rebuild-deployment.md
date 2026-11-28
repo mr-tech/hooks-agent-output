@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Stage 1 for plan 020 at website 4dcbf7d (chain/020-slate-editor-rebuild, local only): gates re-derived, install and build pass at the tip, rollback re-run at the tip, release move dry-runs clean, B-8 carrier and reader armed. Next: QA Phase 3 on 4dcbf7d, then his release answer in this session."
+Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-slate-editor-rebuild, local only; plan R-46): gates re-derived, install and build pass at the tip, rollback re-run, release move dry-runs clean, B-8 carrier and reader armed, chain documents closed Committed. Next: QA Phase 3 on 4dcbf7d, the coordinator's go, then his release answer in this session."
 ---
 
 # Deployment — plan 020, the editor rebuild (website `master`)
@@ -13,6 +13,7 @@ Status-Detail: "Stage 1 for plan 020 at website 4dcbf7d (chain/020-slate-editor-
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-28T03:44 | steering-020 (brief `steering/020-brief-devops.md`; its resume message after step 2c) | Stage 1 for plan 020 from website `4dcbf7d` | Stage start re-derived. Work that did not depend on step 2c ran first, while the plan's fold was in progress: packaging, rollback, release-move report and dry run, the B-8 carrier and reader. Step 2c then held at source (plan revision 15, critique cycle 8, the architect's second closing pass). Readiness block and runbook written below. |
+| 2026-11-28T03:51 | devops-hooks-020 | Step 8 and step 9 | Owed-items sweep: seven uncarried items, each now carried (above). Analysis, implementation, code review, QA and UAT closed Committed (`944f2e99`); plan R-46, Committed and closed (`5d532c2d`, `fe237098`). Stage 1 committed. |
 
 ## Plan Reference
 
@@ -119,6 +120,36 @@ limb 2 U+0027, as QA's base. The same script on a local build of `4dcbf7d` read 
 
 **Workspace `CLAUDE.md` Test Conventions.** This chain touches the formatting region, so `pnpm test:discord` runs through QA at Phase 3,
 not through this stage.
+
+**Forward items (owed-items sweep).** A helper swept the eight chain documents for owed items (Assumption Not Checked, outstanding
+items, routing and deferral phrases): 99 rows, 59 closed in the record, 33 carried, 7 uncarried
+(`verification/020/devops/stage1-owed-items-sweep.md`). The seven, each now carried:
+- Five fired handoffs this chain discharged, which no carrier yet said so: listed under "Handoffs the chain answered" below, for
+  steering to close at the chain's closure.
+- The implementer's unverified assumption that the first edit after a load parses every line once, and the critique's stated limit
+  on the caret after a copy or cut with only a caret: written into `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md`
+  (612ecc22) § Plan 020. That handoff is the report carrier the plan's X-16 to X-18, X-21 to X-23 and X-25 name, yet held none of
+  020's items and its trigger had fired; the same section now carries those limits, and its `Review-Trigger` is restated to the next
+  report or the next chain touching the editor. Its `Owning-Stage` still names `steering-hooks-fixer`, a retired thread.
+
+**Handoffs the chain answered** (closing them `Addressed` is steering's, at the chain's closure; each is `Open` at this write):
+- `handoff/slate-smart-quote-repair-untested-2026-11-24.md` (c9255485): the repair is removed (AC-2.15, D-7); discharged at release.
+- `handoff/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` (67001740): AC-2.18, met by the release commands at
+  QA Phase 2.
+- `handoff/slate-editor-rebuild-retrospective-019-seeds-2026-11-25.md`: its three seeds are M2's Stops (plan § Fired handoffs).
+- `handoff/fix-emoji-pretransform-widths-picker-guild-emoji-ime-2026-11-23.md` (5b19c3e4): item 1, the picker, walked PASS (B-5);
+  item 2 stays open (X-11).
+- `handoff/slate-formatting-unwalked-browser-behaviour-2026-11-25.md` (612ecc22): items 2 to 4 discharged; it stays open as the report
+  carrier.
+- Stays open, not answered: `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` (b8d8f875; X-14); the architect's
+  inbox entry of 2026-11-27 asks for its title and trigger to be re-aimed at `codeFence.ts` `afterLine` and `withPasses.ts`.
+
+**Architecture.** The findings document is closed Resolved. The release reconciliation is carried by
+`handoff/plan-020-release-architecture-reconciliation-2026-11-27.md` (architect, on `master` reaching the release tip).
+
+**Documents closed (step 8).** Closed documents for Plan 020: analysis, implementation (M2), code-review, qa and uat moved to
+`closed/` as Committed (`944f2e99`); planning Committed (R-46, `5d532c2d`) and moved (`fe237098`). Each Resumption State is replaced by
+a line naming the record that holds it. The critique and the architecture findings were already closed Resolved.
 
 ## Release readiness — re-derivation block (before any ref moves)
 
