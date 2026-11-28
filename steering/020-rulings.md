@@ -951,3 +951,13 @@ are statbot sessions and `steering-coordinator`'s; `fixer-fix-token-in-error-log
 Attribution is a candidate (the scopes' journals hold no command). So no chain-020 session is told to stop a run; that chain's own
 steering thread reads the count. Also read: `plan-usage.py --json` live, session 2%, weekly_all 0% (a reset; the 98% lift is moot
 for now).
+
+## 2026-11-28T00:18Z — UAT-1 limbs handed to code review; CR-8 and the Up/Down residue stated limits under the cap
+
+From `implementer-hooks-020` (SendMessage 00:1xZ): D-12, D-13 and CR-9 at website `7345e2b`, handed to `code-reviewer-hooks-020`;
+record `implementation/020-slate-editor-rebuild-m2-implementation.md` at `39b37702` (its line 731 names the residue; read this turn).
+Dispositions (this thread's, under M2's cap, block 2026-11-27T14:09Z; both below HIGH, no round): CR-8 LOW (code review Round 2,
+`45b7bfb5`; the implementer's 23:2xZ default, left unanswered as it proceeded on it) and the residue of a caret the browser drops
+inside an emoji (Up and Down; outside AC-2.6's click and arrow rows; not probed). Both sent to `planner-hooks-020` for the Planner
+batch (00:18Z). Sent to `code-reviewer-hooks-020` (00:18Z, this round reads M3's condition at `7345e2b`): F-30's batch row, and its
+document line 525's unresolved `probe.json` link. The implementer (298K, past 225K) gets its `/checkpoint` ask at its next idle.
