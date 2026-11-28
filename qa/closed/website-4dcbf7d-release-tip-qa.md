@@ -3,8 +3,8 @@ ID: n/a
 Origin: "release chain/020-slate-editor-rebuild -> website master 48eb60a02f4af4f27f1a5426bbe7e58301b1d148 -> 4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 (fast-forward)"
 UUID: 246f890c
 Verified-At: "4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 — repos=website; the tip's tree f4ccb541 is the Phase 2 Verified-At tree of the UAT fix round (qa/closed/020-slate-editor-rebuild-qa.md, record 54050732); git-archive export, 704 of 704 blobs"
-Status: Release Verified
-Status-Detail: "Release Verified for website master 48eb60a -> 4dcbf7d (runbook R-1, deployment/020-slate-editor-rebuild-deployment.md). Offline 5,609 of 5,609 and test:discord 41 of 41, both exit 0; drift hashes equal; the gated set is within its bounds. Any other tip voids it."
+Status: Released
+Status-Detail: "Released: website master 48eb60a -> 4dcbf7d at origin 2026-11-28T04:16:44Z, the tip this record verified; Vercel production built from 4dcbf7d, Ready on hooks.gg (deployment/020-slate-editor-rebuild-deployment.md). Release Verified at 4dcbf7d: offline 5,609 of 5,609 and test:discord 41 of 41, both exit 0."
 Phase: 3
 ---
 
@@ -25,6 +25,7 @@ UAT document and the deployment record are authoritative on the rows' execution.
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-28T04:12 | `devops-hooks-020` (message after Stage 1); `steering-020` (cue) | Phase 3 at the release tip `4dcbf7d`, runbook R-1 | Phase 3. The tip is the Phase 2 tree. R-1's commands were run anyway, as was step 1b and the gated time-based set. **Release Verified.** Also: one runner path in `qa/closed/020-slate-editor-rebuild-qa.md` § Mutation sweep is corrected to its record path. `check-repo.js` reported it, and UAT's inbox entry of 2026-11-28 asks for it. |
+| 2026-11-28T04:21 | `devops-hooks-020` (Phase 2D step 2b) | Close at release | Status: Released; moved to `qa/closed/`. The release moved website `master` to `4dcbf7d`, this record's `Verified-At`. Its Assumption Not Checked was read at R-8: the build log names `Commit: 4dcbf7d` under pnpm 10.28.2, and the wasm `hooks.gg` serves is 1,230,190 bytes, sha256 `da7b9e5e…57fb0`, equal to the tip's build (`verification/020/devops/r8-served-wasm.txt`). |
 
 ## Scope (qa-phase-3.md, first line)
 
