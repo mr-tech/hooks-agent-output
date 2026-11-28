@@ -3,7 +3,7 @@ ID: 020
 Origin: 020
 UUID: 4b7e19c2
 Status: Active
-Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-slate-editor-rebuild, local only; plan R-46): gates re-derived, install and build pass at the tip, rollback re-run, release move dry-runs clean, B-8 carrier and reader armed, chain documents closed Committed. Next: QA Phase 3 on 4dcbf7d, the coordinator's go, then his release answer in this session."
+Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-slate-editor-rebuild, local only; plan R-46): gates re-derived, install and build pass at the tip, rollback re-run, release move dry-runs clean, B-8 carrier and reader armed, chain documents closed Committed. QA Phase 3 Release Verified at 4dcbf7d (R-1) and the coordinator's go (R-2) recorded. Next: his release answer in this session (R-3)."
 ---
 
 # Deployment — plan 020, the editor rebuild (website `master`)
@@ -16,6 +16,7 @@ Status-Detail: "Stage 1 committed for plan 020 at website 4dcbf7d (chain/020-sla
 | 2026-11-28T03:51 | devops-hooks-020 | Step 8 and step 9 | Owed-items sweep: seven uncarried items, each now carried (above). Analysis, implementation, code review, QA and UAT closed Committed (`944f2e99`); plan R-46, Committed and closed (`5d532c2d`, `fe237098`). Stage 1 committed. |
 | 2026-11-28T03:53 | steering-020 (relay of the coordinator's block 03:52:56Z, `a24ddc93f6`) | R-2, the go for the website release act | GO recorded at R-2, read at its source. It holds on QA Phase 3 (R-1) and his yes (R-3). |
 | 2026-11-28T03:59 | steering-020 (checkpoint ask) | Wrap up for a clear | Resumption State written; wake deleted. |
+| 2026-11-28T04:15 | qa-hooks-020 (message: Phase 3 Release Verified at `4dcbf7d`, record `83505c41`) | R-1 | Resumed after a clear from § Resumption State. R-1 filled from the record at source. The coordinator's block 03:52:56Z re-read at source: its conditions are R-1 (met) and his yes; origin `master` reads `48eb60a`, the tip `4dcbf7d` (`ls-remote`, `rev-parse`, this round). Next: R-3, his release answer. |
 
 ## Plan Reference
 
@@ -171,7 +172,7 @@ a line naming the record that holds it. The critique and the architecture findin
 at `e97cc3b`; revision 15 rewrote it.
 
 **Predecessors' assumptions the release exercises.** None open. Each Assumption Not Checked the brief names is closed in the record:
-QA's at lines 732 (jsdom reproduces the loop) and 817 (a dispatched click drives the void) at the fix round's reds and B-14, B-15; 1120
+QA Phase 3's Assumption Not Checked (Vercel's online install gives the bundle this box built; served wasm sha256 `da7b9e5e…57fb0`) is read at R-8. QA's at lines 732 (jsdom reproduces the loop) and 817 (a dispatched click drives the void) at the fix round's reds and B-14, B-15; 1120
 by UAT running 019's scripts and by revision 6; 1286 (human-pace typing) TRUE by UAT's E10. Code review's at 729 (#185 on the desktop
 hop) by B-15 and UAT's walks; 877 (Up and Down, spacer clicks) and 985 (a click on text between emoji) by B-14 (vi) to (viii); 1165
 (Ctrl+A over an emoji end) TRUE in UAT. The critique's at 446 closed at its own seam. That Vercel's online install gives the tree this
@@ -185,7 +186,7 @@ chain touching the region. Its record is the evidence the release move cites.
 
 | Row | Step | Predicted | Result | Abort |
 |---|---|---|---|---|
-| R-1 | QA Phase 3 on `4dcbf7d`: `pnpm test` offline, `pnpm test:discord`, and the open-handoff sweep (`qa-phase-3.md` step 1b) | Both commands exit 0; drift-alarm hashes equal or the outcome cause recorded | | Any non-zero exit the workspace table holds the gate on, or a release-tip record not at `Release Verified`: no push |
+| R-1 | QA Phase 3 on `4dcbf7d`: `pnpm test` offline, `pnpm test:discord`, and the open-handoff sweep (`qa-phase-3.md` step 1b) | Both commands exit 0; drift-alarm hashes equal or the outcome cause recorded | **PASS**, read at source 2026-11-28T04:15Z: `qa/website-4dcbf7d-release-tip-qa.md`, committed at record `83505c41` (`git diff --quiet HEAD` clean), `Phase: 3`, `Status: Release Verified`, `Verified-At: 4dcbf7da…`. Offline 5,609 of 5,609 exit 0; `test:discord` 41 of 41 exit 0, drift hashes equal, outcome cause none; typecheck exit 0; gated time-based set within bounds; step 1b: 15 of 44 open handoffs matched, none holds the release | Any non-zero exit the workspace table holds the gate on, or a release-tip record not at `Release Verified`: no push |
 | R-2 | Steering relays the coordinator's go for the website push (brief, Shared surface), naming the base `48eb60a` | go | **GO** (statbot `steering/coordinator-rulings.md` block 2026-11-28T03:52:56Z, record `a24ddc93f6`, relayed by steering-020; read at source): R-4 to R-8 as written, dry run first, fast-forward only, no force, the tool's switch of the tree to `master`, before and after SHAs and time recorded. Held on R-1 (Release Verified at `4dcbf7d`) and R-3 (his yes). Origin `master` other than `48eb60a`, a tip other than `4dcbf7d`, or a revert push asks the coordinator again. `.playwright-mcp/` is this chain's and stays | No go: no push |
 | R-3 | His release answer, asked in this session | yes | | Anything but yes: no push, record "Aborted" |
 | R-4 | `git -C /usr/local/bin/hooks/website ls-remote origin refs/heads/master` | `48eb60a…` | | Another value: re-assemble the tip; the verdicts re-key |
@@ -200,7 +201,7 @@ chain touching the region. Its record is the evidence the release move cites.
 |---|---|
 | UAT approval | APPROVED FOR RELEASE at `4dcbf7d` |
 | QA approval | QA Complete at `4dcbf7d` (Phase 2) |
-| Release-tip verdict | Pending: QA Phase 3 (R-1) |
+| Release-tip verdict | Release Verified at `4dcbf7d` (QA Phase 3, record `83505c41`; R-1) |
 | Release consistency | Done (above) |
 | Packaging integrity | Install and build pass at the tip (above) |
 | Workspace cleanliness | Done (above) |
@@ -219,8 +220,7 @@ Not yet released. Post-deploy row: B-8, in `handoff/020-slate-editor-rebuild-pos
 
 ## Next Actions
 
-- QA Phase 3 on `4dcbf7d` (`qa-hooks-020`).
-- Steering: the coordinator's go for the website push; then his release answer in this session.
+- His release answer in this session (R-3); then R-4 to R-8 and Phase 2D.
 
 ## Resumption State
 
