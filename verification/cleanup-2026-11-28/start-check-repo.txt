@@ -1,0 +1,27 @@
+  links: 4181 in-repo citations checked across 987 documents; 1779 resolved across a closure (open↔closed identity); 28 external (sibling-repo) links noted but not verified; 18 deliberately suppressed; 7 backticked, unverified
+  basenames: 21377 distinct, 8 unexpected collisions, 1033 shared only across different verification/ folders (allowed), 2 declared exceptions
+  origin-uuid: 2 Origin group(s) with an open document read
+  frontmatter: 467 documents carry frontmatter, 72 distinct chains
+  scope suffixes: 0 document(s) carry one, all validated against their plan
+  duplicate-id: 2 Rev or D table(s) read in 565 open document(s)
+  handoff-priority: 3 handoff(s) carrying a Priority field checked
+  index: stale (node tools/build-index.js --tracked --check)
+  out-of-scope: 0 milestone block(s) in 0 open plan(s) read
+  heading-stamp-vs-commit: not armed (this record's settings carry no heading instant)
+  changelog-rows: gate tree 7b4419a; 633 file(s) with judged lines of 987 markdown file(s); 1668 changelog row(s) and 4292 heading(s) judged
+  changelog-future-timestamp: 2208 table row(s) with a timestamp-shaped first cell checked
+  status-length: 48 non-closed document(s) with a Status field checked
+  terminal-status-negated-act: 0 document(s) with a terminal-looking Status checked
+  status-vocabulary: 311 document(s) checked against seam.js --vocabulary (264 closed since the vocabulary instant)
+  resumption-state: not armed (this record's settings carry no Resumption-State instant)
+
+  INDEX — 1 warning(s)
+    INDEX.md is stale — run `node tools/build-index.js --tracked` and commit it.
+
+  baseline: 256 pre-existing failure(s) suppressed (see tools/check-repo-baseline.json; run with --full to see everything)
+
+  CHANGELOG-ROW-VS-COMMIT — 1 failure(s)
+    code-review/closed/020-slate-editor-rebuild-code-review.md:34  ->  changelog row stamp 2026-11-28T00:36 is later than the commit that introduced it (2026-11-28T00:35Z)
+
+  FAIL — 1 problem(s) (257 total, 256 baselined).
+exit=1
