@@ -2,7 +2,7 @@
 
 Rewritten whole at every touch. Each line points to its block in `steering/020-rulings.md`; the block is the ruling, this file the
 index of what is in force. First written 2026-11-26T17:5xZ by `steering-020` (the rulings file passed 40 KB); rewritten
-2026-11-27T22:58Z.
+2026-11-28T01:45Z.
 
 ## In force
 
@@ -28,9 +28,7 @@ index of what is in force. First written 2026-11-26T17:5xZ by `steering-020` (th
   — blocks 2026-11-27T14:09Z, 14:13Z, 14:24Z.
 - **Open to him, plain text (prompts off)**: Q1 UAT-1 disposition, Q2 UAT-5 find re-issue, Q3 UAT-3 value-statement sentence — blocks
   2026-11-27T14:13Z, 14:25Z.
-- **98% weekly close lifted**: his words "Lift the 98% gate", relayed by the coordinator; the 90% session hold stands — block
-  2026-11-27T22:58Z.
-
+Spent: the 98% weekly close lift (block 2026-11-27T22:58Z), ended by his words "the 98% gate lift is ended" — block 2026-11-28T01:45Z.
 Spent: AC-2.11's last-round constraint (block 13:41Z), expired with revision 8's reads.
 
 ## Sentences removed from briefs

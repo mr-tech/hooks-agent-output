@@ -970,3 +970,9 @@ killed at their cap. Read this turn: the only `systemd-run … MemoryMax=` tool 
 the last 45 min are `implementer-statbot-084`'s (`a0d1837a`, MemoryMax=2800M and 2500M). Attribution is a candidate, as at block
 2026-11-27T23:30Z. No chain-020 session is told to stop a run. `plan-usage.py --json` live again (session 36%, weekly_all 10%), after
 00:59Z's non-live reading.
+
+## 2026-11-28T01:45Z — his words, relayed by the coordinator: the 98% lift ended
+
+His words, typed in `steering-coordinator`'s session at 01:44Z and relayed verbatim (its block "2026-11-28T01:44:46Z" in statbot
+`steering/coordinator-rulings.md`, commit `ddb2277b5`, read this turn): "the 98% gate lift is ended". Effect: block
+2026-11-27T22:58Z is spent; the 98% weekly close (steering.md § Usage gates) applies to this chain again. Weekly 10% at 01:29Z.
