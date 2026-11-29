@@ -70,3 +70,18 @@ test account, on test rows; the webhook guild read sends a webhook's token to Di
 and a token is never written to a result file or a log; the kept profile is test account 1's, never signed out; a challenge is his to answer.
 **Not covered:** whether a live write run on production passes today; the shape of Discord's webhook GET response at today's API version
 (read it, do not assume).
+
+## 2026-11-29T09:50:59Z — THIS THREAD'S RULING on the fixer's two findings outside the five items (its `BLOCKED:`, 09:50Z)
+
+The fixer's question (`implementation/walk-harness-production-writes-implementation.md`, "Found on the way", record `c2a16d2d`) is on
+the property's reach, so it is this thread's to answer from the sweep's record, not his (steering.md, Scoping determination). Ruled (b):
+1. **The relative Node-side write listed but never sent: in scope.** It sits in `tools/walk-harness/walk-harness.js`, inside the swept
+   region, and on scope item 1's property ("browser-side or Node-side, is counted and listed with its host, and the run goes on. The
+   result names the writes"): a result naming a write that never left breaks that clause. The fixer sends the URL the guard judged, adds
+   the case asserting the send (seen red at `cb3c25f2` first), and hands off again at the new SHA. Not a re-scope.
+2. **The fixture's `--disable-features` replacing Playwright's list: out of scope**, to a handoff the fixer writes this round (handoff
+   skill; Owning-Stage and Review-Trigger its own), its path in the implementation document. It is the suite's fidelity, not the
+   property, and it touches the redirect path the determination excludes as a stated limit.
+Code review starts at the fixer's new handoff SHA, never at `cb3c25f2`. The fixer, at 345K prefix (cc-usage.py sessions, 09:50Z), past
+325K, checkpoints first and resumes on this block. Disclosure: this block's first write, a shell heredoc append, was refused by the
+record-write gate; re-issued with the Edit tool.
