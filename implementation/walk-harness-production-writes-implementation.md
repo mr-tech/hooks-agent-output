@@ -639,6 +639,8 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
   descendant's `--log-net-log`. The recorded `exitprobe-*.json` are the third run.
 - The source files were edited by a Python replace once (the fixture's first edits), then by the Edit tool. Record documents were
   written with Edit only.
+- The stamp gate refused the checkpoint's changelog row: I had typed `13:24` where the clock read `13:22`. Both stamps were re-read
+  from `date -u` and corrected (`f4221045`); `c7b600d6` carries the typed ones.
 
 ## Handoff
 
