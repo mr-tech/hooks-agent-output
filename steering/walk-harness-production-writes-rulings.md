@@ -189,3 +189,21 @@ Disclosure noted (document lines 227-232): one probe's GET reached the real `cdn
 Network Error Logging report to `a.nel.cloudflare.com`; one read-only `HEAD https://hooks.gg/`. Nothing to Discord's API, no production
 write. The report-upload class it found is the reconciliation's red control. Next: re-review at `9eff083f` (cued by the fixer), the
 architect's delta read for AR-1 and AR-3 (started by this thread now), then QA Phase 2 (151 added lines in `walk-harness.js` this round).
+
+## 2026-11-29T13:31:03Z — THIS THREAD'S RULING on AR-5 (a killed run leaves its network log): in scope, the orphan sweep this round
+
+Read this turn: `architecture/walk-harness-production-writes-architecture-findings.md` at `c982dfcd`, lines 60-84 (AR-1 to AR-4
+RESOLVED; AR-5 MEDIUM open, carried to the fixer, its stated-limit question put to this thread); `code-review/walk-harness-production-writes-code-review.md`
+at `56b84f3d` (Round 2 APPROVED_WITH_COMMENTS at `9eff083f`; CR-5 LOW, CR-6 INFO, the fixer's 188 leftover logs);
+`tools/walk-harness/walk-harness.js` line 74 ("deleted on every exit the process takes, a kill excepted"); `ls -d /tmp/walk-harness-netlog-*`
+192 entries, owner `dev`, 12:41 to 12:52Z on the two ends read.
+**Ruled: in scope, not a stated limit.** "Deleted on every exit path" is the architect's hazard that this thread made binding in its
+acted line of block 11:24:01Z, not his words, so the ruling is this thread's. The site is `walk-harness.js`, inside the swept region,
+and on the determination's hazard ("a token is never written to a result file or a log"): a kill under any supervisor's timer leaves
+real test-server webhook tokens on disk with no bound on how long. AR-5's structural remedy is small and in the one file, so it is
+built rather than stated: the log's directory name carries the run's pid, and each run first removes every such directory this uid
+owns whose pid is not alive; the form is the fixer's, its case red at `9eff083f` first, and the usage's "a kill excepted" restates the
+residue as lasting until the next run's start. CR-6 with it: the fixer removes the leftover directories its own runs made, and names
+to this thread any it cannot attribute rather than removing it.
+Next: the fixer hands off at a new SHA; the re-review reads the delta from `9eff083f`; the architect reads that delta for AR-5 alone; then
+QA Phase 2. QA is not spawned on `9eff083f`. Cap watch: code review REJECTED 2, unchanged (Round 2 approved); QA Failed 0.
