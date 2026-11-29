@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
-Status: Active
-Status-Detail: "Review marker set to reviewed at a84f062e (steering's corrected order: the marker before QA Phase 3). Code review Round 1 sub-entry 2 APPROVED_WITH_COMMENTS at a8cb884d (826d2a1d); QA Phase 2 at 6fa2451b (793b73c2). QA Phase 3 at the tip steering pushes is next; nothing owed by this stage. No merge: the record master; the push is steering's and deploys nothing."
+Status: Released
+Status-Detail: "Chain released: record master pushed at e693b242 (marker tip a84f062e, QA Phase 3 Release Verified). Code review APPROVED_WITH_COMMENTS at a8cb884d; QA Phase 2 at 6fa2451b. Nothing owed by this stage; open assumptions carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md."
 Handoff-At: a8cb884d2a8f341cec17d5295f2c9fc4e35a8c51 — repos=agent-output; earlier 6fa2451b (Round 1 sub-entry APPROVED_WITH_COMMENTS), 645ad192 (Round 1 REJECTED), 45076813, 1b57767d
 Origin-Chain: none
 ---
@@ -441,15 +441,7 @@ since history is not rewritten here.
 
 ## Resumption State
 
-Written 2026-11-29T22:44Z at the handoff seam of the QAF-1/QAF-2 round. The document is committed and current.
-
-- **Done:** QAF-1 and QAF-2 fixed at `a8cb884d` (tool `a5b63baa`). Handed to `code-reviewer-pg-test-driver` on the delta.
-- **Review:** Round 1 sub-entry 2 APPROVED_WITH_COMMENTS at `a8cb884d` (record `826d2a1d`); nothing owed to the reviewer.
-- **Marker:** set to `reviewed` at `a84f062e` (suite 27/27, comment gate clean: `round2/green-4-marker.txt` and `round2/comment-gate-marker.txt`). Steering's corrected order puts it before QA Phase 3, which must be at the exact tip steering pushes.
-- **Next, owed by this stage:** nothing. A QA Phase 3 finding would reopen this stage.
-- **Branch and HEAD:** the record's `master`.
-- **Uncommitted or mutated:** none of this stage's paths. Every control ran in an export.
-- **Wakes:** the cache-warm wake is armed (one-shot, re-armed on each fire).
+Closed 2026-11-29: chain released, record master e693b242; nothing to resume.
 
 ## Changelog
 
@@ -462,3 +454,4 @@ Written 2026-11-29T22:44Z at the handoff seam of the QAF-1/QAF-2 round. The docu
 | 2026-11-29T22:44 | fixer-pg-test-driver | QA Phase 2 QAF-1 and QAF-2 (LOW, `793b73c2`) fixed under steering's 22:37:02Z ruling. Commits: `a5b63baa` (usage text and signal message), `a8cb884d` (assertion tightened). Red 25/27, then green 27/27, and 28/28 with real Docker. Negative controls 5/5 killed at `a8cb884d`; C3 survived at `a5b63baa` and was closed. Handed to code review at `a8cb884d`. |
 | 2026-11-29T22:50 | fixer-pg-test-driver | Code review Round 1 sub-entry 2 APPROVED_WITH_COMMENTS at `a8cb884d` (record `826d2a1d`). The reviewer's run: 27/27, and 25/27 against `6fa2451b`'s tool. Nothing owed to the reviewer. Next: steering's push, QA's Phase 3 re-read, then the marker commit. |
 | 2026-11-29T22:55 | fixer-pg-test-driver | Post-review marker commit `a84f062e` (`const REVIEW = 'reviewed';`), made before QA Phase 3 on steering's corrected order (message of 22:5xZ, correcting the 22:37:02Z route's wording). Suite 27/27, comment gate clean. Phase 3 start sent to `qa-pg-test-driver` at `a84f062e`. |
+| 2026-11-29T22:49 | steering-hooks-cleanup | Document closed | Status: Released. closed: chain released, record master e693b242 |
