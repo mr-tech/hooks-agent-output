@@ -141,13 +141,13 @@ function fakeChrome(argv0, profile) {
   child.ready = (async () => {
     const deadline = Date.now() + 5000;
     while (Date.now() < deadline) {
-      let first = null;
+      let seen = [];
       try {
-        first = fs.readFileSync(`/proc/${child.pid}/cmdline`, 'utf8').split('\0')[0];
+        seen = fs.readFileSync(`/proc/${child.pid}/cmdline`, 'utf8').split('\0');
       } catch {
-        first = null;
+        seen = [];
       }
-      if (first === argv0) return;
+      if (seen[0] === argv0 && seen.includes(`--user-data-dir=${profile}`)) return;
       await new Promise((r) => setImmediate(r));
     }
     throw new Error(`fake holder ${child.pid} never showed argv0 ${argv0}`);
