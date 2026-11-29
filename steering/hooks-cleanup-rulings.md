@@ -308,3 +308,10 @@ review. `INBOX.md` now equals HEAD (`git diff --quiet`, exit 0), so there is not
 advisories, 0 undispositioned. The two stale `tmp` keys stay, matching no advisory. M-001 is carried by
 `handoff/website-paracord-axios-override-2026-11-29.md` (`54d740c4`). `INDEX.md` was rebuilt, its diff only this thread's rows.
 `security-website-audit-paracord` is stopped on its idle.
+
+## 2026-11-29T09:14:39Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 09:14Z: prefix 383K, past the 225K at which it clears a subordinate thread).
+Resumption State: this thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository;
+this block is its committed pointer). In flight: fixer chain `walk-harness-production-writes` (`fixer-walk-harness-production-writes`
+live, no handoff yet), and standing check one-shot `c04264ef` (09:21Z). Record `master` at `1bfe8413`, pushed, before this block.
