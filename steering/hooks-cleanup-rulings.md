@@ -277,3 +277,20 @@ Source: `security/website-audit-paracord-security-audit.md` `## Conditional advi
 this turn) carries the aliases `hooks.gg`, `www.hooks.gg` and `hooks-gg-website-git-master-hooks-gg.vercel.app`. So a push of `master`
 deploys production through Vercel's Git integration, and it takes his approval. Every website release runs `pnpm test:discord` at devops
 Stage 1 (workspace `CLAUDE.md`).
+
+## 2026-11-29T08:48:07Z — SELECTION: M-001's axios override is carried to the next website change (answered by selection)
+
+Put and answered at about 08:47Z. Ledger `steering/selection-ledger/2026-11-29.md`, block "2026-11-29T08:47Z — steering-hooks-cleanup".
+Words his: none beyond the label. Option texts are this thread's.
+Question: "Security found 8 axios advisories that could reach the client that calls Discord with the bot token, but only if some other
+flaw has already polluted JavaScript's base object, and none is known. The fix is a small dependency override in the website, which moves
+axios to 1.21.1; the build passes with it. When should it go in?"
+- "Agent: carry it to the next website change (Recommended)": write a handoff so the next website chain takes the override with it; no
+  deploy now; until then the risk stays conditional (it needs a second, separate flaw, none is known, and the site's own code was not
+  searched for one). **Chosen.**
+- "Agent: fix it now": a small fixer chain on the website (fixer, code review, QA, devops); the push of website `master` deploys hooks.gg
+  production, so the release waits on his approval, and devops runs the Discord comparison tests first.
+- "Agent: leave it": record the 8 as an accepted risk and change nothing.
+Words the prompt replaced: M-001 in `security/website-audit-paracord-security-audit.md`; `pnpm.overrides` `"paracord>axios": "^1.18.0"`;
+`package.json`, `pnpm-lock.yaml`; Vercel's Git integration. Premises: block 08:46:52Z. Carrier written:
+`handoff/website-paracord-axios-override-2026-11-29.md`.
