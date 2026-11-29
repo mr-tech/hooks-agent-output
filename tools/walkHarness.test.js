@@ -793,8 +793,7 @@ describe('walk-harness write counter', () => {
     state.posts = [];
     const r = await harness.runWalk(opts(pageWrite(`http://localhost:${port}/api/other`)), internal());
     assert.strictEqual(r.steps[0].observed, 200);
-    assert.strictEqual(r.writes.count, 1);
-    assert.deepStrictEqual([r.writes.requests[0].host, r.writes.requests[0].via, r.writes.requests[0].aborted], ['localhost', 'browser', false]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.via, w.aborted]), [['localhost', 'browser', false]]);
     assert.deepStrictEqual(state.posts, ['POST localhost/api/other']);
   });
 
@@ -843,7 +842,7 @@ describe('walk-harness write counter', () => {
     state.posts = [];
     const r = await harness.runWalk(opts(pageWrite(WEBHOOK)), internal());
     assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
-    assert.deepStrictEqual([r.writes.count, r.writes.requests[0].host, r.writes.requests[0].aborted], [1, 'discord.com', false]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.via, w.aborted]), [['discord.com', 'browser', false]]);
     assert.deepStrictEqual(state.posts, ['POST discord.com/api/v10/webhooks/1/tok']);
   });
 
@@ -869,7 +868,7 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(r.header.production, true);
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
     assert.deepStrictEqual(state.posts, []);
-    assert.strictEqual(r.writes.requests[0].via, 'node');
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'node', true]]);
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {
