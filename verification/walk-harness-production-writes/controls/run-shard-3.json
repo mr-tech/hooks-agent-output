@@ -1,0 +1,182 @@
+[
+ {
+  "id": "K03-no-guild-read",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const read = await readWebhookGuild(hook.id, hook.token, discordApi);",
+  "new": "const read = { status: 200, guild: testGuild };"
+ },
+ {
+  "id": "K06-estate-second-server",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".servers[0].id || null;",
+  "new": ".servers[1].id || null;"
+ },
+ {
+  "id": "K09-messages-any-verb",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "{ PATCH: 'edit', DELETE: 'delete' }[verb]",
+  "new": "'edit'"
+ },
+ {
+  "id": "K12-path-unanchored-end",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(?:\\/messages\\/(\\d{1,20}))?$/;",
+  "new": "(?:\\/messages\\/(\\d{1,20}))?/;"
+ },
+ {
+  "id": "K15-message-id-any",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(?:\\/messages\\/(\\d{1,20}))?$/;",
+  "new": "(?:\\/messages\\/([^/]+))?$/;"
+ },
+ {
+  "id": "K18-hide-tokens-first-only",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[A-Za-z0-9_-]+/gi, '$1<token>'",
+  "new": "[A-Za-z0-9_-]+/i, '$1<token>'"
+ },
+ {
+  "id": "K21-stdout-raw",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "process.stdout.write(hideTokens(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\\n`));",
+  "new": "process.stdout.write(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\\n`);"
+ },
+ {
+  "id": "K24-read-failure-unhandled",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    return { status: `unread: ${(e && e.name) || 'error'}`, guild: null };",
+  "new": "    throw e;"
+ },
+ {
+  "id": "K28-entry-aborted-flag",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      entry.aborted = true;\n",
+  "new": ""
+ },
+ {
+  "id": "K31-discord-hosts-seam-ignored",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "function isDiscordHost(url, hosts = DISCORD_HOSTS) {\n  return isProduction(url, hosts);",
+  "new": "function isDiscordHost(url, hosts = DISCORD_HOSTS) {\n  return isProduction(url, DISCORD_HOSTS);"
+ },
+ {
+  "id": "K34-blank-page-not-refreshed",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await s.send('Fetch.enable', { patterns: [{ urlPattern: 'walk-harness-matches-nothing:*' }] });\n",
+  "new": ""
+ },
+ {
+  "id": "K37-browser-refusal-not-aborted",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await route.abort('blockedbyclient');\n",
+  "new": "      await route.fallback();\n"
+ },
+ {
+  "id": "walk-harness.js:141:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (!is",
+  "new": "\n  if (false && !is",
+  "op": "if-false",
+  "line": 141,
+  "text": "if (!isDiscordHost(url, hosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:143:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!m",
+  "new": "(m",
+  "op": "not",
+  "line": 143,
+  "text": "if (!m) return null;"
+ },
+ {
+  "id": "walk-harness.js:146:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[1]",
+  "new": "[2]",
+  "op": "num",
+  "line": 146,
+  "text": "return act ? { id: m[1], token: m[2], act } : null;"
+ },
+ {
+  "id": "walk-harness.js:155:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d || n",
+  "new": "d && n",
+  "op": "||",
+  "line": 155,
+  "text": "return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id || null;"
+ },
+ {
+  "id": "walk-harness.js:165:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "y && b",
+  "new": "y || b",
+  "op": "&&",
+  "line": 165,
+  "text": "return { status: res.status, guild: (body && body.guild_id) || null };"
+ },
+ {
+  "id": "walk-harness.js:300:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "i || D",
+  "new": "i && D",
+  "op": "||",
+  "line": 300,
+  "text": "const discordApi = internal.discordApi || DISCORD_API;"
+ },
+ {
+  "id": "walk-harness.js:377:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!ho",
+  "new": "   if (false && !ho",
+  "op": "if-false",
+  "line": 377,
+  "text": "if (!hook) return { reason: 'a write to a Discord host that is not a webhook execute, message edit or message delete' };"
+ },
+ {
+  "id": "walk-harness.js:379:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!t",
+  "new": "(t",
+  "op": "not",
+  "line": 379,
+  "text": "if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };"
+ },
+ {
+  "id": "walk-harness.js:386:false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": false }",
+  "new": ": true }",
+  "op": "false",
+  "line": 386,
+  "text": "const entry = { method, url: hideTokens(url), host: hostOf(url), via, at: new Date().toISOString(), production: isProduction(url, prodHosts), aborted: false };"
+ },
+ {
+  "id": "walk-harness.js:393:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!v",
+  "new": "  if (false && !v",
+  "op": "if-false",
+  "line": 393,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:393:not:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " !v",
+  "new": " v",
+  "op": "not",
+  "line": 393,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:427:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (on",
+  "new": "  if (false && on",
+  "op": "if-false",
+  "line": 427,
+  "text": "if (onwardVerdict && onwardVerdict.reason) {"
+ }
+]

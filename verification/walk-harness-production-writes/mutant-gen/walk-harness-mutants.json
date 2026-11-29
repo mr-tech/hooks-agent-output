@@ -1,0 +1,326 @@
+[
+ {
+  "id": "walk-harness.js:17:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "15000",
+  "new": "15001",
+  "op": "num",
+  "line": 17,
+  "text": "const GUILD_READ_TIMEOUT_MS = 15000;"
+ },
+ {
+  "id": "walk-harness.js:141:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (!is",
+  "new": "\n  if (false && !is",
+  "op": "if-false",
+  "line": 141,
+  "text": "if (!isDiscordHost(url, hosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:141:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (!isDisco",
+  "new": "\n  if (isDisco",
+  "op": "not",
+  "line": 141,
+  "text": "if (!isDiscordHost(url, hosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:143:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!m",
+  "new": "  if (false && !m",
+  "op": "if-false",
+  "line": 143,
+  "text": "if (!m) return null;"
+ },
+ {
+  "id": "walk-harness.js:143:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!m",
+  "new": "(m",
+  "op": "not",
+  "line": 143,
+  "text": "if (!m) return null;"
+ },
+ {
+  "id": "walk-harness.js:145:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[3]",
+  "new": "[4]",
+  "op": "num",
+  "line": 145,
+  "text": "const act = m[3] ? { PATCH: 'edit', DELETE: 'delete' }[verb] : verb === 'POST' ? 'execute' : null;"
+ },
+ {
+  "id": "walk-harness.js:145:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "b === '",
+  "new": "b !== '",
+  "op": "===",
+  "line": 145,
+  "text": "const act = m[3] ? { PATCH: 'edit', DELETE: 'delete' }[verb] : verb === 'POST' ? 'execute' : null;"
+ },
+ {
+  "id": "walk-harness.js:146:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[1]",
+  "new": "[2]",
+  "op": "num",
+  "line": 146,
+  "text": "return act ? { id: m[1], token: m[2], act } : null;"
+ },
+ {
+  "id": "walk-harness.js:146:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[2]",
+  "new": "[3]",
+  "op": "num",
+  "line": 146,
+  "text": "return act ? { id: m[1], token: m[2], act } : null;"
+ },
+ {
+  "id": "walk-harness.js:155:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "rvers[0].id |",
+  "new": "rvers[1].id |",
+  "op": "num",
+  "line": 155,
+  "text": "return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id || null;"
+ },
+ {
+  "id": "walk-harness.js:155:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d || n",
+  "new": "d && n",
+  "op": "||",
+  "line": 155,
+  "text": "return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id || null;"
+ },
+ {
+  "id": "walk-harness.js:164:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".status === 200 ? a",
+  "new": ".status !== 200 ? a",
+  "op": "===",
+  "line": 164,
+  "text": "const body = res.status === 200 ? await res.json().catch(() => null) : null;"
+ },
+ {
+  "id": "walk-harness.js:164:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "=== 200 ? a",
+  "new": "=== 201 ? a",
+  "op": "num",
+  "line": 164,
+  "text": "const body = res.status === 200 ? await res.json().catch(() => null) : null;"
+ },
+ {
+  "id": "walk-harness.js:165:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "y && b",
+  "new": "y || b",
+  "op": "&&",
+  "line": 165,
+  "text": "return { status: res.status, guild: (body && body.guild_id) || null };"
+ },
+ {
+  "id": "walk-harness.js:165:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || n",
+  "new": ") && n",
+  "op": "||",
+  "line": 165,
+  "text": "return { status: res.status, guild: (body && body.guild_id) || null };"
+ },
+ {
+  "id": "walk-harness.js:299:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "dHosts || [])];\n",
+  "new": "dHosts && [])];\n",
+  "op": "||",
+  "line": 299,
+  "text": "const discordHosts = [...DISCORD_HOSTS, ...(internal.discordHosts || [])];"
+ },
+ {
+  "id": "walk-harness.js:300:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "i || D",
+  "new": "i && D",
+  "op": "||",
+  "line": 300,
+  "text": "const discordApi = internal.discordApi || DISCORD_API;"
+ },
+ {
+  "id": "walk-harness.js:375:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!is",
+  "new": "   if (false && !is",
+  "op": "if-false",
+  "line": 375,
+  "text": "if (!isDiscordHost(url, discordHosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:375:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!isDisco",
+  "new": "   if (isDisco",
+  "op": "not",
+  "line": 375,
+  "text": "if (!isDiscordHost(url, discordHosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:377:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!ho",
+  "new": "   if (false && !ho",
+  "op": "if-false",
+  "line": 377,
+  "text": "if (!hook) return { reason: 'a write to a Discord host that is not a webhook execute, message edit or message delete' };"
+ },
+ {
+  "id": "walk-harness.js:377:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "f (!hoo",
+  "new": "f (hoo",
+  "op": "not",
+  "line": 377,
+  "text": "if (!hook) return { reason: 'a write to a Discord host that is not a webhook execute, message edit or message delete' };"
+ },
+ {
+  "id": "walk-harness.js:379:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!t",
+  "new": "  if (false && !t",
+  "op": "if-false",
+  "line": 379,
+  "text": "if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };"
+ },
+ {
+  "id": "walk-harness.js:379:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!t",
+  "new": "(t",
+  "op": "not",
+  "line": 379,
+  "text": "if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };"
+ },
+ {
+  "id": "walk-harness.js:382:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (rea",
+  "new": "   if (false && rea",
+  "op": "if-false",
+  "line": 382,
+  "text": "if (read.guild !== testGuild) return { webhook, reason: `the read of webhook ${hook.id} answered ${read.status} with guild ${read.guild}, not the test server ${"
+ },
+ {
+  "id": "walk-harness.js:382:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d !== t",
+  "new": "d === t",
+  "op": "!==",
+  "line": 382,
+  "text": "if (read.guild !== testGuild) return { webhook, reason: `the read of webhook ${hook.id} answered ${read.status} with guild ${read.guild}, not the test server ${"
+ },
+ {
+  "id": "walk-harness.js:386:false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": false }",
+  "new": ": true }",
+  "op": "false",
+  "line": 386,
+  "text": "const entry = { method, url: hideTokens(url), host: hostOf(url), via, at: new Date().toISOString(), production: isProduction(url, prodHosts), aborted: false };"
+ },
+ {
+  "id": "walk-harness.js:392:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " if (v",
+  "new": " if (false && v",
+  "op": "if-false",
+  "line": 392,
+  "text": "if (verdict && verdict.webhook) entry.webhook = verdict.webhook;"
+ },
+ {
+  "id": "walk-harness.js:392:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t && v",
+  "new": "t || v",
+  "op": "&&",
+  "line": 392,
+  "text": "if (verdict && verdict.webhook) entry.webhook = verdict.webhook;"
+ },
+ {
+  "id": "walk-harness.js:393:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!v",
+  "new": "  if (false && !v",
+  "op": "if-false",
+  "line": 393,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:393:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!v",
+  "new": "(v",
+  "op": "not",
+  "line": 393,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:393:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t || !",
+  "new": "t && !",
+  "op": "||",
+  "line": 393,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:393:not:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " !v",
+  "new": " v",
+  "op": "not",
+  "line": 393,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:394:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ted = true;\n    ",
+  "new": "ted = false;\n    ",
+  "op": "true",
+  "line": 394,
+  "text": "entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:417:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "method === 'GET' ",
+  "new": "method !== 'GET' ",
+  "op": "===",
+  "line": 417,
+  "text": "const refusal = method === 'GET' ? null : await guardWrite(method, url, 'node');"
+ },
+ {
+  "id": "walk-harness.js:427:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (on",
+  "new": "  if (false && on",
+  "op": "if-false",
+  "line": 427,
+  "text": "if (onwardVerdict && onwardVerdict.reason) {"
+ },
+ {
+  "id": "walk-harness.js:427:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ct && on",
+  "new": "ct || on",
+  "op": "&&",
+  "line": 427,
+  "text": "if (onwardVerdict && onwardVerdict.reason) {"
+ }
+]
