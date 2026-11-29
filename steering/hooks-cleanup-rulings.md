@@ -441,3 +441,9 @@ the gate stands, so idle wakes spend nothing. Not yet done: the rulings file is 
 - Acted: wake armed (`CronCreate` one-shot `64a020a0`, 00:07Z). Next: `hooks-cleanup-standing.md` (owed, file past 40 KB), then
   item 3's scoping (carrier `handoff/record-tool-builds-chosen-2026-11-28.md` item 3) by `steering-scoping.md`, its sweeps by helpers.
 - The `parallelizer` session is not running (brief); the standing consult of block 15:34:32Z goes through the coordinator until it is back.
+
+## 2026-11-29T23:19:09Z — pointer: item 3's scoping determination
+
+Item 3 is scoped as one fixer chain, `local-stack-extras`, on the fixer route his option text named. No re-scope is put to him. The
+determination, its stage set, scope, exclusions and paths are in `steering/local-stack-extras-rulings.md`, block 2026-11-29T23:19:09Z.
+He vetoes from that record.
