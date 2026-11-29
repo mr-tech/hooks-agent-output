@@ -341,3 +341,11 @@ Mechanism read this turn: `parallelizer` is a live session (`ListAgents` row `[3
 skill or tool by that name (`ls` of `~/.claude/agents`, `skills`, `tools`: 0). How it divides work across machines is not read.
 Acted: before a stage of this effort launches work that splits into independent runs (mutant shards, probe or suite matrices), this
 thread consults `parallelizer` by SendMessage, and each brief of this effort says that such a stage sends me its plan first.
+
+## 2026-11-29T16:40:30Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 16:3xZ: idle at 284K, past its 225K mark). Resumption State: this
+thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository; this block is its
+committed pointer). No chain in flight: `walk-harness-production-writes` closed and released (`steering/walk-harness-production-writes-rulings.md`,
+closure block 16:13:40Z), its retrospective `e8f12e6e`. Next act: scoping item 2 of `handoff/record-tool-builds-chosen-2026-11-28.md`,
+whose trigger fired on that close. Record `master` at `f0807db1` before this block.
