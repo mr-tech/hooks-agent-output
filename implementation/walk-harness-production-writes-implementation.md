@@ -603,7 +603,8 @@ out of scope, routed to `handoff/walk-harness-suite-chrome-disable-features-2026
    the page again (the probe's waits 60 s) returns `pass`, its screenshot fails into `row.error`, and the run ends `pass`. This was
    true at `3970bd50` (the signal path is unchanged). This round only adds that the network log is still read and removed on that path.
    Not absorbed: whether a signalled run should stop (`stopped`, a new kind) is a behaviour change outside the selection's three parts.
-   It goes to steering with the handoff.
+   **Ruled** (`steering/walk-harness-production-writes-rulings.md`, block 2026-11-29T13:19:35Z): option (b), a handoff, with no source
+   or usage change. Routed to `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md`.
 
 Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-harness-production-writes-rulings.md`, block
 2026-11-29T11:04:42Z): item 3 is a stated limit, as the usage writes it (option b); item 4 needs no action, and QA may read it.
@@ -658,7 +659,8 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
   the diff adds more than 20 production lines. Steering spawns both.
 - **Merges**: no merge: the chain's work is on `master`. Steering pushes the record's `master` after QA's Phase 3 at its tip; the
   push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
-- **Held**: no. Found-on-the-way item 5 (a signalled run can report `pass`) goes to steering with this handoff, not absorbed.
+- **Held**: no. Found-on-the-way item 5 (a signalled run can report `pass`) was ruled a handoff (block 2026-11-29T13:19:35Z):
+  `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md`. The tree under review stays `9eff083f`.
   Found-on-the-way item 3 was ruled a stated limit (block 2026-11-29T11:04:42Z).
   Steering's earlier ruling (block 2026-11-29T09:50:59Z) acted on. Finding 2's handoff:
   `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
@@ -717,3 +719,4 @@ is replaced by this one.
 | 2026-11-29T11:05 | Steering's ruling recorded (block 2026-11-29T11:04:42Z): found-on-the-way item 3 a stated limit, item 4 no action. |
 | 2026-11-29T11:25 | Code review sub-entry at `3970bd50` REJECTED on CR-4 (`001981df`); red case written (uncommitted), one remedy probed; held by steering 11:11:18Z, then the round widened by his selection (block 11:24:01Z); Resumption State written for a `/clear`. |
 | 2026-11-29T13:18 | Resumed after the `/clear` (Resumption State spent). Design round built: AR-2, the Discord block with the harness's relay, the network-log reconciliation (`6a9478f5` to `9eff083f`). Red 12 of 106 at `3970bd50`; 24 controls (22 killed, K02 closed by a tightened case, K24 equivalent); 91 generated mutants (81 killed; 4 closed by cases, 1 by removing the code, 5 residues); green 110 / 106 / 0 three of three, timed 110 of 110. Found-on-the-way item 5 to steering. `Handoff-At: 9eff083f`. |
+| 2026-11-29T13:20 | Steering's ruling on item 5 recorded (block 2026-11-29T13:19:35Z, option b); handoff `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` written. No source change; `Handoff-At` stays `9eff083f`. |
