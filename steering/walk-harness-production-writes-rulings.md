@@ -116,3 +116,16 @@ What remains is a listing of a write the browser's own close prevented. That dif
 thread ruled in because a step's write mid-run failed and the run did not go on, the harm scope item 1 names; at teardown the run has
 already ended. This thread's 09:50:59Z sentence "a result naming a write that never left breaks that clause" is narrowed to that case.
 Item 4 (a kept profile held once after a halted run, not reproduced): no action; QA may read it. Next: the re-review at `3970bd50`.
+
+## 2026-11-29T11:11:18Z — THIS THREAD'S RULING: second consecutive REJECTED on one class; the architect reads before the next round
+
+Code review at `3970bd50` is REJECTED on CR-4 HIGH (`code-review/walk-harness-production-writes-code-review.md` at `001981df`, line 25
+and lines 237-248, read this turn), after Round 1 at `5fe0955c` REJECTED on CR-1 HIGH (`fd0c8a14`). This thread reads the two as one
+class: **a browser write the guard's interception does not see** (CR-1: unload-time keepalive and SharedWorker requests; CR-4: the
+persistent context's first-page `about:blank` beacon, its popup and iframe, opened by CR-1's remedy). The review's own words agree: "CR-4
+is a member of it that the fix created" (line 247). So, per steering.md (Standing check), the architect reads the class before the next
+round: a symptomatic issue review of whether the guard's design generates it, the weaknesses that let it, and the instrument that
+would show the class closed across every context mode the harness has. Session `architect-walk-harness-production-writes`, brief
+`steering/walk-harness-production-writes-brief-architect.md`. The fixer holds the CR-4 round until that read is committed. If the read
+finds the design must change, this thread decides between the fixer round and a re-scope to a plan; a re-scope goes to him.
+Cap watch: code review REJECTED 2 (`fd0c8a14`, `001981df`); a third caps the chain. QA Failed 0.
