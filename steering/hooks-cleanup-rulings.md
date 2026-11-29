@@ -381,3 +381,23 @@ Pipeline, on a record placement: fixer chain on the record's `master` (paths enu
 Phase 2 at 20+ production lines, then devops for the record's `master` with QA Phase 3 on the tip; the push deploys nothing (record has no
 `.github`: `ls -d agent-output/.github` → no such file). On a website placement: re-scoped (website release path, offline-suite rules).
 On "don't build": the carrier's item 2 closed as declined. Next: the selection prompt below, its block to follow.
+
+## 2026-11-29T18:12:29Z — SELECTION: the driver lives in the record; the August note stays open; the hook block was correct
+
+Put about 16:52Z, answered 18:11Z; ledger `steering/selection-ledger/2026-11-29.md`, block "2026-11-29T18:11Z — steering-hooks-cleanup".
+Words his: none beyond the labels; option texts this thread's.
+1. Placement — "Agent: the record (Recommended)" (one record tool: throwaway Postgres, schema loaded, website code run from an export
+   against it, torn down; stages call it instead of writing their own; website's suite unchanged; a small fix chain on the record; the
+   push deploys nothing; the Nov 20 retrospective recommended this) / "Agent: website's test helpers" (a helper and a new real-database
+   project in website's suite, needing Docker; a website chain, re-scoped and put again) / "Agent: don't build it" (closed as declined;
+   the ten scripts stay). **Chosen: the record.**
+2. August note (`handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md`) — "Agent: leave it open (Recommended)" (this
+   build doesn't touch the backfill script; the note comes up again when it changes or a harness is proposed for it) / "Agent: close it,
+   not worth it" (the two checks stay unproven). **Chosen: leave it open.**
+3. Hook block (`secret-file-gate-hook` on the helper's `preview-image-generator` grep) — "Agent: not false; skip repo (Recommended)" /
+   "Agent: false positive; re-run". **Chosen: not a false positive**; `preview-image-generator` is recorded as left out of the sweep.
+Premises: the determination block above (16:50:20Z), each read this turn by the helpers named there. Replaces: commit `82ddba70`; record
+`tools/`; website `src/**/__tests__/helpers/` and `vitest.config.ts`; `.github/workflows/prod.yml`. Chain opened: fixer chain
+`pg-test-driver`, rulings `steering/pg-test-driver-rulings.md`. Correction to the determination's pipeline line: by the record-tool
+precedent (`steering/record-walk-harness-rulings.md`, 2026-11-28T22:39:56Z) the record has no deploy and no devops stage; this thread
+pushes the record's `master` after QA's tip verdict.
