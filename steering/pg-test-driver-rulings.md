@@ -56,3 +56,20 @@ run's (`handoff/uat-local-stack-down-removes-by-name-2026-11-28.md`); a failed `
 calls production code reaches two clients (`refutation.md` C4 caveat); website code loaded with real env can reach Pusher
 (the workspace `CLAUDE.md`, "Local builds of `website`"); the kernel OOM count was 3 at 18:12Z (`grep -c 'invoked oom-killer'
 /var/log/kern.log`), so every run is capped (lifecycle `SKILL.md`, Background work). Docker server 29.1.3 on this box.
+
+## 2026-11-29T19:51:13Z — SELECTION on the fixer's BLOCKED: fetch the missing packages, then demonstrate offline
+
+The fixer's `BLOCKED:` (its message, about 19:3xZ): scope item 3's demonstration cannot run, because
+`pnpm install --frozen-lockfile --offline --ignore-scripts` fails at the runners' commits (`ERR_PNPM_NO_OFFLINE_TARBALL`, `@prisma/engines`
+5.3.1); its evidence in `verification/pg-test-driver/fixer/`. Refutation (general-purpose-sonnet, executed in scratch exports, removed
+after): NOT REFUTED — exit 1 at `d597734` and `b663b35` with that error, exit 0 at website HEAD `4dcbf7da`; store
+`/home/dev/.local/share/pnpm/store/v10` has no `@prisma+engines@5.3.1` index entry; `engines@5.3.1` lockfile count 2, 2, 0; "resolved
+1490, reused 1484" at `d597734`, so about 6 packages are absent (estimate, not enumerated). Precedent (history, not a ruling): online
+`pnpm install --frozen-lockfile --ignore-scripts` in exports, `verification/fix-trpc-batch-limit/review/README.md` line 6,
+`verification/018/code-review/m1-capped-message/README.md` line 9.
+Put about 19:4xZ, answered 19:51Z; ledger `steering/selection-ledger/2026-11-29.md`, block "2026-11-29T19:51Z — steering-hooks-cleanup".
+Words his: none beyond the label; option texts this thread's. Options: "Agent: fetch the missing ones (Recommended)" (one normal online
+install in a throwaway copy of the old version, downloading the few missing packages from the public npm registry into this box's
+shared package cache, no install scripts; then the check re-run offline through the tool unchanged) / "Agent: check on today's website"
+(proves less) / "Agent: borrow website's install" (changes what is built; a re-scope first) / "Agent: skip the check" (recorded as not
+run). **Chosen: fetch the missing ones.** Replaces: `ERR_PNPM_NO_OFFLINE_TARBALL`, `d597734`, `b663b35`, the pnpm store path.
