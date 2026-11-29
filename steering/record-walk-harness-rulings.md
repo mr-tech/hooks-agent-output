@@ -45,3 +45,23 @@ paths: none (new names; `git grep -l -E 'walk-harness|walkHarness' -- tools READ
 (the skill, "While using it"); it is test account 1's and is never signed out or given another account; a local build obeys the workspace
 `CLAUDE.md` local-build rules (ids out of production's range; never press Log out); a challenge is the owner's to answer.
 **Not covered:** whether a second-account profile exists on this box today; whether the two first step files pass at today's production.
+
+## 2026-11-29T01:31:32Z — RULING (this thread's): CR-2 is inside scope item 5's property; fixed in the fixer's round with CR-1
+
+Asked by `code-reviewer-record-walk-harness` (message 01:3xZ; `code-review/record-walk-harness-code-review.md` at `1a2e75a0`, CR-2, read
+this turn, lines 117-131). Item 5's property is the requests a run makes that write: counted, and on a production run stopped at the first,
+with the exclusions "any write to production" and "any Discord send outside the agents' test server". The parenthesis "(any non-GET to the
+site's API)" was this thread's narrowing of that class, not a bound the property carries. So, inside the region and no re-scope: every
+non-GET a run makes — from the browser to any origin (the site's own Send/Edit to `discord.com/api/…/webhooks/…` included) and through a
+step's Node-side request API (`context.request`, `page.request`) — is counted with its host; on a production run, none of them reaches a
+production host or Discord's API. On a non-production run a Discord write is counted and listed, and which webhook a step types stays the
+step file's responsibility. The form of the fix (CR-2's Preferred or another) is the fixer's, judged by the reviewer.
+
+## 2026-11-29T01:31:32Z — PROCESS FACT: one scripted request reached production hooks.gg in code review round 1
+
+Reported by `code-reviewer-record-walk-harness` in its document (line 89, read this turn): its probe's first run sent one
+`POST http://hooks.gg/api/thing` with body `{}` from Node-side `context.request`, which does not use Chrome's resolver map; answered 404,
+no such route (its read of `src/pages/api/`); nothing changed by its account (not re-derived by this thread). His word on scripted
+production requests (research OQ-4) is not given. Told to him in this thread's next message. **Hazard added for every stage of the chain:**
+a Node-side request (`APIRequestContext`, `fetch`, curl) to a production name goes to production whatever the browser's resolver map
+says; a probe or fixture case points such requests at loopback names only.
