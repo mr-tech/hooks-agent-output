@@ -22,7 +22,7 @@ The option text he chose from said "each you pick becomes its own small fixer ch
    **Done** (2026-11-29): his selection of the research's Option 2 (`steering/hooks-cleanup-rulings.md`, block 2026-11-28T22:39:23Z) built
    the small shared harness `tools/walk-harness/` with its two first step files. The record's `master` was pushed at `45cff593`
    (`steering/record-walk-harness-rulings.md`; `implementation/closed/record-walk-harness-implementation.md` <!-- check-repo:ignore: closes in this closure -->). The Save-flow runner is not built, by that selection.
-   The production-writes question below stays open. The harness fails a production run at its first write until he answers.
+   The production-writes question below is answered and built (fixer chain `walk-harness-production-writes`, released at `f4dbd512`).
 2. **Shared real-Postgres test driver.** One driver for tests of the website routers against a real Postgres, each stage keeping its own
    oracle; whether it lives in the record's `tools/` or website's `src/**/__tests__/helpers/` is the scoping's question. Source:
    `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` Recommendation 7 (chain `fix-personal-message-access`'s four stages each
@@ -46,8 +46,11 @@ The option text he chose from said "each you pick becomes its own small fixer ch
 research leaves these items for item 1's scoping, each written here in full:
 
 - **Production writes: answered 2026-11-29, standing.** His words: "a test step may file save, delete or send on production hooks.gg as
-  a test account as a standing rule" (`steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:18:23Z). The harness as released still
-  fails a production run at its first write (scope item 5, conditioned on this word). Changing that is a build, put to him.
+  a test account as a standing rule" (`steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:18:23Z). **Built 2026-11-29**: fixer
+  chain `walk-harness-production-writes` (his selection, block 2026-11-29T08:24:24Z), released with the record's `master` at
+  `f4dbd512`. A test step's write to production is counted and the run goes on. A Discord write leaves only as a test-server webhook
+  write, which the harness sends itself, and every run is reconciled against Chrome's network log
+  (`implementation/closed/walk-harness-production-writes-implementation.md`).
 - **Order against item 3.** 94 of the 182 tallied walks need a locally served build, and 71 of those state setup done by hand. Until
   `serve <sha>` exists the harness reaches the shapes of the 72 production rows only. Which build goes first is the scoping's to set.
 - **Borrowed Playwright.** At least 33 of the 61 browser-driving scripts under `verification/` load Playwright from a hard-coded cache
@@ -70,3 +73,4 @@ The sixteen record decisions (`handoff/closed/record-decisions-carried-from-the-
 | 2026-11-28T22:41 | researcher-hooks-walk-runner | Added the section 'Carried from the walk-runner research': the items that research leaves for item 1's scoping, written at its closure. No other line changed. |
 | 2026-11-29T08:00 | steering-hooks-cleanup | Item 1 recorded done: the walk harness released at the record's `45cff593` (fixer chain `record-walk-harness`). Status-Detail updated. Items 2 and 3 remain, scoped next in turn (this handoff's trigger: the close of each build's chain starts the next). |
 | 2026-11-29T08:18 | steering-hooks-cleanup | The production-writes question answered by his standing ruling (rulings block 2026-11-29T08:18:23Z). |
+| 2026-11-29T16:09 | steering-hooks-cleanup | The production-writes change released: fixer chain `walk-harness-production-writes` closed, the record's `master` pushed at `f4dbd512`. Items 2 and 3 remain; by this handoff's trigger, that chain's close starts the next scoping. |
