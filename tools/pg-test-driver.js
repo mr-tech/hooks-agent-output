@@ -21,7 +21,7 @@ vitest. The caller keeps its test file and its oracle; this tool does the stagin
   2. Copies each --test file into the export, at <dest> relative to the export's root (default
      src/server/__tests__/<basename>). A <dest> outside the export, or one the commit already tracks, is
      refused (exit 2).
-  3. Starts postgres:16 with \`docker run -d\`, named pgtd-<sha7>-<pid>-<random>, labelled
+  3. Starts postgres:16 with \`docker run -d\`, named pgtd-<sha7>-<pid>, labelled
      hooks.pg-test-driver=1, published on 127.0.0.1 at a port the docker daemon picks, its id written to a
      --cidfile. The container is removed by that id (\`docker rm -fv <id>\`, anonymous volumes with it) on
      every exit path: success, any failure, the --timeout, and SIGINT, SIGTERM or SIGHUP to this process.
@@ -259,7 +259,7 @@ function main() {
     }
     fs.writeFileSync(out('schema.sql'), schema);
 
-    const name = `pgtd-${sha7}-${process.pid}-${crypto.randomBytes(3).toString('hex')}`;
+    const name = `pgtd-${sha7}-${process.pid}`;
     state.cidfile = path.join(state.work, 'cid');
     record.container = { name };
     const password = crypto.randomBytes(12).toString('hex');
