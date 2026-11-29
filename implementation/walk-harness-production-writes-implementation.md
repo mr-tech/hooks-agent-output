@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "The kill round (AR-5, CR-6) built and handed to code review at 07781013; then the architect's read of the delta for AR-5, and QA Phase 2."
-Handoff-At: 07781013 — repos=agent-output
+Status-Detail: "QA Phase 2 PASS at 07781013; the marker commit (markers reviewed, QAF-1 to QAF-3) at 90a8bb2e, handed to QA for Phase 3 at that tip; then steering pushes the record's master."
+Handoff-At: 90a8bb2e — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
 
@@ -665,6 +665,31 @@ record probes and scripts of this chain's reviewers and of this stage, not mutat
     the mutant it was still kept, because `Number(m[1])` throws on the null match inside the per-entry `try`, which skips it.
     The observable behaviour is the same, and the case drives the input the argument is about.
 
+### The marker commit (`90a8bb2e`, after QA Phase 2's PASS at `07781013`)
+
+Scope: steering's block 2026-11-29T15:51:16Z (record `44bc8f75`), which allows the markers, QAF-1 as QA routes it
+(`qa/…-qa.md` at `698e01f6`, lines 252-261), and the two usage sentences, and no other production-logic change. Evidence lives
+under `verification/walk-harness-production-writes/marker-commit/`, every run in a `git archive` export of `90a8bb2e`.
+- **Markers:** `REVIEW` in `walk-harness.js` and `review` in `steps/access-two-account.js` go from `pending review at 8545c8fc` to
+  `reviewed`.
+- **QAF-2:** the Writes paragraph states that a network log over Node's string limit (about 512 MiB; QA's 600 page loads made
+  239 MB) stops the run `count-unverified`. **QAF-3:** "Not seen" gains a WebRTC or WebTransport send, not reconciled, its presence
+  in the log not measured. The next sentence was rewrapped to the paragraph's width.
+- **QAF-1:** QA offered two options, and I took the first: the case "does not send an allowed Discord write judged after a refusal
+  has stopped the run" now runs only under `WALK_HARNESS_TIMED=1`. The second option, ending the wait on the harness's decision,
+  is not open without a production seam. The refusal closes the context, so the step's page is gone. The decision to abort the
+  held write leaves only the entry's `aborted`, which a step cannot read, and a `Fetch.failRequest` to a closed target.
+  - **Red again**, the case alone with `WALK_HARNESS_TIMED=1`: unmutated, it passes 1 of 1 (exit 0). Under QA's `548:||` mutant
+    (`stop && closing`) it fails 1 of 1, exit 1. Under `if (closing)`, the `stop` limb alone removed, it fails 1 of 1, exit 1.
+  - **Recorded: the `stop` limb has no standing instrument.** With the `stop` limb removed, the untimed suite is 111 / 106 / 0 / 5
+    skipped, exit 0 (`untimed-suite-stop-limb-removed.*`). The other case that kills `548:||` ("runs on and rejects nothing when a
+    browser write it lets through is judged only after the browser has gone") kills it through the `closing` limb. The limb is
+    covered at every timed run, and at QA's gates, which run the timed suite.
+- **Suites at `90a8bb2e`:** untimed 111 / 106 / 0 / 5 skipped, exit 0. The one more skip is the moved case. Timed
+  (`WALK_HARNESS_TIMED=1`): 111 / 111 / 0, exit 0.
+- **Lint:** `comment-gate.js --tests --files` over the three files: clean. `node --check` on the three: ok. The changed title has 0
+  ID-token hits.
+
 ## Verification
 
 | Gate | Result |
@@ -777,6 +802,9 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
 
 ## Handoff
 
+- **Marker commit SHA**: `90a8bb2e` (record `master`, the source tip). QA Phase 3 reads it, at QA's cue from this stage. It
+  carries only steering's block 15:51:16Z items (Test, "The marker commit"). Then steering pushes the record's `master`, which
+  deploys nothing. No merge: the chain's work is on `master`.
 - **Kill round SHA**: `07781013` (record `master`, the source tip; this document's commit follows it). Commits: `93e2f6d0`,
   `7d1bff62`, `4756c097`, `30d8543a`, `07781013`. The re-review reads the delta `9eff083f..07781013` for AR-5 and CR-6, under steering's
   block 2026-11-29T13:31:03Z. Production lines added in `walk-harness.js`: 30 / 2 (`git diff --numstat`). Then the architect reads
@@ -859,3 +887,4 @@ and is kept in git at record `84b2d0a8`.
 | 2026-11-29T13:20 | Steering's ruling on item 5 recorded (block 2026-11-29T13:19:35Z, option b); handoff `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` written. No source change; `Handoff-At` stays `9eff083f`. |
 | 2026-11-29T13:22 | Resumption State written for a `/clear` steering asked for; next act: what the re-review or the architect's delta read hands back. |
 | 2026-11-29T14:16 | Resumed after the `/clear` on steering's block 13:31:03Z (Resumption State spent). CR-6: 192 `walk-harness-netlog-*` directories attributed to the design round and removed; 1025 Chrome and Playwright temporary directories named to steering. AR-5 built (`93e2f6d0` to `07781013`): pid-named log directory, dead-run sweep at start, usage restated. Red at `9eff083f`; 6 controls killed; 13 generated mutants at `30d8543a` (3 survivors: 2 closed, 1 kept as equivalent on a run at `07781013`); green 111 / 107 / 0, exit 0. `Handoff-At: 07781013`. |
+| 2026-11-29T16:00 | QA Phase 2 PASS at `07781013` (`698e01f6`). The marker commit `90a8bb2e` on steering's block 15:51:16Z: markers `reviewed`; QAF-2 and QAF-3 usage sentences; QAF-1, the after-refusal case behind `WALK_HARNESS_TIMED`, red again under `548:||` and with the `stop` limb removed; the `stop` limb's lack of a standing instrument recorded. Untimed 111 / 106 / 0 / 5 skipped, timed 111 / 111, exit 0 each. `Handoff-At: 90a8bb2e`. |
