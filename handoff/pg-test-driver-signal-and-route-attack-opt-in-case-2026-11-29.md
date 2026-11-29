@@ -1,7 +1,7 @@
 ---
 ID: n/a
 Origin: fixes-2026-11-29-steering-hooks-cleanup-3
-UUID: 869acf98
+UUID: 083ba5f9
 Status: Open
 Status-Detail: "Lift the code review's real-daemon signal sweep and parse re-attack, and the demonstration's status-list comparison, into opt-in commands of tools/pgTestDriver.test.js, each with its red control. Nothing blocks on it."
 Owning-Stage: planner
