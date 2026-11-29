@@ -1,0 +1,6 @@
+GET /channels/<test channel> (bot): 200; guild_id is the test guild: True
+GET /channels/<test channel>/webhooks (bot): 200; 2 webhook(s); with a token: 2
+GET /webhooks/1569086816387203143/<token> (no auth): 200; keys ['application_id', 'avatar', 'channel_id', 'guild_id', 'id', 'name', 'token', 'type', 'url']
+  guild_id type str; equals the test guild: True; id equals: True; type 1
+GET /webhooks/1569086816387203143/<wrong token> (no auth): 401; keys ['code', 'message']; code 50027
+GET /webhooks/1/<made-up token> (no auth): 404; keys ['code', 'message']; code 10015

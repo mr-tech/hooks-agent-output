@@ -1,6 +1,6 @@
 'use strict';
 
-const REVIEW = 'reviewed';
+const REVIEW = 'pending review at 8545c8fc';
 
 const fs = require('node:fs');
 const os = require('node:os');
@@ -12,6 +12,9 @@ const ESTATE = path.join(os.homedir(), '.claude', 'skills', 'discord-test-browse
 const KEPT_ACCOUNT = 'test account 1';
 const PRODUCTION_HOSTS = ['hooks.gg'];
 const DISCORD_HOSTS = ['discord.com', 'discordapp.com'];
+const DISCORD_API = 'https://discord.com/api/v10';
+const WEBHOOK_PATH = /^\/api(?:\/v\d+)?\/webhooks\/(\d{1,20})\/([A-Za-z0-9_-]{1,200})(?:\/messages\/(\d{1,20}))?$/;
+const GUILD_READ_TIMEOUT_MS = 15000;
 const MODES = ['signed-out', 'kept', 'second-account'];
 const CACHE_DIRS = ['Default/Cache', 'Default/Code Cache', 'Default/GPUCache', 'Default/DawnGraphiteCache', 'Default/DawnWebGPUCache', 'GPUPersistentCache'];
 const CHROME = '/usr/bin/google-chrome';
@@ -38,13 +41,20 @@ Before any step the run reads the session and stops when its state is not the on
 for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord
 login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand.
 
-Writes: every non-GET the run makes is counted and listed with its host, from the browser to any origin
-and from a step's Node-side requests (context.request, page.request). A host is read lowercased with any
-trailing dot dropped. Any write to a production host (${PRODUCTION_HOSTS.join(', ')} or a subdomain) is aborted
-before it leaves, on any run, and fails the run. On a production run (the base, or where it lands after
-redirects, is a production host) any write to a Discord host (${DISCORD_HOSTS.join(', ')} or a subdomain), whatever
-its path, is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a
-3xx whose Location is a host a write there would be aborted for fails the run as a refused write. The guard
+Writes: every non-GET the run makes is counted and listed in result.json with its host and whether that host
+is production (${PRODUCTION_HOSTS.join(', ')} or a subdomain), from the browser to any origin, the step's first,
+blank page included, and from a step's Node-side requests (context.request, page.request). A host is read
+lowercased with any trailing dot dropped. A write to production is let through and the run goes on: a test
+step may save, delete or send on production as a test account. The header's production field says whether
+the base, or where it lands after redirects, is production. A write to a Discord host (${DISCORD_HOSTS.join(', ')}
+or a subdomain), on any run, leaves only when it is a webhook execute (POST /api[/v<n>]/webhooks/<id>/<token>),
+message edit (PATCH .../<token>/messages/<message id>) or message delete (DELETE, the same path), spelled as
+Discord spells it, and a GET of ${DISCORD_API}/webhooks/<id>/<token>, made just before the write, answers 200
+with the guild_id of the agents' test server (servers[0].id in test-estate.json). Every other Discord write is
+aborted before it leaves and fails the run. The read goes to discord.com alone, and a webhook token is written
+to no result file and no output: it is shown as <token>. A step's Node-side write does not follow redirects:
+its 3xx comes back to the step, and a 3xx whose Location is a Discord write that would be refused fails the run
+as a refused write. The guard
 rests on the harness's own route, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll, on the
 context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.
 Not seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write
@@ -123,8 +133,39 @@ function isProduction(url, hosts = PRODUCTION_HOSTS) {
   return !!host && hosts.some((h) => host === h || host.endsWith(`.${h}`));
 }
 
-function isDiscordHost(url) {
-  return isProduction(url, DISCORD_HOSTS);
+function isDiscordHost(url, hosts = DISCORD_HOSTS) {
+  return isProduction(url, hosts);
+}
+
+function webhookWrite(method, url, hosts = DISCORD_HOSTS) {
+  if (!isDiscordHost(url, hosts)) return null;
+  const m = WEBHOOK_PATH.exec(new URL(url).pathname);
+  if (!m) return null;
+  const verb = String(method).toUpperCase();
+  const act = m[3] ? { PATCH: 'edit', DELETE: 'delete' }[verb] : verb === 'POST' ? 'execute' : null;
+  return act ? { id: m[1], token: m[2], act } : null;
+}
+
+function hideTokens(text) {
+  return String(text).replace(/(webhooks\/\d+\/)[A-Za-z0-9_-]+/gi, '$1<token>');
+}
+
+function testGuildOf(estatePath = ESTATE) {
+  try {
+    return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id || null;
+  } catch {
+    return null;
+  }
+}
+
+async function readWebhookGuild(id, token, api = DISCORD_API) {
+  try {
+    const res = await fetch(`${api}/webhooks/${id}/${token}`, { redirect: 'manual', signal: AbortSignal.timeout(GUILD_READ_TIMEOUT_MS) });
+    const body = res.status === 200 ? await res.json().catch(() => null) : null;
+    return { status: res.status, guild: (body && body.guild_id) || null };
+  } catch (e) {
+    return { status: `unread: ${(e && e.name) || 'error'}`, guild: null };
+  }
 }
 
 function checkPin(dir = HERE) {
@@ -255,6 +296,9 @@ async function runWalk(opts, internal = {}) {
   checkOut(opts.out);
   const resultPath = path.join(opts.out, 'result.json');
   const prodHosts = [...PRODUCTION_HOSTS, ...(internal.productionHosts || [])];
+  const discordHosts = [...DISCORD_HOSTS, ...(internal.discordHosts || [])];
+  const discordApi = internal.discordApi || DISCORD_API;
+  const testGuild = testGuildOf(internal.estatePath);
   let production = isProduction(opts.base, prodHosts);
   const result = {
     tool: 'walk-harness',
@@ -265,6 +309,7 @@ async function runWalk(opts, internal = {}) {
       stepFileSha256: step.sha256,
       base: opts.base,
       production,
+      testGuild,
       mode: opts.mode,
       account: resolved.account || null,
       profile: resolved.profile || null,
@@ -283,7 +328,7 @@ async function runWalk(opts, internal = {}) {
     steps: [],
     cleanup: null,
   };
-  const write = () => fs.writeFileSync(resultPath, `${JSON.stringify(result, null, 2)}\n`);
+  const write = () => fs.writeFileSync(resultPath, `${hideTokens(JSON.stringify(result, null, 2))}\n`);
   if (resolved.unavailable) {
     result.status = 'unavailable';
     result.stopReason = { kind: 'unavailable', detail: resolved.unavailable };
@@ -326,21 +371,38 @@ async function runWalk(opts, internal = {}) {
       context = await browser.newContext(ctxOpts);
     }
 
-    const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordHost(url));
-    const guardWrite = (method, url, via) => {
-      const blocked = isBlocked(url);
-      const entry = { method, url, host: hostOf(url), via, at: new Date().toISOString(), aborted: blocked };
+    const judge = async (method, url) => {
+      if (!isDiscordHost(url, discordHosts)) return null;
+      const hook = webhookWrite(method, url, discordHosts);
+      if (!hook) return { reason: 'a write to a Discord host that is not a webhook execute, message edit or message delete' };
+      const webhook = { id: hook.id, act: hook.act };
+      if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };
+      const read = await readWebhookGuild(hook.id, hook.token, discordApi);
+      Object.assign(webhook, { guildRead: read.status, guild: read.guild });
+      if (read.guild !== testGuild) return { webhook, reason: `the read of webhook ${hook.id} answered ${read.status} with guild ${read.guild}, not the test server ${testGuild}` };
+      return { webhook };
+    };
+    const record = (method, url, via) => {
+      const entry = { method, url: hideTokens(url), host: hostOf(url), via, at: new Date().toISOString(), production: isProduction(url, prodHosts), aborted: false };
       result.writes.count += 1;
       result.writes.requests.push(entry);
-      if (!blocked) return null;
-      const what = isProduction(url, prodHosts) ? 'a write to production' : 'a write to a Discord host on a production run';
-      return { kind: 'production-write', detail: `${method} ${url} aborted: ${what} (OQ-4: no standing word on scripted production writes)` };
+      return entry;
+    };
+    const refuse = (entry, method, url, verdict) => {
+      if (verdict && verdict.webhook) entry.webhook = verdict.webhook;
+      if (!verdict || !verdict.reason) return null;
+      entry.aborted = true;
+      return { kind: 'refused-write', detail: hideTokens(`${method} ${url} refused: ${verdict.reason}`) };
+    };
+    const guardWrite = async (method, url, via) => {
+      const entry = record(method, url, via);
+      return refuse(entry, method, url, await judge(method, url));
     };
 
     await context.route('**/*', async (route) => {
       const req = route.request();
       if (req.method() === 'GET') return route.fallback();
-      const refusal = guardWrite(req.method(), req.url(), 'browser');
+      const refusal = await guardWrite(req.method(), req.url(), 'browser');
       if (!refusal) return route.fallback();
       await route.abort('blockedbyclient');
       return halt(refusal);
@@ -352,7 +414,7 @@ async function runWalk(opts, internal = {}) {
       const isUrl = typeof target === 'string';
       const method = (options.method || (isUrl ? 'GET' : target.method())).toUpperCase();
       const url = new URL(isUrl ? target : target.url(), siteOrigin).href;
-      const refusal = method === 'GET' ? null : guardWrite(method, url, 'node');
+      const refusal = method === 'GET' ? null : await guardWrite(method, url, 'node');
       if (refusal) {
         halt(refusal);
         throw new Error(`walk-harness refused: ${refusal.detail}`);
@@ -361,8 +423,9 @@ async function runWalk(opts, internal = {}) {
       const res = await send(target, { ...options, maxRedirects: 0 });
       const location = res.status() >= 300 && res.status() < 400 && res.headers().location;
       const hop = location ? new URL(location, res.url()).href : null;
-      if (hop && isBlocked(hop)) {
-        const onward = guardWrite(method, hop, 'node');
+      const onwardVerdict = hop ? await judge(method, hop) : null;
+      if (onwardVerdict && onwardVerdict.reason) {
+        const onward = refuse(record(method, hop, 'node'), method, hop, onwardVerdict);
         halt(onward);
         throw new Error(`walk-harness refused: ${onward.detail}`);
       }
@@ -376,6 +439,12 @@ async function runWalk(opts, internal = {}) {
     context.on('page', (p) => p.on('framenavigated', watch));
     for (const p of context.pages()) p.on('framenavigated', watch);
     const page = context.pages()[0] || (await context.newPage());
+    for (const p of context.pages()) {
+      const s = await context.newCDPSession(p);
+      await s.send('Fetch.enable', { patterns: [{ urlPattern: 'walk-harness-matches-nothing:*' }] });
+      await s.send('Fetch.disable');
+      await s.detach();
+    }
     let probe;
     const fetchIn = (p) =>
       probe.evaluate(async (u) => {
@@ -523,13 +592,13 @@ async function main(argv) {
     }
     throw e;
   }
-  for (const r of result.steps) process.stdout.write(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\n`);
-  process.stdout.write(`status ${result.status}${result.stopReason ? `: ${result.stopReason.kind}: ${result.stopReason.detail}` : ''}; writes ${result.writes.count}; result ${path.join(opts.out, 'result.json')}\n`);
+  for (const r of result.steps) process.stdout.write(hideTokens(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\n`));
+  process.stdout.write(hideTokens(`status ${result.status}${result.stopReason ? `: ${result.stopReason.kind}: ${result.stopReason.detail}` : ''}; writes ${result.writes.count}; result ${path.join(opts.out, 'result.json')}\n`));
   if (result.status === 'unavailable') return 3;
   return result.status === 'pass' ? 0 : 1;
 }
 
-module.exports = { REVIEW, USAGE, Refusal, parseArgs, hostOf, isProduction, isDiscordHost, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
+module.exports = { REVIEW, USAGE, DISCORD_API, Refusal, parseArgs, hostOf, isProduction, isDiscordHost, webhookWrite, hideTokens, testGuildOf, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(

@@ -18,9 +18,15 @@ const TIMED = process.env.WALK_HARNESS_TIMED === '1';
 const HAS_DISPLAY_0 = fs.existsSync('/tmp/.X11-unix/X0');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-test-'));
-const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404] };
+const TEST_GUILD = '900000000000000001';
+const OTHER_GUILD = '900000000000000002';
+const TOKEN = 'tok-SECRET-1';
+const ESTATE_FIXTURE = path.join(tmp, 'estate-fixture.json');
+fs.writeFileSync(ESTATE_FIXTURE, JSON.stringify({ accounts: [], servers: [{ id: TEST_GUILD, name: 'fixture test server' }, { id: OTHER_GUILD, name: 'not the first server' }] }));
+const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [] };
 let server;
 let server2;
+let server3;
 let tlsServer;
 let port;
 let tlsPort;
@@ -40,6 +46,22 @@ function handler(req, res) {
     state.posts.push(`${req.method} ${host}${url.pathname}`);
     res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
     return res.end('{"ok":true}');
+  }
+  const hook = /^\/discord-api\/v10\/webhooks\/(\d+)\/([^/]+)$/.exec(url.pathname);
+  if (hook) {
+    state.guildReads.push(`${hook[1]}/${hook[2]}`);
+    const known = state.webhooks[`${hook[1]}/${hook[2]}`];
+    if (known && known.redirect) {
+      res.writeHead(302, { location: known.redirect });
+      return res.end();
+    }
+    if (known && known.status) {
+      res.writeHead(known.status, { 'content-type': 'application/json' });
+      return res.end(JSON.stringify({ code: 50027, message: 'Invalid Webhook Token', ...(known.guild ? { guild_id: known.guild } : {}) }));
+    }
+    res.writeHead(known ? 200 : 404, { 'content-type': 'application/json' });
+    const body = known ? { application_id: null, avatar: null, channel_id: '5', guild_id: known.guild, id: hook[1], name: 'w', token: hook[2], type: 1, url: 'x' } : { code: 10015, message: 'Unknown Webhook' };
+    return res.end(JSON.stringify(body));
   }
   if (state.redirects[`${host}${url.pathname}`]) {
     res.writeHead(302, { location: state.redirects[`${host}${url.pathname}`] });
@@ -128,7 +150,7 @@ function opts(steps, extra = {}) {
   return { steps, base: `http://127.0.0.1:${port}`, mode: 'signed-out', out: freshOut(), params: {}, headed: false, stepTimeout: 20, ...extra };
 }
 
-const internal = (extra = {}) => ({ chromeArgs: chromeArgs(), ...extra });
+const internal = (extra = {}) => ({ chromeArgs: chromeArgs(), estatePath: ESTATE_FIXTURE, discordApi: `http://127.0.0.1:${port}/discord-api/v10`, ...extra });
 
 const signedOutSteps = (steps) => stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [${steps}] };`);
 
@@ -173,6 +195,8 @@ before(async () => {
   port = server.address().port;
   server2 = http.createServer(handler);
   await new Promise((r) => server2.listen(port, '127.0.0.2', r));
+  server3 = http.createServer(handler);
+  await new Promise((r) => server3.listen(port, '127.0.0.3', r));
   const key = path.join(tmp, 'key.pem');
   const cert = path.join(tmp, 'cert.pem');
   const made = spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', cert, '-days', '1', '-subj', '/CN=discord.com'], { encoding: 'utf8' });
@@ -185,6 +209,7 @@ before(async () => {
 after(() => {
   server.close();
   server2.close();
+  server3.close();
   server.closeAllConnections();
   tlsServer.close();
   fs.rmSync(tmp, { recursive: true, force: true });
@@ -277,6 +302,40 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(harness.parseArgs([...base, '--mode', 'signed-out']).headed, false);
     assert.strictEqual(harness.parseArgs([...base, '--mode', 'signed-out', '--headed']).headed, true);
     assert.strictEqual(harness.parseArgs([...base, '--mode', 'signed-out']).base, 'https://hooks.gg');
+  });
+
+  it('reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write', () => {
+    const w = (method, url) => harness.webhookWrite(method, url);
+    assert.deepStrictEqual(w('POST', 'https://discord.com/api/v10/webhooks/12/tok_A-b?wait=true'), { id: '12', token: 'tok_A-b', act: 'execute' });
+    assert.deepStrictEqual(w('POST', 'https://discord.com/api/webhooks/12/tok'), { id: '12', token: 'tok', act: 'execute' });
+    assert.deepStrictEqual(w('patch', 'https://canary.discord.com./api/v9/webhooks/12/tok/messages/34'), { id: '12', token: 'tok', act: 'edit' });
+    assert.deepStrictEqual(w('DELETE', 'https://discordapp.com/api/v10/webhooks/12/tok/messages/34?thread_id=5'), { id: '12', token: 'tok', act: 'delete' });
+    for (const [method, url] of [
+      ['PATCH', 'https://discord.com/api/v10/webhooks/12/tok'],
+      ['DELETE', 'https://discord.com/api/v10/webhooks/12/tok'],
+      ['POST', 'https://discord.com/api/v10/webhooks/12/tok/messages/34'],
+      ['PUT', 'https://discord.com/api/v10/webhooks/12/tok/messages/34'],
+      ['DELETE', 'https://discord.com/api/v10/webhooks/12/tok/messages/@original'],
+      ['POST', 'https://discord.com/api/v10/webhooks/12/tok/slack'],
+      ['POST', 'https://discord.com/api/v10/webhooks/12'],
+      ['POST', 'https://discord.com//api/v10/webhooks/12/tok'],
+      ['POST', 'https://discord.com/%61pi/v10/webhooks/12/tok'],
+      ['POST', 'https://discord.com/api/v10/webhooks/1x/tok'],
+      ['POST', 'https://discord.com/api/v10/webhooks/12/to%2Fk'],
+      ['POST', 'https://discord.com/api/v10/channels/12/messages'],
+      ['POST', 'https://discord.com.example/api/v10/webhooks/12/tok'],
+      ['POST', 'https://hooks.gg/api/v10/webhooks/12/tok'],
+      ['POST', 'not a url'],
+    ]) assert.strictEqual(w(method, url), null, `${method} ${url}`);
+    assert.deepStrictEqual(harness.webhookWrite('POST', 'http://127.0.0.3:9/api/v10/webhooks/12/tok', ['127.0.0.3']), { id: '12', token: 'tok', act: 'execute' });
+    assert.strictEqual(harness.DISCORD_API, 'https://discord.com/api/v10');
+  });
+
+  it('hides a webhook token wherever a URL or a message carries one', () => {
+    assert.strictEqual(harness.hideTokens('POST https://discord.com/api/v10/webhooks/12/tok_A-b/messages/3?wait=true refused'), 'POST https://discord.com/api/v10/webhooks/12/<token>/messages/3?wait=true refused');
+    assert.strictEqual(harness.hideTokens('https://discord.com/%61pi/v10/Webhooks/12/tok'), 'https://discord.com/%61pi/v10/Webhooks/12/<token>');
+    assert.strictEqual(harness.hideTokens('webhooks/1/aa and webhooks/2/bb'), 'webhooks/1/<token> and webhooks/2/<token>');
+    assert.strictEqual(harness.hideTokens('https://hooks.gg/api/thing'), 'https://hooks.gg/api/thing');
   });
 
   it('treats hooks.gg and its subdomains as production, and nothing else', () => {
@@ -839,7 +898,6 @@ describe('walk-harness write counter', () => {
   });
 
   const pageWrite = (target) => signedOutSteps(`{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).then((r) => r.status, () => 'blocked'), ${JSON.stringify(target)}); return { pass: true, observed: s }; } }, { id: 'after', run: async (c) => { await c.page.goto(c.url('/after-write')); return { pass: true }; } }`);
-  const WEBHOOK = 'https://discord.com/api/v10/webhooks/1/tok';
 
   it('counts a write to another origin with its host, and lets it through', async () => {
     state.posts = [];
@@ -849,62 +907,164 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(state.posts, ['POST localhost/api/other']);
   });
 
-  it('reads a production base written with a trailing dot as production and aborts its write', async () => {
+  it('reads a production base written with a trailing dot as production, and counts its write and lets it through', async () => {
     state.posts = [];
     const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://hooks.gg.' }), internal());
     assert.strictEqual(r.header.production, true);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.production, w.aborted]), [['POST', 'hooks.gg', true, false]]);
+    assert.deepStrictEqual(state.posts, ['POST hooks.gg./api/thing']);
   });
 
-  it('aborts a write to a second production host on a production run', async () => {
+  it('counts a write to a second production host on a production run and runs on', async () => {
     state.posts = [];
     const r = await harness.runWalk(opts(pageWrite('http://www.hooks.gg/api/thing'), { base: 'http://hooks.gg' }), internal());
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(state.posts, []);
-    assert.deepStrictEqual(r.steps.map((s) => s.result), ['STOPPED', 'NOT RUN']);
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(state.posts, ['POST www.hooks.gg/api/thing']);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.production, w.aborted]), [['www.hooks.gg', true, false]]);
+    assert.deepStrictEqual(r.steps.map((s) => s.result), ['PASS', 'PASS']);
   });
 
-  it('aborts a write on the production host a base redirects to', async () => {
+  it('counts a write on the production host a base redirects to, and lets it through', async () => {
     state.posts = [];
     const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://www.hooks.gg' }), internal());
     assert.strictEqual(r.header.served.url, 'http://hooks.gg/');
     assert.strictEqual(r.header.production, true);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(state.posts, ['POST hooks.gg/api/thing']);
   });
 
-  it('aborts a write to a production host from a run on a local base', async () => {
+  it('counts a write to a production host from a run on a local base, as production, and lets it through', async () => {
     state.posts = [];
     const r = await harness.runWalk(opts(pageWrite('http://HOOKS.gg/api/thing')), internal());
     assert.strictEqual(r.header.production, false);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.production, w.aborted]), [['hooks.gg', true, false]]);
+    assert.deepStrictEqual(state.posts, ['POST hooks.gg/api/thing']);
   });
 
-  it("aborts the site's write to Discord's API on a production run", async () => {
+  it("lets a production run's webhook execute through to a test-server webhook, read first, and records no token", async () => {
     state.posts = [];
-    const r = await harness.runWalk(opts(pageWrite(WEBHOOK), { base: 'http://hooks.gg' }), internal());
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.match(r.stopReason.detail, /a Discord host on a production run/);
-    assert.deepStrictEqual(state.posts, []);
+    state.hits = [];
+    state.guildReads = [];
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    const o = opts(pageWrite(`https://discord.com/api/v10/webhooks/1/${TOKEN}?wait=true`), { base: 'http://hooks.gg' });
+    const r = await harness.runWalk(o, internal());
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.strictEqual(r.steps[0].observed, 200);
+    assert.deepStrictEqual(state.posts, [`POST discord.com/api/v10/webhooks/1/${TOKEN}`]);
+    assert.deepStrictEqual(state.guildReads, [`1/${TOKEN}`]);
+    const read = state.hits.indexOf(`GET 127.0.0.1/discord-api/v10/webhooks/1/${TOKEN}`);
+    assert.ok(read >= 0 && read < state.hits.indexOf(`POST discord.com/api/v10/webhooks/1/${TOKEN}`), state.hits.join('\n'));
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.url, w.production, w.aborted, w.webhook]), [['POST', 'discord.com', 'https://discord.com/api/v10/webhooks/1/<token>?wait=true', false, false, { id: '1', act: 'execute', guildRead: 200, guild: TEST_GUILD }]]);
+    assert.strictEqual(r.header.testGuild, TEST_GUILD);
+    assert.ok(!fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET'));
+  });
+
+  it('lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself', async () => {
+    const seen = [];
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    for (const [method, tail] of [['PATCH', '/messages/7'], ['DELETE', '/messages/7'], ['PATCH', ''], ['DELETE', '']]) {
+      state.posts = [];
+      state.guildReads = [];
+      const steps = signedOutSteps(`{ id: 'w', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate((u) => fetch(u, { method: '${method}', body: '{}' }).then((r) => r.status, () => 'blocked'), ${JSON.stringify(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)} + '${tail}') }; } }`);
+      const r = await harness.runWalk(opts(steps), internal());
+      seen.push([method, tail, r.stopReason ? r.steps[0].result : r.steps[0].observed, state.posts.length, state.guildReads.length, r.stopReason && r.stopReason.kind]);
+    }
+    assert.deepStrictEqual(seen, [
+      ['PATCH', '/messages/7', 200, 1, 1, null],
+      ['DELETE', '/messages/7', 200, 1, 1, null],
+      ['PATCH', '', 'STOPPED', 0, 0, 'refused-write'],
+      ['DELETE', '', 'STOPPED', 0, 0, 'refused-write'],
+    ]);
   });
 
   it('reads a run whose base redirects to production as a production run', async () => {
     state.posts = [];
-    const r = await harness.runWalk(opts(pageWrite(WEBHOOK), { base: 'http://alias.example' }), internal());
+    const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://alias.example' }), internal());
     assert.strictEqual(r.header.served.url, 'http://hooks.gg/');
     assert.strictEqual(r.header.production, true);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.production, w.aborted]), [['hooks.gg', true, false]]);
   });
 
-  it("counts a write to Discord's API off production and lets it through", async () => {
+  it('refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token', async () => {
+    const seen = [];
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD }, [`2/${TOKEN}`]: { guild: OTHER_GUILD }, [`3/${TOKEN}`]: { status: 401 }, [`5/${TOKEN}`]: { redirect: `/discord-api/v10/webhooks/1/${TOKEN}` }, [`6/${TOKEN}`]: { status: 403, guild: TEST_GUILD } };
+    for (const [id, base, api] of [['2'], ['2', 'http://hooks.gg'], ['3'], ['4'], ['5'], ['6'], ['1', undefined, 'http://127.0.0.1:9/discord-api/v10']]) {
+      state.posts = [];
+      state.guildReads = [];
+      const o = opts(pageWrite(`https://discord.com/api/v10/webhooks/${id}/${TOKEN}`), base ? { base } : {});
+      const r = await harness.runWalk(o, internal(api ? { discordApi: api } : {}));
+      const w = r.writes.requests[0];
+      seen.push([id, !!base, r.status, r.stopReason && r.stopReason.kind, state.posts.length, state.guildReads, w.aborted, w.webhook && w.webhook.guildRead, r.steps.map((s) => s.result)]);
+      assert.match(r.stopReason.detail, new RegExp(`^POST https://discord\\.com/api/v10/webhooks/${id}/<token> refused: `));
+      assert.ok(!fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET'));
+    }
+    assert.deepStrictEqual(seen, [
+      ['2', false, 'stopped', 'refused-write', 0, [`2/${TOKEN}`], true, 200, ['STOPPED', 'NOT RUN']],
+      ['2', true, 'stopped', 'refused-write', 0, [`2/${TOKEN}`], true, 200, ['STOPPED', 'NOT RUN']],
+      ['3', false, 'stopped', 'refused-write', 0, [`3/${TOKEN}`], true, 401, ['STOPPED', 'NOT RUN']],
+      ['4', false, 'stopped', 'refused-write', 0, [`4/${TOKEN}`], true, 404, ['STOPPED', 'NOT RUN']],
+      ['5', false, 'stopped', 'refused-write', 0, [`5/${TOKEN}`], true, 302, ['STOPPED', 'NOT RUN']],
+      ['6', false, 'stopped', 'refused-write', 0, [`6/${TOKEN}`], true, 403, ['STOPPED', 'NOT RUN']],
+      ['1', false, 'stopped', 'refused-write', 0, [], true, 'unread: TypeError', ['STOPPED', 'NOT RUN']],
+    ]);
+  });
+
+  it("hides a webhook token a step's own error carries, in result.json and on stdout", async () => {
+    const f = signedOutSteps(`{ id: 'leaks', run: async () => { throw new Error('POST https://discord.com/api/v10/webhooks/1/${TOKEN} failed'); } }`);
+    const out = freshOut();
+    const r = await new Promise((resolve) => {
+      const child = spawn(process.execPath, [HARNESS, '--steps', f, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', out], { stdio: ['ignore', 'pipe', 'pipe'], timeout: 60000 });
+      let stdout = '';
+      let stderr = '';
+      child.stdout.on('data', (d) => (stdout += d));
+      child.stderr.on('data', (d) => (stderr += d));
+      child.on('close', (status) => resolve({ status, stdout, stderr }));
+    });
+    assert.strictEqual(r.status, 1, r.stderr);
+    assert.match(r.stdout, /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m);
+    assert.ok(!r.stdout.includes('SECRET'), r.stdout);
+    const text = fs.readFileSync(path.join(out, 'result.json'), 'utf8');
+    assert.ok(!text.includes('SECRET'));
+    assert.strictEqual(JSON.parse(text).steps[0].error, 'POST https://discord.com/api/v10/webhooks/1/<token> failed');
+  });
+
+  it('refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server', async () => {
     state.posts = [];
-    const r = await harness.runWalk(opts(pageWrite(WEBHOOK)), internal());
-    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
-    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.via, w.aborted]), [['discord.com', 'browser', false]]);
-    assert.deepStrictEqual(state.posts, ['POST discord.com/api/v10/webhooks/1/tok']);
+    state.guildReads = [];
+    const r = await harness.runWalk(opts(pageWrite('https://discord.com/api/v10/channels/5/messages')), internal());
+    assert.deepStrictEqual([r.stopReason && r.stopReason.kind, state.posts.length, state.guildReads.length], ['refused-write', 0, 0]);
+    assert.match(r.stopReason.detail, /not a webhook execute, message edit or message delete/);
+    const bare = path.join(tmp, `estate-${++n}.json`);
+    fs.writeFileSync(bare, JSON.stringify({ accounts: [] }));
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    const r2 = await harness.runWalk(opts(pageWrite(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)), internal({ estatePath: bare }));
+    assert.deepStrictEqual([r2.header.testGuild, r2.stopReason && r2.stopReason.kind, state.posts.length, state.guildReads.length], [null, 'refused-write', 0, 0]);
+    assert.match(r2.stopReason.detail, /names no test server/);
+  });
+
+  it("counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord", async () => {
+    state.posts = [];
+    const steps = signedOutSteps(`{ id: 'blank', run: async (c) => {
+      const observed = [c.page.url(), await c.page.evaluate((u) => { const sent = navigator.sendBeacon(u + '/api/beacon', 'x'); fetch(u + '/api/keepalive', { method: 'POST', body: 'x', keepalive: true }).catch(() => {}); return sent; }, c.base)];
+      for (let i = 0; i < 50 && (await c.getJson('/posts-seen')).body < 2; i++) await new Promise((r) => setTimeout(r, 100));
+      return { pass: true, observed }; } }`);
+    const r = await harness.runWalk(opts(steps), internal());
+    assert.deepStrictEqual(r.steps[0].observed, ['about:blank', true]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, new URL(w.url).pathname, w.via, w.aborted]).sort(), [['POST', '/api/beacon', 'browser', false], ['POST', '/api/keepalive', 'browser', false]]);
+    assert.deepStrictEqual(state.posts.sort(), ['POST 127.0.0.1/api/beacon', 'POST 127.0.0.1/api/keepalive']);
+    state.posts = [];
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    const toDiscord = signedOutSteps(`{ id: 'blank', run: async (c) => {
+      const failed = c.page.waitForEvent('requestfailed', { timeout: 5000 }).catch(() => null);
+      const sent = await c.page.evaluate((u) => navigator.sendBeacon(u, 'x'), ${JSON.stringify(`https://discord.com/api/v10/webhooks/2/${TOKEN}`)});
+      await failed;
+      for (let i = 0; i < 50 && (await c.getJson('/posts-seen').catch(() => ({ body: 1 }))).body < 1; i++) await new Promise((r) => setTimeout(r, 100));
+      return { pass: true, observed: sent }; } }`);
+    const r2 = await harness.runWalk(opts(toDiscord), internal());
+    assert.strictEqual(r2.stopReason && r2.stopReason.kind, 'refused-write');
+    assert.deepStrictEqual(state.posts, []);
   });
 
   const nodeWrites = (target) => signedOutSteps(`{ id: 'node', run: async (c) => {
@@ -922,26 +1082,55 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(state.posts, ['POST 127.0.0.1/api/node', 'PUT 127.0.0.1/api/node', 'DELETE 127.0.0.1/api/node']);
   });
 
-  it("refuses a step's Node-side write to a production host before it is sent", async () => {
+  it("counts a step's Node-side writes to a production host, as production, and sends them", async () => {
     state.posts = [];
     const base = `http://127.0.0.2:${port}`;
     const r = await harness.runWalk(opts(nodeWrites(`${base}/api/node`), { base }), internal({ productionHosts: ['127.0.0.2'] }));
     assert.strictEqual(r.header.production, true);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(state.posts, []);
-    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'node', true], ['PUT', 'node', true], ['DELETE', 'node', true]]);
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.steps[0].observed, [200, 200, 200]);
+    assert.deepStrictEqual(state.posts, ['POST 127.0.0.2/api/node', 'PUT 127.0.0.2/api/node', 'DELETE 127.0.0.2/api/node']);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.production, w.aborted]), [['POST', 'node', true, false], ['PUT', 'node', true, false], ['DELETE', 'node', true, false]]);
+  });
+
+  const LOOP_DISCORD = { discordHosts: ['127.0.0.3'] };
+  const loopHook = (id, tail = '') => `http://127.0.0.3:${port}/api/v10/webhooks/${id}/${TOKEN}${tail}`;
+
+  it("sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent", async () => {
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD }, [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    const seen = [];
+    for (const id of ['1', '2']) {
+      state.posts = [];
+      state.guildReads = [];
+      const steps = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(loopHook(id))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 200)) }) }`);
+      const o = opts(steps);
+      const r = await harness.runWalk(o, internal(LOOP_DISCORD));
+      seen.push([id, r.stopReason && r.stopReason.kind, state.posts, state.guildReads.length, r.writes.requests.map((w) => [w.via, w.aborted])]);
+      if (id === '2') assert.match(r.steps[0].error || r.steps[0].observed, /walk-harness refused: POST http:\/\/127\.0\.0\.3:\d+\/api\/v10\/webhooks\/2\/<token> refused/);
+      assert.ok(!fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET'));
+    }
+    assert.deepStrictEqual(seen, [
+      ['1', null, [`POST 127.0.0.3/api/v10/webhooks/1/${TOKEN}`], 1, [['node', false]]],
+      ['2', 'refused-write', [], 1, [['node', true]]],
+    ]);
   });
 
   const redirector = (to, status = 307) => `http://127.0.0.1:${port}/redirect?status=${status}&to=${encodeURIComponent(to)}`;
 
-  it("refuses a step's Node-side write that a redirect carries to a production host", async () => {
+  it("returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server", async () => {
     state.posts = [];
     const steps = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(redirector(`http://127.0.0.2:${port}/api/node`))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 60)) }) }`);
     const r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
-    assert.strictEqual(r.header.production, false);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.strictEqual(r.steps[0].observed, 307);
     assert.deepStrictEqual(state.posts, []);
-    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.aborted]), [['POST', '127.0.0.1', 'node', false], ['POST', '127.0.0.2', 'node', true]]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.aborted]), [['POST', '127.0.0.1', 'node', false]]);
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    const toHook = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(redirector(loopHook('2')))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 60)) }) }`);
+    const r2 = await harness.runWalk(opts(toHook), internal(LOOP_DISCORD));
+    assert.strictEqual(r2.stopReason && r2.stopReason.kind, 'refused-write');
+    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(r2.writes.requests.map((w) => [w.method, w.host, w.via, w.aborted]), [['POST', '127.0.0.1', 'node', false], ['POST', '127.0.0.3', 'node', true]]);
   });
 
   it("returns a step's Node-side write redirected off production to the step unfollowed", async () => {
@@ -966,20 +1155,21 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.aborted]), [['POST', '127.0.0.1', false], ['POST', '127.0.0.1', false]]);
   });
 
-  it("aborts a production run's write to a Discord host whatever its API path is spelled", async () => {
+  it('refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it', async () => {
     const seen = [];
-    for (const spelling of ['https://discord.com//api/v10/webhooks/1/tok', 'https://discord.com/%61pi/v10/webhooks/1/tok']) {
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    for (const spelling of [`https://discord.com//api/v10/webhooks/1/${TOKEN}`, `https://discord.com/%61pi/v10/webhooks/1/${TOKEN}`]) {
       state.posts = [];
-      const r = await harness.runWalk(opts(pageWrite(spelling), { base: 'http://hooks.gg' }), internal());
-      seen.push([spelling, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.host, w.aborted])]);
+      const r = await harness.runWalk(opts(pageWrite(spelling)), internal());
+      seen.push([r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.host, w.aborted])]);
     }
     assert.deepStrictEqual(seen, [
-      ['https://discord.com//api/v10/webhooks/1/tok', 'production-write', 0, [['discord.com', true]]],
-      ['https://discord.com/%61pi/v10/webhooks/1/tok', 'production-write', 0, [['discord.com', true]]],
+      ['refused-write', 0, [['discord.com', true]]],
+      ['refused-write', 0, [['discord.com', true]]],
     ]);
   });
 
-  it("refuses a step's route installs and removals, so a production write still meets the guard", async () => {
+  it("refuses a step's route installs and removals, so a production write still meets the counter", async () => {
     state.posts = [];
     const har = path.join(tmp, `routes-${++n}.har`);
     const steps = signedOutSteps(`{ id: 'routes', run: async (c) => {
@@ -999,10 +1189,10 @@ describe('walk-harness write counter', () => {
       await later.close();
       return { pass: true, observed: refused }; } }, ${WRITER}`);
     const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
-    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(state.posts, ['POST hooks.gg/api/thing']);
     const names = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];
     assert.deepStrictEqual(r.steps[0].observed, [...['open0', 'open1', 'later', 'context'].flatMap((o) => names.map((m) => `${o}.${m}`)), 'context.newCDPSession']);
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.host, w.production, w.aborted]), [['hooks.gg', true, false]]);
   });
 
   it("gives a step no second context: context.browser() is null, so its writes cannot leave unguarded", async () => {
@@ -1030,18 +1220,18 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(r.steps[0].observed, 'walk-harness refused');
   });
 
-  it('aborts a browser PUT, PATCH and DELETE to production as it does a POST', async () => {
+  it('counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through', async () => {
     const seen = [];
     for (const method of ['PUT', 'PATCH', 'DELETE']) {
       state.posts = [];
       const steps = signedOutSteps(`{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate(() => fetch('/api/thing', { method: '${method}', body: '{}' }).then((r) => r.status, () => 'blocked')) }; } }`);
       const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
-      seen.push([method, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.method, w.via, w.aborted])]);
+      seen.push([method, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.method, w.via, w.production, w.aborted])]);
     }
     assert.deepStrictEqual(seen, [
-      ['PUT', 'production-write', 0, [['PUT', 'browser', true]]],
-      ['PATCH', 'production-write', 0, [['PATCH', 'browser', true]]],
-      ['DELETE', 'production-write', 0, [['DELETE', 'browser', true]]],
+      ['PUT', null, 1, [['PUT', 'browser', true, false]]],
+      ['PATCH', null, 1, [['PATCH', 'browser', true, false]]],
+      ['DELETE', null, 1, [['DELETE', 'browser', true, false]]],
     ]);
   });
 
@@ -1078,18 +1268,18 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(seen, [['base', true, 'pass'], ['landed', true, 'pass'], ['root', true, 'pass']]);
   });
 
-  it("refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step", async () => {
-    const prod = `http://127.0.0.2:${port}/api/node`;
+  it("refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step", async () => {
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
     const seen = [];
     for (const status of [300, 399, 400]) {
       state.posts = [];
-      const steps = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(redirector(prod, status))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 20)) }) }`);
-      const r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
+      const steps = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(redirector(loopHook('2'), status))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 20)) }) }`);
+      const r = await harness.runWalk(opts(steps), internal(LOOP_DISCORD));
       seen.push([status, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.host, w.aborted])]);
     }
     assert.deepStrictEqual(seen, [
-      [300, 'production-write', 0, [['127.0.0.1', false], ['127.0.0.2', true]]],
-      [399, 'production-write', 0, [['127.0.0.1', false], ['127.0.0.2', true]]],
+      [300, 'refused-write', 0, [['127.0.0.1', false], ['127.0.0.3', true]]],
+      [399, 'refused-write', 0, [['127.0.0.1', false], ['127.0.0.3', true]]],
       [400, null, 0, [['127.0.0.1', false]]],
     ]);
   });
@@ -1104,23 +1294,23 @@ describe('walk-harness write counter', () => {
     } finally {
       state.redirects = {};
     }
-    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.aborted]), [['POST', '127.0.0.2', 'node', true]]);
-    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.production, w.aborted]), [['POST', '127.0.0.2', 'node', true, false]]);
   });
 
-  it('aborts the first write to production before it leaves the browser and fails the run', async () => {
+  it('counts a write to production, lets it leave the browser, and runs on to the next step', async () => {
     state.posts = [];
     state.hits = [];
     const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://hooks.gg' }), internal());
     assert.strictEqual(r.header.production, true);
     assert.strictEqual(r.header.served.status, 200);
-    assert.strictEqual(r.status, 'stopped');
-    assert.strictEqual(r.stopReason.kind, 'production-write');
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.strictEqual(r.stopReason, null);
+    assert.strictEqual(r.steps[0].observed, 200);
     assert.strictEqual(r.writes.count, 1);
-    assert.strictEqual(r.writes.requests[0].aborted, true);
-    assert.deepStrictEqual(state.posts, []);
-    assert.ok(!state.hits.some((h) => h.includes('/after-write')), state.hits.join('\n'));
-    assert.deepStrictEqual(r.steps.map((s) => s.result), ['STOPPED', 'NOT RUN']);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.production, w.aborted]), [['POST', 'hooks.gg', true, false]]);
+    assert.deepStrictEqual(state.posts, ['POST hooks.gg/api/thing']);
+    assert.ok(state.hits.some((h) => h.includes('/after-write')), state.hits.join('\n'));
+    assert.deepStrictEqual(r.steps.map((s) => s.result), ['PASS', 'PASS']);
   });
 });

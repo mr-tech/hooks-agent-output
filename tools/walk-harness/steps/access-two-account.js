@@ -5,14 +5,14 @@ const holds = (body, marker) => JSON.stringify(body ?? '').includes(marker);
 
 module.exports = {
   name: 'two-account access walk: can another account open a personal message?',
-  review: 'reviewed',
+  review: 'pending review at 8545c8fc',
   usage: `Run twice with the same params, second account first:
   --mode second-account --param message=<n> --param marker=<text>   the owner opens its own message
   --mode kept           --param message=<n> --param marker=<text>   test account 1 must be refused it
 <n> is a personal message the second account owns and <text> a string in its content. The two results'
 header.signIn.userId must differ. A kept-mode pass says nothing alone: an absent message passes it too, so
-it is read only beside a second-account pass on the same params. Creating and deleting the message are writes: on production they wait
-for the owner's word (research OQ-4), so this file does neither.`,
+it is read only beside a second-account pass on the same params. Creating and deleting the message are writes, which a test step
+may make on production as a test account; this file makes neither: the message and its marker come in as params.`,
   modes: {
     'second-account': { signedIn: true },
     kept: { signedIn: true },

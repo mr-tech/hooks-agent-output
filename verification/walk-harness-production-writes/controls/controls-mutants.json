@@ -1,0 +1,224 @@
+[
+ {
+  "id": "K01-production-write-aborted",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (!isDiscordHost(url, discordHosts)) return null;\n      const hook",
+  "new": "      if (isProduction(url, prodHosts)) return { reason: 'a write to production' };\n      if (!isDiscordHost(url, discordHosts)) return null;\n      const hook"
+ },
+ {
+  "id": "K02-no-discord-guard",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (!isDiscordHost(url, discordHosts)) return null;\n      const hook",
+  "new": "      if (true) return null;\n      const hook"
+ },
+ {
+  "id": "K03-no-guild-read",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const read = await readWebhookGuild(hook.id, hook.token, discordApi);",
+  "new": "const read = { status: 200, guild: testGuild };"
+ },
+ {
+  "id": "K04-no-guild-compare",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (read.guild !== testGuild) return",
+  "new": "if (false) return"
+ },
+ {
+  "id": "K05-no-test-server-check",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };\n",
+  "new": ""
+ },
+ {
+  "id": "K06-estate-second-server",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".servers[0].id || null;",
+  "new": ".servers[1].id || null;"
+ },
+ {
+  "id": "K07-estate-undefined",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".servers[0].id || null;",
+  "new": ".servers[0].id;"
+ },
+ {
+  "id": "K08-execute-any-verb",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": verb === 'POST' ? 'execute' : null;",
+  "new": ": 'execute';"
+ },
+ {
+  "id": "K09-messages-any-verb",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "{ PATCH: 'edit', DELETE: 'delete' }[verb]",
+  "new": "'edit'"
+ },
+ {
+  "id": "K10-verb-case",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const verb = String(method).toUpperCase();",
+  "new": "const verb = String(method);"
+ },
+ {
+  "id": "K11-path-unanchored-start",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const WEBHOOK_PATH = /^\\/api",
+  "new": "const WEBHOOK_PATH = /\\/api"
+ },
+ {
+  "id": "K12-path-unanchored-end",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(?:\\/messages\\/(\\d{1,20}))?$/;",
+  "new": "(?:\\/messages\\/(\\d{1,20}))?/;"
+ },
+ {
+  "id": "K13-token-any-char",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\\/([A-Za-z0-9_-]{1,200})(?:",
+  "new": "\\/([^/]+)(?:"
+ },
+ {
+  "id": "K14-id-any-char",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "webhooks\\/(\\d{1,20})\\/",
+  "new": "webhooks\\/([^/]+)\\/"
+ },
+ {
+  "id": "K15-message-id-any",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(?:\\/messages\\/(\\d{1,20}))?$/;",
+  "new": "(?:\\/messages\\/([^/]+))?$/;"
+ },
+ {
+  "id": "K16-hide-tokens-off",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return String(text).replace(/(webhooks\\/\\d+\\/)[A-Za-z0-9_-]+/gi, '$1<token>');",
+  "new": "  return String(text);"
+ },
+ {
+  "id": "K17-hide-tokens-case",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[A-Za-z0-9_-]+/gi, '$1<token>'",
+  "new": "[A-Za-z0-9_-]+/g, '$1<token>'"
+ },
+ {
+  "id": "K18-hide-tokens-first-only",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[A-Za-z0-9_-]+/gi, '$1<token>'",
+  "new": "[A-Za-z0-9_-]+/i, '$1<token>'"
+ },
+ {
+  "id": "K19-entry-url-raw",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const entry = { method, url: hideTokens(url),",
+  "new": "const entry = { method, url,"
+ },
+ {
+  "id": "K20-result-file-raw",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "`${hideTokens(JSON.stringify(result, null, 2))}\\n`",
+  "new": "`${JSON.stringify(result, null, 2)}\\n`"
+ },
+ {
+  "id": "K21-stdout-raw",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "process.stdout.write(hideTokens(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\\n`));",
+  "new": "process.stdout.write(`${r.id} ${r.result}${r.error ? ` (${r.error})` : ''}\\n`);"
+ },
+ {
+  "id": "K22-detail-raw",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "detail: hideTokens(`${method} ${url} refused: ${verdict.reason}`) };",
+  "new": "detail: `${method} ${url} refused: ${verdict.reason}` };"
+ },
+ {
+  "id": "K23-read-follows-redirects",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "{ redirect: 'manual', signal:",
+  "new": "{ redirect: 'follow', signal:"
+ },
+ {
+  "id": "K24-read-failure-unhandled",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    return { status: `unread: ${(e && e.name) || 'error'}`, guild: null };",
+  "new": "    throw e;"
+ },
+ {
+  "id": "K25-read-ignores-body-status",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const body = res.status === 200 ? await res.json().catch(() => null) : null;",
+  "new": "const body = await res.json().catch(() => null);"
+ },
+ {
+  "id": "K27-entry-production-flag",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production: isProduction(url, prodHosts), aborted: false };",
+  "new": "production: false, aborted: false };"
+ },
+ {
+  "id": "K28-entry-aborted-flag",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      entry.aborted = true;\n",
+  "new": ""
+ },
+ {
+  "id": "K29-entry-webhook-field",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (verdict && verdict.webhook) entry.webhook = verdict.webhook;\n",
+  "new": ""
+ },
+ {
+  "id": "K30-header-test-guild",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      testGuild,\n      mode: opts.mode,",
+  "new": "      mode: opts.mode,"
+ },
+ {
+  "id": "K31-discord-hosts-seam-ignored",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "function isDiscordHost(url, hosts = DISCORD_HOSTS) {\n  return isProduction(url, hosts);",
+  "new": "function isDiscordHost(url, hosts = DISCORD_HOSTS) {\n  return isProduction(url, DISCORD_HOSTS);"
+ },
+ {
+  "id": "K32-hop-not-judged",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const onwardVerdict = hop ? await judge(method, hop) : null;",
+  "new": "const onwardVerdict = null;"
+ },
+ {
+  "id": "K33-node-redirects-followed",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const res = await send(target, { ...options, maxRedirects: 0 });",
+  "new": "const res = await send(target, options);"
+ },
+ {
+  "id": "K34-blank-page-not-refreshed",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await s.send('Fetch.enable', { patterns: [{ urlPattern: 'walk-harness-matches-nothing:*' }] });\n",
+  "new": ""
+ },
+ {
+  "id": "K35-api-not-discord",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const DISCORD_API = 'https://discord.com/api/v10';",
+  "new": "const DISCORD_API = 'https://discordapp.com/api/v10';"
+ },
+ {
+  "id": "K36-node-refusal-not-thrown",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (refusal) {\n        halt(refusal);\n        throw new Error(`walk-harness refused: ${refusal.detail}`);\n      }\n      if (method === 'GET') return send(target, options);",
+  "new": "      if (refusal) {\n        halt(refusal);\n      }\n      if (method === 'GET') return send(target, options);"
+ },
+ {
+  "id": "K37-browser-refusal-not-aborted",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await route.abort('blockedbyclient');\n",
+  "new": "      await route.fallback();\n"
+ },
+ {
+  "id": "K38-browser-get-counted",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (req.method() === 'GET') return route.fallback();\n",
+  "new": ""
+ }
+]

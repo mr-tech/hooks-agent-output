@@ -1,0 +1,168 @@
+---
+ID: n/a
+Origin: fix-walk-harness-production-writes
+UUID: 96dcadb9
+Status: Active
+Status-Detail: "Fix built and green in the working tree; red run recorded; commit, controls and the handoff to code review owed."
+Handoff-At: none
+Origin-Chain: record-walk-harness
+---
+
+# Implementation: walk harness — test-step writes on production, test-server-only Discord sends, the blank-page beacon
+
+Fixer `fixer-walk-harness-production-writes`, steered by `steering-hooks-cleanup`. Brief:
+`steering/walk-harness-production-writes-brief-fixer.md` and `steering/walk-harness-production-writes-brief-common.md`. The code is the
+shared record repository's, on `master`, over the chain's paths alone: no branch was created or switched (the brief negates entry
+condition 3). `Origin-Chain: record-walk-harness`: the blank-page beacon gap (item 3) is in the guard that chain built (`1f2751d1`
+onward); items 1, 2 and 4 change behaviour that chain built to the owner's then-absent word, not a defect.
+
+## Scope statement
+
+The determination's five items, verbatim in `steering/walk-harness-production-writes-rulings.md`, block 2026-11-29T08:35:07Z
+("Bounded scope statement"), route: fixer → code reviewer → QA Phase 2 → QA's verdict at the tip steering pushes → steering's push
+(deploys nothing). In `tools/walk-harness/` of the hooks record:
+
+1. A write to production `hooks.gg` (or a subdomain), browser-side or Node-side, is counted and listed with its host, and the run goes
+   on. The result names the writes. The abort text's "(OQ-4: no standing word on scripted production writes)" goes.
+2. On any run, a write to a Discord host (`DISCORD_HOSTS`) is allowed only when it is a webhook execute, edit or delete whose webhook a
+   read before the write shows to belong to the test server's guild. Every other Discord write is refused and fails the run, as today.
+   The read is a GET, so it is not itself a write.
+3. Every write a run makes is counted, the beacon from the step's initial `about:blank` page included.
+4. The usage header's "Writes:" paragraph, the `access-two-account.js` comment at line 14, and the README row's "a write counter that
+   fails a production run at its first write" state the new rule.
+5. The cases in `tools/walkHarness.test.js` that assert a production abort (its `describe('walk-harness write counter')` block and the
+   case at line 282) are changed to the new property, each seen red against the released code first.
+
+Paths: `tools/walk-harness/walk-harness.js`, `tools/walk-harness/steps/**`, `tools/walkHarness.test.js`, `README.md` (its walk-harness
+row), this document, `verification/walk-harness-production-writes/`. Exclusions, unchanged: making `access-two-account.js` create its
+own message; the shared skill and GLOSSARY lines (pi's); the 307/308 browser hop and the usage header's other "Not seen" paths; any
+send outside the test server; any edit to `test-estate.json`.
+
+**Reading of "a webhook execute, edit or delete" (item 2).** Read as the three acts a site Send makes through a webhook: execute
+(`POST /api[/v<n>]/webhooks/<id>/<token>`), message edit (`PATCH …/<token>/messages/<message id>`) and message delete (`DELETE`, the
+same path). Changing or deleting the webhook itself (`PATCH` or `DELETE` on `…/webhooks/<id>/<token>`) is refused. This is the
+narrower reading; it removes nothing the site's Send uses, and a reviewer who reads the item wider can say so.
+
+## Entry Conditions
+
+| # | Condition | Value |
+|---|---|---|
+| 1 | Scoping determination | `steering/walk-harness-production-writes-rulings.md`, block 2026-11-29T08:35:07Z, relayed in the brief with its route (fixer → code reviewer → QA Phase 2 → QA Phase 3 at steering's tip → steering's push). His words: `steering/hooks-cleanup-rulings.md`, blocks 08:18:23Z (the standing ruling) and 08:24:24Z (the selection); premises 08:23:25Z (the refutation). |
+| 2 | Bounded scope statement | The five items above, with the property and the scope sweep (`verification/walk-harness-production-writes/scoping/sweep.md`) as the rulings block records; one open handoff fired (`handoff/record-tool-builds-chosen-2026-11-28.md`), disposed by steering as "this chain is that scoping". Not widened. |
+| 3 | Fix branch | Negated by the brief: the record's `master`, over the chain's paths. Base `8545c8fc`; the harness files last changed at `17fe01ba`. |
+| 4 | Record on the mechanism | `architecture/`: none names walk tooling (the scope sweep, section 4; the brief common). `research/`: none read for the mechanism. The tool's history read: `implementation/closed/record-walk-harness-implementation.md` (its controls and lint rows), `steering/record-walk-harness-rulings.md` for the guard's bound (blocks 02:51:24Z and 03:26:13Z, as the brief cites). Precedent for the webhook check: `verification/016/corpus/resend.py` lines 22 and 62. |
+
+## Diagnosis
+
+### Item 3: why the blank page's beacon was not seen
+
+**Cause.** Playwright's `context.route` never saw a keepalive-class request (a `navigator.sendBeacon`, or a `fetch` with
+`keepalive: true`) sent from the context's **first** page while that page still held its initial, never-navigated `about:blank`
+document. Chrome reported the request (`Network.requestWillBeSent`) but never paused it for Playwright's Fetch session, so Playwright's
+`route` handler, and its `request` event, never ran, and the request left. A plain `fetch` from the same page was paused and routed.
+
+**Instruments**, each a loopback probe in this session's scratchpad (`probe/`; the outputs below are copied from the runs):
+
+| Probe | Result |
+|---|---|
+| `beacon.js`: a `route` on a fresh context, `newPage`, then one write from the blank page | beacon: `routed: [], evs: [], hits: ["POST /w-beacon"]`; keepalive: the same; plain fetch: routed and seen |
+| `cdp.js`: a CDP session of my own on that page with `Fetch.enable` | `Fetch.requestPaused` fires for both, with a `networkId` and the page's `frameId` |
+| A scratch copy of the pinned `playwright-core` with logs at `_onRequestPaused` and `_onRequestWillBeSent` | for the beacon only `RWBS …/w-beacon` is logged, no `PAUSED`; for a plain fetch both are |
+| `first.js` | three beacons from one never-navigated page: none routed; the first beacon of each of two fresh contexts: none routed; a beacon after a navigation: routed; a second page's: routed while the first page's is not |
+| `popup2.js` | a later `newPage`'s beacon is routed; a popup opened from a navigated page sends nothing (neither routed nor at the server); a popup opened from the never-navigated first page leaks |
+| `fix.js`, persistent context (`launchPersistentContext`, the kept and second-account modes) | beacon, keepalive and an iframe's beacon all routed with no change: the gap is the clean-context launch only (`signed-out` mode) |
+
+**Fix chosen, and the two rejected.**
+
+- *Rejected: `--disable-features=KeepAliveInBrowserMigration`* (moves keepalive requests back into the renderer; `flag.js`: routed
+  3 of 3). Chrome honours only the **last** `--disable-features` switch, and Playwright puts its own list first, so a second one
+  replaces Playwright's list (`order.js`: with that flag alone a plain `goto('http://hooks.gg/')` failed `net::ERR_BLOCKED_BY_CLIENT`;
+  with the flags merged into one switch it did not). Not safe.
+- *Rejected: `goto('about:blank')` on the first page* (`fix.js`: routed 2 of 2). It changes the page's document: a browser-navigated
+  `about:blank` has origin `null`, and Chrome's local-network-access check then fails every write from it to a loopback address
+  (`cont.js`: `net::ERR_FAILED` with and without a route; `cont2.js`: delivered once `LocalNetworkAccessChecks` is disabled). Against
+  the base that is a regression: a step's write from its blank page to a local build (`127.0.0.1`, `localhost`) would fail where the
+  released harness let it through.
+- *Chosen: a second `Fetch.enable` on each page that exists when the run sets up*, with a pattern that matches nothing, then
+  `Fetch.disable` and a detach, through the harness's own CDP session before it withholds `newCDPSession` from steps.
+  `refresh2.js`, clean context, the detached form: beacon, plain fetch, keepalive and an iframe's beacon all routed **and** delivered,
+  origin unchanged, 5 runs of 5 (1, then 4 repeats); persistent context: unchanged, routed and delivered. Chrome re-applies its
+  interception to the page's loaders when a session enables Fetch, which is what the initial document lacked; that reading is
+  inferred from the runs, not read from Chrome's source.
+
+Later pages are not touched: a page the context opens after setup was routed in every probe (`popup2.js`, `first.js`), and a popup of
+the treated page sends nothing.
+
+### Items 1 and 2: the released rule, read from the code
+
+At `17fe01ba`, `isBlocked(url)` was `isProduction(url, prodHosts) || (production && isDiscordHost(url))` and `guardWrite` aborted and
+failed the run on it, with the detail "(OQ-4: no standing word on scripted production writes)"; a Node-side 3xx was refused when its
+`Location` was a host `isBlocked` named. Off production, a Discord write was let through unguarded (the released case "counts a write
+to Discord's API off production and lets it through").
+
+**Discord's webhook read, live** (`verification/walk-harness-production-writes/discord-webhook-get-shape.py`, GETs only, no token
+printed; output `discord-webhook-get-shape.txt`, 08:52:20Z): `GET /webhooks/<id>/<token>` with no Authorization answers 200 with keys
+`application_id, avatar, channel_id, guild_id, id, name, token, type, url`, `guild_id` a string equal to the test guild; a wrong token
+answers 401, code 50027; an unknown id 404, code 10015. The body carries the token and a `url` with it, so the harness keeps only the
+status and the `guild_id`. The probe listed the test channel's webhooks with the test bot's token from
+`/home/dev/.claude-credentials/test_bot_token` (resend.py's file); both tokens went to `discord.com` alone.
+
+**Test guild**: `servers[0].id` of `~/.claude/skills/discord-test-browser/test-estate.json` (key names read only;
+`1566742402180456559`, the guild resend.py line 22 names).
+
+### Consumers of the changed values
+
+- `guardWrite`'s verdict: its two callers (the browser `route` handler and the Node-side `api.fetch` wrapper) now `await` it; the
+  hop check calls `judge` directly. No other caller (`grep -n guardWrite`).
+- `result.writes.requests[]`: each entry gains `production` and, for a Discord webhook write, `webhook` (`{ id, act, guildRead,
+  guild }`); its `url` is token-hidden. Read by the test file and by a reader of `result.json`; no record tool reads it
+  (`git grep -l 'writes.requests'` over `tools/`: the harness and its test).
+- `stopReason.kind`: the released value `production-write` is gone; a refusal is now `refused-write`. Readers: the test file and the
+  run's own stdout line. The record's earlier run outputs under `verification/record-walk-harness/` keep the old value as history.
+- `header.testGuild`: new; read by the test file.
+
+## Change
+
+| File | Change |
+|---|---|
+| `tools/walk-harness/walk-harness.js` | Production writes counted with `production: true` and let through; the OQ-4 text gone. A Discord write leaves only as a webhook execute, message edit or message delete whose webhook a `GET https://discord.com/api/v10/webhooks/<id>/<token>`, made just before it and not following redirects, answers with the test guild's `guild_id`; every other Discord write is refused (`refused-write`) and fails the run. A Node-side 3xx toward a Discord write that would be refused fails the run. Webhook tokens hidden as `<token>` in every recorded URL, refusal detail, the whole `result.json` and the stdout lines. The blank-page Fetch re-enable. Usage "Writes:" paragraph rewritten. New exports `DISCORD_API`, `webhookWrite`, `hideTokens`, `testGuildOf`; internal seams `discordHosts`, `discordApi` beside the existing `productionHosts` and `estatePath`. `REVIEW` marker `pending review at 8545c8fc`. |
+| `tools/walk-harness/steps/access-two-account.js` | The usage comment states the new rule (item 4); `review` marker `pending review at 8545c8fc`. No step changed. |
+| `tools/walkHarness.test.js` | The write-counter block and new cases: below. Fixture additions: a test-estate fixture, a loopback Discord API for the guild read, a third loopback host (`127.0.0.3`) as a Discord host for Node-side writes. |
+| `README.md` | The walk-harness row states the new rule (item 4). |
+
+**Behaviours preserved or relied on**, each with its control in the Test section: GET requests are neither counted nor guarded; a
+Node-side write does not follow redirects (K33); a refused Node-side write throws to the step (K36) and a refused browser write is
+aborted (K37); the run's production reading of the base, its landing and its root (the case "makes a production run of a base, a
+landed URL or a root URL that alone is production", unchanged).
+
+**Irreversible side effects this fix adds** (one line each):
+
+| Effect | Route | Enforcing precondition | Test asserting each limb |
+|---|---|---|---|
+| A step's save, delete or send on production hooks.gg | browser `route` → `fallback`; Node-side `api.fetch` → `send` | None in the harness beyond counting: the owner's standing ruling bounds it to test accounts on test rows; the harness's profile modes are test accounts' (kept: test account 1; second-account: another test account; signed-out: none) | "counts a write to production, lets it leave the browser, and runs on to the next step"; "counts a step's Node-side writes to a production host, as production, and sends them" |
+| A message sent, edited or deleted through a Discord webhook | the same two routes | the path is a webhook execute or message edit/delete (`webhookWrite`); a GET of the webhook just before answers 200 with the test guild's `guild_id` (`judge`) | the webhook-write case (path), "lets a production run's webhook execute through…, read first" (read before write, order asserted), "refuses, on any run, a webhook write whose webhook a read does not place in the test server" (guild, status, redirect, failed read), the Node-side and hop cases |
+
+**Declined work.** A refused write is not retried and goes nowhere: the run stops (`stopped`, `refused-write`) and its result names
+the write; a step that needs it is rewritten to a test-server webhook.
+
+## Test
+
+*(Filled at the commit; see the Changelog.)*
+
+## Verification
+
+*(Filled at the commit.)*
+
+## User-visible flows
+
+None: the harness is a record tool run by agents; no product surface changes.
+
+## Handoff
+
+*(Filled at the handoff.)*
+
+## Changelog
+
+| Date | Change |
+|---|---|
+| 2026-11-29T09:07 | Document opened; fix built and green in the working tree; red run against the released harness recorded under `verification/walk-harness-production-writes/red/`. |
