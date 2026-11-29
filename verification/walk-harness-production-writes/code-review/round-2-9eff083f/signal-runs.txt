@@ -1,0 +1,10 @@
+sig.js at 9eff083f (export), one run per signal, sent to the node process after its step printed READY; the run's own
+netlog directory identified as the one new walk-harness-netlog-* directory between the listing before launch and the listing at READY,
+checked 2 s after the process exited. Output, verbatim:
+
+SIGTERM ready=1 exit 0 alive-after=no new-during=1 still-present=[]
+SIGINT ready=1 exit 130 alive-after=no new-during=1 still-present=[]
+SIGHUP ready=1 exit 0 alive-after=no new-during=1 still-present=[]
+
+A first attempt (TMPDIR pointed into the scratchpad) failed to launch Chrome; a second sent the signal to setsid's exited pid and was
+void. Neither is counted.
