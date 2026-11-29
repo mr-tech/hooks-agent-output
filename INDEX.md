@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-904 documents · 20 numbered chains · 676 unnumbered.
+906 documents · 20 numbered chains · 678 unnumbered.
 
 ---
 
@@ -506,6 +506,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` | Open · priority normal — uat-local-stack.sh cmd_down checks the tool's label on the container named hooks-postgres-local, then removes by that name in a second docker call; a container swapped in between is removed with its anonymous data volume. Owed: bind the removal to the id the check read. Blocks nothing. |
 | handoff | `handoff/uat-local-stack-test-free-port-race-2026-11-11.md` | Open · priority normal — The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated. |
 | handoff | `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` | Open · priority normal — The walk harness's relay of a Discord webhook write was verified only against a loopback stand-in. Owed: the first live write walk reads its result.json relay fields and the site's own result for each write it sends. Blocks nothing released. |
+| handoff | `handoff/walk-harness-guard-attack-opt-in-case-2026-11-29.md` | Open · priority normal — The walk harness's guard attack (28 browser and Node-side write forms in three context modes) exists only as stage-local probe copies. Owed: one opt-in command that runs it with its red control. Blocks nothing released. |
 | handoff | `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` | Open · priority normal — A killed walk-harness run leaves Chrome's and Playwright's own temporary directories in /tmp, which the harness's start-of-run sweep does not remove. None held a webhook token when measured; on a real walk a cache entry or history row might, which is not measured. Owed: measure that, and if it can, scope a clean-up; and decide the sweep's bare-pid key (item 4). Blocks nothing released. |
 | handoff | `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` | Open · priority normal — A walk-harness run whose process gets SIGTERM or SIGHUP mid-step can end 'pass', exit 0, against a browser Playwright already closed. Owed: a scoping of whether a signalled run stops with its own stop kind; blocks nothing released. |
 | handoff | `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md` | Open · priority normal — The walk-harness suite's Chrome runs without Playwright's own disabled features: the fixture's one --disable-features switch replaces Playwright's list. Owed: a scoping of the fix; blocks nothing released. |
@@ -606,6 +607,7 @@ they are the ID-less artifacts that root new efforts.
 | retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
+| retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. A batch of one fixer chain of steering-hooks-cleanup: walk-harness-production-writes (two REJECTED code-review rounds). |
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. Two fixer chains of steering-hooks-cleanup: fix-record-tool-defects and record-walk-harness. |
 | security | `security/closed/fix-message-page-header-decode-security-audit.md` | Review Complete — APPROVED at website 7923a1d, which is website master at origin since 2026-11-20T02:34:40Z (deployment/closed/fix-message-page-header-decode-deployment.md). The change closes H-001 of security/website-deps-review-security-audit.md. No finding against the change. One read is still owed after the release, the production /_next/image request without the direct sharp: row P-1 of handoff/message-page-header-decode-post-deploy-2026-11-20.md, Owning-Stage devops. |
 | security | `security/closed/fix-personal-message-access-security-audit.md` | Review Complete — Review Complete 2026-11-20: security review of the personal-message access fix, APPROVED at website 983681c, which is the SHA released (website master, ls-remote read at closure). M-001 (MEDIUM, the getOne delete race) was fixed and verified at 983681c and is closed. RC-2, the post-deploy read of the session path on production, is carried by handoff/fix-personal-message-access-post-deploy-2026-11-20.md. I-2 (website dependency advisories) is carried by the INBOX.md entry and opened as its own review on the owner's selection. |
@@ -1652,6 +1654,7 @@ they are the ID-less artifacts that root new efforts.
 | `fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-2-retrospective.md` |
 | `fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` |
 | `fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` |
+| `fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` |
 | `fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` |
 | `formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` | `handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` |
 | `gap-dispositions.md` | `verification/015/effort-final/gap-dispositions.md` |
@@ -1884,6 +1887,7 @@ they are the ID-less artifacts that root new efforts.
 | `walk-brief-production.md` | `verification/016/uat/walk-brief-production.md` |
 | `walk-brief.md` | `verification/016/uat/walk-brief.md` |
 | `walk-harness-first-live-write-walk-relay-2026-11-29.md` | `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` |
+| `walk-harness-guard-attack-opt-in-case-2026-11-29.md` | `handoff/walk-harness-guard-attack-opt-in-case-2026-11-29.md` |
 | `walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` | `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` |
 | `walk-harness-production-writes-architecture-findings.md` | `architecture/closed/walk-harness-production-writes-architecture-findings.md` |
 | `walk-harness-production-writes-brief-architect.md` | `steering/walk-harness-production-writes-brief-architect.md` |
