@@ -23,7 +23,7 @@ const OTHER_GUILD = '900000000000000002';
 const TOKEN = 'tok-SECRET-1';
 const ESTATE_FIXTURE = path.join(tmp, 'estate-fixture.json');
 fs.writeFileSync(ESTATE_FIXTURE, JSON.stringify({ accounts: [], servers: [{ id: TEST_GUILD, name: 'fixture test server' }, { id: OTHER_GUILD, name: 'not the first server' }] }));
-const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [], preflights: [] };
+const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [], preflights: [], holdReads: false, held: [] };
 let server;
 let server2;
 let server3;
@@ -35,6 +35,13 @@ let n = 0;
 const html = (body) => `<!doctype html><html><head><title>fixture</title></head><body>${body}</body></html>`;
 
 function handler(req, res) {
+  if (state.holdReads && req.url.startsWith('/discord-api/') && !req.released) {
+    state.held.push(() => {
+      req.released = true;
+      handler(req, res);
+    });
+    return undefined;
+  }
   const host = (req.headers.host || '').split(':')[0];
   const url = new URL(req.url, `http://${req.headers.host}`);
   state.hits.push(`${req.method} ${host}${url.pathname}`);
@@ -110,6 +117,10 @@ function handler(req, res) {
   if (url.pathname === '/poster') {
     res.writeHead(200, { 'content-type': 'text/html' });
     return res.end(html("<script>fetch('/api/thing?via=poster', { method: 'POST', body: '{}' })</script>"));
+  }
+  if (url.pathname === '/reads-held') {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify(state.held.length));
   }
   if (url.pathname === '/posts-seen') {
     res.writeHead(200, { 'content-type': 'application/json' });
@@ -1158,6 +1169,33 @@ describe('walk-harness write counter', () => {
       [status, true, 'refused-write', [['/redirect', false], ['/api/v10/webhooks/2/%3Ctoken%3E', true]], []],
     ];
     assert.deepStrictEqual(seen, [...each(307), ...each(308)]);
+  });
+
+  it('runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone', async () => {
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    state.held = [];
+    state.holdReads = true;
+    const rejections = [];
+    const onRejection = (e) => rejections.push(String((e && e.message) || e));
+    process.on('unhandledRejection', onRejection);
+    try {
+      const f = signedOutSteps(`{ id: 'late', run: async (c) => {
+        await c.page.goto(c.url('/'));
+        await c.page.evaluate((u) => { fetch(u, { method: 'POST', body: 'x', mode: 'no-cors' }).catch(() => {}); }, ${JSON.stringify(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)});
+        for (let i = 0; i < 50 && (await c.getJson('/reads-held')).body < 1; i++) await new Promise((r) => setTimeout(r, 100));
+        return { pass: true, observed: (await c.getJson('/reads-held')).body }; } }`);
+      const r = await harness.runWalk(opts(f), internal());
+      state.holdReads = false;
+      for (const release of state.held.splice(0)) release();
+      const entry = () => r.writes.requests[0];
+      for (let i = 0; i < 50 && !(entry() && entry().webhook); i++) await new Promise((x) => setTimeout(x, 100));
+      await new Promise((x) => setImmediate(x));
+      await new Promise((x) => setImmediate(x));
+      assert.deepStrictEqual([r.status, r.steps[0].observed, entry().webhook.guildRead, rejections], ['pass', 1, 200, []]);
+    } finally {
+      state.holdReads = false;
+      process.removeListener('unhandledRejection', onRejection);
+    }
   });
 
   const nodeWrites = (target) => signedOutSteps(`{ id: 'node', run: async (c) => {
