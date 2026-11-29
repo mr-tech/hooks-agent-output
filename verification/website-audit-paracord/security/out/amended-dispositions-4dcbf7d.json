@@ -1,0 +1,72 @@
+{
+  "brace-expansion|GHSA-3jxr-9vmj-r5cp": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-6j4f-fj2g-mc7p": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-f886-m6hf-6m8v": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-mh99-v99m-4gvg": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-q2hr-2g5m-vwhr": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-qhr7-859c-m2p7": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-rgw5-rvv9-x895": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-v6h2-p8h4-qcjw": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "minimatch|GHSA-23c5-xmqv-rm74": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "minimatch|GHSA-3ppc-4f35-3m26": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "minimatch|GHSA-7r86-cg39-jmmj": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "uuid|GHSA-w5hq-g745-h8pq": {
+    "disp": "UNLOADED 3.4.0; ABSENT 8.3.2",
+    "ships": "none 3.4.0; server 8.3.2",
+    "how": "3.4.0: Never loaded. Installed under paracord > pm2 > @pm2/io > @opencensus/core, and pm2 requires @pm2/io only in lib/API/Serve.js and lib/ProcessUtils.js, files that run inside processes pm2 launches; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of @pm2/io, @opencensus or uuid. | 8.3.2: The advisory needs v3, v5 or v6 called with a caller-supplied buffer. The two users of this copy call v4() with no argument: the AWS retry middleware (@smithy/middleware-retry retryMiddleware.js and StandardRetryStrategy.js) and next-auth's jwt/index.js."
+  },
+  "ws|GHSA-3h5v-q93c-6h6q": {
+    "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
+    "ships": "none 7.4.6; build 7.5.9; server 8.13.0",
+    "how": "7.4.6: Never loaded. Installed under paracord > pm2 > @pm2/agent, which requires ws only in src/transporters/WebsocketTransport.js, part of its InteractorDaemon process; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of it. | 7.5.9: The 7.5.9 copy belongs to webpack-bundle-analyzer, which @next/bundle-analyzer requires only when ANALYZE=true on a webpack build. | 8.13.0: Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs a ws server receiving a request. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+  },
+  "ws|GHSA-96hv-2xvq-fx4p": {
+    "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
+    "ships": "none 7.4.6; build 7.5.9; server 8.13.0",
+    "how": "7.4.6: Never loaded. Installed under paracord > pm2 > @pm2/agent, which requires ws only in src/transporters/WebsocketTransport.js, part of its InteractorDaemon process; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of it. | 7.5.9: The 7.5.9 copy belongs to webpack-bundle-analyzer, which @next/bundle-analyzer requires only when ANALYZE=true on a webpack build. | 8.13.0: Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs an open WebSocket connection whose peer sends the fragments. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+  }
+}

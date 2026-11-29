@@ -3,7 +3,7 @@ ID: n/a
 Origin: website-audit-paracord
 UUID: 6527a90c
 Status: Active
-Status-Detail: "Review delivered for website 4dcbf7d: 74 advisory keys dispositioned, none reached, 8 conditional (M-001 OPEN). Waits on steering copying the Dispositions block into tools/website-audit-dispositions.json and on the owner's scoping of the 8 conditional advisories; closes Review Complete when both are recorded."
+Status-Detail: "Review delivered for website 4dcbf7d: 74 advisory keys dispositioned, none reached, 8 conditional (M-001 OPEN). Steering copied the 74 into tools/website-audit-dispositions.json at record adc15d0b. Waits on steering copying the Amended dispositions block (14 older keys) over the current entries and on the owner's scoping of the 8 conditional advisories; closes Review Complete when both are recorded."
 Reviewed-At: "4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 — repos=website; paracord as the lockfile pins it, 3f203086ae38699f26dbee90dadbb395a96be227"
 Kind: dependency-audit
 ---
@@ -17,6 +17,7 @@ Kind: dependency-audit
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T08:37 | steering-hooks-cleanup → security-website-audit-paracord (brief `steering/hooks-cleanup-briefs/security-website-audit-paracord.md`; determination `steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:19:01Z) | Judge from the code whether each of the 74 advisories reaches hooks.gg, and give each one's disposition in the audit tool's schema. No remediation. | Initial assessment. 74 keys dispositioned: 0 reached, 8 conditional, 44 absent on the copy that loads, 22 never loaded. M-001 MEDIUM OPEN. Verdict APPROVED. |
+| 2026-11-29T08:47 | steering-hooks-cleanup → security-website-audit-paracord (message 08:4xZ) | A section "Amended dispositions": the complete replacement value of each of the 14 older keys named in I-2, every installed version named and the two ws entries' 8.13.0 text corrected. | Section added, 14 keys, none of them reached. I-2 corrected: for 12 of the 14 the entry describes a Prisma generator chain that is not installed at `4dcbf7d`, which I-2 had not said. A sweep of the 62 older keys is recorded with it. Read after steering's message: the tools file at record `adc15d0b` carries the 74 values unchanged (74 identical, 0 differing). Verdict and M-001 unchanged. |
 
 ## Metadata
 
@@ -85,6 +86,14 @@ None.
 I-1 INFO — `paracord`'s root entry loads pm2, gRPC and protobufjs in the two server functions, though the site uses only the REST client. That is why 40 of the 74 keys concern only packages the site never calls (74 less the 31 keys that list axios 1.6.2 and the 3 of follow-redirects). While loading, pm2 creates its home directories and tries a local Unix socket (seen in the load probe's scratch home; not observed on the serving host). Removing these packages from the audit would take a change in `paracord` itself, which is the owner's library: entry points that do not require the gateway, shard launcher and RPC modules, or pm2 and gRPC as optional dependencies. This is an observation, not a required control.
 
 I-2 INFO — 14 keys already in `tools/website-audit-dispositions.json` cover advisories that also install under `paracord`, and their entries do not name those copies: brace-expansion 1.1.11 and minimatch 3.1.2 (under `pm2 > yamljs > glob`), ws 7.4.6 (under `pm2 > @pm2/agent`) and uuid 3.4.0 (under `pm2 > @pm2/io > @opencensus/core`). List: `out/existing-keys-with-paracord-paths.txt`. The load probe loaded 0 files of any of them, so each key's disposition still holds for the paracord copy. Separately, the two ws keys say the 8.13.0 copy is loaded only by a dynamic import in `@vercel/functions`; paracord's root entry also loads ws 8.13.0 (14 files in the load probe). No socket is opened, so ABSENT still holds. Carrier: one entry in the record's `INBOX.md`, appended in this round.
+
+**Reconciled 2026-11-29T08:47.** I-2 said the 14 entries were right and only lacked the paracord copy's version. That was what a join of paths against entry text could show, and it understated the gap. Read in a fresh export of `4dcbf7d` (`out/older-keys-before-amendment-4dcbf7d.txt` holds the entries as they stood):
+
+- For the 8 brace-expansion and 3 minimatch keys, the paracord copy is the only installed copy in the advisory's range. The entries describe `project-utils > prisma-kysely`, and neither `prisma-kysely` nor `@prisma/internals` is installed at `4dcbf7d`. UNLOADED still holds, for a different reason.
+- The uuid entry's "second copy … in the unloaded Prisma generator chain" is no longer installed either. The second copy is now 3.4.0 under paracord. The 8.3.2 copy has a second user the entry did not name, next-auth's `jwt/index.js`, which also calls `v4()` with no argument. ABSENT still holds for 8.3.2.
+- The two ws entries are as I-2 said.
+
+The replacement values are under "Amended dispositions". The class "an older entry whose text no longer matches what is installed" was swept over the 62 older keys by `make-amended.js` (output `out/older-keys-sweep-4dcbf7d.txt`): 12 name the Prisma chain and match an advisory, all 12 amended here; 5 leave an installed version unnamed, of which 3 are amended here and 2 are not (`js-cookie|GHSA-qjx8-664m-686j`, installed 2.2.1 and 3.0.5, and `source-map-js|GHSA-68fv-2mgg-jv7q`, installed 1.0.2 and 1.2.1); 2 match no advisory any more (`tmp|GHSA-52f5-9888-hmc6`, `tmp|GHSA-ph9p-34f9-6g65`). The sweep reads version strings and the word "Prisma" only: it does not re-judge any older entry's reasoning. Those 4 keys have no paracord path and are the dispositions file's owner's to settle.
 
 I-3 INFO — The developer script `bot/scripts/publishAppCommands.ts` uses the same axios 1.6.2 through `new Api(DISCORD_BOT_TOKEN, { emitter })` and sends the repository's own command definitions. It runs on a developer's machine and takes no outside input. It is outside what hooks.gg serves and outside these dispositions.
 
@@ -534,6 +543,89 @@ Counts are keys, from `out/disposition-summary-4dcbf7d.txt`, which `make-disposi
 }
 ```
 
+## Amended dispositions
+
+These are complete replacement values for 14 keys that were in `tools/website-audit-dispositions.json` before this review. Each names every version the audit at `4dcbf7d` lists for its advisory. None is reached. The block is `out/amended-dispositions-4dcbf7d.json`, written by `make-amended.js`, which fails unless each value names exactly the audit's installed versions.
+
+What I read myself for these values: the installed copies and their dependents in a fresh export; pm2's `Common.parseConfig` and yamljs's two command-line scripts; `@pm2/agent`'s one `require('ws')`; paracord's two files that require ws; `@vercel/functions`' dynamic import in its websocket helper and the site's one import from it (`waitUntil`, `src/server/api/utils/shared.ts`); `next.config.js` and the `@next/bundle-analyzer` wrapper; and the `uuid` calls in `@smithy/middleware-retry` and next-auth. The ws 7.5.9 sentence is carried word for word from the current entries.
+
+One more key has the same 8.13.0 sentence and is not in the block, because it has no paracord path and was not among the 14: `ws|GHSA-58qx-3vcg-4xpx` (8.13.0 only, ABSENT, server). Its corrected `how` would read: "Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs websocket.close() called with a TypedArray reason. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+
+```json
+{
+  "brace-expansion|GHSA-3jxr-9vmj-r5cp": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-6j4f-fj2g-mc7p": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-f886-m6hf-6m8v": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-mh99-v99m-4gvg": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-q2hr-2g5m-vwhr": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-qhr7-859c-m2p7": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-rgw5-rvv9-x895": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "brace-expansion|GHSA-v6h2-p8h4-qcjw": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "minimatch|GHSA-23c5-xmqv-rm74": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "minimatch|GHSA-3ppc-4f35-3m26": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "minimatch|GHSA-7r86-cg39-jmmj": {
+    "disp": "UNLOADED",
+    "ships": "none",
+    "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
+  },
+  "uuid|GHSA-w5hq-g745-h8pq": {
+    "disp": "UNLOADED 3.4.0; ABSENT 8.3.2",
+    "ships": "none 3.4.0; server 8.3.2",
+    "how": "3.4.0: Never loaded. Installed under paracord > pm2 > @pm2/io > @opencensus/core, and pm2 requires @pm2/io only in lib/API/Serve.js and lib/ProcessUtils.js, files that run inside processes pm2 launches; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of @pm2/io, @opencensus or uuid. | 8.3.2: The advisory needs v3, v5 or v6 called with a caller-supplied buffer. The two users of this copy call v4() with no argument: the AWS retry middleware (@smithy/middleware-retry retryMiddleware.js and StandardRetryStrategy.js) and next-auth's jwt/index.js."
+  },
+  "ws|GHSA-3h5v-q93c-6h6q": {
+    "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
+    "ships": "none 7.4.6; build 7.5.9; server 8.13.0",
+    "how": "7.4.6: Never loaded. Installed under paracord > pm2 > @pm2/agent, which requires ws only in src/transporters/WebsocketTransport.js, part of its InteractorDaemon process; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of it. | 7.5.9: The 7.5.9 copy belongs to webpack-bundle-analyzer, which @next/bundle-analyzer requires only when ANALYZE=true on a webpack build. | 8.13.0: Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs a ws server receiving a request. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+  },
+  "ws|GHSA-96hv-2xvq-fx4p": {
+    "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
+    "ships": "none 7.4.6; build 7.5.9; server 8.13.0",
+    "how": "7.4.6: Never loaded. Installed under paracord > pm2 > @pm2/agent, which requires ws only in src/transporters/WebsocketTransport.js, part of its InteractorDaemon process; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of it. | 7.5.9: The 7.5.9 copy belongs to webpack-bundle-analyzer, which @next/bundle-analyzer requires only when ANALYZE=true on a webpack build. | 8.13.0: Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs an open WebSocket connection whose peer sends the fragments. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+  }
+}
+```
+
 ## Required Controls
 
 None for this verdict. M-001 is a recommendation with a fix described; whether and when to take it is the owner's scoping.
@@ -564,4 +656,5 @@ None for this verdict. M-001 is a recommendation with a fix described; whether a
 - **Re-issued commands.** Two Bash calls were refused by a control this session did not install, and were re-issued in a form that names their true target, as `~/.claude/CLAUDE.md` allows: a `git grep` over website `4dcbf7d`, re-issued as `git -C /usr/local/bin/hooks/website grep -n paracord 4dcbf7d -- src package.json next.config.js vercel.json`; and a recursive `grep` over the scratchpad export, re-issued with the export's literal absolute path in place of a `cd` and a relative path.
 - **A probe that exited 1.** The first load trace (`require-trace.js`, output `out/require-trace-paracord-4dcbf7d.txt`) wrote its output and then exited 1: pm2 tried a Unix socket under the scratch home, whose path is longer than a socket path allows. Its file list is still used above for which pm2 and `@pm2/agent` files load. It counted 404 files where the later probe counts 397; the 7 extra are mkdirp's, loaded because that first run had to create pm2's home directories. The later probes ran with the scratch home bind-mounted on a short path inside their own namespace and exited 0.
 - **Set up and removed.** A `git archive` export of website `4dcbf7d` with its own offline install (`out/isolated-install-4dcbf7d.log`, exit 0) and one production build, all in this session's scratchpad. No server, database or container was started. The scratchpad entries are removed at run end.
+- **Second export, 08:4xZ.** The first export was removed at the first hand-back, so the reads for "Amended dispositions" used a second `git archive` export of `4dcbf7d` with its own offline install (exit 0), also in the scratchpad and also removed. Nothing was built or run from it.
 - **Record check at session start.** `node tools/check-repo.js` reported one new failure, the brief's link to this document before it existed.
