@@ -24,6 +24,7 @@ Verdict: APPROVED
 | 2026-11-29T02:17 | fixer-record-walk-harness (message), document at `e58dd31` | Round 1 sub-entry at `eeff6cb` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. CR-1, CR-2 and CR-3 dispositioned after a re-attack (14/14 blocked) and red runs at `3507a7c`. CR-4 LOW (a redirect hop) put to steering. Production lines: 79 this round; the largest is 686. |
 | 2026-11-29T02:18 | steering-hooks-cleanup (message) | CR-4 routing | Reconcile note, verdict at `eeff6cb` unmoved: CR-4 is ruled in this round (rulings block 2026-11-29T02:18:21Z, `c032dbff`). The QA spawn cue for `eeff6cb` is held by steering. The CR-4 delta is confirmed as a further Round 1 sub-entry, and the cue is re-sent at its SHA. |
 | 2026-11-29T02:40 | fixer-record-walk-harness (message), document at `5b6af82` | CR-4 delta at `1cc5148` | Round 1 sub-entry: APPROVED. CR-4 dispositioned: the Node-side hop is refused, and the re-attack's row 16 is now stopped. The browser hop is a stated limit. Red at `eeff6cb`: 3 AssertionError. Production lines: 16 this delta; the largest is 686. |
+| 2026-11-29T02:52 | steering-hooks-cleanup (message) | QA Failed at `1cc5148` | Reconcile note: QA failed `1cc5148` on QAF-1 to QAF-3 (`qa/record-walk-harness-qa.md` at `766aa89c`), all members of CR-1/CR-2's class that this review's re-attacks did not probe. Steering ruled them in this round, with the guard's bound stated (rulings block 2026-11-29T02:51:24Z, `8d906edf`). The APPROVED at `1cc5148` is overtaken by QA Failed, and the fixer's delta is reviewed as a further Round 1 sub-entry. |
 
 ## Scope of this round
 
@@ -200,9 +201,18 @@ CR-4 LOW Round 1
 
 **Disposition, CR-4**: the class is gone on the Node side. The check that fails if it returns is the owed case in `tools/walkHarness.test.js`, a one-POST step to a loopback 307 pointing at the seam's `127.0.0.2`, which was red at `eeff6cb`. The browser-side hop remains residue, a stated limit in the usage header, with `no test` (Playwright's route sees only a request's first URL).
 
+## Missed by this review (QA Phase 2 at `766aa89c`)
+
+The input class of my re-attacks at `eeff6cb` and `1cc5148` was writes the page or the step sends directly. It omitted three members of the property:
+- requests a step's own route handler answers before the guard's (QAF-1);
+- a second context a step opens from `context.browser()` (QAF-2);
+- Discord API paths spelled with a doubled slash or percent-encoding (QAF-3). `adversarial-execution.md` step 2 names "encodings, separators, dot segments" explicitly, and I did not enumerate them for `isDiscordApi`.
+
+So the sweeps passed their own rows and missed the rest of the class. The next sub-entry's probe adds these three forms, and also host-side encodings (`%2E`, IDNA, a userinfo `@`) and dot segments, on the bound steering stated at 02:51:24Z. Method observation for the retrospective: on a fixer route, the review's input class for a guard is derived from the guard's ruled property and the Playwright surface that `ctx` exposes, not from the fix's own cases.
+
 ## Verdict
 
-**Status**: APPROVED (Round 1 sub-entry at `1cc5148`). It was APPROVED_WITH_COMMENTS at `eeff6cb` and REJECTED at `3507a7c`.
+**Status**: APPROVED (Round 1 sub-entry at `1cc5148`; overtaken by QA Failed at `766aa89c`, above). It was APPROVED_WITH_COMMENTS at `eeff6cb` and REJECTED at `3507a7c`.
 **Rationale**: CR-1 through CR-4 are dispositioned, each by a re-attack and by its cases seen red at the prior tip. The one residue, the browser-side redirect hop, is a stated limit in the usage header, as steering ruled.
 
 ## Required Actions
@@ -219,4 +229,4 @@ None. CR-1 through CR-4 are done (sub-entries above).
 
 - **Steering**: `steering-hooks-cleanup` gets the spawn cue for `qa-record-walk-harness`, QA Phase 2 at `1cc5148`. The cue at `eeff6cb` is withdrawn, as steering held it.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
-- **Fixer**: nothing owed. CR-4 is confirmed at `1cc5148`.
+- **Fixer**: QAF-1 to QAF-3, on steering's ruling of 02:51:24Z. The delta is reviewed as a further Round 1 sub-entry. QA is live and runs its refresh pass after that approval, so no spawn cue is sent.
