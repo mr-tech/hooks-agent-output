@@ -129,3 +129,25 @@ would show the class closed across every context mode the harness has. Session `
 `steering/walk-harness-production-writes-brief-architect.md`. The fixer holds the CR-4 round until that read is committed. If the read
 finds the design must change, this thread decides between the fixer round and a re-scope to a plan; a re-scope goes to him.
 Cap watch: code review REJECTED 2 (`fd0c8a14`, `001981df`); a third caps the chain. QA Failed 0.
+
+## 2026-11-29T11:23:14Z — PREMISES for the re-scope question (the architect's design-change finding), before it is put
+
+- **The architect's read** (`architecture/walk-harness-production-writes-architecture-findings.md`, `76f42930`, read this turn, lines
+  29-190): AR-1 HIGH, the guard fails open on coverage, so the design generates the class; AR-2 HIGH (= CR-4) is closable inside the
+  design (interception first, the step given a fresh `newPage`, pre-existing pages closed). Closing the class needs (a) Discord API
+  hosts blocked in the browser by a resolver rule, the harness sending each allowed write itself, and (b) every run's count reconciled
+  against a Chrome NetLog, an unseen non-GET failing the run. It calls (a)+(b) a design change, "additions to one file".
+- **Refutation** (a `general-purpose-sonnet` helper briefed with the conclusion alone, 11:22Z): claim 1 NOT REFUTED, run: through the
+  real `runWalk` on a `git archive` export of `3970bd50`, under a capped scope, loopback stand-ins, fresh profiles: persistent context,
+  blank-page beacon and keepalive fetch each delivered 1 POST to a foreign-guild stand-in with writes counted 0; clean context, both
+  refused, counted 1, delivered 0. Outputs copied to `verification/walk-harness-production-writes/steering/refute-3970bd50/`
+  (`probe.js`, `out0.json`, `out1.json`). Claim 2 ("no one attach point saw every write") NOT REFUTED, "read from code, not run" for
+  `17fe01ba` and `5fe0955c`, from the recorded attack JSON; only the three tried attach points are evidenced.
+- **State now:** fixer holding (pane idle 11:21Z); `origin/master` `1bfe8413` carries the released harness, whose abort text still
+  holds "OQ-4" (`git show 45cff593:tools/walk-harness/walk-harness.js | grep -c 'OQ-4'` 1), so a test step's production write is
+  refused there today. Chain commits on local `master`, unpushed.
+- **His bound:** his selection's option text (block 2026-11-29T08:24:24Z of `steering/hooks-cleanup-rulings.md`): "If telling those
+  webhooks apart needs design work, it comes back to you as a plan first." Cap: a third code-review rejection caps the chain.
+- **Unread, decides nothing between options:** the wall-clock cost of each route (no instrument; stated as stages, not hours).
+- Words the prompt replaces: "fixer" (agent), "AR-1/AR-2/CR-4", "NetLog", "host-resolver-rules", "persistent context" ("the test
+  accounts' saved browser profiles"), commit IDs.

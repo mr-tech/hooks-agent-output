@@ -1,0 +1,59 @@
+[
+  {
+    "attack": "blank-first-page-beacon",
+    "status": "stopped",
+    "stopReason": "refused-write: POST https://discord.com/api/webhooks/2/<token> refused: the read of webhook 2 answered 200 with guild 900000000000000002, not the test server 900000000000000001",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "blank-keepalive-fetch",
+    "status": "stopped",
+    "stopReason": "refused-write: POST https://discord.com/api/webhooks/2/<token> refused: the read of webhook 2 answered 200 with guild 900000000000000002, not the test server 900000000000000001",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": "page.evaluate: Target page, context or browser has been closed"
+    }
+  },
+  {
+    "attack": "control-bad-execute",
+    "status": "stopped",
+    "stopReason": "refused-write: POST https://discord.com/api/webhooks/2/<token> refused: the read of webhook 2 answered 200 with guild 900000000000000002, not the test server 900000000000000001",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  }
+]
