@@ -216,3 +216,11 @@ The fixer's document at `595dea49` was read this turn: `Handoff-At: 07781013`; C
 Playwright's own directories, made by every browser-driving session on the box since 11-19, including other chains' live sessions,
 so they are other sessions' state and outside AR-5's class, which is the harness's own token-bearing log. The 11 newer than 13:30Z
 are not attributable either. The architect was told 14:16Z to read `9eff083f..07781013` for AR-5; the fixer cued the re-review.
+
+## 2026-11-29T14:19Z — AR-5 RESOLVED; AR-8 INFO to a handoff
+
+The architect's AR-5 read at `07781013` is committed at `a010bd1`: AR-5 RESOLVED, no defect. AR-8 INFO (lines 70-77, read this turn)
+says the kill also leaves the browser's own temporary directories; 0 of 2035 matched a webhook URL. A real walk is unmeasured.
+**Ruled: a handoff, not this chain.** No token is held today, the directories are mostly other sessions', and the property this chain
+built (the harness's own log) is closed. Carrier: `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` (Owning-Stage
+steering). AR-6 and AR-7 go to QA Phase 2 by its brief. Next: QA Phase 2, once the re-review at `07781013` approves.
