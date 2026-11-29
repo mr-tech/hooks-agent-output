@@ -2,7 +2,7 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "e8971d5 — repos=agent-output; Round 1 sub-entry over the CR-5 header delta 794f0c7..e8971d5 -- tools, unchanged at record HEAD 8bf0199"
+Reviewed-At: "436ca7c — repos=agent-output; Round 1 sub-entry over the QAF-4/5 delta e8971d5..436ca7c -- tools, unchanged at record HEAD ab2c156"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -28,6 +28,7 @@ Verdict: APPROVED
 | 2026-11-29T03:25 | fixer-record-walk-harness (message), document at `2718dde` | QAF-1..3 delta at `794f0c7` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. QAF-1 to QAF-3 dispositioned: a re-attack from the bound blocked 9/9 forms, regression rows unchanged, red at `1cc5148` 6 fail. CR-5 LOW (a prototype route call) put to steering. Production lines: 27 this delta; the largest is 686. |
 | 2026-11-29T03:26 | steering-hooks-cleanup (message) | CR-5 routing | Reconcile note, verdict at `794f0c7` unmoved: CR-5 is a stated limit (rulings block 2026-11-29T03:26:13Z, `192f58e2`). Deliberate circumvention (prototype methods, private members, reflection) is outside the bound. The fixer's header-only delta is read as a sub-entry, and QA's refresh pass is held until then. |
 | 2026-11-29T03:31 | fixer-record-walk-harness (message), document at `8bf0199` | CR-5 header delta at `e8971d5` | Round 1 sub-entry: APPROVED. CR-5 is a stated limit, the delta is header text only, and the `--help` assertion was red at `794f0c7`. Production lines: 3 this delta; the largest is 686. |
+| 2026-11-29T04:39 | fixer-record-walk-harness (message), document at `ab2c156` | QAF-4/5 delta at `436ca7c` | Round 1 sub-entry: APPROVED. QAF-4 confirmed by `holder-probe.js` (old tree null, new tree pid), and it closes this review's falsified Assumption Not Checked. QAF-5 is test-only. Production lines: 5 this delta; the largest is 686. |
 
 ## Scope of this round
 
@@ -268,10 +269,32 @@ CR-5 LOW Round 1
 
 **Disposition, CR-5**: a stated limit, per steering's ruling (rulings block 2026-11-29T03:26:13Z, `192f58e2`). The usage header names private members and prototype calls as not seen. The check that fails if the statement is dropped is the `--help` case's added assertion in `tools/walkHarness.test.js`. The behaviour itself has `no test`, by the ruling.
 
+## Round 1 sub-entry: QAF-4 and QAF-5 confirmation at `436ca7c`
+
+**Stage start**: `implementation/record-walk-harness-implementation.md` at `ab2c156`, `Handoff-At` `436ca7c`. The delta `e8971d5..436ca7c -- tools` adds 5 and removes 2 lines in `walk-harness.js`: `profileHolder` plus one usage-header sentence. It adds 103 and removes 4 lines in `walkHarness.test.js`. `git diff --stat 436ca7c..HEAD -- tools README.md` is empty (HEAD `ab2c156`). **Production lines**: 5 this delta. The largest is 686.
+
+**QAF-4 falsifies this review's Round 1 Assumption Not Checked.** I assumed the holder's command line carries `--user-data-dir=<P>` as one entry. It does not: a Playwright-launched Chrome rewrites it into one joined string.
+
+**Re-attack from first principles**: `verification/record-walk-harness/code-review/holder-probe.js` launches a real headless `launchPersistentContext` Chrome (`/usr/bin/google-chrome`, resolver `MAP * 0.0.0.0`, so it makes no network use) on a temporary profile. It then asks each tree's `profileHolder` whether that Chrome holds the profile. The run is `holder-probe.out` and `holder-probe.json`, in a capped scope, exit 0.
+- The holder's `/proc/<pid>/cmdline` has 2 NUL-separated entries, 1 of them non-empty, beginning `/opt/google/chrome/chrome --disable-fiel…`.
+- **At `e8971d5` `profileHolder` returns `null`** (the miss).
+- **At `436ca7c` it returns the holder's pid**, 741716.
+- After `ctx.close()` it returns `null` again (no false holder).
+
+The MCP server that holds the kept profile also launches through Playwright (`~/.claude.json` names `/home/dev/.cache/ms-playwright-mcp/mcp-chrome-313b550`). Neither profile path in `test-estate.json` contains a space, so the stated limit (a path with a space is not matched in the joined form) does not apply to this box's profiles.
+
+**The fixer's evidence**: `qaf45/red-at-e8971d5-standing.out` shows `tests 83`, `pass 78`, `fail 1`, with 1 "Missing expected rejection". The new holder case uses a temporary profile: `grep -c -E "mcp-chrome|chrome-test-account|ms-playwright-mcp"` over the test file gives 0. The QAF-5 cases are test-only. They are reviewed beside the production code they cover, and their adequacy is QA's gate. Their Node-side targets are loopback fixtures or relative to a seam base. The comment gate is clean over both files, and the ID-token sweep finds 0.
+
+**Dispositions**:
+- **QAF-4**: the class is gone for the measured Playwright form. The check is the real-holder case in `tools/walkHarness.test.js` (kept-mode `runWalk` rejects, `emptyCaches` answers 'held', and a seeded cache file survives), which was red at `e8971d5`.
+- **Residue**: still unmatched are a path containing a space in the joined form (stated in the header) and a holder launched with `--user-data-dir <P>` as two entries. The second is not produced by Playwright and is unmeasured; `agent-browser.md` documents the `=` form. A fail-closed form, where a live `chrome` at the lock's pid counts as the holder without the flag match, would remove both. I record it as a method note for the retrospective, not a finding: it does not change a decision on this box.
+- **QAF-5**: test-only, and QA's to judge.
+- The fixer's one-off null on the fake-holder case in a parallel shard is a suite flake. It is QA's, and is recorded in the fixer's document.
+
 ## Verdict
 
-**Status**: APPROVED (Round 1 sub-entry at `e8971d5`). Earlier verdicts: APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
-**Rationale**: every finding is dispositioned. CR-1 to CR-3 and QAF-1 to QAF-3 are eliminated, and CR-4 is fixed on the Node side. CR-5 and the browser redirect hop are stated limits in the usage header, as steering ruled. No finding remains open.
+**Status**: APPROVED (Round 1 sub-entry at `436ca7c`). Earlier verdicts: APPROVED at `e8971d5`; APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
+**Rationale**: every finding is dispositioned. CR-1 to CR-3 and QAF-1 to QAF-4 are eliminated, and CR-4 is fixed on the Node side. CR-5 and the browser redirect hop are stated limits, as steering ruled. QAF-5 is test-only and QA's. No finding remains open.
 
 ## Required Actions
 
@@ -282,9 +305,10 @@ None. Every finding is dispositioned (sub-entries above).
 - **Round 1.** This review assumes that the MCP server's Chrome on the kept profile carries `--user-data-dir=/home/dev/.cache/ms-playwright-mcp/mcp-chrome-313b550` as one exact argv entry, the form `profileHolder` and `agent-browser.md` match. It does not test this, because no holder was live during the round (no `SingletonLock` on either profile).
   - **Falsity signature**: a kept-mode run started while the MCP browser is open launches instead of refusing with exit 2, and hangs, as C26 showed.
   - **Owner**: QA Phase 2, by one kept-mode run with the MCP browser open.
+  - **Closed**: falsified by QA as QAF-4, fixed at `436ca7c`, and closed by `holder-probe.js` (a real Playwright holder is found at `436ca7c` and missed at `e8971d5`). A run against the MCP server's own Chrome remains QA's to confirm.
 
 ## Next Steps
 
-- **QA**: `qa-record-walk-harness` is live. Its held refresh pass runs at `e8971d5` on this approval, which is sent to QA by message. No spawn cue goes to steering.
+- **QA**: `qa-record-walk-harness` is live. Its refresh pass runs at `436ca7c` on this approval, which is sent to QA by message. No spawn cue goes to steering.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
 - **Fixer**: nothing owed.
