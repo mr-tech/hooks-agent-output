@@ -49,8 +49,9 @@ rests on the harness's own route, so a step's route, routeFromHAR, routeWebSocke
 context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.
 Not seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write
 onward is judged by the write's first URL alone); code a step file runs outside the Playwright objects ctx hands
-it (its own require of http, https, net or child_process, or any process it starts) and a step's use of their
-private, underscore-named members.
+it (its own require of http, https, net or child_process, or any process it starts), and a step that goes around
+those objects on purpose: their private, underscore-named members, or a method called through their prototype
+(Object.getPrototypeOf(context).route.call(context, ...)), which the refusals above do not reach.
 
 Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
 tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome

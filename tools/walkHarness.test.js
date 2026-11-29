@@ -218,6 +218,7 @@ describe('walk-harness arguments', () => {
     assert.match(r.stdout, /^Review state: /);
     assert.match(r.stdout, /second-account/);
     assert.match(r.stdout, /Not seen:[\s\S]*a browser write's redirect hop/);
+    assert.match(r.stdout, /Not seen:[\s\S]*a method called through their prototype/);
   });
 
   it('exits 2 on a missing argument and on an unknown mode', () => {
