@@ -1421,7 +1421,7 @@ describe('walk-harness write counter', () => {
       const r = await harness.runWalk(opts(look()), internal({ tmpDir: own }));
       const named = new RegExp(`^walk-harness-netlog-${process.pid}-[A-Za-z0-9]{6}$`);
       assert.deepStrictEqual(
-        [left, other.status, keptForOther, r.status, !!killedDir && fs.existsSync(killedDir), fs.existsSync(liveDir), fs.existsSync(rootDir), named.test(r.steps[0].observed), fs.existsSync(stuck)],
+        [left, other.status, keptForOther, r.status, !!killedDir && fs.existsSync(killedDir), fs.existsSync(liveDir), fs.existsSync(rootDir), named.test(r.steps[0] && r.steps[0].observed), fs.existsSync(stuck)],
         [true, 'pass', true, 'pass', false, true, true, true, true],
       );
     } finally {
