@@ -27,6 +27,7 @@ committed at `f2dc0dbb`.
 | 2026-11-29T11:09 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 3970bd50`; document at `2e451e1d`) | Round 1 sub-entry: fix confirmation of CR-1, CR-2 at `3970bd50` | Round 1 sub-entry REJECTED: CR-2 and CR-3 dispositioned; CR-1's four forms closed in both contexts; new CR-4 HIGH — the fix's removal of the blank-page re-enable lets the persistent context's first-page beacon (and its popup's and iframe's) leave uncounted to a foreign webhook, 2 runs of 2, refused at `5fe0955c`. Teardown usage text judged against steering block 11:04:42Z: consistent. Instruments under `code-review/re-review-3970bd50/`. |
 | 2026-11-29T13:28 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 9eff083f`; document at `f2dc0dbb`) | Round 2: the design round under steering's block 11:24:01Z, the whole delta `3970bd50..9eff083f` | Round 2 APPROVED_WITH_COMMENTS: CR-1 and CR-4 closed (29 attack forms, clean and persistent, 0 delivered, 0 unseen, no token, no cookie relayed); the log's directory removed on SIGTERM, SIGINT, SIGHUP; CR-5 LOW (one case's 2 s absence window) and CR-6 INFO (the fixer's mutant runs left 188 network logs in `/tmp`). Round 1 collapsed to disposition lines; its argument is in `fd0c8a14` and `001981df`. Instruments under `code-review/round-2-9eff083f/`. |
 | 2026-11-29T14:18 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 07781013`; document at `595dea49`) | Round 3: the kill round, delta `9eff083f..07781013` (the architect's AR-5 under steering block 13:31:03Z, and CR-6) | Round 3 APPROVED_WITH_COMMENTS: the start-of-run sweep removes a dead run's log and keeps a live one's, another user's, a symlink's target and an unremovable entry's run; CR-6 RESOLVED (0 `walk-harness-netlog-*` in `/tmp`); CR-7 LOW (a bare pid is the liveness key: a sweep in another pid namespace removed a live run's log, which fails closed as `count-unverified`, and a reused pid keeps a dead run's log past the next start). Instruments under `code-review/round-3-07781013/`. |
+| 2026-11-29T14:21 | `steering-hooks-cleanup` (rulings block 2026-11-29T14:20:23Z, `2cb74ac5`) | Disposition CR-7 to its carrier | CR-7 LOW DEFERRED to `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` item 4, no round; collapsed to its disposition line. Verdict unchanged. |
 
 ## Round 1 (`5fe0955c`, sub-entry at `3970bd50`) — dispositions
 
@@ -231,29 +232,7 @@ condition poll (50 ms, for the killed run's log to appear) and two 60 s holders 
 
 ### Findings
 
-**CR-7 LOW Round 3 Robustness**: A bare pid is the liveness key, so the sweep misjudges across pid namespaces and pid reuse
-- **Location**: `tools/walk-harness/walk-harness.js`, `sweepNetLogs` and `alive`, and the `mkdtempSync` prefix in `runWalk`, at
-  `07781013`.
-- **Class**: A log directory's owner run is named by its pid alone. A pid names a process only within one pid namespace and only
-  until the pid is reused, so the sweep's "not alive" and "alive" are both wrong at those boundaries.
-- **Enumeration**: two members, measured or read.
-  - **Measured:** a sweep run in a different pid namespace that shares the temp root removed a live run's log
-    (`sweep-07781013-pidns.json`). That run would then end `count-unverified`, since its log is gone. This fails closed: a false
-    stop, not a leak.
-  - **Read, not measured:** a dead run whose pid a live process has since taken keeps its log. So does a namespaced run killed while
-    holding pid 1. Either lasts past "the next run's start" that the usage promises, for as long as that pid stays taken.
-  - **Not covered:** the other ways a run can see a different temp root (`TMPDIR` set differently, systemd `PrivateTmp`), where no
-    sweep sees the log at all.
-  - **Who runs in a pid namespace sharing `/tmp` on this box:** none found. `~/.claude/tools/mutation-run.py` uses `bwrap` without
-    `--unshare-pid` and sets its own `TMPDIR` (read: `suite_argv`, `SET_KEYS`).
-- **Issue**: Neither member leaks a token to a place it was not, and the first fails closed. The second leaves the hazard the round
-  exists to bound unbounded in a narrow case, and the usage's "lasts until the next run's start" does not say so.
-- **Required Action** (below HIGH, under steering's cap watch this goes to a stated limit or the fixer's discretion, not a round):
-  - **Preferred (structural)**: key the name on the pid with the process's start time (`/proc/<pid>/stat` field 22) and its
-    pid-namespace inode (`/proc/self/ns/pid`). "Alive" then means that pid, started then, in this namespace. A directory from another
-    namespace is skipped, never removed.
-  - **Minimum**: the usage sentence names both limits: a log stays while its pid is reused, and a run in another pid namespace or temp
-    root is outside the sweep.
+CR-7 LOW Round 3 DEFERRED — the sweep's bare-pid liveness key (a sweep from another pid namespace removed a live run's log, failing closed as `count-unverified`; a reused pid keeps a dead run's log): carried as item 4 of `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`. Decided by `steering-hooks-cleanup`, rulings block 2026-11-29T14:20:23Z (`2cb74ac5`): no round. The namespace case fails closed and nothing on the box runs the harness that way; pid reuse errs toward keeping a log; the usage clause still describes what the sweep does. `d9bc5949` carries the argument.
 
 ### Verdict
 
@@ -284,9 +263,9 @@ minute. Owner: QA Phase 2, which reads its own runs' stop reasons.
 ## Next Steps
 
 - Steering (`steering-hooks-cleanup`): the architect's read of `9eff083f..07781013` for AR-5 alone (block 13:31:03Z), then QA
-  Phase 2; CR-7's stated-limit or discretion call under the cap watch.
+  Phase 2 (both done: the architect's AR-5 read `a010bd1`; QA spawned, block 14:20:23Z).
 - QA Phase 2 (`qa-walk-harness-production-writes`): the mutation sweep, including the five named residues and Round 1's unscored
   `walk-harness.js:423:num` if it survives in today's tree; CR-5; the Assumption Not Checked above (a kept-mode run on the real
   profile against a loopback base); the architect's 3(iii) seeded-profile context; found-on-the-way item 4 (a held profile, once);
   Round 3's Assumption Not Checked (its own runs' stop reasons).
-- Fixer: after QA Phase 2, the two `pending review at 8545c8fc` markers; CR-7 if steering routes it there.
+- Fixer: after QA Phase 2, the two `pending review at 8545c8fc` markers. CR-7 is the handoff's (item 4).
