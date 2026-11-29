@@ -1,0 +1,72 @@
+# Rulings — fixer chain walk-harness-production-writes (hooks record tool)
+
+Steering: `steering-hooks-cleanup` (coordinator `steering-coordinator`). Carrier: `handoff/record-tool-builds-chosen-2026-11-28.md`
+("Production writes: answered 2026-11-29, standing"). Effort-wide record: `steering/hooks-cleanup-rulings.md`.
+
+## 2026-11-29T08:35:07Z — HIS RULING and SELECTION opening the chain, and the scoping determination
+
+**His word.** His standing ruling, typed in this thread's session: "a test step may file save, delete or send on production hooks.gg as a
+test account as a standing rule" (`steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:18:23Z). His selection, "Agent: build the
+change now (Recommended)" (same file, block 2026-11-29T08:24:24Z). The option text, this thread's: "one small fix to the walk harness, run
+by the fixer, code review and QA. Test steps could then save, delete and send on hooks.gg, with sends allowed only to the agents' test
+server's webhooks. If telling those webhooks apart needs design work, it comes back to you as a plan first. The fix also closes a hole the
+check found by running it: a beacon sent from the harness's blank starting page gets past the guard uncounted. Pushing the record deploys
+nothing."
+
+**Shape.** A change to existing behaviour of a record tool released today (`tools/walk-harness/`, record `45cff593`). No defect: the
+block was built to his then-absent word (the `record-walk-harness` determination, item 5). No dated outside event. Blast radius: the
+harness, its test, its two step files and the README row; nothing deploys; no product repository changes. Specification: settled by his
+words and the selection's bound. How the harness tells a test-server webhook apart has a precedent: `verification/016/corpus/resend.py`
+lines 22 and 62 read the target's `guild_id` against the test server before sending, and `test-estate.json` `servers[0].id` names that
+server. So no design is open, and the route is the fixer. If the fixer finds the webhook check cannot be settled that way, that is a
+`BLOCKED:` to this thread, and this thread re-scopes to a plan, put to him.
+
+**The property** (from his words): a test step's writes on production hooks.gg are counted, never refused; on any run, a write to Discord
+leaves only through a webhook in the agents' Discord test server (`test-estate.json` `servers[0].id`), established by a read before the
+write, and every other write to Discord is refused; every write a run makes is counted, whatever page, context or API of the objects `ctx`
+hands a step it leaves from. The guard's bound is the one ruled for `record-walk-harness`
+(`steering/record-walk-harness-rulings.md`, blocks 2026-11-29T02:51:24Z and 03:26:13Z): code a step runs outside those objects, and
+deliberate circumvention of them, stay stated limits in the usage header.
+
+**Stage set:** `fixer-walk-harness-production-writes` → `code-reviewer-walk-harness-production-writes` →
+`qa-walk-harness-production-writes` (QA Phase 2, then a QA verdict at the tip this thread pushes, Phase 3, after the fixer's marker commit)
+→ this thread's push of the record's `master`. No workflow directory, so nothing deploys and the push needs no word from him (`~/.claude/CLAUDE.md`, Git). No devops:
+the record has no deploy (the `record-walk-harness` precedent, 2026-11-28T22:39:56Z). No plan, critic, Phase 1, UAT or security.
+Retrospective: this thread's next fixer batch.
+
+**Bounded scope statement.** In `tools/walk-harness/` of the hooks record:
+1. A write to production `hooks.gg` (or a subdomain), browser-side or Node-side, is counted and listed with its host, and the run goes on.
+   The result names the writes. The abort text's "(OQ-4: no standing word on scripted production writes)" goes.
+2. On any run, a write to a Discord host (`DISCORD_HOSTS`) is allowed only when it is a webhook execute, edit or delete whose webhook a read
+   before the write shows to belong to the test server's guild. Every other Discord write is refused and fails the run, as today. The read
+   is a GET, so it is not itself a write.
+3. Every write a run makes is counted, the beacon from the step's initial `about:blank` page included (the refutation, block
+   2026-11-29T08:23:25Z of `steering/hooks-cleanup-rulings.md`).
+4. The usage header's "Writes:" paragraph, the `access-two-account.js` comment at line 14 ("on production they wait for the owner's word
+   (research OQ-4)"), and the README row's "a write counter that fails a production run at its first write" state the new rule.
+5. The cases in `tools/walkHarness.test.js` that assert a production abort (its `describe('walk-harness write counter')` block and the
+   case at line 282) are changed to the new property, each seen red against the released code first.
+**The chain's paths** (shared record repository, on `master`): `tools/walk-harness/walk-harness.js`, `tools/walk-harness/steps/**`,
+`tools/walkHarness.test.js`, `README.md` (its walk-harness row), the chain's stage documents, and `verification/walk-harness-production-writes/`.
+Standing tests naming these paths: `tools/walkHarness.test.js` alone (`git grep -l -E 'walk-harness|walkHarness' -- tools README.md
+CLAUDE.md` at record `f9658e32`: README.md, the harness's `package.json` and `package-lock.json`, `walk-harness.js`, `walkHarness.test.js`).
+**Exclusions.** Making `access-two-account.js` create and delete its own message on production (a new walk; it may follow under this
+ruling as its own scoping). Editing the shared skills or definitions (`~/.claude/skills/discord-test-browser/SKILL.md` lines 50-52,
+`GLOSSARY.md` line 187), which are pi's. The 307/308 browser hop and the "Not seen" paths the usage header already names, as stated
+limits. Any send outside the agents' test server. Any edit to `test-estate.json`.
+**Scope sweep** (`verification/walk-harness-production-writes/scoping/sweep.md`, a `general-purpose` helper, 08:30Z): eight text predicates
+over the four repositories and the shared agent directories, each with its count and blind spot recorded there; the identifier sweep
+(`PRODUCTION_HOSTS` 29 lines, `DISCORD_HOSTS` 15, `isProduction` 118, `isDiscordHost` 38, `production-write` 719, `productionHosts` 21;
+union 901 in 213 files, mostly run output under `verification/`); 0 hits in `website`, `project-utils`, `preview-image-generator`. Hits
+placed: the harness code and usage (items 1-4), the step comment (item 4), the test block (item 5), the README row (item 4); the skill
+and GLOSSARY lines (exclusion); `resend.py` (precedent, not edited); the earlier chains' briefs and rulings (history).
+**Open-handoff sweep:** 38 open handoffs, each `Review-Trigger` read whole; 5 matched the predicate. One fired:
+`handoff/record-tool-builds-chosen-2026-11-28.md` ("a hooks steering thread's next scoping of record-tool work"). Disposition: this chain is
+that scoping. Its items 2 and 3 stay queued behind it, and its production-writes line is updated at this chain's close. Four others
+matched on words only (a Discord app's name, `sendWebhook.ts`, a chain name): not fired.
+**Hazards** (each a candidate to re-derive): a Node-side request to a production name reaches production whatever the browser's resolver
+map says, so a probe or fixture points such requests at loopback names only, and a live production run that writes does so only as a
+test account, on test rows; the webhook guild read sends a webhook's token to Discord, so it goes to `discord.com` and to no other host,
+and a token is never written to a result file or a log; the kept profile is test account 1's, never signed out; a challenge is his to answer.
+**Not covered:** whether a live write run on production passes today; the shape of Discord's webhook GET response at today's API version
+(read it, do not assume).
