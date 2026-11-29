@@ -224,3 +224,15 @@ says the kill also leaves the browser's own temporary directories; 0 of 2035 mat
 **Ruled: a handoff, not this chain.** No token is held today, the directories are mostly other sessions', and the property this chain
 built (the harness's own log) is closed. Carrier: `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` (Owning-Stage
 steering). AR-6 and AR-7 go to QA Phase 2 by its brief. Next: QA Phase 2, once the re-review at `07781013` approves.
+
+## 2026-11-29T14:20:23Z — Round 3 APPROVED at `07781013`; CR-7 LOW to the handoff, no further round; QA Phase 2 starts
+
+Read this turn: `code-review/walk-harness-production-writes-code-review.md` at `d9bc5949` (`Reviewed-At: 07781013`, Round 3
+APPROVED_WITH_COMMENTS, CR-7 LOW lines 234 on); the implementation document's "Residues, argued, not run" (lines 307-312); the usage,
+`walk-harness.js` lines 74-75. **Ruled on CR-7: no round; carried by `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`
+item 4.** The namespace case fails closed (a false `count-unverified` stop, not a leak) and nothing on the box runs the harness that
+way; pid reuse errs toward keeping a log, and the usage's own clause ("whose run's pid is not alive") still describes what the sweep
+does. The fixer's document states both residues. Moving the tree for a LOW that leaks nothing would cost a fixer round and a
+re-review. Both gates before QA have now passed at `07781013` (the review, and the architect's AR-5 read `a010bd1`): QA Phase 2 is
+spawned on the committed review. Cap watch: code review REJECTED 2; QA Failed 0. Disclosure: a wording fix to this block, first
+issued as a shell `python3` rewrite, was refused by the record-write gate; re-issued with the Edit tool.

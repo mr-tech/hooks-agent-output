@@ -1,7 +1,7 @@
 ---
 UUID: 75cdecd4
 Status: Open
-Status-Detail: "A killed walk-harness run leaves Chrome's and Playwright's own temporary directories in /tmp, which the harness's start-of-run sweep does not remove. None held a webhook token when measured; on a real walk a cache entry or history row might, which is not measured. Owed: measure that, and if it can, scope a clean-up. Blocks nothing released."
+Status-Detail: "A killed walk-harness run leaves Chrome's and Playwright's own temporary directories in /tmp, which the harness's start-of-run sweep does not remove. None held a webhook token when measured; on a real walk a cache entry or history row might, which is not measured. Owed: measure that, and if it can, scope a clean-up; and decide the sweep's bare-pid key (item 4). Blocks nothing released."
 Owning-Stage: steering (the hooks record's steering thread, to scope as record-tool work)
 Review-Trigger: when tools/walk-harness/walk-harness.js's sweepNetLogs or its browser launch options are next edited, or when a hooks steering thread next scopes record-tool work in tools/walk-harness/, whichever comes first
 ---
@@ -23,6 +23,12 @@ Owed, at the trigger:
    or rooted under the run's pid directory, so that the same sweep removes them. Directories that other sessions' browsers made are
    not this tool's to remove.
 3. If they cannot, close this handoff as Addressed, citing the measurement.
+4. The sweep's own liveness key (code review CR-7 LOW, `code-review/walk-harness-production-writes-code-review.md` at `d9bc5949`):
+   `sweepNetLogs` judges a `walk-harness-netlog-<pid>-XXXXXX` directory's run by its bare pid. (a) Under pid reuse, a dead run's log
+   is kept, past "the next run's start" the usage states, until the unrelated process holding that pid ends. (b) A run in another
+   pid namespace sharing `/tmp` can read a live run's pid as dead and remove its log, and that run stops `count-unverified`, which
+   fails closed. Nothing on the box runs the harness that way today. At the trigger, decide whether to key the directory with the
+   pid's start time and namespace, or to state (a) and (b) in the usage.
 
 ## Evidence
 
@@ -45,3 +51,4 @@ Fixer chain `walk-harness-production-writes`: the fixer's AR-5 round (Handoff-At
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-29T14:19 | steering-hooks-cleanup | Opened from AR-8 INFO (architecture findings, `a010bd1`); Owning-Stage steering. |
+| 2026-11-29T14:20 | steering-hooks-cleanup | Item 4 added: CR-7 LOW (the sweep's bare-pid liveness key), routed here by steering's rulings block 2026-11-29T14:20:23Z; the trigger already names `sweepNetLogs`. |
