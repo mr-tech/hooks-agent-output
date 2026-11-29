@@ -250,13 +250,7 @@ function alive(pid) {
 }
 
 function sweepNetLogs(dir, uid) {
-  let names = [];
-  try {
-    names = fs.readdirSync(dir);
-  } catch {
-    return;
-  }
-  for (const name of names) {
+  for (const name of fs.readdirSync(dir)) {
     const m = /^walk-harness-netlog-(\d+)-/.exec(name);
     if (!m) continue;
     const full = path.join(dir, name);
