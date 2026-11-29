@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "Handoff at 5fe0955c, after steering's ruling on the two findings (finding 1 built, finding 2 to a handoff). Code review and QA Phase 2 owed."
-Handoff-At: 5fe0955c — repos=agent-output
+Status-Detail: "Handoff at 3970bd50 after code review Round 1 (CR-1, CR-2 fixed); one finding (teardown-time write) to steering. Re-review and QA Phase 2 owed."
+Handoff-At: 3970bd50 — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
 
@@ -114,6 +114,8 @@ status and the `guild_id`. The probe listed the test channel's webhooks with the
 
 - `guardWrite`'s verdict: its two callers (the browser `route` handler and the Node-side `api.fetch` wrapper) now `await` it; the
   hop check calls `judge` directly. No other caller (`grep -n guardWrite`).
+  From `652cd9f2` the browser caller is the browser-target `decide`, not a `route` handler, and the blank-page re-enable chosen
+  above is removed (Code review Round 1, below). `hideTokens` keeps its five call sites; only its pattern changes.
 - `result.writes.requests[]`: each entry gains `production` and, for a Discord webhook write, `webhook` (`{ id, act, guildRead,
   guild }`); its `url` is token-hidden. Read by the test file and by a reader of `result.json`; no record tool reads it
   (`git grep -l 'writes.requests'` over `tools/`: the harness and its test).
@@ -121,10 +123,87 @@ status and the `guild_id`. The probe listed the test channel's webhooks with the
   run's own stdout line. The record's earlier run outputs under `verification/record-walk-harness/` keep the old value as history.
 - `header.testGuild`: new; read by the test file.
 
+### Finding 1, ruled in scope: the relative Node-side write
+
+**Cause.** `api.fetch` judged a relative string target against `siteOrigin` (where the base landed) but handed Playwright the raw
+string; the context has no `baseURL`, so `send('/api/rel', …)` threw `apiRequestContext.fetch: Invalid URL` and the result listed a
+write that never left. **Instrument:** the tightened case below, run against `cb3c25f2`: the step observed `'apiRequestContext.fe'`
+(its error, cut to 20 characters) where `200` was expected (`red/relative-send-at-cb3c25f2.stdout`).
+
+**Consumers of the sent URL.** The send's response alone: its status and `location` feed the hop check, which resolves `location`
+against `res.url()`, so the hop check sees the real response URL where before it saw none. Recorded `url`, the guard's verdict and the
+refusal detail already used the judged URL and are unchanged. For an absolute string target the sent URL is now its `new URL(…).href`
+form (scheme and host lower-cased, path normalised) rather than the raw string: the same request. A `Request` object target is sent as
+before.
+
+**Base against fix on the GET path.** Unchanged, deliberately: a relative GET is not a write, the guard judges nothing for it, and the
+ruling names the write. At the base and at the fix a relative GET throws the same `Invalid URL` to the step; not a regression, and not
+widened.
+
+### Code review Round 1 (REJECTED at `5fe0955c`): CR-1 and CR-2, ruled in scope
+
+Ruling: `steering/walk-harness-production-writes-rulings.md`, block 2026-11-29T10:11:36Z; review
+`code-review/walk-harness-production-writes-code-review.md` at `fd0c8a14`.
+
+**CR-1, cause.** The browser guard was Playwright's `context.route`, which pauses only what each page's own `Fetch` session sees. Two
+paths miss it. A keepalive-class request a document sends while it unloads (a `sendBeacon` or a `keepalive` fetch on `pagehide`,
+then a close or a navigation) is not paused for the page. A shared worker's request belongs to a target Playwright attaches to and
+detaches from at once: the pinned `playwright-core` 1.65.1 bundle, `_onAttachedToTarget` at the browser level, keeps `page` and
+`service_worker` targets and calls `session.detach()` for every other type. **Instrument:** `verification/walk-harness-production-writes/probes/unload.js`
+(loopback, a context route aborting every non-GET). Every form was routed 0 and delivered 1, in both the clean context
+(`chromium.launch`) and the persistent one (`launchPersistentContext`); a plain fetch was routed and not delivered
+(`probes/out-unload-default-*.json`).
+
+**Rejected: one merged `--disable-features` switch adding `KeepAliveInBrowserMigration` to Playwright's list.** It was the review's
+candidate and the first round's `flag.js` result. Measured: the four forms stay routed 0 and delivered 1 in both contexts
+(`probes/out-unload-merged-*.json`). Limit of that probe: `Browser.getBrowserCommandLine` refused, so the probe did not read back that
+Chrome received the merged switch. It was passed through `ignoreDefaultArgs` and `args` as the review describes, with Playwright's
+16-name list read from the pinned bundle.
+
+**Chosen: one `Fetch` interception on the browser target itself** (`context.browser().newBrowserCDPSession()`, `Fetch.enable` with
+`urlPattern: '*'`, `requestStage: 'Request'`), as the only browser guard. The context route is removed. `probes/bfetch.js`: the four
+forms and a plain fetch were all paused and failed, and none was delivered, in both contexts (`probes/out-bfetch-browser-fetch-*.json`).
+`context.browser()` answers for the persistent context too; the harness takes the session before it withholds `browser()` from steps.
+With the context route kept beside it, a request the route let through was paused a second time and counted twice (the first suite
+run: `counts and lists each non-GET…` 2 !== 1). So the route goes, and the first round's blank-page `Fetch` re-enable goes with it:
+the browser target pauses the blank page's beacon too (the blank-page case stays green).
+
+**What the move changes, each measured at the fix and stated in the usage:**
+- A CORS preflight: with a route on, Playwright answers an intercepted preflight itself with a 204 (bundle, `isInterceptedOptionsPreflight`)
+  and nothing reaches the server. Without a route, the browser's preflight is paused at the browser target. It is passed through
+  uncounted when it is an `OPTIONS` carrying `Access-Control-Request-Method`, a header page script cannot set (a forbidden request
+  header). The write it precedes is judged as before. A page's own `OPTIONS` is still counted. Base against fix: at the base the
+  fixture's server never saw a preflight; now it does. Discord answers a preflight for a site Send, which the fixture's Discord
+  now does too (Test, "Fixture").
+- A browser write's 307 or 308 hop is paused again and judged and counted as its own write. The usage's "Not seen" line for the hop was
+  falsified by this and is replaced. A hop to a webhook outside the test server is refused (case below).
+- The reviewer's two popup forms (CR-3), which sent nothing at `5fe0955c`, now send and are counted and refused (`fix-attack/`).
+
+**A lifetime: the paused browser request** (acquired at `Fetch.requestPaused`, released by `continueRequest` or `failRequest`):
+
+| Exit | Disposition | Case (control) |
+|---|---|---|
+| a GET | continued, not counted | K49: 30 cases |
+| a preflight | continued, not counted | edit/delete case (K41, K51) |
+| a write the guard allows | counted, continued | the production and webhook cases (K40) |
+| a write the guard refuses | counted, failed `BlockedByClient`, then the run halts (`finally`) | abort case (K43, K44) |
+| a continue or fail whose request is already gone (a page closed, the browser gone) | the rejection is swallowed (`decide(...).catch`) | the late-decision case (K45) |
+
+The one `await` between the pause and the decision is `guardWrite` (its `judge`, and for a Discord webhook the guild read). A request
+whose page or browser goes in that window takes the last row.
+
+**CR-2, cause.** `hideTokens` matched only `webhooks/<id>/<token>` with literal slashes. **Instrument:** the review's
+`token-percent-encoded-in-recorded-url` attack (`code-review/attack-5fe0955c.json`, `tokenInResultFile: true`) and the extended unit
+case, red at `5fe0955c`. Fix: each separator is a slash with any run of backslashes before it, or `%2F` percent-encoded at any depth
+(`%252F`, `%25252F`, …), case-blind. The token alphabet `[A-Za-z0-9_-]` is unreserved, so `encodeURIComponent` leaves it as it is.
+The usage now says what is hidden, and names screenshots and other spellings as not covered.
+
 ## Change
 
 | File | Change |
 |---|---|
+| `tools/walk-harness/walk-harness.js` (`652cd9f2`) | The browser guard moves from the context `route` to one `Fetch` interception on the browser target (`decide`: a GET or a preflight continued uncounted; a write judged by `guardWrite`, continued or failed `BlockedByClient` and halted; a rejection from a request already gone swallowed). The first round's blank-page `Fetch` re-enable removed. `hideTokens` hides encoded and escaped spellings. The usage's Writes paragraph states the interception, the hop, the preflight, the teardown write and what token hiding covers. |
+| `tools/walkHarness.test.js` (`652cd9f2`, `3970bd50`) | Cases below (Test, "Code review Round 1"). Fixture: `/shared.js` (a shared worker that POSTs what it is sent), a CORS preflight answer (204, every method and header) recorded in `state.preflights`, a held guild read (`state.holdReads`, `/reads-held`). |
 | `tools/walk-harness/walk-harness.js` (`5fe0955c`) | `api.fetch` sends a string target's write to the URL the guard judged (`isUrl ? url : target`), so a relative write is sent against where the base landed; the GET path unchanged. |
 | `tools/walk-harness/walk-harness.js` | Production writes counted with `production: true` and let through; the OQ-4 text gone. A Discord write leaves only as a webhook execute, message edit or message delete whose webhook a `GET https://discord.com/api/v10/webhooks/<id>/<token>`, made just before it and not following redirects, answers with the test guild's `guild_id`; every other Discord write is refused (`refused-write`) and fails the run. A Node-side 3xx toward a Discord write that would be refused fails the run. Webhook tokens hidden as `<token>` in every recorded URL, refusal detail, the whole `result.json` and the stdout lines. The blank-page Fetch re-enable. Usage "Writes:" paragraph rewritten. New exports `DISCORD_API`, `webhookWrite`, `hideTokens`, `testGuildOf`; internal seams `discordHosts`, `discordApi` beside the existing `productionHosts` and `estatePath`. `REVIEW` marker `pending review at 8545c8fc`. |
 | `tools/walk-harness/steps/access-two-account.js` | The usage comment states the new rule (item 4); `review` marker `pending review at 8545c8fc`. No step changed. |
@@ -133,15 +212,15 @@ status and the `guild_id`. The probe listed the test channel's webhooks with the
 
 **Behaviours preserved or relied on**, each with its control in the Test section: GET requests are neither counted nor guarded; a
 Node-side write does not follow redirects (K33); a refused Node-side write throws to the step (K36) and a refused browser write is
-aborted (K37); the run's production reading of the base, its landing and its root (the case "makes a production run of a base, a
+aborted (K37 at `cb3c25f2`; from `652cd9f2`, where the abort is a `Fetch.failRequest` at the browser target, K43); the run's production reading of the base, its landing and its root (the case "makes a production run of a base, a
 landed URL or a root URL that alone is production", unchanged).
 
 **Irreversible side effects this fix adds** (one line each):
 
 | Effect | Route | Enforcing precondition | Test asserting each limb |
 |---|---|---|---|
-| A step's save, delete or send on production hooks.gg | browser `route` → `fallback`; Node-side `api.fetch` → `send` | None in the harness beyond counting: the owner's standing ruling bounds it to test accounts on test rows; the harness's profile modes are test accounts' (kept: test account 1; second-account: another test account; signed-out: none) | "counts a write to production, lets it leave the browser, and runs on to the next step"; "counts a step's Node-side writes to a production host, as production, and sends them" |
-| A message sent, edited or deleted through a Discord webhook | the same two routes | the path is a webhook execute or message edit/delete (`webhookWrite`); a GET of the webhook just before answers 200 with the test guild's `guild_id` (`judge`) | the webhook-write case (path), "lets a production run's webhook execute through…, read first" (read before write, order asserted), "refuses, on any run, a webhook write whose webhook a read does not place in the test server" (guild, status, redirect, failed read), the Node-side and hop cases |
+| A step's save, delete or send on production hooks.gg | browser: the browser-target interception → `Fetch.continueRequest` (from `652cd9f2`; the context `route` → `fallback` before it); Node-side `api.fetch` → `send` | None in the harness beyond counting: the owner's standing ruling bounds it to test accounts on test rows; the harness's profile modes are test accounts' (kept: test account 1; second-account: another test account; signed-out: none) | "counts a write to production, lets it leave the browser, and runs on to the next step"; "counts a step's Node-side writes to a production host, as production, and sends them" |
+| A message sent, edited or deleted through a Discord webhook | the same two routes | the path is a webhook execute or message edit/delete (`webhookWrite`); a GET of the webhook just before answers 200 with the test guild's `guild_id` (`judge`) | the webhook-write case (path), "lets a production run's webhook execute through…, read first" (read before write, order asserted), "refuses, on any run, a webhook write whose webhook a read does not place in the test server" (guild, status, redirect, failed read), the Node-side and hop cases; from `652cd9f2`, the unseen-forms refusal case (both contexts) and the 307/308 hop case |
 
 **Declined work.** A refused write is not retried and goes nowhere: the run stops (`stopped`, `refused-write`) and its result names
 the write; a step that needs it is rewritten to a test-server webhook.
@@ -238,36 +317,79 @@ K39 (the write sent as the raw `target` again), on `5fe0955c` through `controls-
 `controls/out-rerun-k39/`): **KILLED** (1 failing, that case; exit 1); the driver's unmutated control 91 tests, 87 pass, 0 fail,
 exit 0. Timed suite not rerun: the change touches no time-based case.
 
+**Code review Round 1: CR-1 and CR-2 (`652cd9f2`, `3970bd50`).** Paths under `verification/walk-harness-production-writes/`.
+
+*Cases.* New: "counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's
+fetch, in a clean and a persistent context"; "refuses a write a page's route never sees to a webhook outside the test server, and it
+does not leave, in a clean and a persistent context" (each form alone, each run on a fresh profile in kept mode); "counts a browser
+write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server"; "runs on and rejects nothing when a
+browser write it lets through is judged only after the browser has gone". Tightened, not duplicated: the `hideTokens` unit case (single, double and lower-case
+percent-encoding, a JSON-escaped slash, an id with no token); the edit/delete case (its preflight reaches the server and is not
+counted); the PUT/PATCH/DELETE case (now also a page's own `OPTIONS`, counted); the usage case (the hop statement, and no hop under
+"Not seen"). Changed: the abort case drops its `requestfailed` reason log, retitled "aborts a refused browser write in the browser
+before it leaves, and stops the run". At the browser target that event races the halt's context close: 1 failure in a full run, a
+pass in isolation (Process facts). It keeps the server oracle, which kills a continue-instead-of-fail mutant 5 runs of 5
+(`controls/abort-case-continue-mutant-run-1..5.txt`), and the recorded abort.
+
+*Fixture.* The fixture's Discord answers a preflight 204 with every method and header allowed. That is invented, not read from Discord.
+Its falsity would show as a site Send that passes here and is blocked by CORS against real Discord, which no stage sends to a foreign
+webhook to check. The shared worker and the held guild read are fixtures of the forms under test.
+
+*Red* at `5fe0955c` (a `git archive` export, the test file of `652cd9f2` copied in, sha256 equal, `red/browser-guard/test-file-652cd9f2.sha256`):
+**94 tests, 84 pass, 6 fail, 4 skipped, exit 1** (`red/browser-guard/full-at-5fe0955c.*`). The failures are the usage case, the
+`hideTokens` case (`…%2Ftok_A-b` unhidden), the edit/delete case (0 preflights where 1), the two unseen-forms cases and the hop case.
+The unseen-forms pair, which gathers every context and form before it asserts (`red/browser-guard/unseen-forms-at-5fe0955c.*`), shows
+0 writes counted in both contexts where 4 each, and 8 of 8 foreign webhook writes delivered (`+ 'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'`,
+`grep -c`: 8). The hop case alone: 1 fail (`red/browser-guard/hop-at-5fe0955c.txt`). Two cases pass at the red run, so each has a control: the
+`OPTIONS` line (K42) and the late-decision case, added at `3970bd50` (K45).
+
+*Green* at `3970bd50`, 3 runs of 3: **95 tests, 91 pass, 0 fail, 4 skipped, exit 0** (`green/browser-guard/untimed-3970bd50-run-1..3.*`).
+Timed, at the `652cd9f2` tree: 94 of 94, exit 0 (`green/browser-guard/timed-652cd9f2-tree.*`). The late-decision case alone, before
+its commit: green 3 of 3 at the fix, red 3 of 3 under K45 on the harness's own `cdpSession.send: Target page, context or browser has
+been closed` (`controls/late-decision-under-k45-run-1..3.txt`).
+
+*Controls* (`controls/browser-guard-mutants.json`, run on `652cd9f2` in two shards, `controls/out-browser-guard-1/`, `-2/`; each
+shard's unmutated control 94 / 90 / 0, exit 0):
+
+| Control | Removes | Outcome (failing cases) |
+|---|---|---|
+| K40 | the browser-target interception (`Fetch.enable`) | KILLED (21) |
+| K41 | the preflight pass-through | KILLED (1, the edit/delete case) |
+| K42 | the preflight's header test (any `OPTIONS` a preflight) | KILLED (1, the `OPTIONS` line) |
+| K43 | the abort (`failRequest` → `continueRequest`) | KILLED (6) |
+| K44 | the halt after a refusal | KILLED (8) |
+| K45 | the swallowed rejection of a request already gone | SURVIVED on `652cd9f2`; closed by the late-decision case, committed `3970bd50`; rerun there KILLED (1, that case) (`controls/out-rerun-k45/`, control 95 / 91 / 0, exit 0) |
+| K46, K47, K48 | the backslash-escaped slash; percent-encoding at depth; percent-encoding at all | KILLED (1) each |
+| K49 | GETs not guarded at the browser target | KILLED (30) |
+| K50 | the pause before the request leaves (`Response` stage) | KILLED (9) |
+| K51 | the preflight header read case-blind | KILLED (1) |
+
+Superseded at `652cd9f2`: K34 (the blank-page re-enable, removed; the blank-page case now rests on K40) and K37's mutant text (the
+`route.abort` line, removed; K43 is its successor). Both outcomes stand for their SHAs.
+
+*Generated mutants.* `mutant-gen.js --range 5fe0955c..652cd9f2`: 63 written, 9 in `walk-harness.js`, every one KILLED on `652cd9f2`
+(`mutant-gen/walk-harness-mutants-652cd9f2.json`, `mutant-gen/out-652cd9f2/run/`). The other 54 are in the reviewer's `attack.js`
+and the range's other non-source files, not mutated. `--range 652cd9f2..3970bd50`: 0 mutants (`mutant-gen/range-652cd9f2-3970bd50.*`).
+The `GUILD_READ_TIMEOUT_MS` residue stands as before.
+
+*The review's attack, re-run* unchanged at `652cd9f2` (`fix-attack/attack-652cd9f2.json`, exit 0). All 20 forms: no foreign
+webhook write delivered, every write counted (1 each), no token in `result.json`. The test-guild control was delivered; the
+percent-encoded form was recorded as `…%2F<token>`. Clean context only, as the probe is built. The persistent context is covered by
+the unseen-forms cases above, which is the review's Assumption Not Checked, now run.
+
 ## Verification
 
 | Gate | Result |
 |---|---|
-| Existing tests | the counts above: 83 cases at the base, 91 at `cb3c25f2` and at `5fe0955c`, exit 0 at each |
+| Existing tests | the counts above: 83 cases at the base, 91 at `cb3c25f2` and at `5fe0955c`, 95 at `3970bd50`, exit 0 at each |
 | Build | none: a Node script. `node --check` on the three changed `.js` files: ok |
 | Lint | `convention-check.js /usr/local/bin/hooks/agent-output --since=8545c8fc`: exit 0, 0 files examined; the three changed `.js` files SKIP "under a record repository — exempt from every check" (`green/convention-check.txt`), so test naming, fixed-wait candidates and eslint are **unchecked** by it; the record has no eslint config. Run directly: `comment-gate.js . --tests --files` over the three files, "clean"; the new titles checked against the ID-token class by `grep`, 0 hits. At `5fe0955c`: `convention-check.js --since=cb3c25f2` exit 0,
-the same SKIPs (`green/convention-check-5fe0955c.txt`); the change adds no comment; `node --check` ok. Fixed waits, by hand: the new cases add none; their waits are bounded condition polls (the server's write count, the `requestfailed` event), the pattern of the existing CDP case. |
+the same SKIPs (`green/convention-check-5fe0955c.txt`); the change adds no comment; `node --check` ok. Fixed waits, by hand: the new cases add none; their waits are bounded condition polls (the server's write count, the `requestfailed` event), the pattern of the existing CDP case. At `3970bd50`: `convention-check.js --since=5fe0955c` exit 0, 0 FAIL, 0 CANDIDATE, the same SKIPs (`green/browser-guard/convention-check-3970bd50.txt`); `comment-gate.js` over the two files clean; new titles 0 ID-token hits; the new waits are bounded condition polls (the server's write and held-read counts, the entry's verdict), and two `setImmediate` turns, none a fixed sleep. |
 | Package manager | none run; the lockfile is unchanged. |
 
 ## User-visible flows
 
 None: the harness is a record tool run by agents; no product surface changes.
-
-### Finding 1, ruled in scope: the relative Node-side write
-
-**Cause.** `api.fetch` judged a relative string target against `siteOrigin` (where the base landed) but handed Playwright the raw
-string; the context has no `baseURL`, so `send('/api/rel', …)` threw `apiRequestContext.fetch: Invalid URL` and the result listed a
-write that never left. **Instrument:** the tightened case below, run against `cb3c25f2`: the step observed `'apiRequestContext.fe'`
-(its error, cut to 20 characters) where `200` was expected (`red/relative-send-at-cb3c25f2.stdout`).
-
-**Consumers of the sent URL.** The send's response alone: its status and `location` feed the hop check, which resolves `location`
-against `res.url()`, so the hop check sees the real response URL where before it saw none. Recorded `url`, the guard's verdict and the
-refusal detail already used the judged URL and are unchanged. For an absolute string target the sent URL is now its `new URL(…).href`
-form (scheme and host lower-cased, path normalised) rather than the raw string: the same request. A `Request` object target is sent as
-before.
-
-**Base against fix on the GET path.** Unchanged, deliberately: a relative GET is not a write, the guard judges nothing for it, and the
-ruling names the write. At the base and at the fix a relative GET throws the same `Invalid URL` to the step; not a regression, and not
-widened.
 
 ## Found on the way, outside the five items (not absorbed)
 
@@ -287,6 +409,20 @@ Both were steering's to scope (`BLOCKED:` sent with the handoff at `cb3c25f2`). 
 block 2026-11-29T09:50:59Z): finding 1 in scope, built at `5fe0955c` (Diagnosis, "Finding 1"; Test, "The relative write"); finding 2
 out of scope, routed to `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
 
+3. **A write a page makes as the run closes the browser** (a `pagehide` beacon still armed on a page when the run ends), measured at the
+   fix (`probes/teardown-and-hop-at-fix.txt`, one run each). Clean context: a site write was counted and not delivered (listed,
+   `aborted: false`, never sent); a foreign webhook write was refused and not delivered (run `stopped`, `refused-write`). Persistent
+   context: neither form was counted or delivered. At `5fe0955c` such a write is in CR-1's class: delivered and not counted, as the
+   review measured for a page a step closes. Nothing leaves unjudged at the fix, but a write listed that never left is finding 1's
+   class at a new site, so this is steering's to rule on, not absorbed. The usage states it: "judged but may not leave; in a profile
+   mode it neither leaves nor is counted".
+4. **A profile held after a halted kept-mode run** — observed once, not reproduced. In the first full run of the unseen-forms
+   refusal case, which reused one kept profile across its four runs, the second run on it refused: "profile … is held by a running
+   Chrome". A halted kept run followed by a second run on the same profile did not reproduce it at `5fe0955c` or at the fix (3 of 3
+   each, scratchpad probe). The case now gives each run a fresh profile. Not tied to the change. Recorded for QA, not routed.
+
+Items 3 and 4 were found in the code review round. Item 3 goes to steering with the handoff; item 4 is a note.
+
 ## Process facts
 
 - No live production write was made. Live Discord traffic: the read-only shape probe (GETs, 08:52:20Z).
@@ -297,18 +433,24 @@ out of scope, routed to `handoff/walk-harness-suite-chrome-disable-features-2026
 - Scratch probes, exports and the instrumented Playwright copy lived in the first session's scratchpad. **Correction:** the
   Resumption State said they were kept until run end; after the `/clear` this session's scratchpad was empty, so the probe files the
   Diagnosis names (`beacon.js` … `rel.js`) no longer exist. Their outputs stand only as quoted in the Diagnosis.
+- Code review round: the green runs ran the suite in the shared tree over my own uncommitted edits to the two chain files; reds,
+  controls and the attack ran in `git archive` exports. The probes were copied from the scratchpad into `probes/`. The first full run
+  of the abort case at the browser target failed once (`ENOENT` on its `requestfailed` log) and passed in isolation; that is the race
+  the Test section names.
 - At `5fe0955c` the green runs ran the suite in the shared tree (no source edit; the suite only reads it); the red run and K39 ran in
   `git archive` exports.
 
 ## Handoff
 
-- **SHA**: `5fe0955c` (record `master`; the source tip; this document's commit follows it). Commits: `5d247eda`, `cb3c25f2`,
-  `5fe0955c`. Code review starts here, never at `cb3c25f2` (the ruling).
+- **SHA**: `3970bd50` (record `master`; the source tip; this document's commit follows it). Commits: `5d247eda`, `cb3c25f2`,
+  `5fe0955c`, `652cd9f2`, `3970bd50`. Code review Round 1's re-review is at `3970bd50` (CR-1 and CR-2, block 2026-11-29T10:11:36Z).
+  Production lines added `5fe0955c..3970bd50` in `walk-harness.js`: 28 (`git diff --numstat`: 28 / 23); against the base, 111 / 37.
 - **Reviews**: `code-reviewer-walk-harness-production-writes` (code review), then QA Phase 2 (`qa-walk-harness-production-writes`):
   the diff adds more than 20 production lines. Steering spawns both.
 - **Merges**: no merge: the chain's work is on `master`. Steering pushes the record's `master` after QA's Phase 3 at its tip; the
   push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
-- **Held**: no longer; steering's ruling (block 2026-11-29T09:50:59Z) acted on. Finding 2's handoff:
+- **Held**: no. Found-on-the-way item 3 goes to steering with this handoff for its ruling; the re-review need not wait for it.
+  Steering's earlier ruling (block 2026-11-29T09:50:59Z) acted on. Finding 2's handoff:
   `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
 
 ## Resumption State
@@ -344,3 +486,4 @@ was done (Changelog, 09:58); kept as history.
 | 2026-11-29T09:49 | Test, Verification, findings and Handoff written; Status `Blocked` on steering's ruling on the two findings; `Handoff-At: cb3c25f2`. |
 | 2026-11-29T09:51 | Resumption State written for a `/clear`; next act: steering's ruling, block 2026-11-29T09:50:59Z. |
 | 2026-11-29T09:58 | Resumed on the ruling: finding 1 built (case tightened, red at `cb3c25f2`, green 3 of 3, K39 killed), committed `5fe0955c`; finding 2 routed to `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`; `Handoff-At: 5fe0955c`, Status `Active`. Resumption State marked spent. |
+| 2026-11-29T11:01 | Code review Round 1 REJECTED at `5fe0955c`; on steering's block 2026-11-29T10:11:36Z, CR-1 fixed by one browser-target interception (`652cd9f2`) and CR-2 by encoded-spelling hiding; K45's survivor closed by a case (`3970bd50`); 12 controls, 9 generated mutants and the review's 20 attacks recorded; one finding to steering. `Handoff-At: 3970bd50`. |

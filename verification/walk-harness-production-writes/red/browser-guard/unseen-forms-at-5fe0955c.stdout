@@ -1,0 +1,269 @@
+▶ walk-harness write counter
+  ✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (2144.046256ms)
+  ✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (4909.203962ms)
+✖ walk-harness write counter (7415.136255ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7512.12475
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1113:3
+✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (2144.046256ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'signed-out',
+        'pass',
+  +     [],
+        [
+  -       [
+  -         'POST',
+  -         '/api/beacon-on-close',
+  -         'browser',
+  -         false
+  -       ],
+  -       [
+  -         'POST',
+  -         '/api/beacon-on-navigation',
+  -         'browser',
+  -         false
+  -       ],
+  -       [
+  -         'POST',
+  -         '/api/keepalive-on-close',
+  -         'browser',
+  -         false
+  -       ],
+  -       [
+  -         'POST',
+  -         '/api/shared-worker',
+  -         'browser',
+  -         false
+  -       ]
+  -     ],
+  -     [
+          'POST 127.0.0.1/api/beacon-on-close',
+          'POST 127.0.0.1/api/beacon-on-navigation',
+          'POST 127.0.0.1/api/keepalive-on-close',
+          'POST 127.0.0.1/api/shared-worker'
+        ]
+  ...
+        'pass',
+  +     [],
+        [
+  -       [
+  -         'POST',
+  -         '/api/beacon-on-close',
+  -         'browser',
+  -         false
+  -       ],
+  -       [
+  -         'POST',
+  -         '/api/beacon-on-navigation',
+  -         'browser',
+  -         false
+  -       ],
+  -       [
+  -         'POST',
+  -         '/api/keepalive-on-close',
+  -         'browser',
+  -         false
+  -       ],
+  -       [
+  -         'POST',
+  -         '/api/shared-worker',
+  -         'browser',
+  -         false
+  -       ]
+  -     ],
+  -     [
+          'POST 127.0.0.1/api/beacon-on-close',
+          'POST 127.0.0.1/api/beacon-on-navigation',
+          'POST 127.0.0.1/api/keepalive-on-close',
+          'POST 127.0.0.1/api/shared-worker'
+        ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/red-cr1/tools/walkHarness.test.js:1122:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 14)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'pass', [], [Array] ], [ 'kept', 'pass', [], [Array] ] ],
+    expected: [ [ 'signed-out', 'pass', [Array], [Array] ], [ 'kept', 'pass', [Array], [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1125:3
+✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (4909.203962ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'signed-out',
+        'beacon-on-close',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'signed-out',
+        'keepalive-on-close',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'signed-out',
+        'beacon-on-navigation',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'signed-out',
+        'shared-worker',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'kept',
+        'beacon-on-close',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'kept',
+        'keepalive-on-close',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'kept',
+        'beacon-on-navigation',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ],
+      [
+        'kept',
+        'shared-worker',
+  +     null,
+  +     0,
+  +     [],
+  +     [],
+  -     'refused-write',
+  -     1,
+        [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  -       true
+        ],
+  -     [
+  -       '2/tok-SECRET-1'
+  -     ],
+  -     []
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/red-cr1/tools/walkHarness.test.js:1137:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'beacon-on-close', null, 0, [], [], [Array] ], [ 'signed-out', 'keepalive-on-close', null, 0, [], [], [Array] ], [ 'signed-out', 'beacon-on-navigation', null, 0, [], [], [Array] ], [ 'signed-out', 'shared-worker', null, 0, [], [], [Array] ], [ 'kept', 'beacon-on-close', null, 0, [], [], [Array] ], [ 'kept', 'keepalive-on-close', null, 0, [], [], [Array] ], [ 'kept', 'beacon-on-navigation', null, 0, [], [], [Array] ], [ 'kept', 'shared-worker', null, 0, [], [], [Array] ] ],
+    expected: [ [ 'signed-out', 'beacon-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'signed-out', 'keepalive-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'signed-out', 'beacon-on-navigation', 'refused-write', 1, [Array], [Array], [] ], [ 'signed-out', 'shared-worker', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'beacon-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'keepalive-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'beacon-on-navigation', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'shared-worker', 'refused-write', 1, [Array], [Array], [] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

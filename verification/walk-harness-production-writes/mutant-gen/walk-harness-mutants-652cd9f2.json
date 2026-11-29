@@ -1,0 +1,83 @@
+[
+ {
+  "id": "walk-harness.js:409:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "od === 'O",
+  "new": "od !== 'O",
+  "op": "===",
+  "line": 409,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:409:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' && O",
+  "new": "' || O",
+  "op": "&&",
+  "line": 409,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:409:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "Object.keys(request.headers)",
+  "new": "(Array.isArray(Object.keys(request.headers)) ? Object.keys(request.headers).slice(0, 1) : Object.keys(request.headers))",
+  "op": "walk-first",
+  "line": 409,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:409:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "Object.keys(request.headers)",
+  "new": "(Array.isArray(Object.keys(request.headers)) ? Object.keys(request.headers).slice(-1) : Object.keys(request.headers))",
+  "op": "walk-last",
+  "line": 409,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:409:===:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "() === 'a",
+  "new": "() !== 'a",
+  "op": "===",
+  "line": 409,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:411:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".method === 'GET' |",
+  "new": ".method !== 'GET' |",
+  "op": "===",
+  "line": 411,
+  "text": "const refusal = request.method === 'GET' || isPreflight(request) ? null : await guardWrite(request.method, request.url, 'browser');"
+ },
+ {
+  "id": "walk-harness.js:411:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' || i",
+  "new": "' && i",
+  "op": "||",
+  "line": 411,
+  "text": "const refusal = request.method === 'GET' || isPreflight(request) ? null : await guardWrite(request.method, request.url, 'browser');"
+ },
+ {
+  "id": "walk-harness.js:412:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!r",
+  "new": "  if (false && !r",
+  "op": "if-false",
+  "line": 412,
+  "text": "if (!refusal) return browserTarget.send('Fetch.continueRequest', { requestId });"
+ },
+ {
+  "id": "walk-harness.js:412:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!r",
+  "new": "(r",
+  "op": "not",
+  "line": 412,
+  "text": "if (!refusal) return browserTarget.send('Fetch.continueRequest', { requestId });"
+ }
+]

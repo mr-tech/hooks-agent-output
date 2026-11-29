@@ -1,0 +1,26 @@
+{
+ "sha": "3970bd50",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 95,
+  "pass": 91,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "K45-decision-rejection-unhandled",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 95,
+   "pass": 90,
+   "fail": 1,
+   "failing": [
+    "runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone"
+   ]
+  }
+ ]
+}

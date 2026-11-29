@@ -1,0 +1,36 @@
+▶ walk-harness write counter
+  ✖ aborts a refused browser write in the browser, as blocked by the client, before the run stops (815.220384ms)
+✖ walk-harness write counter (1152.797971ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1233.762786
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1042:3
+✖ aborts a refused browser write in the browser, as blocked by the client, before the run stops (815.220384ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'POST discord.com/api/v10/channels/5/messages'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/dbg/tools/walkHarness.test.js:1051:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'POST discord.com/api/v10/channels/5/messages' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

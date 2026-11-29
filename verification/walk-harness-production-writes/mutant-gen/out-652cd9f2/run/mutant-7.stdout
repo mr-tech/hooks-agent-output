@@ -1,0 +1,2352 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.284993ms)
+  ✔ refuses an installed version that differs from the pin (0.685359ms)
+  ✔ refuses a pin that is a range (0.356457ms)
+  ✔ refuses when playwright-core is not installed (0.872225ms)
+  ✔ holds its own pin in the lockfile, installed (0.406969ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.380226ms)
+✔ walk-harness pin check (101.937325ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (34.362971ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (65.159495ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.574697ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (0.90716ms)
+  ✔ reads the value flags and refuses a flag with no value (0.183048ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.22896ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (0.742799ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.374284ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.478475ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.50899ms)
+✔ walk-harness arguments (105.143638ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (2.428503ms)
+  ✔ refuses a sign-in declaration that is not true or false (1.327514ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.731811ms)
+  ✔ refuses a step file whose params are not given (1.69998ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.58341ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.470577ms)
+  ✔ runs a step with no mode in every mode (0.351848ms)
+  ✔ loads both first step files in each mode they declare (1.292781ms)
+  ✔ makes an out directory whose parents do not exist yet (982.522967ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.218754ms)
+✔ walk-harness step files (994.145235ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.96053ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.430844ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.233838ms)
+  ✔ writes status unavailable and exits 3 from the command line (40.444312ms)
+  ✔ runs a clean context signed out and records the header (655.49996ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (561.38572ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (614.317883ms)
+  ✔ reports a browser that will not launch as a stopped run (3.522567ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (626.376941ms)
+  ✔ stops before any step when the session cannot be read (554.408803ms)
+  ✔ stops before any step when the base does not answer (501.133827ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (594.048866ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.685409ms)
+  ✔ names a holder only for a live chrome on that profile (13.948126ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (5.609002ms)
+  ✔ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (418.04942ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (708.583687ms)
+  ✖ counts a write a service worker makes for the page (768.099415ms)
+✖ walk-harness launch modes (6069.574486ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (615.481431ms)
+  ✔ keeps evidence inside the out directory whatever the step id (697.456851ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (605.585759ms)
+  ✔ stops on a human check in a page the walk opens (614.470807ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (642.148183ms)
+  ✖ stops on a Discord sign-in page it did not expect (583.433764ms)
+  ﹣ stops the run at a step that outlives its timeout (0.28241ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (849.427256ms)
+  ✔ keeps the first 300 characters of the first line of a step error (585.097657ms)
+  ✔ records a capture that fails on a run that has not stopped (605.168393ms)
+  ✔ fails the run when only a later step fails (656.380965ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1070.80247ms)
+✖ walk-harness steps and stops (7527.001702ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.083276ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.16964ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (708.2792ms)
+  ✔ fails the owner run when the message read carries no marker (749.588109ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.155437ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.042573ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✔ the two-account access step file (1458.299558ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (666.355046ms)
+  ✖ counts a write to another origin with its host, and lets it through (688.849782ms)
+  ✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (733.957794ms)
+  ✖ counts a write to a second production host on a production run and runs on (690.201073ms)
+  ✔ counts a write on the production host a base redirects to, and lets it through (720.075707ms)
+  ✖ counts a write to a production host from a run on a local base, as production, and lets it through (735.133999ms)
+  ✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (701.046836ms)
+  ✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (2207.788199ms)
+  ✖ reads a run whose base redirects to production as a production run (742.963713ms)
+  ✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (3963.746574ms)
+  ✔ hides a webhook token a step's own error carries, in result.json and on stdout (935.67914ms)
+  ✖ aborts a refused browser write in the browser before it leaves, and stops the run (559.057216ms)
+  ✔ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (1146.105174ms)
+  ✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (546.373077ms)
+  ✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (1832.958103ms)
+  ✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (4486.28461ms)
+  ✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (2485.04029ms)
+  ✖ counts a step's Node-side writes off production and lets them through (591.114864ms)
+  ✖ counts a step's Node-side writes to a production host, as production, and sends them (550.563276ms)
+  ✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (992.748826ms)
+  ✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (499.970261ms)
+  ✖ returns a step's Node-side write redirected off production to the step unfollowed (592.28342ms)
+  ✖ lets a step's Node-side write through whose non-redirect answer names a production Location (561.46367ms)
+  ✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (977.724482ms)
+  ✖ refuses a step's route installs and removals, so a production write still meets the counter (681.559386ms)
+  ✔ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (526.557277ms)
+  ✔ gives a step no CDP session to open a page around the guard (495.884283ms)
+  ✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (2201.44986ms)
+  ✖ counts a step's re-send of a browser POST Request by that Request's own method (553.827549ms)
+  ✔ makes a production run of a base, a landed URL or a root URL that alone is production (1633.530697ms)
+  ✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (1518.855913ms)
+  ✖ judges a step's relative Node-side write against where the base landed, and sends it there (576.952464ms)
+  ✖ counts a write to production, lets it leave the browser, and runs on to the next step (635.337533ms)
+✖ walk-harness write counter (37434.016283ms)
+ℹ tests 94
+ℹ suites 8
+ℹ pass 60
+ℹ fail 30
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 53872.374006
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:695:3
+✖ counts a write a service worker makes for the page (768.099415ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:707:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:762:3
+✖ stops on a Discord sign-in page it did not expect (583.433764ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'refused-write'
+  - 'signin'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:767:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'refused-write',
+    expected: 'signin',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:813:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1070.80247ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^open PASS\nstatus pass; writes 0; result /. Input:
+  
+  'open PASS\n' +
+    'status pass; writes 6; result /tmp/walk-harness-test-g3F3zq/out-89/result.json\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:826:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'open PASS\nstatus pass; writes 6; result /tmp/walk-harness-test-g3F3zq/out-89/result.json\n',
+    expected: /^open PASS\nstatus pass; writes 0; result /,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:902:3
+✖ counts and lists each non-GET to the site and lets it through off production (666.355046ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:908:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:917:3
+✖ counts a write to another origin with its host, and lets it through (688.849782ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+        'localhost',
+        'browser',
+        false
+      ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:921:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '127.0.0.1', 'browser', false ], [ '127.0.0.1', 'browser', false ], [ '127.0.0.1', 'browser', false ], [ '127.0.0.1', 'browser', false ], [ '127.0.0.1', 'browser', false ], [ '127.0.0.1', 'browser', false ], [ 'localhost', 'browser', false ], [ '127.0.0.1', 'browser', false ], [ '127.0.0.1', 'browser', false ] ],
+    expected: [ [ 'localhost', 'browser', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:925:3
+✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (733.957794ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+        'POST',
+        'hooks.gg',
+        true,
+        false
+      ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:930:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ], [ 'POST', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ], [ 'GET', 'hooks.gg', true, false ] ],
+    expected: [ [ 'POST', 'hooks.gg', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:934:3
+✖ counts a write to a second production host on a production run and runs on (690.201073ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+        'www.hooks.gg',
+        true,
+        false
+      ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:939:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'www.hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ] ],
+    expected: [ [ 'www.hooks.gg', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:952:3
+✖ counts a write to a production host from a run on a local base, as production, and lets it through (735.133999ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+        'hooks.gg',
+        true,
+        false
+      ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     '127.0.0.1',
+  +     false,
+  +     false
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:957:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '127.0.0.1', false, false ], [ '127.0.0.1', false, false ], [ '127.0.0.1', false, false ], [ '127.0.0.1', false, false ], [ '127.0.0.1', false, false ], [ '127.0.0.1', false, false ], [ 'hooks.gg', true, false ], [ '127.0.0.1', false, false ], [ '127.0.0.1', false, false ] ],
+    expected: [ [ 'hooks.gg', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:961:3
+✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (701.046836ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/api/auth/session',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/favicon.ico',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/api/auth/session',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+        'POST',
+        'discord.com',
+        'https://discord.com/api/v10/webhooks/1/<token>?wait=true',
+        false,
+        false,
+  ...
+      ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/favicon.ico',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/after-write',
+  +     true,
+  +     false,
+  +     undefined
+  +   ],
+  +   [
+  +     'GET',
+  +     'hooks.gg',
+  +     'http://hooks.gg/favicon.ico',
+  +     true,
+  +     false,
+  +     undefined
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:974:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', 'hooks.gg', 'http://hooks.gg/api/auth/session', true, false, undefined ], [ 'GET', 'hooks.gg', 'http://hooks.gg/favicon.ico', true, false, undefined ], [ 'GET', 'hooks.gg', 'http://hooks.gg/', true, false, undefined ], [ 'GET', 'hooks.gg', 'http://hooks.gg/api/auth/session', true, false, undefined ], [ 'GET', 'hooks.gg', 'http://hooks.gg/', true, false, undefined ], [ 'POST', 'discord.com', 'https://discord.com/api/v10/webhooks/1/<token>?wait=true', false, false, [Object] ], [ 'GET', 'hooks.gg', 'http://hooks.gg/favicon.ico', true, false, undefined ], [ 'GET', 'hooks.gg', 'http://hooks.gg/after-write', true, false, undefined ], [ 'GET', 'hooks.gg', 'http://hooks.gg/favicon.ico', true, false, undefined ] ],
+    expected: [ [ 'POST', 'discord.com', 'https://discord.com/api/v10/webhooks/1/<token>?wait=true', false, false, [Object] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:979:3
+✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (2207.788199ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'PATCH',
+        '/messages/7',
+  +     'STOPPED',
+  +     0,
+  +     0,
+  +     'refused-write',
+  +     0,
+  -     200,
+  -     1,
+  -     1,
+  -     null,
+  -     1,
+        [
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'OPTIONS'
+  -       'PATCH'
+        ]
+      ],
+      [
+        'DELETE',
+        '/messages/7',
+  +     'STOPPED',
+  +     0,
+  +     0,
+  +     'refused-write',
+  +     0,
+  -     200,
+  -     1,
+  -     1,
+  -     null,
+  -     1,
+        [
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'OPTIONS'
+  -       'DELETE'
+        ]
+      ],
+      [
+        'PATCH',
+        '',
+  ...
+        'refused-write',
+  +     0,
+  -     1,
+        [
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'OPTIONS'
+  -       'PATCH'
+        ]
+      ],
+      [
+        'DELETE',
+        '',
+  ...
+        'refused-write',
+  +     0,
+  -     1,
+        [
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'GET',
+  +       'OPTIONS'
+  -       'DELETE'
+        ]
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:990:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'PATCH', '/messages/7', 'STOPPED', 0, 0, 'refused-write', 0, [Array] ], [ 'DELETE', '/messages/7', 'STOPPED', 0, 0, 'refused-write', 0, [Array] ], [ 'PATCH', '', 'STOPPED', 0, 0, 'refused-write', 0, [Array] ], [ 'DELETE', '', 'STOPPED', 0, 0, 'refused-write', 0, [Array] ] ],
+    expected: [ [ 'PATCH', '/messages/7', 200, 1, 1, null, 1, [Array] ], [ 'DELETE', '/messages/7', 200, 1, 1, null, 1, [Array] ], [ 'PATCH', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ], [ 'DELETE', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:998:3
+✖ reads a run whose base redirects to production as a production run (742.963713ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'alias.example',
+  +     false,
+  +     false
+  +   ],
+  +   [
+        'hooks.gg',
+        true,
+        false
+      ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'alias.example',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'alias.example',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1003:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'alias.example', false, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'alias.example', false, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'alias.example', false, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ] ],
+    expected: [ [ 'hooks.gg', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1006:3
+✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (3963.746574ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '2',
+        false,
+        'stopped',
+  ...
+        ],
+  +     false,
+  +     undefined,
+  -     true,
+  -     200,
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ],
+  ...
+        ],
+  +     false,
+  +     undefined,
+  -     true,
+  -     200,
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ],
+  ...
+        ],
+  +     false,
+  +     undefined,
+  -     true,
+  -     401,
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ],
+  ...
+        ],
+  +     false,
+  +     undefined,
+  -     true,
+  -     404,
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ],
+  ...
+        ],
+  +     false,
+  +     undefined,
+  -     true,
+  -     302,
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ],
+  ...
+        ],
+  +     false,
+  +     undefined,
+  -     true,
+  -     403,
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ],
+  ...
+        [],
+  +     false,
+  +     undefined,
+  -     true,
+  -     'unread: TypeError',
+        [
+          'STOPPED',
+          'NOT RUN'
+        ]
+      ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1019:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '2', false, 'stopped', 'refused-write', 0, [Array], false, undefined, [Array] ], [ '2', true, 'stopped', 'refused-write', 0, [Array], false, undefined, [Array] ], [ '3', false, 'stopped', 'refused-write', 0, [Array], false, undefined, [Array] ], [ '4', false, 'stopped', 'refused-write', 0, [Array], false, undefined, [Array] ], [ '5', false, 'stopped', 'refused-write', 0, [Array], false, undefined, [Array] ], [ '6', false, 'stopped', 'refused-write', 0, [Array], false, undefined, [Array] ], [ '1', false, 'stopped', 'refused-write', 0, [], false, undefined, [Array] ] ],
+    expected: [ [ '2', false, 'stopped', 'refused-write', 0, [Array], true, 200, [Array] ], [ '2', true, 'stopped', 'refused-write', 0, [Array], true, 200, [Array] ], [ '3', false, 'stopped', 'refused-write', 0, [Array], true, 401, [Array] ], [ '4', false, 'stopped', 'refused-write', 0, [Array], true, 404, [Array] ], [ '5', false, 'stopped', 'refused-write', 0, [Array], true, 302, [Array] ], [ '6', false, 'stopped', 'refused-write', 0, [Array], true, 403, [Array] ], [ '1', false, 'stopped', 'refused-write', 0, [], true, 'unread: TypeError', [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1049:3
+✖ aborts a refused browser write in the browser before it leaves, and stops the run (559.057216ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+        'POST',
+        'browser',
+        true
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1056:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'POST', 'browser', true ] ],
+    expected: [ [ 'POST', 'browser', true ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1074:3
+✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (546.373077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     '/',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '/api/auth/session',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '/api/auth/session',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '/favicon.ico',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '/posts-seen',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+        'POST',
+        '/api/beacon',
+        'browser',
+        false
+      ],
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1082:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', '/', 'browser', false ], [ 'GET', '/api/auth/session', 'browser', false ], [ 'GET', '/api/auth/session', 'browser', false ], [ 'GET', '/favicon.ico', 'browser', false ], [ 'GET', '/posts-seen', 'browser', false ], [ 'POST', '/api/beacon', 'browser', false ], [ 'POST', '/api/keepalive', 'browser', false ] ],
+    expected: [ [ 'POST', '/api/beacon', 'browser', false ], [ 'POST', '/api/keepalive', 'browser', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1118:3
+✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (1832.958103ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'signed-out',
+        'pass',
+        [
+          [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/api/auth/session',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/api/auth/session',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/next',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/posts-seen',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/posts-seen',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/shared.js',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+            'POST',
+            '/api/beacon-on-close',
+            'browser',
+            false
+          ],
+  ...
+          [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/api/auth/session',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/api/auth/session',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/favicon.ico',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/next',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/posts-seen',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/posts-seen',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         '/shared.js',
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+            'POST',
+            '/api/beacon-on-close',
+            'browser',
+            false
+          ],
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1127:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'pass', [Array], [Array] ], [ 'kept', 'pass', [Array], [Array] ] ],
+    expected: [ [ 'signed-out', 'pass', [Array], [Array] ], [ 'kept', 'pass', [Array], [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1130:3
+✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (4486.28461ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'signed-out',
+        'beacon-on-close',
+        'refused-write',
+  +     8,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true,
+  +       false
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+        []
+  ...
+        'refused-write',
+  +     8,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true,
+  +       false
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+        []
+  ...
+        'refused-write',
+  +     8,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+  ...
+        'refused-write',
+  +     9,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+  ...
+        'refused-write',
+  +     8,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true,
+  +       false
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+        []
+  ...
+        'refused-write',
+  +     8,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true,
+  +       false
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+        []
+  ...
+        'refused-write',
+  +     8,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+  ...
+        'refused-write',
+  +     9,
+  -     1,
+        [
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+  +       false,
+          true
+        ],
+        [
+          '2/tok-SECRET-1'
+        ],
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1142:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'beacon-on-close', 'refused-write', 8, [Array], [Array], [] ], [ 'signed-out', 'keepalive-on-close', 'refused-write', 8, [Array], [Array], [] ], [ 'signed-out', 'beacon-on-navigation', 'refused-write', 8, [Array], [Array], [] ], [ 'signed-out', 'shared-worker', 'refused-write', 9, [Array], [Array], [] ], [ 'kept', 'beacon-on-close', 'refused-write', 8, [Array], [Array], [] ], [ 'kept', 'keepalive-on-close', 'refused-write', 8, [Array], [Array], [] ], [ 'kept', 'beacon-on-navigation', 'refused-write', 8, [Array], [Array], [] ], [ 'kept', 'shared-worker', 'refused-write', 9, [Array], [Array], [] ] ],
+    expected: [ [ 'signed-out', 'beacon-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'signed-out', 'keepalive-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'signed-out', 'beacon-on-navigation', 'refused-write', 1, [Array], [Array], [] ], [ 'signed-out', 'shared-worker', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'beacon-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'keepalive-on-close', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'beacon-on-navigation', 'refused-write', 1, [Array], [Array], [] ], [ 'kept', 'shared-worker', 'refused-write', 1, [Array], [Array], [] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1145:3
+✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (2485.04029ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        307,
+        false,
+        null,
+        [
+          [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+            '/redirect',
+            false
+          ],
+          [
+            '/api/landed',
+  ...
+          [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+            '/redirect',
+            false
+          ],
+          [
+            '/api/v10/webhooks/2/%3Ctoken%3E',
+  ...
+          [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+            '/redirect',
+            false
+          ],
+          [
+            '/api/landed',
+  ...
+          [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/api/auth/session',
+  +         false
+  +       ],
+  +       [
+  +         '/',
+  +         false
+  +       ],
+  +       [
+  +         '/favicon.ico',
+  +         false
+  +       ],
+  +       [
+            '/redirect',
+            false
+          ],
+          [
+            '/api/v10/webhooks/2/%3Ctoken%3E',
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1160:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 307, false, null, [Array], [Array] ], [ 307, true, 'refused-write', [Array], [] ], [ 308, false, null, [Array], [Array] ], [ 308, true, 'refused-write', [Array], [] ] ],
+    expected: [ [ 307, false, null, [Array], [Array] ], [ 307, true, 'refused-write', [Array], [] ], [ 308, false, null, [Array], [Array] ], [ 308, true, 'refused-write', [Array], [] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1168:3
+✖ counts a step's Node-side writes off production and lets them through (591.114864ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+        'POST',
+        'node',
+        false
+      ],
+      [
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1174:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'GET', 'browser', false ], [ 'POST', 'node', false ], [ 'PUT', 'node', false ], [ 'DELETE', 'node', false ] ],
+    expected: [ [ 'POST', 'node', false ], [ 'PUT', 'node', false ], [ 'DELETE', 'node', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1178:3
+✖ counts a step's Node-side writes to a production host, as production, and sends them (550.563276ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+        'POST',
+        'node',
+        true,
+        false
+      ],
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1186:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', 'browser', true, false ], [ 'GET', 'browser', true, false ], [ 'GET', 'browser', true, false ], [ 'GET', 'browser', true, false ], [ 'POST', 'node', true, false ], [ 'PUT', 'node', true, false ], [ 'DELETE', 'node', true, false ] ],
+    expected: [ [ 'POST', 'node', true, false ], [ 'PUT', 'node', true, false ], [ 'DELETE', 'node', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1192:3
+✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (992.748826ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        '1',
+        null,
+        [
+  ...
+          [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+            'node',
+            false
+          ]
+        ]
+      ],
+  ...
+          [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+  +         'browser',
+  +         false
+  +       ],
+  +       [
+            'node',
+            true
+          ]
+        ]
+      ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1205:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '1', null, [Array], 1, [Array] ], [ '2', 'refused-write', [], 1, [Array] ] ],
+    expected: [ [ '1', null, [Array], 1, [Array] ], [ '2', 'refused-write', [], 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1213:3
+✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (499.970261ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser',
+  +     false
+  +   ],
+  +   [
+        'POST',
+        '127.0.0.1',
+        'node',
+        false
+      ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1220:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', '127.0.0.1', 'browser', false ], [ 'GET', '127.0.0.1', 'browser', false ], [ 'GET', '127.0.0.1', 'browser', false ], [ 'GET', '127.0.0.1', 'browser', false ], [ 'POST', '127.0.0.1', 'node', false ] ],
+    expected: [ [ 'POST', '127.0.0.1', 'node', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1229:3
+✖ returns a step's Node-side write redirected off production to the step unfollowed (592.28342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+        'POST',
+        '127.0.0.1',
+        false
+      ],
+      [
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1235:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', '127.0.0.1', false ], [ 'GET', '127.0.0.1', false ], [ 'GET', '127.0.0.1', false ], [ 'GET', '127.0.0.1', false ], [ 'POST', '127.0.0.1', false ], [ 'PUT', '127.0.0.1', false ], [ 'DELETE', '127.0.0.1', false ] ],
+    expected: [ [ 'POST', '127.0.0.1', false ], [ 'PUT', '127.0.0.1', false ], [ 'DELETE', '127.0.0.1', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1238:3
+✖ lets a step's Node-side write through whose non-redirect answer names a production Location (561.46367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     false
+  +   ],
+  +   [
+        'POST',
+        '127.0.0.1',
+        false
+      ],
+      [
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1248:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', '127.0.0.1', false ], [ 'GET', '127.0.0.1', false ], [ 'GET', '127.0.0.1', false ], [ 'GET', '127.0.0.1', false ], [ 'POST', '127.0.0.1', false ], [ 'POST', '127.0.0.1', false ] ],
+    expected: [ [ 'POST', '127.0.0.1', false ], [ 'POST', '127.0.0.1', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1251:3
+✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (977.724482ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'refused-write',
+        0,
+        [
+          [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+            'discord.com',
+            true
+          ]
+        ]
+      ],
+  ...
+          [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+            'discord.com',
+            true
+          ]
+        ]
+      ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1259:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'refused-write', 0, [Array] ], [ 'refused-write', 0, [Array] ] ],
+    expected: [ [ 'refused-write', 0, [Array] ], [ 'refused-write', 0, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1265:3
+✖ refuses a step's route installs and removals, so a production write still meets the counter (681.559386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'hooks.gg',
+        true,
+        false
+      ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'hooks.gg',
+  +     true,
+  +     false
+  +   ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1288:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ], [ 'hooks.gg', true, false ] ],
+    expected: [ [ 'hooks.gg', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1316:3
+✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (2201.44986ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'PUT',
+        null,
+        1,
+        [
+          [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+            'PUT',
+            'browser',
+            true,
+            false
+          ]
+  ...
+          [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+            'PATCH',
+            'browser',
+            true,
+            false
+          ]
+  ...
+          [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+            'DELETE',
+            'browser',
+            true,
+            false
+          ]
+  ...
+          [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+  +         'GET',
+  +         'browser',
+  +         true,
+  +         false
+  +       ],
+  +       [
+            'OPTIONS',
+            'browser',
+            true,
+            false
+          ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1324:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'PUT', null, 1, [Array] ], [ 'PATCH', null, 1, [Array] ], [ 'DELETE', null, 1, [Array] ], [ 'OPTIONS', null, 1, [Array] ] ],
+    expected: [ [ 'PUT', null, 1, [Array] ], [ 'PATCH', null, 1, [Array] ], [ 'DELETE', null, 1, [Array] ], [ 'OPTIONS', null, 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1332:3
+✖ counts a step's re-send of a browser POST Request by that Request's own method (553.827549ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser'
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser'
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser'
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser'
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser'
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser'
+  +   ],
+  +   [
+        'POST',
+        '127.0.0.1',
+        'browser'
+      ],
+      [
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1340:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', '127.0.0.1', 'browser' ], [ 'GET', '127.0.0.1', 'browser' ], [ 'GET', '127.0.0.1', 'browser' ], [ 'GET', '127.0.0.1', 'browser' ], [ 'GET', '127.0.0.1', 'browser' ], [ 'GET', '127.0.0.1', 'browser' ], [ 'POST', '127.0.0.1', 'browser' ], [ 'POST', '127.0.0.1', 'node' ] ],
+    expected: [ [ 'POST', '127.0.0.1', 'browser' ], [ 'POST', '127.0.0.1', 'node' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1365:3
+✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (1518.855913ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        300,
+        'refused-write',
+        0,
+  ...
+          [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+            '127.0.0.3',
+            true
+          ]
+        ]
+      ],
+  ...
+          [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+            '127.0.0.3',
+            true
+          ]
+        ]
+      ],
+  ...
+          ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ],
+  +       [
+  +         '127.0.0.1',
+  +         false
+  +       ]
+        ]
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1374:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 300, 'refused-write', 0, [Array] ], [ 399, 'refused-write', 0, [Array] ], [ 400, null, 0, [Array] ] ],
+    expected: [ [ 300, 'refused-write', 0, [Array] ], [ 399, 'refused-write', 0, [Array] ], [ 400, null, 0, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1381:3
+✖ judges a step's relative Node-side write against where the base landed, and sends it there (576.952464ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'GET',
+  +     '127.0.0.1',
+  +     'browser',
+  +     false,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.2',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.2',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.2',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+  +     'GET',
+  +     '127.0.0.2',
+  +     'browser',
+  +     true,
+  +     false
+  +   ],
+  +   [
+        'POST',
+        '127.0.0.2',
+        'node',
+        true,
+        false
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1392:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET', '127.0.0.1', 'browser', false, false ], [ 'GET', '127.0.0.2', 'browser', true, false ], [ 'GET', '127.0.0.2', 'browser', true, false ], [ 'GET', '127.0.0.2', 'browser', true, false ], [ 'GET', '127.0.0.2', 'browser', true, false ], [ 'POST', '127.0.0.2', 'node', true, false ] ],
+    expected: [ [ 'POST', '127.0.0.2', 'node', true, false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1397:3
+✖ counts a write to production, lets it leave the browser, and runs on to the next step (635.337533ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/mg-work/export/tools/walkHarness.test.js:1406:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

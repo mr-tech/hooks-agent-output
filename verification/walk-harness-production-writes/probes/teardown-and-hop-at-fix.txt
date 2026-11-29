@@ -1,0 +1,12 @@
+PROBE [["teardown","signed-out","http://127.0.0.1:43797/api/tea","pass",null,[false],[],[]],["teardown","signed-out","https://discord.com/api/v10/we","stopped","refused-write",[true],[],["2/tok-SECRET-1"]],["teardown","kept","http://127.0.0.1:43797/api/tea","pass",null,[],[],[]],["teardown","kept","https://discord.com/api/v10/we","pass",null,[],[],[]],["hop",307,200,["/redirect","/api/landed"],["POST 127.0.0.1/api/landed"]],["hop",308,200,["/redirect","/api/landed"],["POST 127.0.0.1/api/landed"]]]
+▶ walk-harness write counter
+  ✔ PROBE teardown and hop (16533.637687ms)
+✔ walk-harness write counter (16819.937358ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17107.994159

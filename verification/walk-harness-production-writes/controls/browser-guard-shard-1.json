@@ -1,0 +1,38 @@
+[
+ {
+  "id": "K40-browser-interception-off",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    await browserTarget.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });\n",
+  "new": ""
+ },
+ {
+  "id": "K41-no-request-is-a-preflight",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const isPreflight = (request) => request.method === 'OPTIONS' && ",
+  "new": "const isPreflight = (request) => false && request.method === 'OPTIONS' && "
+ },
+ {
+  "id": "K42-any-options-is-a-preflight",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "request.method === 'OPTIONS' && Object.keys(request.headers)",
+  "new": "request.method === 'OPTIONS' || Object.keys(request.headers)"
+ },
+ {
+  "id": "K43-refused-browser-write-continued",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "await browserTarget.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });",
+  "new": "await browserTarget.send('Fetch.continueRequest', { requestId });"
+ },
+ {
+  "id": "K44-refused-browser-write-no-halt",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "        halt(refusal);\n      }\n    };",
+  "new": "      }\n    };"
+ },
+ {
+  "id": "K45-decision-rejection-unhandled",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "decide(paused).catch(() => {})",
+  "new": "decide(paused)"
+ }
+]

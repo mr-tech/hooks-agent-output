@@ -1,0 +1,128 @@
+{
+ "sha": "652cd9f2",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 94,
+  "pass": 90,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "K46-backslash-escaped-slash-not-hidden",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 94,
+   "pass": 89,
+   "fail": 1,
+   "failing": [
+    "hides a webhook token wherever a URL or a message carries one"
+   ]
+  },
+  {
+   "id": "K47-only-single-percent-encoding-hidden",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 94,
+   "pass": 89,
+   "fail": 1,
+   "failing": [
+    "hides a webhook token wherever a URL or a message carries one"
+   ]
+  },
+  {
+   "id": "K48-percent-encoded-slash-not-hidden",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 94,
+   "pass": 89,
+   "fail": 1,
+   "failing": [
+    "hides a webhook token wherever a URL or a message carries one"
+   ]
+  },
+  {
+   "id": "K49-browser-gets-guarded",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 94,
+   "pass": 60,
+   "fail": 30,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "stops on a Discord sign-in page it did not expect",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "counts a write to another origin with its host, and lets it through",
+    "reads a production base written with a trailing dot as production, and counts its write and lets it through",
+    "counts a write to a second production host on a production run and runs on",
+    "counts a write to a production host from a run on a local base, as production, and lets it through",
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself",
+    "reads a run whose base redirects to production as a production run",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "aborts a refused browser write in the browser before it leaves, and stops the run",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context",
+    "refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context",
+    "counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server",
+    "counts a step's Node-side writes off production and lets them through",
+    "counts a step's Node-side writes to a production host, as production, and sends them",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "returns a step's Node-side write redirected off production to the step unfollowed",
+    "lets a step's Node-side write through whose non-redirect answer names a production Location",
+    "refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it",
+    "refuses a step's route installs and removals, so a production write still meets the counter",
+    "counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through",
+    "counts a step's re-send of a browser POST Request by that Request's own method",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step",
+    "judges a step's relative Node-side write against where the base landed, and sends it there",
+    "counts a write to production, lets it leave the browser, and runs on to the next step"
+   ]
+  },
+  {
+   "id": "K50-paused-after-the-response",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 94,
+   "pass": 81,
+   "fail": 9,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "aborts a refused browser write in the browser before it leaves, and stops the run",
+    "refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context",
+    "counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server",
+    "refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it"
+   ]
+  },
+  {
+   "id": "K51-preflight-header-case-sensitive",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 94,
+   "pass": 89,
+   "fail": 1,
+   "failing": [
+    "lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself"
+   ]
+  }
+ ]
+}

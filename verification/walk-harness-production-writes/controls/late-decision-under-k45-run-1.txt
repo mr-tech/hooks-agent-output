@@ -1,0 +1,20 @@
+▶ walk-harness write counter
+  ✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (2381.042827ms)
+✖ walk-harness write counter (2601.512048ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2872.249864
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1174:3
+✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (2381.042827ms)
+  cdpSession.send: Target page, context or browser has been closed
+      at decide (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7d208ac1-ccb9-4ae3-8f65-df5c49b97f39/scratchpad/k45/tools/walk-harness/walk-harness.js:412:42) {
+    log: []
+  }

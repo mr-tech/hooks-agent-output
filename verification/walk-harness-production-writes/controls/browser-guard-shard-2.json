@@ -1,0 +1,38 @@
+[
+ {
+  "id": "K46-backslash-escaped-slash-not-hidden",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return String(text).replace(/(webhooks(?:\\\\*\\/|%(?:25)*2F)\\d+(?:\\\\*\\/|%(?:25)*2F))[A-Za-z0-9_-]+/gi, '$1<token>');\n",
+  "new": "  return String(text).replace(/(webhooks(?:\\/|%(?:25)*2F)\\d+(?:\\/|%(?:25)*2F))[A-Za-z0-9_-]+/gi, '$1<token>');\n"
+ },
+ {
+  "id": "K47-only-single-percent-encoding-hidden",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return String(text).replace(/(webhooks(?:\\\\*\\/|%(?:25)*2F)\\d+(?:\\\\*\\/|%(?:25)*2F))[A-Za-z0-9_-]+/gi, '$1<token>');\n",
+  "new": "  return String(text).replace(/(webhooks(?:\\\\*\\/|%2F)\\d+(?:\\\\*\\/|%2F))[A-Za-z0-9_-]+/gi, '$1<token>');\n"
+ },
+ {
+  "id": "K48-percent-encoded-slash-not-hidden",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return String(text).replace(/(webhooks(?:\\\\*\\/|%(?:25)*2F)\\d+(?:\\\\*\\/|%(?:25)*2F))[A-Za-z0-9_-]+/gi, '$1<token>');\n",
+  "new": "  return String(text).replace(/(webhooks(?:\\\\*\\/)\\d+(?:\\\\*\\/))[A-Za-z0-9_-]+/gi, '$1<token>');\n"
+ },
+ {
+  "id": "K49-browser-gets-guarded",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "request.method === 'GET' || isPreflight(request) ? null",
+  "new": "isPreflight(request) ? null"
+ },
+ {
+  "id": "K50-paused-after-the-response",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "requestStage: 'Request'",
+  "new": "requestStage: 'Response'"
+ },
+ {
+  "id": "K51-preflight-header-case-sensitive",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "h.toLowerCase() === 'access-control-request-method'",
+  "new": "h === 'access-control-request-method'"
+ }
+]
