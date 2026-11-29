@@ -36,7 +36,7 @@ uncounted by it.
 - Exit probe, `verification/walk-harness-production-writes/netlog-round/probes/exitprobe.py`, run on a `git archive` export of record
   `18f85e04` (the harness as at `9eff083f`): `probes/exitprobe-fix.json` shows SIGTERM exit 0, SIGHUP exit 0, SIGINT exit 130, the
   run's own log directory removed after each. Its step waits 60 s after loading the page, then returns `pass`.
-- Pinned bundle, `tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js`: `sigintHandler`, `sigtermHandler`,
+- The pinned bundle (`lib/coreBundle.js` of `playwright-core` 1.65.1 as `npm ci` installs it beside the harness, untracked): `sigintHandler`, `sigtermHandler`,
   `sighupHandler`, and `addProcessHandlerIfNeeded`, read at the fixer's design round.
 - The signal path is unchanged since `3970bd50`. The design round added only the log read and removal on it.
 
