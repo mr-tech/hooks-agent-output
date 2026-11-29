@@ -1358,6 +1358,73 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(seen, [['pass', true, '700', ['netlog.json'], false, ['result.json'], false], ['stopped', true, '700', ['netlog.json'], false, ['result.json'], false]]);
   });
 
+  it("removes at its start the network log a killed run left, and keeps a live run's and another user's", async () => {
+    const descendants = (root) => {
+      const parent = {};
+      for (const p of fs.readdirSync('/proc')) {
+        if (!/^\d+$/.test(p)) continue;
+        try {
+          const stat = fs.readFileSync(`/proc/${p}/stat`, 'utf8');
+          parent[p] = stat.slice(stat.lastIndexOf(')') + 2).split(' ')[1];
+        } catch {
+          continue;
+        }
+      }
+      return Object.keys(parent).filter((p) => {
+        for (let q = parent[p]; q && q !== '0'; q = parent[q]) if (q === String(root)) return true;
+        return false;
+      });
+    };
+    const logOf = (root) => {
+      for (const p of descendants(root)) {
+        try {
+          const m = /--log-net-log=(\S+)/.exec(fs.readFileSync(`/proc/${p}/cmdline`, 'utf8').split('\0').join(' '));
+          if (m && fs.existsSync(m[1])) return m[1];
+        } catch {
+          continue;
+        }
+      }
+      return null;
+    };
+    const wait = stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [{ id: 'wait', run: async (c) => { await c.page.goto(c.url('/')); await new Promise((r) => setTimeout(r, 60000)); return { pass: true }; } }] };`);
+    const killed = spawn(process.execPath, [HARNESS, '--steps', wait, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', freshOut(), '--step-timeout', '90'], { detached: true, stdio: 'ignore' });
+    const gone = new Promise((r) => killed.once('exit', r));
+    let log = null;
+    for (const deadline = Date.now() + 60000; !log && Date.now() < deadline; ) {
+      log = logOf(killed.pid);
+      if (!log) await new Promise((r) => setTimeout(r, 50));
+    }
+    const tree = descendants(killed.pid);
+    process.kill(-killed.pid, 'SIGKILL');
+    for (const p of tree) {
+      try {
+        process.kill(Number(p), 'SIGKILL');
+      } catch {
+        continue;
+      }
+    }
+    await gone;
+    const killedDir = log && path.dirname(log);
+    const sleeper = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore' });
+    const liveDir = fs.mkdtempSync(path.join(os.tmpdir(), `walk-harness-netlog-${sleeper.pid}-`));
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-netlog-1-'));
+    try {
+      const left = !!killedDir && fs.existsSync(killedDir);
+      const look = () => signedOutSteps(`{ id: 'look', run: async () => { const log = require(${JSON.stringify(OWN_NET_LOG)})(); return { pass: true, observed: log && require('node:path').basename(require('node:path').dirname(log)) }; } }`);
+      const other = await harness.runWalk(opts(look()), internal({ uid: process.getuid() + 1 }));
+      const keptForOther = !!killedDir && fs.existsSync(killedDir);
+      const r = await harness.runWalk(opts(look()), internal());
+      const named = new RegExp(`^walk-harness-netlog-${process.pid}-[A-Za-z0-9]{6}$`);
+      assert.deepStrictEqual(
+        [left, other.status, keptForOther, r.status, !!killedDir && fs.existsSync(killedDir), fs.existsSync(liveDir), fs.existsSync(rootDir), named.test(r.steps[0].observed)],
+        [true, 'pass', true, 'pass', false, true, true, true],
+      );
+    } finally {
+      sleeper.kill();
+      for (const d of [killedDir, liveDir, rootDir]) if (d) fs.rmSync(d, { recursive: true, force: true });
+    }
+  });
+
   it("stops the run as unverified when the browser's network log cannot be read", async () => {
     const f = signedOutSteps(`{ id: 'gone', run: async (c) => {
       const log = require(${JSON.stringify(OWN_NET_LOG)})();

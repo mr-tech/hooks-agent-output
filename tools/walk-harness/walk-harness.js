@@ -71,7 +71,8 @@ for it, after the judgement above for a write, without the browser's cookies and
 hands the answer back to the page. So a Discord write the interception does not see fails in the browser and
 is never sent. A body the browser does not hand over in full is refused. Every run checks its count against
 the browser's own network log (a private temporary file outside <out>, holding URLs and so webhook tokens, read
-when the browser has closed and deleted on every exit the process takes, a kill excepted): a non-GET in the
+when the browser has closed and deleted on every exit the process takes; a killed run's lasts until the next
+run's start, which deletes every such log this user owns whose run's pid is not alive): a non-GET in the
 log the interception did not let through stops the run ("unseen-write"), listed in result.json under
 writes.unseen, and a log that cannot be read stops it too ("count-unverified"). The browser's own report
 uploads (Reporting API, Network Error Logging) are such writes. A webhook token is shown as
@@ -235,6 +236,37 @@ function relayRequest(url, method, headers, body, net = {}) {
     req.on('error', reject);
     req.end(body || undefined);
   });
+}
+
+const NET_LOG_PREFIX = 'walk-harness-netlog-';
+
+function alive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === 'EPERM';
+  }
+}
+
+function sweepNetLogs(dir, uid) {
+  let names = [];
+  try {
+    names = fs.readdirSync(dir);
+  } catch {
+    return;
+  }
+  for (const name of names) {
+    const m = /^walk-harness-netlog-(\d+)-/.exec(name);
+    if (!m) continue;
+    const full = path.join(dir, name);
+    try {
+      if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;
+      fs.rmSync(full, { recursive: true, force: true });
+    } catch {
+      continue;
+    }
+  }
 }
 
 function readNetLog(file) {
@@ -466,7 +498,8 @@ async function runWalk(opts, internal = {}) {
   };
 
   try {
-    netLogDir = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-netlog-'));
+    sweepNetLogs(os.tmpdir(), internal.uid === undefined ? process.getuid() : internal.uid);
+    netLogDir = fs.mkdtempSync(path.join(os.tmpdir(), `${NET_LOG_PREFIX}${process.pid}-`));
     process.on('exit', dropNetLog);
     launch.args = browserArgs(internal.chromeArgs, discordHosts, path.join(netLogDir, 'netlog.json'));
     if (resolved.profile) {
