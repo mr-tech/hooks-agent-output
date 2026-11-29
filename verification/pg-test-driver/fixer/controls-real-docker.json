@@ -1,0 +1,14 @@
+[
+ {
+  "id": "real-no-sequence-move",
+  "file": "tools/pg-test-driver.js",
+  "old": "stdin: `${schema}\\n${SEQUENCE_SQL}\\n`",
+  "new": "stdin: `${schema}\\n`"
+ },
+ {
+  "id": "real-no-publish",
+  "file": "tools/pg-test-driver.js",
+  "old": "'-p', '127.0.0.1::5432', ",
+  "new": ""
+ }
+]

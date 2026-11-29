@@ -1,0 +1,231 @@
+▶ pg-test-driver staging
+  ✖ exits with the code vitest exits with (26.509192ms)
+  ✖ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (27.341385ms)
+  ✖ removes the container by its id after a passing and a failing vitest run (26.131936ms)
+  ✖ removes the container by its id when the schema fails to apply, and runs no vitest (26.092676ms)
+  ✖ removes the container by its id and stops vitest when the driver receives SIGTERM (30004.383822ms)
+  ✖ applies the schema of the project-utils commit the website commit pins, then moves the message ids (31.230171ms)
+  ✖ applies a caller-supplied SQL file in place of the pinned schema (35.776036ms)
+  ✖ runs no vitest when the message-id sequence does not read back past production (29.210387ms)
+  ✖ runs vitest in a git archive export of the commit, installed offline with scripts ignored (27.590107ms)
+  ✖ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (28.273709ms)
+  ✖ refuses a test destination that would replace a file the commit tracks (27.480102ms)
+  ✖ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (27.091889ms)
+  ✖ hands vitest no value from the website tree's .env.local nor the caller's environment (27.009553ms)
+✖ pg-test-driver staging (30413.393458ms)
+﹣ pg-test-driver against a real docker daemon (0.095213ms) # SKIP
+ℹ tests 13
+ℹ suites 2
+ℹ pass 0
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30473.515096
+
+✖ failing tests:
+
+test at tools/pgTestDriver.test.js:194:3
+✖ exits with the code vitest exits with (26.509192ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 7
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:196:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:201:3
+✖ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (27.341385ms)
+  TypeError: Cannot read properties of undefined (reading 'argv')
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:203:50)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/pgTestDriver.test.js:213:3
+✖ removes the container by its id after a passing and a failing vitest run (26.131936ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'rm',
+  -     '-fv',
+  -     'c0ffee0000000000000000000000000000000000000000000000000000000000'
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:218:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'rm', '-fv', 'c0ffee0000000000000000000000000000000000000000000000000000000000' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:222:3
+✖ removes the container by its id when the schema fails to apply, and runs no vitest (26.092676ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 0
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:225:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:230:3
+✖ removes the container by its id and stops vitest when the driver receives SIGTERM (30004.383822ms)
+  AssertionError [ERR_ASSERTION]: vitest did not start
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:240:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:250:3
+✖ applies the schema of the project-utils commit the website commit pins, then moves the message ids (31.230171ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:253:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:262:3
+✖ applies a caller-supplied SQL file in place of the pinned schema (35.776036ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(applied.includes('CREATE TABLE "FromCaller" ();'))
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:267:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:272:3
+✖ runs no vitest when the message-id sequence does not read back past production (29.210387ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 0
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:275:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 0,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:280:3
+✖ runs vitest in a git archive export of the commit, installed offline with scripts ignored (27.590107ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:283:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:292:3
+✖ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (28.273709ms)
+  TypeError: Cannot read properties of undefined (reading 'argv')
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:296:30)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/pgTestDriver.test.js:305:3
+✖ refuses a test destination that would replace a file the commit tracks (27.480102ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:308:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:312:3
+✖ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (27.091889ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:316:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:322:3
+✖ hands vitest no value from the website tree's .env.local nor the caller's environment (27.009553ms)
+  TypeError: Cannot read properties of undefined (reading 'envLocal')
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:326:26)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+exit=1

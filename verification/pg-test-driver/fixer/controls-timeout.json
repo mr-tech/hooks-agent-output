@@ -1,0 +1,8 @@
+[
+ {
+  "id": "no-timeout",
+  "file": "tools/pg-test-driver.js",
+  "old": "timeoutMs: opts.timeout * 1000, group: true",
+  "new": "group: true"
+ }
+]

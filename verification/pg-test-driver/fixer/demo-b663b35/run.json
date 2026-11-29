@@ -1,0 +1,19 @@
+{
+  "sha": "b663b354fb236c3ee58d8b0be01778e1908e0e10",
+  "steps": [
+    {
+      "step": "git archive",
+      "code": 0
+    },
+    {
+      "step": "tar extract",
+      "code": 0
+    },
+    {
+      "step": "pnpm install",
+      "code": 1
+    }
+  ],
+  "error": "pnpm install failed (exit 1)",
+  "exit": 3
+}

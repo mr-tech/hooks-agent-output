@@ -1,0 +1,42 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (601.970065ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (590.502812ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (589.556215ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (220.539272ms)
+  ✔ removes the container by its id and stops vitest when the driver receives SIGTERM (314.687235ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (291.573719ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (268.045355ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (252.60997ms)
+  ✖ runs vitest in a git archive export of the commit, installed offline with scripts ignored (286.689122ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (298.649799ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (77.544095ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (557.36194ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (299.767822ms)
+✖ pg-test-driver staging (4717.81469ms)
+﹣ pg-test-driver against a real docker daemon (0.044582ms) # SKIP
+ℹ tests 13
+ℹ suites 2
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4775.366602
+
+✖ failing tests:
+
+test at tools/pgTestDriver.test.js:280:3
+✖ runs vitest in a git archive export of the commit, installed offline with scripts ignored (286.689122ms)
+  Error: ENOENT: no such file or directory, lstat '/tmp/pgtd-world-lyfqkb/pgtd-cee5dcb-qUS33g'
+      at Object.realpathSync (node:fs:2775:29)
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:287:30)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'lstat',
+    path: '/tmp/pgtd-world-lyfqkb/pgtd-cee5dcb-qUS33g'
+  }
+exit=1

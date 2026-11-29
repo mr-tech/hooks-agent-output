@@ -1,0 +1,69 @@
+{
+ "sha": "1b57767d7d1c82691a963233c08ee40905147689",
+ "repo": "/usr/local/bin/hooks/agent-output",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/controls-timeout.json",
+ "command": [
+  "node",
+  "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/timeout-probe.js",
+  "tools/pg-test-driver.js",
+  "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/timeout-report.json"
+ ],
+ "env": {},
+ "deps": [],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 120.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/controls-timeout.json",
+   "blob": "4f8a75ddb19b3da46c48ebb545821d9b71486179"
+  },
+  {
+   "kind": "argument",
+   "path": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/timeout-probe.js",
+   "blob": "4d41ee52f0d4e31996eba746e919d21a8a4a8f12"
+  }
+ ],
+ "controls": {
+  "[]": {
+   "id": "control-1",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/mt-out/1b57767d7d1c82691a963233c08ee40905147689-20261129T183117Z-p4069772-control-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/mt-out/1b57767d7d1c82691a963233c08ee40905147689-20261129T183117Z-p4069772-control-1.stderr",
+   "seconds": 2.36,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": null,
+   "tests": [],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "no-timeout",
+   "run": "mutant-1",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": null,
+   "control_tests_run": null,
+   "outcome": "KILLED",
+   "count": "unknown",
+   "failing_titles": null,
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 60.17,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/mt-out/1b57767d7d1c82691a963233c08ee40905147689-20261129T183117Z-p4069772-mutant-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/mt-out/1b57767d7d1c82691a963233c08ee40905147689-20261129T183117Z-p4069772-mutant-1.stderr"
+  }
+ ],
+ "score": "1 of 1 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; controls-timeout.json (blob 4f8a75ddb19b3da46c48ebb545821d9b71486179))"
+}
