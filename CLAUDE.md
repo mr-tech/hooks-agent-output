@@ -246,9 +246,11 @@ Run it after the schema is pushed and before the first save, and record in the s
 id range the walk wrote. A local database that already holds low-numbered messages is recreated, not
 reused. `.env.local` holds credentials: read key names, hosts and ports only, never a value.
 
-**Stand the local database up with `agent-output/tools/uat-local-stack.sh up`** (`down` removes it): it refuses a
+**Stand the local database up with `agent-output/tools/uat-local-stack.sh up`**: it refuses a
 non-loopback `DATABASE_URL`, pushes the schema and moves `"Messages_id_seq"` past production's range for you. A stage does
-not build its own Postgres for a walk.
+not build its own Postgres for a walk. `serve <sha>` serves `website` at that commit from an export, against that database
+alone, with Pusher, the CDN and the preview service faked (a save that updates an existing message errors after its write);
+`images` serves fixture images on loopback; `status` reports all three; `down` stops and removes them.
 
 **A local walk never presses Log out.** Sign-out on a local build revokes the stored Discord access token at Discord with the
 app credentials in `.env.local` (`src/server/auth.ts`, the `signOut` event), which can end the test account's session on

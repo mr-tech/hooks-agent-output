@@ -25,7 +25,7 @@ case "$cmd" in
     has exists || { echo "Error: No such object: $*" >&2; exit 1; }
     lbl=$(cat "$S/label" 2>/dev/null); key=\${lbl%%=*}; val=\${lbl#*=}
     [ "$key" = "hooks.uat-local-stack" ] || val=""
-    printf '%s %s\\n' "$(cat "$S/state")" "$val"
+    printf '%s %s %s\\n' "$(cat "$S/id" 2>/dev/null || echo stubinspectedid)" "$(cat "$S/state")" "$val"
     ;;
   port)
     has exists || exit 1
@@ -100,6 +100,9 @@ case "$cmd" in
           echo low-ids >> "$S/order"
           echo "\${STUB_LOW_IDS:-0}"; exit 0
         fi
+        if [[ "$all" == *is_called* ]]; then
+          echo "\${STUB_NEXT_ID:-900000000000001}"; exit 0
+        fi
         if [[ "$all" == *Messages_id_seq* ]]; then
           echo sequence >> "$S/order"
           [ -n "\${STUB_SEQ_FAILS:-}" ] && exit 1
@@ -122,15 +125,42 @@ echo "Datasource db at $DATABASE_URL"
 exit "\${STUB_PRISMA_EXIT:-0}"
 `;
 
+const PNPM_STUB = `#!/usr/bin/env bash
+S="$STUB_STATE"
+printf '%s\\n' "$*" >> "$S/pnpm.argv"
+pwd >> "$S/pnpm.cwd"
+if [ -n "\${STUB_PNPM_HOLDS:-}" ]; then
+  : > "$S/pnpm.began"
+  for _ in $(seq 1 400); do [ -e "$S/pnpm.go" ] && break; sleep 0.05; done
+fi
+exit "\${STUB_PNPM_EXIT:-0}"
+`;
+
+const fakeNext = (out, mode) => `'use strict';
+const fs = require('node:fs');
+const http = require('node:http');
+const a = process.argv.slice(2);
+fs.writeFileSync(${JSON.stringify(out)}, JSON.stringify({ argv: a, cwd: process.cwd(), env: process.env, pid: process.pid }));
+if (fs.existsSync(${JSON.stringify(mode)}) && fs.readFileSync(${JSON.stringify(mode)}, 'utf8').trim() === 'exit') process.exit(1);
+http.createServer((q, r) => r.end('fake next\\n')).listen(Number(a[a.indexOf('-p') + 1]), a[a.indexOf('-H') + 1]);
+`;
+
 const POISON = `#!/bin/sh
 printf '%s %s\\n' "$0" "$*" >> "$POISON_MARK"
 exit 97
 `;
 
-const free = () => new Promise((resolve) => {
-  const s = net.createServer();
-  s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => resolve(port)); });
+const listenOn = (server, p) => new Promise((resolve, reject) => {
+  server.once('error', reject);
+  server.listen(p, '127.0.0.1', () => { server.off('error', reject); resolve(server); });
 });
+
+const free = async () => {
+  const s = await listenOn(net.createServer(), 0);
+  const { port } = s.address();
+  await new Promise((resolve) => s.close(resolve));
+  return port;
+};
 
 describe('uat-local-stack.sh', () => {
   let root;
@@ -170,6 +200,9 @@ describe('uat-local-stack.sh', () => {
     ULS_SEED: path.join(root, 'seed.sql'),
     ULS_READY_TRIES: '2',
     ULS_READY_PAUSE: '0',
+    ULS_STATE: path.join(root, 'stack-state'),
+    XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR || '',
+    DBUS_SESSION_BUS_ADDRESS: process.env.DBUS_SESSION_BUS_ADDRESS || '',
     ...extraEnv,
   });
   const appeared = async (name, ms = 10000) => {
@@ -207,12 +240,19 @@ describe('uat-local-stack.sh', () => {
   };
   const repoState = () => ['website', 'project-utils', 'record'].map((d) => execFileSync('git', ['status', '--porcelain', '--ignored'], { cwd: path.join(root, d), encoding: 'utf8' })).join('|')
     + fs.readdirSync(path.join(root, 'tmp')).join(',');
-  const hold = async (p) => {
-    const server = net.createServer((c) => c.end());
-    await new Promise((resolve) => server.listen(p, '127.0.0.1', resolve));
+  const envPath = () => path.join(root, 'website', '.env.local');
+  const setEnvLine = (key, value) => {
+    const text = fs.readFileSync(envPath(), 'utf8');
+    fs.writeFileSync(envPath(), text.replace(new RegExp(`^${key}=.*$`, 'm'), `${key}=${value}`));
+  };
+  const holdPort = async () => {
+    const server = await listenOn(net.createServer((c) => c.end()), 0);
+    const held = server.address().port;
+    fs.writeFileSync(envPath(), fs.readFileSync(envPath(), 'utf8').split(`127.0.0.1:${port}/`).join(`127.0.0.1:${held}/`));
+    port = held;
     return server;
   };
-  const pongServer = (p, mode = 'open') => new Promise((resolve, reject) => {
+  const pongServer = (mode = 'open') => new Promise((resolve, reject) => {
     const code = `
       const mode = ${JSON.stringify(mode)};
       require('net').createServer((c) => { let authed = mode !== 'auth'; c.on('data', (d) => {
@@ -220,9 +260,15 @@ describe('uat-local-stack.sh', () => {
         if (mode === 'error') return c.write('-NOAUTH Authentication required.\\r\\n');
         if (/^AUTH secret-redis/i.test(t)) { authed = true; c.write('+OK\\r\\n'); return; }
         if (/PING/i.test(t)) c.write(authed ? '+PONG\\r\\n' : '-NOAUTH Authentication required.\\r\\n');
-      }); }).listen(${p}, '127.0.0.1', () => console.log('up'));`;
+      }); }).on('error', (e) => { console.error(e.code); process.exit(1); }).listen(0, '127.0.0.1', function up() { console.log('up ' + this.address().port); });`;
     const child = spawn(process.execPath, ['-e', code], { stdio: ['ignore', 'pipe', 'inherit'] });
-    child.stdout.once('data', () => resolve(child));
+    const exited = (status) => reject(new Error(`the redis stub exited (${status}) before it listened`));
+    child.once('exit', exited);
+    child.stdout.once('data', (d) => {
+      child.off('exit', exited);
+      setEnvLine('REDISPORT', Number(/up (\d+)/.exec(String(d))[1]));
+      resolve(child);
+    });
     child.once('error', reject);
   });
   const dockerVerbs = () => docker().map((l) => l.split(' ')[0]);
@@ -241,6 +287,8 @@ describe('uat-local-stack.sh', () => {
     fs.writeFileSync(path.join(made, 'seed.sql'), "insert into \"Users\" values ('synthetic');\n");
     sh(path.join(made, 'bin', 'docker'), DOCKER_STUB.replace('echo "$NAME_ARG"', `echo ${NAME}`));
     sh(path.join(made, 'bin', 'prisma'), PRISMA_STUB);
+    sh(path.join(made, 'bin', 'pnpm'), PNPM_STUB);
+    fs.writeFileSync(path.join(made, 'bin', 'next.js'), fakeNext(path.join(made, 'state', 'next.json'), path.join(made, 'next.mode')));
     return made;
   };
 
@@ -257,7 +305,13 @@ describe('uat-local-stack.sh', () => {
     assert.strictEqual(fs.existsSync(marker()), false, 'a bare docker or prisma was run: the host binary would have been reached');
   });
 
-  after(() => { fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(poison, { recursive: true, force: true }); });
+  const units = () => {
+    const dir = path.join(root, 'stack-state');
+    return ['serve.unit', 'images.unit'].map((f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8').trim(); } catch { return ''; } }).filter(Boolean);
+  };
+  const stopUnits = () => { for (const u of units()) spawnSync('systemctl', ['--user', 'stop', u], { timeout: 30000 }); };
+
+  after(() => { stopUnits(); fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(poison, { recursive: true, force: true }); });
 
   const fresh = async (databaseUrl) => {
     port = await free();
@@ -273,7 +327,7 @@ describe('uat-local-stack.sh', () => {
         const before = repoState();
         const r = run(args);
         assert.strictEqual(r.status, 2);
-        assert.match(r.stderr, /uat-local-stack\.sh up \[--seed\] \| down \| status/);
+        assert.match(r.stderr, /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/);
         assert.deepStrictEqual(docker(), []);
         assert.strictEqual(repoState(), before);
       });
@@ -285,7 +339,7 @@ describe('uat-local-stack.sh', () => {
         const before = repoState();
         const r = run([flag]);
         assert.strictEqual(r.status, 0);
-        assert.match(r.stdout, /uat-local-stack\.sh up \[--seed\] \| down \| status/);
+        assert.match(r.stdout, /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/);
         assert.deepStrictEqual(docker(), []);
         assert.strictEqual(repoState(), before);
       });
@@ -500,8 +554,7 @@ describe('uat-local-stack.sh', () => {
 
     it('the URL\'s port held by a stub listener, no container: up exits 2 and the prisma argv log is empty', async () => {
       await fresh();
-      const server = net.createServer((c) => c.end());
-      await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
+      const server = await holdPort();
       try {
         for (const args of [['up'], ['up', '--seed']]) {
           const r = run(args);
@@ -523,9 +576,8 @@ describe('uat-local-stack.sh', () => {
 
     it('the tool\'s container stopped while a stub holds the port: up exits 2 without starting it', async () => {
       await fresh();
+      const server = await holdPort();
       container('exited');
-      const server = net.createServer((c) => c.end());
-      await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
       try {
         const r = run(['up']);
         assert.strictEqual(r.status, 2, r.out);
@@ -589,6 +641,7 @@ describe('uat-local-stack.sh', () => {
       assert.notStrictEqual(r.status, 0);
       assert.deepStrictEqual(mutating(), ['start', 'stop']);
       assert.strictEqual(stateOf('state').trim(), 'exited');
+      assert.deepStrictEqual(docker().filter((l) => l.startsWith('stop ')), ['stop stubinspectedid']);
     });
 
     it('cleanup removes only a container carrying this call\'s label: one relabelled after run is left, and the call says so', async () => {
@@ -700,32 +753,34 @@ describe('uat-local-stack.sh', () => {
   describe('AC-9.3 status', () => {
     const lines = (r) => r.stdout.split('\n').filter(Boolean);
 
-    it('no container: five lines, each naming the missing piece, none reporting ready', async () => {
+    it('no container: seven lines, each naming the missing piece, none reporting ready', async () => {
       await fresh();
       const r = run(['status']);
       assert.strictEqual(r.status, 0, r.out);
       const l = lines(r);
-      assert.strictEqual(l.length, 5, r.stdout);
+      assert.strictEqual(l.length, 7, r.stdout);
       assert.match(l[0], /^container: no container named hooks-postgres-local$/);
       assert.match(l[1], new RegExp(`^listener: 127\\.0\\.0\\.1:${port} free$`));
       assert.match(l[2], /^ready: no\b/);
       assert.match(l[3], /^tables: unknown\b/);
       assert.match(l[4], /^redis: /);
+      assert.strictEqual(l[5], 'serve: not running');
+      assert.strictEqual(l[6], 'images: not running');
       assert.strictEqual(/accepting connections|ready: yes/.test(r.stdout), false);
       assert.deepStrictEqual(mutating(), []);
       assert.deepStrictEqual(prisma(), []);
     });
 
-    it('a running, ready container with a redis that answers PING: all five lines read ready, the readiness taken by pg_isready inside the container', async () => {
+    it('a running, ready container with a redis that answers PING: the five stack lines read ready, the readiness taken by pg_isready inside the container', async () => {
       await fresh();
+      const pg = await holdPort();
       container('running');
-      const pg = await hold(port);
-      const redis = await pongServer(port + 1);
+      const redis = await pongServer();
       try {
         const r = run(['status']);
         assert.strictEqual(r.status, 0, r.out);
         const l = lines(r);
-        assert.strictEqual(l.length, 5, r.stdout);
+        assert.strictEqual(l.length, 7, r.stdout);
         assert.match(l[0], /^container: running \(the tool's\)$/);
         assert.match(l[1], new RegExp(`^listener: 127\\.0\\.0\\.1:${port} the tool's container$`));
         assert.match(l[2], new RegExp(`^ready: yes \\(pg_isready in the container, 127\\.0\\.0\\.1:${port}\\)$`));
@@ -756,8 +811,8 @@ describe('uat-local-stack.sh', () => {
 
     it('a container without the tool\'s label is named as not the tool\'s', async () => {
       await fresh();
+      const pg = await holdPort();
       container('running', 'x=1');
-      const pg = await hold(port);
       try {
         const l = lines(run(['status']));
         assert.match(l[0], /^container: running, not the tool's \(no label\)$/);
@@ -768,8 +823,8 @@ describe('uat-local-stack.sh', () => {
 
     it('a running container of the tool\'s that does not publish the URL\'s host and port, with a stub holding the port, reads as another listener', async () => {
       await fresh();
+      const pg = await holdPort();
       container('running', LABEL, `127.0.0.1:${port + 7}`);
-      const pg = await hold(port);
       try {
         const l = lines(run(['status']));
         assert.match(l[0], /^container: running \(the tool's\)$/);
@@ -779,8 +834,7 @@ describe('uat-local-stack.sh', () => {
 
     it('a stub holding the port with no container reads as another listener', async () => {
       await fresh();
-      const server = net.createServer((c) => c.end());
-      await new Promise((resolve) => server.listen(port, '127.0.0.1', resolve));
+      const server = await holdPort();
       try {
         const l = lines(run(['status']));
         assert.match(l[1], new RegExp(`^listener: 127\\.0\\.0\\.1:${port} held by another listener$`));
@@ -791,7 +845,7 @@ describe('uat-local-stack.sh', () => {
       await fresh();
       container('running');
       fs.appendFileSync(path.join(root, 'website', '.env.local'), 'REDISPASSWORD=secret-redis\n');
-      const redis = await pongServer(port + 1, 'auth');
+      const redis = await pongServer('auth');
       try {
         assert.match(lines(run(['status']))[4], /^redis: 127\.0\.0\.1:\d+ answered PING$/);
       } finally { redis.kill(); }
@@ -799,7 +853,7 @@ describe('uat-local-stack.sh', () => {
 
     it('a redis that replies with an error is named as an error, not as no answer and not as ready', async () => {
       await fresh();
-      const redis = await pongServer(port + 1, 'error');
+      const redis = await pongServer('error');
       try {
         assert.match(lines(run(['status']))[4], /^redis: 127\.0\.0\.1:\d+ replied with an error to PING$/);
       } finally { redis.kill(); }
@@ -832,7 +886,7 @@ describe('uat-local-stack.sh', () => {
       const r = run(['down']);
       assert.strictEqual(r.status, 0, r.out);
       assert.deepStrictEqual(mutating(), ['rm']);
-      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), [`rm -fv ${NAME}`]);
+      assert.deepStrictEqual(docker().filter((l) => l.startsWith('rm ')), ['rm -fv stubinspectedid']);
       assert.strictEqual(docker().some((l) => /^rmi\b|image rm/.test(l)), false);
       const s = run(['status']).stdout.split('\n');
       assert.match(s[0], /^container: no container/);
@@ -1037,6 +1091,286 @@ describe('uat-local-stack.sh', () => {
     }
   });
 
+  describe('listen helpers', () => {
+    it('a listen on a port another listener holds rejects with EADDRINUSE instead of hanging the file', { timeout: 5000 }, async () => {
+      const first = await listenOn(net.createServer(), 0);
+      try {
+        await assert.rejects(listenOn(net.createServer(), first.address().port), { code: 'EADDRINUSE' });
+      } finally { first.close(); }
+    });
+  });
+
+  describe('serve', () => {
+    let servePort;
+    const sha = () => execFileSync('git', ['rev-parse', 'HEAD'], { cwd: path.join(root, 'website'), encoding: 'utf8' }).trim();
+    const exportDir = () => path.join(root, 'stack-state', 'serve-export');
+    const next = () => { try { return JSON.parse(stateOf('next.json')); } catch { return null; } };
+    const serveEnv = (extra = {}) => ({
+      ULS_PNPM: path.join(bin, 'pnpm'),
+      ULS_NODE: process.execPath,
+      ULS_NEXT: path.join(bin, 'next.js'),
+      ULS_WEBSITE: path.join(root, 'website'),
+      ULS_SERVE_PORT: String(servePort),
+      ULS_SERVE_TRIES: '30',
+      ...extra,
+    });
+    const PLANTED = {
+      NEXT_PUBLIC_DISCORD_CLIENT_ID: 'planted-client-id', DISCORD_CLIENT_SECRET: 'planted-discord-secret', NEXTAUTH_SECRET: 'planted-nextauth-secret',
+      DISCORD_URL: 'https://discord.planted.example/api', DISCORD_BOT_TOKEN: 'planted-bot-token',
+      REDISUSER: 'planted-redis-user', REDISPASSWORD: 'planted-redis-pass',
+      PUSHER_APP_ID: 'planted-pusher-app', PUSHER_SECRET: 'planted-pusher-secret', NEXT_PUBLIC_PUSHER_KEY: 'planted-pusher-key',
+      NEXT_PUBLIC_PUSHER_CLUSTER: 'planted-cluster', CDN_KEY: 'planted-cdn-key', CDN_SECRET: 'planted-cdn-secret', CDN_BUCKET: 'planted-bucket',
+      CDN_ENDPOINT: 'https://cdn.planted.example', NEXT_PUBLIC_CDN_HOST: 'cdn.planted.example', PREVIEW_IMAGE_URL: 'http://127.0.0.1:3002',
+      PREVIEW_IMAGE_API_KEY: 'planted-preview-key', ENCRYPTION_KEY: 'planted-enc-key', ENCRYPTION_IV: 'planted-enc-iv',
+      HOOKS_API_TOKEN: 'planted-hooks-token', DISCORD_PUBLIC_KEY: 'planted-public-key',
+    };
+    const PASSED = ['NEXT_PUBLIC_DISCORD_CLIENT_ID', 'DISCORD_CLIENT_SECRET', 'NEXTAUTH_SECRET', 'DISCORD_URL', 'DISCORD_BOT_TOKEN'];
+    const REDIS = ['REDISUSER', 'REDISPASSWORD'];
+    const ready = async () => {
+      await fresh();
+      servePort = await free();
+      fs.appendFileSync(envPath(), Object.entries(PLANTED).map(([k, v]) => `${k}=${v}\n`).join(''));
+      container('running');
+      fs.rmSync(path.join(root, 'next.mode'), { force: true });
+    };
+    const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+    const active = (u) => spawnSync('systemctl', ['--user', 'is-active', u], { encoding: 'utf8' }).stdout.trim();
+
+    afterEach(() => { run(['down'], serveEnv()); stopUnits(); });
+
+    it('serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last', async () => {
+      await ready();
+      const before = repoState();
+      const r = run(['serve', sha()], serveEnv());
+      assert.strictEqual(r.status, 0, r.out);
+      const last = r.stdout.trim().split('\n').pop();
+      assert.match(last, new RegExp(`^serve: ${sha().slice(0, 12)} at http://127\\.0\\.0\\.1:${servePort}/ \\(unit uls-serve-\\S+, memory cap 3G, log `));
+      assert.strictEqual(await (await fetch(`http://127.0.0.1:${servePort}/`)).text(), 'fake next\n');
+      const n = next();
+      assert.deepStrictEqual(n.argv, ['dev', '-H', '127.0.0.1', '-p', String(servePort)]);
+      assert.strictEqual(n.cwd, exportDir());
+      assert.strictEqual(fs.readFileSync(path.join(exportDir(), 'README'), 'utf8'), 'fixture\n');
+      assert.deepStrictEqual(stateOf('pnpm.argv').trim().split('\n'), ['install --frozen-lockfile --offline --ignore-scripts']);
+      assert.strictEqual(stateOf('pnpm.cwd').trim(), exportDir());
+      const [u] = units();
+      const show = spawnSync('systemctl', ['--user', 'show', u, '-p', 'MemoryMax', '-p', 'RuntimeMaxUSec'], { encoding: 'utf8' }).stdout;
+      assert.match(show, new RegExp(`^MemoryMax=${3 * 1024 ** 3}$`, 'm'));
+      assert.match(show, /^RuntimeMaxUSec=4h$/m);
+      assert.strictEqual(repoState(), before);
+    });
+
+    it('the served build reads the tool\'s database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service', async () => {
+      await ready();
+      const r = run(['serve', sha()], serveEnv());
+      assert.strictEqual(r.status, 0, r.out);
+      const { env } = next();
+      assert.strictEqual(env.DATABASE_URL, url('127.0.0.1', port));
+      assert.strictEqual(env.NEXTAUTH_URL, `http://127.0.0.1:${servePort}`);
+      assert.strictEqual(env.NODE_ENV, 'development');
+      assert.strictEqual(env.REDISHOST, '127.0.0.1');
+      for (const k of [...PASSED, ...REDIS]) assert.strictEqual(env[k], PLANTED[k], k);
+      for (const [k, v] of Object.entries(PLANTED)) {
+        if (PASSED.includes(k) || REDIS.includes(k)) continue;
+        assert.ok(env[k] !== undefined, `${k} is set`);
+        assert.notStrictEqual(env[k], v, `${k} carries the env file's value`);
+      }
+      assert.match(env.NEXT_PUBLIC_PUSHER_CLUSTER, /dummy/);
+      assert.match(env.CDN_ENDPOINT, /\.invalid$/);
+      assert.match(env.PREVIEW_IMAGE_URL, /\.invalid$/);
+      const mode = fs.statSync(path.join(root, 'stack-state', 'serve.env')).mode & 0o777;
+      assert.strictEqual(mode, 0o600);
+      for (const v of [...Object.values(PLANTED), PASSWORD, PASSWORD_ENCODED]) assert.strictEqual(r.out.includes(v), false, `output carries ${v.slice(0, 8)}…`);
+    });
+
+    it('a REDISHOST that is not loopback is not passed: the served build gets the dummy redis', async () => {
+      await ready();
+      setEnvLine('REDISHOST', '10.9.9.9');
+      const r = run(['serve', sha()], serveEnv());
+      assert.strictEqual(r.status, 0, r.out);
+      const { env } = next();
+      assert.strictEqual(env.REDISHOST, '127.0.0.1');
+      assert.notStrictEqual(env.REDISPASSWORD, PLANTED.REDISPASSWORD);
+    });
+
+    it('status names the served commit and URL, and down stops the unit, ends the server and removes the export', async () => {
+      await ready();
+      assert.strictEqual(run(['serve', sha()], serveEnv()).status, 0);
+      const [u] = units();
+      const { pid } = next();
+      const l = run(['status'], serveEnv()).stdout.split('\n').filter(Boolean);
+      assert.strictEqual(l[5], `serve: ${sha().slice(0, 12)} at http://127.0.0.1:${servePort}/ (unit ${u})`);
+      const d = run(['down'], serveEnv());
+      assert.strictEqual(d.status, 0, d.out);
+      assert.match(d.stdout, new RegExp(`^down: stopped serve \\(unit ${u}\\) and removed its export$`, 'm'));
+      assert.notStrictEqual(active(u), 'active');
+      assert.strictEqual(alive(pid), false, 'the served process is still running');
+      assert.strictEqual(fs.existsSync(exportDir()), false);
+      assert.strictEqual(fs.existsSync(path.join(root, 'stack-state', 'serve.env')), false);
+      assert.strictEqual(run(['status'], serveEnv()).stdout.split('\n')[5], 'serve: not running');
+    });
+
+    const refusals = [
+      ['no container of the tool\'s', () => fs.rmSync(path.join(root, 'state', 'exists')), {}, /not running; run up first/],
+      ['a same-named container without the tool\'s label', () => container('running', 'x=1'), {}, /not running; run up first/],
+      ['the tool\'s container stopped', () => container('exited'), {}, /not running; run up first/],
+      ['the tool\'s container not publishing the URL\'s port', () => container('running', LABEL, `127.0.0.1:${port + 7}`), {}, /not publishing/],
+      ['the tool\'s container not accepting connections', () => {}, { STUB_NOT_READY: '1' }, /not accepting connections/],
+      ['a stored message id below the floor', () => {}, { STUB_LOW_IDS: '1' }, /below 900000000000001/],
+      ['a next message id inside production\'s range', () => {}, { STUB_NEXT_ID: '41' }, /next message id is 41/],
+      ['a next message id that cannot be read', () => {}, { STUB_NEXT_ID: 'x' }, /could not be read/],
+    ];
+    for (const [label, arrange, extra, message] of refusals) {
+      it(`refuses with exit 2 and starts nothing: ${label}`, async () => {
+        await ready();
+        arrange();
+        const r = run(['serve', sha()], serveEnv(extra));
+        assert.strictEqual(r.status, 2, r.out);
+        assert.match(r.stderr, message);
+        assert.deepStrictEqual(units(), []);
+        assert.strictEqual(fs.existsSync(exportDir()), false);
+        assert.strictEqual(stateOf('pnpm.argv'), '');
+        assert.strictEqual(next(), null);
+      });
+    }
+
+    it('refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo', async () => {
+      await ready();
+      const held = await listenOn(net.createServer((c) => c.end()), 0);
+      try {
+        const r = run(['serve', sha()], serveEnv({ ULS_SERVE_PORT: String(held.address().port) }));
+        assert.strictEqual(r.status, 2, r.out);
+        assert.match(r.stderr, /held by another listener/);
+      } finally { held.close(); }
+      const bad = run(['serve', 'deadbeef'], serveEnv());
+      assert.strictEqual(bad.status, 2, bad.out);
+      assert.match(bad.stderr, /not a commit/);
+      assert.deepStrictEqual(units(), []);
+      assert.strictEqual(stateOf('pnpm.argv'), '');
+    });
+
+    it('refuses a second serve while one runs, naming it, and leaves the first serving', async () => {
+      await ready();
+      assert.strictEqual(run(['serve', sha()], serveEnv()).status, 0);
+      const [u] = units();
+      const r = run(['serve', sha()], serveEnv({ ULS_SERVE_PORT: String(await free()) }));
+      assert.strictEqual(r.status, 2, r.out);
+      assert.match(r.stderr, new RegExp(`already running \\(unit ${u}`));
+      assert.strictEqual(active(u), 'active');
+      assert.ok(fs.existsSync(exportDir()));
+    });
+
+    it('a failed install leaves no export and no unit, and exits 1', async () => {
+      await ready();
+      const r = run(['serve', sha()], serveEnv({ STUB_PNPM_EXIT: '1' }));
+      assert.strictEqual(r.status, 1, r.out);
+      assert.match(r.out, /pnpm install in the export failed/);
+      assert.match(r.out, /removed the export this call made/);
+      assert.strictEqual(fs.existsSync(exportDir()), false);
+      assert.deepStrictEqual(units(), []);
+      assert.strictEqual(next(), null);
+    });
+
+    it('a server that ends before it listens fails the call, and the unit and export are gone', async () => {
+      await ready();
+      fs.writeFileSync(path.join(root, 'next.mode'), 'exit');
+      const r = run(['serve', sha()], serveEnv());
+      assert.strictEqual(r.status, 1, r.out);
+      assert.match(r.out, /ended before it listened/);
+      assert.strictEqual(fs.existsSync(exportDir()), false);
+      assert.deepStrictEqual(units(), []);
+    });
+
+    for (const [signal, code] of [['SIGTERM', 143], ['SIGINT', 130], ['SIGHUP', 129]]) {
+      it(`a ${signal} during the install removes the export that call made`, async () => {
+        await ready();
+        const r = await interrupted(['serve', sha()], serveEnv({ STUB_PNPM_HOLDS: '1' }), signal, 'pnpm.began', 'pnpm.go');
+        assert.strictEqual(r.status, code, r.out);
+        assert.strictEqual(fs.existsSync(exportDir()), false);
+        assert.deepStrictEqual(units(), []);
+      });
+    }
+
+    it('a unit that ended on its own is reported as ended, and the next serve clears what it left and serves', async () => {
+      await ready();
+      assert.strictEqual(run(['serve', sha()], serveEnv()).status, 0);
+      const [u] = units();
+      spawnSync('systemctl', ['--user', 'stop', u], { timeout: 30000 });
+      assert.strictEqual(run(['status'], serveEnv()).stdout.split('\n')[5], `serve: unit ${u} has ended; down clears what it left`);
+      const r = run(['serve', sha()], serveEnv());
+      assert.strictEqual(r.status, 0, r.out);
+      assert.match(r.stdout, new RegExp(`^serve: cleared what the ended unit ${u} left$`, 'm'));
+      assert.notStrictEqual(units()[0], u);
+    });
+  });
+
+  describe('images', () => {
+    let imagesPort;
+    const imagesEnv = () => ({ ULS_NODE: process.execPath, ULS_IMAGES_PORT: String(imagesPort), ULS_SERVE_TRIES: '30' });
+    const get = (p) => fetch(`http://127.0.0.1:${imagesPort}${p}`);
+    afterEach(() => { run(['down'], imagesEnv()); stopUnits(); });
+
+    it('serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last', async () => {
+      await fresh();
+      imagesPort = await free();
+      const r = run(['images'], imagesEnv());
+      assert.strictEqual(r.status, 0, r.out);
+      assert.match(r.stdout.trim().split('\n').pop(), new RegExp(`^images: http://127\\.0\\.0\\.1:${imagesPort}/ `));
+      const good = await get('/good/a.png');
+      assert.strictEqual(good.status, 200);
+      assert.strictEqual(good.headers.get('content-type'), 'image/png');
+      assert.strictEqual(good.headers.get('cache-control'), 'no-store');
+      const body = Buffer.from(await good.arrayBuffer());
+      assert.deepStrictEqual([...body.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+      assert.deepStrictEqual([body.readUInt32BE(16), body.readUInt32BE(20)], [96, 96]);
+      const other = Buffer.from(await (await get('/good/b.png')).arrayBuffer());
+      assert.notDeepStrictEqual(other, body);
+      for (const p of ['/missing/a.png', '/nothing', '/slow/60001/a.png', '/good/a.jpg']) {
+        const miss = await get(p);
+        assert.strictEqual(miss.status, 404, p);
+        assert.strictEqual(miss.headers.get('cache-control'), 'no-store', p);
+      }
+      const t0 = Date.now();
+      const slow = await get('/slow/700/a.png');
+      const took = Date.now() - t0;
+      assert.strictEqual(slow.status, 200);
+      assert.ok(took >= 700, `answered after ${took} ms`);
+      assert.deepStrictEqual(Buffer.from(await slow.arrayBuffer()), body);
+      const t1 = Date.now();
+      await get('/slow/0/a.png');
+      assert.ok(Date.now() - t1 < 700);
+    });
+
+    it('status names it, and down stops it and frees the port', async () => {
+      await fresh();
+      imagesPort = await free();
+      assert.strictEqual(run(['images'], imagesEnv()).status, 0);
+      const [u] = units();
+      assert.strictEqual(run(['status'], imagesEnv()).stdout.split('\n')[6], `images: http://127.0.0.1:${imagesPort}/ (unit ${u})`);
+      const d = run(['down'], imagesEnv());
+      assert.strictEqual(d.status, 0, d.out);
+      assert.match(d.stdout, new RegExp(`^down: stopped images \\(unit ${u}\\)$`, 'm'));
+      await assert.rejects(get('/good/a.png'));
+      assert.strictEqual(run(['status'], imagesEnv()).stdout.split('\n')[6], 'images: not running');
+    });
+
+    it('refuses with exit 2 a port another listener holds, and a second start while one runs', async () => {
+      await fresh();
+      const held = await listenOn(net.createServer((c) => c.end()), 0);
+      try {
+        imagesPort = held.address().port;
+        const r = run(['images'], imagesEnv());
+        assert.strictEqual(r.status, 2, r.out);
+        assert.match(r.stderr, /held by another listener/);
+        assert.deepStrictEqual(units(), []);
+      } finally { held.close(); }
+      imagesPort = await free();
+      assert.strictEqual(run(['images'], imagesEnv()).status, 0);
+      const r = run(['images'], imagesEnv());
+      assert.strictEqual(r.status, 2, r.out);
+      assert.match(r.stderr, /already running/);
+    });
+  });
+
   describe('AC-8.8 / D-16 stubs are found whatever the temp path holds', () => {
     it('with the fixture under a folder named with a colon, every docker and prisma the verbs run is the fixture stub', async () => {
       const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'uls-colon-'));
@@ -1060,5 +1394,86 @@ describe('uat-local-stack.sh', () => {
         fs.rmSync(parent, { recursive: true, force: true });
       }
     });
+  });
+});
+
+const REAL_DOCKER = process.env.ULS_REAL_DOCKER === '1'
+  && spawnSync('docker', ['info'], { stdio: 'ignore', timeout: 30000 }).status === 0;
+
+describe('uat-local-stack.sh against real docker', { skip: REAL_DOCKER ? false : 'opt in with ULS_REAL_DOCKER=1 where docker is present' }, () => {
+  const prefix = 'uls-realtest-';
+  const name = `${prefix}${process.pid}-${Math.random().toString(16).slice(2, 10)}`;
+  let dir;
+  let cid = '';
+  const docker = (args, opts = {}) => spawnSync('docker', args, { encoding: 'utf8', timeout: 60000, ...opts });
+  const idOf = (n) => { const r = docker(['inspect', '--type', 'container', '--format', '{{.Id}}', n]); return r.status === 0 ? r.stdout.trim() : ''; };
+  const watched = () => { const r = docker(['inspect', '--type', 'container', '--format', '{{.Id}} {{.State.Status}} {{.State.StartedAt}}', NAME]); return r.status === 0 ? r.stdout.trim() : 'absent'; };
+  const removeMine = () => {
+    const id = cid || idOf(name);
+    if (id) docker(['rm', '-fv', id]);
+    if (dir) fs.rmSync(dir, { recursive: true, force: true });
+  };
+  const onSignal = (sig) => { removeMine(); process.kill(process.pid, sig); };
+  const handlers = Object.fromEntries(['SIGTERM', 'SIGINT', 'SIGHUP'].map((sig) => [sig, () => { for (const [k, h] of Object.entries(handlers)) process.off(k, h); onSignal(sig); }]));
+  let before0;
+  let port;
+  const run = (args) => {
+    const r = spawnSync('bash', [SCRIPT, ...args], {
+      encoding: 'utf8',
+      timeout: 240000,
+      env: {
+        PATH: '/usr/local/bin:/usr/bin:/bin',
+        HOME: process.env.HOME,
+        ULS_NAME: name,
+        ULS_ENV_FILE: path.join(dir, '.env.local'),
+        ULS_STATE: path.join(dir, 'state'),
+      },
+    });
+    return { status: r.status, out: `${r.stdout}${r.stderr}`, stdout: r.stdout };
+  };
+  const psql = (sql) => docker(['exec', '-e', 'PGPASSWORD=realtest-pw', name, 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'hooksuser', '-d', 'railway', '-tAc', sql]);
+
+  before(async () => {
+    for (const [k, h] of Object.entries(handlers)) process.on(k, h);
+    process.on('exit', removeMine);
+    const stale = docker(['ps', '-a', '--filter', `name=^${prefix}`, '--format', '{{.ID}} {{.Names}}']).stdout.split('\n').filter(Boolean);
+    for (const line of stale) {
+      const [id, n] = line.split(' ');
+      const pid = Number(n.slice(prefix.length).split('-')[0]);
+      let living = true;
+      try { process.kill(pid, 0); } catch { living = false; }
+      if (!living) docker(['rm', '-fv', id]);
+    }
+    dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uls-real-'));
+    port = await free();
+    fs.writeFileSync(path.join(dir, '.env.local'), `DATABASE_URL="postgresql://hooksuser:realtest-pw@127.0.0.1:${port}/railway?schema=public"\nREDISHOST=127.0.0.1\nREDISPORT=1\n`);
+    before0 = watched();
+  });
+
+  after(() => {
+    removeMine();
+    for (const [k, h] of Object.entries(handlers)) process.off(k, h);
+    process.off('exit', removeMine);
+  });
+
+  it('a fresh up --seed on a real postgres:16 prints next id 900000000000002, and a reuse holding an id-1 message exits 1 and leaves the container as found', async () => {
+    assert.notStrictEqual(name, NAME);
+    const up = run(['up', '--seed']);
+    assert.strictEqual(up.status, 0, up.out);
+    cid = idOf(name);
+    assert.ok(cid, 'the container was not created under its own name');
+    assert.match(up.stdout, /^message ids: next 900000000000002$/m);
+    assert.match(up.stdout, new RegExp(`^container: ${name} ready at 127\\.0\\.0\\.1:${port}$`, 'm'));
+    const low = psql(`insert into "Messages"(id,fk_users_id,"createdAt","updatedAt",name,data,position) values (1,1,now(),now(),'low','{}'::jsonb,0)`);
+    assert.strictEqual(low.status, 0, low.stderr);
+    const reuse = run(['up']);
+    assert.strictEqual(reuse.status, 1, reuse.out);
+    assert.match(reuse.out, /below 900000000000001 \(count: 1\)/);
+    assert.strictEqual(idOf(name), cid, 'the reused container was replaced or removed');
+    const down = run(['down']);
+    assert.strictEqual(down.status, 0, down.out);
+    assert.strictEqual(idOf(name), '', 'down left the container');
+    cid = '';
+    assert.strictEqual(watched(), before0, `${NAME} changed during the case`);
   });
 });
