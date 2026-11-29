@@ -101,15 +101,15 @@ function parseArgs(argv) {
     const v = value(i);
     if (flag === '--sha') opts.sha = v;
     else if (flag === '--test') opts.tests.push(v);
-    else if (flag === '--out') opts.out = v;
+    else if (flag === '--out') opts.out = path.resolve(v);
     else if (flag === '--schema-sql') opts.schemaSql = v;
     else if (flag === '--env') opts.env.push(v);
     else if (flag === '--timeout') opts.timeout = Number(v);
-    else if (flag === '--work') opts.work = v;
+    else if (flag === '--work') opts.work = path.resolve(v);
     else if (flag === '--website') opts.website = v;
     else if (flag === '--project-utils') opts.projectUtils = v;
     else if (flag === '--docker') opts.docker = v;
-    else if (flag === '--pnpm') opts.pnpm = v;
+    else if (flag === '--pnpm') opts.pnpm = v.includes('/') ? path.resolve(v) : v;
     else throw new Stop(2, `unknown option ${flag}`);
   }
   if (!opts.sha || !opts.out || opts.tests.length === 0) throw new Stop(2, '--sha, --out and at least one --test are required');

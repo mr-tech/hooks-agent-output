@@ -287,6 +287,22 @@ describe('pg-test-driver staging', () => {
     }
   });
 
+  it('takes a relative --out, --work and --pnpm against the caller\'s directory, not the export\'s', () => {
+    configure(world, {});
+    const parent = scratch('pgtd-cwd-');
+    fs.mkdirSync(path.join(parent, 'work'));
+    fs.copyFileSync(world.pnpm, path.join(parent, 'pnpm'));
+    const args = toolArgs(world, 'relative-out');
+    args[args.indexOf('--work') + 1] = 'work';
+    args[args.indexOf('--pnpm') + 1] = './pnpm';
+    const r = spawnSync(process.execPath, args, { cwd: parent, encoding: 'utf8', timeout: 60000 });
+    assert.strictEqual(r.status, 0, r.stderr);
+    const prisma = readLog(path.join(world.fake, 'prisma.log'));
+    assert.strictEqual(prisma[0].model, 'model AtPin {}\n');
+    const record = JSON.parse(fs.readFileSync(path.join(parent, 'relative-out', 'run.json'), 'utf8'));
+    assert.strictEqual(record.exit, 0);
+  });
+
   it('applies a caller-supplied SQL file in place of the pinned schema', () => {
     configure(world, {});
     const r = runTool(world, ['--schema-sql', world.callerSql]);
