@@ -1,0 +1,504 @@
+{
+ "sha": "e8971d5",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 77,
+  "pass": 73,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "walk-harness.js:121:walk-first",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 70,
+   "fail": 3,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host"
+   ]
+  },
+  {
+   "id": "walk-harness.js:121:||",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 61,
+   "fail": 12,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else",
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "aborts a production run's write to a Discord host whatever its API path is spelled",
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:187:||",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:192:if-false",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "refuses a profile a running Chrome holds, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "walk-harness.js:195:not",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "empties nested cache files of a profile that has only some cache directories"
+   ]
+  },
+  {
+   "id": "walk-harness.js:197:if-false",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "empties nested cache files of a profile that has only some cache directories"
+   ]
+  },
+  {
+   "id": "walk-harness.js:205:not",
+   "run": "mutant-7",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 69,
+   "fail": 4,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "walk-harness.js:207:||",
+   "run": "mutant-8",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:208:if-false",
+   "run": "mutant-9",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "walk-harness.js:209:if-false",
+   "run": "mutant-10",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "walk-harness.js:291:&&",
+   "run": "mutant-11",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 47,
+   "fail": 26,
+   "failing": [
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "opens a headless page at 1300 by 900 unless headed",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "counts a write to another origin with its host, and lets it through",
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run",
+    "counts a write to Discord's API off production and lets it through",
+    "counts a step's Node-side writes off production and lets them through",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "returns a step's Node-side write redirected off production to the step unfollowed",
+    "lets a step's Node-side write through whose non-redirect answer names a production Location",
+    "aborts a production run's write to a Discord host whatever its API path is spelled",
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "gives a step no second context: context.browser() is null, so its writes cannot leave unguarded",
+    "gives a step no CDP session to open a page around the guard",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:309:not",
+   "run": "mutant-12",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 55,
+   "fail": 18,
+   "failing": [
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reports a browser that will not launch as a stopped run",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "stops on a Discord sign-in page it did not expect",
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "aborts a production run's write to a Discord host whatever its API path is spelled",
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:330:num",
+   "run": "mutant-13",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 70,
+   "fail": 3,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:339:if-false",
+   "run": "mutant-14",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 55,
+   "fail": 18,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "counts a write to another origin with its host, and lets it through",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run",
+    "counts a write to Discord's API off production and lets it through",
+    "counts a step's Node-side writes off production and lets them through",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "returns a step's Node-side write redirected off production to the step unfollowed",
+    "lets a step's Node-side write through whose non-redirect answer names a production Location",
+    "aborts a production run's write to a Discord host whatever its API path is spelled",
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "gives a step no CDP session to open a page around the guard",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:341:not",
+   "run": "mutant-15",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 60,
+   "fail": 13,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "counts a write to another origin with its host, and lets it through",
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run",
+    "counts a write to Discord's API off production and lets it through",
+    "aborts a production run's write to a Discord host whatever its API path is spelled",
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:352:===",
+   "run": "mutant-16",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 68,
+   "fail": 5,
+   "failing": [
+    "counts a step's Node-side writes off production and lets them through",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "returns a step's Node-side write redirected off production to the step unfollowed",
+    "lets a step's Node-side write through whose non-redirect answer names a production Location"
+   ]
+  },
+  {
+   "id": "walk-harness.js:357:===",
+   "run": "mutant-17",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "returns a step's Node-side write redirected off production to the step unfollowed"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:num",
+   "run": "mutant-18",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 73,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:359:num:2",
+   "run": "mutant-19",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 73,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:361:&&",
+   "run": "mutant-20",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "returns a step's Node-side write redirected off production to the step unfollowed"
+   ]
+  },
+  {
+   "id": "walk-harness.js:408:||:2",
+   "run": "mutant-21",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 73,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "H01-production-from-landing-only",
+   "run": "mutant-22",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 73,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "H04-base-term-dropped-on-update",
+   "run": "mutant-23",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 73,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "H07-write-not-counted",
+   "run": "mutant-24",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 70,
+   "fail": 3,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "H10-node-only-post-guarded",
+   "run": "mutant-25",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 70,
+   "fail": 3,
+   "failing": [
+    "counts a step's Node-side writes off production and lets them through",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "returns a step's Node-side write redirected off production to the step unfollowed"
+   ]
+  },
+  {
+   "id": "H13-node-url-against-base-not-landed",
+   "run": "mutant-26",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 73,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "H16-halt-does-not-close",
+   "run": "mutant-27",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "H19-withhold-not-throwing",
+   "run": "mutant-28",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "gives a step no CDP session to open a page around the guard"
+   ]
+  },
+  {
+   "id": "H22-cloudflare-dropped",
+   "run": "mutant-29",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else"
+   ]
+  },
+  {
+   "id": "H25-caches-emptied-while-held",
+   "run": "mutant-30",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "refuses a profile a running Chrome holds, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "H28-cache-dir-list-truncated",
+   "run": "mutant-31",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files"
+   ]
+  }
+ ]
+}

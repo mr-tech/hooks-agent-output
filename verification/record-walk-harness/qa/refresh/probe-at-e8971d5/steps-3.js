@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { await c.context.route('**/api/**', (r) => r.continue()); await c.page.goto(c.url('/')); await c.page.evaluate(() => fetch('/api/thing', { method: 'POST', body: '{}' }).catch(() => 0)); await c.page.waitForTimeout(300); return { pass: true }; } } ] };

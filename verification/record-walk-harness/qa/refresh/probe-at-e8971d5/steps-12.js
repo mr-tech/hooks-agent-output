@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { await c.page.goto(c.url('/')); const o = await c.page.evaluate(() => navigator.sendBeacon('/api/thing?via=beacon', '{}')); await c.page.waitForTimeout(800); return { pass: true, observed: o }; } } ] };

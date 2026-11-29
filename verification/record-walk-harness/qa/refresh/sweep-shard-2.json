@@ -1,0 +1,260 @@
+[
+ {
+  "id": "walk-harness.js:121:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t && h",
+  "new": "t || h",
+  "op": "&&",
+  "line": 121,
+  "text": "return !!host && hosts.some((h) => host === h || host.endsWith(`.${h}`));"
+ },
+ {
+  "id": "walk-harness.js:121:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t === h",
+  "new": "t !== h",
+  "op": "===",
+  "line": 121,
+  "text": "return !!host && hosts.some((h) => host === h || host.endsWith(`.${h}`));"
+ },
+ {
+  "id": "walk-harness.js:187:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "v[0] ",
+  "new": "v[1] ",
+  "op": "num",
+  "line": 187,
+  "text": "const isChrome = path.basename(argv[0] || '') === 'chrome';"
+ },
+ {
+  "id": "walk-harness.js:188:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e && a",
+  "new": "e || a",
+  "op": "&&",
+  "line": 188,
+  "text": "return isChrome && argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;"
+ },
+ {
+  "id": "walk-harness.js:195:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ");\n    if (!fs.exi",
+  "new": ");\n    if (false && !fs.exi",
+  "op": "if-false",
+  "line": 195,
+  "text": "if (!fs.existsSync(dir)) continue;"
+ },
+ {
+  "id": "walk-harness.js:196:true:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s: true })",
+  "new": "s: false })",
+  "op": "true",
+  "line": 196,
+  "text": "for (const ent of fs.readdirSync(dir, { recursive: true, withFileTypes: true })) {"
+ },
+ {
+  "id": "walk-harness.js:205:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!h",
+  "new": "  if (false && !h",
+  "op": "if-false",
+  "line": 205,
+  "text": "if (!host) return null;"
+ },
+ {
+  "id": "walk-harness.js:207:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "st === 'h",
+  "new": "st !== 'h",
+  "op": "===",
+  "line": 207,
+  "text": "if (host === 'hcaptcha.com' || host.endsWith('.hcaptcha.com') || host === 'challenges.cloudflare.com') return 'challenge';"
+ },
+ {
+  "id": "walk-harness.js:207:===:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "st === 'c",
+  "new": "st !== 'c",
+  "op": "===",
+  "line": 207,
+  "text": "if (host === 'hcaptcha.com' || host.endsWith('.hcaptcha.com') || host === 'challenges.cloudflare.com') return 'challenge';"
+ },
+ {
+  "id": "walk-harness.js:208:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d.com' || host.e",
+  "new": "d.com' && host.e",
+  "op": "||",
+  "line": 208,
+  "text": "if (host === 'discord.com' || host.endsWith('.discord.com')) {"
+ },
+ {
+  "id": "walk-harness.js:291:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "}\n  if (reso",
+  "new": "}\n  if (false && reso",
+  "op": "if-false",
+  "line": 291,
+  "text": "if (resolved.profile && profileHolder(resolved.profile) !== null) {"
+ },
+ {
+  "id": "walk-harness.js:309:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "{\n    if (!stop)",
+  "new": "{\n    if (false && !stop)",
+  "op": "if-false",
+  "line": 309,
+  "text": "if (!stop) stop = reason;"
+ },
+ {
+  "id": "walk-harness.js:326:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n && i",
+  "new": "n || i",
+  "op": "&&",
+  "line": 326,
+  "text": "const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordHost(url));"
+ },
+ {
+  "id": "walk-harness.js:332:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!b",
+  "new": "(b",
+  "op": "not",
+  "line": 332,
+  "text": "if (!blocked) return null;"
+ },
+ {
+  "id": "walk-harness.js:341:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!r",
+  "new": "  if (false && !r",
+  "op": "if-false",
+  "line": 341,
+  "text": "if (!refusal) return route.fallback();"
+ },
+ {
+  "id": "walk-harness.js:350:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d || (",
+  "new": "d && (",
+  "op": "||",
+  "line": 350,
+  "text": "const method = (options.method || (isUrl ? 'GET' : target.method())).toUpperCase();"
+ },
+ {
+  "id": "walk-harness.js:357:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (me",
+  "new": "  if (false && me",
+  "op": "if-false",
+  "line": 357,
+  "text": "if (method === 'GET') return send(target, options);"
+ },
+ {
+  "id": "walk-harness.js:359:>=",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") >= 3",
+  "new": ") > 3",
+  "op": ">=",
+  "line": 359,
+  "text": "const location = res.status() >= 300 && res.status() < 400 && res.headers().location;"
+ },
+ {
+  "id": "walk-harness.js:359:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") < 4",
+  "new": ") <= 4",
+  "op": "<",
+  "line": 359,
+  "text": "const location = res.status() >= 300 && res.status() < 400 && res.headers().location;"
+ },
+ {
+  "id": "walk-harness.js:361:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (hop",
+  "new": "   if (false && hop",
+  "op": "if-false",
+  "line": 361,
+  "text": "if (hop && isBlocked(hop)) {"
+ },
+ {
+  "id": "walk-harness.js:408:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n || i",
+  "new": "n && i",
+  "op": "||",
+  "line": 408,
+  "text": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);"
+ },
+ {
+  "id": "walk-harness.js:492:true:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d: true };",
+  "new": "d: false };",
+  "op": "true",
+  "line": 492,
+  "text": "result.cleanup = resolved.profile ? { profileClosed: true, caches: emptyCaches(resolved.profile) } : { contextClosed: true };"
+ },
+ {
+  "id": "H03-root-term-dropped",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "production = production || isProduction(probe.url(), prodHosts);"
+ },
+ {
+  "id": "H06-discord-limb-dropped",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "isProduction(url, prodHosts) || (production && isDiscordHost(url));",
+  "new": "isProduction(url, prodHosts);"
+ },
+ {
+  "id": "H09-browser-only-post-guarded",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (req.method() === 'GET') return route.fallback();",
+  "new": "if (req.method() !== 'POST') return route.fallback();"
+ },
+ {
+  "id": "H12-browser-refusal-no-halt",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      return halt(refusal);\n    });",
+  "new": "      return null;\n    });"
+ },
+ {
+  "id": "H15-node-request-object-method-ignored",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(isUrl ? 'GET' : target.method())",
+  "new": "'GET'"
+ },
+ {
+  "id": "H18-withhold-page-only-later",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    for (const p of context.pages()) withhold(p, ROUTING, 'page');\n",
+  "new": "    withhold(page, ROUTING, 'page');\n"
+ },
+ {
+  "id": "H21-challenge-apex-dropped",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "host === 'hcaptcha.com' || host.endsWith('.hcaptcha.com')",
+  "new": "host.endsWith('.hcaptcha.com')"
+ },
+ {
+  "id": "H24-caches-dirs-removed-too",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (ent.isFile()) fs.rmSync(",
+  "new": "if (!ent.isSymbolicLink()) fs.rmSync("
+ },
+ {
+  "id": "H27-holder-any-process-with-arg",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "return isChrome && argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;",
+  "new": "return argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;"
+ },
+ {
+  "id": "H30-production-apex-only",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "hosts.some((h) => host === h || host.endsWith(`.${h}`));",
+  "new": "hosts.some((h) => host === h);"
+ }
+]

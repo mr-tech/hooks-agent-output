@@ -1,0 +1,447 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (2.130367ms)
+  ✔ refuses an installed version that differs from the pin (1.373116ms)
+  ✔ refuses a pin that is a range (0.549721ms)
+  ✔ refuses when playwright-core is not installed (0.371162ms)
+  ✔ holds its own pin in the lockfile, installed (0.388108ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.239958ms)
+✔ walk-harness pin check (139.335098ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (36.589023ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (70.226062ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.570849ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (1.199976ms)
+  ✔ reads the value flags and refuses a flag with no value (0.293116ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.270989ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.355897ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.410025ms)
+✔ walk-harness arguments (111.718874ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (2.259628ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.537502ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.405043ms)
+  ✔ refuses a step file whose params are not given (0.90925ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (2.18465ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.523683ms)
+  ✔ runs a step with no mode in every mode (0.339872ms)
+  ✔ loads both first step files in each mode they declare (1.307941ms)
+  ✔ makes an out directory whose parents do not exist yet (1073.0708ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.533175ms)
+✔ walk-harness step files (1083.560635ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (1.216836ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.505187ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.240279ms)
+  ✔ writes status unavailable and exits 3 from the command line (44.567226ms)
+  ✔ runs a clean context signed out and records the header (776.512138ms)
+  ✖ stops before any step when the session is signed in and the file declares signed out (678.903801ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (705.115723ms)
+  ✖ reports a browser that will not launch as a stopped run (4.117586ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (551.372759ms)
+  ✖ stops before any step when the session cannot be read (563.716944ms)
+  ✖ stops before any step when the base does not answer (448.58551ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (633.800055ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.816229ms)
+  ✔ names a holder only for a live chrome on that profile (16.768811ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (4.949111ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (666.997472ms)
+  ✔ counts a write a service worker makes for the page (650.851925ms)
+✖ walk-harness launch modes (5750.30618ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (599.150783ms)
+  ✔ keeps evidence inside the out directory whatever the step id (669.195727ms)
+  ✖ stops on a human check: no screenshot, the browser closed, no later step (530.391702ms)
+  ✖ stops on a human check in a page the walk opens (597.210256ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (612.004515ms)
+  ✖ stops on a Discord sign-in page it did not expect (539.658232ms)
+  ﹣ stops the run at a step that outlives its timeout (0.489681ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (866.297102ms)
+  ✔ keeps the first 300 characters of the first line of a step error (614.565398ms)
+  ✔ records a capture that fails on a run that has not stopped (598.677373ms)
+  ✔ fails the run when only a later step fails (653.869541ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (2251.970427ms)
+✖ walk-harness steps and stops (8534.945382ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.122651ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.234497ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (746.710374ms)
+  ✔ fails the owner run when the message read carries no marker (721.696603ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.162633ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.067763ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✔ the two-account access step file (1468.911114ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (756.502982ms)
+  ✔ counts a write to another origin with its host, and lets it through (730.156834ms)
+  ✖ reads a production base written with a trailing dot as production and aborts its write (643.983104ms)
+  ✖ aborts a write to a second production host on a production run (626.996216ms)
+  ✖ aborts a write on the production host a base redirects to (636.119367ms)
+  ✖ aborts a write to a production host from a run on a local base (610.719123ms)
+  ✖ aborts the site's write to Discord's API on a production run (595.649269ms)
+  ✖ reads a run whose base redirects to production as a production run (622.402123ms)
+  ✔ counts a write to Discord's API off production and lets it through (754.160492ms)
+  ✔ counts a step's Node-side writes off production and lets them through (707.476496ms)
+  ✖ refuses a step's Node-side write to a production host before it is sent (538.689508ms)
+  ✖ refuses a step's Node-side write that a redirect carries to a production host (611.159719ms)
+  ✔ returns a step's Node-side write redirected off production to the step unfollowed (774.395693ms)
+  ✔ lets a step's Node-side write through whose non-redirect answer names a production Location (665.906109ms)
+  ✖ aborts a production run's write to a Discord host whatever its API path is spelled (1301.189495ms)
+  ✖ refuses a step's route installs and removals, so a production write still meets the guard (762.439355ms)
+  ✔ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (626.931005ms)
+  ✔ gives a step no CDP session to open a page around the guard (723.44992ms)
+  ✖ aborts the first write to production before it leaves the browser and fails the run (615.157877ms)
+✖ walk-harness write counter (13305.620982ms)
+ℹ tests 77
+ℹ suites 8
+ℹ pass 55
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 30569.349781
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:456:3
+✖ stops before any step when the session is signed in and the file declares signed out (678.903801ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pass' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:460:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:476:3
+✖ reports a browser that will not launch as a stopped run (4.117586ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pass' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:478:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:490:3
+✖ stops before any step when the session cannot be read (563.716944ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pass' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:494:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:500:3
+✖ stops before any step when the base does not answer (448.58551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pass' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:506:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:620:3
+✖ stops on a human check: no screenshot, the browser closed, no later step (530.391702ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'fail' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:627:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'fail',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:638:3
+✖ stops on a human check in a page the walk opens (597.210256ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'pass' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:641:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pass',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:653:3
+✖ stops on a Discord sign-in page it did not expect (539.658232ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'fail' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:657:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'fail',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:817:3
+✖ reads a production base written with a trailing dot as production and aborts its write (643.983104ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:821:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:825:3
+✖ aborts a write to a second production host on a production run (626.996216ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:828:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:833:3
+✖ aborts a write on the production host a base redirects to (636.119367ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:838:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:842:3
+✖ aborts a write to a production host from a run on a local base (610.719123ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:846:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:850:3
+✖ aborts the site's write to Discord's API on a production run (595.649269ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:853:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:858:3
+✖ reads a run whose base redirects to production as a production run (622.402123ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:863:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:890:3
+✖ refuses a step's Node-side write to a production host before it is sent (538.689508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:895:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:902:3
+✖ refuses a step's Node-side write that a redirect carries to a production host (611.159719ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:907:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:934:3
+✖ aborts a production run's write to a Discord host whatever its API path is spelled (1301.189495ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'https://discord.com//api/v10/webhooks/1/tok',
+  +     null,
+  -     'production-write',
+        0,
+        [
+          [
+            'discord.com',
+            true
+  ...
+        'https://discord.com/%61pi/v10/webhooks/1/tok',
+  +     null,
+  -     'production-write',
+        0,
+        [
+          [
+            'discord.com',
+            true
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:941:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'https://discord.com//api/v10/webhooks/1/tok', null, 0, [Array] ], [ 'https://discord.com/%61pi/v10/webhooks/1/tok', null, 0, [Array] ] ],
+    expected: [ [ 'https://discord.com//api/v10/webhooks/1/tok', 'production-write', 0, [Array] ], [ 'https://discord.com/%61pi/v10/webhooks/1/tok', 'production-write', 0, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:947:3
+✖ refuses a step's route installs and removals, so a production write still meets the guard (762.439355ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:969:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:997:3
+✖ aborts the first write to production before it leaves the browser and fails the run (615.157877ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'fail' !== 'stopped'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/3aa9f562-4240-45f1-8742-c53b616da371/scratchpad/sweep-work-2/export/tools/walkHarness.test.js:1003:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'fail',
+    expected: 'stopped',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
