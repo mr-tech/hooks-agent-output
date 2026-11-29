@@ -42,8 +42,13 @@ for the mode. It stops, touching nothing more and taking no screenshot, when any
 login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand.
 
 Writes: every non-GET the run makes is counted and listed in result.json with its host and whether that host
-is production (${PRODUCTION_HOSTS.join(', ')} or a subdomain), from the browser to any origin, the step's first,
-blank page included, and from a step's Node-side requests (context.request, page.request). A host is read
+is production (${PRODUCTION_HOSTS.join(', ')} or a subdomain): from the browser to any origin, through one
+interception on the browser itself, so a write from any page, frame or worker is met, the step's first, blank
+page, a shared worker and a page's beacon or keepalive fetch as it unloads included; and from a step's
+Node-side requests (context.request, page.request). A browser write's 307 or 308 hop is judged and counted as
+a write of its own. A CORS preflight (an OPTIONS the browser sends with Access-Control-Request-Method) goes out
+uncounted; the write it precedes is judged. A write a page makes as the run closes the browser (a pagehide
+beacon at the end) is judged but may not leave; in a profile mode it neither leaves nor is counted. A host is read
 lowercased with any trailing dot dropped. A write to production is let through and the run goes on: a test
 step may save, delete or send on production as a test account. The header's production field says whether
 the base, or where it lands after redirects, is production. A write to a Discord host (${DISCORD_HOSTS.join(', ')}
@@ -51,14 +56,15 @@ or a subdomain), on any run, leaves only when it is a webhook execute (POST /api
 message edit (PATCH .../<token>/messages/<message id>) or message delete (DELETE, the same path), spelled as
 Discord spells it, and a GET of ${DISCORD_API}/webhooks/<id>/<token>, made just before the write, answers 200
 with the guild_id of the agents' test server (servers[0].id in test-estate.json). Every other Discord write is
-aborted before it leaves and fails the run. The read goes to discord.com alone, and a webhook token is written
-to no result file and no output: it is shown as <token>. A step's Node-side write does not follow redirects:
+aborted before it leaves and fails the run. The read goes to discord.com alone. A webhook token is shown as
+<token> wherever result.json or the stdout lines carry a webhooks/<id>/<token> path, its slashes raw,
+backslash-escaped or percent-encoded at any depth; a token spelled any other way, and anything a screenshot
+shows, is not hidden. A step's Node-side write does not follow redirects:
 its 3xx comes back to the step, and a 3xx whose Location is a Discord write that would be refused fails the run
 as a refused write. The guard
-rests on the harness's own route, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll, on the
-context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.
-Not seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write
-onward is judged by the write's first URL alone); code a step file runs outside the Playwright objects ctx hands
+rests on the harness's own interception, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll,
+on the context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns
+null. Not seen: a WebSocket frame (Pusher); code a step file runs outside the Playwright objects ctx hands
 it (its own require of http, https, net or child_process, or any process it starts), and a step that goes around
 those objects on purpose: their private, underscore-named members, or a method called through their prototype
 (Object.getPrototypeOf(context).route.call(context, ...)), which the refusals above do not reach.
@@ -147,7 +153,7 @@ function webhookWrite(method, url, hosts = DISCORD_HOSTS) {
 }
 
 function hideTokens(text) {
-  return String(text).replace(/(webhooks\/\d+\/)[A-Za-z0-9_-]+/gi, '$1<token>');
+  return String(text).replace(/(webhooks(?:\\*\/|%(?:25)*2F)\d+(?:\\*\/|%(?:25)*2F))[A-Za-z0-9_-]+/gi, '$1<token>');
 }
 
 function testGuildOf(estatePath = ESTATE) {
@@ -399,14 +405,19 @@ async function runWalk(opts, internal = {}) {
       return refuse(entry, method, url, await judge(method, url));
     };
 
-    await context.route('**/*', async (route) => {
-      const req = route.request();
-      if (req.method() === 'GET') return route.fallback();
-      const refusal = await guardWrite(req.method(), req.url(), 'browser');
-      if (!refusal) return route.fallback();
-      await route.abort('blockedbyclient');
-      return halt(refusal);
-    });
+    const browserTarget = await context.browser().newBrowserCDPSession();
+    const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');
+    const decide = async ({ requestId, request }) => {
+      const refusal = request.method === 'GET' || isPreflight(request) ? null : await guardWrite(request.method, request.url, 'browser');
+      if (!refusal) return browserTarget.send('Fetch.continueRequest', { requestId });
+      try {
+        await browserTarget.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
+      } finally {
+        halt(refusal);
+      }
+    };
+    browserTarget.on('Fetch.requestPaused', (paused) => decide(paused).catch(() => {}));
+    await browserTarget.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
 
     const api = context.request;
     const send = api.fetch.bind(api);
@@ -439,12 +450,6 @@ async function runWalk(opts, internal = {}) {
     context.on('page', (p) => p.on('framenavigated', watch));
     for (const p of context.pages()) p.on('framenavigated', watch);
     const page = context.pages()[0] || (await context.newPage());
-    for (const p of context.pages()) {
-      const s = await context.newCDPSession(p);
-      await s.send('Fetch.enable', { patterns: [{ urlPattern: 'walk-harness-matches-nothing:*' }] });
-      await s.send('Fetch.disable');
-      await s.detach();
-    }
     let probe;
     const fetchIn = (p) =>
       probe.evaluate(async (u) => {

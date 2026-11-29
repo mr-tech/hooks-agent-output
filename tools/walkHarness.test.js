@@ -23,7 +23,7 @@ const OTHER_GUILD = '900000000000000002';
 const TOKEN = 'tok-SECRET-1';
 const ESTATE_FIXTURE = path.join(tmp, 'estate-fixture.json');
 fs.writeFileSync(ESTATE_FIXTURE, JSON.stringify({ accounts: [], servers: [{ id: TEST_GUILD, name: 'fixture test server' }, { id: OTHER_GUILD, name: 'not the first server' }] }));
-const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [] };
+const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [], preflights: [] };
 let server;
 let server2;
 let server3;
@@ -40,6 +40,11 @@ function handler(req, res) {
   state.hits.push(`${req.method} ${host}${url.pathname}`);
   if (url.pathname === '/redirect') {
     res.writeHead(Number(url.searchParams.get('status')), { location: url.searchParams.get('to') });
+    return res.end();
+  }
+  if (req.method === 'OPTIONS' && req.headers['access-control-request-method']) {
+    state.preflights.push(`${req.headers['access-control-request-method']} ${host}${url.pathname}`);
+    res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': '*', 'access-control-allow-headers': '*' });
     return res.end();
   }
   if (req.method !== 'GET') {
@@ -117,6 +122,10 @@ function handler(req, res) {
   if (url.pathname === '/sw.js') {
     res.writeHead(200, { 'content-type': 'text/javascript' });
     return res.end("self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(clients.claim())); self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') e.respondWith(fetch(e.request.url + '?via=sw', { method: e.request.method, body: 'x' })); });");
+  }
+  if (url.pathname === '/shared.js') {
+    res.writeHead(200, { 'content-type': 'text/javascript' });
+    return res.end("onconnect = (e) => { const p = e.ports[0]; p.onmessage = (m) => fetch(m.data, { method: 'POST', body: 'x', mode: 'no-cors' }); };");
   }
   if (url.pathname === '/challenge') {
     res.writeHead(200, { 'content-type': 'text/html' });
@@ -262,7 +271,8 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(r.status, 0);
     assert.match(r.stdout, /^Review state: /);
     assert.match(r.stdout, /second-account/);
-    assert.match(r.stdout, /Not seen:[\s\S]*a browser write's redirect hop/);
+    assert.match(r.stdout, /A browser write's 307 or 308 hop is judged and counted/);
+    assert.doesNotMatch(r.stdout, /Not seen:[\s\S]*redirect hop/);
     assert.match(r.stdout, /Not seen:[\s\S]*a method called through their prototype/);
   });
 
@@ -336,6 +346,11 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(harness.hideTokens('https://discord.com/%61pi/v10/Webhooks/12/tok'), 'https://discord.com/%61pi/v10/Webhooks/12/<token>');
     assert.strictEqual(harness.hideTokens('webhooks/1/aa and webhooks/2/bb'), 'webhooks/1/<token> and webhooks/2/<token>');
     assert.strictEqual(harness.hideTokens('https://hooks.gg/api/thing'), 'https://hooks.gg/api/thing');
+    assert.strictEqual(harness.hideTokens('/save?w=https%3A%2F%2Fdiscord.com%2Fapi%2Fwebhooks%2F2%2Ftok_A-b'), '/save?w=https%3A%2F%2Fdiscord.com%2Fapi%2Fwebhooks%2F2%2F<token>');
+    assert.strictEqual(harness.hideTokens('/save?w=https%253A%252F%252Fdiscord.com%252Fapi%252Fwebhooks%252F2%252Ftok_A-b&x=1'), '/save?w=https%253A%252F%252Fdiscord.com%252Fapi%252Fwebhooks%252F2%252F<token>&x=1');
+    assert.strictEqual(harness.hideTokens('webhooks%2f2%2ftok and WEBHOOKS%2F3/tok'), 'webhooks%2f2%2f<token> and WEBHOOKS%2F3/<token>');
+    assert.strictEqual(harness.hideTokens(JSON.stringify('a "webhooks\\/2\\/tok" b')), JSON.stringify('a "webhooks\\/2\\/<token>" b'));
+    assert.strictEqual(harness.hideTokens('webhooks%2F2'), 'webhooks%2F2');
   });
 
   it('treats hooks.gg and its subdomains as production, and nothing else', () => {
@@ -961,21 +976,22 @@ describe('walk-harness write counter', () => {
     assert.ok(!fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET'));
   });
 
-  it('lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself', async () => {
+  it('lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself', async () => {
     const seen = [];
     state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
     for (const [method, tail] of [['PATCH', '/messages/7'], ['DELETE', '/messages/7'], ['PATCH', ''], ['DELETE', '']]) {
       state.posts = [];
       state.guildReads = [];
+      state.preflights = [];
       const steps = signedOutSteps(`{ id: 'w', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate((u) => fetch(u, { method: '${method}', body: '{}' }).then((r) => r.status, () => 'blocked'), ${JSON.stringify(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)} + '${tail}') }; } }`);
       const r = await harness.runWalk(opts(steps), internal());
-      seen.push([method, tail, r.stopReason ? r.steps[0].result : r.steps[0].observed, state.posts.length, state.guildReads.length, r.stopReason && r.stopReason.kind]);
+      seen.push([method, tail, r.stopReason ? r.steps[0].result : r.steps[0].observed, state.posts.length, state.guildReads.length, r.stopReason && r.stopReason.kind, state.preflights.length, r.writes.requests.map((w) => w.method)]);
     }
     assert.deepStrictEqual(seen, [
-      ['PATCH', '/messages/7', 200, 1, 1, null],
-      ['DELETE', '/messages/7', 200, 1, 1, null],
-      ['PATCH', '', 'STOPPED', 0, 0, 'refused-write'],
-      ['DELETE', '', 'STOPPED', 0, 0, 'refused-write'],
+      ['PATCH', '/messages/7', 200, 1, 1, null, 1, ['PATCH']],
+      ['DELETE', '/messages/7', 200, 1, 1, null, 1, ['DELETE']],
+      ['PATCH', '', 'STOPPED', 0, 0, 'refused-write', 1, ['PATCH']],
+      ['DELETE', '', 'STOPPED', 0, 0, 'refused-write', 1, ['DELETE']],
     ]);
   });
 
@@ -1030,17 +1046,15 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(JSON.parse(text).steps[0].error, 'POST https://discord.com/api/v10/webhooks/1/<token> failed');
   });
 
-  it('aborts a refused browser write in the browser, as blocked by the client, before the run stops', async () => {
+  it('aborts a refused browser write in the browser before it leaves, and stops the run', async () => {
     state.posts = [];
     const o = opts(signedOutSteps(`{ id: 'w', run: async (c) => {
-      c.context.on('requestfailed', (q) => require('fs').appendFileSync(c.params.log, q.method() + ' ' + (q.failure() && q.failure().errorText) + '\\n'));
       await c.page.goto(c.url('/'));
       return { pass: true, observed: await c.page.evaluate(() => fetch('https://discord.com/api/v10/channels/5/messages', { method: 'POST', body: '{}' }).then((r) => r.status, () => 'blocked')) }; } }`));
-    o.params = { log: path.join(tmp, `failed-${++n}.log`) };
     const r = await harness.runWalk(o, internal());
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'refused-write');
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'browser', true]]);
     assert.deepStrictEqual(state.posts, []);
-    assert.strictEqual(fs.readFileSync(o.params.log, 'utf8'), 'POST net::ERR_BLOCKED_BY_CLIENT.Inspector\n');
   });
 
   it('refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server', async () => {
@@ -1078,6 +1092,72 @@ describe('walk-harness write counter', () => {
     const r2 = await harness.runWalk(opts(toDiscord), internal());
     assert.strictEqual(r2.stopReason && r2.stopReason.kind, 'refused-write');
     assert.deepStrictEqual(state.posts, []);
+  });
+
+  const UNSEEN_FORMS = {
+    'beacon-on-close': `const p = await c.context.newPage(); await p.goto(c.url('/')); await p.evaluate((u) => addEventListener('pagehide', () => navigator.sendBeacon(u, 'x')), U); await p.close({ runBeforeUnload: true });`,
+    'keepalive-on-close': `const p = await c.context.newPage(); await p.goto(c.url('/')); await p.evaluate((u) => addEventListener('pagehide', () => fetch(u, { method: 'POST', body: 'x', keepalive: true, mode: 'no-cors' })), U); await p.close({ runBeforeUnload: true });`,
+    'beacon-on-navigation': `const p = await c.context.newPage(); await p.goto(c.url('/')); await p.evaluate((u) => addEventListener('pagehide', () => navigator.sendBeacon(u, 'x')), U); await p.goto(c.url('/next'));`,
+    'shared-worker': `const p = await c.context.newPage(); await p.goto(c.url('/')); await p.evaluate((u) => { const w = new SharedWorker('/shared.js'); w.port.start(); w.port.postMessage(u); }, U);`,
+  };
+  const unseenWrites = (mode, forms, urlOf, settle) => stepFile(`module.exports = { modes: { '${mode}': { signedIn: ${mode !== 'signed-out'} } }, steps: [{ id: 'unseen', run: async (c) => {
+      ${forms.map((f) => `{ const U = ${JSON.stringify(urlOf(f))}; ${UNSEEN_FORMS[f]} }`).join('\n      ')}
+      for (let i = 0; i < 50; i++) { const seen = await c.getJson('/posts-seen').then((x) => x.body, () => null); if (seen === null || seen >= ${settle}) break; await new Promise((r) => setTimeout(r, 100)); }
+      return { pass: true, observed: null }; } }] };`);
+  const inEachContext = async (fn) => {
+    for (const mode of ['signed-out', 'kept']) {
+      state.session = mode === 'kept' ? { user: { id: '7' } } : {};
+      try {
+        await fn(mode, () => (mode === 'kept' ? internal({ profile: fs.mkdtempSync(path.join(tmp, 'profile-')) }) : internal()));
+      } finally {
+        state.session = {};
+      }
+    }
+  };
+
+  it("counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context", async () => {
+    const forms = Object.keys(UNSEEN_FORMS);
+    const seen = [];
+    await inEachContext(async (mode, inner) => {
+      state.posts = [];
+      const r = await harness.runWalk(opts(unseenWrites(mode, forms, (f) => `http://127.0.0.1:${port}/api/${f}`, forms.length), { mode }), inner());
+      seen.push([mode, r.status, r.writes.requests.map((w) => [w.method, new URL(w.url).pathname, w.via, w.aborted]).sort(), state.posts.sort()]);
+    });
+    const each = (mode) => [mode, 'pass', forms.map((f) => ['POST', `/api/${f}`, 'browser', false]).sort(), forms.map((f) => `POST 127.0.0.1/api/${f}`).sort()];
+    assert.deepStrictEqual(seen, [each('signed-out'), each('kept')]);
+  });
+
+  it("refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context", async () => {
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    const seen = [];
+    await inEachContext(async (mode, inner) => {
+      for (const f of Object.keys(UNSEEN_FORMS)) {
+        state.posts = [];
+        state.guildReads = [];
+        const r = await harness.runWalk(opts(unseenWrites(mode, [f], () => `https://discord.com/api/v10/webhooks/2/${TOKEN}`, 1), { mode }), inner());
+        seen.push([mode, f, r.stopReason && r.stopReason.kind, r.writes.count, r.writes.requests.map((w) => w.aborted), state.guildReads, state.posts]);
+      }
+    });
+    const each = (mode) => Object.keys(UNSEEN_FORMS).map((f) => [mode, f, 'refused-write', 1, [true], [`2/${TOKEN}`], []]);
+    assert.deepStrictEqual(seen, [...each('signed-out'), ...each('kept')]);
+  });
+
+  it("counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server", async () => {
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    const seen = [];
+    for (const status of [307, 308]) {
+      for (const to of [`http://127.0.0.1:${port}/api/landed`, `https://discord.com/api/v10/webhooks/2/${TOKEN}`]) {
+        state.posts = [];
+        const f = signedOutSteps(`{ id: 'hop', run: async (c) => { await c.page.goto(c.url('/')); await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x', mode: 'no-cors' }).catch(() => {}), ${JSON.stringify(`/redirect?status=${status}&to=${encodeURIComponent(to)}`)}); return { pass: true }; } }`);
+        const r = await harness.runWalk(opts(f), internal());
+        seen.push([status, new URL(to).host === 'discord.com', r.stopReason && r.stopReason.kind, r.writes.requests.map((w) => [new URL(w.url).pathname, w.aborted]), state.posts]);
+      }
+    }
+    const each = (status) => [
+      [status, false, null, [['/redirect', false], ['/api/landed', false]], ['POST 127.0.0.1/api/landed']],
+      [status, true, 'refused-write', [['/redirect', false], ['/api/v10/webhooks/2/%3Ctoken%3E', true]], []],
+    ];
+    assert.deepStrictEqual(seen, [...each(307), ...each(308)]);
   });
 
   const nodeWrites = (target) => signedOutSteps(`{ id: 'node', run: async (c) => {
@@ -1233,9 +1313,9 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(r.steps[0].observed, 'walk-harness refused');
   });
 
-  it('counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through', async () => {
+  it('counts a browser PUT, PATCH, DELETE and a page\'s own OPTIONS to production as it does a POST, and lets each through', async () => {
     const seen = [];
-    for (const method of ['PUT', 'PATCH', 'DELETE']) {
+    for (const method of ['PUT', 'PATCH', 'DELETE', 'OPTIONS']) {
       state.posts = [];
       const steps = signedOutSteps(`{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate(() => fetch('/api/thing', { method: '${method}', body: '{}' }).then((r) => r.status, () => 'blocked')) }; } }`);
       const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
@@ -1245,6 +1325,7 @@ describe('walk-harness write counter', () => {
       ['PUT', null, 1, [['PUT', 'browser', true, false]]],
       ['PATCH', null, 1, [['PATCH', 'browser', true, false]]],
       ['DELETE', null, 1, [['DELETE', 'browser', true, false]]],
+      ['OPTIONS', null, 1, [['OPTIONS', 'browser', true, false]]],
     ]);
   });
 
