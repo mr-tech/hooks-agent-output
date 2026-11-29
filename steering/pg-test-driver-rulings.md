@@ -73,3 +73,14 @@ install in a throwaway copy of the old version, downloading the few missing pack
 shared package cache, no install scripts; then the check re-run offline through the tool unchanged) / "Agent: check on today's website"
 (proves less) / "Agent: borrow website's install" (changes what is built; a re-scope first) / "Agent: skip the check" (recorded as not
 run). **Chosen: fetch the missing ones.** Replaces: `ERR_PNPM_NO_OFFLINE_TARBALL`, `d597734`, `b663b35`, the pnpm store path.
+
+## 2026-11-29T21:13:36Z — this thread's reading of its own option text "through the tool unchanged" (code review INFO-2)
+
+`code-reviewer-pg-test-driver` (Round 1, `code-review/pg-test-driver-code-review.md`, record `6963bedd`, INFO-2) found the store fill
+matching the 19:51:13Z option text, save "through the tool unchanged": the tool changed after it (`eeb4037f`, the lockfile-resolved
+project-utils pin; `45076813`, relative `--out`/`--work`/`--pnpm`), both judged by the reviewer inside scope item 1 and touching no
+install line. The phrase is this thread's composition, not his words (the block above: "Words his: none beyond the label"). What it
+meant, set against the option beside it ("borrow website's install", which changes what is built): the demonstration is not obtained
+by altering the tool to get round the missing packages. Neither change does that, so the binding content he chose — fetch the missing
+packages online, no install scripts, then demonstrate offline — is met, and nothing goes back to him. Fix rounds that follow change the
+tool again; the demonstration's standing at the tip is QA's to read.
