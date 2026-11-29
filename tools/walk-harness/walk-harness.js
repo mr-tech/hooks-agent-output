@@ -1,6 +1,6 @@
 'use strict';
 
-const REVIEW = 'pending review at cca9ef4b';
+const REVIEW = 'reviewed';
 
 const fs = require('node:fs');
 const os = require('node:os');

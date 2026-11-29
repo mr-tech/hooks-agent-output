@@ -40,7 +40,7 @@ const settle = (page, predicate, arg, timeout = 8000) =>
 
 module.exports = {
   name: 'signed-out editor walk: the author avatar address dialog',
-  review: 'pending review at cca9ef4b',
+  review: 'reviewed',
   usage: 'Run with --mode signed-out. It opens /message/m/new, which signed out creates nothing, and saves nothing.',
   modes: { 'signed-out': { signedIn: false } },
   params: [],

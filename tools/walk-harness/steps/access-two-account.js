@@ -5,7 +5,7 @@ const holds = (body, marker) => JSON.stringify(body ?? '').includes(marker);
 
 module.exports = {
   name: 'two-account access walk: can another account open a personal message?',
-  review: 'pending review at cca9ef4b',
+  review: 'reviewed',
   usage: `Run twice with the same params, second account first:
   --mode second-account --param message=<n> --param marker=<text>   the owner opens its own message
   --mode kept           --param message=<n> --param marker=<text>   test account 1 must be refused it
