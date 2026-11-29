@@ -1,0 +1,14 @@
+=== ws|GHSA-58qx-3vcg-4xpx :: ws: Uninitialized memory disclosure :: range >=8.0.0 <8.20.1
+  8.13.0: .>@vercel/functions>ws
+  CURRENT: {"disp":"ABSENT","ships":"server","how":"The 8.13.0 copy is an optional peer of @vercel/functions, loaded by a dynamic import inside its websocket helper. The website calls only waitUntil."}
+
+=== js-cookie|GHSA-qjx8-664m-686j :: JavaScript Cookie: Per-instance prototype hijack in assign() enables cookie-attribute injection :: range <=3.0.5
+  3.0.5: .>js-cookie
+  2.2.1: .>react-use>js-cookie
+  CURRENT: {"disp":"ABSENT","ships":"browser","how":"The website calls only Cookies.get (CookieConsent.tsx, getClientSessionCookie.ts). The advisory needs an attributes object passed to set, remove, withAttributes or withConverter. The 2.2.1 copy belongs to react-use's useCookie, which is not imported."}
+
+=== source-map-js|GHSA-68fv-2mgg-jv7q :: source-map-js allows event-loop denial of service through indexed source-map section offsets :: range >=1.0.0 <1.2.2
+  1.0.2: .>@headlessui/tailwindcss>tailwindcss>postcss>source-map-js
+  1.2.1: .>next>postcss>source-map-js
+  CURRENT: {"disp":"BUILD","ships":"build","how":"Under tailwindcss > postcss: source maps of the repository's own stylesheets at build time."}
+

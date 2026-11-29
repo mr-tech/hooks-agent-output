@@ -39,6 +39,11 @@
     "ships": "none",
     "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
   },
+  "js-cookie|GHSA-qjx8-664m-686j": {
+    "disp": "UNLOADED 2.2.1; ABSENT 3.0.5",
+    "ships": "none 2.2.1; both 3.0.5",
+    "how": "2.2.1: Not bundled. The 2.2.1 copy belongs to react-use's useCookie hook (lib/useCookie.js, esm/useCookie.js). No file under src names useCookie, and in a production build of 4dcbf7d the copy's own strings (noConflict, .getJSON=) are in 0 browser chunks and 0 server chunks. | 3.0.5: The website calls only Cookies.get (CookieConsent.tsx, getClientSessionCookie.ts). The advisory needs a JSON-derived attributes object passed to set, remove, withAttributes or withConverter, and the site calls none of them. The copy is in one browser chunk and one server-rendering chunk of that build."
+  },
   "minimatch|GHSA-23c5-xmqv-rm74": {
     "disp": "UNLOADED",
     "ships": "none",
@@ -54,6 +59,11 @@
     "ships": "none",
     "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
   },
+  "source-map-js|GHSA-68fv-2mgg-jv7q": {
+    "disp": "BUILD 1.0.2; BUILD 1.2.1",
+    "ships": "build 1.0.2; build 1.2.1",
+    "how": "1.0.2: Under tailwindcss 3.2.4 > postcss 8.4.31, which runs from postcss.config.js while the stylesheets are built. | 1.2.1: Under next > postcss 8.5.23, which next requires only in its build-time webpack CSS loaders and plugins (dist/build/webpack). Both: the advisory needs an indexed source map an attacker supplies; postcss reads only the repository's own stylesheets and its dependencies', at build time. In a production build of 4dcbf7d no file trace of a server function names postcss or source-map-js (0 of 21), and no browser or server chunk carries SourceMapConsumer or SourceMapGenerator."
+  },
   "uuid|GHSA-w5hq-g745-h8pq": {
     "disp": "UNLOADED 3.4.0; ABSENT 8.3.2",
     "ships": "none 3.4.0; server 8.3.2",
@@ -63,6 +73,11 @@
     "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
     "ships": "none 7.4.6; build 7.5.9; server 8.13.0",
     "how": "7.4.6: Never loaded. Installed under paracord > pm2 > @pm2/agent, which requires ws only in src/transporters/WebsocketTransport.js, part of its InteractorDaemon process; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of it. | 7.5.9: The 7.5.9 copy belongs to webpack-bundle-analyzer, which @next/bundle-analyzer requires only when ANALYZE=true on a webpack build. | 8.13.0: Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs a ws server receiving a request. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+  },
+  "ws|GHSA-58qx-3vcg-4xpx": {
+    "disp": "ABSENT",
+    "ships": "server",
+    "how": "Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs websocket.close() called with a TypedArray reason. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
   },
   "ws|GHSA-96hv-2xvq-fx4p": {
     "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",

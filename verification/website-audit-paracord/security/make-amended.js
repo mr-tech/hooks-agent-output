@@ -50,6 +50,25 @@ for (const key of targets) {
     out[key] = { disp: 'UNLOADED 3.4.0; ABSENT 8.3.2', ships: 'none 3.4.0; server 8.3.2', how: `3.4.0: ${UUID_340} | 8.3.2: ${UUID_832}` };
   }
 }
+
+// three more older keys, judged on steering's ask: one with the same ws 8.13.0 sentence and two
+// whose entries left an installed version unnamed. None has a paracord path.
+const BUILT = "in a production build of 4dcbf7d ";
+expectVersions('ws|GHSA-58qx-3vcg-4xpx', '8.13.0');
+out['ws|GHSA-58qx-3vcg-4xpx'] = { disp: 'ABSENT', ships: 'server', how: WS_8130_LOAD + "The advisory needs websocket.close() called with a TypedArray reason. " + WS_NONE };
+expectVersions('js-cookie|GHSA-qjx8-664m-686j', '2.2.1,3.0.5');
+out['js-cookie|GHSA-qjx8-664m-686j'] = {
+  disp: 'UNLOADED 2.2.1; ABSENT 3.0.5', ships: 'none 2.2.1; both 3.0.5',
+  how: "2.2.1: Not bundled. The 2.2.1 copy belongs to react-use's useCookie hook (lib/useCookie.js, esm/useCookie.js). No file under src names useCookie, and " + BUILT + "the copy's own strings (noConflict, .getJSON=) are in 0 browser chunks and 0 server chunks. | 3.0.5: The website calls only Cookies.get (CookieConsent.tsx, getClientSessionCookie.ts). The advisory needs a JSON-derived attributes object passed to set, remove, withAttributes or withConverter, and the site calls none of them. The copy is in one browser chunk and one server-rendering chunk of that build.",
+};
+expectVersions('source-map-js|GHSA-68fv-2mgg-jv7q', '1.0.2,1.2.1');
+out['source-map-js|GHSA-68fv-2mgg-jv7q'] = {
+  disp: 'BUILD 1.0.2; BUILD 1.2.1', ships: 'build 1.0.2; build 1.2.1',
+  how: "1.0.2: Under tailwindcss 3.2.4 > postcss 8.4.31, which runs from postcss.config.js while the stylesheets are built. | 1.2.1: Under next > postcss 8.5.23, which next requires only in its build-time webpack CSS loaders and plugins (dist/build/webpack). Both: the advisory needs an indexed source map an attacker supplies; postcss reads only the repository's own stylesheets and its dependencies', at build time. " + BUILT.charAt(0).toUpperCase() + BUILT.slice(1) + "no file trace of a server function names postcss or source-map-js (0 of 21), and no browser or server chunk carries SourceMapConsumer or SourceMapGenerator.",
+};
+const sortedOut = {}; for (const k of Object.keys(out).sort()) sortedOut[k] = out[k];
+for (const k of Object.keys(out)) delete out[k];
+Object.assign(out, sortedOut);
 fs.writeFileSync(outJson, JSON.stringify(out, null, 2) + '\n');
 
 // sweep of the keys the 74 did not add: do they still match an advisory, and what do they name?

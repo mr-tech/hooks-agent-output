@@ -3,7 +3,7 @@ ID: n/a
 Origin: website-audit-paracord
 UUID: 6527a90c
 Status: Active
-Status-Detail: "Review delivered for website 4dcbf7d: 74 advisory keys dispositioned, none reached, 8 conditional (M-001 OPEN). Steering copied the 74 into tools/website-audit-dispositions.json at record adc15d0b. Waits on steering copying the Amended dispositions block (14 older keys) over the current entries and on the owner's scoping of the 8 conditional advisories; closes Review Complete when both are recorded."
+Status-Detail: "Review delivered for website 4dcbf7d: 74 advisory keys dispositioned, none reached, 8 conditional. M-001 is deferred to the next website change on the owner's selection, carried by handoff/website-paracord-axios-override-2026-11-29.md. Steering copied the 74 into tools/website-audit-dispositions.json at record adc15d0b. Waits on one act: steering copying the Amended dispositions block (17 older keys) over the current entries. It then closes Review Complete, which is security's to do."
 Reviewed-At: "4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 — repos=website; paracord as the lockfile pins it, 3f203086ae38699f26dbee90dadbb395a96be227"
 Kind: dependency-audit
 ---
@@ -18,6 +18,7 @@ Kind: dependency-audit
 |------|---------------|---------|---------|
 | 2026-11-29T08:37 | steering-hooks-cleanup → security-website-audit-paracord (brief `steering/hooks-cleanup-briefs/security-website-audit-paracord.md`; determination `steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:19:01Z) | Judge from the code whether each of the 74 advisories reaches hooks.gg, and give each one's disposition in the audit tool's schema. No remediation. | Initial assessment. 74 keys dispositioned: 0 reached, 8 conditional, 44 absent on the copy that loads, 22 never loaded. M-001 MEDIUM OPEN. Verdict APPROVED. |
 | 2026-11-29T08:47 | steering-hooks-cleanup → security-website-audit-paracord (message 08:4xZ) | A section "Amended dispositions": the complete replacement value of each of the 14 older keys named in I-2, every installed version named and the two ws entries' 8.13.0 text corrected. | Section added, 14 keys, none of them reached. I-2 corrected: for 12 of the 14 the entry describes a Prisma generator chain that is not installed at `4dcbf7d`, which I-2 had not said. A sweep of the 62 older keys is recorded with it. Read after steering's message: the tools file at record `adc15d0b` carries the 74 values unchanged (74 identical, 0 differing). Verdict and M-001 unchanged. |
+| 2026-11-29T08:52 | steering-hooks-cleanup → security-website-audit-paracord (two messages, 08:5xZ) | Add `ws|GHSA-58qx-3vcg-4xpx` to the amended block, judge js-cookie and source-map-js for the versions their entries leave unnamed and add them, 17 keys in all; cite the handoff in M-001's line. | Block now holds 17 keys, none reached. js-cookie: 2.2.1 in no chunk, 3.0.5 ABSENT and shipped to both. source-map-js: both copies build-time. M-001's line records the owner's deferral and its carrier, `handoff/website-paracord-axios-override-2026-11-29.md` (record `54d740c4`, read this turn). My "lockfile change alone" wording for the fix is reconciled against steering's run. Verdict unchanged. |
 
 ## Metadata
 
@@ -69,7 +70,7 @@ Finding IDs are this document's own. Severity is the finding's severity on hooks
 
 ### Medium Findings
 
-M-001 MEDIUM OPEN — axios 1.6.2 reads request options through the prototype chain on every Discord request the server makes with the bot token, so a prototype-pollution flaw anywhere in the same process could redirect or alter those requests (8 advisories, listed under "Conditional advisories" below; OWASP A06:2021, Vulnerable and Outdated Components).
+M-001 MEDIUM OPEN — axios 1.6.2 reads request options through the prototype chain on every Discord request the server makes with the bot token, so a prototype-pollution flaw anywhere in the same process could redirect or alter those requests (8 advisories, listed under "Conditional advisories" below; OWASP A06:2021, Vulnerable and Outdated Components). DEFERRED to the next website change by the owner's selection (`steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:48:07Z), not fixed here; carrier `handoff/website-paracord-axios-override-2026-11-29.md`
 
 - **Location**: `paracord` `dist/clients/Api/Api.js` `createWrappedRequestMethod`, calling axios 1.6.2 `mergeConfig` and its Node `httpAdapter`; reached from `src/utils/discord.ts` `getApi`.
 - **Issue**: In the installed copy `mergeConfig` builds the config with `const config = {}` and reads each option of paracord's request object as `config2[prop]`. The Node adapter then reads `config.proxy`, `config.auth`, `config.socketPath`, `config.transport`, `config.beforeRedirect` and `config.insecureHTTPParser` off that object. None of these is set by paracord, so each falls through to `Object.prototype`.
@@ -95,6 +96,8 @@ I-2 INFO — 14 keys already in `tools/website-audit-dispositions.json` cover ad
 
 The replacement values are under "Amended dispositions". The class "an older entry whose text no longer matches what is installed" was swept over the 62 older keys by `make-amended.js` (output `out/older-keys-sweep-4dcbf7d.txt`): 12 name the Prisma chain and match an advisory, all 12 amended here; 5 leave an installed version unnamed, of which 3 are amended here and 2 are not (`js-cookie|GHSA-qjx8-664m-686j`, installed 2.2.1 and 3.0.5, and `source-map-js|GHSA-68fv-2mgg-jv7q`, installed 1.0.2 and 1.2.1); 2 match no advisory any more (`tmp|GHSA-52f5-9888-hmc6`, `tmp|GHSA-ph9p-34f9-6g65`). The sweep reads version strings and the word "Prisma" only: it does not re-judge any older entry's reasoning. Those 4 keys have no paracord path and are the dispositions file's owner's to settle.
 
+**Reconciled 2026-11-29T08:52.** On steering's ask the two keys with an unnamed version, js-cookie and source-map-js, are now judged and in "Amended dispositions", with `ws|GHSA-58qx-3vcg-4xpx`: 17 keys. The re-run sweep shows all 5 version gaps amended. The two tmp keys stay as they are: they match no advisory, and the tool ignores such keys.
+
 I-3 INFO — The developer script `bot/scripts/publishAppCommands.ts` uses the same axios 1.6.2 through `new Api(DISCORD_BOT_TOKEN, { emitter })` and sends the repository's own command definitions. It runs on a developer's machine and takes no outside input. It is outside what hooks.gg serves and outside these dispositions.
 
 ## Conditional advisories
@@ -104,6 +107,8 @@ All 8 are in axios 1.6.2 at `.>paracord>axios`. They share one condition and one
 **The condition.** `Object.prototype` must already carry attacker-chosen properties when the server makes a Discord request. That takes a prototype-pollution flaw in some other code in the same process. None is known. This review did not look for one in the site's own code.
 
 **What a fix would take.** `paracord` declares `axios` as `^1.4.0`, and the website's lockfile holds the resolution at 1.6.2. So the fix is a lockfile change in `website` alone: re-resolve `paracord`'s axios to 1.18.0 or later, which is outside all 8 ranges. 1.20.0 or later is outside the range of every axios 1.x advisory in the 74. `paracord` itself need not change. The fixing chain would read whether the newer axios still behaves as paracord expects (its interceptors use `config.headers.get` and `config.headers.delete`, and it relies on `validateStatus: null`), and would exercise the six calls on a local build. follow-redirects is axios's dependency and re-resolves with it; whether the new range admits a patched follow-redirects (1.16.0 or later) is for that chain to read. The bump does not remove the condition's other consequences: a polluted prototype is harmful beyond axios.
+
+**Reconciled 2026-11-29T08:52.** "A lockfile change in `website` alone" was wrong as worded. I had read that paracord's range admits the newer axios and inferred that a re-resolve would do it; I did not run one. Steering's check in an export of `4dcbf7d` did (`steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:46:52Z, the authority for these figures): `pnpm update` moves nothing, and the change is a `pnpm.overrides` entry `"paracord>axios": "^1.18.0"` in `package.json` with a re-locked `pnpm-lock.yaml`. That resolves axios 1.21.1 and follow-redirects 1.16.3, which answers the follow-redirects question left open above, and `next build` exits 0 with it. It is still a change to `website` alone. The owner chose to carry it to the next website change; `handoff/website-paracord-axios-override-2026-11-29.md` holds the change in full.
 
 ### axios GHSA-35jp-ww65-95wh (high) — man-in-the-middle through `config.proxy`
 
@@ -545,11 +550,13 @@ Counts are keys, from `out/disposition-summary-4dcbf7d.txt`, which `make-disposi
 
 ## Amended dispositions
 
-These are complete replacement values for 14 keys that were in `tools/website-audit-dispositions.json` before this review. Each names every version the audit at `4dcbf7d` lists for its advisory. None is reached. The block is `out/amended-dispositions-4dcbf7d.json`, written by `make-amended.js`, which fails unless each value names exactly the audit's installed versions.
+These are complete replacement values for 17 keys that were in `tools/website-audit-dispositions.json` before this review. Each names every version the audit at `4dcbf7d` lists for its advisory. None is reached. The block is `out/amended-dispositions-4dcbf7d.json`, written by `make-amended.js`, which fails unless each value names exactly the audit's installed versions.
 
-What I read myself for these values: the installed copies and their dependents in a fresh export; pm2's `Common.parseConfig` and yamljs's two command-line scripts; `@pm2/agent`'s one `require('ws')`; paracord's two files that require ws; `@vercel/functions`' dynamic import in its websocket helper and the site's one import from it (`waitUntil`, `src/server/api/utils/shared.ts`); `next.config.js` and the `@next/bundle-analyzer` wrapper; and the `uuid` calls in `@smithy/middleware-retry` and next-auth. The ws 7.5.9 sentence is carried word for word from the current entries.
+14 of the 17 are the keys of I-2, whose advisories also install under `paracord`. The other 3 have no paracord path and were added on steering's ask: `ws|GHSA-58qx-3vcg-4xpx`, which carried the same 8.13.0 sentence as the two ws keys, and `js-cookie|GHSA-qjx8-664m-686j` and `source-map-js|GHSA-68fv-2mgg-jv7q`, whose entries left an installed version unnamed. Their entries as they stood are in `out/three-more-keys-before-amendment-4dcbf7d.txt`.
 
-One more key has the same 8.13.0 sentence and is not in the block, because it has no paracord path and was not among the 14: `ws|GHSA-58qx-3vcg-4xpx` (8.13.0 only, ABSENT, server). Its corrected `how` would read: "Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs websocket.close() called with a TypedArray reason. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+What I read myself for these values: the installed copies and their dependents in a fresh export; pm2's `Common.parseConfig` and yamljs's two command-line scripts; `@pm2/agent`'s one `require('ws')`; paracord's two files that require ws; `@vercel/functions`' dynamic import in its websocket helper and the site's one import from it (`waitUntil`, `src/server/api/utils/shared.ts`); `next.config.js` and the `@next/bundle-analyzer` wrapper; the `uuid` calls in `@smithy/middleware-retry` and next-auth; every `js-cookie` and `react-use` import and every `Cookies.` call under `src`; which postcss copy holds which source-map-js, and which of Next's files require postcss; and a second production build of the export for what its chunks and file traces carry (`build-markers.js`, output `out/build-markers-4dcbf7d.txt`). The ws 7.5.9 sentence is carried word for word from the current entries.
+
+Two judgements differ from the entries they replace. For js-cookie the old entry gave one disposition, ABSENT in the browser, for both copies: the 2.2.1 copy is in no chunk at all, and the 3.0.5 copy is in a server-rendering chunk as well as a browser chunk, so its `ships` is `both`. For source-map-js the old entry named only the copy under tailwindcss; the 1.2.1 copy under `next > postcss` is build-time too.
 
 ```json
 {
@@ -593,6 +600,11 @@ One more key has the same 8.13.0 sentence and is not in the block, because it ha
     "ships": "none",
     "how": "Never loaded. The one installed copy in the advisory's range, 1.1.11, is under paracord > pm2 > yamljs > glob > minimatch. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
   },
+  "js-cookie|GHSA-qjx8-664m-686j": {
+    "disp": "UNLOADED 2.2.1; ABSENT 3.0.5",
+    "ships": "none 2.2.1; both 3.0.5",
+    "how": "2.2.1: Not bundled. The 2.2.1 copy belongs to react-use's useCookie hook (lib/useCookie.js, esm/useCookie.js). No file under src names useCookie, and in a production build of 4dcbf7d the copy's own strings (noConflict, .getJSON=) are in 0 browser chunks and 0 server chunks. | 3.0.5: The website calls only Cookies.get (CookieConsent.tsx, getClientSessionCookie.ts). The advisory needs a JSON-derived attributes object passed to set, remove, withAttributes or withConverter, and the site calls none of them. The copy is in one browser chunk and one server-rendering chunk of that build."
+  },
   "minimatch|GHSA-23c5-xmqv-rm74": {
     "disp": "UNLOADED",
     "ships": "none",
@@ -608,6 +620,11 @@ One more key has the same 8.13.0 sentence and is not in the block, because it ha
     "ships": "none",
     "how": "Never loaded. The one installed copy in the advisory's range, 3.1.2, is under paracord > pm2 > yamljs > glob. pm2 requires yamljs only inside Common.parseConfig (lib/Common.js), its config-file parser, and yamljs requires glob only in its two command-line scripts (cli/json2yaml.js, cli/yaml2json.js). The site calls no pm2 method; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of yamljs, glob, minimatch or brace-expansion."
   },
+  "source-map-js|GHSA-68fv-2mgg-jv7q": {
+    "disp": "BUILD 1.0.2; BUILD 1.2.1",
+    "ships": "build 1.0.2; build 1.2.1",
+    "how": "1.0.2: Under tailwindcss 3.2.4 > postcss 8.4.31, which runs from postcss.config.js while the stylesheets are built. | 1.2.1: Under next > postcss 8.5.23, which next requires only in its build-time webpack CSS loaders and plugins (dist/build/webpack). Both: the advisory needs an indexed source map an attacker supplies; postcss reads only the repository's own stylesheets and its dependencies', at build time. In a production build of 4dcbf7d no file trace of a server function names postcss or source-map-js (0 of 21), and no browser or server chunk carries SourceMapConsumer or SourceMapGenerator."
+  },
   "uuid|GHSA-w5hq-g745-h8pq": {
     "disp": "UNLOADED 3.4.0; ABSENT 8.3.2",
     "ships": "none 3.4.0; server 8.3.2",
@@ -617,6 +634,11 @@ One more key has the same 8.13.0 sentence and is not in the block, because it ha
     "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
     "ships": "none 7.4.6; build 7.5.9; server 8.13.0",
     "how": "7.4.6: Never loaded. Installed under paracord > pm2 > @pm2/agent, which requires ws only in src/transporters/WebsocketTransport.js, part of its InteractorDaemon process; requiring paracord and constructing its Api in an export of 4dcbf7d loads 0 files of it. | 7.5.9: The 7.5.9 copy belongs to webpack-bundle-analyzer, which @next/bundle-analyzer requires only when ANALYZE=true on a webpack build. | 8.13.0: Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs a ws server receiving a request. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
+  },
+  "ws|GHSA-58qx-3vcg-4xpx": {
+    "disp": "ABSENT",
+    "ships": "server",
+    "how": "Loaded on the server: paracord's root entry requires its Gateway modules (clients/Gateway/structures/Websocket.js and Session.js), which require ws. @vercel/functions also imports it, dynamically, inside its websocket helper, which the website never calls (it imports only waitUntil). The advisory needs websocket.close() called with a TypedArray reason. No WebSocket server or client is ever created: the site imports only Api and isApiError from paracord, so paracord's Gateway, its only user of ws, is never constructed."
   },
   "ws|GHSA-96hv-2xvq-fx4p": {
     "disp": "UNLOADED 7.4.6; BUILD 7.5.9; ABSENT 8.13.0",
@@ -657,4 +679,5 @@ None for this verdict. M-001 is a recommendation with a fix described; whether a
 - **A probe that exited 1.** The first load trace (`require-trace.js`, output `out/require-trace-paracord-4dcbf7d.txt`) wrote its output and then exited 1: pm2 tried a Unix socket under the scratch home, whose path is longer than a socket path allows. Its file list is still used above for which pm2 and `@pm2/agent` files load. It counted 404 files where the later probe counts 397; the 7 extra are mkdirp's, loaded because that first run had to create pm2's home directories. The later probes ran with the scratch home bind-mounted on a short path inside their own namespace and exited 0.
 - **Set up and removed.** A `git archive` export of website `4dcbf7d` with its own offline install (`out/isolated-install-4dcbf7d.log`, exit 0) and one production build, all in this session's scratchpad. No server, database or container was started. The scratchpad entries are removed at run end.
 - **Second export, 08:4xZ.** The first export was removed at the first hand-back, so the reads for "Amended dispositions" used a second `git archive` export of `4dcbf7d` with its own offline install (exit 0), also in the scratchpad and also removed. Nothing was built or run from it.
+- **Third export, 08:5xZ.** For the three added keys: another `git archive` export of `4dcbf7d` with its own offline install (exit 0) and one production build (`out/next-build-2-4dcbf7d.log`, exit 0), in the scratchpad and removed afterwards. A first marker for the js-cookie 2.2.1 copy, the string getJSON, matched `guildWidgetJSON` in discord-api-types; the recorded run uses `.getJSON=` and `noConflict`.
 - **Record check at session start.** `node tools/check-repo.js` reported one new failure, the brief's link to this document before it existed.
