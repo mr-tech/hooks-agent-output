@@ -3,7 +3,7 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "Handoff at 3970bd50 after code review Round 1 (CR-1, CR-2 fixed); the teardown-time write ruled a stated limit. Re-review and QA Phase 2 owed."
+Status-Detail: "Code review REJECTED at 3970bd50 on CR-4; the next round (CR-4, the Discord-host block and the network-log reconciliation) per steering block 2026-11-29T11:24:01Z. Resumption State current."
 Handoff-At: 3970bd50 — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
@@ -456,26 +456,41 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
 
 ## Resumption State
 
-Written 2026-11-29T09:51Z for a `/clear` steering asked for (prefix past its threshold). **Spent** 2026-11-29T09:58Z: its next act
-was done (Changelog, 09:58); kept as history.
+Written 2026-11-29T11:25Z for a `/clear` steering asked for (309K prefix). The earlier Resumption State (09:51Z) was spent at 09:58Z and
+is replaced by this one.
 
-- **Next act:** read steering's ruling on the two findings, `steering/walk-harness-production-writes-rulings.md`, block
-  2026-11-29T09:50:59Z (record `ec84bef4`; its commit subject reads "relative Node-side send in sc[ope]…"), and act on it. Where
-  it rules finding 1 in scope: the change in `api.fetch` is to send the URL the guard judged when `target` is a string
-  (`send(isUrl ? url : target, …)` on both the GET and the write path), with a case that asserts the relative write reaches
-  `127.0.0.2` (`state.posts` holds `POST 127.0.0.2/api/rel`) seen red at `cb3c25f2` first, a negative control for it run through
-  `verification/walk-harness-production-writes/controls-driver.py`, and the GET-path change compared against the base. Then
-  re-commit, set `Handoff-At`, flip `Status` back from `Blocked`, and send steering the spawn cue for code review. Follow the
-  block for finding 2.
-- **Done:** items 1–5 built and committed (`5d247eda`, `cb3c25f2`); the red run, the green runs, 73 controls, mutant-gen and
-  reruns recorded (Test section); the document at `c2a16d2d`, the cited verification files at `eae416eb`. `BLOCKED:` sent to
-  `steering-hooks-cleanup` 09:49Z (msg `49d77961`); answered by the block above.
-- **Tree:** record `master`, HEAD `ec84bef4` at writing (steering's commit). No uncommitted or locally mutated file on the chain's
-  paths; nothing to restore.
-- **Unrecorded evidence:** none. The scratchpad holds the probes the Diagnosis names (`probe/`: `beacon.js`, `cdp.js`,
-  `first.js`, `popup2.js`, `fix.js`, `refresh2.js`, `order.js`, `cont.js`, `cont2.js`, `rel.js`), kept until run end. Their
-  outputs are quoted in the Diagnosis.
-- **Not yet done at run end:** the two tool files' markers go from `pending review at 8545c8fc` to `reviewed` after QA Phase 2.
+- **Next act:** `steering/walk-harness-production-writes-rulings.md`, block 2026-11-29T11:24:01Z (record `90bd1d53`), read whole, with
+  `architecture/walk-harness-production-writes-architecture-findings.md` (`76f42930`) read whole, its hazards binding and its
+  Instrument section the closing test. Scope, in `tools/walk-harness/`:
+  - AR-2: interception first, then the step gets a fresh page, and pre-existing pages are closed.
+  - (a) Chrome's Discord API hosts blocked by a resolver rule merged into Playwright's switches, with each write `judge` allows sent by
+    the harness itself.
+  - (b) Each run's count reconciled against a Chrome network log, an unseen non-GET failing the run. The log sits outside `<out>`, is
+    private, has tokens hidden, and is deleted on every exit path.
+
+  Then re-review at the new `Handoff-At`, the architect's read of the delta (AR-1, AR-3), and QA Phase 2. A third code-review rejection
+  caps the chain.
+- **CR-4** (code review sub-entry at `3970bd50`, REJECTED, `code-review/walk-harness-production-writes-code-review.md` at `001981df`,
+  "Round 1 sub-entry"): in a persistent context the first page's initial `about:blank` exists before `Fetch.enable` on the browser
+  target, so its beacon, its popups' and its iframe's leave uncounted; this round's removal of the per-page re-enable caused it.
+  Probe: `verification/walk-harness-production-writes/code-review/re-review-3970bd50/attack2.js`, `ATTACK_PERSISTENT=1`.
+- **Done this round, before the hold (11:11:18Z):**
+  - **The red case, uncommitted** in `tools/walkHarness.test.js` (the only uncommitted chain file): "counts the writes of the step's
+    first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a
+    persistent context" (`BLANK_FORMS`; `unseenWrites` gained a `table` argument). Against `3970bd50` it was red: 0 counted where 4,
+    every foreign write delivered (`verification/walk-harness-production-writes/cr4-held/blank-forms-red-at-3970bd50.*`; that run
+    stopped at the first context, as the case gathers per context; the full both-context red is owed at the round).
+  - **The remedy, tried once:** variant (a), the step page opened after the interception (`const stale = context.pages(); const page =
+    await context.newPage(); for (const p of stale) await p.close();` in place of `context.pages()[0] || newPage()`). It ran in a
+    scratch export only, through `attack2.js` in a persistent context: 19 of 25 forms run before the hold, the blank, popup and iframe
+    forms among them, each counted 1, none delivered (`cr4-held/attack2-variant-a-persistent-partial.stdout`). Variant (b), the old
+    per-page re-enable after the browser-target enable, and both clean runs were not measured. The double-count question is open.
+- **Tree:** record `master`, HEAD at this commit; source tip `3970bd50`. Uncommitted: `tools/walkHarness.test.js`, the red case above.
+  Nothing locally mutated beyond it; no shared-tree file needs restoring.
+- **Unrecorded evidence:** none outside `cr4-held/`. Scratchpad: nothing kept (the run driver `run.py` is a 12-line Popen with
+  `start_new_session` and a `killpg` at 300 s, written to files; rewrite it if needed).
+- **Questions out:** none. Steering's hold (11:11:18Z) was lifted by its selection block 11:24:01Z.
+- **Not yet done at run end:** the two tool files' `pending review at 8545c8fc` markers go to `reviewed` after QA Phase 2.
 
 ## Changelog
 
@@ -489,3 +504,4 @@ was done (Changelog, 09:58); kept as history.
 | 2026-11-29T09:58 | Resumed on the ruling: finding 1 built (case tightened, red at `cb3c25f2`, green 3 of 3, K39 killed), committed `5fe0955c`; finding 2 routed to `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`; `Handoff-At: 5fe0955c`, Status `Active`. Resumption State marked spent. |
 | 2026-11-29T11:01 | Code review Round 1 REJECTED at `5fe0955c`; on steering's block 2026-11-29T10:11:36Z, CR-1 fixed by one browser-target interception (`652cd9f2`) and CR-2 by encoded-spelling hiding; K45's survivor closed by a case (`3970bd50`); 12 controls, 9 generated mutants and the review's 20 attacks recorded; one finding to steering. `Handoff-At: 3970bd50`. |
 | 2026-11-29T11:05 | Steering's ruling recorded (block 2026-11-29T11:04:42Z): found-on-the-way item 3 a stated limit, item 4 no action. |
+| 2026-11-29T11:25 | Code review sub-entry at `3970bd50` REJECTED on CR-4 (`001981df`); red case written (uncommitted), one remedy probed; held by steering 11:11:18Z, then the round widened by his selection (block 11:24:01Z); Resumption State written for a `/clear`. |
