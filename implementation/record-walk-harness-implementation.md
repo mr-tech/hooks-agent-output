@@ -3,8 +3,8 @@ ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
 Status: Active
-Status-Detail: "QAF-1..3 (QA Failed at 1cc5148; in scope on steering's ruling 2026-11-29T02:51:24Z) fixed at 794f0c7 and handed to code review. Owed: the reviewer's read of the delta, QA's refresh pass with the effort-final guard sweep, steering's push. REVIEW stays 'pending review at cca9ef4b' until QA's verdict."
-Handoff-At: 794f0c7 — repos=agent-output; source tip of the QAF-1..3 delta, over 1cc5148; this document and verification/record-walk-harness/qaf/ committed after it
+Status-Detail: "CR-5 (a stated limit on steering's ruling 2026-11-29T03:26:13Z) recorded in the usage header at e8971d5, over 794f0c7 (QAF-1..3, approved with comments at e31e04b3), and handed to code review. Owed: the reviewer's read of the delta, QA's refresh pass with the effort-final guard sweep, steering's push. REVIEW stays 'pending review at cca9ef4b' until QA's verdict."
+Handoff-At: e8971d5 — repos=agent-output; source tip of the CR-5 header delta, over 794f0c7; this document and verification/record-walk-harness/cr5/ committed after it
 Origin-Chain: none
 ---
 
@@ -390,12 +390,26 @@ at `794f0c7`: **2 of 2 KILLED** (`qaf/mutant-gen-run/table.json`). No survivors.
 editor walk passes 8/8. Header `production: true`, served `https://hooks.gg/` 200, `writes` `{"count":0,"requests":[]}`.
 Neither shipped step file installs a route or calls `browser()`.
 
+### CR-5 (code review sub-entry at `794f0c7`, LOW; a stated limit on steering's ruling, block 2026-11-29T03:26:13Z)
+
+Commit: `e8971d5` over `794f0c7`: in `walk-harness.js`, usage-header text only (+3 −2), and in `walkHarness.test.js`, +1
+assertion. No other source change, per the ruling. The "Not seen:" entry now names a step that goes around the `ctx`
+objects on purpose: their private, underscore-named members, or a method called through their prototype
+(`Object.getPrototypeOf(context).route.call(context, ...)`), which the refusals do not reach.
+
+**Case**: the `--help` case also asserts `Not seen:[\s\S]*a method called through their prototype`. **Red at `794f0c7`**
+(an export of `794f0c7` `tools/` with `e8971d5`'s test file, standing set): tests 77, pass 72, skipped 4, **fail 1**, exit 1,
+the `--help` case failing as an `AssertionError` (`cr5/red-at-794f0c7-standing.out`). That red run is the negative control
+of the one claimed behaviour, the header text. **Green at `e8971d5`**: standing 77 (73 pass, 4 skipped), exit 0
+(`cr5/standing-at-e8971d5.out`); timed 77/77, exit 0 (`cr5/timed-at-e8971d5.out`, the working tree identical to the
+commit). Neither a mutant-gen run, controls beyond the red run, nor a live run applies, because no code path changed.
+
 ## Verification
 
 | Check | Result |
 |---|---|
-| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0. At `1cc5148` (CR-4): tests 73, pass 69, skipped 4, fail 0, exit 0 (`cr4/standing-at-1cc5148.out`). At `794f0c7` (QAF-1..3): tests 77, pass 73, skipped 4, fail 0, exit 0 (`qaf/standing-at-794f0c7.out`) |
-| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run); at `1cc5148` 73/73, exit 0, before the commit and again as each shard's control run; at `794f0c7` 77/77, exit 0, before the commit and as each shard's control run |
+| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0. At `1cc5148` (CR-4): tests 73, pass 69, skipped 4, fail 0, exit 0 (`cr4/standing-at-1cc5148.out`). At `794f0c7` (QAF-1..3): tests 77, pass 73, skipped 4, fail 0, exit 0 (`qaf/standing-at-794f0c7.out`). At `e8971d5` (CR-5): tests 77, pass 73, skipped 4, fail 0, exit 0 (`cr5/standing-at-e8971d5.out`) |
+| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run); at `1cc5148` 73/73, exit 0, before the commit and again as each shard's control run; at `794f0c7` 77/77, exit 0, before the commit and as each shard's control run; at `e8971d5` 77/77, exit 0 |
 | The record's other tool tests | `recordEntrypoints.test.js` 15/15, `uatLocalStack.test.js` 111/111, `websiteDependencyAudit.test.js` 27/27, each exit 0. None of their files or subjects changed in this chain (last changed `fdab24b`, `b77bea8`, `b77bea8`) |
 | Build | None: a Node script, no build step. `node --check` on all four `.js` files: ok |
 | Lint | QAF-1..3: `convention-check.js --since=1cc5148a`, exit 0, 0 FAIL, 0 CANDIDATE, both changed files SKIP (record exempt), so **unchecked** by it; `comment-gate.js . --tests --files` over both, "clean"; `node --check walk-harness.js` ok. The delta adds no comment; the CDP case's poll is conditional, not a fixed wait. CR-4: `convention-check.js --since=eeff6cb`, exit 0, 0 FAIL, 0 CANDIDATE, both changed `.js` files SKIP "under a record repository — exempt from every check", so **unchecked** by it, as before. The delta adds no comment and no fixed wait. Before CR-4: no eslint config in the record. `convention-check.js --since=cca9ef4b`: 0 files examined, every file SKIP "under a record repository — exempt from every check". **Unchecked** by that tool: test naming, fixed-wait candidates, eslint. Run directly instead: `comment-gate.js . --tests --files` over the four files, "clean". Fixed waits, dispositioned by hand: `access-two-account.js` 8 s (B-1's observation window) and `editor-signed-out.js` W8 1.5 s (observes that the dialog stays open); the step-timeout case's 1 s is behind the timed flag |
@@ -425,8 +439,8 @@ None: a record tool. No product surface changes.
 
 ## Handoff
 
-- **SHA:** `794f0c7` on the record's `master`, the QAF-1..3 delta over `1cc5148` (diff `1cc5148..794f0c7 -- tools`; the whole chain `cca9ef4b..794f0c7 -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1), `1cc5148` (CR-4). This document and `verification/record-walk-harness/qaf/` are committed after it and change no source. One site beyond QA's three, `context.newCDPSession`, is in the delta, measured and inside the ruled bound (Test, QAF-1..3).
-- **Reviews:** `code-reviewer-record-walk-harness` (live, sent the QAF delta by SendMessage), then `qa-record-walk-harness`'s refresh pass with the effort-final guard sweep (steering's ruling, 02:51:24Z). The tool adds well over 20 production lines.
+- **SHA:** `e8971d5` on the record's `master`, the CR-5 header delta over `794f0c7` (diff `794f0c7..e8971d5 -- tools`; the whole chain `cca9ef4b..e8971d5 -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1), `1cc5148` (CR-4), `794f0c7` (QAF-1..3; it includes `context.newCDPSession`, which steering ruled inside the bound at 03:26:13Z). This document and `verification/record-walk-harness/cr5/` are committed after it and change no source.
+- **Reviews:** `code-reviewer-record-walk-harness` (live, sent the CR-5 delta by SendMessage), then `qa-record-walk-harness`'s refresh pass with the effort-final guard sweep at this SHA (steering's rulings, 02:51:24Z and 03:26:13Z). The tool adds well over 20 production lines.
 - **Merges:** nothing to merge. The chain builds on `master` (brief, duty 1 negated). The release act is steering's push of the record's `master`, which deploys nothing (no workflow directory; rulings block 22:39:56Z).
 - **After QA Phase 2 passes:** a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
 - **Not mine to settle:** OQ-4, the owner's word on scripted production writes. Until he gives it, the harness fails any production run at its first write, and the access walk can only be run on a message account 2 already owns.
@@ -448,3 +462,4 @@ owner's media rule.
 | 2026-11-29T02:37 | fixer-record-walk-harness | CR-4 (steering's ruling 02:18:21Z): the Node-side non-GET does not follow redirects, a 3xx to a blocked host is a refused write, and the header names the browser hop as not seen, at `1cc5148`. Owed cases red at `eeff6cb` (3 fail); controls 10/10 killed; one live production run. Handed to code review at `1cc5148`. A shell (heredoc) write of this document, made before the record-write gate refused a later one, disclosed in Verification. |
 | 2026-11-29T02:50 | fixer-record-walk-harness | QA Phase 2 Failed at `1cc5148` (QAF-1..3, `qa/record-walk-harness-qa.md` at `766aa89c`), received by message. These are further sites of the 01:31:32Z property, and no recorded ruling names them in scope yet. `BLOCKED:` to steering for that ruling. Status Blocked; no source touched. |
 | 2026-11-29T03:21 | fixer-record-walk-harness | QAF-1..3 (in scope on steering's ruling 02:51:24Z) fixed at `794f0c7`: a step's routing calls and `newCDPSession` are refused, `context.browser()` is null, and a production run decides Discord writes by host. `newCDPSession` was measured as a further escape inside the ruled bound. Owed cases red at `1cc5148` (6 fail); controls 12/12 and mutant-gen 2/2 killed; QA's probe re-run nothing received; one live production run. Status Active; handed to code review at `794f0c7`. One gate refusal re-issued to its true target, disclosed in Verification. |
+| 2026-11-29T03:30 | fixer-record-walk-harness | CR-5 (a stated limit on steering's ruling 03:26:13Z): the usage header's "Not seen:" names a method called through the prototype, at `e8971d5`, header only. The `--help` assertion was red at `794f0c7` (1 fail) and is green at `e8971d5`. Handed to code review at `e8971d5`. |

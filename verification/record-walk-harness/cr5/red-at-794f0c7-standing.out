@@ -1,0 +1,174 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.723142ms)
+  ✔ refuses an installed version that differs from the pin (0.672351ms)
+  ✔ refuses a pin that is a range (0.372267ms)
+  ✔ refuses when playwright-core is not installed (0.329253ms)
+  ✔ holds its own pin in the lockfile, installed (0.261212ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.032764ms)
+✔ walk-harness pin check (191.1596ms)
+▶ walk-harness arguments
+  ✖ prints its usage with the review state and exits 0 on --help (37.970353ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (67.591846ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.7964ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (1.34108ms)
+  ✔ reads the value flags and refuses a flag with no value (0.22227ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.210166ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.378499ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.377369ms)
+✖ walk-harness arguments (109.71029ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (2.410708ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.474219ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.472188ms)
+  ✔ refuses a step file whose params are not given (0.89073ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.440071ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.457844ms)
+  ✔ runs a step with no mode in every mode (0.330954ms)
+  ✔ loads both first step files in each mode they declare (1.179621ms)
+  ✔ makes an out directory whose parents do not exist yet (1004.669562ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (2.80012ms)
+✔ walk-harness step files (1015.729396ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (1.382284ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.618674ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.288181ms)
+  ✔ writes status unavailable and exits 3 from the command line (51.058867ms)
+  ✔ runs a clean context signed out and records the header (655.807947ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (532.101807ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (642.574835ms)
+  ✔ reports a browser that will not launch as a stopped run (3.064612ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (553.363937ms)
+  ✔ stops before any step when the session cannot be read (640.03086ms)
+  ✔ stops before any step when the base does not answer (540.430168ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (583.850471ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.612682ms)
+  ✔ names a holder only for a live chrome on that profile (12.108186ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (5.081901ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (736.754716ms)
+  ✔ counts a write a service worker makes for the page (681.386738ms)
+✔ walk-harness launch modes (5641.655335ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (605.828663ms)
+  ✔ keeps evidence inside the out directory whatever the step id (695.299047ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (566.343512ms)
+  ✔ stops on a human check in a page the walk opens (612.761316ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (709.465815ms)
+  ✔ stops on a Discord sign-in page it did not expect (577.227792ms)
+  ﹣ stops the run at a step that outlives its timeout (0.105203ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (816.533819ms)
+  ✔ keeps the first 300 characters of the first line of a step error (561.621458ms)
+  ✔ records a capture that fails on a run that has not stopped (517.527981ms)
+  ✔ fails the run when only a later step fails (644.658006ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (2000.605452ms)
+✔ walk-harness steps and stops (8309.1789ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.121948ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.276497ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (668.581767ms)
+  ✔ fails the owner run when the message read carries no marker (665.088164ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.115637ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.075553ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✔ the two-account access step file (1334.069597ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (766.552511ms)
+  ✔ counts a write to another origin with its host, and lets it through (716.766099ms)
+  ✔ reads a production base written with a trailing dot as production and aborts its write (763.60417ms)
+  ✔ aborts a write to a second production host on a production run (663.669221ms)
+  ✔ aborts a write on the production host a base redirects to (639.867248ms)
+  ✔ aborts a write to a production host from a run on a local base (531.930485ms)
+  ✔ aborts the site's write to Discord's API on a production run (540.267563ms)
+  ✔ reads a run whose base redirects to production as a production run (623.825433ms)
+  ✔ counts a write to Discord's API off production and lets it through (1052.475203ms)
+  ✔ counts a step's Node-side writes off production and lets them through (688.578862ms)
+  ✔ refuses a step's Node-side write to a production host before it is sent (497.705372ms)
+  ✔ refuses a step's Node-side write that a redirect carries to a production host (534.892108ms)
+  ✔ returns a step's Node-side write redirected off production to the step unfollowed (711.692334ms)
+  ✔ lets a step's Node-side write through whose non-redirect answer names a production Location (608.995542ms)
+  ✔ aborts a production run's write to a Discord host whatever its API path is spelled (1144.015579ms)
+  ✔ refuses a step's route installs and removals, so a production write still meets the guard (720.051214ms)
+  ✔ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (828.084531ms)
+  ✔ gives a step no CDP session to open a page around the guard (773.322629ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (713.635639ms)
+✔ walk-harness write counter (13521.908231ms)
+ℹ tests 77
+ℹ suites 8
+ℹ pass 72
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 30257.780769
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:215:3
+✖ prints its usage with the review state and exits 0 on --help (37.970353ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Not seen:[\s\S]*a method called through their prototype/. Input:
+  
+  'Review state: pending review at cca9ef4b\n' +
+    '\n' +
+    'Usage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>\n' +
+    '  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]\n' +
+    '\n' +
+    'Runs one step file against one base URL in one launch mode and writes <out>/result.json: one row per step\n' +
+    '(pass or fail, what was observed, its evidence path) under a header that records the served URL read and\n' +
+    'its status (and the commit, where --served-commit names it; no agent can read the commit a host serves),\n' +
+    "the sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the\n" +
+    'playwright-core and browser versions. <out> must not exist or be empty.\n' +
+    '\n' +
+    'Modes:\n' +
+    '  signed-out      a fresh, empty browser context; headless unless --headed.\n' +
+    "  kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.\n" +
+    '  second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.\n' +
+    '                  With none, the run writes status "unavailable" and exits 3.\n' +
+    'Headed runs use $DISPLAY, or :0 when it is unset.\n' +
+    '\n' +
+    'Before any step the run reads the session and stops when its state is not the one the step file declares\n' +
+    'for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord\n' +
+    'login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand.\n' +
+    '\n' +
+    'Writes: every non-GET the run makes is counted and listed with its host, from the browser to any origin\n' +
+    "and from a step's Node-side requests (context.request, page.request). A host is read lowercased with any\n" +
+    'trailing dot dropped. Any write to a production host (hooks.gg or a subdomain) is aborted\n' +
+    'before it leaves, on any run, and fails the run. On a production run (the base, or where it lands after\n' +
+    'redirects, is a production host) any write to a Discord host (discord.com, discordapp.com or a subdomain), whatever\n' +
+    "its path, is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a\n" +
+    '3xx whose Location is a host a write there would be aborted for fails the run as a refused write. The guard\n' +
+    "rests on the harness's own route, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll, on the\n" +
+    'context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.\n' +
+    "Not seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write\n" +
+    "onward is judged by the write's first URL alone); code a step file runs outside the Playwright objects ctx hands\n" +
+    "it (its own require of http, https, net or child_process, or any process it starts) and a step's use of their\n" +
+    'private, underscore-named members.\n' +
+    '\n' +
+    'Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in\n' +
+    'tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome\n' +
+    'holds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.\n' +
+    '\n' +
+    'Exit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.\n' +
+    '\n' +
+    'Step file: a CommonJS module exporting\n' +
+    '  { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],\n' +
+    '    steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }\n' +
+    'A step that names a mode runs only in that mode; params are required. ctx holds page, context, base,\n' +
+    "url(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,\n" +
+    'returning { status, body }) and shot(name) (a screenshot into <out>, returning its path).\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/5daa76bc-9dd6-4624-9a28-7701a4ece5f6/scratchpad/red-794f0c7/tools/walkHarness.test.js:221:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `Review state: pending review at cca9ef4b\n\nUsage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>\n  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]\n\nRuns one step file against one base URL in one launch mode and writes <out>/result.json: one row per step\n(pass or fail, what was observed, its evidence path) under a header that records the served URL read and\nits status (and the commit, where --served-commit names it; no agent can read the commit a host serves),\nthe sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the\nplaywright-core and browser versions. <out> must not exist or be empty.\n\nModes:\n  signed-out      a fresh, empty browser context; headless unless --headed.\n  kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.\n  second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.\n                  With none, the run writes status "unavailable" and exits 3.\nHeaded runs use $DISPLAY, or :0 when it is unset.\n\nBefore any step the run reads the session and stops when its state is not the one the step file declares\nfor the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord\nlogin or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand.\n\nWrites: every non-GET the run makes is counted and listed with its host, from the browser to any origin\nand from a step's Node-side requests (context.request, page.request). A host is read lowercased with any\ntrailing dot dropped. Any write to a production host (hooks.gg or a subdomain) is aborted\nbefore it leaves, on any run, and fails the run. On a production run (the base, or where it lands after\nredirects, is a production host) any write to a Discord host (discord.com, discordapp.com or a subdomain), whatever\nits path, is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a\n3xx whose Location is a host a write there would be aborted for fails the run as a refused write. The guard\nrests on the harness's own route, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll, on the\ncontext or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.\nNot seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write\nonward is judged by the write's first URL alone); code a step file runs outside the Playwright objects ctx hands\nit (its own require of http, https, net or child_process, or any process it starts) and a step's use of their\nprivate, underscore-named members.\n\nRefuses to start (exit 2) when the installed playwright-core differs from the exact pin in\ntools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome\nholds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.\n\nExit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.\n\nStep file: a CommonJS module exporting\n  { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],\n    steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }\nA step that names a mode runs only in that mode; params are required. ctx holds page, context, base,\nurl(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,\nreturning { status, body }) and shot(name) (a screenshot into <out>, returning its path).\n`,
+    expected: /Not seen:[\s\S]*a method called through their prototype/,
+    operator: 'match',
+    diff: 'simple'
+  }
