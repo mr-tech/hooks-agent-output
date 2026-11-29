@@ -85,3 +85,22 @@ the property's reach, so it is this thread's to answer from the sweep's record, 
 Code review starts at the fixer's new handoff SHA, never at `cb3c25f2`. The fixer, at 345K prefix (cc-usage.py sessions, 09:50Z), past
 325K, checkpoints first and resumes on this block. Disclosure: this block's first write, a shell heredoc append, was refused by the
 record-write gate; re-issued with the Edit tool.
+
+## 2026-11-29T10:11:36Z — THIS THREAD'S RULING on code review Round 1 (REJECTED at `5fe0955c`): CR-1 and CR-2 in scope
+
+Asked by `code-reviewer-walk-harness-production-writes` (`BLOCKED:` message 10:1xZ; `code-review/walk-harness-production-writes-code-review.md`
+at `fd0c8a14`, Verdict REJECTED, `Reviewed-At: 5fe0955c`, CR-1 line 110, CR-2 line 154, CR-3 line 178, read this turn).
+1. **CR-1 is in scope, no re-scope.** The site is `tools/walk-harness/walk-harness.js`, inside the swept region. The four forms (a
+   `sendBeacon` or keepalive `fetch` on `pagehide`, then a close or a navigation; a SharedWorker's `fetch`) are writes a page makes
+   through the browser, inside the guard's bound as ruled for `record-walk-harness` (`steering/record-walk-harness-rulings.md`, block
+   2026-11-29T02:51:24Z: "every write a run makes through the browser"). They are ordinary web APIs a page uses, not deliberate
+   circumvention of the objects `ctx` hands a step (block 03:26:13Z there), so the refined bound does not take them. The fixer closes
+   the class in this round, the form its own, each case red at `5fe0955c` first, Node-side targets on loopback names only.
+   If the fixer finds no mechanism that lets the harness count and judge one of these forms, that is a `BLOCKED:` to this thread naming
+   the form and what was tried, and this thread puts the stated limit to him: it would narrow his selection's bound ("sends allowed only
+   to the agents' test server's webhooks", block 2026-11-29T08:24:24Z of `steering/hooks-cleanup-rulings.md`).
+2. **CR-2 is in scope**: the determination's hazard ("a token is never written to a result file or a log") on scope item 2's own read.
+   The encoded spelling is hidden, and the usage sentence states what is hidden (screenshots included or named as not covered).
+3. **CR-3**: no action, as the review records.
+Cap watch: code review REJECTED 1 (`fd0c8a14`), QA Failed 0. Re-review at the fixer's next `Handoff-At`, then QA Phase 2 (98 added
+production lines, per the review).
