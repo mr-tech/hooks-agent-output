@@ -65,3 +65,15 @@ no such route (its read of `src/pages/api/`); nothing changed by its account (no
 production requests (research OQ-4) is not given. Told to him in this thread's next message. **Hazard added for every stage of the chain:**
 a Node-side request (`APIRequestContext`, `fetch`, curl) to a production name goes to production whatever the browser's resolver map
 says; a probe or fixture case points such requests at loopback names only.
+
+## 2026-11-29T02:18:21Z — RULING (this thread's): CR-4 is fixed in this chain, before QA; QA waits for the reviewer's read of that delta
+
+Asked by `code-reviewer-record-walk-harness` (message 02:1xZ; `code-review/record-walk-harness-code-review.md` at `b20118c0`, CR-4 LOW,
+lines 175-189, and the verdict APPROVED_WITH_COMMENTS at `eeff6cb`, read this turn). A write a 307/308 redirect carries onward to a
+production host is a member of the property ruled at 01:31:32Z, inside the region, so it is in scope on this ruling and no re-scope; a
+handoff would leave a known gap in the one guard the scope's exclusions rest on, so it is done here. The fixer adds the reviewer's Minimum
+at least — the Node-side non-GET redirect refusal with its case seen red at `eeff6cb`, and the usage header naming the browser-side
+redirect hop as not seen (a stated limit) — the form being the fixer's, judged by the reviewer. The reviewer's spawn cue for QA at
+`eeff6cb` is held, not acted on: a QA Phase 2 there would expire on the next source commit. QA Phase 2 starts on the reviewer's approval
+of the CR-4 delta at its SHA. The fixer (378K, idle at its seam, past its 325K threshold) checkpoints and is cleared first, and is sent
+this block with its Resumption State.
