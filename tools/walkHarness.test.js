@@ -1347,7 +1347,7 @@ describe('walk-harness write counter', () => {
         const fs = require('node:fs'); const path = require('node:path');
         const log = require(${JSON.stringify(OWN_NET_LOG)})();
         const dir = log && path.dirname(log);
-        await c.page.goto(c.url('/')); await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).catch(() => {}), ${JSON.stringify(target)});
+        await c.page.goto(c.url('/')); await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).catch(() => {}), ${JSON.stringify(target)}).catch(() => {});
         return { pass: true, observed: dir && [dir, (fs.statSync(dir).mode & 0o777).toString(8), fs.readdirSync(dir)] }; } }`);
       const o = opts(f);
       const r = await harness.runWalk(o, internal());
