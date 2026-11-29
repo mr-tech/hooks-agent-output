@@ -23,3 +23,7 @@ Thumbs.db
 # looks committed and is not. Owner's selection 2026-11-28 (steering/hooks-cleanup-rulings.md,
 # block 2026-11-28T21:39:03Z).
 !verification/**/*.log
+# Python bytecode: two tracked .pyc files made mutation-run.py refuse this record
+# (retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md).
+__pycache__/
+*.pyc
