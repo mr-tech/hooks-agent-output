@@ -2,8 +2,8 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Status: Active
-Status-Detail: "CR-4 (steering's ruling 2026-11-29T02:18:21Z) handed to code review at 1cc5148, a further Round 1 sub-entry over eeff6cb. Owed: the reviewer's read of the CR-4 delta, QA Phase 2, steering's push. REVIEW stays 'pending review at cca9ef4b' until QA Phase 2's verdict."
+Status: Blocked
+Status-Detail: "QA Phase 2 Failed at 1cc5148 (qa/record-walk-harness-qa.md at 766aa89c): QAF-1 MEDIUM, QAF-2 LOW, QAF-3 LOW, further sites of the write-guard property ruled at 01:31:32Z. BLOCKED: to steering for a scope ruling naming them in this chain or routing them out; no source change until it is recorded. CR-4 was approved at 1cc5148 (7d9d885f). REVIEW stays 'pending review at cca9ef4b'."
 Handoff-At: 1cc5148 — repos=agent-output; source tip of the CR-4 delta, over eeff6cb; this document and verification/record-walk-harness/cr4/ committed after it
 Origin-Chain: none
 ---
@@ -352,3 +352,4 @@ captures under `verification/record-walk-harness/cr4/` stay untracked under the 
 | 2026-11-29T02:13 | fixer-record-walk-harness | Round 1 (code review at `1a2e75a`, REJECTED): CR-1, CR-2 (in scope on steering's ruling 01:31:32Z) and CR-3 fixed at `9a37183`..`eeff6cb`; owed cases red at `3507a7c`; round controls 17/17 killed; live runs repeated. Diagnosis "Writes" and "Residue in production" corrected in place. One commit (`fd59d11`) made over a red run, disclosed. Handed back at `eeff6cb`. |
 | 2026-11-29T02:19 | fixer-record-walk-harness | Checkpoint at steering's request: Resumption State written (next: CR-4, steering's ruling at `c032dbf`). |
 | 2026-11-29T02:37 | fixer-record-walk-harness | CR-4 (steering's ruling 02:18:21Z): the Node-side non-GET does not follow redirects, a 3xx to a blocked host is a refused write, and the header names the browser hop as not seen, at `1cc5148`. Owed cases red at `eeff6cb` (3 fail); controls 10/10 killed; one live production run. Handed to code review at `1cc5148`. A shell (heredoc) write of this document, made before the record-write gate refused a later one, disclosed in Verification. |
+| 2026-11-29T02:50 | fixer-record-walk-harness | QA Phase 2 Failed at `1cc5148` (QAF-1..3, `qa/record-walk-harness-qa.md` at `766aa89c`), received by message. These are further sites of the 01:31:32Z property, and no recorded ruling names them in scope yet. `BLOCKED:` to steering for that ruling. Status Blocked; no source touched. |
