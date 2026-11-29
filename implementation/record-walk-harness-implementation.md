@@ -3,7 +3,7 @@ ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
 Status: Active
-Status-Detail: "QA's refresh 2 failed at 436ca7c (qa/record-walk-harness-qa.md at 85dceff1): QAF-6 and QAF-7, both LOW, fixed at f591102 and handed to code review. Owed: the reviewer's read of the delta, QA's re-run of both, its sweep of this round's production diff, then steering's push. REVIEW stays 'pending review at cca9ef4b' until QA's verdict."
+Status-Detail: "QA Complete at f591102 (qa/record-walk-harness-qa.md, Phase 2 refresh 3, at b7859e1e). REVIEW markers set to 'reviewed' at 17fe01ba (marker-only). Owed: steering's push of the record's master."
 Handoff-At: f591102 — repos=agent-output; source tip of the QAF-6/7 delta, over 436ca7c; this document and verification/record-walk-harness/qaf67/ committed after it
 Origin-Chain: none
 ---
@@ -574,10 +574,12 @@ None: a record tool. No product surface changes.
 - **SHA:** `f591102` on the record's `master`, the QAF-6/7 delta over `436ca7c` (diff `436ca7c..f591102 -- tools`, three commits; the whole chain `cca9ef4b..f591102 -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1), `1cc5148` (CR-4), `794f0c7` (QAF-1..3; it includes `context.newCDPSession`, which steering ruled inside the bound at 03:26:13Z), `e8971d5` (CR-5), `436ca7c` (QAF-4/5). This document and `verification/record-walk-harness/qaf67/` are committed after it and change no source.
 - **Reviews:** `code-reviewer-record-walk-harness` (live, sent the QAF-6/7 delta by SendMessage), then `qa-record-walk-harness`'s re-run of both, its sweep of this round's production diff and its close of the pass's Assumption Not Checked. The tool adds well over 20 production lines.
 - **Merges:** nothing to merge. The chain builds on `master` (brief, duty 1 negated). The release act is steering's push of the record's `master`, which deploys nothing (no workflow directory; rulings block 22:39:56Z).
-- **After QA Phase 2 passes:** a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
+- **After QA Phase 2 passes:** done at `17fe01ba`, after QA Complete at `f591102` (`b7859e1e`). That commit changed only the three marker lines (`git diff --numstat` 1/1 on each file). Before committing, the suite was run at the edited tree: `node --test --test-timeout=60000 tools/walkHarness.test.js` gave tests 83, pass 79, fail 0, skipped 4, exit 0, the same as QA's. `--help` prints `Review state: reviewed`, and `check-repo` PASS. The planned change was a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
 - **Not mine to settle:** OQ-4, the owner's word on scripted production writes. Until he gives it, the harness fails any production run at its first write, and the access walk can only be run on a message account 2 already owns.
 
 ## Resumption State
+
+**Superseded 2026-11-29T07:54.** QA PASS arrived and the marker commit is made at `17fe01ba`; steering has been sent its cue. Nothing is owed from me. The text below is the 06:49 state, kept as written.
 
 Written at steering's checkpoint request (2026-11-29T06:49), idle at a seam.
 
@@ -630,3 +632,4 @@ Written at steering's checkpoint request (2026-11-29T06:49), idle at a seam.
 | 2026-11-29T04:36 | fixer-record-walk-harness | QA's refresh Failed at `e8971d5` (QAF-4, QAF-5). Both fixed at `436ca7c`. QAF-4: a joined holder cmdline is read as space-separated; its case uses a real Playwright holder and was red at `e8971d5` (1 fail). QAF-5: cases for all 13 owed survivors. QA's owed mutants plus two holder controls: 16/16 killed. An unexplained flake of the fake-holder case, under three parallel shards, named as residue. Handed to code review at `436ca7c`. |
 | 2026-11-29T06:28 | fixer-record-walk-harness | QA's refresh 2 Failed at `436ca7c` (QAF-6, QAF-7, LOW). QAF-6: the fake holder exited 9 within ms, because Node read its flag as a bad option. That cause was found after a readiness wait (`7556117`, `450c3f5`) made the repetition worse. Fixed at `f591102` with the flag after `--`: 200 runs under load, 0 failing, against 17 at the base; holder mutants 3/3 killed. QAF-7: the editor walk's GOOD differs from the default avatar, and W4 asserts a change, at `7556117`. Live: shipped 8/8; cancel-at-W4 fails W4, W8 and W9; both new limbs controlled. The QAF-4/5 residue paragraph is corrected in place. Handed to code review at `f591102`. |
 | 2026-11-29T06:49 | fixer-record-walk-harness | Checkpoint at steering's request: Resumption State written (next: the marker-only commit after a QA PASS, or the next round's findings). |
+| 2026-11-29T07:54 | fixer-record-walk-harness | QA Complete at `f591102` (Phase 2 refresh 3, `b7859e1e`), received from QA by message and read in the QA document. `REVIEW` in `walk-harness.js` and the `review` field of both step files set to `reviewed` at `17fe01ba`, marker-only. Suite 83/79 pass/0 fail/4 skipped, exit 0; `check-repo` PASS. Steering sent its cue for the push. The stamp gate refused my first version of this row and of the Resumption State note, because I had typed an estimated 07:58. Both stamps were replaced with the clock's reading. That was a gate satisfied, and is disclosed here. |
