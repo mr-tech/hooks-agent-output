@@ -95,7 +95,7 @@ const id = ${JSON.stringify(FAKE_ID)};
 if (argv[0] === 'run') {
   const cid = argv[argv.indexOf('--cidfile') + 1];
   fs.writeFileSync(cid, id);
-  process.stdout.write(id + '\\n');
+  process.stdout.write((cfg.runOutput || id) + '\\n');
   process.exit(cfg.runExit || 0);
 }
 if (argv[0] === 'port') { process.stdout.write(cfg.portLine + '\\n'); process.exit(0); }
@@ -217,7 +217,7 @@ describe('pg-test-driver staging', () => {
     assert.ok(first.includes('postgres:16'));
     assert.strictEqual(first[first.indexOf('-p') + 1], '127.0.0.1::5432');
     const name = (argv) => argv[argv.indexOf('--name') + 1];
-    assert.match(name(first), /^pgtd-/);
+    assert.match(name(first), new RegExp(`^pgtd-${world.sha.slice(0, 7)}-[0-9]+$`));
     assert.notStrictEqual(name(first), name(second));
   });
 
@@ -227,35 +227,42 @@ describe('pg-test-driver staging', () => {
       const r = runTool(world);
       const removals = calls(r, 'rm');
       assert.deepStrictEqual(removals.map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
+      const record = JSON.parse(fs.readFileSync(path.join(r.out, 'run.json'), 'utf8'));
+      assert.deepStrictEqual(record.removed, { id: FAKE_ID, rmExit: 0, gone: true });
+      assert.strictEqual(record.exit, exit);
+      assert.strictEqual(r.stderr, '');
     }
   });
 
   it('removes the container by its id when the schema fails to apply, and runs no vitest', () => {
     configure(world, { docker: { applyExit: 3 } });
     const r = runTool(world);
-    assert.notStrictEqual(r.status, 0);
+    assert.strictEqual(r.status, 3);
+    assert.match(r.stderr, /schema apply failed/);
     assert.strictEqual(r.vitest.length, 0);
     assert.deepStrictEqual(calls(r, 'rm').map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
   });
 
-  it('removes the container by its id and stops vitest when the driver receives SIGTERM', async () => {
-    configure(world, { vitest: { hang: true } });
-    const out = scratch('pgtd-out-');
-    const child = spawn(process.execPath, toolArgs(world, out), { stdio: 'ignore' });
-    const exited = new Promise((resolve) => child.on('exit', (code, signal) => resolve({ code, signal })));
-    const started = path.join(world.fake, 'vitest.started');
-    const deadline = Date.now() + 30000;
-    while (!fs.existsSync(started) && Date.now() < deadline) {
-      await new Promise((resolve) => setImmediate(resolve));
+  it('removes the container by its id and stops vitest on SIGTERM, SIGINT and SIGHUP, exiting 128 plus the signal', async () => {
+    for (const [signal, expected] of [['SIGTERM', 143], ['SIGINT', 130], ['SIGHUP', 129]]) {
+      configure(world, { vitest: { hang: true } });
+      const out = scratch('pgtd-out-');
+      const child = spawn(process.execPath, toolArgs(world, out), { stdio: 'ignore' });
+      const exited = new Promise((resolve) => child.on('exit', (code, signal) => resolve({ code, signal })));
+      const started = path.join(world.fake, 'vitest.started');
+      const deadline = Date.now() + 30000;
+      while (!fs.existsSync(started) && Date.now() < deadline) {
+        await new Promise((resolve) => setImmediate(resolve));
+      }
+      assert.ok(fs.existsSync(started), 'vitest did not start');
+      const vitestPid = Number(fs.readFileSync(started, 'utf8'));
+      child.kill(signal);
+      const { code } = await exited;
+      assert.strictEqual(code, expected, signal);
+      const removals = readLog(path.join(world.fake, 'docker.log')).filter((c) => c.argv[0] === 'rm');
+      assert.deepStrictEqual(removals.map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
+      assert.throws(() => process.kill(vitestPid, 0), { code: 'ESRCH' });
     }
-    assert.ok(fs.existsSync(started), 'vitest did not start');
-    const vitestPid = Number(fs.readFileSync(started, 'utf8'));
-    child.kill('SIGTERM');
-    const { code } = await exited;
-    assert.strictEqual(code, 143);
-    const removals = readLog(path.join(world.fake, 'docker.log')).filter((c) => c.argv[0] === 'rm');
-    assert.deepStrictEqual(removals.map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
-    assert.throws(() => process.kill(vitestPid, 0), { code: 'ESRCH' });
   });
 
   it('applies the schema of the project-utils commit the website commit pins, then moves the message ids', () => {
@@ -313,10 +320,56 @@ describe('pg-test-driver staging', () => {
     assert.ok(applied.indexOf(SEQUENCE_SQL) > applied.indexOf('FromCaller'));
   });
 
+  it('refuses a usage error with exit 2 and the usage text, before any docker call', () => {
+    const cases = [
+      ['--out', 'x', '--test', world.caseFile],
+      ['--sha', world.sha, '--test', world.caseFile],
+      ['--sha', world.sha, '--out', 'x'],
+      ['--sha', world.sha, '--out', 'x', '--test', world.caseFile, '--bogus', 'y'],
+      ['--sha', world.sha, '--out', 'x', '--test', world.caseFile, '--timeout', '0'],
+      ['--sha', world.sha, '--out', 'x', '--test', world.caseFile, '--timeout', 'soon'],
+      ['--sha', world.sha, '--out', 'x', '--test', world.caseFile, '--env', 'not-an-assignment'],
+      ['--sha', world.sha, '--out', 'x', '--test'],
+    ];
+    for (const argv of cases) {
+      configure(world, {});
+      const r = spawnSync(process.execPath, [TOOL, ...argv, '--docker', world.docker], { cwd: scratch('pgtd-usage-'), encoding: 'utf8' });
+      assert.strictEqual(r.status, 2, argv.join(' '));
+      assert.match(r.stderr, /Usage: node tools\/pg-test-driver\.js/, argv.join(' '));
+      assert.strictEqual(readLog(path.join(world.fake, 'docker.log')).length, 0, argv.join(' '));
+    }
+    const help = spawnSync(process.execPath, [TOOL, '--help'], { encoding: 'utf8' });
+    assert.strictEqual(help.status, 0);
+  });
+
+  it('refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export', () => {
+    for (const extra of [
+      ['--sha', 'f'.repeat(40)],
+      ['--test', path.join(world.root, 'absent.pg.test.ts')],
+      ['--test', `${world.caseFile}:../escaped.pg.test.ts`],
+    ]) {
+      configure(world, {});
+      const args = toolArgs(world, scratch('pgtd-out-'));
+      if (extra[0] === '--sha') args[args.indexOf('--sha') + 1] = extra[1];
+      else args.push(...extra);
+      const r = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 60000 });
+      assert.strictEqual(r.status, 2, extra.join(' '));
+      assert.strictEqual(readLog(path.join(world.fake, 'docker.log')).length, 0, extra.join(' '));
+    }
+  });
+
+  it('stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile', () => {
+    configure(world, { docker: { runOutput: 'not-an-id' } });
+    const r = runTool(world);
+    assert.strictEqual(r.status, 3);
+    assert.strictEqual(r.vitest.length, 0);
+    assert.deepStrictEqual(calls(r, 'rm').map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
+  });
+
   it('runs no vitest when the message-id sequence does not read back past production', () => {
     configure(world, { docker: { sequenceRead: '1|f' } });
     const r = runTool(world);
-    assert.notStrictEqual(r.status, 0);
+    assert.strictEqual(r.status, 3);
     assert.strictEqual(r.vitest.length, 0);
     assert.deepStrictEqual(calls(r, 'rm').map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
   });
