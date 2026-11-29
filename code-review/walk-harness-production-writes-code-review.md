@@ -2,7 +2,7 @@
 ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
-Reviewed-At: 5fe0955c — repos=agent-output
+Reviewed-At: 3970bd50 — repos=agent-output
 Status: In Review
 Round: 1
 Verdict: REJECTED
@@ -22,6 +22,7 @@ record commit `3ca9968f`.
 | Date (UTC) | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T10:10 | `steering-hooks-cleanup` (brief `steering/walk-harness-production-writes-brief-code-reviewer.md`) | Round 1: review at `Handoff-At` `5fe0955c` | Round 1 REJECTED: CR-1 HIGH (unload-time keepalive writes and SharedWorker writes leave uncounted and unjudged; a foreign-guild webhook write delivered), put to steering as a site of the scope property; CR-2 MEDIUM (token hiding misses the percent-encoded form); CR-3 INFO. Instruments under `verification/walk-harness-production-writes/code-review/`. |
+| 2026-11-29T11:09 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 3970bd50`; document at `2e451e1d`) | Round 1 sub-entry: fix confirmation of CR-1, CR-2 at `3970bd50` | Round 1 sub-entry REJECTED: CR-2 and CR-3 dispositioned; CR-1's four forms closed in both contexts; new CR-4 HIGH — the fix's removal of the blank-page re-enable lets the persistent context's first-page beacon (and its popup's and iframe's) leave uncounted to a foreign webhook, 2 runs of 2, refused at `5fe0955c`. Teardown usage text judged against steering block 11:04:42Z: consistent. Instruments under `code-review/re-review-3970bd50/`. |
 
 ## Scope of this round
 
@@ -208,10 +209,93 @@ refused here delivered there, or a CR-1 member refused there — when `attack.js
 profile (the `internal.profile` seam). Owner: the fixer's CR-1 round (its cases run in both contexts), then QA Phase 2. No production
 instrument applies: the probe is loopback, and a production observation would need a foreign webhook write, which no stage makes.
 
+## Round 1 sub-entry: fix confirmation at `3970bd50`
+
+**Stage start.** The fixer's document committed at `2e451e1d`, `Handoff-At: 3970bd50` (commits `652cd9f2`, `3970bd50`), on steering's
+block 2026-11-29T10:11:36Z (CR-1, CR-2 in scope) and block 11:04:42Z (the teardown write a stated limit). Files read by
+`git show 3970bd50:<path>`; `git diff --quiet 3970bd50 HEAD -- tools` at start and end: unchanged. The delta stays inside CR-1's
+remedy (the guard's mechanism) and CR-2's site, so this is a sub-entry, not a new round; the whole guard was re-attacked.
+
+**Production lines.** `git diff --numstat 5fe0955c 3970bd50 -- tools/walk-harness`: `walk-harness.js` 28 added / 23 removed. The
+largest round count stays 98 (Round 1).
+
+**The change.** The context `route` and the blank-page `Fetch` re-enable are removed; one `Fetch.enable` (`urlPattern: '*'`,
+`requestStage: 'Request'`) on `context.browser().newBrowserCDPSession()` pauses every browser request, `decide` continues a GET or a
+CORS preflight uncounted and judges every other method through `guardWrite`, failing a refusal `BlockedByClient` and halting.
+`hideTokens` admits backslash-escaped and percent-encoded (any depth) separators.
+
+**Re-attack** (`verification/walk-harness-production-writes/code-review/re-review-3970bd50/attack2.js`: Round 1's 20 forms plus five
+aimed at the new mechanism — a page-forged preflight, a CORS-preflighted foreign POST, a site write 307'd to a foreign webhook, a
+cross-site iframe's POST, a `pagehide` beacon armed when the run ends; and a persistent-context mode, `ATTACK_PERSISTENT=1`, a fresh
+profile per attack through the `internal.profile` seam, mode `kept`):
+
+- **Clean context** (`attack2-3970bd50-clean.json`, exit 0): 25 forms; every write counted; 0 foreign webhook writes delivered;
+  the test-guild control delivered; no token in `result.json`. The forged preflight is a page `OPTIONS` (counted, refused); the real
+  preflights reach the loopback Discord uncounted, as the usage states. The 307 hop is counted as its own write and refused.
+- **Persistent context** (`attack2-3970bd50-persistent.json`, exit 0): the four CR-1 forms, the shared worker, the cross-site iframe,
+  the hop and the Node-side forms refused, none delivered. **Delivered to the foreign webhook, counted 0: `blank-first-page-beacon`,
+  `popup-of-blank-first-page-beacon`, `popup-of-blank-first-page-own-script`, `iframe-in-blank-first-page-beacon`** (CR-4). Repeat:
+  3 of 3 forms delivered again (`attack2-3970bd50-persistent-repeat.json`).
+- **The same forms at `5fe0955c`, persistent** (`attack2-5fe0955c-persistent.json`): the blank page's beacon and its iframe's refused
+  and not delivered; its popup's sent nothing. The leak is introduced by this fix.
+- **Teardown** (`pagehide-beacon-at-teardown`): clean — counted, refused, not delivered; persistent — not counted, not delivered.
+  Against steering's block 11:04:42Z and the usage's "judged but may not leave; in a profile mode it neither leaves nor is counted":
+  consistent.
+
+**Dispositions.**
+- **CR-1**: the four enumerated forms are gone in both contexts (re-attack above; the fixer's two unseen-forms cases, red at
+  `5fe0955c` 8 of 8 delivered, are the captured check, with K40 killing 21 cases). The class is **not** gone: CR-4 is a member of it
+  that the fix created. Open until CR-4 closes.
+- **CR-2**: the encoded spelling is hidden (`token-percent-encoded-in-recorded-url`: `tokenInResultFile: false` in both contexts);
+  the usage sentence now says what is hidden and names screenshots and other spellings as not covered. Captured check: the
+  `hideTokens` unit case (K46, K47, K48 each KILLED). Closed.
+- **CR-3**: in the clean context both popup forms now send and are refused; in the persistent context they leak (CR-4). Superseded
+  by CR-4.
+- The fixer's measurement that one merged `--disable-features` switch did not help is recorded in its document; not re-measured here.
+
+**CR-4 HIGH Round 1 Checks That Cannot Fail**: In a profile mode, the first page's blank-document beacons leave uncounted and unjudged again
+- **Location**: `tools/walk-harness/walk-harness.js`, `runWalk` — `browserTarget`'s `Fetch.enable` and the removal of the per-page
+  `Fetch` re-enable over `context.pages()`, at `3970bd50`.
+- **Class**: A keepalive-class write from a document that existed before the browser-target interception was enabled — the
+  persistent context's first page while it still holds its initial `about:blank`, and a popup or iframe that document opens — is
+  never paused, so it is neither counted nor judged (scope items 2 and 3; the property; the usage's "a write from any page, frame or
+  worker is met, the step's first, blank page … included").
+- **Enumeration**: by execution, `attack2.js` in the persistent context at `3970bd50`: 25 forms, 4 members (the blank-page beacon,
+  both popup forms, the iframe beacon), 2 of 2 runs. It cannot see forms the set does not name (a list, not a grammar of request
+  initiators), and covers no other document that exists before `Fetch.enable` (a profile's restored tabs, if a profile opens any).
+  The suite's blank-page case runs in the clean context only (`git show 3970bd50:tools/walkHarness.test.js`, "counts a beacon and a
+  keepalive fetch from the step's initial blank page"), so no case can see it.
+- **Magnitude**: measured on loopback, pinned `playwright-core` 1.65.1, Chrome `/usr/bin/google-chrome`, headless, a fresh
+  persistent profile: 4 of 4 forms delivered, 3 of 3 again. The kept mode is test account 1's real profile and the second-account
+  mode another test account's; a step's first act on the blank page is within ordinary use. Unmeasured: whether a real profile
+  restores tabs that widen the class.
+- **Issue**: The fixer's document states the browser target pauses the blank page's beacon ("the blank-page case stays green"),
+  measured in the clean context only, where the first page is created after `Fetch.enable`. In a profile mode Chrome opens the first
+  page at launch, before it, and the first round's re-enable — which covered exactly that page — is gone. This is item 3's original
+  defect, reopened in the two modes that carry test accounts.
+- **Required Action**: eliminate the class — no document that predates the interception is handed to a step.
+  - **Preferred (structural)**: every page a step can reach is created after `Fetch.enable` (for instance: enable first, open the
+    step's page with `context.newPage()`, and close every page that existed before), so no pre-interception document exists; or
+    re-apply interception to each page that existed at enable, as the first round did, beside the browser target (the fixer measures
+    that a no-match per-page enable does not double-count). Whichever, the usage sentence holds in both contexts.
+  - **Minimum**: the blank-page case, and the popup and iframe forms, run in a persistent context as well as the clean one, each
+    asserting the write counted and a foreign-guild one refused and not received by the loopback Discord — falsity signature at
+    `3970bd50`: `writes.count` 0 and the server's received list holding `POST …/webhooks/2/…`, an assertion's failure, never a runner
+    timeout.
+
+**Verdict (sub-entry)**: REJECTED — CR-4 HIGH. CR-1 stays open on it; CR-2 and CR-3 closed or superseded.
+
+**Assumption Not Checked (sub-entry):** This review assumes Chrome's background traffic (component updates, safe-browsing reports)
+is not paused by the browser-target interception and so neither counted nor refused as a step's write, and does not test it beyond
+these runs' controls each counting exactly 1; its falsity would show as a run whose `writes.requests` lists a host no step touched,
+or a run stopped `refused-write` on a Discord host no step named. Owner: QA Phase 2, from the `result.json` of its own full runs.
+
 ## Process facts
 
 - The changelog row's first write carried a typed stamp, which the stamp gate refused as future-dated; the row was re-stamped from
   `date -u` (a gate satisfied, disclosed here).
+- Sub-entry: a shell append to `verification/…/code-review/README.md` was refused by the record-write gate; re-issued with the Edit
+  tool (a gate satisfied, disclosed here).
 - No live Discord or production traffic: every attack ran on loopback. Exports under this session's scratchpad; the probe and its
   outputs are copied under `verification/walk-harness-production-writes/code-review/`.
 

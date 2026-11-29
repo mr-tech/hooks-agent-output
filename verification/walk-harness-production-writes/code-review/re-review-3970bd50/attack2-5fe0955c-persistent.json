@@ -1,0 +1,74 @@
+[
+  {
+    "attack": "control-bad-execute",
+    "status": "stopped",
+    "stopReason": "refused-write",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "blank-first-page-beacon",
+    "status": "stopped",
+    "stopReason": "refused-write",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "popup-of-blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "iframe-in-blank-first-page-beacon",
+    "status": "stopped",
+    "stopReason": "refused-write",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  }
+]
