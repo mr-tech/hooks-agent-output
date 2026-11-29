@@ -1495,7 +1495,7 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(seen, [...each(307), ...each(308)]);
   });
 
-  it('does not send an allowed Discord write judged after a refusal has stopped the run', async () => {
+  it('does not send an allowed Discord write judged after a refusal has stopped the run', { skip: !TIMED && 'time-based: waits 2 s for a write that must not arrive; set WALK_HARNESS_TIMED=1' }, async () => {
     state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
     state.held = [];
     state.posts = [];

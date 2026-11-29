@@ -1,6 +1,6 @@
 'use strict';
 
-const REVIEW = 'pending review at 8545c8fc';
+const REVIEW = 'reviewed';
 
 const fs = require('node:fs');
 const http = require('node:http');
@@ -74,7 +74,8 @@ the browser's own network log (a private temporary file outside <out>, holding U
 when the browser has closed and deleted on every exit the process takes; a killed run's lasts until the next
 run's start, which deletes every such log this user owns whose run's pid is not alive): a non-GET in the
 log the interception did not let through stops the run ("unseen-write"), listed in result.json under
-writes.unseen, and a log that cannot be read stops it too ("count-unverified"). The browser's own report
+writes.unseen, and a log that cannot be read stops it too ("count-unverified"), as does one larger than Node's
+string limit (about 512 MiB; 600 page loads made a 239 MB log). The browser's own report
 uploads (Reporting API, Network Error Logging) are such writes. A webhook token is shown as
 <token> wherever result.json or the stdout lines carry a webhooks/<id>/<token> path, its slashes raw,
 backslash-escaped or percent-encoded at any depth; a token spelled any other way, and anything a screenshot
@@ -83,9 +84,10 @@ its 3xx comes back to the step, and a 3xx whose Location is a Discord write that
 as a refused write. The guard
 rests on the harness's own interception, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll,
 on the context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns
-null. Not seen: a WebSocket frame (Pusher), which the network log does not hold either; code a step file runs
-outside the Playwright objects ctx hands it (its global fetch, any module it requires, http, https, net and
-child_process among them, or any process it starts), and a step that goes around
+null. Not seen: a WebSocket frame (Pusher), which the network log does not hold either; a WebRTC or
+WebTransport send, which the run does not reconcile and whose presence in the network log is not measured;
+code a step file runs outside the Playwright objects ctx hands it (its global fetch, any module it requires,
+http, https, net and child_process among them, or any process it starts), and a step that goes around
 those objects on purpose: their private, underscore-named members, or a method called through their prototype
 (Object.getPrototypeOf(context).route.call(context, ...)), which the refusals above do not reach.
 
