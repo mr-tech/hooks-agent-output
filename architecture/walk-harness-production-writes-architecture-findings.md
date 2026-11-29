@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "Delta read at 9eff083f: AR-1 to AR-4 resolved; the class is closed on loopback in all three contexts. Open: AR-5 MEDIUM (a killed run leaves its token-bearing network log), sent to fixer-walk-harness-production-writes with steering-hooks-cleanup copied. Closes no later than the chain's devops Stage 1."
-Reviewed-At: "9eff083f — repos=agent-output"
+Status-Detail: "AR-1 to AR-5 resolved (AR-5 at 07781013). Open, INFO only: AR-6 and AR-7, carried to QA Phase 2; AR-8, carried to steering-hooks-cleanup. Closes Resolved once those are acknowledged, no later than the chain's devops Stage 1."
+Reviewed-At: "07781013 — repos=agent-output"
 ---
 
 # Architecture findings: walk harness — writes the browser guard does not see
@@ -26,6 +26,7 @@ nothing sent to Discord or production.
 |---|---|---|
 | 2026-11-29T11:18 | `steering-hooks-cleanup`, brief `steering/walk-harness-production-writes-brief-architect.md`, after code review REJECTED twice on one class (`fd0c8a14`, `001981df`) | The guard's design generates the class (AR-1, AR-2). Closing it is a **design change**: Discord sends must fail closed and the count must be checked against a network-layer record. CR-4's own member can be closed inside the present design. The instrument is a NetLog check of the count, run on every walk, and it was measured on loopback: it sees 4 of 4 CR-4 leaks that the harness counted 0, and it records none of the refused writes. |
 | 2026-11-29T13:27 | `steering-hooks-cleanup` (message, after the owner's selection, rulings block 2026-11-29T11:24:01Z), delta read of `3970bd50..9eff083f` for AR-1 and AR-3 | AR-1, AR-2, AR-3 and AR-4 resolved. The Instrument section was run at `9eff083f`: 27 forms in the clean, fresh persistent and seeded persistent contexts. 0 foreign webhook writes were delivered and the browser never reached a Discord host itself. Every write the interception missed is listed in `writes.unseen` and stops the run. Both red controls hold: the AR-2 fix reverted, and a report upload to Discord. New: AR-5 MEDIUM (a killed run leaves its network log, which holds tokens; 192 such directories found in `/tmp`, none from this pass), and AR-6 and AR-7 INFO. |
+| 2026-11-29T14:18 | `steering-hooks-cleanup` (block 2026-11-29T13:31:03Z, AR-5 ruled in scope), delta read of `9eff083f..07781013` for AR-5 alone | AR-5 resolved: the pid-named log directory and the start-of-run sweep, with the kill case red at `9eff083f` and green at `07781013`. `/tmp` holds no leftover logs. Corrected in place: AR-5's guess that the driver's timer killed the leftover runs was wrong (the fixer's table records no timeout exit). New: AR-8 INFO, Chrome's and Playwright's own temporary directories from killed runs, 2035 of them, 0 holding a webhook path; carried to steering. |
 
 ## The question, and the answer in short
 
@@ -64,24 +65,16 @@ AR-2 HIGH RESOLVED — at `9eff083f`, `runWalk` gives the step a `newPage` made 
 AR-3 MEDIUM RESOLVED — `writes.unseen` is filled on every run, an unseen write stops the run (`unseen-write`), and an unreadable log stops it too (`count-unverified`). A report upload to the site host, a real unseen write, is listed in all three contexts (Delta read).
 AR-4 INFO RESOLVED — the usage's "Not seen" now names "its global fetch, any module it requires" (`9eff083f`).
 
-AR-5 MEDIUM
-- **Weakness**: the network log is deleted only when the harness process reaches its `finally` or its `exit` listener. A SIGKILL
-  skips both. That includes a supervisor's timeout kill: the record's 300 s bench rule, a `systemd-run -p RuntimeMaxSec` scope, or a
-  driver that kills its process group. The kill leaves `walk-harness-netlog-*/netlog.json` in `os.tmpdir()`, and that file holds every
-  URL the browser requested, webhook tokens included. The usage states the exception ("deleted on every exit the process takes, a
-  kill excepted"). The hazard his selection binds reads "deleted on every exit path".
-- **Measured**: 192 `walk-harness-netlog-*` directories in `/tmp` at 13:27Z, all mode 700. 188 of them hold a `netlog.json`
-  (`find … -printf x | wc -c`). They are dated 11:51 to 12:53Z, and none is newer than 13:20Z, when this pass's probe began; this
-  pass's runs left none. Whose runs made them is not established. The times fall inside the fixer's design round, where its mutant
-  driver kills each shard's process group at 400 s (implementation, Process facts). That is inferred from timing and not read from
-  any run's output. No file's contents were read. Not mine to remove.
-- **Remedy (structural)**: the harness removes orphans at start. Its directory name carries its pid
-  (`walk-harness-netlog-<pid>-XXXXXX`), and a run first removes every such directory this uid owns whose pid is not alive. A kill's
-  residue then lasts only until the next run. A driver that runs the harness under a kill timer removes its own runs' directories
-  as well. **Minimum**: the leftover directories cleared by whoever made them, and the stated limit put to steering for a ruling
-  against the selection's hazard.
-- **Carrier**: `fixer-walk-harness-production-writes`, sent as a defect with `steering-hooks-cleanup` copied. Whether "a kill
-  excepted" stands as a stated limit is steering's to rule, since the hazard came with the owner's selection.
+AR-5 MEDIUM RESOLVED — ruled in scope by steering (rulings block 2026-11-29T13:31:03Z). Built at `07781013` as the structural remedy: the directory is `walk-harness-netlog-<pid>-XXXXXX`, and `sweepNetLogs` removes this uid's entries whose pid is not alive before `mkdtempSync`. The case "removes at its start the network log a killed run left, and keeps a live run's and another user's" SIGKILLs a real CLI run. It is red at `9eff083f` and green in the suite at `07781013` (exit 0, 0 fail). `/tmp` held 0 such directories when read, before 14:18Z; the fixer removed the 192 as its own. The leftovers were the fixer's design-round runs, as it established, but not killed by its driver's 400 s timer as I had inferred from timing: that round's `table.json` records no timeout exit. Argument at `c982dfcd`.
+
+AR-8 INFO
+- **Observation**: the same kill also leaves Chrome's and Playwright's own temporary directories (`.org.chromium.Chromium.*`,
+  `playwright-artifacts-*`, and a clean context's `playwright_chromiumdev_profile-*` user-data directory), which the sweep does not
+  cover. The fixer named them to steering. Measured before 14:18Z: 2035 such directories in `/tmp` (1007 of them profiles), and
+  `grep -rqa "webhooks/[0-9]"` matched in 0 of them (contents not printed). They hold no token today. A cache entry or history row
+  could hold a webhook URL on a real walk, which is not measured.
+- **Carrier**: `steering-hooks-cleanup`, which holds the fixer's naming of them, to rule whether a clean-up or a handoff is owed. It
+  is not a defect of this chain's change.
 
 AR-6 INFO
 - **Observation**: a tab the profile restores at launch writes before the interception exists. In the seeded profile (session saved,
