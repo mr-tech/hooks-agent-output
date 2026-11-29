@@ -113,3 +113,15 @@ same class as code a step runs outside them: a stated limit, not fixed. The usag
 underscore-named members" (`tools/walk-harness/walk-harness.js` line 52-53 at record HEAD, read this turn); the fixer extends that "Not
 seen:" entry to name the prototype route, with no source change beyond the header. Then the reviewer reads that delta, and QA's refresh
 pass runs at its SHA (held until then). A further finding inside this refined class is recorded the same way, without a round.
+
+## 2026-11-29T04:06:17Z — RULING (this thread's): QAF-4 and QAF-5 are in scope; the cap is not reached, so the round runs
+
+On QA Failed at `e8971d5` (`qa/record-walk-harness-qa.md` at `6cf3c1a7`, QAF-4 lines 126-149, QAF-5 lines 152-160, read this turn);
+reported by `fixer-record-walk-harness` (message 04:0xZ), which proceeds with cases red at `e8971d5`. **Scope:** QAF-4 is the
+determination's own hazard ("one Chrome holds it at a time and another session may hold it") under scope item 3. The harness misses a
+Chrome that Playwright launched, so it launches over a held profile and empties its caches. That is inside the region, in scope, no
+re-scope. QAF-5 is 13 guard branches in the fixer's own diff that no case discriminates, the severity floor QA's document names. In scope.
+**Cap** (steering.md, Standing check), measured from commit times in `git log --since=2026-11-28T22:30Z` over the chain's paths (this
+thread's read, wall-clock between hand-offs): implementation with its fix rounds about 259 min (22:41Z-01:22Z, 01:32Z-02:14Z,
+02:19Z-02:39Z, 02:52Z-03:22Z, 03:26Z-03:30Z); review and QA about 60 min. Code review REJECTED 1 of the 3 that cap. Spend by `cc-usage.py
+chain record-walk-harness` at 04:05Z: $40.43 total, fixer rows $25.06, reviewer $7.87, QA $7.50. Not capped. Rounds: CR REJECTED 1, QA Failed 2.
