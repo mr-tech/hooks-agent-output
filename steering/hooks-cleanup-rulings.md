@@ -411,3 +411,12 @@ evaluated and measures taken to mitigate such context inflation." and "steering 
 about steering. If they're filling up too quickly, then it implies that they're reading too much." The coordinator's reading: this thread
 is not a case (196,435 at 22:01Z, five-plus hours after its 16:40Z clear). Acted: reads kept to the tail needed; larger reads, publish
 cycles and screenshot viewing go to a helper subagent that returns the conclusion — for this thread and its next generation.
+
+## 2026-11-29T23:01:16Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 23:00Z: 247,750, past its 225K mark). Resumption State: this thread's
+docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository; this block is its committed
+pointer). No chain in flight: `pg-test-driver` closed and released (`steering/pg-test-driver-rulings.md`, closure block 22:52:29Z), its
+retrospective `1d598eac`. Open question to him, put in plain text at 23:00Z: does item 3's scoping (carrier
+`handoff/record-tool-builds-chosen-2026-11-28.md`) start now or wait for the weekly reset (2026-12-02T09:00Z; weekly_all 97% live
+at 22:52Z). Record `master` at `7b7f233a` before this block.
