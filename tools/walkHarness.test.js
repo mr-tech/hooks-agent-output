@@ -1201,6 +1201,30 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual({ counted, refused }, { counted: [each('signed-out'), each('kept')], refused: [...no('signed-out'), ...no('kept')] });
   });
 
+  it('counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context', async () => {
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    const seen = [];
+    await inEachContext(async (mode, inner) => {
+      state.posts = [];
+      const f = stepFile(`module.exports = { modes: { '${mode}': { signedIn: ${mode !== 'signed-out'} } }, steps: [{ id: 'open-pages', run: async (c) => {
+        const pages = c.context.pages();
+        for (const p of pages) await p.evaluate((u) => navigator.sendBeacon(u, 'x'), ${JSON.stringify(`https://discord.com/api/v10/webhooks/2/${TOKEN}`)}).catch(() => {});
+        for (let i = 0; i < 20; i++) { const s = await c.getJson('/posts-seen').then((x) => x.body, () => null); if (s === null || s >= 1) break; await new Promise((r) => setTimeout(r, 100)); }
+        return { pass: true, observed: pages.length }; } }] };`);
+      const r = await harness.runWalk(opts(f, { mode }), inner());
+      seen.push([mode, r.stopReason && r.stopReason.kind, r.writes.count >= 1, r.writes.requests.every((w) => w.aborted), state.posts]);
+    });
+    assert.deepStrictEqual(seen, [['signed-out', 'refused-write', true, true, []], ['kept', 'refused-write', true, true, []]]);
+  });
+
+  it('lets a preflight to another origin through uncounted, and does not stop the run on it', async () => {
+    state.posts = [];
+    state.preflights = [];
+    const f = signedOutSteps(`{ id: 'put', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate((u) => fetch(u, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{}' }).then((x) => x.status, () => 'blocked'), ${JSON.stringify(`http://localhost:${port}/api/other`)}) }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual([r.status, r.steps[0].observed, r.writes.requests.map((w) => w.method), state.preflights, state.posts, r.writes.unseen], ['pass', 200, ['PUT'], ['PUT localhost/api/other'], ['PUT localhost/api/other'], []]);
+  });
+
   it("stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context", async () => {
     const seen = [];
     await inEachContext(async (mode, inner) => {
