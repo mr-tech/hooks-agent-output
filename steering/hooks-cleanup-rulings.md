@@ -175,3 +175,10 @@ That block's R-2 premise reads "17 commands in `commands.js` `SCHEMAS`". The mec
 prints 14 (run this turn by this thread), as `research/closed/hooks-walk-runner-2026-11-28.md` R-2 says. The 17 was this thread's
 (where it came from is not reconstructed; the helper's report is not on file). The conclusion (no command clicks, types or reads the page) and his selection stand.
 Route: `INBOX.md` entry 2026-11-28 `researcher-hooks-walk-runner`, resolved by this note and deleted.
+
+## 2026-11-29T03:44:21Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 03:44Z: prefix 236K past the 225K at which it clears a subordinate thread).
+Resumption State: this thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any
+repository; this block is its committed pointer). In flight: fixer chain `record-walk-harness`, QA's refresh pass at `e8971d5` (three
+sessions live); standing check one-shot `0780f38f` (03:49Z). Record `master` HEAD `5b6e2f7c` before this block, unpushed past `5c3c4c6c`.
