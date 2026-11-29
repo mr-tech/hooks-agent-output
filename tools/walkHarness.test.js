@@ -137,6 +137,12 @@ function handler(req, res) {
     res.writeHead(200, { 'content-type': 'text/html' });
     return res.end(html("<script>fetch('/api/thing?via=poster', { method: 'POST', body: '{}' })</script>"));
   }
+  if (url.pathname === '/release-reads') {
+    state.holdReads = false;
+    for (const release of state.held.splice(0)) release();
+    res.writeHead(200, { 'content-type': 'application/json' });
+    return res.end('true');
+  }
   if (url.pathname === '/reads-held') {
     res.writeHead(200, { 'content-type': 'application/json' });
     return res.end(JSON.stringify(state.held.length));
@@ -1267,10 +1273,10 @@ describe('walk-harness write counter', () => {
           return { pass: true }; } }] };`);
         const o = opts(f, { mode });
         const r = await harness.runWalk(o, inner());
-        seen.push([mode, origin, r.status, r.stopReason && r.stopReason.kind, r.writes.count, [...new Set((r.writes.unseen || []).map((w) => w.host))], state.posts.filter((p) => /\/report$|\/webhooks\//.test(p)), fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET')]);
+        seen.push([mode, origin, r.status, r.stopReason && r.stopReason.kind, r.writes.count, [...new Set((r.writes.unseen || []).map((w) => w.host))], state.posts.filter((p) => /\/report$|\/webhooks\//.test(p)), fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET'), r.writes.unseen && r.writes.unseen.length === Number((/holds (\d+) /.exec(r.stopReason.detail) || [])[1])]);
       }
     });
-    const each = (mode) => [[mode, 'nel2.test', 'stopped', 'unseen-write', 0, ['nel2.test'], ['POST nel2.test/report'], false], [mode, 'nel.test', 'stopped', 'unseen-write', 0, ['discord.com'], [], false]];
+    const each = (mode) => [[mode, 'nel2.test', 'stopped', 'unseen-write', 0, ['nel2.test'], ['POST nel2.test/report'], false, true], [mode, 'nel.test', 'stopped', 'unseen-write', 0, ['discord.com'], [], false, true]];
     assert.deepStrictEqual(seen, [...each('signed-out'), ...each('kept')]);
   });
 
@@ -1405,6 +1411,29 @@ describe('walk-harness write counter', () => {
       [status, true, 'refused-write', [['/redirect', false], ['/api/v10/webhooks/2/%3Ctoken%3E', true]], []],
     ];
     assert.deepStrictEqual(seen, [...each(307), ...each(308)]);
+  });
+
+  it('does not send an allowed Discord write judged after a refusal has stopped the run', async () => {
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    state.held = [];
+    state.posts = [];
+    state.holdReads = true;
+    try {
+      const site = `http://127.0.0.1:${port}`;
+      const f = signedOutSteps(`{ id: 'late', run: async (c) => {
+        await c.page.goto(c.url('/'));
+        await c.page.evaluate((u) => { fetch(u, { method: 'POST', body: 'x', mode: 'no-cors' }).catch(() => {}); }, ${JSON.stringify(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)});
+        for (let i = 0; i < 50 && (await (await fetch('${site}/reads-held')).json()) < 1; i++) await new Promise((r) => setTimeout(r, 100));
+        await c.page.evaluate(() => fetch('https://discord.com/api/v10/channels/5/messages', { method: 'POST', body: '{}' }).catch(() => {})).catch(() => {});
+        await fetch('${site}/release-reads');
+        for (let i = 0; i < 20 && (await (await fetch('${site}/posts-seen')).json()) < 1; i++) await new Promise((r) => setTimeout(r, 100));
+        return { pass: true }; } }`);
+      const r = await harness.runWalk(opts(f), internal());
+      const hook = r.writes.requests.find((w) => w.webhook && w.webhook.id === '1');
+      assert.deepStrictEqual([r.stopReason && r.stopReason.kind, hook && hook.webhook.guildRead, hook && hook.aborted, state.posts], ['refused-write', 200, true, []]);
+    } finally {
+      state.holdReads = false;
+    }
   });
 
   it('runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone', async () => {

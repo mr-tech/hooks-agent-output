@@ -696,7 +696,7 @@ async function runWalk(opts, internal = {}) {
     if (context) {
       try {
         const unseen = unseenOf(readNetLog(path.join(netLogDir, 'netlog.json')), continued);
-        result.writes.unseen = unseen.map((j) => ({ method: j.method, url: hideTokens(j.url), host: hostOf(j.url), initiator: j.initiator && hideTokens(j.initiator) }));
+        result.writes.unseen = unseen.map((j) => ({ method: j.method, url: hideTokens(j.url), host: hostOf(j.url), initiator: j.initiator }));
         if (unseen.length) setStop({ kind: 'unseen-write', detail: hideTokens(`the browser's network log holds ${unseen.length} non-GET request(s) the interception did not see: ${unseen.map((j) => `${j.method} ${j.url}`).join(', ')}`).slice(0, 2000) });
       } catch (e) {
         setStop({ kind: 'count-unverified', detail: `the browser's network log could not be read: ${String((e && e.message) || e).split('\n')[0].slice(0, 200)}` });
