@@ -1,0 +1,51 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-run/steps-1.js",
+    "stepFileName": "steps-1.js",
+    "stepFileSha256": "06d14a275d41abfaefe415bd6f1b7e591fb0265dbd8606f6d7aee0119abd2897",
+    "base": "http://hooks.gg",
+    "production": true,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T01:26:34.104Z",
+    "endedAt": "2026-11-29T01:26:34.909Z"
+  },
+  "status": "pass",
+  "stopReason": null,
+  "writes": {
+    "count": 0,
+    "requests": []
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "PASS",
+      "observed": 200,
+      "evidence": "01-write.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

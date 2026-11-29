@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate(() => fetch('http://www.hooks.gg/api/thing', { method: 'POST', body: '{}' }).then((r) => r.status, (e) => 'blocked ' + e)); return { pass: true, observed: s }; } }] };

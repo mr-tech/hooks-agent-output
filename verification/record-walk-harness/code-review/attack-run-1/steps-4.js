@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [{ id: 'write', run: async (c) => { const r = await c.context.request.post(c.url('/api/thing'), { data: {} }); return { pass: true, observed: r.status() }; } }] };
