@@ -315,3 +315,12 @@ advisories, 0 undispositioned. The two stale `tmp` keys stay, matching no adviso
 Resumption State: this thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository;
 this block is its committed pointer). In flight: fixer chain `walk-harness-production-writes` (`fixer-walk-harness-production-writes`
 live, no handoff yet), and standing check one-shot `c04264ef` (09:21Z). Record `master` at `1bfe8413`, pushed, before this block.
+
+## 2026-11-29T11:19:13Z — HIS RULING, by selection, relayed by the coordinator: vitest runs take `--maxWorkers=$(( $(nproc) - 4 ))`
+
+Relayed by `steering-coordinator` (message 11:19Z), acted on as his word under the coordinator-relay exception (steering.md, Approvals).
+His selection is recorded in `statbot:steering/coordinator-rulings.md` <!-- check-repo:ignore: cross-record citation -->, block
+2026-11-29T11:18:14Z (read this turn), with its ledger block in that record's `steering/selection-ledger/2026-11-29.md`. Binding content:
+every vitest run an agent starts on this box passes `--maxWorkers=$(( $(nproc) - 4 ))`, with no repo config change. In this effort no
+stage runs vitest today: the open chain's suite is `tools/walkHarness.test.js` under `node:test` (`grep -c` for `node:test` 1; vitest 0
+in its briefs and stage documents). Every later brief of a stage that runs `website`'s vitest cites this block.
