@@ -3,7 +3,7 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Status: Active
-Status-Detail: "QA Phase 2 QAF-1 and QAF-2 (LOW) fixed at a8cb884d, ruled fixed in the chain (steering/pg-test-driver-rulings.md, 2026-11-29T22:37:02Z); handed to code-reviewer-pg-test-driver on the delta 6fa2451b..a8cb884d. QA re-reads at Phase 3 on the tip steering pushes; the post-PASS marker commit stays owed after it. No merge: the record master; the push is steering's and deploys nothing."
+Status-Detail: "Code review Round 1 sub-entry 2 APPROVED_WITH_COMMENTS at a8cb884d (code-review/pg-test-driver-code-review.md, record 826d2a1d); QAF-1 and QAF-2 closed; nothing owed to the reviewer. Next: steering's push, QA's Phase 3 re-read at that tip, then this stage's post-PASS marker commit. No merge: the record master; the push is steering's and deploys nothing."
 Handoff-At: a8cb884d2a8f341cec17d5295f2c9fc4e35a8c51 — repos=agent-output; earlier 6fa2451b (Round 1 sub-entry APPROVED_WITH_COMMENTS), 645ad192 (Round 1 REJECTED), 45076813, 1b57767d
 Origin-Chain: none
 ---
@@ -444,9 +444,9 @@ since history is not rewritten here.
 Written 2026-11-29T22:44Z at the handoff seam of the QAF-1/QAF-2 round. The document is committed and current.
 
 - **Done:** QAF-1 and QAF-2 fixed at `a8cb884d` (tool `a5b63baa`). Handed to `code-reviewer-pg-test-driver` on the delta.
+- **Review:** Round 1 sub-entry 2 APPROVED_WITH_COMMENTS at `a8cb884d` (record `826d2a1d`); nothing owed to the reviewer.
 - **Next, owed by this stage:**
-  - Any finding the reviewer raises on the delta.
-  - Then the post-PASS marker commit, once QA's re-read passes at the tip. Change line 3 of `tools/pg-test-driver.js` to
+  - The post-PASS marker commit, once QA's re-read passes at the tip. Change line 3 of `tools/pg-test-driver.js` to
     `const REVIEW = 'reviewed';`. Run `node --test tools/pgTestDriver.test.js` and the comment gate, read the diff, then
     `git commit --only tools/pg-test-driver.js`, and add a changelog row naming QA's document and SHA.
 - **Branch and HEAD:** the record's `master`.
@@ -462,3 +462,4 @@ Written 2026-11-29T22:44Z at the handoff seam of the QAF-1/QAF-2 round. The docu
 | 2026-11-29T22:22 | fixer-pg-test-driver | Code review Round 1 REJECTED at `645ad192`. CR-1, CR-2 and CR-3 fixed in `ab59a399` and `6fa2451b`: 8 cases red against `645ad192`, then 26/26 and 27/27 with real Docker; the reviewer's real-daemon probe leaves 0 of 13; hand controls 39/41; changed-line mutants 36/45, the survivors dispositioned. Survivor 313's earlier disposition corrected. Handed back at `6fa2451b`. |
 | 2026-11-29T22:30 | fixer-pg-test-driver | Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at `6fa2451b` (record `75ee353e`); the 231 ×2 equivalence accepted; INFO-3 and INFO-4 routed by the reviewer to steering; nothing owed here. QA Phase 2 next. |
 | 2026-11-29T22:44 | fixer-pg-test-driver | QA Phase 2 QAF-1 and QAF-2 (LOW, `793b73c2`) fixed under steering's 22:37:02Z ruling. Commits: `a5b63baa` (usage text and signal message), `a8cb884d` (assertion tightened). Red 25/27, then green 27/27, and 28/28 with real Docker. Negative controls 5/5 killed at `a8cb884d`; C3 survived at `a5b63baa` and was closed. Handed to code review at `a8cb884d`. |
+| 2026-11-29T22:50 | fixer-pg-test-driver | Code review Round 1 sub-entry 2 APPROVED_WITH_COMMENTS at `a8cb884d` (record `826d2a1d`). The reviewer's run: 27/27, and 25/27 against `6fa2451b`'s tool. Nothing owed to the reviewer. Next: steering's push, QA's Phase 3 re-read, then the marker commit. |
