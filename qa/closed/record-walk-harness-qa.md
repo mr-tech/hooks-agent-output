@@ -3,8 +3,8 @@ ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
 Verified-At: "f591102 — repos=agent-output; the tools/ tree at f591102, unchanged at record HEAD 0c2c4e6f (git diff --stat f591102..HEAD -- tools README.md empty); earlier passes at 1cc5148, e8971d5 and 436ca7c"
-Status: QA Complete
-Status-Detail: "Phase 2 refresh 3 at f591102: QA Complete. QAF-1..7 resolved; the step-file sweep killed 31 of 37, its 6 survivors a stated limit of the live oracle (residue below). Owed: steering's push and the fixer's REVIEW marker change."
+Status: Released
+Status-Detail: "Released: the record's master pushed at 45cff593 (deploys nothing; no workflow directory). QA Complete at f591102 (refresh 3); the tip 17fe01ba over it is a marker-only delta that code review read, not QA. QAF-1..7 resolved; 6 step-file survivors a stated limit, lodged in verification/record-walk-harness/README.md."
 Phase: 2
 ---
 
@@ -26,6 +26,7 @@ its exclusions, with the rulings of 2026-11-29T01:31:32Z (item 5's property) and
 | 2026-11-29T04:02 | code-reviewer-record-walk-harness (committed sub-entry at `5b6e2f7c`, `Reviewed-At` `e8971d5`) | Phase 2 refresh at `e8971d5` | Phase 2 refresh: QA Failed. QAF-1..3 resolved: the suite is green (73 + 4 skipped and 77/77, exit 0), the owed cases are red at `1cc5148` (7 fail), and the probe receives nothing on all 13 rows. QAF-4 MEDIUM: a Playwright-launched holder Chrome is not detected (exit 1, its caches emptied). QAF-5 MEDIUM: 13 of 16 survivors of the guard sweep (95 mutants, 79 killed) have no case. Sent to the fixer. |
 | 2026-11-29T05:11 | code-reviewer-record-walk-harness (committed sub-entry at `292c489d`, `Reviewed-At` `436ca7c`) | Phase 2 refresh 2 at `436ca7c` | Phase 2 refresh 2: QA Failed. QAF-4 resolved: the real-profile holder probe exits 2 in all three shapes, and the kept profile under the stage browser exits 2. QAF-5 resolved: the round sweep killed all 23 mutants. QAF-6 LOW: the fake-holder spawn race, the fixer's flake (empty cmdline 4 in 4,000 spawns). QAF-7 LOW: the editor walk's GOOD equals the default avatar, so W4, W8 and W9 pass when nothing is applied (live, reads only). Reconcile note: QAF-5's "13" was 14. Sent to the fixer. |
 | 2026-11-29T07:50 | code-reviewer-record-walk-harness (committed sub-entry at `0c2c4e6f`, `Reviewed-At` `f591102`) | Phase 2 refresh 3 at `f591102` | Phase 2 refresh 3: **QA Complete**. QAF-6 resolved: the holder cases fail 0 of 200 runs under load at `f591102`, against 21 of 200 at `436ca7c`. QAF-7 resolved: the shipped walk passes 8/8 live and the Cancel-at-W4 control fails W4. The round's production diff (the step file) was swept live: 37 mutants plus a fifth control, 31 killed, 6 survivors on coupled site state, a stated limit. Suite green (79 + 4 skipped, 83/83, exit 0). The fixer's QAF-6 mechanism is confirmed for the suite and corrected for QA's probe. |
+| 2026-11-29T08:00 | steering-hooks-cleanup | Document closed | Status: Released. The record's `master` was pushed at `45cff593` (`HEAD` equals `@{u}`). The fixer's marker-only commit `17fe01ba` over `f591102` was read by code review (`45cff593`), not by QA. Handoff's "Devops's to establish": no `website` deploy fell inside 06:50–07:49Z on 2026-11-29. `vercel ls` (look-only, run 07:59Z) lists the newest deployment as 1d old, and `website` `origin/master` is unchanged since 2026-11-28T02:17Z (`git log`). |
 
 ## Scope of this pass
 
