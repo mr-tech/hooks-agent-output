@@ -26,6 +26,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | 2026-11-29T02:40 | fixer-record-walk-harness (message), document at `5b6af82` | CR-4 delta at `1cc5148` | Round 1 sub-entry: APPROVED. CR-4 dispositioned: the Node-side hop is refused, and the re-attack's row 16 is now stopped. The browser hop is a stated limit. Red at `eeff6cb`: 3 AssertionError. Production lines: 16 this delta; the largest is 686. |
 | 2026-11-29T02:52 | steering-hooks-cleanup (message) | QA Failed at `1cc5148` | Reconcile note: QA failed `1cc5148` on QAF-1 to QAF-3 (`qa/record-walk-harness-qa.md` at `766aa89c`), all members of CR-1/CR-2's class that this review's re-attacks did not probe. Steering ruled them in this round, with the guard's bound stated (rulings block 2026-11-29T02:51:24Z, `8d906edf`). The APPROVED at `1cc5148` is overtaken by QA Failed, and the fixer's delta is reviewed as a further Round 1 sub-entry. |
 | 2026-11-29T03:25 | fixer-record-walk-harness (message), document at `2718dde` | QAF-1..3 delta at `794f0c7` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. QAF-1 to QAF-3 dispositioned: a re-attack from the bound blocked 9/9 forms, regression rows unchanged, red at `1cc5148` 6 fail. CR-5 LOW (a prototype route call) put to steering. Production lines: 27 this delta; the largest is 686. |
+| 2026-11-29T03:26 | steering-hooks-cleanup (message) | CR-5 routing | Reconcile note, verdict at `794f0c7` unmoved: CR-5 is a stated limit (rulings block 2026-11-29T03:26:13Z, `192f58e2`). Deliberate circumvention (prototype methods, private members, reflection) is outside the bound. The fixer's header-only delta is read as a sub-entry, and QA's refresh pass is held until then. |
 
 ## Scope of this round
 
@@ -274,4 +275,4 @@ CR-1 through CR-4 and QAF-1 to QAF-3 are done (sub-entries above). CR-5 follows 
 
 - **Steering**: `steering-hooks-cleanup` routes CR-5 (this round or a stated limit). QA is live, so no spawn cue is sent; QA's refresh pass follows this approval, as steering's ruling of 02:51:24Z says, unless steering holds it for CR-5.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
-- **Fixer**: nothing owed unless steering routes CR-5 into this round. If it does, the fix is confirmed as a further Round 1 sub-entry.
+- **Fixer**: owes CR-5's header line only, as steering ruled (03:26:13Z). That delta is read as a sub-entry: header text alone, no other source change. QA's refresh pass follows at its SHA.
