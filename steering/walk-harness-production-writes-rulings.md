@@ -255,3 +255,26 @@ cgroup out of memory", `constraint=CONSTRAINT_MEMCG`, inside one `systemd-run` s
 6144000 kB), pids 2131200 and 2130236 (`MainThread`). The scope's task list holds `vitest`, `sh` and 15 `MainThread` (kern.log
 lines 258-423). So a capped run hit its own cap, and the cap contained it. No session of this chain runs vitest: the chain's suite
 is `node --test tools/walkHarness.test.js`. So no stop is owed here. Count kept as 3.
+
+## 2026-11-29T16:13:40Z — CLOSURE: the chain released and closed
+
+- **Released.** QA Phase 3 Release Verified at `028b7892` (source `90a8bb2e`, `f4dbd512`). Pushed `1bfe8413..f4dbd512` at 16:09Z by
+  `git push origin master`, with `HEAD` equal to `@{u}` read after the push. Before it: `.github` is absent, so the push deploys nothing;
+  `release-move.js --report` shows one serving ref and no pair; `git diff --quiet 90a8bb2e HEAD -- tools README.md CLAUDE.md` exits 0;
+  the 1173 pushed paths hold 0 real webhook tokens (`git grep`), no profile files, and 0 paths under `verification/017/` (the crontab's).
+- **Closed Released:** `code-review/closed/`, `implementation/closed/`, `qa/closed/` (Phase 2 and the release-tip record).
+  Architecture findings closed Resolved by the architect (`8fde9cbd`).
+- **Handoffs this chain created, all Open with their triggers:** `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`,
+  `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md`, `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`
+  (AR-8, CR-7), `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` (QA Phase 2's Assumption Not Checked). No trigger
+  fired during the chain (QA Phase 3, Step 1b: 4 matched, 0 fire). The other Assumptions Not Checked: code review Round 2's was run by QA
+  Phase 2 (real profiles, 0 false unseen); code review Round 3's is carried by the killed-run handoff, item 4; QA Phase 3's was read at
+  the push (row in its closed record).
+- **Carrier** `handoff/record-tool-builds-chosen-2026-11-28.md`: the production-writes line records the build (`911e11ff`). Its trigger ("the close of each build's chain starts the next") makes items 2 and 3 the next scoping; item 2
+  carries a specification question for him.
+- **No roadmap or architecture obligation** (the architect's message: no master-record change owed). OWNER-QUEUE.md: no entry.
+- **Sessions stopped** 16:12Z: fixer, code reviewer, architect, QA. **Box:** no Docker image or container of this chain; nothing in
+  `/var/tmp`; 0 `/tmp/walk-harness-netlog-*` or `qa-mx-*`. Two dead statbot sessions' scratch directories removed (120 KB, `du -s`
+  56 + 64; `ls -d` fails after). `docker volume prune -f` reclaimed 0 B.
+- **Retrospective:** a batch of one, since the chain took two REJECTED rounds. It runs now as this thread's subagent. Final rounds: code
+  review REJECTED 2, QA Failed 0.
