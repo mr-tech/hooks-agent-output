@@ -1,0 +1,56 @@
+▶ walk-harness write counter
+  ✖ removes at its start the network log a killed run left, and keeps a live run's and another user's (1900.837228ms)
+✖ walk-harness write counter (2174.020598ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2269.825748
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1361:3
+✖ removes at its start the network log a killed run left, and keeps a live run's and another user's (1900.837228ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      true,
+      'pass',
+      true,
+      'pass',
+  -   false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+  +   true
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/4d8684ef-03cf-45f5-b16f-240099eecb07/scratchpad/ctl-C4/tools/walkHarness.test.js:1432:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 24)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      true,   'pass', true,
+      'pass', true,   true,
+      true,   true,   true,
+      true,   true
+    ],
+    expected: [
+      true,   'pass', true,
+      'pass', false,  true,
+      true,   true,   true,
+      true,   true
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

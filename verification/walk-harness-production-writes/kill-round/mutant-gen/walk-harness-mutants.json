@@ -1,0 +1,110 @@
+[
+ {
+  "id": "walk-harness.js:245:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 0);",
+  "new": ", 1);",
+  "op": "num",
+  "line": 245,
+  "text": "process.kill(pid, 0);"
+ },
+ {
+  "id": "walk-harness.js:246:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n true;\n",
+  "new": "n false;\n",
+  "op": "true",
+  "line": 246,
+  "text": "return true;"
+ },
+ {
+  "id": "walk-harness.js:248:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "de === 'E",
+  "new": "de !== 'E",
+  "op": "===",
+  "line": 248,
+  "text": "return e.code === 'EPERM';"
+ },
+ {
+  "id": "walk-harness.js:255:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!m)",
+  "new": "   if (false && !m)",
+  "op": "if-false",
+  "line": 255,
+  "text": "if (!m) continue;"
+ },
+ {
+  "id": "walk-harness.js:255:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (!m) c",
+  "new": "if (m) c",
+  "op": "not",
+  "line": 255,
+  "text": "if (!m) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    if (fs.l",
+  "new": "    if (false && fs.l",
+  "op": "if-false",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d !== u",
+  "new": "d === u",
+  "op": "!==",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d || a",
+  "new": "d && a",
+  "op": "||",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "m[1])",
+  "new": "m[2])",
+  "op": "num",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:259:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "sive: true });\n ",
+  "new": "sive: false });\n ",
+  "op": "true",
+  "line": 259,
+  "text": "fs.rmSync(full, { recursive: true });"
+ },
+ {
+  "id": "walk-harness.js:495:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "r || o",
+  "new": "r && o",
+  "op": "||",
+  "line": 495,
+  "text": "const tmpRoot = internal.tmpDir || os.tmpdir();"
+ },
+ {
+  "id": "walk-harness.js:496:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d === u",
+  "new": "d !== u",
+  "op": "===",
+  "line": 496,
+  "text": "sweepNetLogs(tmpRoot, internal.uid === undefined ? process.getuid() : internal.uid);"
+ }
+]

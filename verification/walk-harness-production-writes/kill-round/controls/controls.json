@@ -1,0 +1,38 @@
+[
+ {
+  "id": "C1",
+  "removes": "the liveness read (every pid taken as dead)",
+  "old": "    process.kill(pid, 0);\n    return true;",
+  "new": "    return false;"
+ },
+ {
+  "id": "C2",
+  "removes": "EPERM read as alive (another user's live pid taken as dead)",
+  "old": "    return e.code === 'EPERM';",
+  "new": "    return false;"
+ },
+ {
+  "id": "C3",
+  "removes": "the owner check (another user's directory removed)",
+  "old": "fs.lstatSync(full).uid !== uid || ",
+  "new": ""
+ },
+ {
+  "id": "C4",
+  "removes": "the sweep at the run's start",
+  "old": "    sweepNetLogs(tmpRoot, internal.uid === undefined ? process.getuid() : internal.uid);\n",
+  "new": ""
+ },
+ {
+  "id": "C5",
+  "removes": "the pid in the directory name",
+  "old": "`${NET_LOG_PREFIX}${process.pid}-`",
+  "new": "`${NET_LOG_PREFIX}`"
+ },
+ {
+  "id": "C6",
+  "removes": "a log the sweep cannot remove skipped (the failure stops the run)",
+  "old": "    try {\n      if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;\n      fs.rmSync(full, { recursive: true });\n    } catch {\n      continue;\n    }",
+  "new": "    if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;\n    fs.rmSync(full, { recursive: true });"
+ }
+]

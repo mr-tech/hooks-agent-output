@@ -1,0 +1,67 @@
+[
+ {
+  "id": "control-2",
+  "exit": 0,
+  "tests": "111",
+  "pass": "107",
+  "fail": "0",
+  "outcome": "CONTROL",
+  "failing": []
+ },
+ {
+  "id": "walk-harness.js:248:===",
+  "exit": 1,
+  "tests": "111",
+  "pass": "106",
+  "fail": "1",
+  "outcome": "KILLED",
+  "failing": [
+   "removes at its start the network log a killed run left, and keeps a live run's and another user's"
+  ],
+  "op": "===",
+  "line": 248,
+  "text": "return e.code === 'EPERM';"
+ },
+ {
+  "id": "walk-harness.js:258:if-false",
+  "exit": 1,
+  "tests": "111",
+  "pass": "106",
+  "fail": "1",
+  "outcome": "KILLED",
+  "failing": [
+   "removes at its start the network log a killed run left, and keeps a live run's and another user's"
+  ],
+  "op": "if-false",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:num",
+  "exit": 1,
+  "tests": "111",
+  "pass": "106",
+  "fail": "1",
+  "outcome": "KILLED",
+  "failing": [
+   "removes at its start the network log a killed run left, and keeps a live run's and another user's"
+  ],
+  "op": "num",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:496:===",
+  "exit": 1,
+  "tests": "111",
+  "pass": "106",
+  "fail": "1",
+  "outcome": "KILLED",
+  "failing": [
+   "removes at its start the network log a killed run left, and keeps a live run's and another user's"
+  ],
+  "op": "===",
+  "line": 496,
+  "text": "sweepNetLogs(tmpRoot, internal.uid === undefined ? process.getuid() : internal.uid);"
+ }
+]
