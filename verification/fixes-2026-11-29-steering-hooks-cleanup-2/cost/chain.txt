@@ -1,0 +1,27 @@
+chain: sessions matching '*walk-harness-production-writes' or '*walk-harness-production-writes-<n>' from 2026-11-29T08:35:07Z to 2026-11-29T16:09:00Z
+8 of 8 resolved from the registry cache (live entry gone): architect-walk-harness-production-writes, code-reviewer-walk-harness-production-writes, code-reviewer-walk-harness-production-writes, fixer-walk-harness-production-writes, fixer-walk-harness-production-writes, fixer-walk-harness-production-writes, fixer-walk-harness-production-writes, qa-walk-harness-production-writes
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+architect-walk-harness-produc claude-opus                111       250  20,889,192    244,285    89,324     7.92
+                                main 111 req $7.92 · cached seen 2026-11-29T11:11:51Z
+code-reviewer-walk [574b6e34] claude-opus                144       315  33,292,712    315,478   133,138    11.85
+                                main 144 req $11.85 · cached seen 2026-11-29T10:00:03Z
+code-reviewer-walk [6b018126] -                            0         0           0          0         0     0.00
+                                 · cached seen 2026-11-29T14:22:54Z
+fixer-walk-harness [2c35d394] claude-opus                148       308  35,867,835    317,465   159,617    12.91
+                                main 148 req $12.91 · cached seen 2026-11-29T08:36:13Z
+fixer-walk-harness [7d208ac1] claude-opus                154       338  31,185,995    284,742   123,948    11.00
+                                main 154 req $11.00 · cached seen 2026-11-29T09:52:14Z
+fixer-walk-harness [2abacc38] claude-opus                171       361  43,233,160    330,318   177,476    14.84
+                                main 171 req $14.84 · cached seen 2026-11-29T11:25:47Z
+fixer-walk-harness [4d8684ef] claude-opus                117       248  17,156,050    183,728    84,253     6.59
+                                main 117 req $6.59 · cached seen 2026-11-29T13:23:28Z
+qa-walk-harness-production-wr claude-haik,claude-opus    143       318  29,196,997    371,969   108,865    10.07
+  own                         claude-opus                126       274  28,776,669    283,946   100,980    10.05
+  general-purpose             claude-haik                 17        44     420,328     88,023     7,885     0.02
+                                main 126 req $10.05 · subagent 17 req $0.02 · cached seen 2026-11-29T14:21:01Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                      988     2,138 210,821,941  2,047,985   876,621    75.16
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp

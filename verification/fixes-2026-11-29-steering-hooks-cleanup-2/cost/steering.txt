@@ -1,0 +1,30 @@
+chain: sessions matching '*hooks-cleanup' or '*hooks-cleanup-<n>' from 2026-11-29T08:35:07Z to 2026-11-29T16:14:00Z
+4 of 5 resolved from the registry cache (live entry gone): steering-hooks-cleanup, steering-hooks-cleanup, steering-hooks-cleanup, steering-hooks-cleanup
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+steering-hooks-cle [b509b0aa] -                            0         0           0          0         0     0.00
+                                 · cached seen 2026-11-28T20:47:55Z
+steering-hooks-cle [5ee9630c] -                            0         0           0          0         0     0.00
+                                 · cached seen 2026-11-28T22:46:18Z
+steering-hooks-cle [23db0254] claude-opus,claude-sonn     79       180  24,323,853    105,068    55,619     6.54
+  own                         claude-opus                 67       156  24,028,673     71,738    48,871     6.36
+  general-purpose-sonnet      claude-sonn                 12        24     295,180     33,330     6,748     0.18
+                                main 67 req $6.36 · subagent 12 req $0.18 · cached seen 2026-11-29T03:45:14Z
+steering-hooks-cle [c0c84064] claude-opus,claude-sonn    137       328  20,424,080    244,458    78,031     7.14
+  own                         claude-opus                122       296  19,756,576    184,843    71,389     6.86
+  general-purpose-sonnet      claude-sonn                 15        32     667,504     59,615     6,642     0.28
+                                main 122 req $6.86 · subagent 15 req $0.28 · cached seen 2026-11-29T09:15:24Z
+steering-hooks-cle [cc842889] claude-opus                144       332  26,054,714    211,938    82,895     8.57
+                                main 144 req $8.57 · cached seen 2026-11-29T13:27:14Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                      360       840  70,802,647    561,464   216,545    22.25
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp
+                                main 48 req $30.38 · cached seen 2026-11-29T08:19:52Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                       48       106  21,109,972    184,715   111,530    30.38
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp
+
+[exited with code 0]
