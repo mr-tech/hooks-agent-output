@@ -21,6 +21,7 @@ its exclusions, with the rulings of 2026-11-29T01:31:32Z (item 5's property) and
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T02:48 | code-reviewer-record-walk-harness (committed verdict at `7d9d885f`), via steering's brief | QA Phase 2 at `1cc5148` | Phase 2: QA Failed. Suite green (standing 69 pass + 4 skipped, timed 73/73, exit 0 both, network-isolated). A guard probe finds three write paths the production-write guard misses: QAF-1 MEDIUM (a step's own route), QAF-2 LOW (a second context), QAF-3 LOW (Discord API path spellings). The review's holder assumption is closed (refused, exit 2). Sent to the fixer. |
+| 2026-11-29T02:52 | steering-hooks-cleanup (message), rulings block 2026-11-29T02:51:24Z at `8d906edf` | Scope ruling on QAF-1..3 | Reconcile note, verdict unmoved: QAF-1..3 are ruled in scope, fixed in one fixer round. The ruling bounds the guard: every write through the browser and through the Playwright objects `ctx` hands a step, and what those objects lead to (routes, contexts, request contexts), is covered. A step's own `http`/`https`/`net`/`child_process` or a process it starts is a stated limit for the usage header. The refresh pass judges against that bound. |
 
 ## Scope of this pass
 
