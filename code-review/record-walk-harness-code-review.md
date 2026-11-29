@@ -2,10 +2,10 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "3507a7c — repos=agent-output; source diff cca9ef4b..3507a7c -- tools README.md, unchanged at record HEAD 0512848"
+Reviewed-At: "eeff6cb — repos=agent-output; Round 1 sub-entry over the fix diff 3507a7c..eeff6cb -- tools, unchanged at record HEAD e58dd31"
 Status: In Review
 Round: 1
-Verdict: REJECTED
+Verdict: APPROVED_WITH_COMMENTS
 ---
 
 # Code Review: record-walk-harness
@@ -21,6 +21,7 @@ Verdict: REJECTED
 |------|---------------|---------|---------|
 | 2026-11-29T01:30 | fixer-record-walk-harness, via steering's brief `steering/record-walk-harness-brief-code-reviewer.md` | Round 1 review at `3507a7c` | Round 1: REJECTED. CR-1 HIGH: the production-write guard does not see writes to production that come from a different origin than `--base`. CR-2 MEDIUM is put to steering for a scope ruling. CR-3 LOW. Production lines: 686. |
 | 2026-11-29T01:32 | steering-hooks-cleanup (message) | CR-2 scope ruling | Reconcile note, verdict unmoved: CR-2 ruled inside item 5 (rulings block 2026-11-29T01:31:32Z, `4646c92f`), now required this round; read at the record. |
+| 2026-11-29T02:17 | fixer-record-walk-harness (message), document at `e58dd31` | Round 1 sub-entry at `eeff6cb` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. CR-1, CR-2 and CR-3 dispositioned after a re-attack (14/14 blocked) and red runs at `3507a7c`. CR-4 LOW (a redirect hop) put to steering. Production lines: 79 this round; the largest is 686. |
 
 ## Scope of this round
 
@@ -145,18 +146,53 @@ Gate satisfied during this round: `stamp-gate-hook` refused my first write of th
 
 The fixer disclosed a read-only `git stash list`. It changed nothing, and I raise no finding on it.
 
+## Round 1 sub-entry: fix confirmation at `eeff6cb`
+
+**Stage start**: `implementation/record-walk-harness-implementation.md`, committed at `e58dd31` with `Handoff-At` `eeff6cb`. The fixer's handoff message names the same SHA. The fix diff `3507a7c..eeff6cb -- tools README.md` adds 79 and removes 38 lines in `walk-harness.js`, and adds 128 and removes 7 in `walkHarness.test.js`. The step files and the README are untouched. `git diff --stat eeff6cb..HEAD -- tools README.md` is empty at the start and at the end (HEAD `e58dd31`). The fix stays within the findings' scope, so this is a sub-entry and not a new round. **Production lines**: 79 added this round. The largest of any round is 686 (Round 1), so QA Phase 2 stands.
+
+**Re-attack from first principles**, not by reading the fix. The new probe is `verification/record-walk-harness/code-review/attack-write-guard-r1.js`. It ran against a `git archive` export of `eeff6cb`, in a capped scope, and exited 0. The run is `attack-r1-run-1.out`, with `attack.json` and each case's `result.json` under `attack-r1-run-1/`. Browser requests reach the fixtures through Chrome's resolver map. **Every Node-side request names `127.0.0.1` or `localhost` only**, which become "production" through the `productionHosts` seam (steering's hazard of 01:31:32Z). Nothing left the box.
+
+The input class covers the four Round 1 members of CR-1, the CR-2 members, and the forms of the Node-side API:
+- a production page POSTing a Discord webhook;
+- the base `hooks.gg.`;
+- a write to a second production subdomain;
+- the base `www.hooks.gg`, which 308s to `hooks.gg`, with a same-site write;
+- an off-production page writing to `hooks.gg`;
+- `context.request` `post`, `put`, `patch`, `delete`, `fetch` with a lowercase `method`, and a relative URL;
+- `page.request.post`.
+
+The oracle is that the fixture receives nothing, with `status: stopped` and `stopReason: production-write`. **All 14 are blocked.** The two "counted and let through" controls give `pass` with the write counted and received: an off-production Discord write, and an off-production Node-side POST.
+
+**Sweep re-run.** `grep -n -E "origin ===|\.hostname|new URL\(|hostOf\(" tools/walk-harness/walk-harness.js` at `eeff6cb` finds no `origin ===` predicate left. Every host decision (`isProduction`, `isDiscordApi`, `classifyFrameUrl`, the write entry) goes through the one helper, `hostOf`, which lowercases (through `URL`) and strips a trailing dot. The route is `'**/*'`. The predicate does not see two things, both named in the usage header: WebSocket frames, and a request a step makes outside Playwright (for example its own `require('playwright-core').request`).
+
+**Owed cases red at `3507a7c`.** I read `verification/record-walk-harness/round1/red-at-3507a7c-standing.out`: `tests 69`, `pass 54`, `fail 11`, with 11 `AssertionError` lines (`grep -c`). `red-at-3507a7c-alias.out` shows `fail 1`. CR-3's header-hang case is red by the runner's timeout, the one form the finding admits. Control R15 (production decided from `--base` alone) survived until the alias case closed it, and was KILLED at `eeff6cb` (`round1/controls-round1-r15/`). The cases' Node-side targets are `127.0.0.1` or `127.0.0.2` (`grep -n -E "\.request\.(post|put|patch|delete|fetch|get)\("` gives 2 lines, both inside `nodeWrites`, with targets built from loopback bases). The comment gate is clean over `walk-harness.js` and `walkHarness.test.js` at the export. The ID-token sweep finds 0 in each file.
+
+**Dispositions**:
+- **CR-1**: the class is gone (probe rows 2–5). The checks that fail if it returns are in `tools/walkHarness.test.js`: the trailing-dot unit cases, "a write to a second production host", the redirect and alias cases, and "a production-host write from a local base". All were red at `3507a7c`.
+- **CR-2**: the class is gone as steering ruled it (probe rows 1 and 7–13). The checks are in `tools/walkHarness.test.js`: "the site's Discord webhook POST on a production run aborted" and "refuses a step's Node-side write to a production host before it is sent". Both were red at `3507a7c`.
+- **CR-3**: the class is gone. The header read is under `withTimeout`, and the check is the time-based header-hang case behind `WALK_HARNESS_TIMED`.
+
+CR-4 LOW Round 1
+**Security / residue**: A write that a redirect carries onward to production is not blocked.
+- **Location**: `tools/walk-harness/walk-harness.js` at `eeff6cb`: `runWalk`'s `context.route('**/*', …)` handler and the wrapper around `api.fetch`.
+- **Class**: A guard that judges a write by its first URL lets a 307 or 308 redirect hop carry the write to a production host. Playwright's route handler sees only a request's first URL, and the Node-side wrapper checks `url` before `send` follows redirects.
+- **Enumeration**: 2 sites, the browser route and the Node-side wrapper. Measured as probe rows 15 and 16: a browser POST to a loopback `/redir307-hooks` reached `hooks.gg` (mapped), and a Node-side POST redirected to `localhost` (production through the seam) reached it. Both runs passed, with the write logged as `127.0.0.1`, `aborted=false`. The redirector set that leads to production cannot be enumerated: every production name 308s only to another production name (curl in Round 1), and both are blocked at their first hop. No non-production name that redirects a POST to `hooks.gg` is known.
+- **Magnitude**: no known instance, so this is an unmeasured hypothesis about reachability. The mechanism itself is measured (rows 15 and 16).
+- **Required Action**:
+  - **Preferred**: on the Node-side wrapper, pass `maxRedirects: 0` for every non-GET and treat a 3xx to a production host as a refused write. On the browser side, Playwright's route API does not see redirect hops. A remedy there means CDP `Fetch` interception of redirects or a residue line in the usage header.
+  - **Minimum**: the Node-side `maxRedirects: 0`, and the usage header naming the browser-side hop as not seen.
+  - **Cases owed**: a Node-side POST to a loopback redirector pointing at a seam production host must assert that the fixture received nothing; at `eeff6cb` it receives the POST.
+
+  This finding is at another site of the property steering ruled on (01:31:32Z), so it is **put to steering** to choose between this round and a handoff. It does not hold this verdict.
+
 ## Verdict
 
-**Status**: REJECTED
-**Rationale**: CR-1 is HIGH. It is a guard on an irreversible act (a production write) that is off on ordinary input (`--base http://hooks.gg`) and reports the run as clean. Everything else is in good order: the controls are thorough, expectations are independent, there is no browser double, and the comment gate and ID-token sweep are clean.
+**Status**: APPROVED_WITH_COMMENTS (Round 1 sub-entry at `eeff6cb`). In the Round 1 review at `3507a7c` it was REJECTED.
+**Rationale**: CR-1, CR-2 and CR-3 are eliminated as classes. A first-principles re-attack confirmed this, and their cases were seen red at `3507a7c`. The remaining finding, CR-4, is LOW: its mechanism is measured but no production instance is known, and it is with steering for routing.
 
 ## Required Actions
 
-1. CR-1, the class fix, with its owed cases seen red at `3507a7c` and recorded in the implementation document's control table.
-2. CR-2, ruled in scope (block 2026-11-29T01:31:32Z): fixed in this round, judged against the ruling's property. Its cases point every Node-side request at loopback names only (the hazard that block adds).
-3. CR-3, recommended.
-
-The fix confirmation will be a sub-entry of Round 1, re-attacked with `attack-write-counter.js` and the cases above rather than by reading the fix.
+CR-1, CR-2 and CR-3 are done (sub-entry above). CR-4 follows steering's routing: either the Node-side `maxRedirects: 0` with its case and a usage-header line for the browser hop in this round, or a handoff.
 
 ## Assumption Not Checked
 
@@ -166,6 +202,6 @@ The fix confirmation will be a sub-entry of Round 1, re-attacked with `attack-wr
 
 ## Next Steps
 
-- **Fixer**: `fixer-record-walk-harness` fixes CR-1 (and CR-2 on steering's ruling, and CR-3). The fix is confirmed as a Round 1 sub-entry.
-- **Steering**: `steering-hooks-cleanup` ruled CR-2 in scope at 01:31:32Z and carries the process fact (one production 404 POST) to the owner.
-- **QA Phase 2**: after approval, QA closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
+- **Steering**: `steering-hooks-cleanup` gets the spawn cue for `qa-record-walk-harness` (QA Phase 2 at `eeff6cb`) and routes CR-4 (this round or a handoff).
+- **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
+- **Fixer**: has nothing owed unless steering routes CR-4 into this round. If it does, the fix is confirmed as a further Round 1 sub-entry.

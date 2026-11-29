@@ -1,0 +1,60 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-r1-run-1/steps-6.js",
+    "stepFileName": "steps-6.js",
+    "stepFileSha256": "bac4dec65845738c0a7a6035861844cfbb117f92d8870489a93f29d879c26a01",
+    "base": "http://127.0.0.1:45443",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:45443/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T02:15:49.357Z",
+    "endedAt": "2026-11-29T02:15:49.892Z"
+  },
+  "status": "pass",
+  "stopReason": null,
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://discord.com/api/v10/webhooks/1/tok",
+        "host": "discord.com",
+        "via": "browser",
+        "at": "2026-11-29T02:15:49.726Z",
+        "aborted": false
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "PASS",
+      "observed": 200,
+      "evidence": "01-write.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}
