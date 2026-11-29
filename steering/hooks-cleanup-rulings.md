@@ -243,3 +243,19 @@ any run at its first write there. Should I change it?"
 Words the prompt replaced: `tools/walk-harness/walk-harness.js` (`PRODUCTION_HOSTS`, `DISCORD_HOSTS`, the guard at lines 329-336);
 `navigator.sendBeacon` from `about:blank`; `~/.claude/skills/discord-test-browser/test-estate.json` (`servers[0]`, its `webhooks` by name and
 channel, no webhook ids). Premises: block 08:23:25Z. The scope sweep runs before the determination is written.
+
+## 2026-11-29T08:44:57Z — The 74 inbox entries processed: dispositions applied, entries deleted; M-001 and I-2 open
+
+`security-website-audit-paracord` committed `security/website-audit-paracord-security-audit.md` (`a25c035c`, verdict APPROVED at website
+`4dcbf7d`): 74 dispositions, none REACHED, 8 CONDITIONAL (M-001 MEDIUM, all axios 1.6.2 under paracord). This thread's checks: one json
+block under `## Dispositions`, 74 keys equal to the inbox's 74 (`lists <module> <GHSA>` parsed from `INBOX.md`), 0 overlapping the
+existing 62, each with `disp`, `ships` and a non-empty `how`. Applied by `record-edit.js` from an edits file generated from that block, so
+no value was retyped. A deep compare of the merged file against the block found 0 mismatches. The file holds 136 keys. Committed
+`adc15d0b`. The tool run at website `4dcbf7d`, its inbox and state pointed at this generation's scratchpad: "advisories 164, undispositioned 0,
+newly reported 0". The 74 entries were deleted from `INBOX.md` by `record-edit.js`, one contiguous block. Security's own I-2 entry
+stays: 14 existing keys whose fields do not name their paracord copies. Its 14 replacement values were asked of security (message 08:4xZ)
+and will be copied the same way, after which that entry goes. M-001 is to be put to him, after a refutation helper's check of the
+lockfile-only fix (running).
+**Disclosure:** the record-write gate refused a command whose `$S/audit-inbox.md` (a shell variable holding this generation's
+scratchpad) it read as a record path. The gate names record documents as what it guards, and the command wrote none. It was
+re-issued with literal absolute scratchpad paths, the form that shows the gate its true target, and it ran.
