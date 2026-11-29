@@ -2,9 +2,9 @@
 ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
-Reviewed-At: 9eff083f — repos=agent-output
+Reviewed-At: 07781013 — repos=agent-output
 Status: In Review
-Round: 2
+Round: 3
 Verdict: APPROVED_WITH_COMMENTS
 ---
 
@@ -26,6 +26,7 @@ committed at `f2dc0dbb`.
 | 2026-11-29T10:10 | `steering-hooks-cleanup` (brief `steering/walk-harness-production-writes-brief-code-reviewer.md`) | Round 1: review at `Handoff-At` `5fe0955c` | Round 1 REJECTED: CR-1 HIGH (unload-time keepalive writes and SharedWorker writes leave uncounted and unjudged; a foreign-guild webhook write delivered), put to steering as a site of the scope property; CR-2 MEDIUM (token hiding misses the percent-encoded form); CR-3 INFO. Instruments under `verification/walk-harness-production-writes/code-review/`. |
 | 2026-11-29T11:09 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 3970bd50`; document at `2e451e1d`) | Round 1 sub-entry: fix confirmation of CR-1, CR-2 at `3970bd50` | Round 1 sub-entry REJECTED: CR-2 and CR-3 dispositioned; CR-1's four forms closed in both contexts; new CR-4 HIGH — the fix's removal of the blank-page re-enable lets the persistent context's first-page beacon (and its popup's and iframe's) leave uncounted to a foreign webhook, 2 runs of 2, refused at `5fe0955c`. Teardown usage text judged against steering block 11:04:42Z: consistent. Instruments under `code-review/re-review-3970bd50/`. |
 | 2026-11-29T13:28 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 9eff083f`; document at `f2dc0dbb`) | Round 2: the design round under steering's block 11:24:01Z, the whole delta `3970bd50..9eff083f` | Round 2 APPROVED_WITH_COMMENTS: CR-1 and CR-4 closed (29 attack forms, clean and persistent, 0 delivered, 0 unseen, no token, no cookie relayed); the log's directory removed on SIGTERM, SIGINT, SIGHUP; CR-5 LOW (one case's 2 s absence window) and CR-6 INFO (the fixer's mutant runs left 188 network logs in `/tmp`). Round 1 collapsed to disposition lines; its argument is in `fd0c8a14` and `001981df`. Instruments under `code-review/round-2-9eff083f/`. |
+| 2026-11-29T14:18 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 07781013`; document at `595dea49`) | Round 3: the kill round, delta `9eff083f..07781013` (the architect's AR-5 under steering block 13:31:03Z, and CR-6) | Round 3 APPROVED_WITH_COMMENTS: the start-of-run sweep removes a dead run's log and keeps a live one's, another user's, a symlink's target and an unremovable entry's run; CR-6 RESOLVED (0 `walk-harness-netlog-*` in `/tmp`); CR-7 LOW (a bare pid is the liveness key: a sweep in another pid namespace removed a live run's log, which fails closed as `count-unverified`, and a reused pid keeps a dead run's log past the next start). Instruments under `code-review/round-3-07781013/`. |
 
 ## Round 1 (`5fe0955c`, sub-entry at `3970bd50`) — dispositions
 
@@ -156,20 +157,7 @@ None.
   signature at the mutant must be `state.posts` holding the write, an assertion's failure. `no test`: this review captured no
   instrument for it.
 
-**CR-6 INFO Round 2 Process**: The fixer's mutant runs left 188 network logs in `/tmp`
-- **Location**: `/tmp/walk-harness-netlog-*`, read at 13:2xZ: 193 directories. 188 hold a complete `netlog.json` (written by a browser
-  that closed normally), all dated 2026-11-29 12:53Z within about 15 s. 43 of them hold the suite's fixture token `tok-SECRET-1`. The
-  hosts are the suite's (`127.0.0.1`, the fixture names `hooks.gg`, `nel.test`, `discord.com` mapped to loopback) and Chrome's start-up
-  GETs.
-- **Class**: An instrument run that disables `dropNetLog` (the K22 control, or a generated mutant on its line) leaves every log its
-  suite run makes. Nothing removes them afterwards.
-- **Enumeration**: `ls -d /tmp/walk-harness-netlog-*` with a per-directory `json.loads` check. My 3 signal runs left none: each run's
-  own directory was gone afterwards. Across my 58 attack runs the count moved from 192 to 193. The one new directory (13:23Z) was gone
-  when I read it a minute later, so it belonged to a run still in flight, not a leftover. I did not check per attack run.
-- **Issue**: Not the harness. The unmutated harness removes its log on every exit path measured. The leftovers hold no real
-  credential, only loopback URLs and the fixture token. They are the fixer's runs' to remove, by full literal path or a guarded glob.
-- **Required Action**: the fixer removes its own runs' log directories, and the controls driver removes each mutant run's left
-  directories. No source change.
+CR-6 INFO Round 2 RESOLVED — the fixer attributed all 192 `walk-harness-netlog-*` directories to its design round and removed them (steering block 13:31:03Z); `ls -d /tmp/walk-harness-netlog-*` at 14:1xZ: none. Which runs left them was not read from any run (the fixer's account). From `07781013` the start-of-run sweep removes a dead run's log, so a later leftover of this kind does not outlast the next run. `56b84f3d` carries the argument.
 
 ### Verdict
 
@@ -183,7 +171,7 @@ control. CR-5 and CR-6 do not touch the property.
 ### Required Actions (comments)
 
 1. CR-5: QA Phase 2's to judge with the suite.
-2. CR-6: the fixer removes its runs' leftover `/tmp/walk-harness-netlog-*` directories.
+2. CR-6: resolved in Round 3's tree (above).
 
 ### Assumption Not Checked
 
@@ -193,6 +181,93 @@ host it visited — that the reconciliation would count unseen, and does not tes
 would show as a kept-mode run against a loopback base, with no step writes, stopping `unseen-write` with `writes.unseen` naming a
 host no step touched (a Google host, `a.nel.cloudflare.com`). That is a false stop. It is fail-closed, but it would make the profile
 modes unusable. Owner: QA Phase 2, by such a run on the real kept profile against a loopback base. No production instrument applies.
+
+## Round 3: the kill round at `07781013`
+
+### Scope of this round
+
+**Criteria assessed** (steering block 2026-11-29T13:31:03Z, at round open): the architect's AR-5 remedy, built rather than stated.
+The log directory's name carries the run's pid, and each run first removes every such directory this uid owns whose pid is not
+alive. The case is red at `9eff083f` first, and the usage restates "a kill excepted" as lasting until the next run's start. Also
+CR-6: the fixer removes its runs' leftovers and names any it cannot attribute.
+
+**Why a round.** AR-5 is the architect's finding, not this review's, so the fix goes beyond this review's findings and the delta
+`9eff083f..07781013` is reviewed whole. Read by `git show 07781013:<path>`. `git diff --quiet 07781013 HEAD -- tools` exit 0 at the
+start (HEAD `595dea49`) and at the end.
+
+**Production lines** (`git diff --numstat 9eff083f 07781013 -- tools/walk-harness`): `walk-harness.js` 30 added / 2 removed. The
+largest round count stays 151 (Round 2).
+
+**The change.** `sweepNetLogs(dir, uid)` reads the temp root. For each name `walk-harness-netlog-<digits>-…` it `lstat`s the entry,
+and removes it (`rmSync`, recursive) when its owner is the run's uid and `alive(pid)` is false. `alive` is `process.kill(pid, 0)`,
+with `EPERM` read as alive. An entry it cannot read or remove is skipped. It runs before the run's own `mkdtempSync`, whose prefix now
+carries `process.pid`. The seams `internal.tmpDir` and `internal.uid` are new. The usage sentence is restated.
+
+### Adversarial execution
+
+The sweep is an irreversible act (a recursive delete in a shared temp root), so it was attacked in a running instance
+(`verification/walk-harness-production-writes/code-review/round-3-07781013/sweep.js`).
+- **Evidence process.** The file system after a real signed-out walk with `internal.tmpDir` pointed at a scratch root I seeded. The
+  oracle is `lstat` of each planted entry, which no harness code writes.
+- **Result, this session's pid namespace** (`sweep-07781013.json`): the walk passed. A dead pid's directory, symlink and file were
+  removed, and the symlink's target directory and its file were intact. A 20-digit pid was removed (`kill` throws a non-`EPERM`
+  error). Kept: a live pid's directory, pid 1's (`EPERM`), pid 0's (`kill(0, 0)` signals the caller's group and succeeds), the
+  pre-round name form and an unrelated name. A dead pid's directory with an unremovable subdirectory stayed, and the walk still
+  passed. The run's own directory was gone after the run.
+- **Result, a sweep from another pid namespace** (`sweep-07781013-pidns.json`, the same run under `unshare --user
+  --map-current-user --pid --fork --mount-proc`): **the live pid's directory was removed while that process was alive outside the
+  namespace.** Inside the namespace the run's own pid is 1, so its own directory was named `walk-harness-netlog-1-…` (CR-7).
+- The fixer's own case covers another user's directory (the `internal.uid` seam) and a SIGKILLed CLI run's log removed by the next
+  run. I did not re-run it (the suite is QA's).
+
+### TDD Compliance Check
+
+**TDD Table Present**: No (the fixer's template has none). The case "removes at its start the network log a killed run left, and
+keeps a live run's and another user's" is recorded red at `9eff083f`, with 6 hand controls killed. Of 13 generated mutants at `30d8543a`, 3
+survived: `kill(pid, 1)` was closed by a live-process check, `force` was removed from the source, and `if (!m)` was kept as
+equivalent on a run the document records at `07781013` (12 ran there, 11 killed), per the fixer's cue and document.
+**Concerns**: none. Comment gate over both files: clean. ID-token class over the added test lines: 0. The added waits are a bounded
+condition poll (50 ms, for the killed run's log to appear) and two 60 s holders that the case kills, not waits out.
+
+### Findings
+
+**CR-7 LOW Round 3 Robustness**: A bare pid is the liveness key, so the sweep misjudges across pid namespaces and pid reuse
+- **Location**: `tools/walk-harness/walk-harness.js`, `sweepNetLogs` and `alive`, and the `mkdtempSync` prefix in `runWalk`, at
+  `07781013`.
+- **Class**: A log directory's owner run is named by its pid alone. A pid names a process only within one pid namespace and only
+  until the pid is reused, so the sweep's "not alive" and "alive" are both wrong at those boundaries.
+- **Enumeration**: two members, measured or read.
+  - **Measured:** a sweep run in a different pid namespace that shares the temp root removed a live run's log
+    (`sweep-07781013-pidns.json`). That run would then end `count-unverified`, since its log is gone. This fails closed: a false
+    stop, not a leak.
+  - **Read, not measured:** a dead run whose pid a live process has since taken keeps its log. So does a namespaced run killed while
+    holding pid 1. Either lasts past "the next run's start" that the usage promises, for as long as that pid stays taken.
+  - **Not covered:** the other ways a run can see a different temp root (`TMPDIR` set differently, systemd `PrivateTmp`), where no
+    sweep sees the log at all.
+  - **Who runs in a pid namespace sharing `/tmp` on this box:** none found. `~/.claude/tools/mutation-run.py` uses `bwrap` without
+    `--unshare-pid` and sets its own `TMPDIR` (read: `suite_argv`, `SET_KEYS`).
+- **Issue**: Neither member leaks a token to a place it was not, and the first fails closed. The second leaves the hazard the round
+  exists to bound unbounded in a narrow case, and the usage's "lasts until the next run's start" does not say so.
+- **Required Action** (below HIGH, under steering's cap watch this goes to a stated limit or the fixer's discretion, not a round):
+  - **Preferred (structural)**: key the name on the pid with the process's start time (`/proc/<pid>/stat` field 22) and its
+    pid-namespace inode (`/proc/self/ns/pid`). "Alive" then means that pid, started then, in this namespace. A directory from another
+    namespace is skipped, never removed.
+  - **Minimum**: the usage sentence names both limits: a log stays while its pid is reused, and a run in another pid namespace or temp
+    root is outside the sweep.
+
+### Verdict
+
+**Status**: APPROVED_WITH_COMMENTS
+**Rationale**: AR-5's remedy is in the code as steering's block states it. Under attack the sweep removes only dead-pid entries this
+uid owns, follows no symlink, and lets the run go on past an entry it cannot remove. CR-6 is resolved. CR-7 is a LOW limit at two
+boundaries, and its measured member fails closed. CR-5 (Round 2) remains QA's.
+
+### Assumption Not Checked
+
+Round 3: This review assumes that no session on this box runs a walk, or the harness's suite, in a pid namespace or under a
+supervisor whose temp root is the shared `/tmp`, and does not test it beyond reading `mutation-run.py`. Its falsity would show as a
+live walk ending `count-unverified` with "network log could not be read" (ENOENT) while another session's run started in the same
+minute. Owner: QA Phase 2, which reads its own runs' stop reasons.
 
 ## Process facts
 
@@ -208,8 +283,10 @@ modes unusable. Owner: QA Phase 2, by such a run on the real kept profile agains
 
 ## Next Steps
 
-- Steering (`steering-hooks-cleanup`): the architect's delta read (AR-1, AR-3), as its block 11:24:01Z orders, then QA Phase 2.
+- Steering (`steering-hooks-cleanup`): the architect's read of `9eff083f..07781013` for AR-5 alone (block 13:31:03Z), then QA
+  Phase 2; CR-7's stated-limit or discretion call under the cap watch.
 - QA Phase 2 (`qa-walk-harness-production-writes`): the mutation sweep, including the five named residues and Round 1's unscored
   `walk-harness.js:423:num` if it survives in today's tree; CR-5; the Assumption Not Checked above (a kept-mode run on the real
-  profile against a loopback base); the architect's 3(iii) seeded-profile context; found-on-the-way item 4 (a held profile, once).
-- Fixer: CR-6; after QA Phase 2, the two `pending review at 8545c8fc` markers.
+  profile against a loopback base); the architect's 3(iii) seeded-profile context; found-on-the-way item 4 (a held profile, once);
+  Round 3's Assumption Not Checked (its own runs' stop reasons).
+- Fixer: after QA Phase 2, the two `pending review at 8545c8fc` markers; CR-7 if steering routes it there.

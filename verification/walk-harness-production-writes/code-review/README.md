@@ -34,3 +34,13 @@ Round 2 at `9eff083f`, under `round-2-9eff083f/`:
   307 to a foreign one, a `discord.com` cookie set in the context before a credentialed write); reports `writes.unseen`.
 - `attack3-9eff083f-clean.json`, `attack3-9eff083f-persistent.json` — all 29 forms at `9eff083f`, each context.
 - `sig.js`, `signal-runs.txt` — one walk signalled mid-step with SIGTERM, SIGINT, SIGHUP; whether its network-log directory remains.
+
+Round 3 at `07781013`, under `round-3-07781013/`:
+
+- `sweep.js` — plants ten entries in a scratch temp root (a dead pid's directory, a live pid's, pid 1's, a dead pid's symlink to a
+  directory holding a file, a dead pid's plain file, a dead pid's directory with an unremovable subdirectory, a 20-digit pid, pid 0,
+  the pre-round name form, an unrelated name), runs one signed-out walk with `internal.tmpDir` there, and reports what remains.
+  Run: `node sweep.js <export>/tools <empty temp root> <a live pid> <out.json>`.
+- `sweep-07781013.json` — the run in this session's pid namespace.
+- `sweep-07781013-pidns.json` — the same run inside `unshare --user --map-current-user --pid --fork --mount-proc`, the live pid
+  being a process outside it.
