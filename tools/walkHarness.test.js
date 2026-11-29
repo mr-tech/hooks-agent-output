@@ -696,12 +696,12 @@ describe('the two-account access step file', () => {
   const MARK = 'access-marker-text';
   const found = { status: 200, body: { result: { data: { json: { content: MARK } } } } };
   const missing = { status: 404, body: { error: { json: { message: 'One of the provided messages does not exist.', data: { code: 'NOT_FOUND', httpStatus: 404 } } } } };
-  const runAs = async (mode, getOne, editorText, pageGetOnes = [404]) => {
+  const runAs = async (mode, getOne, editorText, pageGetOnes = [404], stepTimeout = 20) => {
     state.session = { user: { id: mode === 'kept' ? '1' : '2' } };
     state.getOne = getOne;
     state.editorText = editorText;
     state.pageGetOnes = pageGetOnes;
-    const r = await harness.runWalk(opts(ACCESS, { mode, params: { message: '5', marker: MARK } }), internal({ profile: fs.mkdtempSync(path.join(tmp, 'profile-')) }));
+    const r = await harness.runWalk(opts(ACCESS, { mode, params: { message: '5', marker: MARK }, stepTimeout }), internal({ profile: fs.mkdtempSync(path.join(tmp, 'profile-')) }));
     state.session = {};
     return r.steps.map((s) => [s.id, s.result]);
   };
@@ -728,7 +728,8 @@ describe('the two-account access step file', () => {
   });
 
   it('fails the owner run when its editor never shows the marker', { skip: !TIMED && 'time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1' }, async () => {
-    assert.deepStrictEqual(await runAs('second-account', found, ''), [['owner-getOne', 'PASS'], ['owner-editor', 'FAIL']]);
+    const r = await runAs('second-account', found, '', [404], 40);
+    assert.deepStrictEqual(r, [['owner-getOne', 'PASS'], ['owner-editor', 'FAIL']]);
   });
 });
 
