@@ -3,7 +3,7 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Status: Active
-Status-Detail: "Code review Round 1 REJECTED at 645ad192 (CR-1, CR-2, CR-3); all three fixed and handed back for a Round 1 sub-entry at 6fa2451b. QA Phase 2 follows (well over 20 production lines). No merge: the record's master; the push is steering's and deploys nothing. The tool carries its pending-review marker until QA Phase 2's verdict."
+Status-Detail: "Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at 6fa2451b (code-review/pg-test-driver-code-review.md, record 75ee353e); nothing owed by this stage. QA Phase 2 next (steering has the spawn cue). No merge: the record master; the push is steering's and deploys nothing. The tool keeps its pending-review marker until QA Phase 2's verdict."
 Handoff-At: 6fa2451b531bdd67e3d08af1c05092d0ed81d3fb — repos=agent-output; earlier 645ad192 (Round 1 REJECTED), 45076813, 1b57767d
 Origin-Chain: none
 ---
@@ -385,3 +385,4 @@ eight failing cases:
 | 2026-11-29T18:33 | fixer-pg-test-driver | Created. Tool and suite at `1b57767d` (first commit `b006456a`): red 13/13, then green 13/13, then 14/14 with real Docker; 27 negative controls killed. Demonstration blocked on the offline store; generated-mutant sweep awaiting steering's fan-out reply. |
 | 2026-11-29T21:01 | fixer-pg-test-driver | Store filled under his 19:51Z selection. The lockfile pin (`eeb4037f`) and relative paths (`45076813`) fixed, each seen red first. Demonstration green and identical to the runner's record at d597734 and 787bec5. Two sharded generated sweeps and a survivor re-run: 133 of 166 killed; the 33 survivors dispositioned. Cases closing survivors added at `545d98d3` and `645ad192`. Handed off at `645ad192`; Status Blocked → Active. |
 | 2026-11-29T22:22 | fixer-pg-test-driver | Code review Round 1 REJECTED at `645ad192`. CR-1, CR-2 and CR-3 fixed in `ab59a399` and `6fa2451b`: 8 cases red against `645ad192`, then 26/26 and 27/27 with real Docker; the reviewer's real-daemon probe leaves 0 of 13; hand controls 39/41; changed-line mutants 36/45, the survivors dispositioned. Survivor 313's earlier disposition corrected. Handed back at `6fa2451b`. |
+| 2026-11-29T22:30 | fixer-pg-test-driver | Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at `6fa2451b` (record `75ee353e`); the 231 ×2 equivalence accepted; INFO-3 and INFO-4 routed by the reviewer to steering; nothing owed here. QA Phase 2 next. |
