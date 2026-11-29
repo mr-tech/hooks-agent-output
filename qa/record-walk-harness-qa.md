@@ -307,3 +307,35 @@ attributable.
   - the sweep over that round's production diff;
   - the Assumption Not Checked above.
 - The fixer's post-PASS `REVIEW` marker change waits on that pass's verdict.
+
+## Resumption State
+
+Checkpointed at steering's request (steering-hooks-cleanup, 2026-11-29T05:1xZ) for a clear.
+
+- **Done**: Phase 2 has three passes, the last QA Failed at `436ca7c` (doc commit `85dceff1`). QAF-1..5 are resolved; QAF-6 LOW and
+  QAF-7 LOW were sent to `fixer-record-walk-harness` (message id `d15fd2d5`).
+- **Next**: wait for the reviewer's committed sub-entry on the fixer's QAF-6/7 delta; that is the stage start. Then run refresh 3 at
+  that SHA:
+  1. re-derive the stage start (`git cat-file -t <sha>`; `git diff --stat <sha>..HEAD -- tools README.md` empty);
+  2. make a `git archive <sha> -- tools/walk-harness tools/walkHarness.test.js` export in the scratchpad, link
+     `tools/walk-harness/node_modules`, and check blob identity;
+  3. run the standing and timed sets under `unshare -rn sh -c 'ip link set lo up; …'`;
+  4. take the red run of the new cases against `436ca7c`'s harness;
+  5. QAF-6: repeat the holder cases about 200 times under load (`node --test --test-name-pattern="holder"` in a loop, with busy
+     loops as in `refresh2/spawn-cmdline-race.out`), expecting no null;
+  6. QAF-7: run live, signed out and reads only, `--base https://hooks.gg`: the shipped walk (expect 8/8), and a cancel-at-W4 variant
+     built from the new step file the way `refresh2/editor-w4/cancel-at-w4-good0.js` was built (expect W4 FAIL);
+  7. sweep that round's production diff only: `mutant-gen.js --range 436ca7c..<sha>`, restricted to `tools/walk-harness/**`, plus hand
+     mutants on any new guard line. Runs go to a helper through `verification/record-walk-harness/qa/refresh/sweep-driver.py`
+     (`QA_TIMED` unset = the standing set);
+  8. close refresh 2's Assumption Not Checked (the QAF-6 race as the only cause), by step 5.
+  
+  On a PASS, set `QA Complete` with `Verified-At` at the SHA. Then run check-repo, commit by pathspec, and send no verdict message
+  (steering reads the document). A failure goes to the fixer by SendMessage.
+- **Bounds and hazards**: the guard's bound is set by rulings 02:51:24Z and 03:26:13Z. Node-side requests in a probe go to loopback names
+  only. Close the stage browser after any use and empty both profiles' caches (`agent-browser.md`). A local walk never presses Log out.
+- **Branch / HEAD**: record `master`; this checkpoint's commit. Nothing of mine is uncommitted. The `*.png` captures under
+  `verification/record-walk-harness/qa/` stay untracked under the owner's media rule.
+- **Scratchpad**: empty; nothing to keep. **Processes**: none of mine running. **Open questions**: none.
+- **Uncommitted elsewhere**: my `~/.claude/agents/INBOX.md` entry (2026-11-29, the `agent-browser.md` holder predicate), left for
+  that domain's owner to commit.
