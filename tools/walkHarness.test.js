@@ -868,7 +868,7 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(r.header.production, true);
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
     assert.deepStrictEqual(state.posts, []);
-    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'node', true]]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'node', true], ['PUT', 'node', true], ['DELETE', 'node', true]]);
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {
