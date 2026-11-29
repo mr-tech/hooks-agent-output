@@ -99,3 +99,11 @@ Weekly usage 97% live at 22:37Z: at 98% the chain stops at its next seam.
 Correction (this thread's error, about 22:5xZ): "the fixer's post-PASS marker commit after" read as marker-after-QA, and the fixer took it
 so. The order is review approval (`826d2a1d`, at `a8cb884d`) → the fixer's marker commit → QA Phase 3 at that marker tip → this thread's
 push. Told to the fixer and to QA in the same round.
+
+## 2026-11-29T22:48:52Z — RELEASED: the record's `master` pushed at `e693b242`
+
+QA Phase 3: Release Verified at the marker tip `a84f062e` (`qa/pg-test-driver-release-2026-11-29.md`, commit `e693b242`; read this turn:
+`Status: Release Verified`, `Verified-At: a84f062e…`). Both tool files identical between `a84f062e` and HEAD (`git diff --quiet`). No
+workflow directory (`ls -d .github`: no such file, read immediately before the push), so the push deploys nothing and needed no word
+from him. `git push origin master`: `f0807db1..e693b242`; after `git fetch`, `HEAD` = `@{u}` = `e693b242`. Next: the chain's closure,
+then the fixer-batch retrospective (the chain took a REJECTED round), then item 3's scoping.
