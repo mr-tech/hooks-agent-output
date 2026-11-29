@@ -1,0 +1,303 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (0.861792ms)
+  ✔ refuses an installed version that differs from the pin (0.622734ms)
+  ✔ refuses a pin that is a range (0.329318ms)
+  ✔ refuses when playwright-core is not installed (0.326928ms)
+  ✔ holds its own pin in the lockfile, installed (0.312551ms)
+  ✔ refuses a run before any browser starts when the pin check fails (0.939104ms)
+✔ walk-harness pin check (6.179947ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (31.171478ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (68.126825ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.339557ms)
+  ✔ reads the value flags and refuses a flag with no value (0.91257ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.174541ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.209944ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.350144ms)
+✔ walk-harness arguments (102.732461ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.433016ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.36607ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.362801ms)
+  ✔ refuses a step file whose params are not given (0.942614ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.551661ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.444373ms)
+  ✔ runs a step with no mode in every mode (0.60108ms)
+  ✔ loads both first step files in each mode they declare (1.375629ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.151678ms)
+✔ walk-harness step files (8.585252ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (5.818556ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.380127ms)
+  ✔ writes status unavailable and exits 3 from the command line (36.002868ms)
+  ✖ runs a clean context signed out and records the header (803.562918ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (439.690794ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (521.662888ms)
+  ✔ reports a browser that will not launch as a stopped run (2.937566ms)
+  ✖ opens a headless page at 1300 by 900 unless headed (441.656975ms)
+  ✔ stops before any step when the session cannot be read (404.697374ms)
+  ✔ stops before any step when the base does not answer (376.479951ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (491.009599ms)
+  ✔ names a holder only for a live chrome on that profile (12.05488ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (7.535851ms)
+  ✖ launches headed on display :0 when DISPLAY is unset (557.438347ms)
+  ✖ counts a write a service worker makes for the page (429.792459ms)
+✖ walk-harness launch modes (4532.020697ms)
+▶ walk-harness steps and stops
+  ✖ gives a step getJson through the browser, parsed or as text (408.894335ms)
+  ✖ keeps evidence inside the out directory whatever the step id (421.234163ms)
+  ✖ stops on a human check: no screenshot, the browser closed, no later step (487.079569ms)
+  ✖ stops on a human check in a page the walk opens (442.053556ms)
+  ✖ writes the result after each step, so a later step can read the earlier rows (409.629122ms)
+  ✖ stops on a Discord sign-in page it did not expect (409.414381ms)
+  ✖ stops the run at a step that outlives its timeout (409.256165ms)
+  ✖ fails a step that does not return pass true, and one that throws, and runs on (405.0283ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (722.565794ms)
+✖ walk-harness steps and stops (4116.170672ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (626.904107ms)
+  ✔ fails the owner run when the message read carries no marker (616.060976ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25958.916957ms)
+✔ the two-account access step file (27202.233873ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (419.164455ms)
+  ✖ does not count a write to another origin (416.441172ms)
+  ✖ aborts the first write to production before it leaves the browser and fails the run (424.175866ms)
+✖ walk-harness write counter (1260.128637ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 36
+ℹ fail 16
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37481.340467
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:355:3
+✖ runs a clean context signed out and records the header (803.562918ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"harness-error","detail":"Cannot read properties of undefined (reading 'id')"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:360:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:406:3
+✖ opens a headless page at 1300 by 900 unless headed (441.656975ms)
+  TypeError: Cannot read properties of undefined (reading 'observed')
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:409:39)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:480:3
+✖ launches headed on display :0 when DISPLAY is unset (557.438347ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"harness-error","detail":"Cannot read properties of undefined (reading 'id')"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:486:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:494:3
+✖ counts a write a service worker makes for the page (429.792459ms)
+  TypeError: Cannot read properties of undefined (reading 'observed')
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:504:39)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:512:3
+✖ gives a step getJson through the browser, parsed or as text (408.894335ms)
+  TypeError: Cannot read properties of undefined (reading 'observed')
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:516:39)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:519:3
+✖ keeps evidence inside the out directory whatever the step id (421.234163ms)
+  TypeError: Cannot read properties of undefined (reading 'evidence')
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:523:65)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:528:3
+✖ stops on a human check: no screenshot, the browser closed, no later step (487.079569ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'harness-error'
+  - 'challenge'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:536:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'harness-error',
+    expected: 'challenge',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:546:3
+✖ stops on a human check in a page the walk opens (442.053556ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'harness-error'
+  - 'challenge'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:550:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'harness-error',
+    expected: 'challenge',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:553:3
+✖ writes the result after each step, so a later step can read the earlier rows (409.629122ms)
+  TypeError: Cannot read properties of undefined (reading 'observed')
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:558:39)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:561:3
+✖ stops on a Discord sign-in page it did not expect (409.414381ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'harness-error'
+  - 'signin'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:566:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'harness-error',
+    expected: 'signin',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:573:3
+✖ stops the run at a step that outlives its timeout (409.256165ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'harness-error'
+  - 'step-timeout'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:577:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'harness-error',
+    expected: 'step-timeout',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:581:3
+✖ fails a step that does not return pass true, and one that throws, and runs on (405.0283ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'stopped' !== 'fail'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:585:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'fail',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:593:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (722.565794ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:605:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:656:3
+✖ counts and lists each non-GET to the site and lets it through off production (419.164455ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"harness-error","detail":"Cannot read properties of undefined (reading 'id')"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:660:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:669:3
+✖ does not count a write to another origin (416.441172ms)
+  TypeError: Cannot read properties of undefined (reading 'observed')
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:673:35)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:678:3
+✖ aborts the first write to production before it leaves the browser and fails the run (424.175866ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'harness-error'
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:685:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'harness-error',
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

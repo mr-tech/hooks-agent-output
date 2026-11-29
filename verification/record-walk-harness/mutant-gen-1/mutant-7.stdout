@@ -1,0 +1,74 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.86387ms)
+  ✔ refuses an installed version that differs from the pin (0.712844ms)
+  ✔ refuses a pin that is a range (0.339243ms)
+  ✔ refuses when playwright-core is not installed (0.323009ms)
+  ✔ holds its own pin in the lockfile, installed (0.313455ms)
+  ✔ refuses a run before any browser starts when the pin check fails (0.991861ms)
+✔ walk-harness pin check (7.551075ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (32.862857ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (70.319902ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.193177ms)
+  ✔ reads the value flags and refuses a flag with no value (0.845692ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.174258ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.187561ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.351246ms)
+✔ walk-harness arguments (106.422375ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.64644ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.634283ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.389266ms)
+  ✔ refuses a step file whose params are not given (0.464847ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.184234ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.418814ms)
+  ✔ runs a step with no mode in every mode (0.350175ms)
+  ✔ loads both first step files in each mode they declare (1.20832ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.442995ms)
+✔ walk-harness step files (8.071486ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.860316ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.431708ms)
+  ✔ writes status unavailable and exits 3 from the command line (33.893631ms)
+  ✔ runs a clean context signed out and records the header (886.649217ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (484.448457ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (565.687494ms)
+  ✔ reports a browser that will not launch as a stopped run (3.750216ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (539.960079ms)
+  ✔ stops before any step when the session cannot be read (473.280993ms)
+  ✔ stops before any step when the base does not answer (446.007866ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (584.673598ms)
+  ✔ names a holder only for a live chrome on that profile (10.339209ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (4.12214ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (653.06151ms)
+  ✔ counts a write a service worker makes for the page (551.712426ms)
+✔ walk-harness launch modes (5239.981734ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (548.830858ms)
+  ✔ keeps evidence inside the out directory whatever the step id (547.215498ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (583.442894ms)
+  ✔ stops on a human check in a page the walk opens (536.625332ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (592.080511ms)
+  ✔ stops on a Discord sign-in page it did not expect (482.559027ms)
+  ✔ stops the run at a step that outlives its timeout (1454.529083ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (712.848292ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1636.24062ms)
+✔ walk-harness steps and stops (7095.031624ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (570.048715ms)
+  ✔ fails the owner run when the message read carries no marker (564.271679ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25811.570825ms)
+✔ the two-account access step file (26946.228932ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (627.22964ms)
+  ✔ does not count a write to another origin (576.250802ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (542.329267ms)
+✔ walk-harness write counter (1746.091198ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41470.946007

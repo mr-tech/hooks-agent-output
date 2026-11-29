@@ -1,0 +1,39 @@
+{
+ "sha": "3507a7c",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 60,
+  "pass": 60,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "C47-access-owner-editor",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "fails the owner run when its editor never shows the marker"
+   ]
+  },
+  {
+   "id": "access-two-account.js:41:false",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "fails the owner run when its editor never shows the marker"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,587 @@
+{
+ "sha": "0525de5",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 49,
+  "pass": 49,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "C01-pin-differs",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 47,
+   "fail": 2,
+   "failing": [
+    "refuses an installed version that differs from the pin",
+    "refuses a run before any browser starts when the pin check fails"
+   ]
+  },
+  {
+   "id": "C02-pin-exact",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses a pin that is a range"
+   ]
+  },
+  {
+   "id": "C03-pin-not-installed",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses when playwright-core is not installed"
+   ]
+  },
+  {
+   "id": "C04-pin-before-out",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses a run before any browser starts when the pin check fails"
+   ]
+  },
+  {
+   "id": "C05-out-not-empty",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 47,
+   "fail": 2,
+   "failing": [
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "C06-out-not-dir",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses an out directory that is not empty, and an out path that is a file"
+   ]
+  },
+  {
+   "id": "C07-second-on-disk",
+   "run": "mutant-7",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 47,
+   "fail": 2,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile",
+    "picks the second account whose profile exists, never test account 1"
+   ]
+  },
+  {
+   "id": "C08-second-not-kept",
+   "run": "mutant-8",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 46,
+   "fail": 3,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile",
+    "picks the second account whose profile exists, never test account 1",
+    "writes status unavailable and exits 3 from the command line"
+   ]
+  },
+  {
+   "id": "C09-kept-exists",
+   "run": "mutant-9",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile"
+   ]
+  },
+  {
+   "id": "C10-signin-state",
+   "run": "mutant-10",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "stops before any step when the session is signed in and the file declares signed out"
+   ]
+  },
+  {
+   "id": "C11-signin-unreadable",
+   "run": "mutant-11",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "stops before any step when the session cannot be read"
+   ]
+  },
+  {
+   "id": "C12-challenge-host",
+   "run": "mutant-12",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 46,
+   "fail": 3,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens"
+   ]
+  },
+  {
+   "id": "C13-watch-halts",
+   "run": "mutant-13",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 46,
+   "fail": 3,
+   "failing": [
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "C14-halt-closes",
+   "run": "mutant-14",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 47,
+   "fail": 2,
+   "failing": [
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "C15-watch-new-pages",
+   "run": "mutant-15",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "stops on a human check in a page the walk opens"
+   ]
+  },
+  {
+   "id": "C16-watch-first-page",
+   "run": "mutant-16",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 47,
+   "fail": 2,
+   "failing": [
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "C17-no-shot-after-stop",
+   "run": "mutant-17",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "stops on a human check: no screenshot, the browser closed, no later step"
+   ]
+  },
+  {
+   "id": "C18-no-evidence-after-stop",
+   "run": "mutant-18",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "stops on a human check: no screenshot, the browser closed, no later step"
+   ]
+  },
+  {
+   "id": "C19-production-abort",
+   "run": "mutant-19",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "C20-production-halt",
+   "run": "mutant-20",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "C21-production-subdomain",
+   "run": "mutant-21",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else"
+   ]
+  },
+  {
+   "id": "C22-count-non-get",
+   "run": "mutant-22",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 46,
+   "fail": 3,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "C23-count-own-origin",
+   "run": "mutant-23",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "does not count a write to another origin"
+   ]
+  },
+  {
+   "id": "C24-step-timeout-halts",
+   "run": "mutant-24",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "stops the run at a step that outlives its timeout"
+   ]
+  },
+  {
+   "id": "C25-not-run-after-stop",
+   "run": "mutant-25",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 43,
+   "fail": 6,
+   "failing": [
+    "stops before any step when the session is signed in and the file declares signed out",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops the run at a step that outlives its timeout",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "C26-holder-refusal",
+   "run": "mutant-26",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "C27-holder-is-chrome",
+   "run": "mutant-27",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "names a holder only for a live chrome on that profile"
+   ]
+  },
+  {
+   "id": "C28-holder-same-profile",
+   "run": "mutant-28",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "names a holder only for a live chrome on that profile"
+   ]
+  },
+  {
+   "id": "C29-caches-held",
+   "run": "mutant-29",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses a profile a running Chrome holds, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "C30-caches-emptied",
+   "run": "mutant-30",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files"
+   ]
+  },
+  {
+   "id": "C31-mode-filter",
+   "run": "mutant-31",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 47,
+   "fail": 2,
+   "failing": [
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "loads both first step files in each mode they declare"
+   ]
+  },
+  {
+   "id": "C32-params-required",
+   "run": "mutant-32",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses a step file whose params are not given"
+   ]
+  },
+  {
+   "id": "C33-repeated-id",
+   "run": "mutant-33",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "refuses a step with no id or no run function, and a repeated id"
+   ]
+  },
+  {
+   "id": "C34-headed-default",
+   "run": "mutant-34",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "C35-display-default",
+   "run": "mutant-35",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "launches headed on display :0 when DISPLAY is unset"
+   ]
+  },
+  {
+   "id": "C36-headless-follows-headed",
+   "run": "mutant-36",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "launches headed on display :0 when DISPLAY is unset"
+   ]
+  },
+  {
+   "id": "C37-pass-is-true",
+   "run": "mutant-37",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "fails a step that does not return pass true, and one that throws, and runs on"
+   ]
+  },
+  {
+   "id": "C38-evidence-name-safe",
+   "run": "mutant-38",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "keeps evidence inside the out directory whatever the step id"
+   ]
+  },
+  {
+   "id": "C39-progress-write",
+   "run": "mutant-39",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "writes the result after each step, so a later step can read the earlier rows"
+   ]
+  },
+  {
+   "id": "C40-exit-unavailable",
+   "run": "mutant-40",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "writes status unavailable and exits 3 from the command line"
+   ]
+  },
+  {
+   "id": "C41-exit-refusal",
+   "run": "mutant-41",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "C42-access-owner-marker",
+   "run": "mutant-42",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 49,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "C43-access-other-modes",
+   "run": "mutant-43",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 49,
+   "pass": 48,
+   "fail": 1,
+   "failing": [
+    "loads both first step files in each mode they declare"
+   ]
+  }
+ ]
+}

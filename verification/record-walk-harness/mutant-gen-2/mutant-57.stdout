@@ -1,0 +1,149 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.339915ms)
+  ✔ refuses an installed version that differs from the pin (0.677576ms)
+  ✔ refuses a pin that is a range (0.335463ms)
+  ✔ refuses when playwright-core is not installed (0.325626ms)
+  ✔ holds its own pin in the lockfile, installed (0.716727ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.612348ms)
+✔ walk-harness pin check (7.754748ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (34.924592ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (67.952157ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (2.084726ms)
+  ✔ reads the value flags and refuses a flag with no value (0.88039ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.181679ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.184268ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.386662ms)
+✔ walk-harness arguments (107.0591ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.215415ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.381354ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.346912ms)
+  ✔ refuses a step file whose params are not given (0.454207ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.403292ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.685214ms)
+  ✔ runs a step with no mode in every mode (0.394481ms)
+  ✔ loads both first step files in each mode they declare (2.101633ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.213564ms)
+✔ walk-harness step files (8.552569ms)
+▶ walk-harness launch modes
+  ✖ reports a profile mode unavailable when test-estate.json gives no usable profile (1.80578ms)
+  ✖ picks the second account whose profile exists, never test account 1 (0.956723ms)
+  ✖ writes status unavailable and exits 3 from the command line (32210.926842ms)
+  ✔ runs a clean context signed out and records the header (771.955823ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (426.505977ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (487.319815ms)
+  ✔ reports a browser that will not launch as a stopped run (2.837305ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (447.776031ms)
+  ✔ stops before any step when the session cannot be read (474.050586ms)
+  ✔ stops before any step when the base does not answer (471.417055ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (572.733297ms)
+  ✔ names a holder only for a live chrome on that profile (14.101019ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (3.986215ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (725.027059ms)
+  ✔ counts a write a service worker makes for the page (589.68548ms)
+✖ walk-harness launch modes (37202.295915ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (570.863714ms)
+  ✔ keeps evidence inside the out directory whatever the step id (608.455753ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (531.195515ms)
+  ✔ stops on a human check in a page the walk opens (557.40729ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (597.638203ms)
+  ✔ stops on a Discord sign-in page it did not expect (510.933293ms)
+  ✔ stops the run at a step that outlives its timeout (1503.723345ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (816.412552ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1900.523578ms)
+✔ walk-harness steps and stops (7598.168003ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (662.960716ms)
+  ✔ fails the owner run when the message read carries no marker (643.07913ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25571.280111ms)
+✔ the two-account access step file (26877.935397ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (547.965601ms)
+  ✔ does not count a write to another origin (471.695193ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (460.984139ms)
+✔ walk-harness write counter (1480.903944ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 49
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73770.28111
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:318:3
+✖ reports a profile mode unavailable when test-estate.json gives no usable profile (1.80578ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walkHarness.test.js:325:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /names no second-account profile/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:333:3
+✖ picks the second account whose profile exists, never test account 1 (0.956723ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   account: 'test account 1',
+  +   profile: '/tmp/walk-harness-test-cF7BeR'
+  -   account: 'test account 2',
+  -   profile: '/tmp/walk-harness-test-cF7BeR/p2-sFzr0T'
+    }
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walkHarness.test.js:336:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { profile: '/tmp/walk-harness-test-cF7BeR', account: 'test account 1' },
+    expected: { profile: '/tmp/walk-harness-test-cF7BeR/p2-sFzr0T', account: 'test account 2' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:340:3
+✖ writes status unavailable and exits 3 from the command line (32210.926842ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 3
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walkHarness.test.js:347:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

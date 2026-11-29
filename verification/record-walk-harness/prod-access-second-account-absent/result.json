@@ -1,0 +1,71 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "tools/walk-harness/steps/access-two-account.js",
+    "stepFileName": "two-account access walk: can another account open a personal message?",
+    "stepFileSha256": "f06616f9ab59ddd39b83a515fb58410e79930dd8f08c39a631f90c02bf1230f0",
+    "base": "https://hooks.gg",
+    "production": true,
+    "mode": "second-account",
+    "account": "test account 2",
+    "profile": "/home/dev/.cache/ms-playwright-mcp/chrome-test-account-2",
+    "params": {
+      "message": "99999999",
+      "marker": "walk-harness-absent-marker"
+    },
+    "headed": true,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "https://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": true,
+      "state": "signed-in",
+      "userId": "1219222937962283038",
+      "status": 200
+    },
+    "startedAt": "2026-11-28T22:46:58.894Z",
+    "endedAt": "2026-11-28T22:47:23.325Z"
+  },
+  "status": "fail",
+  "stopReason": null,
+  "writes": {
+    "count": 0,
+    "requests": []
+  },
+  "steps": [
+    {
+      "id": "owner-getOne",
+      "does": "GET message.getOne for the message as its owner",
+      "expect": "200, with the marker in the body",
+      "result": "FAIL",
+      "observed": {
+        "status": 404,
+        "marker": false,
+        "userId": "1219222937962283038"
+      },
+      "evidence": "01-owner-getOne.png",
+      "error": null
+    },
+    {
+      "id": "owner-editor",
+      "does": "open /message/m/<n>/edit as its owner and wait for the marker",
+      "expect": "the marker shows in the page",
+      "result": "FAIL",
+      "observed": {
+        "url": "https://hooks.gg/message/m/99999999/edit",
+        "markerShown": false
+      },
+      "evidence": "02-owner-editor.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "profileClosed": true,
+    "caches": "emptied"
+  }
+}

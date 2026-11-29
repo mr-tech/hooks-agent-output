@@ -1,0 +1,313 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.253854ms)
+  ✔ refuses an installed version that differs from the pin (0.791257ms)
+  ✔ refuses a pin that is a range (0.378054ms)
+  ✔ refuses when playwright-core is not installed (0.779734ms)
+  ✔ holds its own pin in the lockfile, installed (0.296422ms)
+  ✔ refuses a run before any browser starts when the pin check fails (0.98395ms)
+✔ walk-harness pin check (7.813256ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (32.952419ms)
+  ✖ exits 2 on a missing argument and on an unknown mode (70.91644ms)
+  ✖ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.840993ms)
+  ✖ reads the value flags and refuses a flag with no value (0.259312ms)
+  ✖ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.149612ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.214089ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.449324ms)
+✖ walk-harness arguments (106.246114ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.540692ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.408332ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.349656ms)
+  ✔ refuses a step file whose params are not given (0.494876ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.176683ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.929406ms)
+  ✔ runs a step with no mode in every mode (0.345825ms)
+  ✔ loads both first step files in each mode they declare (1.157408ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.068074ms)
+✔ walk-harness step files (7.772904ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.851174ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.268164ms)
+  ✖ writes status unavailable and exits 3 from the command line (33.092634ms)
+  ✔ runs a clean context signed out and records the header (874.991588ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (490.237978ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (573.828313ms)
+  ✔ reports a browser that will not launch as a stopped run (3.370016ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (532.170534ms)
+  ✔ stops before any step when the session cannot be read (487.139258ms)
+  ✔ stops before any step when the base does not answer (454.03864ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (585.114037ms)
+  ✔ names a holder only for a live chrome on that profile (14.066625ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (5.20441ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (647.796865ms)
+  ✔ counts a write a service worker makes for the page (541.157305ms)
+✖ walk-harness launch modes (5244.299486ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (532.427806ms)
+  ✔ keeps evidence inside the out directory whatever the step id (685.136267ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (563.822804ms)
+  ✔ stops on a human check in a page the walk opens (572.483226ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (562.253015ms)
+  ✔ stops on a Discord sign-in page it did not expect (442.566178ms)
+  ✔ stops the run at a step that outlives its timeout (1406.283259ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (603.363733ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (33.215488ms)
+✖ walk-harness steps and stops (5402.336671ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (576.709497ms)
+  ✔ fails the owner run when the message read carries no marker (528.632966ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25668.509971ms)
+✔ the two-account access step file (26774.563563ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (635.022471ms)
+  ✔ does not count a write to another origin (589.141376ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (511.1819ms)
+✔ walk-harness write counter (1735.942313ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 46
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39579.340055
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:187:3
+✖ exits 2 on a missing argument and on an unknown mode (70.91644ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /--mode must be one of/. Input:
+  
+  'walk-harness: --mode needs a value\n' +
+    '\n' +
+    'Review state: pending review at cca9ef4b\n' +
+    '\n' +
+    'Usage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>\n' +
+    '  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]\n' +
+    '\n' +
+    'Runs one step file against one base URL in one launch mode and writes <out>/result.json: one row per step\n' +
+    '(pass or fail, what was observed, its evidence path) under a header that records the served URL read and\n' +
+    'its status (and the commit, where --served-commit names it; no agent can read the commit a host serves),\n' +
+    "the sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the\n" +
+    'playwright-core and browser versions. <out> must not exist or be empty.\n' +
+    '\n' +
+    'Modes:\n' +
+    '  signed-out      a fresh, empty browser context; headless unless --headed.\n' +
+    "  kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.\n" +
+    '  second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.\n' +
+    '                  With none, the run writes status "unavailable" and exits 3.\n' +
+    'Headed runs use $DISPLAY, or :0 when it is unset.\n' +
+    '\n' +
+    'Before any step the run reads the session and stops when its state is not the one the step file declares\n' +
+    'for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord\n' +
+    'login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand. Every\n' +
+    "non-GET request to the base URL's origin is counted and listed in the result; against production\n" +
+    '(hooks.gg) the first one is aborted before it leaves the browser and fails the run.\n' +
+    '\n' +
+    'Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in\n' +
+    'tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome\n' +
+    'holds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.\n' +
+    '\n' +
+    'Exit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.\n' +
+    '\n' +
+    'Step file: a CommonJS module exporting\n' +
+    '  { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],\n' +
+    '    steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }\n' +
+    'A step that names a mode runs only in that mode; params are required. ctx holds page, context, base,\n' +
+    "url(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,\n" +
+    'returning { status, body }) and shot(name) (a screenshot into <out>, returning its path).\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:191:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: `walk-harness: --mode needs a value\n\nReview state: pending review at cca9ef4b\n\nUsage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>\n  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]\n\nRuns one step file against one base URL in one launch mode and writes <out>/result.json: one row per step\n(pass or fail, what was observed, its evidence path) under a header that records the served URL read and\nits status (and the commit, where --served-commit names it; no agent can read the commit a host serves),\nthe sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the\nplaywright-core and browser versions. <out> must not exist or be empty.\n\nModes:\n  signed-out      a fresh, empty browser context; headless unless --headed.\n  kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.\n  second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.\n                  With none, the run writes status "unavailable" and exits 3.\nHeaded runs use $DISPLAY, or :0 when it is unset.\n\nBefore any step the run reads the session and stops when its state is not the one the step file declares\nfor the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord\nlogin or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand. Every\nnon-GET request to the base URL's origin is counted and listed in the result; against production\n(hooks.gg) the first one is aborted before it leaves the browser and fails the run.\n\nRefuses to start (exit 2) when the installed playwright-core differs from the exact pin in\ntools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome\nholds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.\n\nExit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.\n\nStep file: a CommonJS module exporting\n  { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],\n    steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }\nA step that names a mode runs only in that mode; params are required. ctx holds page, context, base,\nurl(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,\nreturning { status, body }) and shot(name) (a screenshot into <out>, returning its path).\n`,
+    expected: /--mode must be one of/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:194:3
+✖ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.840993ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /--param takes <name>=<value>/. Input:
+  
+  'Error: --param needs a value'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:196:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: --param needs a value
+        at val (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walk-harness/walk-harness.js:62:39)
+        at Object.parseArgs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walk-harness/walk-harness.js:75:17)
+        at /tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:196:33
+        at getActual (node:assert:611:5)
+        at ok.throws (node:assert:759:24)
+        at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:196:12)
+        at Test.runInAsyncScope (node:async_hooks:228:14)
+        at Test.run (node:internal/test_runner/test:1118:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+        at Test.postRun (node:internal/test_runner/test:1247:19),
+    expected: /--param takes <name>=<value>/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:202:3
+✖ reads the value flags and refuses a flag with no value (0.259312ms)
+  Error: --step-timeout needs a value
+      at val (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walk-harness/walk-harness.js:62:39)
+      at Object.parseArgs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walk-harness/walk-harness.js:73:64)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:203:23)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:209:3
+✖ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.149612ms)
+  Error: --param needs a value
+      at val (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walk-harness/walk-harness.js:62:39)
+      at Object.parseArgs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walk-harness/walk-harness.js:75:17)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:210:23)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:340:3
+✖ writes status unavailable and exits 3 from the command line (33.092634ms)
+  AssertionError [ERR_ASSERTION]: walk-harness: --out needs a value
+  
+  Review state: pending review at cca9ef4b
+  
+  Usage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>
+    [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]
+  
+  Runs one step file against one base URL in one launch mode and writes <out>/result.json: one row per step
+  (pass or fail, what was observed, its evidence path) under a header that records the served URL read and
+  its status (and the commit, where --served-commit names it; no agent can read the commit a host serves),
+  the sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the
+  playwright-core and browser versions. <out> must not exist or be empty.
+  
+  Modes:
+    signed-out      a fresh, empty browser context; headless unless --headed.
+    kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.
+    second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.
+                    With none, the run writes status "unavailable" and exits 3.
+  Headed runs use $DISPLAY, or :0 when it is unset.
+  
+  Before any step the run reads the session and stops when its state is not the one the step file declares
+  for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord
+  login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand. Every
+  non-GET request to the base URL's origin is counted and listed in the result; against production
+  (hooks.gg) the first one is aborted before it leaves the browser and fails the run.
+  
+  Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
+  tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
+  holds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.
+  
+  Exit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.
+  
+  Step file: a CommonJS module exporting
+    { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],
+      steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }
+  A step that names a mode runs only in that mode; params are required. ctx holds page, context, base,
+  url(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,
+  returning { status, body }) and shot(name) (a screenshot into <out>, returning its path).
+  
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:347:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:593:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (33.215488ms)
+  AssertionError [ERR_ASSERTION]: walk-harness: --out needs a value
+  
+  Review state: pending review at cca9ef4b
+  
+  Usage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>
+    [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]
+  
+  Runs one step file against one base URL in one launch mode and writes <out>/result.json: one row per step
+  (pass or fail, what was observed, its evidence path) under a header that records the served URL read and
+  its status (and the commit, where --served-commit names it; no agent can read the commit a host serves),
+  the sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the
+  playwright-core and browser versions. <out> must not exist or be empty.
+  
+  Modes:
+    signed-out      a fresh, empty browser context; headless unless --headed.
+    kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.
+    second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.
+                    With none, the run writes status "unavailable" and exits 3.
+  Headed runs use $DISPLAY, or :0 when it is unset.
+  
+  Before any step the run reads the session and stops when its state is not the one the step file declares
+  for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord
+  login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand. Every
+  non-GET request to the base URL's origin is counted and listed in the result; against production
+  (hooks.gg) the first one is aborted before it leaves the browser and fails the run.
+  
+  Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
+  tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
+  holds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.
+  
+  Exit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.
+  
+  Step file: a CommonJS module exporting
+    { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],
+      steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }
+  A step that names a mode runs only in that mode; params are required. ctx holds page, context, base,
+  url(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,
+  returning { status, body }) and shot(name) (a screenshot into <out>, returning its path).
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:605:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

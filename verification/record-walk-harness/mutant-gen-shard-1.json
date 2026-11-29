@@ -1,0 +1,974 @@
+[
+ {
+  "id": "access-two-account.js:17:true",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "nedIn: true },\n   ",
+  "new": "nedIn: false },\n   ",
+  "op": "true",
+  "line": 17,
+  "text": "'second-account': { signedIn: true },"
+ },
+ {
+  "id": "access-two-account.js:29:num",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": " 200 ",
+  "new": " 201 ",
+  "op": "num",
+  "line": 29,
+  "text": "return { pass: r.status === 200 && holds(r.body, ctx.params.marker), observed: { status: r.status, marker: holds(r.body, ctx.params.marker), userId: ctx.session"
+ },
+ {
+  "id": "access-two-account.js:40:num",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "20000",
+  "new": "20001",
+  "op": "num",
+  "line": 40,
+  "text": ".waitForFunction((m) => document.body && document.body.innerText.includes(m), ctx.params.marker, { timeout: 20000 })"
+ },
+ {
+  "id": "access-two-account.js:53:===",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "us === 40",
+  "new": "us !== 40",
+  "op": "===",
+  "line": 53,
+  "text": "return { pass: r.status === 404 && !holds(r.body, ctx.params.marker), observed: { status: r.status, code, marker: holds(r.body, ctx.params.marker), userId: ctx."
+ },
+ {
+  "id": "access-two-account.js:53:not",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": " !h",
+  "new": " h",
+  "op": "not",
+  "line": 53,
+  "text": "return { pass: r.status === 404 && !holds(r.body, ctx.params.marker), observed: { status: r.status, code, marker: holds(r.body, ctx.params.marker), userId: ctx."
+ },
+ {
+  "id": "access-two-account.js:68:num",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "8000",
+  "new": "8001",
+  "op": "num",
+  "line": 68,
+  "text": "await ctx.page.waitForTimeout(8000);"
+ },
+ {
+  "id": "access-two-account.js:72:>",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": " > ",
+  "new": " >= ",
+  "op": ">",
+  "line": 72,
+  "text": "return { pass: !markerShown && statuses.length > 0 && statuses.every((s) => s === 404), observed: { url: ctx.page.url(), markerShown, getOneStatuses: statuses }"
+ },
+ {
+  "id": "access-two-account.js:72:walk-first",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "& statuses.e",
+  "new": "& (Array.isArray(statuses) ? statuses.slice(0, 1) : statuses).e",
+  "op": "walk-first",
+  "line": 72,
+  "text": "return { pass: !markerShown && statuses.length > 0 && statuses.every((s) => s === 404), observed: { url: ctx.page.url(), markerShown, getOneStatuses: statuses }"
+ },
+ {
+  "id": "access-two-account.js:72:num:2",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": " 404)",
+  "new": " 405)",
+  "op": "num",
+  "line": 72,
+  "text": "return { pass: !markerShown && statuses.length > 0 && statuses.every((s) => s === 404), observed: { url: ctx.page.url(), markerShown, getOneStatuses: statuses }"
+ },
+ {
+  "id": "editor-signed-out.js:8:===",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "r === '",
+  "new": "r !== '",
+  "op": "===",
+  "line": 8,
+  "text": "const i = [...document.querySelectorAll('input')].find((x) => x.placeholder === 'https://example.com/image.png' && x.getClientRects().length > 0);"
+ },
+ {
+  "id": "editor-signed-out.js:8:num",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": " 0)",
+  "new": " 1)",
+  "op": "num",
+  "line": 8,
+  "text": "const i = [...document.querySelectorAll('input')].find((x) => x.placeholder === 'https://example.com/image.png' && x.getClientRects().length > 0);"
+ },
+ {
+  "id": "editor-signed-out.js:11:&&",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "n && n",
+  "new": "n || n",
+  "op": "&&",
+  "line": 11,
+  "text": "while (n && n.parentElement) {"
+ },
+ {
+  "id": "editor-signed-out.js:14:&&",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "e') && t.i",
+  "new": "e') || t.i",
+  "op": "&&",
+  "line": 14,
+  "text": "if (t.includes('Save') && t.includes('Cancel') && t.includes('Enter Image URL')) return n;"
+ },
+ {
+  "id": "editor-signed-out.js:37:true",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "> true, ",
+  "new": "> false, ",
+  "op": "true",
+  "line": 37,
+  "text": "page.waitForFunction(predicate, arg, { timeout }).then(() => true, () => false);"
+ },
+ {
+  "id": "editor-signed-out.js:52:not",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "  await settle(page, () => !!document.querySelector('[ari",
+  "new": "  await settle(page, () => !document.querySelector('[ari",
+  "op": "not",
+  "line": 52,
+  "text": "await settle(page, () => !!document.querySelector('[aria-label=\"edit avatar icon\"]') || [...document.querySelectorAll('button')].some((b) => b.innerText.include"
+ },
+ {
+  "id": "editor-signed-out.js:52:walk-last",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "[...document.querySelectorAll('button')]",
+  "new": "(Array.isArray([...document.querySelectorAll('button')]) ? [...document.querySelectorAll('button')].slice(-1) : [...document.querySelectorAll('button')])",
+  "op": "walk-last",
+  "line": 52,
+  "text": "await settle(page, () => !!document.querySelector('[aria-label=\"edit avatar icon\"]') || [...document.querySelectorAll('button')].some((b) => b.innerText.include"
+ },
+ {
+  "id": "editor-signed-out.js:55:not",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "= await settle(page, () => !!document.querySelector('[ari",
+  "new": "= await settle(page, () => !document.querySelector('[ari",
+  "op": "not",
+  "line": 55,
+  "text": "const ok = await settle(page, () => !!document.querySelector('[aria-label=\"edit avatar icon\"]'), null, 15000);"
+ },
+ {
+  "id": "editor-signed-out.js:67:&&",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "open && d.bu",
+  "new": "open || d.bu",
+  "op": "&&",
+  "line": 67,
+  "text": "return { pass: d.open && d.buttons.includes('Save'), observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:78:walk-last",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "n && d.previews.some",
+  "new": "n && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some",
+  "op": "walk-last",
+  "line": 78,
+  "text": "return { pass: d.open && d.previews.some((s) => s.includes('avatars/0.png')) && d.saveDisabled === false, observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:78:false",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "= false, ",
+  "new": "= true, ",
+  "op": "false",
+  "line": 78,
+  "text": "return { pass: d.open && d.previews.some((s) => s.includes('avatars/0.png')) && d.saveDisabled === false, observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:90:not",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "& !d.",
+  "new": "& d.",
+  "op": "not",
+  "line": 90,
+  "text": "return { pass: focus === 'INPUT' && !d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: { focusBeforeEnter: focus, ...d } };"
+ },
+ {
+  "id": "editor-signed-out.js:90:&&:3",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "& !d.open && !!d.avatar && d.avatar.includes('avat",
+  "new": "& !d.open && !!d.avatar || d.avatar.includes('avat",
+  "op": "&&",
+  "line": 90,
+  "text": "return { pass: focus === 'INPUT' && !d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: { focusBeforeEnter: focus, ...d } };"
+ },
+ {
+  "id": "editor-signed-out.js:102:===",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "x === G",
+  "new": "x !== G",
+  "op": "===",
+  "line": 102,
+  "text": "return { pass: d.open && d.box === GOOD && d.previews.some((s) => s.includes('avatars/0.png')), observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:102:walk-last",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "D && d.previews.some",
+  "new": "D && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some",
+  "op": "walk-last",
+  "line": 102,
+  "text": "return { pass: d.open && d.box === GOOD && d.previews.some((s) => s.includes('avatars/0.png')), observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:113:&&:2",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "') && d.",
+  "new": "') || d.",
+  "op": "&&",
+  "line": 113,
+  "text": "return { pass: d.open && d.text.includes('Image not found.') && d.previews.length === 0 && d.saveDisabled === true, observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:113:&&:3",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": "0 && d",
+  "new": "0 || d",
+  "op": "&&",
+  "line": 113,
+  "text": "return { pass: d.open && d.text.includes('Image not found.') && d.previews.length === 0 && d.saveDisabled === true, observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:122:num",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": " 1500)",
+  "new": " 1501)",
+  "op": "num",
+  "line": 122,
+  "text": "const closed = await settle(page, `!(${findDialog})()`, null, 1500);"
+ },
+ {
+  "id": "editor-signed-out.js:124:&&:2",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": " d.open && !!d.ava",
+  "new": " d.open || !!d.ava",
+  "op": "&&",
+  "line": 124,
+  "text": "return { pass: !closed && d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:135:not",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": ": !d.",
+  "new": ": d.",
+  "op": "not",
+  "line": 135,
+  "text": "return { pass: !d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: d };"
+ },
+ {
+  "id": "editor-signed-out.js:135:&&:2",
+  "file": "tools/walk-harness/steps/editor-signed-out.js",
+  "old": ": !d.open && !!d.avatar && d.avatar.includes('avat",
+  "new": ": !d.open && !!d.avatar || d.avatar.includes('avat",
+  "op": "&&",
+  "line": 135,
+  "text": "return { pass: !d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: d };"
+ },
+ {
+  "id": "walk-harness.js:59:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "i < a",
+  "new": "i <= a",
+  "op": "<",
+  "line": 59,
+  "text": "for (let i = 0; i < argv.length; i++) {"
+ },
+ {
+  "id": "walk-harness.js:62:>=",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " >= ",
+  "new": " > ",
+  "op": ">=",
+  "line": 62,
+  "text": "if (i + 1 >= argv.length) throw new Refusal(`${a} needs a value`);"
+ },
+ {
+  "id": "walk-harness.js:65:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' || a",
+  "new": "' && a",
+  "op": "||",
+  "line": 65,
+  "text": "if (a === '--help' || a === '-h') opts.help = true;"
+ },
+ {
+  "id": "walk-harness.js:66:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ue;\n    else if (a === '--step",
+  "new": "ue;\n    else if (false && a === '--step",
+  "op": "if-false",
+  "line": 66,
+  "text": "else if (a === '--steps') opts.steps = val();"
+ },
+ {
+  "id": "walk-harness.js:67:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "f (a === '--b",
+  "new": "f (a !== '--b",
+  "op": "===",
+  "line": 67,
+  "text": "else if (a === '--base') opts.base = val();"
+ },
+ {
+  "id": "walk-harness.js:69:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n    else if (a === '--o",
+  "new": "\n    else if (false && a === '--o",
+  "op": "if-false",
+  "line": 69,
+  "text": "else if (a === '--out') opts.out = val();"
+ },
+ {
+  "id": "walk-harness.js:70:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (a === '--se",
+  "new": "if (a !== '--se",
+  "op": "===",
+  "line": 70,
+  "text": "else if (a === '--served-commit') opts.servedCommit = val();"
+ },
+ {
+  "id": "walk-harness.js:71:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d = true;\n  ",
+  "new": "d = false;\n  ",
+  "op": "true",
+  "line": 71,
+  "text": "else if (a === '--headed') opts.headed = true;"
+ },
+ {
+  "id": "walk-harness.js:72:false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " false;",
+  "new": " true;",
+  "op": "false",
+  "line": 72,
+  "text": "else if (a === '--headless') opts.headed = false;"
+ },
+ {
+  "id": "walk-harness.js:74:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n    else if (a === '--p",
+  "new": "\n    else if (false && a === '--p",
+  "op": "if-false",
+  "line": 74,
+  "text": "else if (a === '--param') {"
+ },
+ {
+  "id": "walk-harness.js:77:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "q < 1",
+  "new": "q <= 1",
+  "op": "<",
+  "line": 77,
+  "text": "if (eq < 1) throw new Refusal(`--param takes <name>=<value>, got \"${p}\"`);"
+ },
+ {
+  "id": "walk-harness.js:78:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "q + 1);\n ",
+  "new": "q + 2);\n ",
+  "op": "num",
+  "line": 78,
+  "text": "opts.params[p.slice(0, eq)] = p.slice(eq + 1);"
+ },
+ {
+  "id": "walk-harness.js:82:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!o",
+  "new": "(o",
+  "op": "not",
+  "line": 82,
+  "text": "for (const k of ['steps', 'base', 'mode', 'out']) if (!opts[k]) throw new Refusal(`--${k} is required`);"
+ },
+ {
+  "id": "walk-harness.js:90:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " if (u",
+  "new": " if (false && u",
+  "op": "if-false",
+  "line": 90,
+  "text": "if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Refusal('--base must be http or https');"
+ },
+ {
+  "id": "walk-harness.js:90:!==:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "otocol !== 'https",
+  "new": "otocol === 'https",
+  "op": "!==",
+  "line": 90,
+  "text": "if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Refusal('--base must be http or https');"
+ },
+ {
+  "id": "walk-harness.js:92:>",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " > ",
+  "new": " >= ",
+  "op": ">",
+  "line": 92,
+  "text": "if (!(opts.stepTimeout > 0)) throw new Refusal('--step-timeout must be a positive number of seconds');"
+ },
+ {
+  "id": "walk-harness.js:93:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d === n",
+  "new": "d !== n",
+  "op": "===",
+  "line": 93,
+  "text": "if (opts.headed === null) opts.headed = opts.mode !== 'signed-out';"
+ },
+ {
+  "id": "walk-harness.js:99:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " PRODUCTION_HOSTS.",
+  "new": " (Array.isArray(PRODUCTION_HOSTS) ? PRODUCTION_HOSTS.slice(-1) : PRODUCTION_HOSTS).",
+  "op": "walk-last",
+  "line": 99,
+  "text": "return PRODUCTION_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));"
+ },
+ {
+  "id": "walk-harness.js:104:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s && p",
+  "new": "s || p",
+  "op": "&&",
+  "line": 104,
+  "text": "const pin = pkg.dependencies && pkg.dependencies['playwright-core'];"
+ },
+ {
+  "id": "walk-harness.js:112:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (in",
+  "new": "  if (false && in",
+  "op": "if-false",
+  "line": 112,
+  "text": "if (installed !== pin) throw new Refusal(`installed playwright-core ${installed} differs from the pin ${pin}; run \"npm ci\" in ${dir}`);"
+ },
+ {
+  "id": "walk-harness.js:118:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n    if (!fs.s",
+  "new": "\n    if (false && !fs.s",
+  "op": "if-false",
+  "line": 118,
+  "text": "if (!fs.statSync(out).isDirectory()) throw new Refusal(`--out ${out} is not a directory`);"
+ },
+ {
+  "id": "walk-harness.js:120:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ve: true });",
+  "new": "ve: false });",
+  "op": "true",
+  "line": 120,
+  "text": "} else fs.mkdirSync(out, { recursive: true });"
+ },
+ {
+  "id": "walk-harness.js:132:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ";\n  if (mode",
+  "new": ";\n  if (false && mode",
+  "op": "if-false",
+  "line": 132,
+  "text": "if (mode === 'kept') {"
+ },
+ {
+  "id": "walk-harness.js:133:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "a = accounts.fin",
+  "new": "a = (Array.isArray(accounts) ? accounts.slice(-1) : accounts).fin",
+  "op": "walk-last",
+  "line": 133,
+  "text": "const a = accounts.find((x) => x.name === KEPT_ACCOUNT);"
+ },
+ {
+  "id": "walk-harness.js:134:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " (!a ",
+  "new": " (a ",
+  "op": "not",
+  "line": 134,
+  "text": "if (!a || !a.chrome_profile) return { unavailable: `test-estate.json names no chrome_profile for ${KEPT_ACCOUNT}` };"
+ },
+ {
+  "id": "walk-harness.js:135:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "};\n    if (!fs.exi",
+  "new": "};\n    if (false && !fs.exi",
+  "op": "if-false",
+  "line": 135,
+  "text": "if (!fs.existsSync(a.chrome_profile)) return { unavailable: `the kept profile ${a.chrome_profile} does not exist` };"
+ },
+ {
+  "id": "walk-harness.js:138:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s = accounts.fil",
+  "new": "s = (Array.isArray(accounts) ? accounts.slice(-1) : accounts).fil",
+  "op": "walk-last",
+  "line": 138,
+  "text": "const others = accounts.filter((x) => x.name !== KEPT_ACCOUNT && x.chrome_profile);"
+ },
+ {
+  "id": "walk-harness.js:139:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= others.f",
+  "new": "= (Array.isArray(others) ? others.slice(0, 1) : others).f",
+  "op": "walk-first",
+  "line": 139,
+  "text": "const a = others.find((x) => fs.existsSync(x.chrome_profile));"
+ },
+ {
+  "id": "walk-harness.js:140:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " (!a)",
+  "new": " (a)",
+  "op": "not",
+  "line": 140,
+  "text": "if (!a) {"
+ },
+ {
+  "id": "walk-harness.js:154:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") + 1);\n ",
+  "new": ") + 2);\n ",
+  "op": "num",
+  "line": 154,
+  "text": "const pid = target.slice(target.lastIndexOf('-') + 1);"
+ },
+ {
+  "id": "walk-harness.js:161:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "') === 'c",
+  "new": "') !== 'c",
+  "op": "===",
+  "line": 161,
+  "text": "const isChrome = path.basename(argv[0] || '') === 'chrome';"
+ },
+ {
+  "id": "walk-harness.js:166:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "rofile) !== null) r",
+  "new": "rofile) === null) r",
+  "op": "!==",
+  "line": 166,
+  "text": "if (profileHolder(profile) !== null) return 'held';"
+ },
+ {
+  "id": "walk-harness.js:170:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e: true, w",
+  "new": "e: false, w",
+  "op": "true",
+  "line": 170,
+  "text": "for (const ent of fs.readdirSync(dir, { recursive: true, withFileTypes: true })) {"
+ },
+ {
+  "id": "walk-harness.js:171:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ce: true });",
+  "new": "ce: false });",
+  "op": "true",
+  "line": 171,
+  "text": "if (ent.isFile()) fs.rmSync(path.join(ent.parentPath, ent.name), { force: true });"
+ },
+ {
+  "id": "walk-harness.js:185:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "a.com' || host.e",
+  "new": "a.com' && host.e",
+  "op": "||",
+  "line": 185,
+  "text": "if (host === 'hcaptcha.com' || host.endsWith('.hcaptcha.com') || host === 'challenges.cloudflare.com') return 'challenge';"
+ },
+ {
+  "id": "walk-harness.js:186:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "';\n  if (host ",
+  "new": "';\n  if (false && host ",
+  "op": "if-false",
+  "line": 186,
+  "text": "if (host === 'discord.com' || host.endsWith('.discord.com')) {"
+ },
+ {
+  "id": "walk-harness.js:187:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (/^\\",
+  "new": "   if (false && /^\\",
+  "op": "if-false",
+  "line": 187,
+  "text": "if (/^\\/(login|register)(\\/|$)/.test(u.pathname)) return 'signin';"
+ },
+ {
+  "id": "walk-harness.js:198:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " (!sp",
+  "new": " (sp",
+  "op": "not",
+  "line": 198,
+  "text": "if (!spec || !Array.isArray(spec.steps) || !spec.modes) throw new Refusal(`${file} exports no { modes, steps }`);"
+ },
+ {
+  "id": "walk-harness.js:198:||:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || !",
+  "new": ") && !",
+  "op": "||",
+  "line": 198,
+  "text": "if (!spec || !Array.isArray(spec.steps) || !spec.modes) throw new Refusal(`${file} exports no { modes, steps }`);"
+ },
+ {
+  "id": "walk-harness.js:200:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!d",
+  "new": "(d",
+  "op": "not",
+  "line": 200,
+  "text": "if (!decl || typeof decl.signedIn !== 'boolean') throw new Refusal(`${file} declares no signedIn state for mode ${mode} (it declares: ${Object.keys(spec.modes)."
+ },
+ {
+  "id": "walk-harness.js:201:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(spec.params || [])",
+  "new": "(Array.isArray((spec.params || [])) ? (spec.params || []).slice(0, 1) : (spec.params || []))",
+  "op": "walk-first",
+  "line": 201,
+  "text": "const missing = (spec.params || []).filter((p) => !(p in params));"
+ },
+ {
+  "id": "walk-harness.js:201:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " !(",
+  "new": " (",
+  "op": "not",
+  "line": 201,
+  "text": "const missing = (spec.params || []).filter((p) => !(p in params));"
+ },
+ {
+  "id": "walk-harness.js:205:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " (!s ",
+  "new": " (s ",
+  "op": "not",
+  "line": 205,
+  "text": "if (!s || typeof s.id !== 'string' || typeof s.run !== 'function') throw new Refusal(`${file}: every step needs an id and a run function`);"
+ },
+ {
+  "id": "walk-harness.js:205:||:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' || t",
+  "new": "' && t",
+  "op": "||",
+  "line": 205,
+  "text": "if (!s || typeof s.id !== 'string' || typeof s.run !== 'function') throw new Refusal(`${file}: every step needs an id and a run function`);"
+ },
+ {
+  "id": "walk-harness.js:209:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " spec.steps.",
+  "new": " (Array.isArray(spec.steps) ? spec.steps.slice(0, 1) : spec.steps).",
+  "op": "walk-first",
+  "line": 209,
+  "text": "const steps = spec.steps.filter((s) => !s.mode || s.mode === mode);"
+ },
+ {
+  "id": "walk-harness.js:209:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e || s",
+  "new": "e && s",
+  "op": "||",
+  "line": 209,
+  "text": "const steps = spec.steps.filter((s) => !s.mode || s.mode === mode);"
+ },
+ {
+  "id": "walk-harness.js:210:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "f (!ste",
+  "new": "f (ste",
+  "op": "not",
+  "line": 210,
+  "text": "if (!steps.length) throw new Refusal(`${file} has no step for mode ${mode}`);"
+ },
+ {
+  "id": "walk-harness.js:229:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e !== u",
+  "new": "e === u",
+  "op": "!==",
+  "line": 229,
+  "text": "const resolved = internal.profile !== undefined ? { profile: internal.profile, account: 'test override' } : resolveProfile(opts.mode, internal.estatePath);"
+ },
+ {
+  "id": "walk-harness.js:249:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "it || nu",
+  "new": "it && nu",
+  "op": "||",
+  "line": 249,
+  "text": "served: { commit: opts.servedCommit || null, url: null, status: null },"
+ },
+ {
+  "id": "walk-harness.js:268:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "}\n  if (reso",
+  "new": "}\n  if (false && reso",
+  "op": "if-false",
+  "line": 268,
+  "text": "if (resolved.profile && profileHolder(resolved.profile) !== null) {"
+ },
+ {
+  "id": "walk-harness.js:272:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "r || H",
+  "new": "r && H",
+  "op": "||",
+  "line": 272,
+  "text": "const { chromium } = require(path.join(internal.harnessDir || HERE, 'node_modules', 'playwright-core'));"
+ },
+ {
+  "id": "walk-harness.js:274:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " !e",
+  "new": " e",
+  "op": "not",
+  "line": 274,
+  "text": "if (opts.headed && !env.DISPLAY) env.DISPLAY = ':0';"
+ },
+ {
+  "id": "walk-harness.js:281:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "1300",
+  "new": "1301",
+  "op": "num",
+  "line": 281,
+  "text": "const ctxOpts = { viewport: { width: 1300, height: 900 } };"
+ },
+ {
+  "id": "walk-harness.js:286:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!stop) s",
+  "new": "   if (stop) s",
+  "op": "not",
+  "line": 286,
+  "text": "if (!stop) stop = reason;"
+ },
+ {
+  "id": "walk-harness.js:306:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (req",
+  "new": "   if (false && req",
+  "op": "if-false",
+  "line": 306,
+  "text": "if (req.method() === 'GET') return route.fallback();"
+ },
+ {
+  "id": "walk-harness.js:310:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (pro",
+  "new": "   if (false && pro",
+  "op": "if-false",
+  "line": 310,
+  "text": "if (production) {"
+ },
+ {
+  "id": "walk-harness.js:322:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "] || (",
+  "new": "] && (",
+  "op": "||",
+  "line": 322,
+  "text": "const page = context.pages()[0] || (await context.newPage());"
+ },
+ {
+  "id": "walk-harness.js:347:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " if (l",
+  "new": " if (false && l",
+  "op": "if-false",
+  "line": 347,
+  "text": "if (landed.error) {"
+ },
+ {
+  "id": "walk-harness.js:361:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "tatus === 200 &",
+  "new": "tatus !== 200 &",
+  "op": "===",
+  "line": 361,
+  "text": "const signedIn = s.status === 200 && !!user;"
+ },
+ {
+  "id": "walk-harness.js:361:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "!!u",
+  "new": "!u",
+  "op": "not",
+  "line": 361,
+  "text": "const signedIn = s.status === 200 && !!user;"
+ },
+ {
+  "id": "walk-harness.js:363:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n && u",
+  "new": "n || u",
+  "op": "&&",
+  "line": 363,
+  "text": "result.header.signIn.userId = signedIn && user.id != null ? String(user.id) : null;"
+ },
+ {
+  "id": "walk-harness.js:365:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s !== 2",
+  "new": "s === 2",
+  "op": "!==",
+  "line": 365,
+  "text": "if (s.status !== 200) setStop({ kind: 'sign-in-unreadable', detail: `GET /api/auth/session answered ${s.status}` });"
+ },
+ {
+  "id": "walk-harness.js:366:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n !== s",
+  "new": "n === s",
+  "op": "!==",
+  "line": 366,
+  "text": "else if (signedIn !== step.signedIn) {"
+ },
+ {
+  "id": "walk-harness.js:388:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "i < s",
+  "new": "i <= s",
+  "op": "<",
+  "line": 388,
+  "text": "for (let i = 0; i < step.steps.length; i++) {"
+ },
+ {
+  "id": "walk-harness.js:391:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n      if (stop) {",
+  "new": "\n      if (false && stop) {",
+  "op": "if-false",
+  "line": 391,
+  "text": "if (stop) {"
+ },
+ {
+  "id": "walk-harness.js:399:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s === t",
+  "new": "s !== t",
+  "op": "===",
+  "line": 399,
+  "text": "row.result = stop ? 'STOPPED' : out && out.pass === true ? 'PASS' : 'FAIL';"
+ },
+ {
+  "id": "walk-harness.js:401:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= String((e && e.message) || e).split('\\n')[0].slice(0",
+  "new": "= String((e && e.message) && e).split('\\n')[0].slice(0",
+  "op": "||",
+  "line": 401,
+  "text": "row.error = String((e && e.message) || e).split('\\n')[0].slice(0, 300);"
+ },
+ {
+  "id": "walk-harness.js:401:num:3",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 300);",
+  "new": ", 301);",
+  "op": "num",
+  "line": 401,
+  "text": "row.error = String((e && e.message) || e).split('\\n')[0].slice(0, 300);"
+ },
+ {
+  "id": "walk-harness.js:405:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "     if (!stop) {\n ",
+  "new": "     if (stop) {\n ",
+  "op": "not",
+  "line": 405,
+  "text": "if (!stop) {"
+ },
+ {
+  "id": "walk-harness.js:418:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": String((e && e.message) || e).split('\\n')[0].slice(0",
+  "new": ": String((e && e.message) && e).split('\\n')[0].slice(0",
+  "op": "||",
+  "line": 418,
+  "text": "setStop({ kind: 'harness-error', detail: String((e && e.message) || e).split('\\n')[0].slice(0, 300) });"
+ },
+ {
+  "id": "walk-harness.js:418:num:3",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 300) ",
+  "new": ", 301) ",
+  "op": "num",
+  "line": 418,
+  "text": "setStop({ kind: 'harness-error', detail: String((e && e.message) || e).split('\\n')[0].slice(0, 300) });"
+ },
+ {
+  "id": "walk-harness.js:422:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d: true, c",
+  "new": "d: false, c",
+  "op": "true",
+  "line": 422,
+  "text": "result.cleanup = resolved.profile ? { profileClosed: true, caches: emptyCaches(resolved.profile) } : { contextClosed: true };"
+ },
+ {
+  "id": "walk-harness.js:424:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": result.steps.e",
+  "new": ": (Array.isArray(result.steps) ? result.steps.slice(-1) : result.steps).e",
+  "op": "walk-last",
+  "line": 424,
+  "text": "result.status = stop ? 'stopped' : result.steps.every((r) => r.result === 'PASS') ? 'pass' : 'fail';"
+ },
+ {
+  "id": "walk-harness.js:439:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "2;\n  }\n  if (opts.help",
+  "new": "2;\n  }\n  if (false && opts.help",
+  "op": "if-false",
+  "line": 439,
+  "text": "if (opts.help) {"
+ },
+ {
+  "id": "walk-harness.js:449:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "turn 2;\n   ",
+  "new": "turn 3;\n   ",
+  "op": "num",
+  "line": 449,
+  "text": "return 2;"
+ },
+ {
+  "id": "walk-harness.js:455:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " 3;",
+  "new": " 4;",
+  "op": "num",
+  "line": 455,
+  "text": "if (result.status === 'unavailable') return 3;"
+ },
+ {
+  "id": "walk-harness.js:456:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": 1;\n",
+  "new": ": 2;\n",
+  "op": "num",
+  "line": 456,
+  "text": "return result.status === 'pass' ? 0 : 1;"
+ },
+ {
+  "id": "walk-harness.js:462:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(2)",
+  "new": "(3)",
+  "op": "num",
+  "line": 462,
+  "text": "main(process.argv.slice(2)).then("
+ }
+]

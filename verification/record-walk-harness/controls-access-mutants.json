@@ -1,0 +1,32 @@
+[
+ {
+  "id": "C42-access-owner-marker",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "pass: r.status === 200 && holds(r.body, ctx.params.marker)",
+  "new": "pass: r.status === 200"
+ },
+ {
+  "id": "C44-access-other-404",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "pass: r.status === 404 && !holds(r.body, ctx.params.marker)",
+  "new": "pass: !holds(r.body, ctx.params.marker)"
+ },
+ {
+  "id": "C45-access-other-no-marker",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "pass: !markerShown && statuses.length > 0",
+  "new": "pass: statuses.length > 0"
+ },
+ {
+  "id": "C46-access-other-statuses",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "statuses.every((s) => s === 404)",
+  "new": "true"
+ },
+ {
+  "id": "C47-access-owner-editor",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "return { pass: shown,",
+  "new": "return { pass: true,"
+ }
+]

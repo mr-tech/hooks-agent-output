@@ -1,0 +1,125 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (0.984037ms)
+  ✔ refuses an installed version that differs from the pin (0.664126ms)
+  ✔ refuses a pin that is a range (0.332463ms)
+  ✔ refuses when playwright-core is not installed (0.350378ms)
+  ✔ holds its own pin in the lockfile, installed (0.335864ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.156474ms)
+✔ walk-harness pin check (7.3314ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (32.392729ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (62.182415ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.736376ms)
+  ✔ reads the value flags and refuses a flag with no value (0.740178ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.198036ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.191103ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.339516ms)
+✔ walk-harness arguments (97.1922ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.632029ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.449066ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.348748ms)
+  ✔ refuses a step file whose params are not given (0.440273ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.108001ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.398582ms)
+  ✔ runs a step with no mode in every mode (0.336155ms)
+  ✔ loads both first step files in each mode they declare (1.181422ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.010314ms)
+✔ walk-harness step files (7.211407ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.829023ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.28766ms)
+  ✔ writes status unavailable and exits 3 from the command line (32.072419ms)
+  ✔ runs a clean context signed out and records the header (828.472201ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (425.407024ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (501.737263ms)
+  ✔ reports a browser that will not launch as a stopped run (3.430672ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (515.909224ms)
+  ✔ stops before any step when the session cannot be read (431.161771ms)
+  ✔ stops before any step when the base does not answer (391.849445ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (570.204637ms)
+  ✔ names a holder only for a live chrome on that profile (11.054324ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (3.480518ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (690.028361ms)
+  ✔ counts a write a service worker makes for the page (585.133797ms)
+✔ walk-harness launch modes (4992.084138ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (479.666294ms)
+  ✔ keeps evidence inside the out directory whatever the step id (635.662334ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (502.802855ms)
+  ✔ stops on a human check in a page the walk opens (560.845295ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (703.156396ms)
+  ✔ stops on a Discord sign-in page it did not expect (519.933172ms)
+  ✔ stops the run at a step that outlives its timeout (1476.588633ms)
+  ✖ fails a step that does not return pass true, and one that throws, and runs on (747.192133ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1837.002544ms)
+✖ walk-harness steps and stops (7463.710958ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (653.438538ms)
+  ✔ fails the owner run when the message read carries no marker (689.131011ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25773.142592ms)
+✔ the two-account access step file (27116.079369ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (570.311921ms)
+  ✔ does not count a write to another origin (526.305946ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (462.180978ms)
+✔ walk-harness write counter (1559.081874ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 51
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41550.574297
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:581:3
+✖ fails a step that does not return pass true, and one that throws, and runs on (747.192133ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        null,
+  +     undefined
+  -     null
+      ],
+      [
+        null,
+  +     undefined
+  -     null
+      ],
+      [
+        null,
+  +     undefined
+  -     null
+      ],
+      [
+        null,
+  +     undefined
+  -     null
+      ],
+      [
+        null,
+  +     undefined
+  -     null
+      ],
+      [
+        null,
+  +     undefined
+  -     null
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-3/export/tools/walkHarness.test.js:588:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ null, undefined ], [ null, undefined ], [ null, undefined ], [ null, undefined ], [ null, undefined ], [ null, undefined ] ],
+    expected: [ [ null, null ], [ null, null ], [ null, null ], [ null, null ], [ null, null ], [ null, null ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,205 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.422806ms)
+  ✔ refuses an installed version that differs from the pin (0.737652ms)
+  ✔ refuses a pin that is a range (0.365667ms)
+  ✔ refuses when playwright-core is not installed (0.355819ms)
+  ✔ holds its own pin in the lockfile, installed (0.342442ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.050111ms)
+✔ walk-harness pin check (7.084567ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (31.534184ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (62.832904ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.805817ms)
+  ✔ reads the value flags and refuses a flag with no value (1.184459ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.211022ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.245054ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.368106ms)
+✔ walk-harness arguments (97.889367ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.18992ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.382184ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.342432ms)
+  ✖ refuses a step file whose params are not given (0.783242ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.194458ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.539247ms)
+  ✔ runs a step with no mode in every mode (0.343952ms)
+  ✖ loads both first step files in each mode they declare (1.084663ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.175602ms)
+✖ walk-harness step files (7.439858ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.899985ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.277496ms)
+  ✔ writes status unavailable and exits 3 from the command line (31.698797ms)
+  ✔ runs a clean context signed out and records the header (779.903328ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (410.425457ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (482.711709ms)
+  ✔ reports a browser that will not launch as a stopped run (3.199332ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (466.634326ms)
+  ✔ stops before any step when the session cannot be read (415.359234ms)
+  ✔ stops before any step when the base does not answer (379.9966ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (496.776109ms)
+  ✔ names a holder only for a live chrome on that profile (9.293658ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (4.034752ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (625.667174ms)
+  ✔ counts a write a service worker makes for the page (694.073102ms)
+✔ walk-harness launch modes (4802.093077ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (506.593935ms)
+  ✔ keeps evidence inside the out directory whatever the step id (511.513468ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (473.124342ms)
+  ✔ stops on a human check in a page the walk opens (502.147971ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (512.34553ms)
+  ✔ stops on a Discord sign-in page it did not expect (448.92502ms)
+  ✔ stops the run at a step that outlives its timeout (1408.911155ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (724.345667ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1764.394597ms)
+✔ walk-harness steps and stops (6852.982208ms)
+▶ the two-account access step file
+  ✖ passes the owner who reads its message and its marker (0.740271ms)
+  ✖ fails the owner run when the message read carries no marker (0.305651ms)
+  ✖ passes test account 1 refused the message, and fails it where the message or its page leaks (0.277037ms)
+✖ the two-account access step file (1.495079ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (467.463102ms)
+  ✖ does not count a write to another origin (405.629323ms)
+  ✖ aborts the first write to production before it leaves the browser and fails the run (441.148422ms)
+✖ walk-harness write counter (1314.565393ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 44
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13340.989393
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:260:3
+✖ refuses a step file whose params are not given (0.783242ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:262:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /needs --param message=<value>/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:289:3
+✖ loads both first step files in each mode they declare (1.084663ms)
+  Error: /tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/steps/access-two-account.js needs --param message=<value> --param marker=<value>
+      at Object.loadStepFile (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:202:29)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:293:36)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:636:3
+✖ passes the owner who reads its message and its marker (0.740271ms)
+  Error: /tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/steps/access-two-account.js needs --param message=<value> --param marker=<value>
+      at loadStepFile (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:202:29)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:228:16)
+      at runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:631:29)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:637:34)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+
+test at tools/walkHarness.test.js:640:3
+✖ fails the owner run when the message read carries no marker (0.305651ms)
+  Error: /tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/steps/access-two-account.js needs --param message=<value> --param marker=<value>
+      at loadStepFile (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:202:29)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:228:16)
+      at runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:631:29)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:641:21)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tools/walkHarness.test.js:645:3
+✖ passes test account 1 refused the message, and fails it where the message or its page leaks (0.277037ms)
+  Error: /tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/steps/access-two-account.js needs --param message=<value> --param marker=<value>
+      at loadStepFile (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:202:29)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walk-harness/walk-harness.js:228:16)
+      at runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:631:29)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:646:34)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tools/walkHarness.test.js:656:3
+✖ counts and lists each non-GET to the site and lets it through off production (467.463102ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"sign-in-state","detail":"the profile is signed-in; the step file declares signed-out for mode signed-out"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:660:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:669:3
+✖ does not count a write to another origin (405.629323ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 200
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:673:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:678:3
+✖ aborts the first write to production before it leaves the browser and fails the run (441.148422ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'sign-in-state'
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:685:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sign-in-state',
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

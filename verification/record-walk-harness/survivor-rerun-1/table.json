@@ -1,0 +1,185 @@
+{
+ "sha": "6e8af11",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 60,
+  "pass": 60,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "access-two-account.js:40:num",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "access-two-account.js:72:walk-first",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "walk-harness.js:120:true",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "makes an out directory whose parents do not exist yet"
+   ]
+  },
+  {
+   "id": "walk-harness.js:201:walk-first",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "refuses a step file whose params are not given"
+   ]
+  },
+  {
+   "id": "walk-harness.js:418:num:3",
+   "run": "mutant-5",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 60,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:77:num",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument"
+   ]
+  },
+  {
+   "id": "walk-harness.js:141:walk-first",
+   "run": "mutant-7",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one"
+   ]
+  },
+  {
+   "id": "walk-harness.js:411:||",
+   "run": "mutant-8",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "records a capture that fails on a run that has not stopped"
+   ]
+  },
+  {
+   "id": "access-two-account.js:53:&&",
+   "run": "mutant-9",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "walk-harness.js:99:walk-first",
+   "run": "mutant-10",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 60,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:217:num",
+   "run": "mutant-11",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 60,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:322:num",
+   "run": "mutant-12",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files"
+   ]
+  },
+  {
+   "id": "walk-harness.js:418:num:2",
+   "run": "mutant-13",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 59,
+   "fail": 1,
+   "failing": [
+    "reports a browser that will not launch as a stopped run"
+   ]
+  },
+  {
+   "id": "C47-access-owner-editor",
+   "run": "mutant-14",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 60,
+   "pass": 60,
+   "fail": 0,
+   "failing": []
+  }
+ ]
+}

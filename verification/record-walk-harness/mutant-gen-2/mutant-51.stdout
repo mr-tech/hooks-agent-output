@@ -1,0 +1,122 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (0.981028ms)
+  ✔ refuses an installed version that differs from the pin (0.962903ms)
+  ✔ refuses a pin that is a range (0.616318ms)
+  ✔ refuses when playwright-core is not installed (0.348605ms)
+  ✔ holds its own pin in the lockfile, installed (0.339542ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.035752ms)
+✔ walk-harness pin check (7.188732ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (32.803163ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (61.833377ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.80779ms)
+  ✔ reads the value flags and refuses a flag with no value (0.821724ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.173907ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.18309ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.360438ms)
+✔ walk-harness arguments (97.441833ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.249791ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.367201ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.377683ms)
+  ✔ refuses a step file whose params are not given (0.875019ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.338407ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.470618ms)
+  ✔ runs a step with no mode in every mode (0.36681ms)
+  ✔ loads both first step files in each mode they declare (1.17529ms)
+  ✖ refuses an out directory that is not empty, and an out path that is a file (1.235756ms)
+✖ walk-harness step files (7.780953ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.896106ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.571786ms)
+  ✔ writes status unavailable and exits 3 from the command line (33.909434ms)
+  ✔ runs a clean context signed out and records the header (843.538996ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (457.662455ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (541.316573ms)
+  ✔ reports a browser that will not launch as a stopped run (3.442648ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (511.488561ms)
+  ✔ stops before any step when the session cannot be read (465.81857ms)
+  ✔ stops before any step when the base does not answer (381.966139ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (485.729268ms)
+  ✔ names a holder only for a live chrome on that profile (14.218596ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (5.94617ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (598.329168ms)
+  ✔ counts a write a service worker makes for the page (527.077365ms)
+✔ walk-harness launch modes (4872.938045ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (482.336092ms)
+  ✔ keeps evidence inside the out directory whatever the step id (514.995978ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (467.899488ms)
+  ✔ stops on a human check in a page the walk opens (523.573664ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (563.753458ms)
+  ✔ stops on a Discord sign-in page it did not expect (445.954949ms)
+  ✔ stops the run at a step that outlives its timeout (1425.405367ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (727.287641ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1681.590801ms)
+✖ walk-harness steps and stops (6833.583573ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (577.124532ms)
+  ✔ fails the owner run when the message read carries no marker (563.569937ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25737.556235ms)
+✔ the two-account access step file (26878.563289ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (728.148992ms)
+  ✔ does not count a write to another origin (628.952332ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (616.981829ms)
+✔ walk-harness write counter (1974.401841ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 50
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41207.050397
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:300:3
+✖ refuses an out directory that is not empty, and an out path that is a file (1.235756ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /is not empty/. Input:
+  
+  'Error: --out /tmp/walk-harness-test-E5oOeZ/out-21 is not a directory'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walkHarness.test.js:304:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: --out /tmp/walk-harness-test-E5oOeZ/out-21 is not a directory
+        at checkOut (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walk-harness/walk-harness.js:118:47)
+        at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walk-harness/walk-harness.js:230:3)
+        at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walkHarness.test.js:304:34)
+        at Test.runInAsyncScope (node:async_hooks:228:14)
+        at Test.run (node:internal/test_runner/test:1118:25)
+        at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+        at Test.postRun (node:internal/test_runner/test:1247:19)
+        at Test.run (node:internal/test_runner/test:1175:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: /is not empty/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:593:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1681.590801ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /refused: --out .* is not empty/. Input:
+  
+  'walk-harness: refused: --out /tmp/walk-harness-test-E5oOeZ/out-78 is not a directory\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-2/export/tools/walkHarness.test.js:618:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'walk-harness: refused: --out /tmp/walk-harness-test-E5oOeZ/out-78 is not a directory\n',
+    expected: /refused: --out .* is not empty/,
+    operator: 'match',
+    diff: 'simple'
+  }

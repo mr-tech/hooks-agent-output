@@ -1,0 +1,55 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/precheck-control-steps.js",
+    "stepFileName": "pre-check control: kept declared signed out",
+    "stepFileSha256": "71a5c974a723655d4120abb366f16c59c2fd56441e0b55a4b6836c33e731a3dd",
+    "base": "https://hooks.gg",
+    "production": true,
+    "mode": "kept",
+    "account": "test account 1",
+    "profile": "/home/dev/.cache/ms-playwright-mcp/mcp-chrome-313b550",
+    "params": {},
+    "headed": true,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "https://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-in",
+      "userId": "1219217003659788418",
+      "status": 200
+    },
+    "startedAt": "2026-11-28T23:23:06.464Z",
+    "endedAt": "2026-11-28T23:23:18.389Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "sign-in-state",
+    "detail": "the profile is signed-in; the step file declares signed-out for mode kept"
+  },
+  "writes": {
+    "count": 0,
+    "requests": []
+  },
+  "steps": [
+    {
+      "id": "never",
+      "does": null,
+      "expect": null,
+      "result": "NOT RUN",
+      "observed": null,
+      "evidence": null,
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "profileClosed": true,
+    "caches": "emptied"
+  }
+}

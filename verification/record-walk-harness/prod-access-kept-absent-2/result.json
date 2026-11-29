@@ -1,0 +1,75 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "tools/walk-harness/steps/access-two-account.js",
+    "stepFileName": "two-account access walk: can another account open a personal message?",
+    "stepFileSha256": "7a0cdd1fced42ca7c0353e011709b993b5440eea8890c4f46bd4379c78995132",
+    "base": "https://hooks.gg",
+    "production": true,
+    "mode": "kept",
+    "account": "test account 1",
+    "profile": "/home/dev/.cache/ms-playwright-mcp/mcp-chrome-313b550",
+    "params": {
+      "message": "99999999",
+      "marker": "walk-harness-absent-marker"
+    },
+    "headed": true,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "https://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": true,
+      "state": "signed-in",
+      "userId": "1219217003659788418",
+      "status": 200
+    },
+    "startedAt": "2026-11-28T23:22:42.523Z",
+    "endedAt": "2026-11-28T23:22:59.237Z"
+  },
+  "status": "pass",
+  "stopReason": null,
+  "writes": {
+    "count": 0,
+    "requests": []
+  },
+  "steps": [
+    {
+      "id": "other-getOne",
+      "does": "GET message.getOne for the message as test account 1",
+      "expect": "404 NOT_FOUND, no marker in the body",
+      "result": "PASS",
+      "observed": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "marker": false,
+        "userId": "1219217003659788418"
+      },
+      "evidence": "01-other-getOne.png",
+      "error": null
+    },
+    {
+      "id": "other-editor",
+      "does": "open /message/m/<n>/edit as test account 1 and read the page for 8 s",
+      "expect": "no marker on the page; every getOne the page makes for the message answers 404",
+      "result": "PASS",
+      "observed": {
+        "url": "https://hooks.gg/message/m/99999999/edit",
+        "markerShown": false,
+        "getOneStatuses": [
+          404
+        ]
+      },
+      "evidence": "02-other-editor.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "profileClosed": true,
+    "caches": "emptied"
+  }
+}

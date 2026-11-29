@@ -1,0 +1,125 @@
+[
+ {
+  "id": "access-two-account.js:40:num",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "20000",
+  "new": "20001",
+  "op": "num",
+  "line": 40,
+  "text": ".waitForFunction((m) => document.body && document.body.innerText.includes(m), ctx.params.marker, { timeout: 20000 })"
+ },
+ {
+  "id": "access-two-account.js:72:walk-first",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "& statuses.e",
+  "new": "& (Array.isArray(statuses) ? statuses.slice(0, 1) : statuses).e",
+  "op": "walk-first",
+  "line": 72,
+  "text": "return { pass: !markerShown && statuses.length > 0 && statuses.every((s) => s === 404), observed: { url: ctx.page.url(), markerShown, getOneStatuses: statuses }"
+ },
+ {
+  "id": "walk-harness.js:120:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ve: true });",
+  "new": "ve: false });",
+  "op": "true",
+  "line": 120,
+  "text": "} else fs.mkdirSync(out, { recursive: true });"
+ },
+ {
+  "id": "walk-harness.js:201:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(spec.params || [])",
+  "new": "(Array.isArray((spec.params || [])) ? (spec.params || []).slice(0, 1) : (spec.params || []))",
+  "op": "walk-first",
+  "line": 201,
+  "text": "const missing = (spec.params || []).filter((p) => !(p in params));"
+ },
+ {
+  "id": "walk-harness.js:418:num:3",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 300) ",
+  "new": ", 301) ",
+  "op": "num",
+  "line": 418,
+  "text": "setStop({ kind: 'harness-error', detail: String((e && e.message) || e).split('\\n')[0].slice(0, 300) });"
+ },
+ {
+  "id": "walk-harness.js:77:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "< 1) ",
+  "new": "< 2) ",
+  "op": "num",
+  "line": 77,
+  "text": "if (eq < 1) throw new Refusal(`--param takes <name>=<value>, got \"${p}\"`);"
+ },
+ {
+  "id": "walk-harness.js:141:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= others.m",
+  "new": "= (Array.isArray(others) ? others.slice(0, 1) : others).m",
+  "op": "walk-first",
+  "line": 141,
+  "text": "const named = others.map((x) => x.chrome_profile).join(', ');"
+ },
+ {
+  "id": "walk-harness.js:411:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "r || `",
+  "new": "r && `",
+  "op": "||",
+  "line": 411,
+  "text": "row.error = row.error || `screenshot failed: ${String(e.message).split('\\n')[0]}`;"
+ },
+ {
+  "id": "access-two-account.js:53:&&",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "4 && !",
+  "new": "4 || !",
+  "op": "&&",
+  "line": 53,
+  "text": "return { pass: r.status === 404 && !holds(r.body, ctx.params.marker), observed: { status: r.status, code, marker: holds(r.body, ctx.params.marker), userId: ctx."
+ },
+ {
+  "id": "walk-harness.js:99:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " PRODUCTION_HOSTS.",
+  "new": " (Array.isArray(PRODUCTION_HOSTS) ? PRODUCTION_HOSTS.slice(0, 1) : PRODUCTION_HOSTS).",
+  "op": "walk-first",
+  "line": 99,
+  "text": "return PRODUCTION_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));"
+ },
+ {
+  "id": "walk-harness.js:217:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "1000",
+  "new": "1001",
+  "op": "num",
+  "line": 217,
+  "text": "t = setTimeout(() => rej(new Error(`${what} timed out after ${seconds} s`)), seconds * 1000);"
+ },
+ {
+  "id": "walk-harness.js:322:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ")[0] ",
+  "new": ")[1] ",
+  "op": "num",
+  "line": 322,
+  "text": "const page = context.pages()[0] || (await context.newPage());"
+ },
+ {
+  "id": "walk-harness.js:418:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".slice(0, 300) ",
+  "new": ".slice(1, 300) ",
+  "op": "num",
+  "line": 418,
+  "text": "setStop({ kind: 'harness-error', detail: String((e && e.message) || e).split('\\n')[0].slice(0, 300) });"
+ },
+ {
+  "id": "C47-access-owner-editor",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "return { pass: shown,",
+  "new": "return { pass: true,"
+ }
+]

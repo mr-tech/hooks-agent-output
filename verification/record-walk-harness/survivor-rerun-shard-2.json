@@ -1,0 +1,119 @@
+[
+ {
+  "id": "access-two-account.js:68:num",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "8000",
+  "new": "8001",
+  "op": "num",
+  "line": 68,
+  "text": "await ctx.page.waitForTimeout(8000);"
+ },
+ {
+  "id": "walk-harness.js:77:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "q < 1",
+  "new": "q <= 1",
+  "op": "<",
+  "line": 77,
+  "text": "if (eq < 1) throw new Refusal(`--param takes <name>=<value>, got \"${p}\"`);"
+ },
+ {
+  "id": "walk-harness.js:138:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s = accounts.fil",
+  "new": "s = (Array.isArray(accounts) ? accounts.slice(-1) : accounts).fil",
+  "op": "walk-last",
+  "line": 138,
+  "text": "const others = accounts.filter((x) => x.name !== KEPT_ACCOUNT && x.chrome_profile);"
+ },
+ {
+  "id": "walk-harness.js:401:num:3",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 300);",
+  "new": ", 301);",
+  "op": "num",
+  "line": 401,
+  "text": "row.error = String((e && e.message) || e).split('\\n')[0].slice(0, 300);"
+ },
+ {
+  "id": "access-two-account.js:72:walk-last",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "& statuses.e",
+  "new": "& (Array.isArray(statuses) ? statuses.slice(-1) : statuses).e",
+  "op": "walk-last",
+  "line": 72,
+  "text": "return { pass: !markerShown && statuses.length > 0 && statuses.every((s) => s === 404), observed: { url: ctx.page.url(), markerShown, getOneStatuses: statuses }"
+ },
+ {
+  "id": "walk-harness.js:92:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " 0)",
+  "new": " 1)",
+  "op": "num",
+  "line": 92,
+  "text": "if (!(opts.stepTimeout > 0)) throw new Refusal('--step-timeout must be a positive number of seconds');"
+ },
+ {
+  "id": "walk-harness.js:169:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ");\n    if (!fs.exi",
+  "new": ");\n    if (false && !fs.exi",
+  "op": "if-false",
+  "line": 169,
+  "text": "if (!fs.existsSync(dir)) continue;"
+ },
+ {
+  "id": "access-two-account.js:40:&&",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "y && d",
+  "new": "y || d",
+  "op": "&&",
+  "line": 40,
+  "text": ".waitForFunction((m) => document.body && document.body.innerText.includes(m), ctx.params.marker, { timeout: 20000 })"
+ },
+ {
+  "id": "access-two-account.js:64:&&",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": ") && r",
+  "new": ") || r",
+  "op": "&&",
+  "line": 64,
+  "text": "if (res.url().startsWith(ctx.url('/api/trpc/')) && res.url().includes('message.getOne')) statuses.push(res.status());"
+ },
+ {
+  "id": "walk-harness.js:133:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "a = accounts.fin",
+  "new": "a = (Array.isArray(accounts) ? accounts.slice(0, 1) : accounts).fin",
+  "op": "walk-first",
+  "line": 133,
+  "text": "const a = accounts.find((x) => x.name === KEPT_ACCOUNT);"
+ },
+ {
+  "id": "walk-harness.js:244:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e || n",
+  "new": "e && n",
+  "op": "||",
+  "line": 244,
+  "text": "profile: resolved.profile || null,"
+ },
+ {
+  "id": "walk-harness.js:341:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "2000",
+  "new": "2001",
+  "op": "num",
+  "line": 341,
+  "text": "body = res.text.slice(0, 2000);"
+ },
+ {
+  "id": "walk-harness.js:424:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": result.steps.e",
+  "new": ": (Array.isArray(result.steps) ? result.steps.slice(0, 1) : result.steps).e",
+  "op": "walk-first",
+  "line": 424,
+  "text": "result.status = stop ? 'stopped' : result.steps.every((r) => r.result === 'PASS') ? 'pass' : 'fail';"
+ }
+]

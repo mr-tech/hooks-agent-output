@@ -1,0 +1,17 @@
+[
+ {
+  "id": "C47-access-owner-editor",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "return { pass: shown,",
+  "new": "return { pass: true,"
+ },
+ {
+  "id": "access-two-account.js:41:false",
+  "file": "tools/walk-harness/steps/access-two-account.js",
+  "old": "false",
+  "new": "true",
+  "op": "false",
+  "line": 41,
+  "text": ".then(() => true, () => false);"
+ }
+]

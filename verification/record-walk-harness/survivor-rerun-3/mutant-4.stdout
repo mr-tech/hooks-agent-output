@@ -1,0 +1,101 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.208059ms)
+  ✔ refuses an installed version that differs from the pin (0.654093ms)
+  ✔ refuses a pin that is a range (0.35531ms)
+  ✔ refuses when playwright-core is not installed (0.388349ms)
+  ✔ holds its own pin in the lockfile, installed (0.288611ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.036091ms)
+✔ walk-harness pin check (6.979888ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (30.953943ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (60.726257ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.715701ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (0.826261ms)
+  ✔ reads the value flags and refuses a flag with no value (0.1766ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.190823ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.17801ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.335024ms)
+✔ walk-harness arguments (94.511335ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.155785ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.400573ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.335014ms)
+  ✔ refuses a step file whose params are not given (0.78325ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.065359ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.46288ms)
+  ✔ runs a step with no mode in every mode (0.293242ms)
+  ✔ loads both first step files in each mode they declare (1.113133ms)
+  ✔ makes an out directory whose parents do not exist yet (861.438581ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.126857ms)
+✔ walk-harness step files (868.603903ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.896352ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.491608ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.229754ms)
+  ✔ writes status unavailable and exits 3 from the command line (32.79437ms)
+  ✔ runs a clean context signed out and records the header (473.610308ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (421.14542ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (489.702164ms)
+  ✖ reports a browser that will not launch as a stopped run (4.175931ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (536.58377ms)
+  ✔ stops before any step when the session cannot be read (407.191928ms)
+  ✔ stops before any step when the base does not answer (386.589626ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (556.831617ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.69659ms)
+  ✔ names a holder only for a live chrome on that profile (13.64968ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (5.284272ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (644.271242ms)
+  ✔ counts a write a service worker makes for the page (538.234622ms)
+✖ walk-harness launch modes (4513.472821ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (460.37025ms)
+  ✔ keeps evidence inside the out directory whatever the step id (549.796232ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (459.654701ms)
+  ✔ stops on a human check in a page the walk opens (512.339209ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (528.526713ms)
+  ✔ stops on a Discord sign-in page it did not expect (446.554608ms)
+  ✔ stops the run at a step that outlives its timeout (1413.169674ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (630.706406ms)
+  ✔ keeps the first 300 characters of the first line of a step error (453.074164ms)
+  ✔ records a capture that fails on a run that has not stopped (412.952806ms)
+  ✔ fails the run when only a later step fails (520.530937ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1706.223852ms)
+✔ walk-harness steps and stops (8094.791092ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (584.916748ms)
+  ✔ fails the owner run when the message read carries no marker (613.049639ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (68784.796451ms)
+  ✔ fails the owner run when its editor never shows the marker (20390.747112ms)
+✔ the two-account access step file (90373.872183ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (569.680667ms)
+  ✔ does not count a write to another origin (498.964929ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (430.767024ms)
+✔ walk-harness write counter (1499.667483ms)
+ℹ tests 60
+ℹ suites 7
+ℹ pass 59
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105795.145522
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:437:3
+✖ reports a browser that will not launch as a stopped run (4.175931ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^browserType\.launch/. Input:
+  
+  "Error: browserType.launch: Failed to launch chromium because executable doesn't exist at /tmp/walk-harness-test-qFe3ld/no-such-chrome"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/rw-3/export/tools/walkHarness.test.js:441:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "Error: browserType.launch: Failed to launch chromium because executable doesn't exist at /tmp/walk-harness-test-qFe3ld/no-such-chrome",
+    expected: /^browserType\.launch/,
+    operator: 'match',
+    diff: 'simple'
+  }

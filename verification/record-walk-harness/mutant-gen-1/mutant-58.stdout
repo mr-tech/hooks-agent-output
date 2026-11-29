@@ -1,0 +1,105 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (0.96725ms)
+  ✔ refuses an installed version that differs from the pin (0.829752ms)
+  ✔ refuses a pin that is a range (0.391941ms)
+  ✔ refuses when playwright-core is not installed (0.333004ms)
+  ✔ holds its own pin in the lockfile, installed (0.318407ms)
+  ✔ refuses a run before any browser starts when the pin check fails (0.975359ms)
+✔ walk-harness pin check (7.344095ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (31.775238ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (68.329741ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.843468ms)
+  ✔ reads the value flags and refuses a flag with no value (0.798379ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.17812ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.217741ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.342542ms)
+✔ walk-harness arguments (103.345216ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.142431ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.494259ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.347891ms)
+  ✔ refuses a step file whose params are not given (0.476752ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.175863ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.444179ms)
+  ✔ runs a step with no mode in every mode (0.432212ms)
+  ✔ loads both first step files in each mode they declare (1.822144ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.082444ms)
+✔ walk-harness step files (7.707662ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (1.009521ms)
+  ✖ picks the second account whose profile exists, never test account 1 (1.285198ms)
+  ✔ writes status unavailable and exits 3 from the command line (36.389772ms)
+  ✔ runs a clean context signed out and records the header (881.220765ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (491.15088ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (563.146409ms)
+  ✔ reports a browser that will not launch as a stopped run (3.707269ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (548.363615ms)
+  ✔ stops before any step when the session cannot be read (488.581362ms)
+  ✔ stops before any step when the base does not answer (457.383875ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (533.484751ms)
+  ✔ names a holder only for a live chrome on that profile (9.009997ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (4.05639ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (623.817253ms)
+  ✔ counts a write a service worker makes for the page (582.692477ms)
+✖ walk-harness launch modes (5226.269585ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (549.801671ms)
+  ✔ keeps evidence inside the out directory whatever the step id (572.625433ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (516.531111ms)
+  ✔ stops on a human check in a page the walk opens (549.447543ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (587.243285ms)
+  ✔ stops on a Discord sign-in page it did not expect (504.806559ms)
+  ✔ stops the run at a step that outlives its timeout (1452.19002ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (643.520427ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1644.331015ms)
+✔ walk-harness steps and stops (7021.137878ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (581.705614ms)
+  ✔ fails the owner run when the message read carries no marker (642.715203ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (25674.456912ms)
+✔ the two-account access step file (26899.1849ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (620.219875ms)
+  ✔ does not count a write to another origin (566.249907ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (529.722698ms)
+✔ walk-harness write counter (1716.476835ms)
+ℹ tests 52
+ℹ suites 7
+ℹ pass 51
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41301.035171
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:333:3
+✖ picks the second account whose profile exists, never test account 1 (1.285198ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   unavailable: 'no second-account profile exists on disk (named: /tmp/walk-harness-test-sRG0hr/gone, /tmp/walk-harness-test-sRG0hr/p2-Fh3RTe)'
+  -   account: 'test account 2',
+  -   profile: '/tmp/walk-harness-test-sRG0hr/p2-Fh3RTe'
+    }
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/w-1/export/tools/walkHarness.test.js:336:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { unavailable: 'no second-account profile exists on disk (named: /tmp/walk-harness-test-sRG0hr/gone, /tmp/walk-harness-test-sRG0hr/p2-Fh3RTe)' },
+    expected: { profile: '/tmp/walk-harness-test-sRG0hr/p2-Fh3RTe', account: 'test account 2' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

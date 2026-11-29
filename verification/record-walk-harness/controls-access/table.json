@@ -1,0 +1,74 @@
+{
+ "sha": "0d82a87",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 52,
+  "pass": 52,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "C42-access-owner-marker",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "fails the owner run when the message read carries no marker"
+   ]
+  },
+  {
+   "id": "C44-access-other-404",
+   "run": "mutant-2",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "C45-access-other-no-marker",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "C46-access-other-statuses",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "C47-access-owner-editor",
+   "run": "mutant-5",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  }
+ ]
+}

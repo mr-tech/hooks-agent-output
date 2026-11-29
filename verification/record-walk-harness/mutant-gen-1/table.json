@@ -1,0 +1,1765 @@
+{
+ "sha": "0d82a87",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 52,
+  "pass": 52,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "access-two-account.js:17:true",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker"
+   ]
+  },
+  {
+   "id": "access-two-account.js:29:num",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "passes the owner who reads its message and its marker"
+   ]
+  },
+  {
+   "id": "access-two-account.js:40:num",
+   "run": "mutant-3",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "access-two-account.js:53:===",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "access-two-account.js:53:not",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "access-two-account.js:68:num",
+   "run": "mutant-6",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "access-two-account.js:72:>",
+   "run": "mutant-7",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "access-two-account.js:72:walk-first",
+   "run": "mutant-8",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "access-two-account.js:72:num:2",
+   "run": "mutant-9",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:8:===",
+   "run": "mutant-10",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:8:num",
+   "run": "mutant-11",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:11:&&",
+   "run": "mutant-12",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:14:&&",
+   "run": "mutant-13",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:37:true",
+   "run": "mutant-14",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:52:not",
+   "run": "mutant-15",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:52:walk-last",
+   "run": "mutant-16",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:55:not",
+   "run": "mutant-17",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:67:&&",
+   "run": "mutant-18",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:78:walk-last",
+   "run": "mutant-19",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:78:false",
+   "run": "mutant-20",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:90:not",
+   "run": "mutant-21",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:90:&&:3",
+   "run": "mutant-22",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:102:===",
+   "run": "mutant-23",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:102:walk-last",
+   "run": "mutant-24",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:113:&&:2",
+   "run": "mutant-25",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:113:&&:3",
+   "run": "mutant-26",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:122:num",
+   "run": "mutant-27",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:124:&&:2",
+   "run": "mutant-28",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:135:not",
+   "run": "mutant-29",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "editor-signed-out.js:135:&&:2",
+   "run": "mutant-30",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:59:<",
+   "run": "mutant-31",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 45,
+   "fail": 7,
+   "failing": [
+    "prints its usage with the review state and exits 0 on --help",
+    "exits 2 on a missing argument and on an unknown mode",
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin",
+    "writes status unavailable and exits 3 from the command line",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:62:>=",
+   "run": "mutant-32",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "reads the value flags and refuses a flag with no value"
+   ]
+  },
+  {
+   "id": "walk-harness.js:65:||",
+   "run": "mutant-33",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "prints its usage with the review state and exits 0 on --help",
+    "reads the value flags and refuses a flag with no value"
+   ]
+  },
+  {
+   "id": "walk-harness.js:66:if-false",
+   "run": "mutant-34",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 46,
+   "fail": 6,
+   "failing": [
+    "exits 2 on a missing argument and on an unknown mode",
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin",
+    "writes status unavailable and exits 3 from the command line",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:67:===",
+   "run": "mutant-35",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 46,
+   "fail": 6,
+   "failing": [
+    "exits 2 on a missing argument and on an unknown mode",
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin",
+    "writes status unavailable and exits 3 from the command line",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:69:if-false",
+   "run": "mutant-36",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 46,
+   "fail": 6,
+   "failing": [
+    "exits 2 on a missing argument and on an unknown mode",
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin",
+    "writes status unavailable and exits 3 from the command line",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:70:===",
+   "run": "mutant-37",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 49,
+   "fail": 3,
+   "failing": [
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "walk-harness.js:71:true",
+   "run": "mutant-38",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "walk-harness.js:72:false",
+   "run": "mutant-39",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "reads the value flags and refuses a flag with no value"
+   ]
+  },
+  {
+   "id": "walk-harness.js:74:if-false",
+   "run": "mutant-40",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "walk-harness.js:77:<",
+   "run": "mutant-41",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:78:num:2",
+   "run": "mutant-42",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "walk-harness.js:82:not",
+   "run": "mutant-43",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 46,
+   "fail": 6,
+   "failing": [
+    "exits 2 on a missing argument and on an unknown mode",
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin",
+    "writes status unavailable and exits 3 from the command line",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:90:if-false",
+   "run": "mutant-44",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout"
+   ]
+  },
+  {
+   "id": "walk-harness.js:90:!==:2",
+   "run": "mutant-45",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 49,
+   "fail": 3,
+   "failing": [
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout",
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "walk-harness.js:92:>",
+   "run": "mutant-46",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "refuses an unknown argument, a malformed param, a bad base and a bad timeout"
+   ]
+  },
+  {
+   "id": "walk-harness.js:93:===",
+   "run": "mutant-47",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "reads the value flags and refuses a flag with no value",
+    "reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin"
+   ]
+  },
+  {
+   "id": "walk-harness.js:99:walk-last",
+   "run": "mutant-48",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:104:&&",
+   "run": "mutant-49",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 20,
+   "fail": 32,
+   "failing": [
+    "accepts an installed version equal to the exact pin",
+    "refuses an installed version that differs from the pin",
+    "refuses when playwright-core is not installed",
+    "holds its own pin in the lockfile, installed",
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "writes status unavailable and exits 3 from the command line",
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:112:if-false",
+   "run": "mutant-50",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "refuses an installed version that differs from the pin",
+    "refuses a run before any browser starts when the pin check fails"
+   ]
+  },
+  {
+   "id": "walk-harness.js:118:if-false",
+   "run": "mutant-51",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "refuses an out directory that is not empty, and an out path that is a file"
+   ]
+  },
+  {
+   "id": "walk-harness.js:120:true",
+   "run": "mutant-52",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:132:if-false",
+   "run": "mutant-53",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile",
+    "picks the second account whose profile exists, never test account 1"
+   ]
+  },
+  {
+   "id": "walk-harness.js:133:walk-last",
+   "run": "mutant-54",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "picks the second account whose profile exists, never test account 1"
+   ]
+  },
+  {
+   "id": "walk-harness.js:134:not",
+   "run": "mutant-55",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile",
+    "picks the second account whose profile exists, never test account 1"
+   ]
+  },
+  {
+   "id": "walk-harness.js:135:if-false",
+   "run": "mutant-56",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile"
+   ]
+  },
+  {
+   "id": "walk-harness.js:138:walk-last",
+   "run": "mutant-57",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:139:walk-first",
+   "run": "mutant-58",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "picks the second account whose profile exists, never test account 1"
+   ]
+  },
+  {
+   "id": "walk-harness.js:140:not",
+   "run": "mutant-59",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 49,
+   "fail": 3,
+   "failing": [
+    "reports a profile mode unavailable when test-estate.json gives no usable profile",
+    "picks the second account whose profile exists, never test account 1",
+    "writes status unavailable and exits 3 from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:154:num",
+   "run": "mutant-60",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:161:===",
+   "run": "mutant-61",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:166:!==",
+   "run": "mutant-62",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "walk-harness.js:170:true",
+   "run": "mutant-63",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files"
+   ]
+  },
+  {
+   "id": "walk-harness.js:171:true",
+   "run": "mutant-64",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:185:||",
+   "run": "mutant-65",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 49,
+   "fail": 3,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens"
+   ]
+  },
+  {
+   "id": "walk-harness.js:186:if-false",
+   "run": "mutant-66",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "walk-harness.js:187:if-false",
+   "run": "mutant-67",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "stops on a Discord sign-in page it did not expect"
+   ]
+  },
+  {
+   "id": "walk-harness.js:198:not",
+   "run": "mutant-68",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 16,
+   "fail": 36,
+   "failing": [
+    "refuses a module with no modes and steps",
+    "refuses a sign-in declaration that is not true or false",
+    "refuses a step file that declares no sign-in state for the mode",
+    "refuses a step file whose params are not given",
+    "refuses a step with no id or no run function, and a repeated id",
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "runs a step with no mode in every mode",
+    "loads both first step files in each mode they declare",
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "writes status unavailable and exits 3 from the command line",
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:198:||:2",
+   "run": "mutant-69",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "refuses a module with no modes and steps"
+   ]
+  },
+  {
+   "id": "walk-harness.js:200:not",
+   "run": "mutant-70",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 18,
+   "fail": 34,
+   "failing": [
+    "refuses a step file that declares no sign-in state for the mode",
+    "refuses a step file whose params are not given",
+    "refuses a step with no id or no run function, and a repeated id",
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "runs a step with no mode in every mode",
+    "loads both first step files in each mode they declare",
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "writes status unavailable and exits 3 from the command line",
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:201:walk-first",
+   "run": "mutant-71",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:201:not",
+   "run": "mutant-72",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 44,
+   "fail": 8,
+   "failing": [
+    "refuses a step file whose params are not given",
+    "loads both first step files in each mode they declare",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:205:not",
+   "run": "mutant-73",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 19,
+   "fail": 33,
+   "failing": [
+    "refuses a step file whose params are not given",
+    "refuses a step with no id or no run function, and a repeated id",
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "runs a step with no mode in every mode",
+    "loads both first step files in each mode they declare",
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "writes status unavailable and exits 3 from the command line",
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:205:||:2",
+   "run": "mutant-74",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "refuses a step with no id or no run function, and a repeated id"
+   ]
+  },
+  {
+   "id": "walk-harness.js:209:walk-first",
+   "run": "mutant-75",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 41,
+   "fail": 11,
+   "failing": [
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "loads both first step files in each mode they declare",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "passes the owner who reads its message and its marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:209:||",
+   "run": "mutant-76",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 20,
+   "fail": 32,
+   "failing": [
+    "refuses a step file whose params are not given",
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "runs a step with no mode in every mode",
+    "loads both first step files in each mode they declare",
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "writes status unavailable and exits 3 from the command line",
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:210:not",
+   "run": "mutant-77",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 20,
+   "fail": 32,
+   "failing": [
+    "refuses a step file whose params are not given",
+    "keeps only the steps of the run mode, refuses a mode with none, and hashes the file",
+    "runs a step with no mode in every mode",
+    "loads both first step files in each mode they declare",
+    "refuses an out directory that is not empty, and an out path that is a file",
+    "writes status unavailable and exits 3 from the command line",
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:229:!==",
+   "run": "mutant-78",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:249:||",
+   "run": "mutant-79",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 50,
+   "fail": 2,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out"
+   ]
+  },
+  {
+   "id": "walk-harness.js:268:if-false",
+   "run": "mutant-80",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:272:||",
+   "run": "mutant-81",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 27,
+   "fail": 25,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "reports a browser that will not launch as a stopped run",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:274:not",
+   "run": "mutant-82",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "launches headed on display :0 when DISPLAY is unset"
+   ]
+  },
+  {
+   "id": "walk-harness.js:281:num",
+   "run": "mutant-83",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "opens a headless page at 1300 by 900 unless headed"
+   ]
+  },
+  {
+   "id": "walk-harness.js:286:not",
+   "run": "mutant-84",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 43,
+   "fail": 9,
+   "failing": [
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reports a browser that will not launch as a stopped run",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:306:if-false",
+   "run": "mutant-85",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 47,
+   "fail": 5,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:310:if-false",
+   "run": "mutant-86",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:322:||",
+   "run": "mutant-87",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 33,
+   "fail": 19,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:347:if-false",
+   "run": "mutant-88",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "stops before any step when the base does not answer"
+   ]
+  },
+  {
+   "id": "walk-harness.js:361:===",
+   "run": "mutant-89",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 46,
+   "fail": 6,
+   "failing": [
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks"
+   ]
+  },
+  {
+   "id": "walk-harness.js:361:not",
+   "run": "mutant-90",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 30,
+   "fail": 22,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "opens a headless page at 1300 by 900 unless headed",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:363:&&",
+   "run": "mutant-91",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 34,
+   "fail": 18,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:365:!==",
+   "run": "mutant-92",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 29,
+   "fail": 23,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "opens a headless page at 1300 by 900 unless headed",
+    "stops before any step when the session cannot be read",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:366:!==",
+   "run": "mutant-93",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 30,
+   "fail": 22,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "stops before any step when the session is signed in and the file declares signed out",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "opens a headless page at 1300 by 900 unless headed",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "counts a write a service worker makes for the page",
+    "gives a step getJson through the browser, parsed or as text",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops on a human check in a page the walk opens",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "stops on a Discord sign-in page it did not expect",
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "does not count a write to another origin",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:388:<",
+   "run": "mutant-94",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 45,
+   "fail": 7,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "counts and lists each non-GET to the site and lets it through off production"
+   ]
+  },
+  {
+   "id": "walk-harness.js:391:if-false",
+   "run": "mutant-95",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 46,
+   "fail": 6,
+   "failing": [
+    "stops before any step when the session is signed in and the file declares signed out",
+    "stops before any step when the session cannot be read",
+    "stops before any step when the base does not answer",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "stops the run at a step that outlives its timeout",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:399:===",
+   "run": "mutant-96",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 41,
+   "fail": 11,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "reads a signed-in session that carries no user id as signed in, with no id",
+    "runs a profile mode on its profile, closes it and empties its cache files",
+    "launches headed on display :0 when DISPLAY is unset",
+    "writes the result after each step, so a later step can read the earlier rows",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line",
+    "passes the owner who reads its message and its marker",
+    "fails the owner run when the message read carries no marker",
+    "passes test account 1 refused the message, and fails it where the message or its page leaks",
+    "counts and lists each non-GET to the site and lets it through off production"
+   ]
+  },
+  {
+   "id": "walk-harness.js:401:||",
+   "run": "mutant-97",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 49,
+   "fail": 3,
+   "failing": [
+    "stops the run at a step that outlives its timeout",
+    "fails a step that does not return pass true, and one that throws, and runs on",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:401:num:3",
+   "run": "mutant-98",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:405:not",
+   "run": "mutant-99",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 48,
+   "fail": 4,
+   "failing": [
+    "runs a clean context signed out and records the header",
+    "keeps evidence inside the out directory whatever the step id",
+    "stops on a human check: no screenshot, the browser closed, no later step",
+    "fails a step that does not return pass true, and one that throws, and runs on"
+   ]
+  },
+  {
+   "id": "walk-harness.js:418:||",
+   "run": "mutant-100",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:418:num:3",
+   "run": "mutant-101",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 52,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:422:true",
+   "run": "mutant-102",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "runs a profile mode on its profile, closes it and empties its cache files"
+   ]
+  },
+  {
+   "id": "walk-harness.js:424:walk-last",
+   "run": "mutant-103",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "fails a step that does not return pass true, and one that throws, and runs on"
+   ]
+  },
+  {
+   "id": "walk-harness.js:439:if-false",
+   "run": "mutant-104",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "prints its usage with the review state and exits 0 on --help"
+   ]
+  },
+  {
+   "id": "walk-harness.js:449:num",
+   "run": "mutant-105",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:455:num",
+   "run": "mutant-106",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "writes status unavailable and exits 3 from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:456:num:2",
+   "run": "mutant-107",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 51,
+   "fail": 1,
+   "failing": [
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  },
+  {
+   "id": "walk-harness.js:462:num",
+   "run": "mutant-108",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 52,
+   "pass": 48,
+   "fail": 4,
+   "failing": [
+    "prints its usage with the review state and exits 0 on --help",
+    "exits 2 on a missing argument and on an unknown mode",
+    "writes status unavailable and exits 3 from the command line",
+    "exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line"
+   ]
+  }
+ ]
+}
