@@ -150,6 +150,10 @@ the suite cases the review names, and M1/M2 above for readiness.
 6fa2451b. Any change to them, including a fix for QAF-1 or QAF-2, expires it. The Phase 3 read at the tip steering pushes re-establishes
 it.
 
+*Reconcile 2026-11-29T22:37:* steering has ruled QAF-1 and QAF-2 fixed in the chain (`steering/pg-test-driver-rulings.md`, block
+2026-11-29T22:37:02Z, `ecd90995`). This verdict expires with that change to the tool. The re-read is the Phase 3 verdict, on the tip
+steering pushes after the fixer's marker commit.
+
 Blocking-condition register: none minted. This chain has no UAT and no operator-observed validation line, and nothing deploys.
 
 ## Disclosures
