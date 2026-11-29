@@ -1,0 +1,49 @@
+Review state: pending review at cca9ef4b
+
+Usage: node tools/walk-harness/walk-harness.js --steps <step file> --base <url> --mode <mode> --out <dir>
+  [--param <name>=<value>]... [--served-commit <sha>] [--headed | --headless] [--step-timeout <s>]
+
+Runs one step file against one base URL in one launch mode and writes <out>/result.json: one row per step
+(pass or fail, what was observed, its evidence path) under a header that records the served URL read and
+its status (and the commit, where --served-commit names it; no agent can read the commit a host serves),
+the sign-in state read from <base>/api/auth/session before any step, the step file's sha256, and the
+playwright-core and browser versions. <out> must not exist or be empty.
+
+Modes:
+  signed-out      a fresh, empty browser context; headless unless --headed.
+  kept            test account 1's kept profile (its chrome_profile in test-estate.json); headed.
+  second-account  the first other account in test-estate.json whose chrome_profile exists on disk; headed.
+                  With none, the run writes status "unavailable" and exits 3.
+Headed runs use $DISPLAY, or :0 when it is unset.
+
+Before any step the run reads the session and stops when its state is not the one the step file declares
+for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord
+login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand.
+
+Writes: every non-GET the run makes is counted and listed with its host, from the browser to any origin
+and from a step's Node-side requests (context.request, page.request). A host is read lowercased with any
+trailing dot dropped. Any write to a production host (hooks.gg or a subdomain) is aborted
+before it leaves, on any run, and fails the run. On a production run (the base, or where it lands after
+redirects, is a production host) any write to a Discord host (discord.com, discordapp.com or a subdomain), whatever
+its path, is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a
+3xx whose Location is a host a write there would be aborted for fails the run as a refused write. The guard
+rests on the harness's own route, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll, on the
+context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.
+Not seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write
+onward is judged by the write's first URL alone); code a step file runs outside the Playwright objects ctx hands
+it (its own require of http, https, net or child_process, or any process it starts), and a step that goes around
+those objects on purpose: their private, underscore-named members, or a method called through their prototype
+(Object.getPrototypeOf(context).route.call(context, ...)), which the refusals above do not reach.
+
+Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
+tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
+holds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.
+
+Exit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.
+
+Step file: a CommonJS module exporting
+  { name, modes: { <mode>: { signedIn: true | false } }, params: [<name>...],
+    steps: [ { id, mode, does, expect, run: async (ctx) => ({ pass, observed }) } ] }
+A step that names a mode runs only in that mode; params are required. ctx holds page, context, base,
+url(path), params, mode, session (the start read), getJson(path) (a GET through the browser's cookies,
+returning { status, body }) and shot(name) (a screenshot into <out>, returning its path).

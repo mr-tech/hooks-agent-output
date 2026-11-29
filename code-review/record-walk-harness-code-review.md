@@ -2,10 +2,10 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "794f0c7 — repos=agent-output; Round 1 sub-entry over the QAF-1..3 delta 1cc5148..794f0c7 -- tools, unchanged at record HEAD 2718dde"
+Reviewed-At: "e8971d5 — repos=agent-output; Round 1 sub-entry over the CR-5 header delta 794f0c7..e8971d5 -- tools, unchanged at record HEAD 8bf0199"
 Status: In Review
 Round: 1
-Verdict: APPROVED_WITH_COMMENTS
+Verdict: APPROVED
 ---
 
 # Code Review: record-walk-harness
@@ -27,6 +27,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | 2026-11-29T02:52 | steering-hooks-cleanup (message) | QA Failed at `1cc5148` | Reconcile note: QA failed `1cc5148` on QAF-1 to QAF-3 (`qa/record-walk-harness-qa.md` at `766aa89c`), all members of CR-1/CR-2's class that this review's re-attacks did not probe. Steering ruled them in this round, with the guard's bound stated (rulings block 2026-11-29T02:51:24Z, `8d906edf`). The APPROVED at `1cc5148` is overtaken by QA Failed, and the fixer's delta is reviewed as a further Round 1 sub-entry. |
 | 2026-11-29T03:25 | fixer-record-walk-harness (message), document at `2718dde` | QAF-1..3 delta at `794f0c7` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. QAF-1 to QAF-3 dispositioned: a re-attack from the bound blocked 9/9 forms, regression rows unchanged, red at `1cc5148` 6 fail. CR-5 LOW (a prototype route call) put to steering. Production lines: 27 this delta; the largest is 686. |
 | 2026-11-29T03:26 | steering-hooks-cleanup (message) | CR-5 routing | Reconcile note, verdict at `794f0c7` unmoved: CR-5 is a stated limit (rulings block 2026-11-29T03:26:13Z, `192f58e2`). Deliberate circumvention (prototype methods, private members, reflection) is outside the bound. The fixer's header-only delta is read as a sub-entry, and QA's refresh pass is held until then. |
+| 2026-11-29T03:31 | fixer-record-walk-harness (message), document at `8bf0199` | CR-5 header delta at `e8971d5` | Round 1 sub-entry: APPROVED. CR-5 is a stated limit, the delta is header text only, and the `--help` assertion was red at `794f0c7`. Production lines: 3 this delta; the largest is 686. |
 
 ## Scope of this round
 
@@ -256,14 +257,25 @@ CR-5 LOW Round 1
 
   The bound, as steering ruled it, admits "routes a step installs" and excludes only code outside the objects. This is another site of that property, so it is **put to steering** to choose between this round and a stated limit. It does not hold this verdict.
 
+## Round 1 sub-entry: CR-5 confirmation at `e8971d5`
+
+**Stage start**: `implementation/record-walk-harness-implementation.md` at `8bf0199`, `Handoff-At` `e8971d5`. The delta `794f0c7..e8971d5 -- tools` adds 3 and removes 2 lines in `walk-harness.js`, all inside the `USAGE` template literal's "Not seen:" sentence, which has no interpolation. It adds 1 line to `walkHarness.test.js`, an assertion in the `--help` case. No code path changes, so a re-attack has nothing new to reach: the `794f0c7` probe rows hold, and the source outside `USAGE` is byte-identical. `git diff --stat e8971d5..HEAD -- tools README.md` is empty (HEAD `8bf0199`). **Production lines**: 3 this delta. The largest is 686.
+
+**Evidence**:
+- `cr5/red-at-794f0c7-standing.out` shows `tests 77`, `pass 72`, `fail 1`, with 1 `AssertionError`.
+- `node walk-harness.js --help`, from a `git archive` export of `e8971d5`, exits 0 (`verification/record-walk-harness/code-review/cr5-help-at-e8971d5.out`). `grep -c "a method called through their prototype"` on its output gives 1.
+- The delta adds no comments, so the comment gate's clean result at `794f0c7` carries over.
+
+**Disposition, CR-5**: a stated limit, per steering's ruling (rulings block 2026-11-29T03:26:13Z, `192f58e2`). The usage header names private members and prototype calls as not seen. The check that fails if the statement is dropped is the `--help` case's added assertion in `tools/walkHarness.test.js`. The behaviour itself has `no test`, by the ruling.
+
 ## Verdict
 
-**Status**: APPROVED_WITH_COMMENTS (Round 1 sub-entry at `794f0c7`). Earlier verdicts: APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
-**Rationale**: QAF-1 to QAF-3 are eliminated within steering's bound. A re-attack from the bound found the in-bound forms blocked, and the cases were red at `1cc5148`. CR-5 (a prototype call, deliberate circumvention only) is LOW and with steering. The browser redirect hop stays a stated limit.
+**Status**: APPROVED (Round 1 sub-entry at `e8971d5`). Earlier verdicts: APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
+**Rationale**: every finding is dispositioned. CR-1 to CR-3 and QAF-1 to QAF-3 are eliminated, and CR-4 is fixed on the Node side. CR-5 and the browser redirect hop are stated limits in the usage header, as steering ruled. No finding remains open.
 
 ## Required Actions
 
-CR-1 through CR-4 and QAF-1 to QAF-3 are done (sub-entries above). CR-5 follows steering's routing: the prototype withholding with its case in this round, or the usage-header line.
+None. Every finding is dispositioned (sub-entries above).
 
 ## Assumption Not Checked
 
@@ -273,6 +285,6 @@ CR-1 through CR-4 and QAF-1 to QAF-3 are done (sub-entries above). CR-5 follows 
 
 ## Next Steps
 
-- **Steering**: `steering-hooks-cleanup` routes CR-5 (this round or a stated limit). QA is live, so no spawn cue is sent; QA's refresh pass follows this approval, as steering's ruling of 02:51:24Z says, unless steering holds it for CR-5.
+- **QA**: `qa-record-walk-harness` is live. Its held refresh pass runs at `e8971d5` on this approval, which is sent to QA by message. No spawn cue goes to steering.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
-- **Fixer**: owes CR-5's header line only, as steering ruled (03:26:13Z). That delta is read as a sub-entry: header text alone, no other source change. QA's refresh pass follows at its SHA.
+- **Fixer**: nothing owed.
