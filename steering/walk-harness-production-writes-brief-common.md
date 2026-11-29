@@ -23,5 +23,9 @@ Read whole before your own brief's lines. Written by `steering-hooks-cleanup`, 2
 - **Not checked by this brief:** whether a live write on production passes today; the shape of Discord's webhook GET response at today's
   API version; whether `mutation-run.py` still refuses the record.
 - **Return channel:** owner-needing items, a `BLOCKED:` and a spawn cue go to `steering-hooks-cleanup` by SendMessage. No status reports.
+- **Fan-out work** (guidance composed by steering, on the owner's command in `steering/hooks-cleanup-rulings.md`, block
+  2026-11-29T15:34:32Z): before you launch work that splits into independent runs (mutant shards, probe or suite matrices), send
+  `steering-hooks-cleanup` its size and your planned split. Steering consults the `parallelizer` session about dividing it, possibly
+  across other machines, and replies.
 - **Record writes:** record documents are written with the Edit or Write tool only (the record-write gate). A changelog stamp comes from
   `date -u` (the stamp gate).

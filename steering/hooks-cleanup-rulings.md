@@ -331,3 +331,13 @@ in its briefs and stage documents). Every later brief of a stage that runs `webs
 thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository; this block is its
 committed pointer). In flight: fixer chain `walk-harness-production-writes` at `Handoff-At: 9eff083f`, under re-review and the
 architect's delta read; the fixer cleared at 13:23Z; standing check `4b116ba2` (13:51Z). Record `master` at `d14d9284` before this block.
+
+## 2026-11-29T15:34:32Z — HIS COMMAND, typed in this session: consult `parallelizer` on parallelizable work
+
+His words: "In the future, consult with `parallelizer` on this kind of work. There are now multiple options (other machines) for
+further dividing this work." Said after my answer on QA's mutant shards (4 local shards, 143 mutants, run on this box alone).
+Mechanism read this turn: `parallelizer` is a live session (`ListAgents` row `[340a6e]`, renamed from `boat.dev-seralizer` at about
+15:34Z; registry `~/.claude/sessions/3727463.json`, cwd `/home/dev`, a plain `claude` launch with no `--agent`). No agent definition,
+skill or tool by that name (`ls` of `~/.claude/agents`, `skills`, `tools`: 0). How it divides work across machines is not read.
+Acted: before a stage of this effort launches work that splits into independent runs (mutant shards, probe or suite matrices), this
+thread consults `parallelizer` by SendMessage, and each brief of this effort says that such a stage sends me its plan first.
