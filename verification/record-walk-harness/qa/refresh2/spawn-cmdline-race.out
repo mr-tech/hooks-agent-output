@@ -1,0 +1,9 @@
+Sun Nov 29 04:40:14 AM UTC 2026
+idle:
+{"iterations":2000,"seen":{"chrome":1999,"EMPTY":1}}
+under load (4 busy loops):
+{"iterations":2000,"seen":{"chrome":1997,"EMPTY":3}}
+[1]   Terminated              timeout 60 node -e 'const e=Date.now()+50000;while(Date.now()<e){}'
+[2]   Terminated              timeout 60 node -e 'const e=Date.now()+50000;while(Date.now()<e){}'
+[3]-  Terminated              timeout 60 node -e 'const e=Date.now()+50000;while(Date.now()<e){}'
+[4]+  Terminated              timeout 60 node -e 'const e=Date.now()+50000;while(Date.now()<e){}'

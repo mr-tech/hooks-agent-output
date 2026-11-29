@@ -1,0 +1,304 @@
+{
+ "sha": "436ca7c",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 83,
+  "pass": 79,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "H09-browser-only-post-guarded",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "aborts a browser PUT, PATCH and DELETE to production as it does a POST"
+   ]
+  },
+  {
+   "id": "H15-node-request-object-method-ignored",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "counts a step's re-send of a browser POST Request by that Request's own method"
+   ]
+  },
+  {
+   "id": "H18-withhold-page-only-later",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "H01-production-from-landing-only",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "H02-landing-term-dropped",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "H03-root-term-dropped",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "H04-base-term-dropped-on-update",
+   "run": "mutant-7",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "walk-harness.js:408:||",
+   "run": "mutant-8",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "walk-harness.js:408:||:2",
+   "run": "mutant-9",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:>=",
+   "run": "mutant-10",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:<",
+   "run": "mutant-11",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:num",
+   "run": "mutant-12",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:num:2",
+   "run": "mutant-13",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "H13-node-url-against-base-not-landed",
+   "run": "mutant-14",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "judges a step's relative Node-side write against where the base landed"
+   ]
+  },
+  {
+   "id": "walk-harness.js:185:walk-first",
+   "run": "mutant-15",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:185:walk-last",
+   "run": "mutant-16",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:189:if-false",
+   "run": "mutant-17",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "walk-harness.js:189:===",
+   "run": "mutant-18",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:189:num",
+   "run": "mutant-19",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "walk-harness.js:189:num:2",
+   "run": "mutant-20",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "R01-empty-entries-kept",
+   "run": "mutant-21",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "R02-joined-not-split",
+   "run": "mutant-22",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 78,
+   "fail": 1,
+   "failing": [
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "R03-split-on-any-count",
+   "run": "mutant-23",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  }
+ ]
+}

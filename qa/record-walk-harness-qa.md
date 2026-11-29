@@ -2,9 +2,9 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Verified-At: "e8971d5 — repos=agent-output; the tools/ tree at e8971d5, unchanged at record HEAD 5b6e2f7c (git diff --stat e8971d5..HEAD -- tools README.md empty); pass 1 ran at 1cc5148"
+Verified-At: "436ca7c — repos=agent-output; the tools/ tree at 436ca7c, unchanged at record HEAD 292c489d (git diff --stat 436ca7c..HEAD -- tools README.md empty); earlier passes at 1cc5148 and e8971d5"
 Status: QA Failed
-Status-Detail: "Phase 2 refresh at e8971d5: QAF-1..3 resolved; QAF-4 MEDIUM (holder detection) and QAF-5 MEDIUM (13 guard-sweep survivors without a case) sent to fixer-record-walk-harness. Owed: the fix round, code review's read of it, then this stage's next refresh."
+Status-Detail: "Phase 2 refresh 2 at 436ca7c: QAF-1..5 resolved; QAF-6 LOW (fake-holder spawn race in the suite) and QAF-7 LOW (editor walk's GOOD is the default avatar) sent to fixer-record-walk-harness. Owed: the fix round, code review's read of it, then this stage's next refresh."
 Phase: 2
 ---
 
@@ -24,6 +24,7 @@ its exclusions, with the rulings of 2026-11-29T01:31:32Z (item 5's property) and
 | 2026-11-29T02:52 | steering-hooks-cleanup (message), rulings block 2026-11-29T02:51:24Z at `8d906edf` | Scope ruling on QAF-1..3 | Reconcile note, verdict unmoved: QAF-1..3 are ruled in scope, fixed in one fixer round. The ruling bounds the guard: every write through the browser and through the Playwright objects `ctx` hands a step, and what those objects lead to (routes, contexts, request contexts), is covered. A step's own `http`/`https`/`net`/`child_process` or a process it starts is a stated limit for the usage header. The refresh pass judges against that bound. |
 | 2026-11-29T03:26 | steering-hooks-cleanup (message), rulings block 2026-11-29T03:26:13Z at `192f58e2` | Hold the refresh; bound refined | Reconcile note, verdict unmoved: the refresh is held. The reviewer approved the QAF-1..3 delta at `794f0c7` with comments, and its CR-5 is ruled a stated limit. The refresh runs at the SHA of the fixer's usage-header delta, starting from the reviewer's committed sub-entry on it. Bound refined: deliberate circumvention of `ctx`'s objects (a prototype's methods, private members, reflection) is a stated limit, not a finding. |
 | 2026-11-29T04:02 | code-reviewer-record-walk-harness (committed sub-entry at `5b6e2f7c`, `Reviewed-At` `e8971d5`) | Phase 2 refresh at `e8971d5` | Phase 2 refresh: QA Failed. QAF-1..3 resolved: the suite is green (73 + 4 skipped and 77/77, exit 0), the owed cases are red at `1cc5148` (7 fail), and the probe receives nothing on all 13 rows. QAF-4 MEDIUM: a Playwright-launched holder Chrome is not detected (exit 1, its caches emptied). QAF-5 MEDIUM: 13 of 16 survivors of the guard sweep (95 mutants, 79 killed) have no case. Sent to the fixer. |
+| 2026-11-29T05:11 | code-reviewer-record-walk-harness (committed sub-entry at `292c489d`, `Reviewed-At` `436ca7c`) | Phase 2 refresh 2 at `436ca7c` | Phase 2 refresh 2: QA Failed. QAF-4 resolved: the real-profile holder probe exits 2 in all three shapes, and the kept profile under the stage browser exits 2. QAF-5 resolved: the round sweep killed all 23 mutants. QAF-6 LOW: the fake-holder spawn race, the fixer's flake (empty cmdline 4 in 4,000 spawns). QAF-7 LOW: the editor walk's GOOD equals the default avatar, so W4, W8 and W9 pass when nothing is applied (live, reads only). Reconcile note: QAF-5's "13" was 14. Sent to the fixer. |
 
 ## Scope of this pass
 
@@ -123,54 +124,46 @@ QAF-1 MEDIUM Phase 2 RESOLVED — a step's routing calls (`route`, `routeFromHAR
 QAF-2 LOW Phase 2 RESOLVED — `context.browser()` returns null (`794f0c7`); probe rows 5–6 at `e8971d5` receive nothing. Argument at `766aa89c`.
 QAF-3 LOW Phase 2 RESOLVED — a production run aborts every write to a Discord host whatever its path (`isDiscordHost`, `794f0c7`); probe rows 8–10 at `e8971d5` stop on `production-write`. Argument at `766aa89c`.
 
-QAF-4 MEDIUM Phase 2
-**`profileHolder` does not see a Chrome that Playwright's `launchPersistentContext` started, so the documented exit-2 refusal fails and the cleanup empties a live holder's caches.**
-- **Location**: `tools/walk-harness/walk-harness.js` at `e8971d5`, `profileHolder`: `argv.includes(\`--user-data-dir=${profile}\`)`
-  over `/proc/<pid>/cmdline` split on NUL. Callers: the refusal before launch in `runWalk`, and `emptyCaches` in its `finally`.
-- **Measured** (`verification/record-walk-harness/qa/refresh/holder-second-account.js`, which holds
-  `/home/dev/.cache/ms-playwright-mcp/chrome-test-account-2` with `launchPersistentContext` on `about:blank` and then runs the CLI
-  `--mode second-account`). The holder Chrome's cmdline is one space-joined string, and the exact-entry test is false in all three
-  runs: headless in the loopback namespace (`holder-second-account.out`), and headless and headed outside it
-  (`holder-second-account-{headless,headed}-hostns.out`). In each, the harness did not refuse. It launched, Chrome's own
-  ProcessSingleton refused, and the run ended `stopped: harness-error`, **exit 1**. Its `finally` then ran `emptyCaches`, which read
-  no holder. The control in the same pass is the stage browser's Chrome on the kept profile, launched by `playwright-mcp`: 40
-  NUL-separated entries, refused, **exit 2** (`holder-kept-mcp-at-e8971d5.out`).
-- **Class**: any profile held by a Chrome whose browser process presents its command line as one string. The launcher measured here is
-  the harness's own, so a second harness run on a profile another harness run holds is a member. That is the likeliest concurrent holder
-  of account 2's profile. The usage header claims "Refuses to start (exit 2) … when a running Chrome holds the profile", and
-  `agent-browser.md` says the holding session empties caches at its own exit.
-- **Why the suite is green**: its holder double (`fakeChrome` in `tools/walkHarness.test.js`) is a node process whose argv carries the
-  flag as its own entry. It cannot represent the joined form. So no assertion fails when detection of a real Playwright-launched holder
-  is lost (the severity floor: a behaviour the change relies on, with no assertion that fails when it is lost).
-- **Not observed**: a hang. A real holder makes Chrome refuse fast, unlike the fake holder of C26.
-- **Property wanted checked**: a profile any live Chrome holds is refused with exit 2 before launch, and its caches are left alone.
-- **Remedy** (the fixer's form): match `--user-data-dir=<P>` as a token of the cmdline whether it is NUL- or space-separated, or ask
-  Chrome's singleton itself (its `SingletonSocket` or `SingletonLock` with a live pid that is a chrome). **Case owed**: a holder whose
-  `/proc` cmdline is the joined form, red at `e8971d5`; the probe re-run at the fix tip. The same predicate in `agent-browser.md` is
-  lodged in `~/.claude/agents/INBOX.md` (entry 2026-11-29, this session), not this chain's file.
+QAF-4 MEDIUM Phase 2 RESOLVED — `profileHolder` drops empty entries and reads a lone joined entry as space-separated (`436ca7c`). My real-profile holder probe at `436ca7c` gives exit 2 in all three shapes, and the suite case is red at `e8971d5` (Phase 2 refresh 2, below). Argument at `6cf3c1a7`.
+QAF-5 MEDIUM Phase 2 RESOLVED — the fixer's cases at `436ca7c` kill all 14 survivors in this stage's re-run (Phase 2 refresh 2). Argument at `6cf3c1a7`. *Reconcile note, 2026-11-29T05:11Z*: the finding's head said "Thirteen", but the members it lists number 14 (16 survivors less `197:true` and `H17`). The count was mine, wrong when published; the members were right. The verdict does not move.
 
-QAF-5 MEDIUM Phase 2
-**Thirteen of the guard sweep's survivors are guard branches the change claims, with no case that discriminates them.**
-- **Instrument**: the effort-final bounded sweep (Phase 2 refresh, below). These are survivors, not equivalents: the shipped code
-  handles each input correctly, and no case would fail if it stopped doing so.
-- **Members, by property**:
-  - *Every non-GET from the browser is guarded*: `H09` (the browser route guards POST only) survives. No case makes a browser PUT,
-    PATCH or DELETE. The site's own edit-send to Discord is a `PATCH` (`sendWebhook`, website `4dcbf7d`).
-  - *A step's Node-side request object is judged by its own method*: `H15` (`context.request.fetch(<Request>)` read as a GET)
-    survives. No case passes a `Request`, the documented re-send form, so the mutant would let a production POST through.
-  - *Every page open when the steps start is locked down*: `H18` (only the first page) survives. The probe tab
-    (`context.pages()[1]`) is open throughout, and no case calls `route` on it.
-  - *A production run is decided by the base, the landed URL or the root URL* (usage header; line 255 and `readHeader`): `H01`, `H02`,
-    `H03`, `H04`, `walk-harness.js:408:||` and `:408:||:2` survive. In every fixture the three terms agree, so none is the sole
-    carrier of the decision (qa.md: every conjunct carries the decision alone in at least one fixture). On a production run this
-    decision is what blocks Discord writes.
-  - *A Node-side write's 3xx with a blocked Location is refused*: `walk-harness.js:359:>=`, `:359:<`, `:359:num` (300→301) and
-    `:359:num:2` (400→401) survive. No case answers 300, 399 or 400.
-  - *A Node-side write's URL is resolved against the landed origin*: `H13` (resolved against `--base`) survives, argued only. It
-    matters for a relative target on a base that lands elsewhere, which no case drives.
-- **Remedy**: the cases (the fixer's to write), each seen red under its mutant and green at the fix tip; this stage re-runs those
-  mutants then. **Not owed**: `walk-harness.js:197:true` (`force` on `rmSync`; residue, the race the fixer named) and `H17`
-  (equivalent; see the sweep's disposition).
+QAF-6 LOW Phase 2
+**The suite's fake holder is read before its `/proc` cmdline exists, so the holder cases flake: the fixer's one-off null.**
+- **Location**: `tools/walkHarness.test.js` at `436ca7c`. `fakeChrome` returns straight from `spawn()`, and `withLock` then
+  calls `profileHolder`, which reads `/proc/<pid>/cmdline`. Cases: "names a holder only for a live chrome on that profile", "refuses
+  a profile a running Chrome holds, and leaves its caches alone", and every other user of `withLock`.
+- **Measured** (`verification/record-walk-harness/qa/refresh2/spawn-cmdline-race.js`, `spawn-cmdline-race.out`). The same spawn form,
+  read at once, gave an **empty** cmdline in 1 of 2,000 spawns idle and 3 of 2,000 under four busy loops. An empty cmdline gives
+  `argv[0]` `''`, so `profileHolder` returns `null`. That is the fixer's unexplained null under H18 (implementation document, QAF-4/5
+  "Residue"). The likely mechanism, read rather than measured: the close-on-exec pipe that `spawn` waits on closes during `execve`,
+  before the new image's argument area is set up.
+- **Effect**: a standing case fails at random, so a green run is less evidence than it looks. It also kills mutants falsely: a sweep
+  of about 100 runs expects some kills from the flake alone, and `profileHolder` mutants are the ones at risk.
+- **Property wanted checked**: the holder cases fail only when holder detection does.
+- **Remedy** (the fixer's form): `fakeChrome` resolves only once `/proc/<pid>/cmdline` reads back its own `argv0`, or the `spawn` event
+  plus a bounded poll. **Evidence owed**: the holder cases repeated (about 200 runs), with no null.
+
+QAF-7 LOW Phase 2
+**The editor walk's reachable address is the editor's default avatar, so W4, W8 and W9 pass on the state each exists to reject.**
+- **Location**: `tools/walk-harness/steps/editor-signed-out.js` at `436ca7c`, `GOOD = 'https://cdn.discordapp.com/embed/avatars/0.png'`,
+  which W4's, W8's and W9's avatar limbs test with `d.avatar.includes('avatars/0.png')`.
+- **Measured** (live on production, signed out, reads only, `writes` 0 in every run:
+  `verification/record-walk-harness/qa/refresh2/editor-w4/`).
+  - *The default*: every recorded live run (5 results under `verification/record-walk-harness/`) observes, at W2 and before anything
+    is typed, the avatar already `…/embed/avatars/0.png` and the box `""`.
+  - *Cancel at W4*: with W4 clicking Cancel in place of Enter, so nothing is applied, the shipped `GOOD` gives **W4 PASS**, W8 PASS
+    and W9 PASS (`run-cancel-at-w4-good0`). The same walk with `GOOD` set to `avatars/1.png` (reachable, 200 `image/png`) gives W4,
+    W8 and W9 **FAIL** (`run-cancel-at-w4-good1`).
+  - *Escape at W4*: Escape does not close the dialog, so W4 fails on `open`. W8 and W9 still pass with `0.png` and fail with `1.png`
+    (`run-escape-at-w4-good{0,1}`).
+  - *Positive control*: `GOOD` set to `1.png` with Enter passes **8/8** (`run-enter-good1`).
+- **Effect**: the run as a whole still fails, because W6 (the box holds `GOOD` on reopen) is the sole carrier: it failed in both cancel
+  runs. W4's own PASS misnames what broke, and W4 is the Enter step that `fix-image-uploader-url`'s walk exists for. A regression that
+  keeps the box text but does not apply it would pass the whole walk. Hence LOW, not the floor: an assertion, W6's, does fail.
+- **Property wanted checked**: each step's "the avatar shows the address" limb fails when the address was not applied.
+- **Remedy** (the fixer's form): a `GOOD` that differs from the editor's default avatar (for example `avatars/1.png`, as measured), or
+  W2 recording the starting avatar and W4 asserting a change from it. **Evidence owed**: the cancel-at-W4 variant failing W4, and the
+  shipped walk passing, both live and reads only.
 
 Each finding is new (none duplicates CR-1..CR-5).
 
@@ -255,15 +248,62 @@ Node-side write redirected off production to the step unfollowed" (a relative `L
   W1–W9) discriminate on the live site beyond the fixer's one swapped-address control (`prod-editor-swapped-control`). It does not
   test them: they are outside the guard sweep, the fixer's 63 survivors there stand, and their oracle is production. Falsity signature:
   a step PASS on `hooks.gg` while the avatar dialog regressed. Owner: this stage's next refresh pass in this chain, by a bounded
-  signed-out, reads-only sweep of W3–W9's predicates against production.
+  signed-out, reads-only sweep of W3–W9's predicates against production. **Closed in refresh 2, and false for W4, W8 and W9**
+  (QAF-7). W3, W6 and W7 discriminate: W6 failed in both cancel runs, and W3 and W7 failed under the fixer's address swap.
+  Conjunct-level sole carriers cannot be produced on production (no site state fails one limb alone), so they remain a stated
+  limit of a live-oracle walk.
+- **Refresh 2 (`436ca7c`)**: This pass assumes the fake-holder race (QAF-6) is the only cause of the fixer's one-off null under H18.
+  It does not re-run that shard's load against a fixed fake holder. Falsity signature: a holder case failing with `null` after the
+  fake holder waits for its cmdline. Owner: this stage's next refresh pass in this chain, by the holder cases repeated about 200 times
+  against the fix, under load.
+
+## Phase 2 refresh 2 at `436ca7c`
+
+**Stage start**: the reviewer's committed sub-entry, `code-review/record-walk-harness-code-review.md` at `292c489d`, Verdict APPROVED,
+`Reviewed-At` `436ca7c`. Re-derived: `git cat-file -t 436ca7c` returns commit, and `git diff --stat 436ca7c..HEAD -- tools README.md`
+is empty. The ruling at 04:06:17Z puts QAF-4 and QAF-5 in scope. **Criteria**: QAF-4's and QAF-5's dispositions, the reviewer's two
+items (the kept-profile holder under the stage browser, and the fake-holder flake), and refresh 1's Assumption Not Checked. Listed
+before execution; nothing was added. **Delta**: `e8971d5..436ca7c`, with `walk-harness.js` +5 −2 (`profileHolder`: `filter(Boolean)`,
+then a lone entry split on spaces; the header states the space-in-path limit) and `walkHarness.test.js` +103 −4.
+
+| Run | Result | Capture (`verification/record-walk-harness/qa/refresh2/`) |
+|---|---|---|
+| Blob identity, export and shared tree at `436ca7c` | all six files equal (`walk-harness.js` `b9682c19`, `walkHarness.test.js` `b01b0949`) | `export-blobs.txt` |
+| Standing at `436ca7c`, loopback-only namespace | tests 83, pass 79, skipped 4, fail 0, **exit 0** | `standing-at-436ca7c.out` |
+| Timed at `436ca7c`, same | tests 83, pass 83, fail 0, **exit 0** | `timed-at-436ca7c.out` |
+| Red: `e8971d5`'s harness with `436ca7c`'s test file | tests 83, pass 78, **fail 1**, exit 1: "refuses a profile held by a Chrome that Playwright launched…", `AssertionError` "Missing expected rejection". The QAF-5 cases pass there, as they state correct behaviour | `red-at-e8971d5-standing.out` |
+| Real holder on account 2's profile, 3 shapes | **refused, exit 2** in each: headless in the namespace, headless and headed outside it | `holder-second-account-at-436ca7c.out` |
+| Kept profile held by the stage browser | **refused, exit 2**; 40 NUL entries, parent `playwright-mcp` | `holder-kept-mcp-at-436ca7c.out` |
+| Fake-holder spawn race | empty cmdline 1/2,000 idle, 3/2,000 loaded (QAF-6) | `spawn-cmdline-race.out` |
+| Editor walk W4 limb, live, 5 runs | QAF-7 | `editor-w4/` |
+
+**Round sweep** (`round-mutants.json`, **23 mutants**, run by a helper through `verification/record-walk-harness/qa/refresh/sweep-driver.py`;
+`round-sweep/table.json`, `round-sweep.driver.out`):
+- The 14 QAF-5 survivors, verbatim.
+- 6 from `mutant-gen.js --range e8971d5..436ca7c`, restricted to `walk-harness.js` (of 69 over the range; the rest fall in other
+  stages' verification scripts).
+- 3 hand-made on the new `profileHolder` lines: empty entries kept, joined line not split, split at any length.
+
+Control: tests 83, pass 79, fail 0, exit 0. **23 KILLED, 0 SURVIVED, 0 NOT-APPLIED** (counted by script over the table). 19 failed with
+a named case: each QAF-5 survivor by the case the fixer wrote for it, and the holder mutants by the Playwright-holder case. 4 were
+timeout kills (`185:walk-first`, `185:walk-last`, `189:===`, `R03`). In each, "names a holder only for a live chrome on that
+profile" fails by name first (`mutant-{15,16,18,23}.stdout`). The run then hangs on the fake-held profile, as C26 did. All 23 are
+attributable.
+
+**Process facts, disclosed in this pass**:
+- `spawn-cmdline-race.js` was written with a shell heredoc. The `editor-w4/` variants were generated by `node -e` from the step file at
+  `436ca7c`. Both are verification scripts, not stage documents.
+- The five live runs went to production `https://hooks.gg`, signed out, reads only. Each header reads `production: true` and
+  `writes` `{"count":0,"requests":[]}`.
+- The stage browser was opened on `about:blank` once, closed, and both profiles' caches were emptied, with no lock left.
 
 ## Handoff
 
-- **QA Failed at `e8971d5`** (refresh): QAF-4 MEDIUM and QAF-5 MEDIUM, sent to `fixer-record-walk-harness` by SendMessage, naming this
-  document and its commit. QAF-1..3 are resolved.
-- **Owed after the fix**: code review's read of the delta at its SHA. Then this stage's next refresh pass, which re-runs:
-  - QAF-4's case and probe;
-  - QAF-5's 13 survivors, against the new cases;
-  - the sweep over that round's diff alone;
+- **QA Failed at `436ca7c`** (refresh 2): QAF-6 LOW and QAF-7 LOW, sent to `fixer-record-walk-harness` by SendMessage, naming this
+  document and its commit. QAF-1..5 are resolved.
+- **Owed after the fix**: code review's read of the delta at its SHA. Then this stage's next refresh pass:
+  - QAF-6's holder cases repeated about 200 times, under load;
+  - QAF-7's cancel-at-W4 variant and the shipped walk, live and reads only;
+  - the sweep over that round's production diff;
   - the Assumption Not Checked above.
 - The fixer's post-PASS `REVIEW` marker change waits on that pass's verdict.
