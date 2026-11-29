@@ -1,0 +1,40 @@
+{
+  "sha": "a8cb884d",
+  "controls": {
+    "C1-no-signal-line": {
+      "exit": 1,
+      "killed": false,
+      "failing": [
+        "\u2716 names the signal on stderr, not the staging step the signal stopped (77.56648ms)"
+      ]
+    },
+    "C2-no-signal-guard": {
+      "exit": 1,
+      "killed": false,
+      "failing": [
+        "\u2716 names the signal on stderr, not the staging step the signal stopped (91.900152ms)"
+      ]
+    },
+    "C3-no-child-in-limit": {
+      "exit": 1,
+      "killed": false,
+      "failing": [
+        "\u2716 refuses a usage error with exit 2 and the usage text, before any docker call (315.098897ms)"
+      ]
+    },
+    "C4-no-timeout-in-limit": {
+      "exit": 1,
+      "killed": false,
+      "failing": [
+        "\u2716 refuses a usage error with exit 2 and the usage text, before any docker call (307.008763ms)"
+      ]
+    },
+    "C5-no-container-in-limit": {
+      "exit": 1,
+      "killed": false,
+      "failing": [
+        "\u2716 refuses a usage error with exit 2 and the usage text, before any docker call (300.067ms)"
+      ]
+    }
+  }
+}
