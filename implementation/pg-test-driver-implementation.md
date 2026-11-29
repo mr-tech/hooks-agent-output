@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Status: Active
-Status-Detail: "Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at 6fa2451b (code-review/pg-test-driver-code-review.md, record 75ee353e); nothing owed by this stage. QA Phase 2 next (steering has the spawn cue). No merge: the record master; the push is steering's and deploys nothing. The tool keeps its pending-review marker until QA Phase 2's verdict."
-Handoff-At: 6fa2451b531bdd67e3d08af1c05092d0ed81d3fb — repos=agent-output; earlier 645ad192 (Round 1 REJECTED), 45076813, 1b57767d
+Status-Detail: "QA Phase 2 QAF-1 and QAF-2 (LOW) fixed at a8cb884d, ruled fixed in the chain (steering/pg-test-driver-rulings.md, 2026-11-29T22:37:02Z); handed to code-reviewer-pg-test-driver on the delta 6fa2451b..a8cb884d. QA re-reads at Phase 3 on the tip steering pushes; the post-PASS marker commit stays owed after it. No merge: the record master; the push is steering's and deploys nothing."
+Handoff-At: a8cb884d2a8f341cec17d5295f2c9fc4e35a8c51 — repos=agent-output; earlier 6fa2451b (Round 1 sub-entry APPROVED_WITH_COMMENTS), 645ad192 (Round 1 REJECTED), 45076813, 1b57767d
 Origin-Chain: none
 ---
 
@@ -368,35 +368,90 @@ eight failing cases:
 
 **Comment gate:** clean for both files at `ab59a399` and `6fa2451b` (`round1/comment-gate.txt`).
 
+## QA Phase 2 findings — QAF-1 and QAF-2
+
+QA Phase 2 found both LOW at `6fa2451b` (`qa/pg-test-driver-qa.md`, record `793b73c2`). Steering ruled both fixed in the chain
+(`steering/pg-test-driver-rulings.md`, block 2026-11-29T22:37:02Z, `ecd90995`). Evidence is under `verification/pg-test-driver/fixer/round2/`.
+
+**Diagnosis** (instrument: a read of the code path at `6fa2451b`, then the red run below):
+- **QAF-1:** the usage's Limits bullet for SIGKILL named only the container. Since `ab59a399` each child runs in its own process group
+  (`detached` spawn). So a SIGKILL to the tool leaves the child in flight running, unbounded by `--timeout`. QA showed this by a run
+  (`verification/pg-test-driver/qa/sigkill-probe.txt` in QA's record). The code is unchanged; only the text was wrong.
+- **QAF-2:** the signal handler sets `record.signal` and calls `finish`, which writes nothing to stderr. `finish` kills the in-flight
+  child, so that child's `step` rejects with `Stop(3, '<step> failed (exit 137)')`. The `stage()` rejection handler then writes that
+  message to stderr. The red run shows stderr `pnpm install failed (exit 137)\n` beside exit 143.
+
+**Change** (4 production lines added, 2 removed):
+- `tools/pg-test-driver.js`:
+  - The SIGKILL bullet now names the child in flight (vitest, pnpm install, prisma or docker run), its own process group, that
+    `--timeout` no longer bounds it, that it stays in a systemd-run scope, and the container as before. Both are the caller's to clear.
+  - The signal handler writes `stopped by <SIGNAL> (exit <128+n>)` to stderr.
+  - The `stage()` rejection handler writes its message to stderr only when no signal has been received.
+- **Preserved:** `record.error` still carries the stopped step's message in `run.json`, beside `record.signal`. This is the data, not
+  the operator's message, and QAF-2's property is about stderr. The exit code and every removal path are unchanged. A failure with no
+  signal still writes its message: the case "removes the container by its id when the schema fails to apply" still asserts
+  `/schema apply failed/`.
+- **Not changed:** a signal that arrives during a `finish` already under way still sets `record.signal` and now also writes the line.
+  The exit code stays the one `finish` was given, as before.
+- `tools/pgTestDriver.test.js`:
+  - A new case: "names the signal on stderr, not the staging step the signal stopped". It sends SIGTERM during a hanging pnpm install
+    and asserts exit 143, `/SIGTERM/` and no `/pnpm install failed/`.
+  - The usage case now splits out the SIGKILL bullet of `--help` and asserts `/child[^.]*keeps running/`, `/--timeout/` and
+    `/container/`.
+
+**Test:**
+- **Red, before the change:** HEAD `ecd90995` (`red-head.txt`, tool as at `6fa2451b`), `node --test tools/pgTestDriver.test.js`: 25/27,
+  exit 1 (`red-1.txt`). Both new assertions failed: `/SIGTERM/` and `/child/`.
+- **Red of the final test file:** the file at `a8cb884d` against `6fa2451b`'s tool, in an export: 25/27, exit 1, the same two cases
+  (`red-2-tool-6fa2451b.txt`).
+- **Green:** 27/27, exit 0, at `a5b63baa` (`green-1.txt`) and `a8cb884d` (`green-3.txt`). With `PGTD_REAL_DOCKER=1` at `a5b63baa`'s
+  tree: 28/28, exit 0, with 0 containers labelled `hooks.pg-test-driver=1` afterwards (`green-2-with-real.txt`).
+- **Negative controls:** each removes one added behaviour, in a `git archive` export, under `timeout --kill-after=10 300`. None was
+  killed by the timeout.
+
+  | Control | Removes | At `a5b63baa` | At `a8cb884d` |
+  |---|---|---|---|
+  | C1 | the `stopped by` stderr line | red (new case) | red |
+  | C2 | the `!record.signal` guard | red (new case) | red |
+  | C3 | the clause saying the child keeps running | **survived** | red (usage case) |
+  | C4 | `--timeout` from the bullet | red (usage case) | red |
+  | C5 | the container sentence | red (usage case) | red |
+
+  C3 survived at `a5b63baa` because `/child/` still matched "the child's process group to kill". `a8cb884d` tightened the assertion to
+  `/child[^.]*keeps running/`, and C3 is then red. The output files are `controls/` and `controls-a8cb884d/`, each with a JSON summary.
+- **Generated mutants:** not owed, because the fix adds fewer than 20 production lines.
+
+**Verification:** the comment gate (`comment-gate.js <root> --files <f> --tests --gate`) is clean for both files, exit 0
+(`comment-gate.txt`). `convention-check.js --since=6fa2451b` exits 0 with no FAIL or CANDIDATE lines. It SKIPs both tool files as under a
+record repository, so they are unchecked by that tool (`convention-check.txt`). No package-manager operation ran.
+
+**Disclosure:** `a5b63baa`'s message says "Red 25/27 against 793b73c2's tool". The red HEAD was in fact `ecd90995`, whose tool is
+`6fa2451b`'s (`red-head.txt`). The tool file is identical across all three, but the SHA in the message is wrong. It was not amended,
+since history is not rewritten here.
+
 ## Handoff
 
-- **Handoff SHA:** `6fa2451b` (`tools/pg-test-driver.js` last changed in `ab59a399`, the test file in `6fa2451b`). This is the Round 1
-  sub-entry. The earlier handoff was `645ad192`. At `6fa2451b` the tool is 357 lines and the test file 595 (`grep -c ''`); the Change
-  section's 328 and 469 are the counts at `645ad192`.
-- **Reviewer:** `code-reviewer-pg-test-driver`, live; handed back to it by SendMessage.
-- **After review:** QA Phase 2 (well over 20 production lines), then QA's verdict at the tip steering pushes.
+- **Handoff SHA:** `a8cb884d` (tool last changed in `a5b63baa`, the test file in `a8cb884d`). At `a8cb884d` the tool is 361 lines and
+  the test file 612 (`grep -c ''`). Earlier handoffs: `6fa2451b` (Round 1 sub-entry, APPROVED_WITH_COMMENTS) and `645ad192`.
+- **Reviewer:** `code-reviewer-pg-test-driver`, live, which reviews the delta `6fa2451b..a8cb884d`. It is handed this by SendMessage.
+- **After review:** QA's re-read is its Phase 3 at the tip steering pushes (ruling 2026-11-29T22:37:02Z). No fresh Phase 2 is owed for
+  this delta, which adds 4 production lines.
 - **Merge:** none, since the work is on the record's `master`. The push is steering's and deploys nothing.
-- **Review marker:** the tool keeps its `pending review` marker until QA Phase 2's verdict.
+- **Review marker:** the tool keeps its `pending review` marker. The post-PASS marker commit stays owed after QA's re-read (the brief).
 
 ## Resumption State
 
-Written 2026-11-29T22:31Z at steering's checkpoint request (a seam: the document is committed and current).
+Written 2026-11-29T22:44Z at the handoff seam of the QAF-1/QAF-2 round. The document is committed and current.
 
-- **Done:** tool and suite at `6fa2451b` (tool last changed `ab59a399`). Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at
-  `6fa2451b` (record `75ee353e`); nothing owed to the reviewer. INFO-3 and INFO-4 are with steering.
-- **Next, owed by this stage:** the post-PASS marker commit. When `qa-pg-test-driver` (live on `75ee353e`) records a QA Phase 2 PASS
-  at `6fa2451b` or later, change line 3 of `tools/pg-test-driver.js` from
-  `const REVIEW = 'pending review at the Handoff-At of implementation/pg-test-driver-implementation.md';` to
-  `const REVIEW = 'reviewed';` (the form `tools/website-dependency-audit.js` uses). Then run `node --test tools/pgTestDriver.test.js`
-  and the comment gate, read `git diff tools/pg-test-driver.js`, commit it with `git commit --only tools/pg-test-driver.js`, and add
-  a changelog row here naming QA's document and SHA. QA's tip verdict (Phase 3) follows that commit. A QA FAIL instead reopens this
-  stage on its findings, under the same red-first and controls practice as Round 1.
-- **Branch and HEAD:** record `master`, no chain branch. HEAD at writing: `49f217df` (another session's commit above `1568a5c2`).
-- **Uncommitted or mutated:** none of this stage's paths. No local mutation is outstanding: every control ran in an export.
-- **Evidence not yet recorded:** none. Every run is under `verification/pg-test-driver/fixer/` and committed.
-- **Scratchpad entries to keep:** none.
-- **Questions sent:** none open. The BLOCKED (msg c50ad92b) was answered at 19:51Z, and the fan-out ask (msg 23d4ad74) was released.
-- **Wakes:** the cache-warm wake is deleted at this checkpoint. Re-arm it on the next briefed turn (`cache-warm.md` step 1).
+- **Done:** QAF-1 and QAF-2 fixed at `a8cb884d` (tool `a5b63baa`). Handed to `code-reviewer-pg-test-driver` on the delta.
+- **Next, owed by this stage:**
+  - Any finding the reviewer raises on the delta.
+  - Then the post-PASS marker commit, once QA's re-read passes at the tip. Change line 3 of `tools/pg-test-driver.js` to
+    `const REVIEW = 'reviewed';`. Run `node --test tools/pgTestDriver.test.js` and the comment gate, read the diff, then
+    `git commit --only tools/pg-test-driver.js`, and add a changelog row naming QA's document and SHA.
+- **Branch and HEAD:** the record's `master`.
+- **Uncommitted or mutated:** none of this stage's paths. Every control ran in an export.
+- **Wakes:** the cache-warm wake is armed (one-shot, re-armed on each fire).
 
 ## Changelog
 
@@ -406,3 +461,4 @@ Written 2026-11-29T22:31Z at steering's checkpoint request (a seam: the document
 | 2026-11-29T21:01 | fixer-pg-test-driver | Store filled under his 19:51Z selection. The lockfile pin (`eeb4037f`) and relative paths (`45076813`) fixed, each seen red first. Demonstration green and identical to the runner's record at d597734 and 787bec5. Two sharded generated sweeps and a survivor re-run: 133 of 166 killed; the 33 survivors dispositioned. Cases closing survivors added at `545d98d3` and `645ad192`. Handed off at `645ad192`; Status Blocked → Active. |
 | 2026-11-29T22:22 | fixer-pg-test-driver | Code review Round 1 REJECTED at `645ad192`. CR-1, CR-2 and CR-3 fixed in `ab59a399` and `6fa2451b`: 8 cases red against `645ad192`, then 26/26 and 27/27 with real Docker; the reviewer's real-daemon probe leaves 0 of 13; hand controls 39/41; changed-line mutants 36/45, the survivors dispositioned. Survivor 313's earlier disposition corrected. Handed back at `6fa2451b`. |
 | 2026-11-29T22:30 | fixer-pg-test-driver | Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at `6fa2451b` (record `75ee353e`); the 231 ×2 equivalence accepted; INFO-3 and INFO-4 routed by the reviewer to steering; nothing owed here. QA Phase 2 next. |
+| 2026-11-29T22:44 | fixer-pg-test-driver | QA Phase 2 QAF-1 and QAF-2 (LOW, `793b73c2`) fixed under steering's 22:37:02Z ruling. Commits: `a5b63baa` (usage text and signal message), `a8cb884d` (assertion tightened). Red 25/27, then green 27/27, and 28/28 with real Docker. Negative controls 5/5 killed at `a8cb884d`; C3 survived at `a5b63baa` and was closed. Handed to code review at `a8cb884d`. |
