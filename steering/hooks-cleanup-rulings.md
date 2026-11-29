@@ -324,3 +324,10 @@ His selection is recorded in `statbot:steering/coordinator-rulings.md` <!-- chec
 every vitest run an agent starts on this box passes `--maxWorkers=$(( $(nproc) - 4 ))`, with no repo config change. In this effort no
 stage runs vitest today: the open chain's suite is `tools/walkHarness.test.js` under `node:test` (`grep -c` for `node:test` 1; vitest 0
 in its briefs and stage documents). Every later brief of a stage that runs `website`'s vitest cites this block.
+
+## 2026-11-29T13:26:25Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 13:2xZ: idle at 225.1K, past its 225K mark). Resumption State: this
+thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any repository; this block is its
+committed pointer). In flight: fixer chain `walk-harness-production-writes` at `Handoff-At: 9eff083f`, under re-review and the
+architect's delta read; the fixer cleared at 13:23Z; standing check `4b116ba2` (13:51Z). Record `master` at `d14d9284` before this block.
