@@ -96,3 +96,6 @@ and a handoff would ship a header that understates what a kill leaves running. Q
 Route: `fixer-pg-test-driver` (from its Resumption State, `a2461dac`) → `code-reviewer-pg-test-driver` on the delta → QA's re-read at
 Phase 3 on the tip this thread pushes, the fixer's post-PASS marker commit after. QA's verdict at `6fa2451b` expires with the change.
 Weekly usage 97% live at 22:37Z: at 98% the chain stops at its next seam.
+Correction (this thread's error, about 22:5xZ): "the fixer's post-PASS marker commit after" read as marker-after-QA, and the fixer took it
+so. The order is review approval (`826d2a1d`, at `a8cb884d`) → the fixer's marker commit → QA Phase 3 at that marker tip → this thread's
+push. Told to the fixer and to QA in the same round.
