@@ -12,3 +12,17 @@ throwaway git repos under the system temp folder and removes them. None edits th
 | `convention-check.txt`, `comment-gate.txt` | `convention-check.js … --since=caf0f501` (SKIPs both files: record repository) and `comment-gate.js --files <abs path> --tests --gate`, once per file | as named | none |
 
 After every run, `docker ps -aq --filter label=hooks.pg-test-driver=1` counted 0 and no `/tmp/pgtd-cr*` folder remained.
+
+## Round 1 sub-entry 1, against `6fa2451b`
+
+The same probes, unedited, run against `git show 6fa2451b:tools/pg-test-driver.js`:
+- `probe-6fa2451b.json`, the fake world. Probe (d) is now valid, because the tool keeps the work folder until an in-flight `docker run`
+  exits.
+- `probe-orphan-6fa2451b.json`.
+- `probe-real-signal-sweep-6fa2451b.txt`: 21 delays, 0 to 2500 ms. The 1500 ms row stopped at `schema apply` on its own, because the
+  probe's SQL has no `Messages_id_seq`.
+- `parse-reattack-6fa2451b.txt`: the parse-time refusals, seven escaping `--test` destinations and four `--env` forms, run with
+  `--docker /bin/false --pnpm /bin/false`.
+- `comment-gate-6fa2451b.txt`: the comment gate, one file per call.
+
+Afterwards, no labelled container and no `/tmp/pgtd-cr*` folder remained.

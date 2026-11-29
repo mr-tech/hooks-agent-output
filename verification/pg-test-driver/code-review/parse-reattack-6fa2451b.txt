@@ -1,0 +1,11 @@
+test=<R>/c.pg.test.ts:/etc/x.test.ts exit=2 test destination /etc/x.test.ts is outside the export
+test=<R>/c.pg.test.ts:a/../../x.test.ts exit=2 test destination ../x.test.ts is outside the export
+test=<R>/c.pg.test.ts:.. exit=2 test destination .. is outside the export
+test=<R>/c.pg.test.ts:../x exit=2 test destination ../x is outside the export
+test=<R>/c.pg.test.ts:./../x exit=2 test destination ../x is outside the export
+test=<R>/c.pg.test.ts:a/b/../../../x exit=2 test destination ../x is outside the export
+test=<R>/c.pg.test.ts://x exit=2 test destination /x is outside the export
+env=DATABASE_URL=postgres://10.0.0.1/x exit=2 --env DATABASE_URL is set by the tool and cannot be given
+env=NODE_ENV=production exit=2 --env NODE_ENV is set by the tool and cannot be given
+env=SKIP_ENV_VALIDATION=0 exit=2 --env SKIP_ENV_VALIDATION is set by the tool and cannot be given
+env=DATABASE_URL= exit=2 --env DATABASE_URL is set by the tool and cannot be given
