@@ -126,7 +126,7 @@ A batch of one has no cross-chain contention. These reads cover the chain agains
    QAF-2 and QAF-3 in as usage text (block 15:51:16Z), and Phase 3 read the 9/7-line marker delta whole. Nothing waited for a later
    chain.
 7. **Real profiles were checked by script.** Code review's Round 2 assumption was that Chrome's own traffic on a real test-account
-   profile would not count as unseen. QA ran it on both real profiles with a positive control (`qa/kept-profile-probe.js`: 0 unseen;
+   profile would not count as unseen. QA ran it on both real profiles with a positive control (`verification/walk-harness-production-writes/qa/kept-profile-probe.js`: 0 unseen;
    the NEL control fired), and recorded the control's write to each profile.
 
 ### Didn't
@@ -187,9 +187,9 @@ sits in its session's total (Cost).
 | Steering refutations (08:23Z, 11:22Z) | Helper-written probes: the first in a scratchpad, not kept; the second copied to `steering/refute-3970bd50/probe.js` | under steering's $22.25 | The opt-in attack case below |
 | Code review Rounds 1-2, architect, QA Phase 2 | The guard attack, copied forward four times: `attack.js` (20 forms), `attack2.js` (25), `attack3.js` (29), the architect's `attack3-probe.js` (27), QA's `refute-probe.js` (28, adding steering's form verbatim). Each run in 2-3 contexts | in each session's total; QA Phase 2 took 89 minutes (14:21Z spawn to 15:50Z commit) | **One opt-in case** in `tools/walkHarness.test.js` (or a `tools/walk-harness/` script) running the 28 forms in the three contexts against a loopback stand-in, with the red row at a reverted fix as its control. The next guard change then runs it as a command. Recommendation 7, a handoff |
 | Mutation sweeps and controls (fixer every round, QA) | Eight hand drivers, because `mutation-run.py` cannot host a Chrome suite | in each session's total; three void runs | `mutation-run.py` with a short private `TMPDIR` under `/tmp`, and dependencies bound outside bwrap (Recommendation 4) |
-| QA, the real-profile idle check | `qa/kept-profile-probe.js`, scripted, 47-122 s per profile, with a NEL positive control | in QA's $10.05 | Already a script. Worth keeping as a pre-walk check of a profile mode, but no repeat is on record yet, so not proposed |
-| QA, the network-log size probe | `qa/netlog-size-probe.js`, scripted | in QA's $10.05 | Done once, and its bound is now stated in the usage. Not proposed |
-| Exit and signal probes (fixer, reviewer) | `netlog-round/probes/exitprobe.py`, `code-review/round-2-9eff083f/sig.js` | in each session's total | Owed as a suite case by `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` ("a case or probe must show a SIGTERM and a SIGHUP mid-step each ending `stopped`"). Named, not re-proposed |
+| QA, the real-profile idle check | `verification/walk-harness-production-writes/qa/kept-profile-probe.js`, scripted, 47-122 s per profile, with a NEL positive control | in QA's $10.05 | Already a script. Worth keeping as a pre-walk check of a profile mode, but no repeat is on record yet, so not proposed |
+| QA, the network-log size probe | `verification/walk-harness-production-writes/qa/netlog-size-probe.js`, scripted | in QA's $10.05 | Done once, and its bound is now stated in the usage. Not proposed |
+| Exit and signal probes (fixer, reviewer) | `verification/walk-harness-production-writes/netlog-round/probes/exitprobe.py`, `verification/walk-harness-production-writes/code-review/round-2-9eff083f/sig.js` | in each session's total | Owed as a suite case by `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` ("a case or probe must show a SIGTERM and a SIGHUP mid-step each ending `stopped`"). Named, not re-proposed |
 | The first live write walk | Not run by any stage | none | `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md`. Named, not re-proposed |
 
 The standing suite already covers the guard's forms one case each (111 cases at the tip, 4 time-based). What it does not have is the
@@ -246,7 +246,7 @@ For pi, on the owner's scheduling, except Recommendation 7, which is a handoff c
 7. **A handoff for the next walk-harness chain alone:**
    `handoff/walk-harness-guard-attack-opt-in-case-2026-11-29.md` (Owning-Stage planner; Review-Trigger "when tools/walk-harness/walk-harness.js's
    browser guard (`decide`, `browserArgs`, `relay`, `readNetLog`, `unseenOf`) is next edited, or when a hooks steering thread next
-   scopes record-tool work in tools/walk-harness/, whichever comes first"). Lift the 28-form attack (`qa/refute-probe.js`, the fourth
+   scopes record-tool work in tools/walk-harness/, whichever comes first"). Lift the 28-form attack (`verification/walk-harness-production-writes/qa/refute-probe.js`, the fourth
    copy) into one opt-in command with its red control (Testing by Hand).
 
 **Sightings of lodged items, not re-proposed:**

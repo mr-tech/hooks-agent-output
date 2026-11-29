@@ -14,13 +14,13 @@ The walk harness's write guard (`tools/walk-harness/walk-harness.js`, released a
 matrix of write forms in each chain stage that judged it. The standing suite has one case per form, but not the matrix. So each stage
 copied and extended the previous stage's probe:
 - `verification/walk-harness-production-writes/code-review/attack.js` (20 forms);
-- `code-review/re-review-3970bd50/attack2.js` (25);
-- `code-review/round-2-9eff083f/attack3.js` (29);
-- `architecture/attack3-probe.js` (27);
-- `qa/refute-probe.js` (28: the architect's 27 plus steering's `blank-keepalive-fetch`).
+- `verification/walk-harness-production-writes/code-review/re-review-3970bd50/attack2.js` (25);
+- `verification/walk-harness-production-writes/code-review/round-2-9eff083f/attack3.js` (29);
+- `verification/walk-harness-production-writes/architecture/attack3-probe.js` (27);
+- `verification/walk-harness-production-writes/qa/refute-probe.js` (28: the architect's 27 plus steering's `blank-keepalive-fetch`).
 
 Owed, at the trigger:
-1. One opt-in command runs the 28 forms of `qa/refute-probe.js` against a loopback TLS Discord stand-in, in the clean context, a
+1. One opt-in command runs the 28 forms of `verification/walk-harness-production-writes/qa/refute-probe.js` against a loopback TLS Discord stand-in, in the clean context, a
    fresh persistent profile and a persistent scratch profile seeded on loopback. The relay reaches the stand-in through
    `internal.discordNet`. Node-side targets use loopback names only. No test account's profile is copied. Two places would fit: a
    case in `tools/walkHarness.test.js` behind an environment switch, as `WALK_HARNESS_TIMED` gates the time-based cases, or a script
