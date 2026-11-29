@@ -1,0 +1,98 @@
+[
+ {
+  "id": "H01-production-from-landing-only",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "let production = isProduction(opts.base, prodHosts);",
+  "new": "let production = false;"
+ },
+ {
+  "id": "H02-landing-term-dropped",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "production = production || isProduction(root.url, prodHosts);"
+ },
+ {
+  "id": "H03-root-term-dropped",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "production = production || isProduction(probe.url(), prodHosts);"
+ },
+ {
+  "id": "H04-base-term-dropped-on-update",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "production = isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);"
+ },
+ {
+  "id": "H09-browser-only-post-guarded",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (req.method() === 'GET') return route.fallback();",
+  "new": "if (req.method() !== 'POST') return route.fallback();"
+ },
+ {
+  "id": "H13-node-url-against-base-not-landed",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const url = new URL(isUrl ? target : target.url(), siteOrigin).href;",
+  "new": "const url = new URL(isUrl ? target : target.url(), origin).href;"
+ },
+ {
+  "id": "H15-node-request-object-method-ignored",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(isUrl ? 'GET' : target.method())",
+  "new": "'GET'"
+ },
+ {
+  "id": "H18-withhold-page-only-later",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    for (const p of context.pages()) withhold(p, ROUTING, 'page');\n",
+  "new": "    withhold(page, ROUTING, 'page');\n"
+ },
+ {
+  "id": "walk-harness.js:408:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n || i",
+  "new": "n && i"
+ },
+ {
+  "id": "walk-harness.js:408:||:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || i",
+  "new": ") && i"
+ },
+ {
+  "id": "walk-harness.js:359:>=",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") >= 3",
+  "new": ") > 3"
+ },
+ {
+  "id": "walk-harness.js:359:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") < 4",
+  "new": ") <= 4"
+ },
+ {
+  "id": "walk-harness.js:359:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " 300 ",
+  "new": " 301 "
+ },
+ {
+  "id": "walk-harness.js:359:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "400",
+  "new": "401"
+ },
+ {
+  "id": "F01-holder-empty-entries-kept",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".split('\\0').filter(Boolean);",
+  "new": ".split('\\0');"
+ },
+ {
+  "id": "F02-holder-joined-not-split",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (argv.length === 1) argv = argv[0].split(' ');\n",
+  "new": ""
+ }
+]

@@ -1,0 +1,79 @@
+{
+ "sha": "436ca7c2",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 83,
+  "pass": 83,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "H02-landing-term-dropped",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "H09-browser-only-post-guarded",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "aborts a browser PUT, PATCH and DELETE to production as it does a POST"
+   ]
+  },
+  {
+   "id": "H18-withhold-page-only-later",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 81,
+   "fail": 2,
+   "failing": [
+    "names a holder only for a live chrome on that profile",
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:>=",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:num:2",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  }
+ ]
+}

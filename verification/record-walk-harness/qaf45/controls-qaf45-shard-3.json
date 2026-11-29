@@ -1,0 +1,32 @@
+[
+ {
+  "id": "H03-root-term-dropped",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "production = production || isProduction(probe.url(), prodHosts);"
+ },
+ {
+  "id": "H13-node-url-against-base-not-landed",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const url = new URL(isUrl ? target : target.url(), siteOrigin).href;",
+  "new": "const url = new URL(isUrl ? target : target.url(), origin).href;"
+ },
+ {
+  "id": "walk-harness.js:408:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n || i",
+  "new": "n && i"
+ },
+ {
+  "id": "walk-harness.js:359:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") < 4",
+  "new": ") <= 4"
+ },
+ {
+  "id": "F01-holder-empty-entries-kept",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".split('\\0').filter(Boolean);",
+  "new": ".split('\\0');"
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "H01-production-from-landing-only",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "let production = isProduction(opts.base, prodHosts);",
+  "new": "let production = false;"
+ },
+ {
+  "id": "H04-base-term-dropped-on-update",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "production = isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);"
+ },
+ {
+  "id": "H15-node-request-object-method-ignored",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(isUrl ? 'GET' : target.method())",
+  "new": "'GET'"
+ },
+ {
+  "id": "walk-harness.js:408:||:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || i",
+  "new": ") && i"
+ },
+ {
+  "id": "walk-harness.js:359:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " 300 ",
+  "new": " 301 "
+ },
+ {
+  "id": "F02-holder-joined-not-split",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (argv.length === 1) argv = argv[0].split(' ');\n",
+  "new": ""
+ }
+]

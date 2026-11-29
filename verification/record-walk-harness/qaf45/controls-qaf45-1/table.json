@@ -1,0 +1,91 @@
+{
+ "sha": "436ca7c2",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 83,
+  "pass": 83,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "H01-production-from-landing-only",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "H04-base-term-dropped-on-update",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "H15-node-request-object-method-ignored",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "counts a step's re-send of a browser POST Request by that Request's own method"
+   ]
+  },
+  {
+   "id": "walk-harness.js:408:||:2",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "makes a production run of a base, a landed URL or a root URL that alone is production"
+   ]
+  },
+  {
+   "id": "walk-harness.js:359:num",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "F02-holder-joined-not-split",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  }
+ ]
+}

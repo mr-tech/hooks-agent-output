@@ -1,0 +1,26 @@
+{
+ "sha": "436ca7c2",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 83,
+  "pass": 83,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "H18-withhold-page-only-later",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  }
+ ]
+}
