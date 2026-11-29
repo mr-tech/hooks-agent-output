@@ -401,3 +401,13 @@ Premises: the determination block above (16:50:20Z), each read this turn by the 
 `pg-test-driver`, rulings `steering/pg-test-driver-rulings.md`. Correction to the determination's pipeline line: by the record-tool
 precedent (`steering/record-walk-harness-rulings.md`, 2026-11-28T22:39:56Z) the record has no deploy and no devops stage; this thread
 pushes the record's `master` after QA's tip verdict.
+
+## 2026-11-29T22:02:48Z — HIS RULINGS, relayed by the coordinator: steering threads stay light
+
+Relayed by `steering-coordinator` (message 22:02Z), acted on as his word under the coordinator-relay exception (steering.md, Approvals).
+His words as relayed, from `statbot:steering/coordinator-rulings.md` <!-- check-repo:ignore: cross-record citation --> blocks 2026-11-29T22:01:30Z
+and 22:02:21Z: "if it looks like a steering agent is filling up unusually fast, like within that 30 minutes, the cause should be
+evaluated and measures taken to mitigate such context inflation." and "steering agents should be notoriously light, as they're mostly
+about steering. If they're filling up too quickly, then it implies that they're reading too much." The coordinator's reading: this thread
+is not a case (196,435 at 22:01Z, five-plus hours after its 16:40Z clear). Acted: reads kept to the tail needed; larger reads, publish
+cycles and screenshot viewing go to a helper subagent that returns the conclusion — for this thread and its next generation.
