@@ -1,0 +1,67 @@
+Usage: node tools/pg-test-driver.js --sha <website-commit> --test <file>[:<dest>] [--test ...] --out <dir>
+  [--schema-sql <file>] [--env NAME=value ...] [--timeout <seconds>] [--work <dir>]
+  [--website <repo>] [--project-utils <repo>] [--docker <path>] [--pnpm <path>]
+
+Stages a throwaway postgres:16 for one website commit and runs the caller's test files against it under
+vitest. The caller keeps its test file and its oracle; this tool does the staging only:
+
+  1. Exports the commit with `git archive` into a fresh folder under --work (default the system temp
+     folder) and installs it there with `pnpm install --frozen-lockfile --offline --ignore-scripts`. The
+     website's own tree is never written; its untracked files (.env.local among them) never reach the export.
+  2. Copies each --test file into the export, at <dest> relative to the export's root (default
+     src/server/__tests__/<basename>). Before anything is staged, a --test file or --schema-sql file that
+     does not exist, a <dest> that is absolute or leaves the export, and an --env naming DATABASE_URL,
+     NODE_ENV or SKIP_ENV_VALIDATION (the tool sets those) are refused (exit 2); a <dest> the commit already
+     tracks is refused once the export exists (exit 2).
+  3. Starts postgres:16 with `docker run -d`, named pgtd-<sha7>-<pid>, labelled
+     hooks.pg-test-driver=1, published on 127.0.0.1 at a port the docker daemon picks, its id written to a
+     --cidfile. The container is removed by that id (`docker rm -fv <id>`, anonymous volumes with it) on
+     every exit path: success, any failure, the --timeout, and SIGINT, SIGTERM or SIGHUP to this process.
+     Every child runs in its own process group. At a signal, each child but a `docker run` in flight is
+     killed; the tool then waits up to 60 s for every child to exit, so a `docker run` in flight finishes
+     writing its cidfile before the id is read. A `docker run` that was started but left no id is reported
+     on stderr and in run.json.
+  4. Loads the schema: without --schema-sql, the prisma/schema.prisma of the project-utils commit that the
+     export's pnpm-lock.yaml resolves it to (the one "resolution: {commit: <40 hex>" under its project-utils@
+     package keys; none, or more than one distinct commit, stops the run, exit 3), read from --project-utils
+     with `git show`, turned into SQL by the
+     export's own `prisma migrate diff --from-empty --to-schema-datamodel <file> --script`; with
+     --schema-sql, that file as given. Then runs
+     ALTER SEQUENCE "Messages_id_seq" RESTART WITH 900000000000001, and reads the sequence back: a read
+     that is not exactly "900000000000001|f" stops the run before vitest.
+  5. Builds DATABASE_URL from `docker port <id> 5432/tcp`, and refuses (exit 2), on the environment
+     vitest is about to receive, any DATABASE_URL host that is not loopback (127.0.0.1, ::1, localhost).
+  6. Runs `vitest run --project node --maxWorkers=<nproc - 4, at least 1> --reporter=default
+     --reporter=json --outputFile.json=<out>/vitest.json <dests>` in the export, in its own process
+     group, with stdin from /dev/null and output to <out>/vitest.log. Its environment is built, not
+     inherited: PATH, HOME, LANG, TERM and TZ from this process, then NODE_ENV=test,
+     SKIP_ENV_VALIDATION=1, DATABASE_URL, then each --env. No other variable of the caller's reaches it.
+  7. Exits with vitest's exit code.
+
+Exit codes: vitest's own; 2 for a usage error or a refusal; 3 when a staging step fails (the step is named
+on stderr and in <out>/run.json) or an unexpected error stops it (its message on stderr); 124 when --timeout (default 240 s) kills vitest's process group;
+128 + n on signal n.
+
+Files under --out: install.log, schema.prisma (when derived), schema.sql, schema-apply.log, vitest.log,
+vitest.json, container-rm.log, and run.json (container name and id, port, each step's result, exit code).
+
+Limits:
+  - It runs the node vitest project only, with the export's own vitest.config.ts. A runner that needs its
+    own vitest config, a unix-socket database or `unshare -rn` is not served.
+  - The test files' own mocks decide what the code under test reaches. The tool only withholds the caller's
+    environment; it does not stub env.mjs, Pusher, S3 or redis, and website code that reads those with
+    the real values it is handed by --env can reach them.
+  - --offline installs only what this box's pnpm store holds for the commit's lockfile; a miss fails the
+    install step (exit 3).
+  - The schema step needs prisma's schema engine already cached on this box (--ignore-scripts downloads
+    nothing).
+  - One database per run, created fresh; nothing is reset between the caller's test files.
+  - The tool caps vitest by --timeout only. Memory and task caps are the caller's: run it under
+    `systemd-run --user --scope -p RuntimeMaxSec=... -p MemoryMax=... -p TasksMax=...`.
+  - A SIGKILL to this process cannot be caught. The child in flight (vitest, pnpm install, prisma or
+    docker run) then keeps running in its own process group, no longer bounded by --timeout, and stays in
+    the systemd-run scope above when there is one; the container stays too, findable by the label
+    hooks.pg-test-driver=1 and its name. Both are the caller's: the child's process group to kill, the
+    container to remove by id.
+
+Review state: reviewed

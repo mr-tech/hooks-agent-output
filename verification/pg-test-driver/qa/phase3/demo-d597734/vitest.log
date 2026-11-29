@@ -1,0 +1,34 @@
+
+[1m[46m RUN [49m[22m [36mv4.1.2 [39m[90m/tmp/pgtd-d597734-Z5dHp4/export[39m
+
+[90mstderr[2m | src/server/__tests__/ownership.pg.test.ts[2m > [22m[2msaving[2m > [22m[2man id-less save never writes onto a row already at the next sequence number
+[22m[39mkysely:error: error: duplicate key value violates unique constraint "Messages_pkey"
+    at /tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/pg@8.11.1/node_modules/pg/lib/client.js:526:17
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at PostgresConnection.executeQuery (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:72:28)
+    at PostgresConnection.connection.executeQuery (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:76:24)
+    at /tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:37:28
+    at DefaultConnectionProvider.provideConnection (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:12:20)
+    at DefaultQueryExecutor.executeQuery (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)
+    at InsertQueryBuilder.execute (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/insert-query-builder.js:517:24)
+    at InsertQueryBuilder.executeTakeFirst (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/insert-query-builder.js:532:26)
+    at InsertQueryBuilder.executeTakeFirstOrThrow (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/insert-query-builder.js:544:24)
+    at PostgresConnection.executeQuery (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/dialect/postgres/postgres-driver.js:91:69)
+    at processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at PostgresConnection.connection.executeQuery (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/runtime-driver.js:76:24)
+    at /tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:37:28
+    at DefaultConnectionProvider.provideConnection (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/driver/default-connection-provider.js:12:20)
+    at DefaultQueryExecutor.executeQuery (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-executor/query-executor-base.js:36:16)
+    at InsertQueryBuilder.execute (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/insert-query-builder.js:517:24)
+    at InsertQueryBuilder.executeTakeFirst (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/insert-query-builder.js:532:26)
+    at InsertQueryBuilder.executeTakeFirstOrThrow (/tmp/pgtd-d597734-Z5dHp4/export/node_modules/.pnpm/kysely@0.26.1/node_modules/kysely/dist/cjs/query-builder/insert-query-builder.js:544:24)
+    at upsertMessage (/tmp/pgtd-d597734-Z5dHp4/export/src/server/api/utils/shared.ts:282:13)
+
+ [32m✓[39m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 895[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 22:47:01
+[2m   Duration [22m 2.55s[2m (transform 268ms, setup 0ms, import 1.25s, tests 895ms, environment 0ms)[22m
+
+JSON report written to /usr/local/bin/hooks/agent-output/verification/pg-test-driver/qa/phase3/demo-d597734/vitest.json

@@ -1,0 +1,7 @@
+tool=3433441 pnpm-child=3433502; sending SIGTERM at 22:47:17.993264113
+tool exit (via scope)=143
+--- stderr:
+stopped by SIGTERM (exit 143)
+--- run.json signal/error/exit/removed:
+{"signal":"SIGTERM","error":"pnpm install failed (exit 137)","exit":143,"lastStep":{"step":"pnpm install","code":137}}
+child alive: no; containers: 0; work entries: 0
