@@ -211,3 +211,19 @@ disposition in the file's schema. This thread then copies those keys verbatim in
 (the tool's help: "add one key … and commit the file"), and deletes each entry its committed key covers. Precedent: the dispositions
 were seeded from `security/closed/website-deps-review-security-audit.md`. A REACHED or CONDITIONAL advisory that needs a fix is put to him
 as its own scoping, never fixed under this one. **Stage set:** security alone. No plan, fixer, code review, QA or devops.
+
+## 2026-11-29T08:23:25Z — PREMISES for the question on the harness's production-write block (before it is put)
+
+His standing ruling (block 08:18:23Z) allows a test step to save, delete or send on production hooks.gg. The released harness blocks it:
+`PRODUCTION_HOSTS = ['hooks.gg']` (line 13) and, on a production run, writes to `DISCORD_HOSTS` (`discord.com`, `discordapp.com`, line
+14) are aborted and fail the run (lines 43-45, 329-336, read this turn at record `daa23b74`). A site Send goes to Discord's webhook API, so
+allowing "send" means letting a production run write to Discord, bounded to the agents' test server (`~/.claude/CLAUDE.md`, Outbound
+messages). `test-estate.json` names 3 webhook lines (`grep -c -i webhook`). How the harness tells a test-server webhook from another is
+not settled. **Refutation** (a `general-purpose-sonnet` helper, run on loopback with the harness's `productionHosts` seam, this turn):
+PARTLY. Suite 83 tests, 79 pass, 0 fail, 4 skipped, exit 0. Its 15 production-write cases pass, and the helper's own probes saw a browser fetch,
+`context.request`, `page.request`, a form POST, a navigated page's `sendBeacon` and `keepalive` fetch, and a service worker's and a Worker's POST
+all aborted (exit 1), none reaching the server. **Not seen by the guard, run:** `navigator.sendBeacon` from the step's initial
+`about:blank` page reached the production-marked server, and the run passed with 0 writes counted, in three runs. The harness's usage text does
+not name this. The 307/308 browser hop to production also leaves (`aborted: false`), as the usage text names. Read from code, not run:
+a step's own `require` of `http`, `net` or `child_process`, WebSocket frames, and prototype routes are named "Not seen". Scratch
+`refute-guard/` in this generation's scratchpad.
