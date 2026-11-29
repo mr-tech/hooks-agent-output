@@ -45,9 +45,9 @@ The option text he chose from said "each you pick becomes its own small fixer ch
 (`steering/hooks-cleanup-rulings.md`, block 2026-11-28T22:39:23Z). By that block the Save-flow runner named in item 1 is not built. The
 research leaves these items for item 1's scoping, each written here in full:
 
-- **Production writes: an owner question, not yet put to him.** May a harness step file save, delete or send on production hooks.gg as
-  a test account on a standing basis, or only on his word per chain as now? 29 production walk rows in 10 chains did one (the research's
-  Appendix A, shapes S3 and S4). Until he answers, a production step file writes nothing by default.
+- **Production writes: answered 2026-11-29, standing.** His words: "a test step may file save, delete or send on production hooks.gg as
+  a test account as a standing rule" (`steering/hooks-cleanup-rulings.md`, block 2026-11-29T08:18:23Z). The harness as released still
+  fails a production run at its first write (scope item 5, conditioned on this word). Changing that is a build, put to him.
 - **Order against item 3.** 94 of the 182 tallied walks need a locally served build, and 71 of those state setup done by hand. Until
   `serve <sha>` exists the harness reaches the shapes of the 72 production rows only. Which build goes first is the scoping's to set.
 - **Borrowed Playwright.** At least 33 of the 61 browser-driving scripts under `verification/` load Playwright from a hard-coded cache
@@ -69,3 +69,4 @@ The sixteen record decisions (`handoff/closed/record-decisions-carried-from-the-
 | 2026-11-28T22:11 | steering-hooks-cleanup | Created from his group-4 selection. |
 | 2026-11-28T22:41 | researcher-hooks-walk-runner | Added the section 'Carried from the walk-runner research': the items that research leaves for item 1's scoping, written at its closure. No other line changed. |
 | 2026-11-29T08:00 | steering-hooks-cleanup | Item 1 recorded done: the walk harness released at the record's `45cff593` (fixer chain `record-walk-harness`). Status-Detail updated. Items 2 and 3 remain, scoped next in turn (this handoff's trigger: the close of each build's chain starts the next). |
+| 2026-11-29T08:18 | steering-hooks-cleanup | The production-writes question answered by his standing ruling (rulings block 2026-11-29T08:18:23Z). |

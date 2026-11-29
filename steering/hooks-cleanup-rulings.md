@@ -182,3 +182,15 @@ Route: `INBOX.md` entry 2026-11-28 `researcher-hooks-walk-runner`, resolved by t
 Resumption State: this thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md` (outside any
 repository; this block is its committed pointer). In flight: fixer chain `record-walk-harness`, QA's refresh pass at `e8971d5` (three
 sessions live); standing check one-shot `0780f38f` (03:49Z). Record `master` HEAD `5b6e2f7c` before this block, unpushed past `5c3c4c6c`.
+
+## 2026-11-29T08:18:23Z — HIS RULING, typed in this session: scripted writes on production hooks.gg by a test step are standing
+
+His words (typed to `steering-hooks-cleanup` at about 08:17Z, verbatim): "a test step may file save, delete or send on production
+hooks.gg as a test account as a standing rule". This answers the production-writes question the walk-runner research left open (its OQ-4).
+The carrier `handoff/record-tool-builds-chosen-2026-11-28.md` holds it in "Carried from the walk-runner research". He was asked
+whether a harness step file may save, delete or send on production hooks.gg as a test account on a standing basis, or only on his word
+per chain. He answered standing. Bounds this thread reads as already standing, not narrowings of his words: a send reaches only the agents' Discord test
+server (`~/.claude/CLAUDE.md`, Outbound messages: a message that reaches a real person is his to send), and the kept profile stays test
+account 1's. Effect on the shipped harness: it still aborts every write to `hooks.gg` and fails the run
+(`tools/walk-harness/walk-harness.js` lines 13, 43-44 and 329-336 at `daa23b74`, read this turn), by the determination's item 5, which was
+conditioned on this word. Changing that is a build, put to him.
