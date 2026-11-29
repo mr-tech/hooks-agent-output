@@ -102,7 +102,7 @@ if (argv[0] === 'port') { process.stdout.write(cfg.portLine + '\\n'); process.ex
 if (argv[0] === 'exec' && argv.includes('pg_isready')) process.exit(0);
 if (argv[0] === 'exec' && argv[1] === '-i') process.exit(cfg.applyExit || 0);
 if (argv[0] === 'exec') { process.stdout.write(cfg.sequenceRead + '\\n'); process.exit(0); }
-if (argv[0] === 'rm') { fs.writeFileSync(FAKE + '/removed', argv[argv.length - 1]); process.exit(0); }
+if (argv[0] === 'rm') { if (!cfg.rmLeaves) fs.writeFileSync(FAKE + '/removed', argv[argv.length - 1]); process.exit(0); }
 if (argv[0] === 'inspect') process.exit(fs.existsSync(FAKE + '/removed') ? 1 : 0);
 process.exit(0);
 `);
@@ -302,6 +302,7 @@ describe('pg-test-driver staging', () => {
     const args = toolArgs(world, 'relative-out');
     args[args.indexOf('--work') + 1] = 'work';
     args[args.indexOf('--pnpm') + 1] = './pnpm';
+    args.push('--timeout', '60');
     const r = spawnSync(process.execPath, args, { cwd: parent, encoding: 'utf8', timeout: 60000 });
     assert.strictEqual(r.status, 0, r.stderr);
     const prisma = readLog(path.join(world.fake, 'prisma.log'));
@@ -333,7 +334,7 @@ describe('pg-test-driver staging', () => {
     ];
     for (const argv of cases) {
       configure(world, {});
-      const r = spawnSync(process.execPath, [TOOL, ...argv, '--docker', world.docker], { cwd: scratch('pgtd-usage-'), encoding: 'utf8' });
+      const r = spawnSync(process.execPath, [TOOL, '--docker', world.docker, ...argv], { cwd: scratch('pgtd-usage-'), encoding: 'utf8' });
       assert.strictEqual(r.status, 2, argv.join(' '));
       assert.match(r.stderr, /Usage: node tools\/pg-test-driver\.js/, argv.join(' '));
       assert.strictEqual(readLog(path.join(world.fake, 'docker.log')).length, 0, argv.join(' '));
@@ -356,6 +357,14 @@ describe('pg-test-driver staging', () => {
       assert.strictEqual(r.status, 2, extra.join(' '));
       assert.strictEqual(readLog(path.join(world.fake, 'docker.log')).length, 0, extra.join(' '));
     }
+  });
+
+  it('says on stderr and in run.json when the container is still there after its removal', () => {
+    configure(world, { docker: { rmLeaves: true } });
+    const r = runTool(world);
+    assert.match(r.stderr, new RegExp(`container ${FAKE_ID} was not removed`));
+    const record = JSON.parse(fs.readFileSync(path.join(r.out, 'run.json'), 'utf8'));
+    assert.deepStrictEqual(record.removed, { id: FAKE_ID, rmExit: 0, gone: false });
   });
 
   it('stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile', () => {
