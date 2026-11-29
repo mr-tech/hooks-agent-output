@@ -102,7 +102,7 @@ function parseArgs(argv) {
 
 function hostOf(raw) {
   try {
-    return new URL(raw).hostname.toLowerCase().replace(/\.+$/, '');
+    return new URL(raw).hostname.replace(/\.+$/, '');
   } catch {
     return null;
   }
