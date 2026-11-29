@@ -22,6 +22,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | 2026-11-29T01:30 | fixer-record-walk-harness, via steering's brief `steering/record-walk-harness-brief-code-reviewer.md` | Round 1 review at `3507a7c` | Round 1: REJECTED. CR-1 HIGH: the production-write guard does not see writes to production that come from a different origin than `--base`. CR-2 MEDIUM is put to steering for a scope ruling. CR-3 LOW. Production lines: 686. |
 | 2026-11-29T01:32 | steering-hooks-cleanup (message) | CR-2 scope ruling | Reconcile note, verdict unmoved: CR-2 ruled inside item 5 (rulings block 2026-11-29T01:31:32Z, `4646c92f`), now required this round; read at the record. |
 | 2026-11-29T02:17 | fixer-record-walk-harness (message), document at `e58dd31` | Round 1 sub-entry at `eeff6cb` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. CR-1, CR-2 and CR-3 dispositioned after a re-attack (14/14 blocked) and red runs at `3507a7c`. CR-4 LOW (a redirect hop) put to steering. Production lines: 79 this round; the largest is 686. |
+| 2026-11-29T02:18 | steering-hooks-cleanup (message) | CR-4 routing | Reconcile note, verdict at `eeff6cb` unmoved: CR-4 is ruled in this round (rulings block 2026-11-29T02:18:21Z, `c032dbff`). The QA spawn cue for `eeff6cb` is held by steering. The CR-4 delta is confirmed as a further Round 1 sub-entry, and the cue is re-sent at its SHA. |
 
 ## Scope of this round
 
@@ -204,4 +205,4 @@ CR-1, CR-2 and CR-3 are done (sub-entry above). CR-4 follows steering's routing:
 
 - **Steering**: `steering-hooks-cleanup` gets the spawn cue for `qa-record-walk-harness` (QA Phase 2 at `eeff6cb`) and routes CR-4 (this round or a handoff).
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
-- **Fixer**: has nothing owed unless steering routes CR-4 into this round. If it does, the fix is confirmed as a further Round 1 sub-entry.
+- **Fixer**: owes CR-4, ruled into this round by steering (block 2026-11-29T02:18:21Z). At minimum: the Node-side non-GET redirect refusal, with its case seen red at `eeff6cb`, and the usage header naming the browser-side hop as not seen. It is confirmed as a further Round 1 sub-entry, and QA's spawn cue follows at that SHA.
