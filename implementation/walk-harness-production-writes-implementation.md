@@ -667,7 +667,7 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
 
 ## Resumption State
 
-Written 2026-11-29T13:24Z for a `/clear` steering asked for (348K prefix). It replaces the 11:25Z state, which was spent at 11:25Z
+Written 2026-11-29T13:22Z for a `/clear` steering asked for (348K prefix). It replaces the 11:25Z state, which was spent at 11:25Z
 and is kept in git at record `84b2d0a8`.
 
 - **Next act:** whatever the re-review of `9eff083f` (`code-reviewer-walk-harness-production-writes`) or the architect's delta read
@@ -714,4 +714,4 @@ and is kept in git at record `84b2d0a8`.
 | 2026-11-29T11:25 | Code review sub-entry at `3970bd50` REJECTED on CR-4 (`001981df`); red case written (uncommitted), one remedy probed; held by steering 11:11:18Z, then the round widened by his selection (block 11:24:01Z); Resumption State written for a `/clear`. |
 | 2026-11-29T13:18 | Resumed after the `/clear` (Resumption State spent). Design round built: AR-2, the Discord block with the harness's relay, the network-log reconciliation (`6a9478f5` to `9eff083f`). Red 12 of 106 at `3970bd50`; 24 controls (22 killed, K02 closed by a tightened case, K24 equivalent); 91 generated mutants (81 killed; 4 closed by cases, 1 by removing the code, 5 residues); green 110 / 106 / 0 three of three, timed 110 of 110. Found-on-the-way item 5 to steering. `Handoff-At: 9eff083f`. |
 | 2026-11-29T13:20 | Steering's ruling on item 5 recorded (block 2026-11-29T13:19:35Z, option b); handoff `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` written. No source change; `Handoff-At` stays `9eff083f`. |
-| 2026-11-29T13:24 | Resumption State written for a `/clear` steering asked for; next act: what the re-review or the architect's delta read hands back. |
+| 2026-11-29T13:22 | Resumption State written for a `/clear` steering asked for; next act: what the re-review or the architect's delta read hands back. |
