@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-920 documents · 20 numbered chains · 692 unnumbered.
+922 documents · 20 numbered chains · 694 unnumbered.
 
 ---
 
@@ -488,6 +488,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/newmessagemodal-preexisting-react-hooks-lint-errors-2026-11-21.md` | Open · priority normal — Three eslint errors in website NewMessageModal.tsx, present at f4baebb and left untouched by fix-import-save-conflict (shipped as is, recorded as debt). A later chain fixes them; until then convention-check reports 3 FAIL for any chain that touches the file. |
 | handoff | `handoff/one-hooks-user-several-discord-accounts-2026-11-08.md` | Open · priority normal — Sign-out revokes and clears one arbitrary Discord account row when a Hooks user holds several, and the account lookup returns an arbitrary one. A known limit by the owner's ruling (chain 015 D34); nothing is owed unless such a user is found or reported. |
 | handoff | `handoff/pg-test-driver-first-use-assumptions-2026-11-29.md` | Open · priority normal — Three assumptions the pg-test-driver chain left unchecked: the tool at the other runners' commits, the store packages surviving until next use, and a reader of run.json error beside signal. Each is falsified or confirmed by the first use named in the trigger; nothing blocks on it. |
+| handoff | `handoff/pg-test-driver-signal-and-route-attack-opt-in-case-2026-11-29.md` | Open · priority normal — Lift the code review's real-daemon signal sweep and parse re-attack, and the demonstration's status-list comparison, into opt-in commands of tools/pgTestDriver.test.js, each with its red control. Nothing blocks on it. |
 | handoff | `handoff/preview-fenced-code-block-test-hand-rolled-renderer-2026-11-24.md` | Open · priority normal — A preview test renders through its own renderToStaticMarkup helper instead of the project's DOM harness, which the Test Conventions call a hand-rolled renderer. Owed: convert it, with a red mutation recorded. Blocks nothing. |
 | handoff | `handoff/preview-image-generator-api-key-in-workflow-files-2026-11-08.md` | Open · priority normal — preview-image-generator's two deploy workflows carry the /generate API key as a literal, not a GitHub secret. Out of chain 015 by the owner's selection; nothing is changed. This record carries no key value. |
 | handoff | `handoff/preview-image-generator-drain-under-load-unobserved-2026-11-08.md` | Open · priority normal — Item 1 (the drain under load) is observed: plan 017's generator deploy stop at 2026-11-19T20:15:08Z drained a process holding a pool in 812 ms against the 12000 ms kill_timeout, no SIGKILL. Item 2 (Chromium after a SIGKILL'd stop with live browsers) is still unobserved: that stop ended in SIGINT, so no SIGKILL happened, and section [5] shows 0 orphaned Chromium. It stays open for item 2 only. Nothing blocks on it. |
@@ -613,6 +614,7 @@ they are the ID-less artifacts that root new efforts.
 | retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | retrospective | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | Processed — Processed by pi batch 38 on 2026-11-25: every recommendation is landed in the definitions, filed as a tools item, routed to a record inbox or declined with its reason, in batch 38's analysis and ledger in the statbot record's process-improvement folder. |
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. A batch of one fixer chain of steering-hooks-cleanup: walk-harness-production-writes (two REJECTED code-review rounds). |
+| retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` | Active |
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. Two fixer chains of steering-hooks-cleanup: fix-record-tool-defects and record-walk-harness. |
 | security | `security/closed/fix-message-page-header-decode-security-audit.md` | Review Complete — APPROVED at website 7923a1d, which is website master at origin since 2026-11-20T02:34:40Z (deployment/closed/fix-message-page-header-decode-deployment.md). The change closes H-001 of security/website-deps-review-security-audit.md. No finding against the change. One read is still owed after the release, the production /_next/image request without the direct sharp: row P-1 of handoff/message-page-header-decode-post-deploy-2026-11-20.md, Owning-Stage devops. |
 | security | `security/closed/fix-personal-message-access-security-audit.md` | Review Complete — Review Complete 2026-11-20: security review of the personal-message access fix, APPROVED at website 983681c, which is the SHA released (website master, ls-remote read at closure). M-001 (MEDIUM, the getOne delete race) was fixed and verified at 983681c and is closed. RC-2, the post-deploy read of the session path on production, is carried by handoff/fix-personal-message-access-post-deploy-2026-11-20.md. I-2 (website dependency advisories) is carried by the INBOX.md entry and opened as its own review on the owner's selection. |
@@ -1669,6 +1671,7 @@ they are the ID-less artifacts that root new efforts.
 | `fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-3-retrospective.md` |
 | `fixes-2026-11-23-steering-hooks-fixer-retrospective.md` | `retrospectives/closed/fixes-2026-11-23-steering-hooks-fixer-retrospective.md` |
 | `fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` |
+| `fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` |
 | `fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` |
 | `formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` | `handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` |
 | `gap-dispositions.md` | `verification/015/effort-final/gap-dispositions.md` |
@@ -1731,6 +1734,7 @@ they are the ID-less artifacts that root new efforts.
 | `pg-test-driver-qa.md` | `qa/closed/pg-test-driver-qa.md` |
 | `pg-test-driver-release-2026-11-29.md` | `qa/closed/pg-test-driver-release-2026-11-29.md` |
 | `pg-test-driver-rulings.md` | `steering/pg-test-driver-rulings.md` |
+| `pg-test-driver-signal-and-route-attack-opt-in-case-2026-11-29.md` | `handoff/pg-test-driver-signal-and-route-attack-opt-in-case-2026-11-29.md` |
 | `plan-020-release-architecture-reconciliation-2026-11-27.md` | `handoff/closed/plan-020-release-architecture-reconciliation-2026-11-27.md` |
 | `plan-extract.md` | `verification/019/retrospective/plan-extract.md` |
 | `plan.md` | `verification/020/steering/retrospective-readouts/plan.md` |
