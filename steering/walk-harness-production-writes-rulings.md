@@ -236,3 +236,14 @@ does. The fixer's document states both residues. Moving the tree for a LOW that 
 re-review. Both gates before QA have now passed at `07781013` (the review, and the architect's AR-5 read `a010bd1`): QA Phase 2 is
 spawned on the committed review. Cap watch: code review REJECTED 2; QA Failed 0. Disclosure: a wording fix to this block, first
 issued as a shell `python3` rewrite, was refused by the record-write gate; re-issued with the Edit tool.
+
+## 2026-11-29T15:51:16Z — QA Phase 2 PASS at `07781013`; QAF-2 and QAF-3 ruled in as usage sentences on the marker commit
+
+Read this turn: `qa/walk-harness-production-writes-qa.md` at `698e01f6` (`Verified-At: 07781013`, Status QA Complete, Phase 2 PASS;
+QAF-1 to QAF-3 LOW, lines 252-276); `walk-harness.js` usage, lines 60-80, and line 3 (`const REVIEW = 'pending review at 8545c8fc'`).
+**Ruled: both in, as usage text, on the fixer's post-PASS marker commit.** Item 4 of the determination puts the guard's limits in the
+usage header, so a usage that omits one breaks that item. QAF-2: one sentence stating the bound (a network log over Node's string
+cap, about 512 MiB, stops the run `count-unverified`; QA measured 239 MB at 600 page loads), and no handoff: it fails closed, and a
+streaming reader is a design change no walk the record runs needs today. QAF-3: WebRTC and WebTransport added to "Not seen" as not
+reconciled, not measured. The marker commit carries the marker strings, QAF-1 as QA routes it, and these two usage sentences, and
+no other production-logic change; one that needs more goes back to code review. Phase 3 reads that tip. Cap watch unchanged.
