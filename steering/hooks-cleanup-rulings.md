@@ -447,3 +447,12 @@ the gate stands, so idle wakes spend nothing. Not yet done: the rulings file is 
 Item 3 is scoped as one fixer chain, `local-stack-extras`, on the fixer route his option text named. No re-scope is put to him. The
 determination, its stage set, scope, exclusions and paths are in `steering/local-stack-extras-rulings.md`, block 2026-11-29T23:19:09Z.
 He vetoes from that record.
+
+## 2026-11-29T23:42:22Z — HIS SELECTION, relayed by the coordinator: the vitest worker cap is the box's total
+
+Relayed by `steering-coordinator` (message 23:42Z). It is acted on as his word under the coordinator-relay exception (steering.md,
+Approvals). Source: `statbot:steering/coordinator-rulings.md` block 2026-11-29T23:41:53Z (`74cfe6b942`), read this turn. <!-- check-repo:ignore: cross-record citation -->
+He chose "Agent: whole box (Recommended)" by selection. It refines block 2026-11-29T11:19:13Z: concurrent agent vitest runs on this box
+together use at most `$(( $(nproc) - 4 ))` workers (`nproc` 18, so 14). Decision: acted. The standing file carries it, and every later
+brief of a stage that runs `website`'s vitest cites both blocks. Chain `local-stack-extras` runs no vitest: its tests are the record's
+`node --test` files, and `serve` runs `next dev`.

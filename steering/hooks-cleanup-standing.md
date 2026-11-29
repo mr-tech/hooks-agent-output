@@ -2,15 +2,16 @@
 
 Rewritten whole at every touch; declarative; each entry points into `steering/hooks-cleanup-rulings.md` by block heading time.
 
-As of: 2026-11-29T23:13Z (rulings file through block 2026-11-29T23:12:56Z)
+As of: 2026-11-29T23:42Z (rulings file through block 2026-11-29T23:42:22Z)
 
 ## In force
 
 - A test step may file save, delete or send on production hooks.gg as a test account, as a standing rule. His words: "a test step may file
   save, delete or send on production hooks.gg as a test account as a standing rule". Read as already bounded: a send reaches only the
   agents' Discord test server, and the kept profile stays test account 1's. (block 2026-11-29T08:18:23Z)
-- Every vitest run an agent starts on this box passes `--maxWorkers=$(( $(nproc) - 4 ))`, with no repo config change. Every later brief of a
-  stage that runs `website`'s vitest cites the block. (block 2026-11-29T11:19:13Z)
+- Every vitest run an agent starts on this box passes `--maxWorkers=$(( $(nproc) - 4 ))`, with no repo config change. That number is the
+  box's total: concurrent agent vitest runs together use at most `$(( $(nproc) - 4 ))` workers (his selection "Agent: whole box",
+  relayed). Every later brief of a stage that runs `website`'s vitest cites both blocks. (blocks 2026-11-29T11:19:13Z, 2026-11-29T23:42:22Z)
 - Before a stage launches work that splits into independent runs (mutant shards, probe or suite matrices), steering consults `parallelizer`
   by SendMessage, and each brief says such a stage sends its plan first. His words: "In the future, consult with `parallelizer` on this kind
   of work." While the session is not running, the consult goes through the coordinator. (blocks 2026-11-29T15:34:32Z, 2026-11-29T23:12:56Z)
