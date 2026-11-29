@@ -1212,9 +1212,9 @@ describe('walk-harness write counter', () => {
         for (let i = 0; i < 20; i++) { const s = await c.getJson('/posts-seen').then((x) => x.body, () => null); if (s === null || s >= 1) break; await new Promise((r) => setTimeout(r, 100)); }
         return { pass: true, observed: pages.length }; } }] };`);
       const r = await harness.runWalk(opts(f, { mode }), inner());
-      seen.push([mode, r.stopReason && r.stopReason.kind, r.writes.count >= 1, r.writes.requests.every((w) => w.aborted), state.posts]);
+      seen.push([mode, r.stopReason && r.stopReason.kind, r.writes.count >= 1, r.writes.requests.every((w) => w.aborted), state.posts, r.writes.unseen]);
     });
-    assert.deepStrictEqual(seen, [['signed-out', 'refused-write', true, true, []], ['kept', 'refused-write', true, true, []]]);
+    assert.deepStrictEqual(seen, [['signed-out', 'refused-write', true, true, [], []], ['kept', 'refused-write', true, true, [], []]]);
   });
 
   it('lets a preflight to another origin through uncounted, and does not stop the run on it', async () => {
