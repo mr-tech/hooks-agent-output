@@ -1,0 +1,53 @@
+{
+ "sha": "f5911020",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 83,
+  "pass": 83,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "H25-caches-emptied-while-held",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 81,
+   "fail": 2,
+   "failing": [
+    "refuses a profile a running Chrome holds, and leaves its caches alone",
+    "refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone"
+   ]
+  },
+  {
+   "id": "H26-holder-any-chrome",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "names a holder only for a live chrome on that profile"
+   ]
+  },
+  {
+   "id": "H27-holder-any-process-with-arg",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 83,
+   "pass": 82,
+   "fail": 1,
+   "failing": [
+    "names a holder only for a live chrome on that profile"
+   ]
+  }
+ ]
+}

@@ -3,8 +3,8 @@ ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
 Status: Active
-Status-Detail: "QA's refresh failed at e8971d5 (qa/record-walk-harness-qa.md at 6cf3c1a7): QAF-4 and QAF-5, both MEDIUM, fixed at 436ca7c and handed to code review. Owed: the reviewer's read of the delta, QA's re-run of the QAF-4 case and probe, the QAF-5 survivors and a sweep over this diff, then steering's push. REVIEW stays 'pending review at cca9ef4b' until QA's verdict."
-Handoff-At: 436ca7c — repos=agent-output; source tip of the QAF-4/5 delta, over e8971d5; this document and verification/record-walk-harness/qaf45/ committed after it
+Status-Detail: "QA's refresh 2 failed at 436ca7c (qa/record-walk-harness-qa.md at 85dceff1): QAF-6 and QAF-7, both LOW, fixed at f591102 and handed to code review. Owed: the reviewer's read of the delta, QA's re-run of both, its sweep of this round's production diff, then steering's push. REVIEW stays 'pending review at cca9ef4b' until QA's verdict."
+Handoff-At: f591102 — repos=agent-output; source tip of the QAF-6/7 delta, over 436ca7c; this document and verification/record-walk-harness/qaf67/ committed after it
 Origin-Chain: none
 ---
 
@@ -466,19 +466,85 @@ alone twice gave KILLED by the route case only, with the holder case passing and
 C28, H26, H27 and their mutant-gen twins). My hypothesis, a `/proc` read before the child's exec, did not reproduce: an idle
 check read `chrome` before the `spawn` event. The cause is unestablished, and it is named here unfixed. A hand-off from it
 would be the fake holder's readiness, not this round's.
+*Corrected at QAF-6 (below):* the cause is now established, and it was neither an exec race nor readiness. The fake
+holder died about 3 ms after spawn: Node rejected its `--user-data-dir=` argument as a bad option and exited with code 9.
+The holder cases had been passing only when the `/proc` read fell inside that window.
 
 **Not re-run by me**: QA's real-profile holder probe (`verification/record-walk-harness/qa/refresh/holder-second-account.js`, which holds account 2's own
 profile), left to QA's stated re-run. No live production run, since no path a signed-out walk takes changed.
+
+### QAF-6, QAF-7 (QA's Phase 2 refresh 2 Failed at `436ca7c`, `qa/record-walk-harness-qa.md` at `85dceff1`; both LOW)
+
+Commits over `436ca7c`:
+- `7556117`: QAF-7, plus a QAF-6 readiness wait;
+- `450c3f5`: the readiness wait also requires the fake's own flag;
+- `f591102`: the QAF-6 fix itself.
+
+Diff `436ca7c..f591102`: `steps/editor-signed-out.js` +12 −9, `walkHarness.test.js` +17 −1, no harness change. That is
+under 20 production lines, so no mutant-gen run. Suite at `f591102`: 83 cases, standing 79 pass and 4 skipped
+(`qaf67/standing-at-f591102.out`), timed 83/83 (`qaf67/timed-at-f591102.out`, working tree identical to the commit), exit
+0 both.
+
+**QAF-6, the cause, measured, and not the one first fixed.** QA measured an empty `/proc` cmdline on 3 of 2,000 spawns under
+load, and suggested waiting for the fake's cmdline to show its argv0. I added that wait (`7556117`, tightened at `450c3f5`).
+The owed repetition then got **worse**:
+- at `450c3f5`, 69 of 200 runs failed, including 29 holder nulls and 18 runs killed at the timeout;
+- at the base `436ca7c`, 17 of 200 runs failed, with 0 nulls and 7 killed.
+
+A trace of the fake holder's cmdline over time (`qaf67/fake-holder-trace.js`, `fake-holder-trace-old.out`) showed why. The
+fake's argv, `['-e', <script>, '--user-data-dir=<P>']`, makes Node exit with code 9 about 3 ms after spawn, with stderr
+"chrome: bad option: --user-data-dir=/x". The cmdline is correct at 0 ms, empty at 2 ms, and gone at 3 ms.
+- So every fake-holder case passed only when `profileHolder`'s read landed inside those milliseconds. The negative ones
+  (argv0 `node`, another profile, a dead holder) passed as well against a fake that had already died.
+- The kills were runs where the refusal case's fake had died, so `runWalk` went on to launch.
+- The readiness wait spent the window, which is why it made things worse.
+
+**Fix** (`f591102`): the flag goes after `--` (`['-e', <script>, '--', '--user-data-dir=<P>']`), so Node hands it to the
+script and the fake lives until it is killed (`fake-holder-trace-fixed.out`: alive until its SIGTERM at 2,005 ms). The
+readiness wait stays: it now requires the fake's own `--user-data-dir=` entry, which a pre-exec read of the parent's
+cmdline never carries.
+
+**QAF-6 evidence** (`qaf67/holder-repeat.py`): the suite's holder cases (`--test-name-pattern=holder|holds`) run 200 times
+in an export, under four busy loops, each run in its own session with a 120 s group-kill timeout.
+
+| SHA | Runs failing | Holder nulls | Killed |
+|---|---|---|---|
+| `436ca7c` (base) | 17 | 0 | 7 |
+| `450c3f5` (readiness wait only) | 69 | 29 | 18 |
+| `f591102` (fix) | **0** | **0** | **0** |
+
+The base's 17 failing runs (10 of them "refuses a profile a running Chrome holds") are the fix's negative control. A
+run that `7556117` had started was stopped part-way when I saw the readiness gap, and it is not counted. With the fake
+alive, QA's holder mutants H25, H26 and H27 were re-run at `f591102`: **3/3 KILLED**, control 83/83
+(`qaf67/holder-mutants-run/table.json`). H26 and H27 are killed by "names a holder only…", whose negative limbs now hold
+against a live process.
+
+**QAF-7** (`7556117`):
+- GOOD is now `avatars/1.png` (QA's measured alternative), with `GOOD_MARK` used in every Node-side check and interpolated
+  into both browser-side predicates.
+- W2 records the starting avatar, and passes only if it differs from GOOD.
+- W4 passes only if the avatar changed from W2's and shows GOOD.
+
+**QAF-7 evidence**, live, signed out, reads only, `--base https://hooks.gg` (`qaf67/live-*.out`, each `writes` 0):
+
+| Walk | Result |
+|---|---|
+| Shipped file | **pass 8/8**, exit 0 |
+| Cancel in place of Enter at W4 (`cancel-at-w4.js`, QA's one-line transform) | **W4, W8, W9 FAIL** (and W6), exit 1 |
+| Control of the start-avatar limb: GOOD back to `0.png`, W2's limb removed, Cancel at W4 | **W4 FAIL** on `avatar !== startAvatar` alone (and W6) |
+| Control of the default-differs limb: GOOD back to `0.png`, Enter | **W2 FAIL** (and W4, since nothing changed) |
+
+The suite's load check of the step file ("loads both first step files…", 8 steps) still passes.
 
 ## Verification
 
 | Check | Result |
 |---|---|
-| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0. At `1cc5148` (CR-4): tests 73, pass 69, skipped 4, fail 0, exit 0 (`cr4/standing-at-1cc5148.out`). At `794f0c7` (QAF-1..3): tests 77, pass 73, skipped 4, fail 0, exit 0 (`qaf/standing-at-794f0c7.out`). At `e8971d5` (CR-5): tests 77, pass 73, skipped 4, fail 0, exit 0 (`cr5/standing-at-e8971d5.out`). At `436ca7c` (QAF-4/5): tests 83, pass 79, skipped 4, fail 0, exit 0 (`qaf45/standing-at-436ca7c.out`) |
-| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run); at `1cc5148` 73/73, exit 0, before the commit and again as each shard's control run; at `794f0c7` 77/77, exit 0, before the commit and as each shard's control run; at `e8971d5` 77/77, exit 0; at `436ca7c` 83/83, exit 0, before the commit and as each shard's control run |
+| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0. At `1cc5148` (CR-4): tests 73, pass 69, skipped 4, fail 0, exit 0 (`cr4/standing-at-1cc5148.out`). At `794f0c7` (QAF-1..3): tests 77, pass 73, skipped 4, fail 0, exit 0 (`qaf/standing-at-794f0c7.out`). At `e8971d5` (CR-5): tests 77, pass 73, skipped 4, fail 0, exit 0 (`cr5/standing-at-e8971d5.out`). At `436ca7c` (QAF-4/5): tests 83, pass 79, skipped 4, fail 0, exit 0 (`qaf45/standing-at-436ca7c.out`). At `f591102` (QAF-6/7): tests 83, pass 79, skipped 4, fail 0, exit 0 (`qaf67/standing-at-f591102.out`) |
+| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run); at `1cc5148` 73/73, exit 0, before the commit and again as each shard's control run; at `794f0c7` 77/77, exit 0, before the commit and as each shard's control run; at `e8971d5` 77/77, exit 0; at `436ca7c` 83/83, exit 0, before the commit and as each shard's control run; at `f591102` 83/83, exit 0 |
 | The record's other tool tests | `recordEntrypoints.test.js` 15/15, `uatLocalStack.test.js` 111/111, `websiteDependencyAudit.test.js` 27/27, each exit 0. None of their files or subjects changed in this chain (last changed `fdab24b`, `b77bea8`, `b77bea8`) |
 | Build | None: a Node script, no build step. `node --check` on all four `.js` files: ok |
-| Lint | QAF-4/5: `convention-check.js --since=e8971d5c`, exit 0, 0 FAIL, 0 CANDIDATE, record exempt so **unchecked** by it; `comment-gate.js . --tests --files` over both changed files, "clean". The delta adds no comment and no fixed wait. QAF-1..3: `convention-check.js --since=1cc5148a`, exit 0, 0 FAIL, 0 CANDIDATE, both changed files SKIP (record exempt), so **unchecked** by it; `comment-gate.js . --tests --files` over both, "clean"; `node --check walk-harness.js` ok. The delta adds no comment; the CDP case's poll is conditional, not a fixed wait. CR-4: `convention-check.js --since=eeff6cb`, exit 0, 0 FAIL, 0 CANDIDATE, both changed `.js` files SKIP "under a record repository — exempt from every check", so **unchecked** by it, as before. The delta adds no comment and no fixed wait. Before CR-4: no eslint config in the record. `convention-check.js --since=cca9ef4b`: 0 files examined, every file SKIP "under a record repository — exempt from every check". **Unchecked** by that tool: test naming, fixed-wait candidates, eslint. Run directly instead: `comment-gate.js . --tests --files` over the four files, "clean". Fixed waits, dispositioned by hand: `access-two-account.js` 8 s (B-1's observation window) and `editor-signed-out.js` W8 1.5 s (observes that the dialog stays open); the step-timeout case's 1 s is behind the timed flag |
+| Lint | QAF-6/7: `convention-check.js --since=436ca7c2`, exit 0, 0 FAIL, 0 CANDIDATE, record exempt so **unchecked** by it; `comment-gate.js` over both changed files, "clean"; `node --check` on the step file ok. The fake holder's readiness poll is conditional and bounded at 5 s, not a fixed wait. QAF-4/5: `convention-check.js --since=e8971d5c`, exit 0, 0 FAIL, 0 CANDIDATE, record exempt so **unchecked** by it; `comment-gate.js . --tests --files` over both changed files, "clean". The delta adds no comment and no fixed wait. QAF-1..3: `convention-check.js --since=1cc5148a`, exit 0, 0 FAIL, 0 CANDIDATE, both changed files SKIP (record exempt), so **unchecked** by it; `comment-gate.js . --tests --files` over both, "clean"; `node --check walk-harness.js` ok. The delta adds no comment; the CDP case's poll is conditional, not a fixed wait. CR-4: `convention-check.js --since=eeff6cb`, exit 0, 0 FAIL, 0 CANDIDATE, both changed `.js` files SKIP "under a record repository — exempt from every check", so **unchecked** by it, as before. The delta adds no comment and no fixed wait. Before CR-4: no eslint config in the record. `convention-check.js --since=cca9ef4b`: 0 files examined, every file SKIP "under a record repository — exempt from every check". **Unchecked** by that tool: test naming, fixed-wait candidates, eslint. Run directly instead: `comment-gate.js . --tests --files` over the four files, "clean". Fixed waits, dispositioned by hand: `access-two-account.js` 8 s (B-1's observation window) and `editor-signed-out.js` W8 1.5 s (observes that the dialog stays open); the step-timeout case's 1 s is behind the timed flag |
 | Lockfile | New, one package, `playwright-core` 1.65.1, `npm install --ignore-scripts` under npm 11.9.0 on this box. No deploy host: the tool runs here only |
 | Record check | `node tools/check-repo.js`: PASS, no new failures (256 baselined) |
 
@@ -505,8 +571,8 @@ None: a record tool. No product surface changes.
 
 ## Handoff
 
-- **SHA:** `436ca7c` on the record's `master`, the QAF-4/5 delta over `e8971d5` (diff `e8971d5..436ca7c -- tools`; the whole chain `cca9ef4b..436ca7c -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1), `1cc5148` (CR-4), `794f0c7` (QAF-1..3; it includes `context.newCDPSession`, which steering ruled inside the bound at 03:26:13Z), `e8971d5` (CR-5). This document and `verification/record-walk-harness/qaf45/` are committed after it and change no source.
-- **Reviews:** `code-reviewer-record-walk-harness` (live, sent the QAF-4/5 delta by SendMessage), then `qa-record-walk-harness`'s re-run of QAF-4's case and probe, of QAF-5's survivors and of a sweep over this diff. The tool adds well over 20 production lines.
+- **SHA:** `f591102` on the record's `master`, the QAF-6/7 delta over `436ca7c` (diff `436ca7c..f591102 -- tools`, three commits; the whole chain `cca9ef4b..f591102 -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1), `1cc5148` (CR-4), `794f0c7` (QAF-1..3; it includes `context.newCDPSession`, which steering ruled inside the bound at 03:26:13Z), `e8971d5` (CR-5), `436ca7c` (QAF-4/5). This document and `verification/record-walk-harness/qaf67/` are committed after it and change no source.
+- **Reviews:** `code-reviewer-record-walk-harness` (live, sent the QAF-6/7 delta by SendMessage), then `qa-record-walk-harness`'s re-run of both, its sweep of this round's production diff and its close of the pass's Assumption Not Checked. The tool adds well over 20 production lines.
 - **Merges:** nothing to merge. The chain builds on `master` (brief, duty 1 negated). The release act is steering's push of the record's `master`, which deploys nothing (no workflow directory; rulings block 22:39:56Z).
 - **After QA Phase 2 passes:** a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
 - **Not mine to settle:** OQ-4, the owner's word on scripted production writes. Until he gives it, the harness fails any production run at its first write, and the access walk can only be run on a message account 2 already owns.
@@ -530,3 +596,4 @@ owner's media rule.
 | 2026-11-29T03:21 | fixer-record-walk-harness | QAF-1..3 (in scope on steering's ruling 02:51:24Z) fixed at `794f0c7`: a step's routing calls and `newCDPSession` are refused, `context.browser()` is null, and a production run decides Discord writes by host. `newCDPSession` was measured as a further escape inside the ruled bound. Owed cases red at `1cc5148` (6 fail); controls 12/12 and mutant-gen 2/2 killed; QA's probe re-run nothing received; one live production run. Status Active; handed to code review at `794f0c7`. One gate refusal re-issued to its true target, disclosed in Verification. |
 | 2026-11-29T03:30 | fixer-record-walk-harness | CR-5 (a stated limit on steering's ruling 03:26:13Z): the usage header's "Not seen:" names a method called through the prototype, at `e8971d5`, header only. The `--help` assertion was red at `794f0c7` (1 fail) and is green at `e8971d5`. Handed to code review at `e8971d5`. |
 | 2026-11-29T04:36 | fixer-record-walk-harness | QA's refresh Failed at `e8971d5` (QAF-4, QAF-5). Both fixed at `436ca7c`. QAF-4: a joined holder cmdline is read as space-separated; its case uses a real Playwright holder and was red at `e8971d5` (1 fail). QAF-5: cases for all 13 owed survivors. QA's owed mutants plus two holder controls: 16/16 killed. An unexplained flake of the fake-holder case, under three parallel shards, named as residue. Handed to code review at `436ca7c`. |
+| 2026-11-29T06:28 | fixer-record-walk-harness | QA's refresh 2 Failed at `436ca7c` (QAF-6, QAF-7, LOW). QAF-6: the fake holder exited 9 within ms, because Node read its flag as a bad option. That cause was found after a readiness wait (`7556117`, `450c3f5`) made the repetition worse. Fixed at `f591102` with the flag after `--`: 200 runs under load, 0 failing, against 17 at the base; holder mutants 3/3 killed. QAF-7: the editor walk's GOOD differs from the default avatar, and W4 asserts a change, at `7556117`. Live: shipped 8/8; cancel-at-W4 fails W4, W8 and W9; both new limbs controlled. The QAF-4/5 residue paragraph is corrected in place. Handed to code review at `f591102`. |

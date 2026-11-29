@@ -1,0 +1,20 @@
+[
+ {
+  "id": "H25-caches-emptied-while-held",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (profileHolder(profile) !== null) return 'held';\n",
+  "new": ""
+ },
+ {
+  "id": "H26-holder-any-chrome",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "return isChrome && argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;",
+  "new": "return isChrome ? Number(pid) : null;"
+ },
+ {
+  "id": "H27-holder-any-process-with-arg",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "return isChrome && argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;",
+  "new": "return argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;"
+ }
+]
