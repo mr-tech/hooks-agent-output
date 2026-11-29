@@ -3,7 +3,7 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "Handoff at 3970bd50 after code review Round 1 (CR-1, CR-2 fixed); one finding (teardown-time write) to steering. Re-review and QA Phase 2 owed."
+Status-Detail: "Handoff at 3970bd50 after code review Round 1 (CR-1, CR-2 fixed); the teardown-time write ruled a stated limit. Re-review and QA Phase 2 owed."
 Handoff-At: 3970bd50 — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
@@ -421,7 +421,8 @@ out of scope, routed to `handoff/walk-harness-suite-chrome-disable-features-2026
    Chrome". A halted kept run followed by a second run on the same profile did not reproduce it at `5fe0955c` or at the fix (3 of 3
    each, scratchpad probe). The case now gives each run a fresh profile. Not tied to the change. Recorded for QA, not routed.
 
-Items 3 and 4 were found in the code review round. Item 3 goes to steering with the handoff; item 4 is a note.
+Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-harness-production-writes-rulings.md`, block
+2026-11-29T11:04:42Z): item 3 is a stated limit, as the usage writes it (option b); item 4 needs no action, and QA may read it.
 
 ## Process facts
 
@@ -449,7 +450,7 @@ Items 3 and 4 were found in the code review round. Item 3 goes to steering with 
   the diff adds more than 20 production lines. Steering spawns both.
 - **Merges**: no merge: the chain's work is on `master`. Steering pushes the record's `master` after QA's Phase 3 at its tip; the
   push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
-- **Held**: no. Found-on-the-way item 3 goes to steering with this handoff for its ruling; the re-review need not wait for it.
+- **Held**: no. Found-on-the-way item 3 was ruled a stated limit (block 2026-11-29T11:04:42Z).
   Steering's earlier ruling (block 2026-11-29T09:50:59Z) acted on. Finding 2's handoff:
   `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
 
@@ -487,3 +488,4 @@ was done (Changelog, 09:58); kept as history.
 | 2026-11-29T09:51 | Resumption State written for a `/clear`; next act: steering's ruling, block 2026-11-29T09:50:59Z. |
 | 2026-11-29T09:58 | Resumed on the ruling: finding 1 built (case tightened, red at `cb3c25f2`, green 3 of 3, K39 killed), committed `5fe0955c`; finding 2 routed to `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`; `Handoff-At: 5fe0955c`, Status `Active`. Resumption State marked spent. |
 | 2026-11-29T11:01 | Code review Round 1 REJECTED at `5fe0955c`; on steering's block 2026-11-29T10:11:36Z, CR-1 fixed by one browser-target interception (`652cd9f2`) and CR-2 by encoded-spelling hiding; K45's survivor closed by a case (`3970bd50`); 12 controls, 9 generated mutants and the review's 20 attacks recorded; one finding to steering. `Handoff-At: 3970bd50`. |
+| 2026-11-29T11:05 | Steering's ruling recorded (block 2026-11-29T11:04:42Z): found-on-the-way item 3 a stated limit, item 4 no action. |
