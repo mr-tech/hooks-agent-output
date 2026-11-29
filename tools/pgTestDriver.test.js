@@ -92,7 +92,18 @@ const argv = process.argv.slice(2);
 const stdin = argv[0] === 'exec' && argv[1] === '-i' ? fs.readFileSync(0, 'utf8') : null;
 fs.appendFileSync(FAKE + '/docker.log', JSON.stringify({ argv, stdin }) + '\\n');
 const id = ${JSON.stringify(FAKE_ID)};
-if (argv[0] === 'run') {
+if (argv[0] === 'run' && cfg.runHold) {
+  const fd = fs.openSync(argv[argv.indexOf('--cidfile') + 1], 'w');
+  fs.writeFileSync(FAKE + '/run.started', String(process.pid));
+  const wait = setInterval(() => {
+    if (!fs.existsSync(FAKE + '/run.go')) return;
+    clearInterval(wait);
+    if (!cfg.runNoId) fs.writeSync(fd, id);
+    fs.closeSync(fd);
+    if (!cfg.runNoId) process.stdout.write(id + '\\n');
+    process.exit(cfg.runNoId ? 1 : 0);
+  }, 5);
+} else if (argv[0] === 'run') {
   const cid = argv[argv.indexOf('--cidfile') + 1];
   fs.writeFileSync(cid, id);
   process.stdout.write((cfg.runOutput || id) + '\\n');
@@ -104,7 +115,7 @@ if (argv[0] === 'exec' && argv[1] === '-i') process.exit(cfg.applyExit || 0);
 if (argv[0] === 'exec') { process.stdout.write(cfg.sequenceRead + '\\n'); process.exit(0); }
 if (argv[0] === 'rm') { if (!cfg.rmLeaves) fs.writeFileSync(FAKE + '/removed', argv[argv.length - 1]); process.exit(0); }
 if (argv[0] === 'inspect') process.exit(fs.existsSync(FAKE + '/removed') ? 1 : 0);
-process.exit(0);
+if (argv[0] !== 'run') process.exit(0);
 `);
 
   const pnpm = path.join(fake, 'pnpm');
@@ -113,6 +124,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const FAKE = ${JSON.stringify(fake)};
 fs.appendFileSync(FAKE + '/pnpm.log', JSON.stringify({ argv: process.argv.slice(2), cwd: process.cwd() }) + '\\n');
+if (JSON.parse(fs.readFileSync(FAKE + '/pnpm.json', 'utf8')).hang) {
+  fs.writeFileSync(FAKE + '/pnpm.started', String(process.pid));
+  setInterval(() => {}, 1000);
+  return;
+}
 const bin = path.join(process.cwd(), 'node_modules', '.bin');
 fs.mkdirSync(bin, { recursive: true });
 for (const name of ['vitest', 'prisma']) fs.copyFileSync(FAKE + '/' + name + '.js', path.join(bin, name));
@@ -125,6 +141,7 @@ const FAKE = ${JSON.stringify(fake)};
 const argv = process.argv.slice(2);
 const model = argv[argv.indexOf('--to-schema-datamodel') + 1];
 fs.appendFileSync(FAKE + '/prisma.log', JSON.stringify({ argv, model: fs.readFileSync(model, 'utf8') }) + '\\n');
+if (JSON.parse(fs.readFileSync(FAKE + '/prisma.json', 'utf8')).lockOut) fs.chmodSync(require('node:path').dirname(model), 0o555);
 process.stdout.write('CREATE TABLE "FromPrisma" ();\\n');
 `);
 
@@ -162,14 +179,42 @@ if (cfg.hang) {
   return world;
 }
 
-function configure(world, { docker = {}, vitest = {} }) {
-  for (const f of ['docker.log', 'pnpm.log', 'prisma.log', 'vitest.log', 'vitest.started', 'removed']) {
+function configure(world, { docker = {}, vitest = {}, pnpm = {}, prisma = {} }) {
+  fs.writeFileSync(path.join(world.fake, 'pnpm.json'), JSON.stringify(pnpm));
+  fs.writeFileSync(path.join(world.fake, 'prisma.json'), JSON.stringify(prisma));
+  for (const f of ['docker.log', 'pnpm.log', 'prisma.log', 'vitest.log', 'vitest.started', 'removed', 'run.started', 'run.go', 'pnpm.started']) {
     fs.rmSync(path.join(world.fake, f), { force: true });
   }
   fs.writeFileSync(path.join(world.fake, 'docker.json'), JSON.stringify({
     portLine: '127.0.0.1:55432', sequenceRead: '900000000000001|f', ...docker,
   }));
   fs.writeFileSync(path.join(world.fake, 'vitest.json'), JSON.stringify({ exit: 0, ...vitest }));
+}
+
+async function untilExists(file) {
+  const deadline = Date.now() + 30000;
+  while (!fs.existsSync(file) && Date.now() < deadline) {
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  assert.ok(fs.existsSync(file), `${path.basename(file)} never appeared`);
+}
+
+function spawnTool(world, extra = []) {
+  const out = scratch('pgtd-out-');
+  const child = spawn(process.execPath, toolArgs(world, out, extra), { stdio: ['ignore', 'ignore', 'pipe'] });
+  let stderr = '';
+  child.stderr.on('data', (d) => { stderr += d; });
+  const exited = new Promise((resolve) => child.on('close', (code) => resolve({ code, stderr, out })));
+  return { child, exited };
+}
+
+function alive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function toolArgs(world, out, extra = []) {
@@ -265,6 +310,83 @@ describe('pg-test-driver staging', () => {
     }
   });
 
+  it('waits for a docker run in flight at a signal and removes the container by the id it then writes', async () => {
+    configure(world, { docker: { runHold: true } });
+    const { child, exited } = spawnTool(world);
+    await untilExists(path.join(world.fake, 'run.started'));
+    child.kill('SIGTERM');
+    fs.writeFileSync(path.join(world.fake, 'run.go'), '');
+    const { code } = await exited;
+    assert.strictEqual(code, 143);
+    const removals = readLog(path.join(world.fake, 'docker.log')).filter((c) => c.argv[0] === 'rm');
+    assert.deepStrictEqual(removals.map((c) => c.argv), [['rm', '-fv', FAKE_ID]]);
+  });
+
+  it('says on stderr and in run.json when a docker run in flight at a signal left no container id', async () => {
+    configure(world, { docker: { runHold: true, runNoId: true } });
+    const { child, exited } = spawnTool(world);
+    await untilExists(path.join(world.fake, 'run.started'));
+    child.kill('SIGTERM');
+    fs.writeFileSync(path.join(world.fake, 'run.go'), '');
+    const { code, stderr, out } = await exited;
+    assert.strictEqual(code, 143);
+    assert.match(stderr, /docker run was started but left no container id/);
+    const record = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'));
+    assert.deepStrictEqual(record.removed, { id: null, dockerRunStarted: true });
+  });
+
+  it('leaves no child it started alive after it exits on a signal', async () => {
+    configure(world, { pnpm: { hang: true } });
+    const { child, exited } = spawnTool(world);
+    const started = path.join(world.fake, 'pnpm.started');
+    await untilExists(started);
+    const pnpmPid = Number(fs.readFileSync(started, 'utf8'));
+    child.kill('SIGTERM');
+    const { code } = await exited;
+    const left = alive(pnpmPid);
+    if (left) process.kill(pnpmPid, 'SIGKILL');
+    assert.strictEqual(code, 143);
+    assert.strictEqual(left, false);
+  });
+
+  it('refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call', () => {
+    for (const assignment of ['DATABASE_URL=postgresql://u:p@10.1.2.3:5432/x', 'NODE_ENV=production', 'SKIP_ENV_VALIDATION=0']) {
+      configure(world, {});
+      const r = runTool(world, ['--env', assignment]);
+      assert.strictEqual(r.status, 2, assignment);
+      assert.match(r.stderr, new RegExp(`--env ${assignment.split('=')[0]} `), assignment);
+      assert.strictEqual(r.docker.length, 0, assignment);
+      assert.strictEqual(r.vitest.length, 0, assignment);
+    }
+  });
+
+  it('refuses an absent --schema-sql file with exit 2 before the export is installed', () => {
+    configure(world, {});
+    const absent = path.join(world.root, 'absent.sql');
+    const r = runTool(world, ['--schema-sql', absent]);
+    assert.strictEqual(r.status, 2);
+    assert.ok(r.stderr.includes(absent));
+    assert.strictEqual(r.pnpm.length, 0);
+  });
+
+  it('takes a --sha that names a branch with a slash, naming the container by the resolved commit', () => {
+    git(world.website, 'branch', '-f', 'feat/slash', world.sha);
+    configure(world, {});
+    const r = runTool({ ...world, sha: 'feat/slash' });
+    assert.strictEqual(r.status, 0, r.stderr);
+    const argv = calls(r, 'run')[0].argv;
+    assert.match(argv[argv.indexOf('--name') + 1], new RegExp(`^pgtd-${world.sha.slice(0, 7)}-[0-9]+$`));
+  });
+
+  it('exits 3 with the error and still writes what it can when an unexpected error stops the staging', () => {
+    configure(world, { prisma: { lockOut: true } });
+    const r = runTool(world);
+    fs.chmodSync(r.out, 0o755);
+    assert.strictEqual(r.status, 3, r.stderr);
+    assert.match(r.stderr, /EACCES/);
+    assert.strictEqual(r.vitest.length, 0);
+  });
+
   it('applies the schema of the project-utils commit the website commit pins, then moves the message ids', () => {
     configure(world, {});
     const r = runTool(world);
@@ -356,6 +478,7 @@ describe('pg-test-driver staging', () => {
       const r = spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 60000 });
       assert.strictEqual(r.status, 2, extra.join(' '));
       assert.strictEqual(readLog(path.join(world.fake, 'docker.log')).length, 0, extra.join(' '));
+      assert.strictEqual(readLog(path.join(world.fake, 'pnpm.log')).length, 0, extra.join(' '));
     }
   });
 

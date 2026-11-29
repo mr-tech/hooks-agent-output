@@ -19,12 +19,18 @@ vitest. The caller keeps its test file and its oracle; this tool does the stagin
      folder) and installs it there with \`pnpm install --frozen-lockfile --offline --ignore-scripts\`. The
      website's own tree is never written; its untracked files (.env.local among them) never reach the export.
   2. Copies each --test file into the export, at <dest> relative to the export's root (default
-     src/server/__tests__/<basename>). A <dest> outside the export, or one the commit already tracks, is
-     refused (exit 2).
+     src/server/__tests__/<basename>). Before anything is staged, a --test file or --schema-sql file that
+     does not exist, a <dest> that is absolute or leaves the export, and an --env naming DATABASE_URL,
+     NODE_ENV or SKIP_ENV_VALIDATION (the tool sets those) are refused (exit 2); a <dest> the commit already
+     tracks is refused once the export exists (exit 2).
   3. Starts postgres:16 with \`docker run -d\`, named pgtd-<sha7>-<pid>, labelled
      hooks.pg-test-driver=1, published on 127.0.0.1 at a port the docker daemon picks, its id written to a
      --cidfile. The container is removed by that id (\`docker rm -fv <id>\`, anonymous volumes with it) on
      every exit path: success, any failure, the --timeout, and SIGINT, SIGTERM or SIGHUP to this process.
+     Every child runs in its own process group. At a signal, each child but a \`docker run\` in flight is
+     killed; the tool then waits up to 60 s for every child to exit, so a \`docker run\` in flight finishes
+     writing its cidfile before the id is read. A \`docker run\` that was started but left no id is reported
+     on stderr and in run.json.
   4. Loads the schema: without --schema-sql, the prisma/schema.prisma of the project-utils commit that the
      export's pnpm-lock.yaml resolves it to (the one "resolution: {commit: <40 hex>" under its project-utils@
      package keys; none, or more than one distinct commit, stops the run, exit 3), read from --project-utils
@@ -33,8 +39,8 @@ vitest. The caller keeps its test file and its oracle; this tool does the stagin
      --schema-sql, that file as given. Then runs
      ALTER SEQUENCE "Messages_id_seq" RESTART WITH 900000000000001, and reads the sequence back: a read
      that is not exactly "900000000000001|f" stops the run before vitest.
-  5. Builds DATABASE_URL from \`docker port <id> 5432/tcp\` and refuses (exit 2) any host that is not
-     loopback (127.0.0.1, ::1, localhost).
+  5. Builds DATABASE_URL from \`docker port <id> 5432/tcp\`, and refuses (exit 2), on the environment
+     vitest is about to receive, any DATABASE_URL host that is not loopback (127.0.0.1, ::1, localhost).
   6. Runs \`vitest run --project node --maxWorkers=<nproc - 4, at least 1> --reporter=default
      --reporter=json --outputFile.json=<out>/vitest.json <dests>\` in the export, in its own process
      group, with stdin from /dev/null and output to <out>/vitest.log. Its environment is built, not
@@ -43,7 +49,7 @@ vitest. The caller keeps its test file and its oracle; this tool does the stagin
   7. Exits with vitest's exit code.
 
 Exit codes: vitest's own; 2 for a usage error or a refusal; 3 when a staging step fails (the step is named
-on stderr and in <out>/run.json); 124 when --timeout (default 240 s) kills vitest's process group;
+on stderr and in <out>/run.json) or an unexpected error stops it (its message on stderr); 124 when --timeout (default 240 s) kills vitest's process group;
 128 + n on signal n.
 
 Files under --out: install.log, schema.prisma (when derived), schema.sql, schema-apply.log, vitest.log,
@@ -81,6 +87,8 @@ const SEQUENCE_EXPECTED = '900000000000001|f';
 const LOOPBACK = new Set(['127.0.0.1', '::1', '[::1]', 'localhost']);
 const PASSED_ENV = ['PATH', 'HOME', 'LANG', 'TERM', 'TZ'];
 const SIGNALS = { SIGHUP: 1, SIGINT: 2, SIGTERM: 15 };
+const TOOL_ENV = new Set(['DATABASE_URL', 'NODE_ENV', 'SKIP_ENV_VALIDATION']);
+const CHILD_GRACE_MS = 60000;
 
 class Stop extends Error {
   constructor(code, message) {
@@ -100,9 +108,9 @@ function parseArgs(argv) {
     if (flag === '--help' || flag === '-h') throw new Stop(0, USAGE);
     const v = value(i);
     if (flag === '--sha') opts.sha = v;
-    else if (flag === '--test') opts.tests.push(v);
+    else if (flag === '--test') opts.tests.push(testSpec(v));
     else if (flag === '--out') opts.out = path.resolve(v);
-    else if (flag === '--schema-sql') opts.schemaSql = v;
+    else if (flag === '--schema-sql') opts.schemaSql = path.resolve(v);
     else if (flag === '--env') opts.env.push(v);
     else if (flag === '--timeout') opts.timeout = Number(v);
     else if (flag === '--work') opts.work = path.resolve(v);
@@ -116,8 +124,20 @@ function parseArgs(argv) {
   if (!Number.isFinite(opts.timeout) || opts.timeout <= 0) throw new Stop(2, '--timeout must be a positive number of seconds');
   for (const e of opts.env) {
     if (!/^[A-Za-z_][A-Za-z0-9_]*=/.test(e)) throw new Stop(2, `--env ${e} is not NAME=value`);
+    const name = e.slice(0, e.indexOf('='));
+    if (TOOL_ENV.has(name)) throw new Stop(2, `--env ${name} is set by the tool and cannot be given`);
   }
+  if (opts.schemaSql && !fs.existsSync(opts.schemaSql)) throw new Stop(2, `--schema-sql ${opts.schemaSql} does not exist`);
   return opts;
+}
+
+function testSpec(spec) {
+  const at = spec.indexOf(':');
+  const src = path.resolve(at < 0 ? spec : spec.slice(0, at));
+  const dest = path.normalize(at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1));
+  if (path.isAbsolute(dest) || dest === '..' || dest.startsWith(`..${path.sep}`)) throw new Stop(2, `test destination ${dest} is outside the export`);
+  if (!fs.existsSync(src)) throw new Stop(2, `test file ${src} does not exist`);
+  return { src, dest };
 }
 
 function assertLoopback(url) {
@@ -149,14 +169,15 @@ function main() {
   fs.mkdirSync(opts.out, { recursive: true });
   const out = (name) => path.join(opts.out, name);
   const record = { sha: opts.sha, steps: [] };
-  const state = { child: null, containerId: null, cidfile: null, work: null, finishing: false };
+  const state = { children: new Map(), containerId: null, cidfile: null, dockerRunStarted: false, work: null, finishing: false };
 
-  const run = (cmd, args, { cwd, env, stdin, stdout, stderr, timeoutMs, group } = {}) => new Promise((resolve) => {
+  const run = (cmd, args, { cwd, env, stdin, stdout, stderr, timeoutMs, tag } = {}) => new Promise((resolve) => {
     const fds = [];
     const open = (f) => { const fd = fs.openSync(f, 'a'); fds.push(fd); return fd; };
     const stdio = [stdin === undefined ? 'ignore' : 'pipe', stdout ? open(stdout) : 'pipe', stderr ? open(stderr) : 'pipe'];
-    const child = spawn(cmd, args, { cwd, env: env || process.env, stdio, detached: Boolean(group) });
-    if (group) state.child = child;
+    const child = spawn(cmd, args, { cwd, env: env || process.env, stdio, detached: true });
+    let closed;
+    state.children.set(child, { tag, closed: new Promise((r) => { closed = r; }) });
     let text = '';
     let errText = '';
     if (child.stdout) child.stdout.on('data', (d) => { text += d; });
@@ -174,7 +195,8 @@ function main() {
     child.on('error', (err) => { errText += String(err); });
     child.on('close', (code, signal) => {
       if (timer) clearTimeout(timer);
-      if (group) state.child = null;
+      state.children.delete(child);
+      closed();
       for (const fd of fds) fs.closeSync(fd);
       resolve({ code: code === null ? 128 + (SIGNALS[signal] || 9) : code, stdout: text, stderr: errText, timedOut });
     });
@@ -190,6 +212,10 @@ function main() {
   const removeContainer = async () => {
     let id = state.containerId;
     if (!id && state.cidfile && fs.existsSync(state.cidfile)) id = fs.readFileSync(state.cidfile, 'utf8').trim();
+    if (!id && state.dockerRunStarted) {
+      record.removed = { id: null, dockerRunStarted: true };
+      process.stderr.write(`docker run was started but left no container id; look for label hooks.pg-test-driver=1 and name ${record.container.name}\n`);
+    }
     if (!id) return;
     const rm = await run(opts.docker, ['rm', '-fv', id], { stdout: out('container-rm.log'), stderr: out('container-rm.log') });
     const gone = (await run(opts.docker, ['inspect', id])).code !== 0;
@@ -200,11 +226,18 @@ function main() {
   const finish = async (code) => {
     if (state.finishing) return;
     state.finishing = true;
-    if (state.child) killGroup(state.child, 'SIGKILL');
+    for (const [child, { tag }] of state.children) if (tag !== 'docker run') killGroup(child, 'SIGKILL');
+    const grace = new Promise((r) => { setTimeout(r, CHILD_GRACE_MS).unref(); });
+    await Promise.race([Promise.all([...state.children.values()].map((c) => c.closed)), grace]);
+    for (const child of state.children.keys()) killGroup(child, 'SIGKILL');
     await removeContainer();
-    if (state.work) fs.rmSync(state.work, { recursive: true, force: true });
     record.exit = code;
-    fs.writeFileSync(out('run.json'), `${JSON.stringify(record, null, 2)}\n`);
+    try {
+      if (state.work) fs.rmSync(state.work, { recursive: true, force: true });
+      fs.writeFileSync(out('run.json'), `${JSON.stringify(record, null, 2)}\n`);
+    } catch (e) {
+      process.stderr.write(`${e.message}\n`);
+    }
     process.exit(code);
   };
 
@@ -216,10 +249,10 @@ function main() {
   }
 
   const stage = async () => {
-    const sha7 = opts.sha.slice(0, 7);
     const resolved = await run('git', ['-C', opts.website, 'rev-parse', '--verify', `${opts.sha}^{commit}`]);
     if (resolved.code !== 0) throw new Stop(2, `${opts.sha} is not a commit in ${opts.website}`);
     record.sha = resolved.stdout.trim();
+    const sha7 = record.sha.slice(0, 7);
 
     state.work = fs.mkdtempSync(path.join(opts.work, `pgtd-${sha7}-`));
     const exportDir = path.join(state.work, 'export');
@@ -233,14 +266,9 @@ function main() {
     }));
 
     const dests = [];
-    for (const spec of opts.tests) {
-      const at = spec.indexOf(':');
-      const src = at < 0 ? spec : spec.slice(0, at);
-      const dest = at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1);
+    for (const { src, dest } of opts.tests) {
       const abs = path.resolve(exportDir, dest);
-      if (!abs.startsWith(exportDir + path.sep)) throw new Stop(2, `test destination ${dest} is outside the export`);
       if (fs.existsSync(abs)) throw new Stop(2, `test destination ${dest} is a file the commit already has`);
-      if (!fs.existsSync(src)) throw new Stop(2, `test file ${src} does not exist`);
       fs.mkdirSync(path.dirname(abs), { recursive: true });
       fs.copyFileSync(src, abs);
       dests.push(path.relative(exportDir, abs));
@@ -249,7 +277,7 @@ function main() {
     let schema;
     if (opts.schemaSql) {
       schema = fs.readFileSync(opts.schemaSql, 'utf8');
-      record.schema = { from: path.resolve(opts.schemaSql) };
+      record.schema = { from: opts.schemaSql };
     } else {
       const pin = pinnedProjectUtils(fs.readFileSync(path.join(exportDir, 'pnpm-lock.yaml'), 'utf8'));
       const shown = await step('project-utils schema', run('git', ['-C', opts.projectUtils, 'show', `${pin}:prisma/schema.prisma`]));
@@ -265,8 +293,9 @@ function main() {
     state.cidfile = path.join(state.work, 'cid');
     record.container = { name };
     const password = crypto.randomBytes(12).toString('hex');
+    state.dockerRunStarted = true;
     const started = await step('docker run', run(opts.docker, ['run', '-d', '--name', name, '--cidfile', state.cidfile,
-      '--label', 'hooks.pg-test-driver=1', '-e', `POSTGRES_PASSWORD=${password}`, '-p', '127.0.0.1::5432', 'postgres:16']));
+      '--label', 'hooks.pg-test-driver=1', '-e', `POSTGRES_PASSWORD=${password}`, '-p', '127.0.0.1::5432', 'postgres:16'], { tag: 'docker run' }));
     const id = started.stdout.trim();
     if (!/^[0-9a-f]{64}$/.test(id)) throw new Stop(3, `docker run printed no container id: ${id}`);
     state.containerId = id;
@@ -291,7 +320,6 @@ function main() {
     const host = line.slice(0, sep);
     record.container.port = line;
     const databaseUrl = `postgresql://postgres:${password}@${host.includes(':') && !host.startsWith('[') ? `[${host}]` : host}:${line.slice(sep + 1)}/postgres`;
-    assertLoopback(databaseUrl);
 
     const env = {};
     for (const k of PASSED_ENV) if (process.env[k] !== undefined) env[k] = process.env[k];
@@ -300,10 +328,11 @@ function main() {
       const at = e.indexOf('=');
       env[e.slice(0, at)] = e.slice(at + 1);
     }
+    assertLoopback(env.DATABASE_URL);
 
     const vitest = await run(path.join(exportDir, 'node_modules', '.bin', 'vitest'), ['run', '--project', 'node',
       `--maxWorkers=${workerCap()}`, '--reporter=default', '--reporter=json', `--outputFile.json=${path.resolve(out('vitest.json'))}`, ...dests], {
-      cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000, group: true,
+      cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000,
     });
     record.steps.push({ step: 'vitest', code: vitest.code, timedOut: vitest.timedOut });
     return vitest.timedOut ? 124 : vitest.code;
