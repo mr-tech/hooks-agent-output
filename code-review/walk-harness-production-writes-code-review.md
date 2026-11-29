@@ -269,3 +269,23 @@ minute. Owner: QA Phase 2, which reads its own runs' stop reasons.
   profile against a loopback base); the architect's 3(iii) seeded-profile context; found-on-the-way item 4 (a held profile, once);
   Round 3's Assumption Not Checked (its own runs' stop reasons).
 - Fixer: after QA Phase 2, the two `pending review at 8545c8fc` markers. CR-7 is the handoff's (item 4).
+
+## Resumption State
+
+Written 2026-11-29T14:22Z for a `/clear` steering asked for (`/checkpoint`, prefix past 325K).
+
+- **Done:** Round 1 (`5fe0955c`, REJECTED) and its sub-entry (`3970bd50`, REJECTED); Round 2 (`9eff083f`, APPROVED_WITH_COMMENTS);
+  Round 3 (`07781013`, APPROVED_WITH_COMMENTS), the verdict in the header. CR-1, CR-2, CR-4, CR-6 resolved; CR-3 superseded; CR-7
+  deferred to `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` item 4; CR-5 LOW open, QA's to judge. Every verdict
+  sent (steering-hooks-cleanup; fixer for rejections). QA Phase 2 spawned on Round 3 (steering block 14:20:23Z).
+- **Next:** nothing until a message names this section: a QA test-only commit (a sub-entry of Round 3, scoped check that it touches
+  tests alone, `Reviewed-At` moves to it, result to QA) or a fixer round (a sub-entry or Round 4 by the delta's scope). On re-review,
+  re-run the captured attacks: `verification/walk-harness-production-writes/code-review/round-2-9eff083f/attack3.js` (clean, and
+  `ATTACK_PERSISTENT=1`) and `round-3-07781013/sweep.js`, in a `git archive` export of the new SHA with the shared
+  `tools/walk-harness/node_modules` linked in (README there has the usage). Steering's cap: a third code-review REJECTED caps the
+  chain (2 so far); gaps below HIGH then go to stated limits without a round.
+- **Tree:** record `master`, HEAD at this commit's parent `8325dfe0`; tool files unchanged since `07781013`. Nothing of mine
+  uncommitted or locally mutated. No branch.
+- **Unrecorded evidence:** none; every instrument and output cited is committed under `verification/walk-harness-production-writes/code-review/`.
+- **Scratchpad:** nothing to keep (exports and probe copies are reproducible from the committed instruments).
+- **Questions open:** none.
