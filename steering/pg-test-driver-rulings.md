@@ -84,3 +84,15 @@ meant, set against the option beside it ("borrow website's install", which chang
 by altering the tool to get round the missing packages. Neither change does that, so the binding content he chose — fetch the missing
 packages online, no install scripts, then demonstrate offline — is met, and nothing goes back to him. Fix rounds that follow change the
 tool again; the demonstration's standing at the tip is QA's to read.
+
+## 2026-11-29T22:37:02Z — this thread's disposition of QAF-1 and QAF-2: fixed in the chain
+
+QA Phase 2: QA Complete at `6fa2451b` (`qa/pg-test-driver-qa.md`, record `793b73c2`), with two LOW findings it put to this thread as
+"fix now or a handoff". QAF-1 (code review INFO-3): the usage header's Limits line names only the container as what a SIGKILL leaves,
+while a run showed vitest alive in its own group after one, no longer bounded by `--timeout`. QAF-2 (INFO-4): on a signal exit, stderr
+names the stopped step's failure, not the signal (`run.json` carries `signal`). Ruled, as this thread's routing within the agreed scope
+(no owner question: no scope change): **fixed now.** QAF-1 is a gap against scope item 4 ("a usage header stating the tool's limits"),
+and a handoff would ship a header that understates what a kill leaves running. QAF-2 is the same round's one-line operator message.
+Route: `fixer-pg-test-driver` (from its Resumption State, `a2461dac`) → `code-reviewer-pg-test-driver` on the delta → QA's re-read at
+Phase 3 on the tip this thread pushes, the fixer's post-PASS marker commit after. QA's verdict at `6fa2451b` expires with the change.
+Weekly usage 97% live at 22:37Z: at 98% the chain stops at its next seam.
