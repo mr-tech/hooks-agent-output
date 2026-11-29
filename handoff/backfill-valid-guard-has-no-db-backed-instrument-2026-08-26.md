@@ -123,3 +123,9 @@ obliged to create loses items silently — is recorded in the retrospective itse
 
 Item 3 was added on 2026-11-11 by `steering-queue-hooks` on the owner's selection; "neither item" and
 "both" above refer to Items 1 and 2 only.
+
+## Changelog
+
+| Date | Author | Change |
+|---|---|---|
+| 2026-11-29T22:50 | steering-hooks-cleanup | Trigger fired: the shared real-Postgres test driver was proposed and built (record tool, chain pg-test-driver, released at e693b242). By his selection (steering/hooks-cleanup-rulings.md, block 2026-11-29T18:12:29Z, 'leave it open'), this note stays Open; the driver does not touch backfillValid.ts. It is now the instrument a closure of item 1 would build on. |
