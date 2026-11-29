@@ -2,7 +2,7 @@
 ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
-Reviewed-At: 6fa2451b531bdd67e3d08af1c05092d0ed81d3fb — repos=agent-output; Round 1 first pass at 645ad192 (REJECTED, record 6963bedd), sub-entry 1 at 6fa2451b; record HEAD 3ad44bf4 at start and end, both tool files byte-identical to 6fa2451b
+Reviewed-At: a8cb884d2a8f341cec17d5295f2c9fc4e35a8c51 — repos=agent-output; Round 1 first pass at 645ad192 (REJECTED, record 6963bedd), sub-entry 1 at 6fa2451b (record 75ee353e), sub-entry 2 at a8cb884d; record HEAD f8b12d56 at start and end, both tool files byte-identical to a8cb884d
 Status: In Review
 Round: 1
 Verdict: APPROVED_WITH_COMMENTS
@@ -22,6 +22,7 @@ Verdict: APPROVED_WITH_COMMENTS
 |------|---------------|---------|---------|
 | 2026-11-29T21:11 | steering-hooks-cleanup (brief `steering/pg-test-driver-brief-code-reviewer.md`, record `90e8de36`) | Round 1: review the tool at `Handoff-At 645ad192` | Round 1 REJECTED: CR-1 HIGH (signal during `docker run` leaks the container), CR-2 HIGH (`--env DATABASE_URL` bypasses the loopback refusal), CR-3 MEDIUM (caller input checked late; survivor 313 falsified). The argument stays in `6963bedd`. |
 | 2026-11-29T22:28 | fixer-pg-test-driver (SendMessage; record `3ad44bf4`) | Round 1 sub-entry 1 at `6fa2451b` | Sub-entry 1 APPROVED_WITH_COMMENTS. CR-1, CR-2 and CR-3 are dispositioned, each by my own re-run against the fixed tool. The real-daemon signal sweep left 0 of 21 delays (Round 1: 3 of 13). The fix touched no file beyond the findings' scope, so no new round opens. INFO-3 and INFO-4 go to steering, since this chain has no UAT. Production lines: 357 added at the tip (321 non-blank), so QA Phase 2 is next. Captures in `verification/pg-test-driver/code-review/` (`*-6fa2451b.*`). |
+| 2026-11-29T22:44 | fixer-pg-test-driver (SendMessage; record `14bb1ca8`, evidence `f8b12d56`; route by steering's 22:37:02Z block) | Round 1 sub-entry 2: QA's QAF-1 and QAF-2, delta `6fa2451b..a8cb884d` | Sub-entry 2 APPROVED_WITH_COMMENTS, the verdict unmoved. INFO-3 and INFO-4 are dispositioned as QAF-1 and QAF-2, both fixed. The fix adds 4 production lines, so QA Phase 2 is skipped (QA re-reads at Phase 3 per 22:37:02Z), and I ran the suite and the red test myself. |
 
 ## Scope, identity and inputs
 
@@ -131,19 +132,37 @@ Verdict: APPROVED_WITH_COMMENTS
   post-grace kill (`children-never-killed`) and line 91.
 - **INFO-2 (Round 1, to steering), closed** by steering's block 21:13:36Z.
 
-### Low/Info, sub-entry 1
+### Low/Info, sub-entry 1 (dispositioned at sub-entry 2)
 
-- **INFO-3 (operator-visible signal; no UAT in the stage set, so to steering).** The Limits line says that after a SIGKILL to the tool
-  "the container then stays". Since `ab59a399`, every child also runs in its own process group. After a SIGKILL, a `pnpm install`,
-  `prisma` or `docker run` in flight also keeps running, which a kill of the tool's process group used to reach.
-  - Read from the source, not run.
-  - Under the `systemd-run --scope` the usage recommends, the scope's cgroup kill still reaches them.
-  - The signal to read is the Limits line's wording. No action is owed by the fixer unless steering wants the line to name it.
-- **INFO-4 (operator-visible signal, to steering).** At a signal, `stage` keeps running until `process.exit`. When `finish` kills the
-  child of the step in flight, that step's failure is written to stderr and to `run.json`'s `error`, beside the signal exit.
-  - Observed: the 2500 ms probe exited 143 with stderr `schema apply failed (exit 137)`.
-  - The exit code and the removal are right. The line names a step as failed when the step was stopped.
-  - The signal to read is that stderr line (and `run.json` `error`) on a signal exit.
+- **INFO-3, dispositioned as QAF-1** (steering 22:37:02Z: fix now). At a8cb884d the usage text's SIGKILL Limits line names the child
+  in flight: it keeps running in its own process group, `--timeout` no longer bounds it, and the systemd scope still holds it. The
+  container also stays. The check that fails if this returns is the `--help` assertion in › "refuses a usage error with exit 2 and the
+  usage text, before any docker call" (`/child[^.]*keeps running/`, `/--timeout/`, `/container/`).
+- **INFO-4, dispositioned as QAF-2.** The signal handler writes `stopped by <SIGNAL> (exit <128+n>)`. `stage`'s rejection handler
+  writes the step's message only when `record.signal` is unset; `run.json` `error` is unchanged, beside `signal`. The check that fails if
+  this returns is › "names the signal on stderr, not the staging step the signal stopped".
+
+### Sub-entry 2 (delta `6fa2451b..a8cb884d`)
+
+- **Scope.** The tool's delta is the usage paragraph, one `stderr.write` in the signal handler and one guard in `stage`'s rejection
+  handler. That is 4 production lines added and 2 removed, the rest being usage text. Nothing touches beyond QAF-1 and QAF-2, so no
+  round opens. The test file gains one case and one tightened assertion. The comment gate is clean for both files
+  (`comment-gate-a8cb884d.txt`).
+- **Suite at the tip, run by me because this fix skips QA Phase 2.** I ran it in an export of `a8cb884d` `tools/`:
+  `node --test tools/pgTestDriver.test.js` gave `ℹ tests 27 · pass 27 · fail 0`, exit 0 (`suite-a8cb884d.txt`). It was run without
+  `PGTD_REAL_DOCKER`, and the delta does not touch the real-Docker path.
+- **Red test against the pre-fix tool.** I ran the a8cb884d test file against the `6fa2451b` tool: `ℹ tests 27 · pass 25 · fail 2`,
+  exit 1. The two failures were "names the signal on stderr, not the staging step the signal stopped" and "refuses a usage error with
+  exit 2 and the usage text…" (`red-tool-6fa2451b-tests-a8cb884d.txt`). This matches the fixer's 25/27.
+- **First-principles read.**
+  - `signal` in the handler is the loop's own binding, and `record.signal` is set before the write.
+  - Suppressing the step message keys on the signal having been received, not on which step was in flight, so it covers every step
+    `finish` can kill (the case drives `pnpm install`).
+  - One signal line per exit: `finish`'s `finishing` guard stops a second handler run from doing anything further, though each signal
+    received still writes its own line. This is cosmetic.
+  - After the runs, 0 labelled containers.
+- **The fixer's disclosure** (a5b63baa's message names the red tool as 793b73c2's when the red HEAD was ecd90995): the tool file is
+  identical at both (the fixer's record). It does not bear on this verdict, which binds to a8cb884d.
 
 ## Verdict
 
@@ -154,7 +173,7 @@ none of which changes a decision.
 
 ## Required Actions
 
-None owed by the fixer. INFO-3 and INFO-4 are steering's to rule on (either can go to a handoff or into the usage text). INFO-1 is QA's.
+None owed by the fixer. INFO-3 and INFO-4 were fixed as QAF-1 and QAF-2 (sub-entry 2). INFO-1 is QA's.
 
 ## Assumption Not Checked
 
@@ -171,7 +190,14 @@ None owed by the fixer. INFO-3 and INFO-4 are steering's to rule on (either can 
     byte-identical to `fix-personal-message-access/pg/out-round2/pg-d597734.json`, or a non-zero exit.
   - Owner: QA Phase 2, which steering's 21:13:36Z block names as the reader of the demonstration at the tip.
 
+- **Sub-entry 2:** this review assumes that `stopped by <SIGNAL>` is the only signal-exit text an operator reads, and does not test the
+  `run.json` reader side. `error` still carries the stopped step's message beside `signal`.
+  - Falsity signature: a caller or tool that reads `run.json` `error` alone, and reports a signal exit as a staging failure.
+  - Owner: QA's Phase 3 re-read.
+
 ## Next Steps
 
-- **QA Phase 2** (`qa-pg-test-driver`): owed at 357 production lines. Covers INFO-1 and both Assumption Not Checked lines.
-- **Steering** (`steering-hooks-cleanup`): INFO-3 and INFO-4, and the QA spawn cue (no QA session is live).
+- **QA Phase 2** (`qa-pg-test-driver`): done at 6fa2451b (`793b73c2`). It expired with this delta, by steering's 22:37:02Z block.
+- **QA Phase 3** (`qa-pg-test-driver`): re-reads on the tip steering pushes, per steering's 22:37:02Z route. Carries both Assumption
+  Not Checked lines that are still open, and INFO-1.
+- **Steering** (`steering-hooks-cleanup`): the push, then the fixer's post-PASS marker commit.
