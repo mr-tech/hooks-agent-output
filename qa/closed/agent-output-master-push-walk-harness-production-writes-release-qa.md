@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Verified-At: 028b7892 — repos=agent-output; source tip 90a8bb2e (tools/ and README.md identical at 028b7892)
-Status: Release Verified
-Status-Detail: "Release-tip verdict for steering's push of the hooks record's master. It covers a pushed commit whose tools/, README.md and CLAUDE.md equal 90a8bb2e's (git diff --quiet 90a8bb2e <pushed> -- tools README.md CLAUDE.md, exit 0)."
+Status: Released
+Status-Detail: "Released: steering pushed the hooks record's master 1bfe8413..f4dbd512 (HEAD equals @{u}); git diff --quiet 90a8bb2e f4dbd512 -- tools README.md CLAUDE.md exit 0, so the pushed tree is the one this verdict covers."
 Phase: 3
 ---
 
@@ -29,6 +29,7 @@ carries the markers, QAF-1 as QA routed it, and the QAF-2 and QAF-3 usage senten
 | Date (UTC) | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T16:06 | `fixer-walk-harness-production-writes` (Phase 3 cue: source tip `90a8bb2e`, record `028b7892`) | Phase 3: the verdict at the tip steering pushes | Phase 3 Release Verified at `028b7892` (source `90a8bb2e`). The delta is the scope ruling's items alone. Suite untimed 111/106/0/5 skipped, timed 111/111, exit 0 each. The QAF-1 case is red under `548:\|\|`. 4 open handoffs match the trigger patterns, 0 fire. QAF-1 to QAF-3 resolved at the tip. |
+| 2026-11-29T16:09 | steering-hooks-cleanup | Document closed | Status: Released. Pushed `1bfe8413..f4dbd512` at 16:09Z, `HEAD` equals `@{u}`; `git diff --quiet 90a8bb2e f4dbd512 -- tools README.md CLAUDE.md` exit 0. Assumption Not Checked, read at the push: the record has no `.github`; `release-move.js --report` names one serving ref (`master`), no pair; of the 1173 paths the push carries, 0 are under `verification/017/` (the crontab's launcher briefs) and `tools/` equals the verified tree. Cron jobs run from this box's working tree, which the push does not change. No hook or scheduled job runs a pushed path. |
 
 ## Step 1b — open handoffs whose trigger names this verdict or this push
 
