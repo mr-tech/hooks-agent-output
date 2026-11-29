@@ -42,11 +42,15 @@ Writes: every non-GET the run makes is counted and listed with its host, from th
 and from a step's Node-side requests (context.request, page.request). A host is read lowercased with any
 trailing dot dropped. Any write to a production host (${PRODUCTION_HOSTS.join(', ')} or a subdomain) is aborted
 before it leaves, on any run, and fails the run. On a production run (the base, or where it lands after
-redirects, is a production host) a write to Discord's API (${DISCORD_HOSTS.join(', ')} or a subdomain, /api/...)
-is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a
-3xx whose Location is a host a write there would be aborted for fails the run as a refused write. Not seen:
-a WebSocket frame (Pusher), a request a step makes outside Playwright, and a browser write's redirect hop:
-a 307 or 308 that carries a browser write onward is judged by the write's first URL alone.
+redirects, is a production host) any write to a Discord host (${DISCORD_HOSTS.join(', ')} or a subdomain), whatever
+its path, is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a
+3xx whose Location is a host a write there would be aborted for fails the run as a refused write. The guard
+rests on the harness's own route, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll, on the
+context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns null.
+Not seen: a WebSocket frame (Pusher); a browser write's redirect hop (a 307 or 308 that carries a browser write
+onward is judged by the write's first URL alone); code a step file runs outside the Playwright objects ctx hands
+it (its own require of http, https, net or child_process, or any process it starts) and a step's use of their
+private, underscore-named members.
 
 Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
 tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
@@ -116,10 +120,8 @@ function isProduction(url, hosts = PRODUCTION_HOSTS) {
   return !!host && hosts.some((h) => host === h || host.endsWith(`.${h}`));
 }
 
-function isDiscordApi(url) {
-  const host = hostOf(url);
-  if (!host || !DISCORD_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return false;
-  return /^\/api(\/|$)/.test(new URL(url).pathname);
+function isDiscordHost(url) {
+  return isProduction(url, DISCORD_HOSTS);
 }
 
 function checkPin(dir = HERE) {
@@ -320,14 +322,14 @@ async function runWalk(opts, internal = {}) {
       context = await browser.newContext(ctxOpts);
     }
 
-    const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordApi(url));
+    const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordHost(url));
     const guardWrite = (method, url, via) => {
       const blocked = isBlocked(url);
       const entry = { method, url, host: hostOf(url), via, at: new Date().toISOString(), aborted: blocked };
       result.writes.count += 1;
       result.writes.requests.push(entry);
       if (!blocked) return null;
-      const what = isProduction(url, prodHosts) ? 'a write to production' : "a write to Discord's API on a production run";
+      const what = isProduction(url, prodHosts) ? 'a write to production' : 'a write to a Discord host on a production run';
       return { kind: 'production-write', detail: `${method} ${url} aborted: ${what} (OQ-4: no standing word on scripted production writes)` };
     };
 
@@ -422,6 +424,19 @@ async function runWalk(opts, internal = {}) {
     };
     await withTimeout(readHeader(), opts.stepTimeout, 'the header read');
 
+    const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];
+    const withhold = (target, names, owner) => {
+      for (const name of names) {
+        target[name] = async () => {
+          throw new Error(`walk-harness refused: a step's ${owner}.${name}() would pass writes around the write guard`);
+        };
+      }
+    };
+    withhold(context, [...ROUTING, 'newCDPSession'], 'context');
+    context.browser = () => null;
+    context.on('page', (p) => withhold(p, ROUTING, 'page'));
+    for (const p of context.pages()) withhold(p, ROUTING, 'page');
+
     const ctx = {
       page,
       context,
@@ -510,7 +525,7 @@ async function main(argv) {
   return result.status === 'pass' ? 0 : 1;
 }
 
-module.exports = { REVIEW, USAGE, Refusal, parseArgs, hostOf, isProduction, isDiscordApi, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
+module.exports = { REVIEW, USAGE, Refusal, parseArgs, hostOf, isProduction, isDiscordHost, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(

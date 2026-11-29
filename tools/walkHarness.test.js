@@ -76,6 +76,14 @@ function handler(req, res) {
     res.writeHead(200, { 'content-type': 'text/plain' });
     return res.end('a'.repeat(3000));
   }
+  if (url.pathname === '/poster') {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    return res.end(html("<script>fetch('/api/thing?via=poster', { method: 'POST', body: '{}' })</script>"));
+  }
+  if (url.pathname === '/posts-seen') {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    return res.end(JSON.stringify(state.posts.length));
+  }
   if (url.pathname === '/text') {
     res.writeHead(200, { 'content-type': 'text/plain' });
     return res.end('plain words');
@@ -259,12 +267,15 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(harness.isProduction('https://WWW.Hooks.GG./x'), true);
     assert.strictEqual(harness.isProduction('not a url'), false);
     assert.strictEqual(harness.isProduction('http://127.0.0.2:1/', ['127.0.0.2']), true);
-    assert.strictEqual(harness.isDiscordApi('https://discord.com/api/v10/webhooks/1/t'), true);
-    assert.strictEqual(harness.isDiscordApi('https://canary.discord.com./api/x'), true);
-    assert.strictEqual(harness.isDiscordApi('https://discordapp.com/api'), true);
-    assert.strictEqual(harness.isDiscordApi('https://discord.com/apix'), false);
-    assert.strictEqual(harness.isDiscordApi('https://discord.com/channels/1'), false);
-    assert.strictEqual(harness.isDiscordApi('https://cdn.example.com/api/x'), false);
+    assert.strictEqual(harness.isDiscordHost('https://discord.com/api/v10/webhooks/1/t'), true);
+    assert.strictEqual(harness.isDiscordHost('https://canary.discord.com./api/x'), true);
+    assert.strictEqual(harness.isDiscordHost('https://discordapp.com/api'), true);
+    assert.strictEqual(harness.isDiscordHost('https://discord.com//api/v10/webhooks/1/t'), true);
+    assert.strictEqual(harness.isDiscordHost('https://discord.com/%61pi/v10/webhooks/1/t'), true);
+    assert.strictEqual(harness.isDiscordHost('https://discord.com/channels/1'), true);
+    assert.strictEqual(harness.isDiscordHost('https://notdiscord.com/api/x'), false);
+    assert.strictEqual(harness.isDiscordHost('https://discord.com.example/api/x'), false);
+    assert.strictEqual(harness.isDiscordHost('https://cdn.example.com/api/x'), false);
   });
 
   it('classifies Discord sign-in pages and human checks, and nothing else', () => {
@@ -839,7 +850,7 @@ describe('walk-harness write counter', () => {
     state.posts = [];
     const r = await harness.runWalk(opts(pageWrite(WEBHOOK), { base: 'http://hooks.gg' }), internal());
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
-    assert.match(r.stopReason.detail, /Discord's API/);
+    assert.match(r.stopReason.detail, /a Discord host on a production run/);
     assert.deepStrictEqual(state.posts, []);
   });
 
@@ -917,6 +928,69 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
     assert.deepStrictEqual(r.steps[0].observed, [201, 404]);
     assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.aborted]), [['POST', '127.0.0.1', false], ['POST', '127.0.0.1', false]]);
+  });
+
+  it("aborts a production run's write to a Discord host whatever its API path is spelled", async () => {
+    const seen = [];
+    for (const spelling of ['https://discord.com//api/v10/webhooks/1/tok', 'https://discord.com/%61pi/v10/webhooks/1/tok']) {
+      state.posts = [];
+      const r = await harness.runWalk(opts(pageWrite(spelling), { base: 'http://hooks.gg' }), internal());
+      seen.push([spelling, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.host, w.aborted])]);
+    }
+    assert.deepStrictEqual(seen, [
+      ['https://discord.com//api/v10/webhooks/1/tok', 'production-write', 0, [['discord.com', true]]],
+      ['https://discord.com/%61pi/v10/webhooks/1/tok', 'production-write', 0, [['discord.com', true]]],
+    ]);
+  });
+
+  it("refuses a step's route installs and removals, so a production write still meets the guard", async () => {
+    state.posts = [];
+    const har = path.join(tmp, `routes-${++n}.har`);
+    const steps = signedOutSteps(`{ id: 'routes', run: async (c) => {
+      const refused = [];
+      const later = await c.context.newPage();
+      const calls = [];
+      for (const [owner, o] of [['page', c.page], ['later', later], ['context', c.context]]) {
+        calls.push([owner + '.route', () => o.route('**/*', (r) => r.continue())]);
+        calls.push([owner + '.routeFromHAR', () => o.routeFromHAR(${JSON.stringify(har)}, { update: true })]);
+        calls.push([owner + '.routeWebSocket', () => o.routeWebSocket('**/*', (ws) => ws.connectToServer())]);
+        calls.push([owner + '.unroute', () => o.unroute('**/*')]);
+        calls.push([owner + '.unrouteAll', () => o.unrouteAll()]);
+      }
+      calls.push(['context.newCDPSession', () => c.context.newCDPSession(c.page)]);
+      for (const [name, call] of calls) await call().then(() => {}, (e) => { if (/^walk-harness refused/.test(e.message)) refused.push(name); });
+      await later.close();
+      return { pass: true, observed: refused }; } }, ${WRITER}`);
+    const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
+    assert.deepStrictEqual(state.posts, []);
+    const names = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];
+    assert.deepStrictEqual(r.steps[0].observed, [...['page', 'later', 'context'].flatMap((o) => names.map((m) => `${o}.${m}`)), 'context.newCDPSession']);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+  });
+
+  it("gives a step no second context: context.browser() is null, so its writes cannot leave unguarded", async () => {
+    state.posts = [];
+    const steps = signedOutSteps(`{ id: 'second', run: async (c) => {
+      const seen = [c.context.browser() === null, c.page.context().browser() === null];
+      const b = c.context.browser();
+      if (b) { const c2 = await b.newContext(); await c2.request.post('http://127.0.0.2:' + new URL(c.base).port + '/api/second', { data: 'x' }); await c2.close(); }
+      return { pass: true, observed: seen }; } }`);
+    const r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
+    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(r.steps[0].observed, [true, true]);
+  });
+
+  it("gives a step no CDP session to open a page around the guard", async () => {
+    state.posts = [];
+    const steps = signedOutSteps(`{ id: 'cdp', run: async (c) => {
+      let s;
+      try { s = await c.context.newCDPSession(c.page); } catch (e) { return { pass: true, observed: e.message.slice(0, 20) }; }
+      await s.send('Target.createTarget', { url: c.url('/poster') });
+      for (let i = 0; i < 50 && (await c.getJson('/posts-seen')).body === 0; i++) await new Promise((r) => setTimeout(r, 100));
+      return { pass: true, observed: 'opened' }; } }`);
+    const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
+    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(r.steps[0].observed, 'walk-harness refused');
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {
