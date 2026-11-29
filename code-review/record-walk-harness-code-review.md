@@ -2,7 +2,7 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "f591102 — repos=agent-output; Round 1 sub-entry over the QAF-6/7 delta 436ca7c..f591102 -- tools, unchanged at record HEAD 5144793"
+Reviewed-At: "17fe01ba — repos=agent-output; Round 1 sub-entry over the marker delta f591102..17fe01ba -- tools, unchanged at record HEAD 6db2dd21"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -30,6 +30,7 @@ Verdict: APPROVED
 | 2026-11-29T03:31 | fixer-record-walk-harness (message), document at `8bf0199` | CR-5 header delta at `e8971d5` | Round 1 sub-entry: APPROVED. CR-5 is a stated limit, the delta is header text only, and the `--help` assertion was red at `794f0c7`. Production lines: 3 this delta; the largest is 686. |
 | 2026-11-29T04:39 | fixer-record-walk-harness (message), document at `ab2c156` | QAF-4/5 delta at `436ca7c` | Round 1 sub-entry: APPROVED. QAF-4 confirmed by `holder-probe.js` (old tree null, new tree pid), and it closes this review's falsified Assumption Not Checked. QAF-5 is test-only. Production lines: 5 this delta; the largest is 686. |
 | 2026-11-29T06:31 | fixer-record-walk-harness (message), document at `5144793` | QAF-6/7 delta at `f591102` | Round 1 sub-entry: APPROVED. QAF-6 is test-only (the fake holder's exit traced at 3 ms; 200/200 at the fix). QAF-7's limbs are each shown red live. One INFO (module-scope step state). Production lines: 12 this delta; the largest is 686. |
+| 2026-11-29T07:56 | steering-hooks-cleanup (message) | Marker delta at `17fe01ba` | Round 1 sub-entry: APPROVED. Markers only (3 lines), no test reads them. One LOW note: the README row still says "pending review". Production lines: 3 this delta; the largest is 686. |
 
 ## Scope of this round
 
@@ -323,9 +324,15 @@ The oracle is the live site, as in Round 1.
 - **QAF-6**: the class (a fake holder that dies before it is read) is gone. The check is `holder-repeat.py` at `f591102`, 200/200, and H25–H27 KILLED.
 - **QAF-7**: the class (an address walk that passes when the default already shows the good address) is gone. The checks are W2's start-avatar limb and W4's change limb, each shown red by its own live control.
 
+## Round 1 sub-entry: review markers at `17fe01ba`
+
+**Stage start**: steering's message naming the delta `f591102..17fe01ba -- tools`. The fixer's account is in `implementation/record-walk-harness-implementation.md` at `6db2dd21`, whose `Handoff-At` still reads `f591102`, since the marker commit carries no handoff of its own. QA Complete at `f591102` is in `qa/record-walk-harness-qa.md` at `b7859e1e`. `git diff --numstat f591102..17fe01ba -- tools README.md` gives 1/1 in each of `walk-harness.js`, `steps/access-two-account.js` and `steps/editor-signed-out.js`. `git diff -U0` shows exactly the three marker lines: `REVIEW` and both step files' `review` fields, from `'pending review at cca9ef4b'` to `'reviewed'`. No other line changes. No test reads the marker's value: `git grep -n -E "pending review|REVIEW|review:" 17fe01ba -- tools/walkHarness.test.js` gives 0 hits, and the `--help` case matches only `/^Review state: /`. `git diff --stat 17fe01ba..HEAD -- tools README.md` is empty (HEAD `6db2dd21`). This follows the precedent `05a4a05`, which changed markers only. **Production lines**: 3 this delta. The largest is 686.
+
+LOW Round 1 note (README text, no finding ID; it holds nothing): `README.md` at `17fe01ba`, the `walk-harness/walk-harness.js` row in the tools table, still reads "(pending review; skip it until its `REVIEW` constant reads `reviewed`)". The constant now reads `reviewed`, so the conditional still sends a reader the right way, but the parenthesis states a state that is no longer true. The enumeration, `git grep -n "pending review" 17fe01ba -- tools README.md`, gives 1 hit, this row. Its blind spot is other wordings of an unreviewed state. It is a one-line change in the chain's own `README.md` path, and steering's push may carry it or leave it. It does not move this verdict.
+
 ## Verdict
 
-**Status**: APPROVED (Round 1 sub-entry at `f591102`). Earlier verdicts: APPROVED at `436ca7c`; APPROVED at `e8971d5`; APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
+**Status**: APPROVED (Round 1 sub-entry at `17fe01ba`). Earlier verdicts: APPROVED at `f591102`; APPROVED at `436ca7c`; APPROVED at `e8971d5`; APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
 **Rationale**: every finding is dispositioned. CR-1 to CR-3, QAF-1 to QAF-4 and QAF-6 to QAF-7 are eliminated, and CR-4 is fixed on the Node side. CR-5 and the browser redirect hop are stated limits, as steering ruled. QAF-5 is test-only and QA's. No finding remains open.
 
 ## Required Actions
@@ -341,6 +348,7 @@ None. Every finding is dispositioned (sub-entries above).
 
 ## Next Steps
 
-- **QA**: `qa-record-walk-harness` is live. Its refresh pass runs at `f591102` on this approval, which is sent to QA by message. No spawn cue goes to steering.
+- **QA**: QA Complete at `f591102` (`qa/record-walk-harness-qa.md` at `b7859e1e`). The marker delta over it is reviewed above.
+- **Steering**: the push of the record's `master` at or after `17fe01ba` is steering's. Per its routing, this committed sub-entry is the receipt and no message is sent. The README note above is optional.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
 - **Fixer**: nothing owed.
