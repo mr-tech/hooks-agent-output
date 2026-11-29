@@ -579,9 +579,41 @@ None: a record tool. No product surface changes.
 
 ## Resumption State
 
-Spent. The checkpoint's "Next" (CR-4) is done at `1cc5148` (Test, CR-4), and QAF-1..3 after it at `794f0c7`. Nothing of
-mine is uncommitted. The `*.png` captures under `verification/record-walk-harness/cr4/` and `qaf/` stay untracked under the
-owner's media rule.
+Written at steering's checkpoint request (2026-11-29T06:49), idle at a seam.
+
+- **Done.** All seven items, plus every round since:
+  - Round 1 at `eeff6cb`;
+  - CR-4 at `1cc5148`;
+  - QAF-1..3 at `794f0c7`;
+  - CR-5 at `e8971d5`;
+  - QAF-4/5 at `436ca7c`;
+  - QAF-6/7 at `f591102`, the current `Handoff-At`.
+
+  Code review approved QAF-6/7 at `f591102` (`0c2c4e6f`), and QA's refresh 3 is running there now.
+- **Next, one of two:**
+  - **QA PASS.** The marker-only commit (Handoff, "After QA Phase 2 passes"): change `REVIEW` in
+    `tools/walk-harness/walk-harness.js` and the `review` field of both step files to `reviewed`. That is one commit,
+    following the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`). Then send steering its cue.
+  - **QA failure.** Read the new findings in `qa/record-walk-harness-qa.md`. A further property site needs steering's
+    ruling first; a defect or severity-floor case inside the scope goes ahead, with steering told. Then build as in the
+    rounds above.
+- **Method, for a new round:**
+  - Owed cases are red at the prior tip, in a `git archive` export of `tools/` with `node_modules` linked and the new test
+    file copied in.
+  - Controls go through `verification/record-walk-harness/controls-driver.py`, sharded in three, because
+    `mutation-run.py` refuses this record.
+  - Live production runs are reads only, signed out.
+  - Node-side targets stay on `127.0.0.1` and `127.0.0.2` (the seam).
+  - Write record documents only with the Edit tool (the record-write gate).
+  - Give every cited path its full form (`check-repo` LINKS), and read `check-repo` before each commit.
+  - Gate each source commit on a green timed run.
+  - `holder-repeat.py` (`qaf67/`) is the fake holder's repetition driver.
+- **Tree.** Branch `master`, HEAD `0c2c4e6f` (the reviewer's) when this was written; my last source commit is
+  `f591102`. Nothing of mine is uncommitted or mutated. The `*.png` captures under `verification/record-walk-harness/` stay
+  untracked under the owner's media rule.
+- **Scratchpad.** Emptied; nothing to keep.
+- **Questions out.** None open. My cap note to steering (QA Failed three times at the time) has no reply; steering
+  continued the chain.
 
 ## Changelog
 
@@ -597,3 +629,4 @@ owner's media rule.
 | 2026-11-29T03:30 | fixer-record-walk-harness | CR-5 (a stated limit on steering's ruling 03:26:13Z): the usage header's "Not seen:" names a method called through the prototype, at `e8971d5`, header only. The `--help` assertion was red at `794f0c7` (1 fail) and is green at `e8971d5`. Handed to code review at `e8971d5`. |
 | 2026-11-29T04:36 | fixer-record-walk-harness | QA's refresh Failed at `e8971d5` (QAF-4, QAF-5). Both fixed at `436ca7c`. QAF-4: a joined holder cmdline is read as space-separated; its case uses a real Playwright holder and was red at `e8971d5` (1 fail). QAF-5: cases for all 13 owed survivors. QA's owed mutants plus two holder controls: 16/16 killed. An unexplained flake of the fake-holder case, under three parallel shards, named as residue. Handed to code review at `436ca7c`. |
 | 2026-11-29T06:28 | fixer-record-walk-harness | QA's refresh 2 Failed at `436ca7c` (QAF-6, QAF-7, LOW). QAF-6: the fake holder exited 9 within ms, because Node read its flag as a bad option. That cause was found after a readiness wait (`7556117`, `450c3f5`) made the repetition worse. Fixed at `f591102` with the flag after `--`: 200 runs under load, 0 failing, against 17 at the base; holder mutants 3/3 killed. QAF-7: the editor walk's GOOD differs from the default avatar, and W4 asserts a change, at `7556117`. Live: shipped 8/8; cancel-at-W4 fails W4, W8 and W9; both new limbs controlled. The QAF-4/5 residue paragraph is corrected in place. Handed to code review at `f591102`. |
+| 2026-11-29T06:49 | fixer-record-walk-harness | Checkpoint at steering's request: Resumption State written (next: the marker-only commit after a QA PASS, or the next round's findings). |
