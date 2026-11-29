@@ -37,7 +37,7 @@ function handler(req, res) {
     res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
     return res.end('{"ok":true}');
   }
-  if (host === 'www.hooks.gg') {
+  if (host === 'www.hooks.gg' || host === 'alias.example') {
     res.writeHead(308, { location: `http://hooks.gg${url.pathname}${url.search}` });
     return res.end();
   }
@@ -93,7 +93,7 @@ function handler(req, res) {
 }
 
 const chromeArgs = () => [
-  `--host-resolver-rules=MAP www.hooks.gg 127.0.0.1:${port}, MAP hooks.gg. 127.0.0.1:${port}, MAP hooks.gg 127.0.0.1:${port}, MAP discord.com 127.0.0.1:${tlsPort}, MAP *.hcaptcha.com 127.0.0.1:${port}`,
+  `--host-resolver-rules=MAP alias.example 127.0.0.1:${port}, MAP www.hooks.gg 127.0.0.1:${port}, MAP hooks.gg. 127.0.0.1:${port}, MAP hooks.gg 127.0.0.1:${port}, MAP discord.com 127.0.0.1:${tlsPort}, MAP *.hcaptcha.com 127.0.0.1:${port}`,
   '--ignore-certificate-errors',
   '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable',
 ];
@@ -835,6 +835,15 @@ describe('walk-harness write counter', () => {
     const r = await harness.runWalk(opts(pageWrite(WEBHOOK), { base: 'http://hooks.gg' }), internal());
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
     assert.match(r.stopReason.detail, /Discord's API/);
+    assert.deepStrictEqual(state.posts, []);
+  });
+
+  it('reads a run whose base redirects to production as a production run', async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(pageWrite(WEBHOOK), { base: 'http://alias.example' }), internal());
+    assert.strictEqual(r.header.served.url, 'http://hooks.gg/');
+    assert.strictEqual(r.header.production, true);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
     assert.deepStrictEqual(state.posts, []);
   });
 
