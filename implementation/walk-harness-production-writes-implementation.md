@@ -274,6 +274,28 @@ Both are steering's to scope (`BLOCKED:` sent with the handoff).
   push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
 - **Held**: on steering's ruling on the two findings above.
 
+## Resumption State
+
+Written 2026-11-29T09:51Z for a `/clear` steering asked for (prefix past its threshold).
+
+- **Next act:** read steering's ruling on the two findings, `steering/walk-harness-production-writes-rulings.md`, block
+  2026-11-29T09:50:59Z (record `ec84bef4`; its commit subject reads "relative Node-side send in sc[ope]…"), and act on it. Where
+  it rules finding 1 in scope: the change in `api.fetch` is to send the URL the guard judged when `target` is a string
+  (`send(isUrl ? url : target, …)` on both the GET and the write path), with a case that asserts the relative write reaches
+  `127.0.0.2` (`state.posts` holds `POST 127.0.0.2/api/rel`) seen red at `cb3c25f2` first, a negative control for it run through
+  `verification/walk-harness-production-writes/controls-driver.py`, and the GET-path change compared against the base. Then
+  re-commit, set `Handoff-At`, flip `Status` back from `Blocked`, and send steering the spawn cue for code review. Follow the
+  block for finding 2.
+- **Done:** items 1–5 built and committed (`5d247eda`, `cb3c25f2`); the red run, the green runs, 73 controls, mutant-gen and
+  reruns recorded (Test section); the document at `c2a16d2d`, the cited verification files at `eae416eb`. `BLOCKED:` sent to
+  `steering-hooks-cleanup` 09:49Z (msg `49d77961`); answered by the block above.
+- **Tree:** record `master`, HEAD `ec84bef4` at writing (steering's commit). No uncommitted or locally mutated file on the chain's
+  paths; nothing to restore.
+- **Unrecorded evidence:** none. The scratchpad holds the probes the Diagnosis names (`probe/`: `beacon.js`, `cdp.js`,
+  `first.js`, `popup2.js`, `fix.js`, `refresh2.js`, `order.js`, `cont.js`, `cont2.js`, `rel.js`), kept until run end. Their
+  outputs are quoted in the Diagnosis.
+- **Not yet done at run end:** the two tool files' markers go from `pending review at 8545c8fc` to `reviewed` after QA Phase 2.
+
 ## Changelog
 
 | Date | Change |
@@ -282,3 +304,4 @@ Both are steering's to scope (`BLOCKED:` sent with the handoff).
 | 2026-11-29T09:13 | Fix committed, `5d247eda`. |
 | 2026-11-29T09:45 | Controls read (73 runs on `5d247eda`); K37's gap closed by a new case, K07's clause removed, committed `cb3c25f2`; K37 and the new range's mutant rerun there, both killed. |
 | 2026-11-29T09:49 | Test, Verification, findings and Handoff written; Status `Blocked` on steering's ruling on the two findings; `Handoff-At: cb3c25f2`. |
+| 2026-11-29T09:51 | Resumption State written for a `/clear`; next act: steering's ruling, block 2026-11-29T09:50:59Z. |
