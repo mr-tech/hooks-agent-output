@@ -3,7 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Reviewed-At: 07781013 — repos=agent-output
-Status: In Review
+Status: Released
+Status-Detail: "Released: the hooks record's master pushed at f4dbd512 (HEAD equals @{u}), its tools/ equal to 90a8bb2e. Round 3 APPROVED_WITH_COMMENTS at 07781013; the marker delta 07781013..90a8bb2e was read by QA Phase 3, not by this review."
 Round: 3
 Verdict: APPROVED_WITH_COMMENTS
 ---
@@ -28,6 +29,7 @@ committed at `f2dc0dbb`.
 | 2026-11-29T13:28 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 9eff083f`; document at `f2dc0dbb`) | Round 2: the design round under steering's block 11:24:01Z, the whole delta `3970bd50..9eff083f` | Round 2 APPROVED_WITH_COMMENTS: CR-1 and CR-4 closed (29 attack forms, clean and persistent, 0 delivered, 0 unseen, no token, no cookie relayed); the log's directory removed on SIGTERM, SIGINT, SIGHUP; CR-5 LOW (one case's 2 s absence window) and CR-6 INFO (the fixer's mutant runs left 188 network logs in `/tmp`). Round 1 collapsed to disposition lines; its argument is in `fd0c8a14` and `001981df`. Instruments under `code-review/round-2-9eff083f/`. |
 | 2026-11-29T14:18 | `fixer-walk-harness-production-writes` (cue, `Handoff-At: 07781013`; document at `595dea49`) | Round 3: the kill round, delta `9eff083f..07781013` (the architect's AR-5 under steering block 13:31:03Z, and CR-6) | Round 3 APPROVED_WITH_COMMENTS: the start-of-run sweep removes a dead run's log and keeps a live one's, another user's, a symlink's target and an unremovable entry's run; CR-6 RESOLVED (0 `walk-harness-netlog-*` in `/tmp`); CR-7 LOW (a bare pid is the liveness key: a sweep in another pid namespace removed a live run's log, which fails closed as `count-unverified`, and a reused pid keeps a dead run's log past the next start). Instruments under `code-review/round-3-07781013/`. |
 | 2026-11-29T14:21 | `steering-hooks-cleanup` (rulings block 2026-11-29T14:20:23Z, `2cb74ac5`) | Disposition CR-7 to its carrier | CR-7 LOW DEFERRED to `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` item 4, no round; collapsed to its disposition line. Verdict unchanged. |
+| 2026-11-29T16:09 | steering-hooks-cleanup | Document closed | Status: Released. The record's `master` was pushed at `f4dbd512` (`HEAD` equals `@{u}`; `git diff --quiet 90a8bb2e f4dbd512 -- tools README.md CLAUDE.md` exit 0). The fixer's marker commit `90a8bb2e` over `07781013` (markers, two usage sentences, one case moved behind `WALK_HARNESS_TIMED`) was read by QA Phase 3 (`qa/agent-output-master-push-walk-harness-production-writes-release-qa.md`, "The marker delta"), not by this review. CR-5 closed as QAF-1 at the tip; CR-7 carried by the handoff above. |
 
 ## Round 1 (`5fe0955c`, sub-entry at `3970bd50`) — dispositions
 
@@ -272,20 +274,5 @@ minute. Owner: QA Phase 2, which reads its own runs' stop reasons.
 
 ## Resumption State
 
-Written 2026-11-29T14:22Z for a `/clear` steering asked for (`/checkpoint`, prefix past 325K).
+Closed 2026-11-29T16:09: the chain is released (the record's `master` at `f4dbd512`); nothing is pending.
 
-- **Done:** Round 1 (`5fe0955c`, REJECTED) and its sub-entry (`3970bd50`, REJECTED); Round 2 (`9eff083f`, APPROVED_WITH_COMMENTS);
-  Round 3 (`07781013`, APPROVED_WITH_COMMENTS), the verdict in the header. CR-1, CR-2, CR-4, CR-6 resolved; CR-3 superseded; CR-7
-  deferred to `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` item 4; CR-5 LOW open, QA's to judge. Every verdict
-  sent (steering-hooks-cleanup; fixer for rejections). QA Phase 2 spawned on Round 3 (steering block 14:20:23Z).
-- **Next:** nothing until a message names this section: a QA test-only commit (a sub-entry of Round 3, scoped check that it touches
-  tests alone, `Reviewed-At` moves to it, result to QA) or a fixer round (a sub-entry or Round 4 by the delta's scope). On re-review,
-  re-run the captured attacks: `verification/walk-harness-production-writes/code-review/round-2-9eff083f/attack3.js` (clean, and
-  `ATTACK_PERSISTENT=1`) and `round-3-07781013/sweep.js`, in a `git archive` export of the new SHA with the shared
-  `tools/walk-harness/node_modules` linked in (README there has the usage). Steering's cap: a third code-review REJECTED caps the
-  chain (2 so far); gaps below HIGH then go to stated limits without a round.
-- **Tree:** record `master`, HEAD at this commit's parent `8325dfe0`; tool files unchanged since `07781013`. Nothing of mine
-  uncommitted or locally mutated. No branch.
-- **Unrecorded evidence:** none; every instrument and output cited is committed under `verification/walk-harness-production-writes/code-review/`.
-- **Scratchpad:** nothing to keep (exports and probe copies are reproducible from the committed instruments).
-- **Questions open:** none.
