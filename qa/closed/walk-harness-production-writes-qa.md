@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Verified-At: 07781013 — repos=agent-output
-Status: QA Complete
-Status-Detail: "Phase 2 PASS at 07781013, three LOW findings routed (QAF-1 to the fixer's marker commit; QAF-2, QAF-3 to steering). Phase 3 owed at the tip steering pushes, after the fixer's marker commit."
+Status: Released
+Status-Detail: "Released: Phase 2 PASS at 07781013; QAF-1 to QAF-3 landed in the marker commit 90a8bb2e and were resolved by Phase 3 at that tip; the hooks record's master pushed at f4dbd512."
 Phase: 2
 ---
 
@@ -29,6 +29,7 @@ This is a post-implementation Phase 2 on a fixer chain: there was no Phase 1, by
 | Date (UTC) | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T15:47 | `steering-hooks-cleanup` (brief `steering/walk-harness-production-writes-brief-qa.md`; stage start the code review's Round 3 at `07781013`, `d9bc5949`) | Phase 2: QA at `07781013`, the refutation's probes, the webhook check both ways, AR-6, AR-7, the review's "For QA" items | Phase 2 QA Complete at `07781013`. Suite green 3 of 3 untimed, timed green, network-isolated. Sweep: 143 mutants of the chain's diff, 134 killed, 9 survived, all residues or equivalent. Refutation probe at the tip: 0 foreign webhook writes delivered in 3 contexts; red at `3970bd50`. Real profiles: 0 false unseen writes, positive control fires. QAF-1, QAF-2, QAF-3 LOW. |
+| 2026-11-29T16:09 | steering-hooks-cleanup | Document closed | Status: Released. QAF-1 to QAF-3 landed in the marker commit `90a8bb2e` (steering block 15:51:16Z) and were resolved at the tip by Phase 3 (`qa/closed/agent-output-master-push-walk-harness-production-writes-release-qa.md`). The record's `master` was pushed at `f4dbd512` (`HEAD` equals `@{u}`). |
 
 ## Criteria assessed (recorded before execution)
 
