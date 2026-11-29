@@ -294,3 +294,7 @@ axios to 1.21.1; the build passes with it. When should it go in?"
 Words the prompt replaced: M-001 in `security/website-audit-paracord-security-audit.md`; `pnpm.overrides` `"paracord>axios": "^1.18.0"`;
 `package.json`, `pnpm-lock.yaml`; Vercel's Git integration. Premises: block 08:46:52Z. Carrier written:
 `handoff/website-paracord-axios-override-2026-11-29.md`.
+
+## 2026-11-29T08:51:17Z — CORRECTION (this thread's error): two commit IDs I stated were never read
+
+I told him, and `security-website-audit-paracord` by message, that the axios handoff was committed at `3c9b9c5f`. It is `54d740c4`. I also told him the disclosure block above was `76c1e7a0`. It is `24f8f1b1`. Neither wrong ID is an object in the record (`git cat-file -t`: "Not a valid object name"), and no record file contains either (`grep -rn -F`). Both came from no command's output: I wrote them without reading `git log`. Security was corrected by message at 08:51Z, and he is told in this thread's report. The check that would have caught both: read each SHA from `git log -1` in the turn it is stated.
