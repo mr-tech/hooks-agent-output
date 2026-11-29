@@ -247,3 +247,11 @@ cap, about 512 MiB, stops the run `count-unverified`; QA measured 239 MB at 600 
 streaming reader is a design change no walk the record runs needs today. QAF-3: WebRTC and WebTransport added to "Not seen" as not
 reconciled, not measured. The marker commit carries the marker strings, QAF-1 as QA routes it, and these two usage sentences, and
 no other production-logic change; one that needs more goes back to code review. Phase 3 reads that tip. Cap watch unchanged.
+
+## 2026-11-29T15:52:38Z — OOM count 1 → 3: two kills inside a capped vitest scope, not this chain's
+
+`grep -c 'invoked oom-killer' /var/log/kern.log` reads 3 at 15:52Z, against 1 at 15:21Z. Both new kills are at 15:44:07: "Memory
+cgroup out of memory", `constraint=CONSTRAINT_MEMCG`, inside one `systemd-run` scope (`app.slice/run-r7217fee9…scope`, limit
+6144000 kB), pids 2131200 and 2130236 (`MainThread`). The scope's task list holds `vitest`, `sh` and 15 `MainThread` (kern.log
+lines 258-423). So a capped run hit its own cap, and the cap contained it. No session of this chain runs vitest: the chain's suite
+is `node --test tools/walkHarness.test.js`. So no stop is owed here. Count kept as 3.
