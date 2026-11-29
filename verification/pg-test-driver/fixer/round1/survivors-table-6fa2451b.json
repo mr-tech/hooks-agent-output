@@ -1,0 +1,319 @@
+{
+ "sha": "6fa2451b531bdd67e3d08af1c05092d0ed81d3fb",
+ "repo": "/usr/local/bin/hooks/agent-output",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/round1/survivors-ab59a399.json",
+ "command": [
+  "node",
+  "--test",
+  "tools/pgTestDriver.test.js"
+ ],
+ "env": {},
+ "deps": [],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 150.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/round1/survivors-ab59a399.json",
+   "blob": "57851f4fcd907d44d95007402e46c1a1ce6b4518"
+  }
+ ],
+ "controls": {
+  "[]": {
+   "id": "control-1",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-control-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-control-1.stderr",
+   "seconds": 8.18,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 26,
+   "tests": [],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "pg-test-driver.js:91:num",
+   "run": "mutant-1",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 91,
+    "text": "const CHILD_GRACE_MS = 60000;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.09,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-1.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:136:<",
+   "run": "mutant-2",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "<",
+    "line": 136,
+    "text": "const src = path.resolve(at < 0 ? spec : spec.slice(0, at));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.57,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-2.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-2.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:136:num",
+   "run": "mutant-3",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 136,
+    "text": "const src = path.resolve(at < 0 ? spec : spec.slice(0, at));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.62,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-3.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-3.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:137:<",
+   "run": "mutant-4",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "<",
+    "line": 137,
+    "text": "const dest = path.normalize(at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.51,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-4.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-4.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:137:num",
+   "run": "mutant-5",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 137,
+    "text": "const dest = path.normalize(at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.34,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-5.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-5.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:138:if-false",
+   "run": "mutant-6",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 138,
+    "text": "if (path.isAbsolute(dest) || dest === '..' || dest.startsWith(`..${path.sep}`)) throw new Stop(2, `test destination ${dest} is outside the export`);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 8.59,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-6.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-6.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:138:||",
+   "run": "mutant-7",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "||",
+    "line": 138,
+    "text": "if (path.isAbsolute(dest) || dest === '..' || dest.startsWith(`..${path.sep}`)) throw new Stop(2, `test destination ${dest} is outside the export`);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 8.54,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-7.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-7.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:178:true",
+   "run": "mutant-8",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "true",
+    "line": 178,
+    "text": "const child = spawn(cmd, args, { cwd, env: env || process.env, stdio, detached: true });"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "leaves no child it started, nor that child's own child, alive after it exits on a signal"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 8.08,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-8.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-8.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:231:walk-first",
+   "run": "mutant-9",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "walk-first",
+    "line": 231,
+    "text": "await Promise.race([Promise.all([...state.children.values()].map((c) => c.closed)), grace]);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.27,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-9.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-9.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:231:walk-last",
+   "run": "mutant-10",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "walk-last",
+    "line": 231,
+    "text": "await Promise.race([Promise.all([...state.children.values()].map((c) => c.closed)), grace]);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.29,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-10.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-10.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:236:true:2",
+   "run": "mutant-11",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "true",
+    "line": 236,
+    "text": "if (state.work) fs.rmSync(state.work, { recursive: true, force: true });"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.35,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-11.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-11.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:335:num",
+   "run": "mutant-12",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 335,
+    "text": "cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000,"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 26,
+   "control_tests_run": 26,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.23,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-12.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r5-out/6fa2451b531bdd67e3d08af1c05092d0ed81d3fb-20261129T221854Z-p3063522-mutant-12.stderr"
+  }
+ ],
+ "score": "3 of 12 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; survivors-ab59a399.json (blob 57851f4fcd907d44d95007402e46c1a1ce6b4518))"
+}

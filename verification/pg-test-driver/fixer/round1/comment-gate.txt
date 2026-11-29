@@ -1,0 +1,16 @@
+comment-gate — agent-output
+  scope    named files only (1) — every comment in scope
+  files    1 named, tests included
+  skipped  outside root, extension outside EXT, missing, test files without --tests
+
+  clean — every comment present is one a tool consumes.
+
+exit=0
+comment-gate — agent-output
+  scope    named files only (1) — every comment in scope
+  files    1 named, tests included
+  skipped  outside root, extension outside EXT, missing, test files without --tests
+
+  clean — every comment present is one a tool consumes.
+
+exit=0

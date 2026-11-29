@@ -1,0 +1,110 @@
+[
+ {
+  "id": "pg-test-driver.js:91:num",
+  "file": "tools/pg-test-driver.js",
+  "old": "60000",
+  "new": "60001",
+  "op": "num",
+  "line": 91,
+  "text": "const CHILD_GRACE_MS = 60000;"
+ },
+ {
+  "id": "pg-test-driver.js:136:<",
+  "file": "tools/pg-test-driver.js",
+  "old": "ve(at < 0 ? s",
+  "new": "ve(at <= 0 ? s",
+  "op": "<",
+  "line": 136,
+  "text": "const src = path.resolve(at < 0 ? spec : spec.slice(0, at));"
+ },
+ {
+  "id": "pg-test-driver.js:136:num",
+  "file": "tools/pg-test-driver.js",
+  "old": "t < 0 ? s",
+  "new": "t < 1 ? s",
+  "op": "num",
+  "line": 136,
+  "text": "const src = path.resolve(at < 0 ? spec : spec.slice(0, at));"
+ },
+ {
+  "id": "pg-test-driver.js:137:<",
+  "file": "tools/pg-test-driver.js",
+  "old": "ze(at < 0 ? p",
+  "new": "ze(at <= 0 ? p",
+  "op": "<",
+  "line": 137,
+  "text": "const dest = path.normalize(at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1));"
+ },
+ {
+  "id": "pg-test-driver.js:137:num",
+  "file": "tools/pg-test-driver.js",
+  "old": "t < 0 ? p",
+  "new": "t < 1 ? p",
+  "op": "num",
+  "line": 137,
+  "text": "const dest = path.normalize(at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1));"
+ },
+ {
+  "id": "pg-test-driver.js:138:if-false",
+  "file": "tools/pg-test-driver.js",
+  "old": "  if (pa",
+  "new": "  if (false && pa",
+  "op": "if-false",
+  "line": 138,
+  "text": "if (path.isAbsolute(dest) || dest === '..' || dest.startsWith(`..${path.sep}`)) throw new Stop(2, `test destination ${dest} is outside the export`);"
+ },
+ {
+  "id": "pg-test-driver.js:138:||",
+  "file": "tools/pg-test-driver.js",
+  "old": ") || d",
+  "new": ") && d",
+  "op": "||",
+  "line": 138,
+  "text": "if (path.isAbsolute(dest) || dest === '..' || dest.startsWith(`..${path.sep}`)) throw new Stop(2, `test destination ${dest} is outside the export`);"
+ },
+ {
+  "id": "pg-test-driver.js:178:true",
+  "file": "tools/pg-test-driver.js",
+  "old": "d: true })",
+  "new": "d: false })",
+  "op": "true",
+  "line": 178,
+  "text": "const child = spawn(cmd, args, { cwd, env: env || process.env, stdio, detached: true });"
+ },
+ {
+  "id": "pg-test-driver.js:231:walk-first",
+  "file": "tools/pg-test-driver.js",
+  "old": "[...state.children.values()]",
+  "new": "(Array.isArray([...state.children.values()]) ? [...state.children.values()].slice(0, 1) : [...state.children.values()])",
+  "op": "walk-first",
+  "line": 231,
+  "text": "await Promise.race([Promise.all([...state.children.values()].map((c) => c.closed)), grace]);"
+ },
+ {
+  "id": "pg-test-driver.js:231:walk-last",
+  "file": "tools/pg-test-driver.js",
+  "old": "[...state.children.values()]",
+  "new": "(Array.isArray([...state.children.values()]) ? [...state.children.values()].slice(-1) : [...state.children.values()])",
+  "op": "walk-last",
+  "line": 231,
+  "text": "await Promise.race([Promise.all([...state.children.values()].map((c) => c.closed)), grace]);"
+ },
+ {
+  "id": "pg-test-driver.js:236:true:2",
+  "file": "tools/pg-test-driver.js",
+  "old": "ce: true });",
+  "new": "ce: false });",
+  "op": "true",
+  "line": 236,
+  "text": "if (state.work) fs.rmSync(state.work, { recursive: true, force: true });"
+ },
+ {
+  "id": "pg-test-driver.js:335:num",
+  "file": "tools/pg-test-driver.js",
+  "old": " 1000,",
+  "new": " 1001,",
+  "op": "num",
+  "line": 335,
+  "text": "cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000,"
+ }
+]

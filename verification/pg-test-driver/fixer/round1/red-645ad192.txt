@@ -1,0 +1,214 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (623.309279ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (605.824234ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (642.515519ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (235.274195ms)
+  ✔ removes the container by its id and stops vitest on SIGTERM, SIGINT and SIGHUP, exiting 128 plus the signal (942.124065ms)
+  ✖ waits for a docker run in flight at a signal and removes the container by the id it then writes (135.908038ms)
+  ✖ says on stderr and in run.json when a docker run in flight at a signal left no container id (130.656422ms)
+  ✖ leaves no child it started alive after it exits on a signal (64.585308ms)
+  ✖ refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call (304.292075ms)
+  ✖ refuses an absent --schema-sql file with exit 2 before the export is installed (73.481593ms)
+  ✖ takes a --sha that names a branch with a slash, naming the container by the resolved commit (42.510085ms)
+  ✖ exits 3 with the error and still writes what it can when an unexpected error stops the staging (107.626044ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (316.671019ms)
+  ✔ stops before the schema when the lockfile resolves project-utils to no commit or to two (173.383008ms)
+  ✔ takes a relative --out, --work and --pnpm against the caller's directory, not the export's (296.151451ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (266.504962ms)
+  ✔ refuses a usage error with exit 2 and the usage text, before any docker call (304.170435ms)
+  ✖ refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export (114.591615ms)
+  ✔ says on stderr and in run.json when the container is still there after its removal (309.553156ms)
+  ✔ stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile (180.402429ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (250.37736ms)
+  ✔ runs vitest in a git archive export of the commit, installed offline with scripts ignored (309.104594ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (295.655438ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (72.218395ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (590.010726ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (309.949035ms)
+✖ pg-test-driver staging (7759.533941ms)
+﹣ pg-test-driver against a real docker daemon (0.05361ms) # SKIP
+ℹ tests 26
+ℹ suites 2
+ℹ pass 18
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7831.265592
+
+✖ failing tests:
+
+test at tools/pgTestDriver.test.js:313:3
+✖ waits for a docker run in flight at a signal and removes the container by the id it then writes (135.908038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   [
+  -     'rm',
+  -     '-fv',
+  -     'c0ffee0000000000000000000000000000000000000000000000000000000000'
+  -   ]
+  - ]
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:322:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ [ 'rm', '-fv', 'c0ffee0000000000000000000000000000000000000000000000000000000000' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:325:3
+✖ says on stderr and in run.json when a docker run in flight at a signal left no container id (130.656422ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /docker run was started but left no container id/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:333:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /docker run was started but left no container id/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:338:3
+✖ leaves no child it started alive after it exits on a signal (64.585308ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:349:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:352:3
+✖ refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call (304.292075ms)
+  AssertionError [ERR_ASSERTION]: DATABASE_URL=postgresql://u:p@10.1.2.3:5432/x
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:356:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:363:3
+✖ refuses an absent --schema-sql file with exit 2 before the export is installed (73.481593ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:367:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:372:3
+✖ takes a --sha that names a branch with a slash, naming the container by the resolved commit (42.510085ms)
+  AssertionError [ERR_ASSERTION]: ENOENT: no such file or directory, mkdtemp '/tmp/pgtd-world-RHLMWg/pgtd-feat/sl-XXXXXX'
+  
+  
+  3 !== 0
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:376:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:381:3
+✖ exits 3 with the error and still writes what it can when an unexpected error stops the staging (107.626044ms)
+  AssertionError [ERR_ASSERTION]: EACCES: permission denied, open '/tmp/pgtd-out-OQ2BkW/schema.sql'
+  node:fs:2413
+      return binding.writeFileUtf8(
+                     ^
+  
+  Error: EACCES: permission denied, open '/tmp/pgtd-out-OQ2BkW/run.json'
+      at Object.writeFileSync (node:fs:2413:20)
+      at finish (/usr/local/bin/hooks/agent-output/tools/pg-test-driver.js:207:8)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    errno: -13,
+    code: 'EACCES',
+    syscall: 'open',
+    path: '/tmp/pgtd-out-OQ2BkW/run.json'
+  }
+  
+  Node.js v24.14.0
+  
+  
+  1 !== 3
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:385:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:468:3
+✖ refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export (114.591615ms)
+  AssertionError [ERR_ASSERTION]: --test /tmp/pgtd-world-RHLMWg/absent.pg.test.ts
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:481:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1

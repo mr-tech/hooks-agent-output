@@ -1,0 +1,38 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (625.847861ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (623.490916ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (626.148618ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (234.611543ms)
+  ✔ removes the container by its id and stops vitest on SIGTERM, SIGINT and SIGHUP, exiting 128 plus the signal (924.675149ms)
+  ✔ waits for a docker run in flight at a signal and removes the container by the id it then writes (191.798868ms)
+  ✔ says on stderr and in run.json when a docker run in flight at a signal left no container id (135.765138ms)
+  ✔ leaves no child it started alive after it exits on a signal (69.48293ms)
+  ✔ refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call (93.977222ms)
+  ✔ refuses an absent --schema-sql file with exit 2 before the export is installed (31.988856ms)
+  ✔ takes a --sha that names a branch with a slash, naming the container by the resolved commit (298.531148ms)
+  ✔ exits 3 with the error and still writes what it can when an unexpected error stops the staging (101.660279ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (316.282716ms)
+  ✔ stops before the schema when the lockfile resolves project-utils to no commit or to two (182.674329ms)
+  ✔ takes a relative --out, --work and --pnpm against the caller's directory, not the export's (305.827395ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (269.115561ms)
+  ✔ refuses a usage error with exit 2 and the usage text, before any docker call (293.32264ms)
+  ✔ refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export (104.404023ms)
+  ✔ says on stderr and in run.json when the container is still there after its removal (310.557958ms)
+  ✔ stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile (180.444433ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (256.783023ms)
+  ✔ runs vitest in a git archive export of the commit, installed offline with scripts ignored (312.759466ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (304.276105ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (73.127176ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (590.590292ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (345.592545ms)
+✔ pg-test-driver staging (7870.36174ms)
+﹣ pg-test-driver against a real docker daemon (0.0586ms) # SKIP
+ℹ tests 26
+ℹ suites 2
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7944.769779
+exit=0

@@ -1,0 +1,248 @@
+[
+ {
+  "id": "exit-code-not-vitests",
+  "file": "tools/pg-test-driver.js",
+  "old": "return vitest.timedOut ? 124 : vitest.code;",
+  "new": "return 0;"
+ },
+ {
+  "id": "publish-all-interfaces",
+  "file": "tools/pg-test-driver.js",
+  "old": "'-p', '127.0.0.1::5432'",
+  "new": "'-p', '5432'"
+ },
+ {
+  "id": "name-not-per-run",
+  "file": "tools/pg-test-driver.js",
+  "old": "const name = `pgtd-${sha7}-${process.pid}`;",
+  "new": "const name = 'pgtd-fixed';"
+ },
+ {
+  "id": "remove-by-name",
+  "file": "tools/pg-test-driver.js",
+  "old": "['rm', '-fv', id]",
+  "new": "['rm', '-fv', record.container.name]"
+ },
+ {
+  "id": "no-removal-on-success",
+  "file": "tools/pg-test-driver.js",
+  "old": "    await removeContainer();",
+  "new": "    if (code !== 0) await removeContainer();"
+ },
+ {
+  "id": "error-path-skips-cleanup",
+  "file": "tools/pg-test-driver.js",
+  "old": "    process.stderr.write(`${e.message}\\n`);\n    finish(code);",
+  "new": "    process.exit(code);"
+ },
+ {
+  "id": "signal-skips-cleanup",
+  "file": "tools/pg-test-driver.js",
+  "old": "      finish(128 + n);",
+  "new": "      process.exit(128 + n);"
+ },
+ {
+  "id": "schema-failure-ignored",
+  "file": "tools/pg-test-driver.js",
+  "old": "    }));\n    const seq = await step(",
+  "new": "    }), () => true);\n    const seq = await step("
+ },
+ {
+  "id": "schema-from-head",
+  "file": "tools/pg-test-driver.js",
+  "old": "`${pin}:prisma/schema.prisma`",
+  "new": "`HEAD:prisma/schema.prisma`"
+ },
+ {
+  "id": "no-sequence-move",
+  "file": "tools/pg-test-driver.js",
+  "old": "stdin: `${schema}\\n${SEQUENCE_SQL}\\n`",
+  "new": "stdin: `${schema}\\n`"
+ },
+ {
+  "id": "sequence-read-unchecked",
+  "file": "tools/pg-test-driver.js",
+  "old": "if (seq.stdout.trim() !== SEQUENCE_EXPECTED)",
+  "new": "if (false)"
+ },
+ {
+  "id": "caller-sql-ignored",
+  "file": "tools/pg-test-driver.js",
+  "old": "if (opts.schemaSql) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "export-from-head",
+  "file": "tools/pg-test-driver.js",
+  "old": "'archive', '--output', tarball, record.sha]",
+  "new": "'archive', '--output', tarball, 'HEAD']"
+ },
+ {
+  "id": "export-is-working-tree",
+  "file": "tools/pg-test-driver.js",
+  "old": "run('git', ['-C', opts.website, 'archive', '--output', tarball, record.sha])",
+  "new": "run('tar', ['-c', '-f', tarball, '-C', opts.website, '.'])"
+ },
+ {
+  "id": "install-online",
+  "file": "tools/pg-test-driver.js",
+  "old": "'--frozen-lockfile', '--offline', '--ignore-scripts'",
+  "new": "'--frozen-lockfile', '--ignore-scripts'"
+ },
+ {
+  "id": "install-runs-scripts",
+  "file": "tools/pg-test-driver.js",
+  "old": "'--offline', '--ignore-scripts']",
+  "new": "'--offline']"
+ },
+ {
+  "id": "no-worker-cap",
+  "file": "tools/pg-test-driver.js",
+  "old": "`--maxWorkers=${workerCap()}`",
+  "new": "`--maxWorkers=${os.availableParallelism()}`"
+ },
+ {
+  "id": "all-projects",
+  "file": "tools/pg-test-driver.js",
+  "old": "['run', '--project', 'node',",
+  "new": "['run',"
+ },
+ {
+  "id": "tracked-dest-replaced",
+  "file": "tools/pg-test-driver.js",
+  "old": "if (fs.existsSync(abs)) throw",
+  "new": "if (false) throw"
+ },
+ {
+  "id": "any-address-is-loopback",
+  "file": "tools/pg-test-driver.js",
+  "old": "new Set(['127.0.0.1', '::1', '[::1]', 'localhost'])",
+  "new": "new Set(['127.0.0.1', '::1', '[::1]', 'localhost', '0.0.0.0'])"
+ },
+ {
+  "id": "env-inherited",
+  "file": "tools/pg-test-driver.js",
+  "old": "cwd: exportDir, env, stdout",
+  "new": "cwd: exportDir, env: { ...process.env, ...env }, stdout"
+ },
+ {
+  "id": "no-database-url",
+  "file": "tools/pg-test-driver.js",
+  "old": "DATABASE_URL: databaseUrl });",
+  "new": "});"
+ },
+ {
+  "id": "lock-accepts-two-commits",
+  "file": "tools/pg-test-driver.js",
+  "old": "if (commits.size !== 1) throw",
+  "new": "if (commits.size === 0) throw"
+ },
+ {
+  "id": "lock-accepts-none",
+  "file": "tools/pg-test-driver.js",
+  "old": "if (commits.size !== 1) throw",
+  "new": "if (commits.size > 1) throw"
+ },
+ {
+  "id": "pin-from-package-json",
+  "file": "tools/pg-test-driver.js",
+  "old": "pinnedProjectUtils(fs.readFileSync(path.join(exportDir, 'pnpm-lock.yaml'), 'utf8'))",
+  "new": "((s) => (/#([0-9a-f]{40})\"/.exec(s) || [])[1])(fs.readFileSync(path.join(exportDir, 'package.json'), 'utf8'))"
+ },
+ {
+  "id": "out-not-resolved",
+  "file": "tools/pg-test-driver.js",
+  "old": "opts.out = path.resolve(v);",
+  "new": "opts.out = v;"
+ },
+ {
+  "id": "work-not-resolved",
+  "file": "tools/pg-test-driver.js",
+  "old": "opts.work = path.resolve(v);",
+  "new": "opts.work = v;"
+ },
+ {
+  "id": "pnpm-not-resolved",
+  "file": "tools/pg-test-driver.js",
+  "old": "opts.pnpm = v.includes('/') ? path.resolve(v) : v;",
+  "new": "opts.pnpm = v;"
+ },
+ {
+  "id": "signal-leaves-vitest",
+  "file": "tools/pg-test-driver.js",
+  "old": "    for (const [child, { tag }] of state.children) if (tag !== 'docker run') killGroup(child, 'SIGKILL');\n",
+  "new": ""
+ },
+ {
+  "id": "no-final-loopback-check",
+  "file": "tools/pg-test-driver.js",
+  "old": "    assertLoopback(env.DATABASE_URL);\n",
+  "new": ""
+ },
+ {
+  "id": "no-wait-for-children",
+  "file": "tools/pg-test-driver.js",
+  "old": "    await Promise.race([Promise.all([...state.children.values()].map((c) => c.closed)), grace]);\n",
+  "new": ""
+ },
+ {
+  "id": "docker-run-killed-at-signal",
+  "file": "tools/pg-test-driver.js",
+  "old": "if (tag !== 'docker run') killGroup",
+  "new": "if (true) killGroup"
+ },
+ {
+  "id": "children-never-killed",
+  "file": "tools/pg-test-driver.js",
+  "old": "    for (const child of state.children.keys()) killGroup(child, 'SIGKILL');\n",
+  "new": ""
+ },
+ {
+  "id": "docker-run-untagged",
+  "file": "tools/pg-test-driver.js",
+  "old": ", 'postgres:16'], { tag: 'docker run' }));",
+  "new": ", 'postgres:16']));"
+ },
+ {
+  "id": "tool-env-accepted",
+  "file": "tools/pg-test-driver.js",
+  "old": "    if (TOOL_ENV.has(name)) throw",
+  "new": "    if (false) throw"
+ },
+ {
+  "id": "schema-sql-unchecked-at-parse",
+  "file": "tools/pg-test-driver.js",
+  "old": "  if (opts.schemaSql && !fs.existsSync(opts.schemaSql)) throw",
+  "new": "  if (false) throw"
+ },
+ {
+  "id": "test-src-unchecked-at-parse",
+  "file": "tools/pg-test-driver.js",
+  "old": "  if (!fs.existsSync(src)) throw",
+  "new": "  if (false) throw"
+ },
+ {
+  "id": "dest-escape-accepted",
+  "file": "tools/pg-test-driver.js",
+  "old": "  if (path.isAbsolute(dest) || dest === '..' || dest.startsWith(`..${path.sep}`)) throw",
+  "new": "  if (false) throw"
+ },
+ {
+  "id": "sha7-from-input",
+  "file": "tools/pg-test-driver.js",
+  "old": "const sha7 = record.sha.slice(0, 7);",
+  "new": "const sha7 = opts.sha.slice(0, 7);"
+ },
+ {
+  "id": "in-flight-not-reported",
+  "file": "tools/pg-test-driver.js",
+  "old": "    if (!id && state.dockerRunStarted) {",
+  "new": "    if (false) {"
+ },
+ {
+  "id": "run-json-write-unguarded",
+  "file": "tools/pg-test-driver.js",
+  "old": "    } catch (e) {\n      process.stderr.write(`${e.message}\\n`);\n    }",
+  "new": "    } catch (e) {\n      throw e;\n    }"
+ }
+]

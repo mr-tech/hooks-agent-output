@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Status: Active
-Status-Detail: "Handed off for code review at 645ad192 (tools/pg-test-driver.js, tools/pgTestDriver.test.js); QA Phase 2 follows (well over 20 production lines). No merge: the record's master; the push is steering's and deploys nothing. The tool carries its pending-review marker until QA Phase 2's verdict."
-Handoff-At: 645ad192c2c99bcda917243d016f67ba61200f61 — repos=agent-output; earlier 45076813, 1b57767d
+Status-Detail: "Code review Round 1 REJECTED at 645ad192 (CR-1, CR-2, CR-3); all three fixed and handed back for a Round 1 sub-entry at 6fa2451b. QA Phase 2 follows (well over 20 production lines). No merge: the record's master; the push is steering's and deploys nothing. The tool carries its pending-review marker until QA Phase 2's verdict."
+Handoff-At: 6fa2451b531bdd67e3d08af1c05092d0ed81d3fb — repos=agent-output; earlier 645ad192 (Round 1 REJECTED), 45076813, 1b57767d
 Origin-Chain: none
 ---
 
@@ -219,7 +219,9 @@ How each of the 33 survivors is dispositioned (line: what the mutant changes). T
   - 179 (three mutants): the exit code reported for a child killed by a signal. The tool's own exit on signal comes from the handler,
     which is asserted.
   - 267: the password's byte length.
-  - 313: the exit code for a non-`Stop` error; no reachable path raises one in the fake world.
+  - 313: the exit code for a non-`Stop` error. **Corrected in Round 1:** "no reachable path raises one in the fake world" was false. The
+    reviewer's probes reached it with an absent `--schema-sql` and with `--sha feat/slash` (CR-3). It was an argument without a run.
+    Those inputs are now refused or resolved before staging, and a case reaches line 313 (see "Code review Round 1").
 - **Residue, an input that does not occur:**
   - 238 and 239 (four mutants): a `--test` spec beginning with `:`.
   - 116: `--timeout` exactly 1 counted as refused (`<= 0` → `<= 1`).
@@ -275,10 +277,103 @@ At both commits, each case's full name and status are byte-identical to the runn
 `projectUtils 749606d…` and `removed {gone: true}`. Afterwards there were 0 containers and 0 `/tmp/pgtd-*` folders. The tool therefore
 replaces that runner's staging: the export, the schema, the sequence, the container and its removal.
 
+## Code review Round 1
+
+`code-review/pg-test-driver-code-review.md`, Round 1, REJECTED at `645ad192` (record `6963bedd`). All three findings are accepted:
+each was shown by a run, and I re-read the source and confirmed it.
+
+**CR-1, a signal during `docker run` leaks the container; untracked children outlive the tool.** Fixed in `ab59a399`:
+- `run` spawns every child detached, in its own process group, and registers it in `state.children` with a `closed` promise.
+- `finish` first SIGKILLs every registered group except one tagged `docker run`. It then waits up to 60 s (`CHILD_GRACE_MS`) for every
+  child to close, SIGKILLs whatever is left, and only then reads the id.
+- A `docker run` in flight therefore finishes writing its cidfile before the cidfile is read.
+- A `docker run` that was started but left no id is reported on stderr (with the label and name to search by) and in `run.json`
+  (`removed: {id: null, dockerRunStarted: true}`). The container is not removed blind by name.
+
+Updates to the release table in the Diagnosis:
+- Every child is now a tracked acquisition, released by its group kill in `finish`. Shown red with the release removed by
+  `signal-leaves-vitest` (re-targeted), `no-wait-for-children`, `docker-run-killed-at-signal` and `docker-run-untagged`.
+- The post-grace kill (`children-never-killed`) survives. Only a `docker run` still running after the full 60 s reaches it, so a case
+  would need a 60 s wait: **time-based residue**, like the readiness loop.
+
+**CR-2, `--env DATABASE_URL=…` defeats the loopback refusal.** Fixed in `ab59a399`:
+- `parseArgs` refuses, with exit 2 and the usage text, any `--env` named `DATABASE_URL`, `NODE_ENV` or `SKIP_ENV_VALIDATION`
+  (`TOOL_ENV`).
+- `assertLoopback` now runs on `env.DATABASE_URL` after the environment is built and immediately before vitest is spawned.
+- The usage text names the refused keys.
+
+**CR-3, caller input checked late or not at all.** Fixed in `ab59a399`, extended in `6fa2451b`:
+- `--schema-sql` and each `--test` source are resolved and checked for existence at parse time.
+- A destination that is absolute or leaves the export is refused at parse time. The absolute form was added in `6fa2451b`, after
+  survivors 138 ×2 showed no case drove it.
+- `sha7` is taken from the resolved commit, so `--sha feat/slash` runs and names the container `pgtd-<hex7>-<pid>`.
+- A tracked destination can only be checked once the export exists, and is still refused then.
+- `finish` guards its own writes, so an unexpected error exits 3 with its message instead of crashing on the `run.json` write.
+
+**Red first.** These changes were made to `tools/pgTestDriver.test.js` before the tool changed:
+- Seven new cases.
+- The missing-test refusal tightened to assert no pnpm call.
+
+Against the tool at `645ad192`, `ℹ tests 26 · pass 18 · fail 8`, exit 1 (`verification/pg-test-driver/fixer/round1/red-645ad192.txt`). The
+eight failing cases:
+- **In-flight `docker run`:** waits and removes the container by the id it then writes. It failed with `actual []`, zero `rm` calls,
+  as the review's falsity signature predicts. The fake holds the cidfile open by fd and waits on a go-file; there is no fixed wait.
+- **In-flight `docker run` that left no id:** reported on stderr and in `run.json`.
+- **No child left alive after a signal:** extended in `6fa2451b` to the child's own child, after survivor 178 (`detached: false`).
+- **`--env` naming one of the tool's three keys:** refused.
+- **Absent `--schema-sql`:** refused with no pnpm call.
+- **`--sha` naming a branch with a slash:** runs, and the container is named from the resolved commit.
+- **Unexpected error:** a prisma that makes `--out` read-only exits 3, with `EACCES` on stderr. This reaches line 313.
+- **Missing `--test` file:** refused with no pnpm call.
+
+**Green.**
+- `round1/green-1.txt`: 26/26 at `ab59a399`.
+- `round1/green-2-with-real.txt`: 27/27 with `PGTD_REAL_DOCKER=1`.
+- `round1/green-3.txt`: 26/26 at `6fa2451b`.
+- After every run, 0 containers labelled `hooks.pg-test-driver=1` and no `/tmp/pgtd-*` folder remained.
+
+**The reviewer's probes, re-run against the fixed tool** (`verification/pg-test-driver/code-review/*.js`, unedited; outputs in
+`round1/`):
+
+| Probe | At `645ad192` | At `ab59a399` | Output |
+|---|---|---|---|
+| `probe-real-signal.js`, real daemon, delays 0–150 ms | container left at 3 of 13 delays | left at 0 of 13; every exit 143 | `real-signal-sweep.txt`, `real-signal-<ms>.json` |
+| `probe-orphan.js` | pnpm alive after the tool exited | `pnpmAliveAfterToolExit: false` | `orphan.json` |
+| `probe.js` (a) `--env DATABASE_URL=…` | exit 0 | exit 2, vitest never ran | `probe.json` |
+| `probe.js` (b) absent `--schema-sql` | exit 3 | exit 2, naming the path | `probe.json` |
+
+**Controls.**
+- **Hand controls at `ab59a399`** (`round1/controls-ab59a399.json`, 41: the earlier 30 with `signal-leaves-vitest` and
+  `no-loopback-check` re-targeted at their moved lines, plus 11 new ones): 39 of 41 KILLED, the control running 26 tests
+  (`round1/controls-table-ab59a399.json`).
+  - `lock-accepts-none` survives as before: equivalent, on the run recorded earlier.
+  - `children-never-killed` survives: time-based residue, above.
+- **Generated mutants on the changed lines** (`mutant-gen.js --range 645ad192..ab59a399`, filtered to `tools/pg-test-driver.js`, which
+  drops the reviewer's three probe scripts the range picked up): 45. At `ab59a399`, 33 KILLED (`round1/generated-table-ab59a399.json`).
+  The 12 survivors were re-run at `6fa2451b` (`round1/survivors-table-6fa2451b.json`): 138 ×2 and 178 KILLED. **Final: 36 of 45
+  KILLED.**
+
+| Line | Mutant | Disposition |
+|---|---|---|
+| 91 | `CHILD_GRACE_MS` 60000 → 60001 | Time-based residue |
+| 136, 137 (×4) | `at < 0` → `<= 0` / `< 1` in `testSpec` | Residue: a `--test` spec beginning with `:`; the same forms as the earlier 238/239 |
+| 231 (×2) | the grace wait awaits only the first or last child | Equivalent: `stage` awaits every `run` before starting the next, so at most one child is in flight when `finish` runs. The in-flight cases drive a single child each (`docker run`, pnpm, vitest), and none moves. |
+| 236 | `rmSync` `force: false` | Equivalent, as before: the folder always exists at that point |
+| 335 | `timeout * 1000` → `1001` | Time-based residue, as before (306) |
+
+- **Sweep form:** each run was one sequential `mutation-run.py` process in a capped scope (RuntimeMaxSec 3500 / 900, MemoryMax 4G,
+  TasksMax 1000). No split, so no fan-out message was owed.
+- **Leftover processes:** none from any Round 1 run. The signal mutants no longer leak, because every child is now in a group the tool
+  kills. Checked with `ps -eo pid,ppid,lstart,args` after each run.
+
+**Comment gate:** clean for both files at `ab59a399` and `6fa2451b` (`round1/comment-gate.txt`).
+
 ## Handoff
 
-- **Handoff SHA:** `645ad192` (`tools/pg-test-driver.js` unchanged since `45076813`; the test file last changed in `645ad192`).
-- **Reviewer:** `code-reviewer-pg-test-driver`. Steering spawns it on this stage's cue; no reviewer is live yet, per the brief.
+- **Handoff SHA:** `6fa2451b` (`tools/pg-test-driver.js` last changed in `ab59a399`, the test file in `6fa2451b`). This is the Round 1
+  sub-entry. The earlier handoff was `645ad192`. At `6fa2451b` the tool is 357 lines and the test file 595 (`grep -c ''`); the Change
+  section's 328 and 469 are the counts at `645ad192`.
+- **Reviewer:** `code-reviewer-pg-test-driver`, live; handed back to it by SendMessage.
 - **After review:** QA Phase 2 (well over 20 production lines), then QA's verdict at the tip steering pushes.
 - **Merge:** none, since the work is on the record's `master`. The push is steering's and deploys nothing.
 - **Review marker:** the tool keeps its `pending review` marker until QA Phase 2's verdict.
@@ -289,3 +384,4 @@ replaces that runner's staging: the export, the schema, the sequence, the contai
 |---|---|---|
 | 2026-11-29T18:33 | fixer-pg-test-driver | Created. Tool and suite at `1b57767d` (first commit `b006456a`): red 13/13, then green 13/13, then 14/14 with real Docker; 27 negative controls killed. Demonstration blocked on the offline store; generated-mutant sweep awaiting steering's fan-out reply. |
 | 2026-11-29T21:01 | fixer-pg-test-driver | Store filled under his 19:51Z selection. The lockfile pin (`eeb4037f`) and relative paths (`45076813`) fixed, each seen red first. Demonstration green and identical to the runner's record at d597734 and 787bec5. Two sharded generated sweeps and a survivor re-run: 133 of 166 killed; the 33 survivors dispositioned. Cases closing survivors added at `545d98d3` and `645ad192`. Handed off at `645ad192`; Status Blocked → Active. |
+| 2026-11-29T22:22 | fixer-pg-test-driver | Code review Round 1 REJECTED at `645ad192`. CR-1, CR-2 and CR-3 fixed in `ab59a399` and `6fa2451b`: 8 cases red against `645ad192`, then 26/26 and 27/27 with real Docker; the reviewer's real-daemon probe leaves 0 of 13; hand controls 39/41; changed-line mutants 36/45, the survivors dispositioned. Survivor 313's earlier disposition corrected. Handed back at `6fa2451b`. |
