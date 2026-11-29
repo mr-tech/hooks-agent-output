@@ -1,0 +1,8 @@
+[
+ {
+  "id": "K39-relative-node-write-sent-raw",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      const res = await send(isUrl ? url : target, { ...options, maxRedirects: 0 });\n",
+  "new": "      const res = await send(target, { ...options, maxRedirects: 0 });\n"
+ }
+]

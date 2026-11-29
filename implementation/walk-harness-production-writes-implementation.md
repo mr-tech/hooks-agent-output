@@ -2,9 +2,9 @@
 ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
-Status: Blocked
-Status-Detail: "Handoff committed at cb3c25f2; held on steering's ruling on two findings outside the five items (section 'Found on the way'). Code review and QA Phase 2 owed."
-Handoff-At: cb3c25f2 — repos=agent-output
+Status: Active
+Status-Detail: "Handoff at 5fe0955c, after steering's ruling on the two findings (finding 1 built, finding 2 to a handoff). Code review and QA Phase 2 owed."
+Handoff-At: 5fe0955c — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
 
@@ -125,6 +125,7 @@ status and the `guild_id`. The probe listed the test channel's webhooks with the
 
 | File | Change |
 |---|---|
+| `tools/walk-harness/walk-harness.js` (`5fe0955c`) | `api.fetch` sends a string target's write to the URL the guard judged (`isUrl ? url : target`), so a relative write is sent against where the base landed; the GET path unchanged. |
 | `tools/walk-harness/walk-harness.js` | Production writes counted with `production: true` and let through; the OQ-4 text gone. A Discord write leaves only as a webhook execute, message edit or message delete whose webhook a `GET https://discord.com/api/v10/webhooks/<id>/<token>`, made just before it and not following redirects, answers with the test guild's `guild_id`; every other Discord write is refused (`refused-write`) and fails the run. A Node-side 3xx toward a Discord write that would be refused fails the run. Webhook tokens hidden as `<token>` in every recorded URL, refusal detail, the whole `result.json` and the stdout lines. The blank-page Fetch re-enable. Usage "Writes:" paragraph rewritten. New exports `DISCORD_API`, `webhookWrite`, `hideTokens`, `testGuildOf`; internal seams `discordHosts`, `discordApi` beside the existing `productionHosts` and `estatePath`. `REVIEW` marker `pending review at 8545c8fc`. |
 | `tools/walk-harness/steps/access-two-account.js` | The usage comment states the new rule (item 4); `review` marker `pending review at 8545c8fc`. No step changed. |
 | `tools/walkHarness.test.js` | The write-counter block and new cases: below. Fixture additions: a test-estate fixture, a loopback Discord API for the guild read, a third loopback host (`127.0.0.3`) as a Discord host for Node-side writes. |
@@ -227,18 +228,46 @@ mutant (`walk-harness.js:155:num`, `servers[0]` → `servers[1]`): KILLED (7) (`
 **At the handoff tree** (`cb3c25f2`): 91 tests, 87 pass, 0 fail, 4 skipped, exit 0 (`green/handoff-untimed.stdout`); the new case
 green 3 runs of 3 and red 2 of 2 under K37 before the commit.
 
+**The relative write (finding 1, `5fe0955c`).** The existing case "judges a step's relative Node-side write against where the base
+landed" is tightened, not duplicated (pattern-ladder rule), and retitled "…, and sends it there": it now also asserts the step observed
+`200` and the loopback production host received `POST 127.0.0.2/api/rel`. Red against `cb3c25f2` (`git archive` export of `tools/`,
+the tightened test file copied in, sha256 in `red/relative-send-test-file.sha256`, equal to the file at `5fe0955c`): **91 tests, 86
+pass, 1 fail, 4 skipped, exit 1**, the one failure that case on `'apiRequestContext.fe' !== 200` (`red/relative-send-at-cb3c25f2.*`).
+Green at the fix, 3 runs of 3: **91 tests, 87 pass, 0 fail, 4 skipped, exit 0** (`green/relative-send-run-1..3.*`). Negative control
+K39 (the write sent as the raw `target` again), on `5fe0955c` through `controls-driver.py` (`controls/rerun-k39.json`,
+`controls/out-rerun-k39/`): **KILLED** (1 failing, that case; exit 1); the driver's unmutated control 91 tests, 87 pass, 0 fail,
+exit 0. Timed suite not rerun: the change touches no time-based case.
+
 ## Verification
 
 | Gate | Result |
 |---|---|
-| Existing tests | the counts above: 83 cases at the base, 91 at `cb3c25f2`, exit 0 at both |
+| Existing tests | the counts above: 83 cases at the base, 91 at `cb3c25f2` and at `5fe0955c`, exit 0 at each |
 | Build | none: a Node script. `node --check` on the three changed `.js` files: ok |
-| Lint | `convention-check.js /usr/local/bin/hooks/agent-output --since=8545c8fc`: exit 0, 0 files examined; the three changed `.js` files SKIP "under a record repository — exempt from every check" (`green/convention-check.txt`), so test naming, fixed-wait candidates and eslint are **unchecked** by it; the record has no eslint config. Run directly: `comment-gate.js . --tests --files` over the three files, "clean"; the new titles checked against the ID-token class by `grep`, 0 hits. Fixed waits, by hand: the new cases add none; their waits are bounded condition polls (the server's write count, the `requestfailed` event), the pattern of the existing CDP case. |
+| Lint | `convention-check.js /usr/local/bin/hooks/agent-output --since=8545c8fc`: exit 0, 0 files examined; the three changed `.js` files SKIP "under a record repository — exempt from every check" (`green/convention-check.txt`), so test naming, fixed-wait candidates and eslint are **unchecked** by it; the record has no eslint config. Run directly: `comment-gate.js . --tests --files` over the three files, "clean"; the new titles checked against the ID-token class by `grep`, 0 hits. At `5fe0955c`: `convention-check.js --since=cb3c25f2` exit 0,
+the same SKIPs (`green/convention-check-5fe0955c.txt`); the change adds no comment; `node --check` ok. Fixed waits, by hand: the new cases add none; their waits are bounded condition polls (the server's write count, the `requestfailed` event), the pattern of the existing CDP case. |
 | Package manager | none run; the lockfile is unchanged. |
 
 ## User-visible flows
 
 None: the harness is a record tool run by agents; no product surface changes.
+
+### Finding 1, ruled in scope: the relative Node-side write
+
+**Cause.** `api.fetch` judged a relative string target against `siteOrigin` (where the base landed) but handed Playwright the raw
+string; the context has no `baseURL`, so `send('/api/rel', …)` threw `apiRequestContext.fetch: Invalid URL` and the result listed a
+write that never left. **Instrument:** the tightened case below, run against `cb3c25f2`: the step observed `'apiRequestContext.fe'`
+(its error, cut to 20 characters) where `200` was expected (`red/relative-send-at-cb3c25f2.stdout`).
+
+**Consumers of the sent URL.** The send's response alone: its status and `location` feed the hop check, which resolves `location`
+against `res.url()`, so the hop check sees the real response URL where before it saw none. Recorded `url`, the guard's verdict and the
+refusal detail already used the judged URL and are unchanged. For an absolute string target the sent URL is now its `new URL(…).href`
+form (scheme and host lower-cased, path normalised) rather than the raw string: the same request. A `Request` object target is sent as
+before.
+
+**Base against fix on the GET path.** Unchanged, deliberately: a relative GET is not a write, the guard judges nothing for it, and the
+ruling names the write. At the base and at the fix a relative GET throws the same `Invalid URL` to the step; not a regression, and not
+widened.
 
 ## Found on the way, outside the five items (not absorbed)
 
@@ -254,7 +283,9 @@ None: the harness is a record tool run by agents; no product surface changes.
    `AvoidCorsURLLoaderRestartOnRedirect` because Chromium aborts preflighted cross-origin redirects under Fetch interception. A
    production run passes no such switch, so this is the suite's fidelity, not the harness's. Present since `record-walk-harness`.
 
-Both are steering's to scope (`BLOCKED:` sent with the handoff).
+Both were steering's to scope (`BLOCKED:` sent with the handoff at `cb3c25f2`). **Ruled** (`steering/walk-harness-production-writes-rulings.md`,
+block 2026-11-29T09:50:59Z): finding 1 in scope, built at `5fe0955c` (Diagnosis, "Finding 1"; Test, "The relative write"); finding 2
+out of scope, routed to `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
 
 ## Process facts
 
@@ -263,20 +294,27 @@ Both are steering's to scope (`BLOCKED:` sent with the handoff).
   lifecycle's `rm` form; the files were mine and the paths relative to the record root. Disclosed here.
 - One background run was started with a trailing `&`, so its completion notice was the wrapper's; it was then waited on by pid
   (`wait-pid.py`).
-- Scratch probes, exports and the instrumented Playwright copy live in this session's scratchpad and are removed at run end.
+- Scratch probes, exports and the instrumented Playwright copy lived in the first session's scratchpad. **Correction:** the
+  Resumption State said they were kept until run end; after the `/clear` this session's scratchpad was empty, so the probe files the
+  Diagnosis names (`beacon.js` … `rel.js`) no longer exist. Their outputs stand only as quoted in the Diagnosis.
+- At `5fe0955c` the green runs ran the suite in the shared tree (no source edit; the suite only reads it); the red run and K39 ran in
+  `git archive` exports.
 
 ## Handoff
 
-- **SHA**: `cb3c25f2` (record `master`; the source tip; this document's commit follows it). Commits: `5d247eda`, `cb3c25f2`.
+- **SHA**: `5fe0955c` (record `master`; the source tip; this document's commit follows it). Commits: `5d247eda`, `cb3c25f2`,
+  `5fe0955c`. Code review starts here, never at `cb3c25f2` (the ruling).
 - **Reviews**: `code-reviewer-walk-harness-production-writes` (code review), then QA Phase 2 (`qa-walk-harness-production-writes`):
   the diff adds more than 20 production lines. Steering spawns both.
 - **Merges**: no merge: the chain's work is on `master`. Steering pushes the record's `master` after QA's Phase 3 at its tip; the
   push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
-- **Held**: on steering's ruling on the two findings above.
+- **Held**: no longer; steering's ruling (block 2026-11-29T09:50:59Z) acted on. Finding 2's handoff:
+  `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
 
 ## Resumption State
 
-Written 2026-11-29T09:51Z for a `/clear` steering asked for (prefix past its threshold).
+Written 2026-11-29T09:51Z for a `/clear` steering asked for (prefix past its threshold). **Spent** 2026-11-29T09:58Z: its next act
+was done (Changelog, 09:58); kept as history.
 
 - **Next act:** read steering's ruling on the two findings, `steering/walk-harness-production-writes-rulings.md`, block
   2026-11-29T09:50:59Z (record `ec84bef4`; its commit subject reads "relative Node-side send in sc[ope]…"), and act on it. Where
@@ -305,3 +343,4 @@ Written 2026-11-29T09:51Z for a `/clear` steering asked for (prefix past its thr
 | 2026-11-29T09:45 | Controls read (73 runs on `5d247eda`); K37's gap closed by a new case, K07's clause removed, committed `cb3c25f2`; K37 and the new range's mutant rerun there, both killed. |
 | 2026-11-29T09:49 | Test, Verification, findings and Handoff written; Status `Blocked` on steering's ruling on the two findings; `Handoff-At: cb3c25f2`. |
 | 2026-11-29T09:51 | Resumption State written for a `/clear`; next act: steering's ruling, block 2026-11-29T09:50:59Z. |
+| 2026-11-29T09:58 | Resumed on the ruling: finding 1 built (case tightened, red at `cb3c25f2`, green 3 of 3, K39 killed), committed `5fe0955c`; finding 2 routed to `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`; `Handoff-At: 5fe0955c`, Status `Active`. Resumption State marked spent. |

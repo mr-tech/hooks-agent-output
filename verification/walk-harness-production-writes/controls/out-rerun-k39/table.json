@@ -1,0 +1,26 @@
+{
+ "sha": "5fe0955c",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 91,
+  "pass": 87,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "K39-relative-node-write-sent-raw",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 91,
+   "pass": 86,
+   "fail": 1,
+   "failing": [
+    "judges a step's relative Node-side write against where the base landed, and sends it there"
+   ]
+  }
+ ]
+}
