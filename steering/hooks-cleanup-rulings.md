@@ -420,3 +420,12 @@ pointer). No chain in flight: `pg-test-driver` closed and released (`steering/pg
 retrospective `1d598eac`. Open question to him, put in plain text at 23:00Z: does item 3's scoping (carrier
 `handoff/record-tool-builds-chosen-2026-11-28.md`) start now or wait for the weekly reset (2026-12-02T09:00Z; weekly_all 97% live
 at 22:52Z). Record `master` at `7b7f233a` before this block.
+
+## 2026-11-29T23:03:12Z — resumed after the 23:02Z clear; weekly_all at 98%, closing
+
+Resumed on `steering-coordinator`'s message (23:02Z). `python3 ~/.claude/tools/plan-usage.py --json` at 23:02Z: `weekly_all` 98.0,
+`source` live, resets 2026-12-02T09:00Z. At 98% every chain checkpoints and closes and nothing is put to him meanwhile (steering.md,
+Usage gates). No chain is in flight, so nothing here stops. Item 3's scoping (carrier `handoff/record-tool-builds-chosen-2026-11-28.md`)
+waits for the reset. The question put to him at 23:00Z is overtaken by the gate and is not re-put. No cache-warm wake is armed while
+the gate stands, so idle wakes spend nothing. Not yet done: the rulings file is past 40 KB (44,296 bytes, `wc -c`) and has no
+`hooks-cleanup-standing.md`. That is owed at the next touch after the reset.
