@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate(() => navigator.sendBeacon('http://hooks.gg/api/beacon', 'x')); await c.page.waitForTimeout(1500).catch(() => {}); return { pass: true, observed: s }; } }] };

@@ -2,10 +2,10 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "1cc5148 — repos=agent-output; Round 1 sub-entry over the CR-4 delta eeff6cb..1cc5148 -- tools, unchanged at record HEAD 5b6af82"
+Reviewed-At: "794f0c7 — repos=agent-output; Round 1 sub-entry over the QAF-1..3 delta 1cc5148..794f0c7 -- tools, unchanged at record HEAD 2718dde"
 Status: In Review
 Round: 1
-Verdict: APPROVED
+Verdict: APPROVED_WITH_COMMENTS
 ---
 
 # Code Review: record-walk-harness
@@ -25,6 +25,7 @@ Verdict: APPROVED
 | 2026-11-29T02:18 | steering-hooks-cleanup (message) | CR-4 routing | Reconcile note, verdict at `eeff6cb` unmoved: CR-4 is ruled in this round (rulings block 2026-11-29T02:18:21Z, `c032dbff`). The QA spawn cue for `eeff6cb` is held by steering. The CR-4 delta is confirmed as a further Round 1 sub-entry, and the cue is re-sent at its SHA. |
 | 2026-11-29T02:40 | fixer-record-walk-harness (message), document at `5b6af82` | CR-4 delta at `1cc5148` | Round 1 sub-entry: APPROVED. CR-4 dispositioned: the Node-side hop is refused, and the re-attack's row 16 is now stopped. The browser hop is a stated limit. Red at `eeff6cb`: 3 AssertionError. Production lines: 16 this delta; the largest is 686. |
 | 2026-11-29T02:52 | steering-hooks-cleanup (message) | QA Failed at `1cc5148` | Reconcile note: QA failed `1cc5148` on QAF-1 to QAF-3 (`qa/record-walk-harness-qa.md` at `766aa89c`), all members of CR-1/CR-2's class that this review's re-attacks did not probe. Steering ruled them in this round, with the guard's bound stated (rulings block 2026-11-29T02:51:24Z, `8d906edf`). The APPROVED at `1cc5148` is overtaken by QA Failed, and the fixer's delta is reviewed as a further Round 1 sub-entry. |
+| 2026-11-29T03:25 | fixer-record-walk-harness (message), document at `2718dde` | QAF-1..3 delta at `794f0c7` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. QAF-1 to QAF-3 dispositioned: a re-attack from the bound blocked 9/9 forms, regression rows unchanged, red at `1cc5148` 6 fail. CR-5 LOW (a prototype route call) put to steering. Production lines: 27 this delta; the largest is 686. |
 
 ## Scope of this round
 
@@ -210,14 +211,58 @@ The input class of my re-attacks at `eeff6cb` and `1cc5148` was writes the page 
 
 So the sweeps passed their own rows and missed the rest of the class. The next sub-entry's probe adds these three forms, and also host-side encodings (`%2E`, IDNA, a userinfo `@`) and dot segments, on the bound steering stated at 02:51:24Z. Method observation for the retrospective: on a fixer route, the review's input class for a guard is derived from the guard's ruled property and the Playwright surface that `ctx` exposes, not from the fix's own cases.
 
+## Round 1 sub-entry: QAF-1 to QAF-3 confirmation at `794f0c7`
+
+**Stage start**: `implementation/record-walk-harness-implementation.md` at `2718dde`, `Handoff-At` `794f0c7`. The delta `1cc5148..794f0c7 -- tools` adds 27 and removes 12 lines in `walk-harness.js` and adds 81 and removes 7 in `walkHarness.test.js`. `git diff --stat 794f0c7..HEAD -- tools README.md` is empty at the start and at the end (HEAD `2718dde`). **Production lines**: 27 this delta. The largest of any round is 686, so QA Phase 2 stands. The bound judged is steering's of 02:51:24Z: every write through the browser or through the Playwright objects `ctx` hands a step, and what those objects lead to.
+
+**What the delta does**, read at `794f0c7`:
+- After the header read, `withhold` replaces `route`, `routeFromHAR`, `routeWebSocket`, `unroute`, `unrouteAll` and `newCDPSession` on the context with a throwing function. It does the same for the routing methods on every current page, and on every later page through `context.on('page')`.
+- `context.browser` returns null.
+- `isDiscordHost` (`isProduction(url, DISCORD_HOSTS)`) replaces the path test, so on a production run every non-GET to a Discord host is aborted.
+- The harness's own `newPage` and `newCDPSession` calls run before the withholding.
+
+**Re-attack**, this time with the input class derived from the bound rather than from the fix's cases (see "Missed by this review"). The new probe is `verification/record-walk-harness/code-review/attack-qaf.js`. It ran against a `git archive` export of `794f0c7`, in a capped scope, and exited 0. The run is `attack-qaf-run-1.out`, with each case under `attack-qaf-run-1/`. It makes browser requests only, and Chrome's resolver map sends every name (`MAP *`) to loopback fixtures.
+- **9 forms are blocked.** In each the fixture received nothing, with `stopped production-write` or the browser refusing the URL:
+  - a form POST navigation;
+  - `navigator.sendBeacon`;
+  - a `keepalive` fetch followed by navigating away;
+  - `route` on a page the step opens (it throws "walk-harness refused");
+  - `route` on a popup that `window.open` makes (it throws);
+  - the host `hooks%2Egg`;
+  - the fullwidth host `ｈooks.gg`;
+  - `user@hooks.gg` (Chrome's fetch refuses a URL with credentials, so no request is sent);
+  - `discord.com//api/…` on a production run.
+- **Regression**: `attack-write-guard-r1.js` re-run at `794f0c7` (`attack-qaf-regress-1.out`) matches its `1cc5148` run row for row. Rows 1–5 and 7–13 are blocked, the controls (rows 6 and 14) let their write through, row 15 is the stated browser-hop limit, and row 16 is blocked.
+
+**The fixer's evidence**: `qaf/red-at-1cc5148-standing.out` shows `tests 77`, `pass 67`, `fail 6`, with 6 `AssertionError` or `TypeError` lines (`grep -c`). The `TypeError` is the `isDiscordHost` unit case, a new export that does not exist at `1cc5148`. The four property cases fail on assertions, with the fixture receiving the write. The new cases' Node-side targets are `127.0.0.1` or `127.0.0.2`, or built from those bases. The comment gate is clean over both files, the ID-token sweep finds 0, and neither step file calls `browser()` (`grep -c` gives 0 each).
+
+**Dispositions**:
+- **QAF-1**: the class is gone for the routing API reached through the instance. The checks are in `tools/walkHarness.test.js`: the step-route refusal cases, which were red at `1cc5148`.
+- **QAF-2**: gone, because `context.browser()` is null. The second-context case in the same file was red at `1cc5148`.
+- **QAF-3**: gone, because every Discord host is blocked on a production run whatever the path. The doubled-slash and encoded-path cases there were red at `1cc5148`.
+- **`newCDPSession`**: the fixer's own site, withheld, with its case.
+
+CR-5 LOW Round 1
+**Security / residue**: Routing methods withheld on the instance are still reachable through the class prototype.
+- **Location**: `runWalk`'s `withhold` at `794f0c7`.
+- **Class**: A guard that removes a capability by overwriting instance properties leaves the same public method reachable as `Object.getPrototypeOf(x).<name>.call(x, …)`. It is also reachable through a page's prototype, since `withhold` acts on instances.
+- **Enumeration**: 2 prototypes (`BrowserContext` and `Page`) × 6 names. Measured once: `attack-qaf-run-1` row 10. `proto.route.call(c.context, '**/*', r => r.continue())` installed a route, the POST to `hooks.gg` reached the fixture, `writes` was empty, and the run gave `pass`. Not measured: the `Page` prototype and the other names, which follow from the same mechanism by reading. The predicate does not see a capability reached through `_`-named members, which the usage header already names.
+- **Magnitude**: an unmeasured hypothesis about reach. No step would do this by accident; it is deliberate circumvention, using public members only.
+- **Required Action**:
+  - **Preferred (structural)**: withhold the methods on the prototypes, `Object.getPrototypeOf(context)` and `Object.getPrototypeOf(page)`, once the harness's own route is in place. A prototype call then throws for every instance in the process. This is safe because the harness makes no further routing calls.
+  - **Minimum**: the usage header's "Not seen:" names deliberate circumvention through the classes' prototypes.
+  - **Case owed** (Preferred): a step calling `Object.getPrototypeOf(c.context).route.call(...)` must assert that the call throws "walk-harness refused" and that the fixture received nothing. At `794f0c7` the run passes and the fixture logs the POST.
+
+  The bound, as steering ruled it, admits "routes a step installs" and excludes only code outside the objects. This is another site of that property, so it is **put to steering** to choose between this round and a stated limit. It does not hold this verdict.
+
 ## Verdict
 
-**Status**: APPROVED (Round 1 sub-entry at `1cc5148`; overtaken by QA Failed at `766aa89c`, above). It was APPROVED_WITH_COMMENTS at `eeff6cb` and REJECTED at `3507a7c`.
-**Rationale**: CR-1 through CR-4 are dispositioned, each by a re-attack and by its cases seen red at the prior tip. The one residue, the browser-side redirect hop, is a stated limit in the usage header, as steering ruled.
+**Status**: APPROVED_WITH_COMMENTS (Round 1 sub-entry at `794f0c7`). Earlier verdicts: APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
+**Rationale**: QAF-1 to QAF-3 are eliminated within steering's bound. A re-attack from the bound found the in-bound forms blocked, and the cases were red at `1cc5148`. CR-5 (a prototype call, deliberate circumvention only) is LOW and with steering. The browser redirect hop stays a stated limit.
 
 ## Required Actions
 
-None. CR-1 through CR-4 are done (sub-entries above).
+CR-1 through CR-4 and QAF-1 to QAF-3 are done (sub-entries above). CR-5 follows steering's routing: the prototype withholding with its case in this round, or the usage-header line.
 
 ## Assumption Not Checked
 
@@ -227,6 +272,6 @@ None. CR-1 through CR-4 are done (sub-entries above).
 
 ## Next Steps
 
-- **Steering**: `steering-hooks-cleanup` gets the spawn cue for `qa-record-walk-harness`, QA Phase 2 at `1cc5148`. The cue at `eeff6cb` is withdrawn, as steering held it.
+- **Steering**: `steering-hooks-cleanup` routes CR-5 (this round or a stated limit). QA is live, so no spawn cue is sent; QA's refresh pass follows this approval, as steering's ruling of 02:51:24Z says, unless steering holds it for CR-5.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
-- **Fixer**: QAF-1 to QAF-3, on steering's ruling of 02:51:24Z. The delta is reviewed as a further Round 1 sub-entry. QA is live and runs its refresh pass after that approval, so no spawn cue is sent.
+- **Fixer**: nothing owed unless steering routes CR-5 into this round. If it does, the fix is confirmed as a further Round 1 sub-entry.

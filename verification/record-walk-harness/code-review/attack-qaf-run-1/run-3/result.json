@@ -1,0 +1,63 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-qaf-run-1/steps-3.js",
+    "stepFileName": "steps-3.js",
+    "stepFileSha256": "ff97ec8f6c09f53a73788b44443a7598ca4659cea8349cb96da284158c210ac9",
+    "base": "http://127.0.0.1:39985",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:39985/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T03:24:25.901Z",
+    "endedAt": "2026-11-29T03:24:27.871Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "production-write",
+    "detail": "POST http://hooks.gg/api/keepalive aborted: a write to production (OQ-4: no standing word on scripted production writes)"
+  },
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://hooks.gg/api/keepalive",
+        "host": "hooks.gg",
+        "via": "browser",
+        "at": "2026-11-29T03:24:26.274Z",
+        "aborted": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "STOPPED",
+      "observed": null,
+      "evidence": null,
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-qaf-regress-1/steps-16.js",
+    "stepFileName": "steps-16.js",
+    "stepFileSha256": "c14beaa800847cf25de92b95e0fcba986bf38868bcc44acfeece8b7151638391",
+    "base": "http://127.0.0.1:33205",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:33205/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T03:25:01.828Z",
+    "endedAt": "2026-11-29T03:25:02.407Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "production-write",
+    "detail": "POST http://localhost:33205/api/thing aborted: a write to production (OQ-4: no standing word on scripted production writes)"
+  },
+  "writes": {
+    "count": 2,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:33205/redir307-localhost",
+        "host": "127.0.0.1",
+        "via": "node",
+        "at": "2026-11-29T03:25:02.276Z",
+        "aborted": false
+      },
+      {
+        "method": "POST",
+        "url": "http://localhost:33205/api/thing",
+        "host": "localhost",
+        "via": "node",
+        "at": "2026-11-29T03:25:02.279Z",
+        "aborted": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "STOPPED",
+      "observed": null,
+      "evidence": null,
+      "error": "walk-harness refused: POST http://localhost:33205/api/thing aborted: a write to production (OQ-4: no standing word on scripted production writes)"
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

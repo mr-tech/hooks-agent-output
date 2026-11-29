@@ -1,0 +1,63 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-qaf-run-1/steps-7.js",
+    "stepFileName": "steps-7.js",
+    "stepFileSha256": "bd5f639f3501d41636ee176f63a818b306b3bf8d0451eae72e5ec6839547c2f8",
+    "base": "http://127.0.0.1:39985",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:39985/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T03:24:29.406Z",
+    "endedAt": "2026-11-29T03:24:29.873Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "production-write",
+    "detail": "POST http://hooks.gg/api/idna aborted: a write to production (OQ-4: no standing word on scripted production writes)"
+  },
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://hooks.gg/api/idna",
+        "host": "hooks.gg",
+        "via": "browser",
+        "at": "2026-11-29T03:24:29.776Z",
+        "aborted": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "STOPPED",
+      "observed": null,
+      "evidence": null,
+      "error": "page.evaluate: Target page, context or browser has been closed"
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

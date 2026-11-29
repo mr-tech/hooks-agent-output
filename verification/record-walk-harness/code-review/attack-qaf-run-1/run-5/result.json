@@ -1,0 +1,66 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-qaf-run-1/steps-5.js",
+    "stepFileName": "steps-5.js",
+    "stepFileSha256": "c413732acb6cec1fd5722b73b52aa9b8360604151be9136340f4c1f5631d0185",
+    "base": "http://127.0.0.1:39985",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:39985/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T03:24:28.395Z",
+    "endedAt": "2026-11-29T03:24:28.929Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "production-write",
+    "detail": "POST http://hooks.gg/api/popup aborted: a write to production (OQ-4: no standing word on scripted production writes)"
+  },
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://hooks.gg/api/popup",
+        "host": "hooks.gg",
+        "via": "browser",
+        "at": "2026-11-29T03:24:28.814Z",
+        "aborted": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "STOPPED",
+      "observed": {
+        "refused": "walk-harness refused: a step's page.route() would pass writes around the write g",
+        "s": "blocked TypeError: Failed to fetch"
+      },
+      "evidence": null,
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}
