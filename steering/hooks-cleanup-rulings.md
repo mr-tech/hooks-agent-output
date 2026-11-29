@@ -349,3 +349,35 @@ thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cl
 committed pointer). No chain in flight: `walk-harness-production-writes` closed and released (`steering/walk-harness-production-writes-rulings.md`,
 closure block 16:13:40Z), its retrospective `e8f12e6e`. Next act: scoping item 2 of `handoff/record-tool-builds-chosen-2026-11-28.md`,
 whose trigger fired on that close. Record `master` at `f0807db1` before this block.
+
+## 2026-11-29T16:50:20Z — SCOPING DETERMINATION (pending his placement answer): item 2, the shared real-Postgres test driver
+
+Carrier: `handoff/record-tool-builds-chosen-2026-11-28.md` item 2, from his group-4 selection (block 2026-11-28T22:10:50Z, option "Agent:
+shared test database (one real-Postgres driver)"). Shape: hygiene (record tooling), no dated event, no defect, so no cause to prove.
+Specification uncertainty: where the driver lives — the carrier leaves it to this scoping, no ruling holds it (record read, below) — and
+so it goes to him. Rec 7 of `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` (line 182) recommended record `tools/`, built
+from `run-pg.sh` and its siblings, each stage keeping its own oracle, only the staging shared.
+Property (sweep brief): tests and probes that run website server code against a real Postgres each stand up their own database and
+driver. Sweep (helpers, files under `verification/pg-test-driver/scoping/`): `site-sweep.md` (four repos), `open-handoff-sweep.md`,
+`record-read.md`, `refutation.md` (general-purpose-sonnet; C1–C4 NOT REFUTED, read from code and grep, not run). Findings: website's
+vitest suite reaches no real Postgres (28 of 31 `__tests__` files naming `getPostgres`/`project-utils` mock it, 3 import a type only);
+10 runner scripts under `verification/` each start their own `postgres:16` container and run website code (4 in
+`fix-personal-message-access`, 1 `fix-get-one-absent-not-found`, 1 `fix-recent-message-ids`, 4 in `017`); 7 of their 10 test files already
+use project-utils' shared `getPostgres`, 3 build their own Pool — so the repeated part is the container staging, not the client;
+`tools/uat-local-stack.sh` is one fixed-name operator container (`hooks-postgres-local`), not a per-test fixture; no shared driver exists
+in record `tools/` or website `src/**/__tests__/helpers/`. Estate searched: the four hooks repos; the statbot workspace not searched.
+Uncovered: `preview-image-generator` — the helper's `git grep` there was refused by `secret-file-gate-hook` (it would read
+`.github/workflows/prod.yml`); not retried, not routed; one pre-refusal count, `getPostgres` 0 tracked files. Told to him 16:4xZ; his ruling
+on whether it was a false positive is open.
+Open-handoff sweep: 44 open, 34 matched (python, `open-handoff-sweep.md`). Fired by this scoping: the carrier itself, and
+`handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md` ("Re-read this if a DB-backed integration harness is proposed
+for any reason"; its Owning-Stage asks whether such a harness is worth building in website at all) — a limb of the prompt. Fire only
+on a website placement: `handoff/source-defects-carried-from-the-inbox-2026-11-25.md`, `handoff/website-paracord-axios-override-2026-11-29.md`,
+`handoff/bug-evaluation-fixes-unclosed-assumptions-2026-11-08.md`, `handoff/qa-014-bc7-closing-observation-and-test-inventory-2026-11-10.md`
+(placed then). Fire only if the build edits those files: `handoff/uat-local-stack-test-free-port-race-2026-11-11.md`,
+`handoff/uat-local-stack-down-removes-by-name-2026-11-28.md`. Not fired: the four walk-harness handoffs (their trigger is record-tool work
+in `tools/walk-harness/`).
+Pipeline, on a record placement: fixer chain on the record's `master` (paths enumerated at chain start) — fixer, code reviewer, QA
+Phase 2 at 20+ production lines, then devops for the record's `master` with QA Phase 3 on the tip; the push deploys nothing (record has no
+`.github`: `ls -d agent-output/.github` → no such file). On a website placement: re-scoped (website release path, offline-suite rules).
+On "don't build": the carrier's item 2 closed as declined. Next: the selection prompt below, its block to follow.
