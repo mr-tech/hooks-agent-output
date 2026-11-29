@@ -194,3 +194,20 @@ server (`~/.claude/CLAUDE.md`, Outbound messages: a message that reaches a real 
 account 1's. Effect on the shipped harness: it still aborts every write to `hooks.gg` and fails the run
 (`tools/walk-harness/walk-harness.js` lines 13, 43-44 and 329-336 at `daa23b74`, read this turn), by the determination's item 5, which was
 conditioned on this word. Changing that is a build, put to him.
+
+## 2026-11-29T08:19:01Z — HIS COMMAND, and the scoping determination: the 74 dependency-audit inbox entries
+
+His words (typed in this session, before this block): "process the inbox entries". The record's `INBOX.md` holds 74 uncommitted entries
+appended at 06:43Z by `tools/website-dependency-audit.js` (`grep -c '^+## '` over `git diff -- INBOX.md`: 74, all FYI, one author).
+Each lists one advisory with no disposition, at `website` `4dcbf7d` (origin/master), and asks: judge whether it reaches hooks.gg, and add
+its disposition (`node tools/website-dependency-audit.js --help`, read this turn). By severity: 3 critical, 35 high, 31 moderate, 5 low.
+All 74 paths begin `.>paracord>`, the git dependency `paracord` at `3f203086` (`package.json` line 70). By module: axios 33,
+protobufjs 13, systeminformation 9, basic-ftp 7, @grpc/grpc-js 4, follow-redirects 3, ip 2, semver 1, @protobufjs/utf8 1, pm2 1.
+The site imports paracord at two places (`git grep` at origin/master): `Api` in `src/utils/discord.ts`, constructed with the bot token
+on the server, and `isApiError` in `src/server/api/utils/guild.ts`. None of the 62 existing dispositions names a paracord path.
+**Shape:** an assessment, not a defect or a feature; no dated event; nothing deploys. **Route:** security, one session,
+`security-website-audit-paracord`. It writes one audit document under `security/`, its only write target, and gives each advisory's
+disposition in the file's schema. This thread then copies those keys verbatim into `tools/website-audit-dispositions.json`, commits it
+(the tool's help: "add one key … and commit the file"), and deletes each entry its committed key covers. Precedent: the dispositions
+were seeded from `security/closed/website-deps-review-security-audit.md`. A REACHED or CONDITIONAL advisory that needs a fix is put to him
+as its own scoping, never fixed under this one. **Stage set:** security alone. No plan, fixer, code review, QA or devops.
