@@ -1,0 +1,35 @@
+▶ pg-test-driver staging
+  ✖ takes a relative --out against the caller's directory, not the export's (105.477435ms)
+✖ pg-test-driver staging (172.449024ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 244.444585
+
+✖ failing tests:
+
+test at tools/pgTestDriver.test.js:290:3
+✖ takes a relative --out against the caller's directory, not the export's (105.477435ms)
+  AssertionError [ERR_ASSERTION]: prisma migrate diff failed (exit 1): Node.js v24.14.0
+  
+  
+  3 !== 0
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:295:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at async Promise.all (index 7)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1

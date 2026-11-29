@@ -1,0 +1,274 @@
+
+[1m[46m RUN [49m[22m [36mv4.1.2 [39m[90m/tmp/pgtd-787bec5-z5hKVK/export[39m
+
+ [31m❯[39m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts [2m([22m[2m17 tests[22m[2m | [22m[31m10 failed[39m[2m)[22m[33m 1102[2mms[22m[39m
+     [32m✓[39m the owner reads their personal message[32m 109[2mms[22m[39m
+[31m     [31m×[31m another user is refused a personal message, with none of it returned[39m[32m 89[2mms[22m[39m
+[31m     [31m×[31m the hydrated recent list holds the user's own and server rows, not another user's personal row[39m[32m 66[2mms[22m[39m
+[31m     [31m×[31m a save naming a number no row holds leaves that number empty[39m[32m 73[2mms[22m[39m
+[31m     [31m×[31m a save naming a number no row holds is refused at the cap[39m[32m 79[2mms[22m[39m
+[31m     [31m×[31m an id-less save never writes onto a row already at the next sequence number[39m[32m 69[2mms[22m[39m
+[31m     [31m×[31m the save write leaves another user's row unchanged even past the router's check[39m[32m 52[2mms[22m[39m
+     [32m✓[39m the owner saves their own message[32m 56[2mms[22m[39m
+[31m     [31m×[31m a save naming the owner's number with leading zeros updates that row and announces its canonical number[39m[32m 53[2mms[22m[39m
+     [32m✓[39m a server admin saves a server message another admin created[32m 56[2mms[22m[39m
+[31m     [31m×[31m the write leaves another user's row unchanged even past the router's check[39m[32m 45[2mms[22m[39m
+     [32m✓[39m the owner records it on their own message[32m 46[2mms[22m[39m
+     [32m✓[39m a server admin records it on a server message[32m 55[2mms[22m[39m
+[31m     [31m×[31m a number with leading zeros deletes the row and clears the canonical preview prefix[39m[32m 104[2mms[22m[39m
+[31m     [31m×[31m the delete write leaves another user's row in place even past the router's check[39m[32m 51[2mms[22m[39m
+     [32m✓[39m a server admin deletes a server message another admin created[32m 48[2mms[22m[39m
+     [32m✓[39m another user cannot delete a personal message[32m 47[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22mreading[2m > [22manother user is refused a personal message, with none of it returned
+[31m[1mAssertionError[22m: expected { value: { …(9) } } to match object { error: { code: 'NOT_FOUND' } }
+(10 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "error": {[39m
+[32m-     "code": "NOT_FOUND",[39m
+[31m+   "value": {[39m
+[31m+     "createdAt": 1795982199699,[39m
+[31m+     "data": {[39m
+[31m+       "content": "A-private",[39m
+[31m+     },[39m
+[31m+     "id": "900000000000101",[39m
+[31m+     "name": "A-private",[39m
+[31m+     "previewImageNonce": null,[39m
+[31m+     "recentMessageId": null,[39m
+[31m+     "recentThreadId": null,[39m
+[31m+     "recentWebhookId": null,[39m
+[31m+     "updatedAt": 1795982199699,[39m
+[2m    },[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m132:21[22m[39m
+    [90m130|[39m   it('another user is refused a personal message, with none of it retu…
+    [90m131|[39m     const outcome = await callerAs(B).getOne(A_ROW).then((value) => ({…
+    [90m132|[39m     [34mexpect[39m(outcome)[33m.[39m[34mtoMatchObject[39m({ error[33m:[39m { code[33m:[39m [32m'NOT_FOUND'[39m } })[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m133|[39m     [34mexpect[39m([33mJSON[39m[33m.[39m[34mstringify[39m(outcome))[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'A-private'[39m)[33m;[39m
+    [90m134|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22mreading[2m > [22mthe hydrated recent list holds the user's own and server rows, not another user's personal row
+[31m[1mAssertionError[22m: expected [ '900000000000101', …(2) ] to deeply equal [ Array(2) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[31m+   "900000000000101",[39m
+[2m    "900000000000102",[22m
+[2m    "900000000000201",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m142:75[22m[39m
+    [90m140|[39m       token[33m:[39m {}[33m,[39m
+    [90m141|[39m     } as never) as unknown as { hydration: { messages: { id: string }[…
+    [90m142|[39m     expect(session.hydration.messages.map(({ id }) => String(id)).sort…
+    [90m   |[39m                                                                           [31m^[39m
+    [90m143|[39m   })[33m;[39m
+    [90m144|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22msaving[2m > [22ma save naming a number no row holds leaves that number empty
+[31m[1mAssertionError[22m: expected { id: '900000000000500', …(3) } to be undefined[39m
+
+[32m- Expected:[39m
+undefined
+
+[31m+ Received:[39m
+{
+  "fk_users_id": "900000000000001",
+  "id": "900000000000500",
+  "name": "A-new",
+  "recentWebhookId": null,
+}
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m149:33[22m[39m
+    [90m147|[39m   it('a save naming a number no row holds leaves that number empty', a…
+    [90m148|[39m     [35mawait[39m [34mcallerAs[39m([33mA[39m)[33m.[39m[34mupsert[39m({ message[33m:[39m [34mdraft[39m([32m'A-new'[39m[33m,[39m [33mUNUSED[39m) })[33m;[39m
+    [90m149|[39m     [34mexpect[39m([35mawait[39m [34mrowOf[39m([33mUNUSED[39m))[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m   |[39m                                 [31m^[39m
+    [90m150|[39m     [34mexpect[39m([35mawait[39m [34mcountOwnedBy[39m([33mA[39m[33m.[39mdbUserId))[33m.[39m[34mtoBe[39m([34m2[39m)[33m;[39m
+    [90m151|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22msaving[2m > [22ma save naming a number no row holds is refused at the cap
+[31m[1mAssertionError[22m: promise resolved "{ id: '900000000000500', …(8) }" instead of rejecting[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- Error {[39m
+[32m-   "message": "rejected promise",[39m
+[31m+ {[39m
+[31m+   "createdAt": 1795982199933,[39m
+[31m+   "data": {[39m
+[31m+     "components": [],[39m
+[31m+     "content": "A-over-cap",[39m
+[31m+     "embeds": [],[39m
+[31m+     "username": "U",[39m
+[31m+   },[39m
+[31m+   "id": "900000000000500",[39m
+[31m+   "name": "A-over-cap",[39m
+[31m+   "previewImageNonce": null,[39m
+[31m+   "recentMessageId": null,[39m
+[31m+   "recentThreadId": null,[39m
+[31m+   "recentWebhookId": null,[39m
+[31m+   "updatedAt": 1795982199932,[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m157:79[22m[39m
+    [90m155|[39m       select g, ${A.dbUserId}, 'fill', '{}'::jsonb, now() from generat…
+    [90m156|[39m     [34mexpect[39m([35mawait[39m [34mcountOwnedBy[39m([33mA[39m[33m.[39mdbUserId))[33m.[39m[34mtoBe[39m([34m1000[39m)[33m;[39m
+    [90m157|[39m     await expect(callerAs(A).upsert({ message: draft('A-over-cap', UNU…
+    [90m   |[39m                                                                               [31m^[39m
+    [90m158|[39m     [34mexpect[39m([35mawait[39m [34mcountOwnedBy[39m([33mA[39m[33m.[39mdbUserId))[33m.[39m[34mtoBe[39m([34m1000[39m)[33m;[39m
+    [90m159|[39m   })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22msaving[2m > [22man id-less save never writes onto a row already at the next sequence number
+[31m[1mAssertionError[22m: expected { id: '900000000000600', …(3) } to match object { Object (fk_users_id, name) }
+(2 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "fk_users_id": "900000000000001",[22m
+[32m-   "name": "A-planted",[39m
+[31m+   "name": "B-second",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m166:34[22m[39m
+    [90m164|[39m     await sql`select setval('"Messages_id_seq"', ${PLANTED}::bigint, f…
+    [90m165|[39m     await callerAs(B).upsert({ message: draft('B-second') }).catch(() …
+    [90m166|[39m     expect(await rowOf(PLANTED)).toMatchObject({ fk_users_id: A.dbUser…
+    [90m   |[39m                                  [31m^[39m
+    [90m167|[39m   })[33m;[39m
+    [90m168|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22msaving[2m > [22mthe save write leaves another user's row unchanged even past the router's check
+[31m[1mAssertionError[22m: expected { id: '900000000000101', …(3) } to match object { Object (fk_users_id, name) }
+(2 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "fk_users_id": "900000000000001",[22m
+[32m-   "name": "A-private",[39m
+[31m+   "name": "B-overwrite",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m171:32[22m[39m
+    [90m169|[39m   it('the save write leaves another user\'s row unchanged even past th…
+    [90m170|[39m     await upsertMessage(draft('B-overwrite', A_ROW), { dbUserId: B.dbU…
+    [90m171|[39m     expect(await rowOf(A_ROW)).toMatchObject({ fk_users_id: A.dbUserId…
+    [90m   |[39m                                [31m^[39m
+    [90m172|[39m   })[33m;[39m
+    [90m173|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22msaving[2m > [22ma save naming the owner's number with leading zeros updates that row and announces its canonical number
+[31m[1mAssertionError[22m: expected [ 'message-update-00900000000000101' ] to deeply equal [ 'message-update-900000000000101' ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[32m-   "message-update-900000000000101",[39m
+[31m+   "message-update-00900000000000101",[39m
+[2m  ][22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m183:28[22m[39m
+    [90m181|[39m     await callerAs(A).upsert({ message: draft('A-zeros', `00${A_ROW}`)…
+    [90m182|[39m     [34mexpect[39m([35mawait[39m [34mrowOf[39m([33mA_ROW[39m))[33m.[39m[34mtoMatchObject[39m({ name[33m:[39m [32m'A-zeros'[39m })[33m;[39m
+    [90m183|[39m     [34mexpect[39m(mocks[33m.[39mchannels)[33m.[39m[34mtoEqual[39m([[32m`message-update-[39m[36m${[39m[33mA_ROW[39m[36m}[39m[32m`[39m])[33m;[39m
+    [90m   |[39m                            [31m^[39m
+    [90m184|[39m   })[33m;[39m
+    [90m185|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22mrecent message data[2m > [22mthe write leaves another user's row unchanged even past the router's check
+[31m[1mAssertionError[22m: expected { id: '900000000000101', …(3) } to match object { recentWebhookId: null }
+(3 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "recentWebhookId": null,[39m
+[31m+   "recentWebhookId": "400000000000000001",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m199:32[22m[39m
+    [90m197|[39m   it('the write leaves another user\'s row unchanged even past the rou…
+    [90m198|[39m     await (updateRecentMessageData as (...args: unknown[]) => Promise<…
+    [90m199|[39m     expect(await rowOf(A_ROW)).toMatchObject({ recentWebhookId: null }…
+    [90m   |[39m                                [31m^[39m
+    [90m200|[39m   })[33m;[39m
+    [90m201|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22mdeleting[2m > [22ma number with leading zeros deletes the row and clears the canonical preview prefix
+[31m[1mAssertionError[22m: expected { Bucket: 'test-CDN_BUCKET', …(1) } to match object { Prefix: 'previews/900000000000101/' }
+(1 matching property omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "Prefix": "previews/900000000000101/",[39m
+[31m+   "Prefix": "previews/00900000000000101/",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m217:31[22m[39m
+    [90m215|[39m     [35mawait[39m [34mcallerAs[39m([33mA[39m)[33m.[39m[35mdelete[39m({ id[33m:[39m [32m`00[39m[36m${[39m[33mA_ROW[39m[36m}[39m[32m`[39m })[33m;[39m
+    [90m216|[39m     [34mexpect[39m([35mawait[39m [34mrowOf[39m([33mA_ROW[39m))[33m.[39m[34mtoBeUndefined[39m()[33m;[39m
+    [90m217|[39m     expect(mocks.s3Inputs[0]).toMatchObject({ Prefix: `previews/${A_RO…
+    [90m   |[39m                               [31m^[39m
+    [90m218|[39m   })[33m;[39m
+    [90m219|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/ownership.pg.test.ts[2m > [22mdeleting[2m > [22mthe delete write leaves another user's row in place even past the router's check
+[31m[1mAssertionError[22m: expected 'undefined' to be 'function' // Object.is equality[39m
+
+Expected: [32m"[7mf[27mun[7mction[27m"[39m
+Received: [31m"un[7mdefined[27m"[39m
+
+[36m [2m❯[22m src/server/__tests__/ownership.pg.test.ts:[2m222:32[22m[39m
+    [90m220|[39m   it('the delete write leaves another user\'s row in place even past t…
+    [90m221|[39m     const deleteOwned = (shared as Record<string, unknown>).deleteOwne…
+    [90m222|[39m     [34mexpect[39m([35mtypeof[39m deleteOwned)[33m.[39m[34mtoBe[39m([32m'function'[39m)[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m223|[39m     [35mawait[39m [34mdeleteOwned[39m([33mA_ROW[39m[33m,[39m { dbUserId[33m:[39m [33mB[39m[33m.[39mdbUserId })[33m;[39m
+    [90m224|[39m     [34mexpect[39m([35mawait[39m [34mrowOf[39m([33mA_ROW[39m))[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 19:56:37
+[2m   Duration [22m 2.87s[2m (transform 288ms, setup 0ms, import 1.34s, tests 1.10s, environment 0ms)[22m
+
+JSON report written to /usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/demo-787bec5/vitest.json

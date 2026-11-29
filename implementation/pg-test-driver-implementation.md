@@ -2,9 +2,9 @@
 ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
-Status: Blocked
-Status-Detail: "Blocked on scope item 3's demonstration: the offline install fails at every served runner's own commit on this box (@prisma/engines 5.3.1 missing from the pnpm store). BLOCKED sent to steering-hooks-cleanup, msg c50ad92b. Tool and suite built and committed at 1b57767d; the generated-mutant sweep waits on steering's fan-out reply (msg 23d4ad74)."
-Handoff-At: 1b57767d7d1c82691a963233c08ee40905147689 — repos=agent-output; provisional, the handoff waits on the block
+Status: Active
+Status-Detail: "Handed off for code review at 645ad192 (tools/pg-test-driver.js, tools/pgTestDriver.test.js); QA Phase 2 follows (well over 20 production lines). No merge: the record's master; the push is steering's and deploys nothing. The tool carries its pending-review marker until QA Phase 2's verdict."
+Handoff-At: 645ad192c2c99bcda917243d016f67ba61200f61 — repos=agent-output; earlier 45076813, 1b57767d
 Origin-Chain: none
 ---
 
@@ -28,8 +28,12 @@ choice of a shared real-Postgres test driver (same file, block 2026-11-28T22:10:
 > 4. A usage header stating the tool's limits.
 
 Exclusions (same block): the ten runners are not edited; website and project-utils are not changed; `tools/uat-local-stack.sh` and
-`tools/uatLocalStack.test.js` are not edited. The brief (`steering/pg-test-driver-brief-fixer.md`) negates the fix branch (this chain builds
-on the record's `master` over its paths) and the red test for a defect (there is none: each behaviour lands seen to fail first).
+`tools/uatLocalStack.test.js` are not edited. The brief (`steering/pg-test-driver-brief-fixer.md`) sets aside two of the fixer
+definition's duties. There is no fix branch: this chain builds on the record's `master`, over its own paths. There is no red test for a
+defect, because there is no defect: each behaviour instead lands having been seen to fail first.
+
+Later ruling: the owner's selection "Agent: fetch the missing ones (Recommended)" on this stage's `BLOCKED:`
+(`steering/pg-test-driver-rulings.md`, block 2026-11-29T19:51:13Z, commit 644f5724). Carried out below under "The demonstration".
 
 ## Entry Conditions
 
@@ -37,153 +41,251 @@ on the record's `master` over its paths) and the red test for a defect (there is
 |---|---|---|
 | 1 | Scoping determination naming this agent | `steering/pg-test-driver-rulings.md`, block 2026-11-29T18:12:29Z, relayed by `steering/pg-test-driver-brief-fixer.md` and `-brief-common.md` |
 | 2 | Bounded scope statement | Same block, "Bounded scope statement", "Exclusions", "The chain's paths" (quoted above) |
-| 3 | Fix branch | Negated by the brief: record `master`, no branch created or switched. Base `caf0f501` (`verification/pg-test-driver/fixer/base-sha.txt`) |
-| 4 | Record on the mechanism | `architecture/` names no test-database tooling (`verification/pg-test-driver/scoping/record-read.md` item 2, the brief's "Architecture citations: none"). Read at the file: `verification/fix-personal-message-access/pg/run-pg.sh` (the starting point), `verification/fix-get-one-absent-not-found/code-review/run-probe.sh`, the scoping's `site-sweep.md` §2b, `refutation.md`, `record-read.md`; Rec 7 of `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` line 182 via `record-read.md` §1 |
+| 3 | Fix branch | Set aside by the brief: the record's `master`; no branch created or switched. Base `caf0f501` (`verification/pg-test-driver/fixer/base-sha.txt`) |
+| 4 | Record on the mechanism | `architecture/` names no test-database tooling (`verification/pg-test-driver/scoping/record-read.md` item 2; the brief: "Architecture citations: none"). Read at the file: `verification/fix-personal-message-access/pg/run-pg.sh` (the starting point), `verification/fix-get-one-absent-not-found/code-review/run-probe.sh`, and the scoping's `site-sweep.md` §2b, `refutation.md` and `record-read.md`; Rec 7 of `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` line 182, via `record-read.md` §1 |
 
 ## Diagnosis
 
-No defect: a new tool. What the tool's mechanism rests on, each read or run:
+There is no defect: this is a new tool. Below is each fact its mechanism rests on, with the read or run that established it.
 
-- **Schema the commit pins.** Website pins project-utils by commit in `package.json` (`github:hooks-gg/project-utils#<40 hex>`, e.g.
-  `40ba5d3…` at website HEAD, read with `grep -n project-utils website/package.json`). project-utils' `prisma/schema.prisma` at that commit,
-  through the export's own `prisma migrate diff --from-empty --to-schema-datamodel <file> --script`, gives byte-for-byte (trailing spaces
-  aside) the `schema-749606d.sql` the fix-personal-message-access runners loaded: `diff` over both with trailing whitespace stripped,
-  printed `SAME`. Probe run in a scratch export of website HEAD, offline install exit 0, diff exit 0. Prisma's schema engine came from this
-  box's cache (`~/.cache/prisma`), since `--ignore-scripts` downloads nothing — a stated limit.
-- **Port.** Publishing `-p 127.0.0.1::5432` lets the docker daemon pick a free loopback port; the tool reads it back with
-  `docker port <id> 5432/tcp`. No free-port helper is used, so the EADDRINUSE race the rulings name as a hazard has no site here.
-- **Removal by id.** `docker run --cidfile` writes the id when the container is created, before `docker run` returns, so the cleanup has an
-  id even when a signal arrives between the two. Removal is `docker rm -fv <id>`, confirmed by a failing `docker inspect <id>`.
-- **Signals.** Every child runs through async `spawn`, never `spawnSync`, so a SIGINT, SIGTERM or SIGHUP handler runs at once. vitest runs
-  detached in its own process group, and the handler kills that group before removing the container.
-- **psql reading empty on failure** (hazard from the rulings). The sequence read-back checks the exit code and then compares against the
-  exact string `900000000000001|f`, so an empty read stops the run (case "runs no vitest when the message-id sequence does not read back").
+- **The schema the commit pins comes from the lockfile.** The website's `package.json` pins project-utils by commit only from 3859c29
+  onward. At the runners' commits it reads `github:hooks-gg/project-utils#master`. The commit's `pnpm-lock.yaml` always names the
+  resolved commit (`resolution: {commit: <40 hex>, …}` under the `project-utils@` keys), and with `--frozen-lockfile` that is the commit
+  the install actually installs. It resolves to `749606d` at d597734, 787bec5 and b663b35, and to `40ba5d3` at website HEAD (read with
+  `git show <sha>:pnpm-lock.yaml | grep -A1 "^  project-utils@"`). My first form read `package.json` and stopped at `#master` (run
+  recorded in the Test section). That first form was a mechanism choice inside scope item 1, now corrected.
+- **The schema itself.** The pinned commit's `prisma/schema.prisma`, run through the export's own
+  `prisma migrate diff --from-empty --to-schema-datamodel <file> --script`, gives the same SQL as the `schema-749606d.sql` the
+  fix-personal-message-access runners loaded. Comparing the two with trailing whitespace stripped prints `SAME`, both in a probe at
+  website HEAD and in the demonstration's own `schema.sql` at d597734 and 787bec5. Prisma's schema engine comes from this box's cache
+  (`~/.cache/prisma`), because `--ignore-scripts` downloads nothing. This is a stated limit.
+- **The port.** Publishing `-p 127.0.0.1::5432` lets the docker daemon pick a free loopback port, and `docker port <id> 5432/tcp` reads
+  it back. The tool uses no free-port helper, so the EADDRINUSE race the rulings name as a hazard has nowhere to happen.
+- **Removal by id.** `docker run --cidfile` writes the id when the container is created, before `docker run` returns. Cleanup therefore
+  has an id even if `docker run`'s own output is unusable (case "stops with exit 3 when docker run prints no container id, and still
+  removes the container by the id in its cidfile"). Removal is `docker rm -fv <id>`, and a failing `docker inspect <id>` confirms it.
+  `run.json` records `{id, rmExit, gone}`, and a container still present is reported on stderr.
+- **Signals.** Every child runs through async `spawn`, never `spawnSync`, so the SIGINT, SIGTERM and SIGHUP handlers run at once.
+  vitest runs detached in its own process group, and the handler kills that group before removing the container.
+- **Paths resolve against the caller.** Children such as prisma and vitest run with the export as their working directory. So `--out`,
+  `--work` and a `--pnpm` path are resolved at parse time. My first form passed a relative `--out` through unchanged, and the real run
+  failed with `No such file or directory` from prisma. A debug run in a scratch export (`DEBUG='prisma*'`) succeeded with absolute
+  paths, which isolated the path as the cause.
+- **A psql failure reads as empty** (a hazard the rulings name). The sequence read-back checks the exit code, then compares against the
+  exact string `900000000000001|f`. An empty read stops the run.
 - **`.env.local` and Pusher.** `git archive` carries tracked files only, so the shared tree's untracked `.env.local` never reaches the
-  export. vitest's environment is built from a short allowlist, not inherited, so no Pusher key or other caller value reaches it except by
-  an explicit `--env`. The tool never opens a file in the website tree. It reads the tree only through `git rev-parse` and `git archive`.
-- **`getPostgres` cache** (hazard from the rulings). This is in the caller's test, not in the staging. The tool sets one `DATABASE_URL`.
-  Whether a test also builds its own Pool is the test's choice, and the usage text says so.
+  export. vitest's environment is built from a short allowlist, not inherited, so no Pusher key or other caller value reaches it except
+  through an explicit `--env`. The tool opens no file in the website tree; it reads that tree only through `git rev-parse` and
+  `git archive`.
+- **The `getPostgres` cache** (a hazard the rulings name). This sits in the caller's test, not in the staging. The tool sets one
+  `DATABASE_URL`; whether a test also builds its own Pool is the test's choice, and the usage text says so.
 
-Lifetimes this tool adds, with every exit between acquire and release:
+What the tool acquires, and how each acquisition is released on every exit:
 
-| Acquired | Exit | Disposition | Case shown red with the release removed |
+| Acquired | Exit | Disposition | Shown red with the release removed |
 |---|---|---|---|
-| container (id from `--cidfile`) | vitest passes / fails | `finish` → `rm -fv <id>` | `no-removal-on-success`; `remove-by-name` |
-| container | a staging step fails (schema, sequence read, docker port) | `Stop` → `finish` | `error-path-skips-cleanup`, `schema-failure-ignored` |
+| container (id from `--cidfile`) | vitest passes / fails | `finish` → `rm -fv <id>` | `no-removal-on-success`, `remove-by-name` |
+| container | a staging step fails (schema, sequence read, docker port, bad run output) | `Stop` → `finish` | `error-path-skips-cleanup`, `schema-failure-ignored`; the cidfile case |
 | container | loopback refusal | `Stop(2)` → `finish` | `no-loopback-check`, `error-path-skips-cleanup` |
-| container | SIGINT / SIGTERM / SIGHUP | handler → `finish` | `signal-skips-cleanup` |
+| container | SIGINT / SIGTERM / SIGHUP | handler → `finish` | `signal-skips-cleanup` (the case drives all three signals) |
 | container | `--timeout` | group killed, `finish(124)` | `no-timeout` (probe) |
-| container | SIGKILL to the tool | not caught: stays, labelled `hooks.pg-test-driver=1`; stated in the usage limits | none (cannot be caught) |
+| container | SIGKILL to the tool | not caught: the container stays, labelled `hooks.pg-test-driver=1`; stated in the usage limits | none (cannot be caught) |
 | vitest process group | signal | `killGroup(SIGKILL)` in `finish` | `signal-leaves-vitest` |
-| work folder (export) | every `finish` | `fs.rmSync` | case "runs vitest in a git archive export …" asserts the export is gone after the run |
+| work folder (export) | every `finish` | `fs.rmSync` | the export case asserts the export is gone after the run |
 
-Before readiness there is one `await` between reading the container id and the removal it guards: the readiness loop. Removal reads
-`state.containerId`, else the cidfile, so a signal during any `await` from `docker run` onward finds the id.
+Between reading the container id and the removal it guards, the only `await` is the readiness loop. Removal reads `state.containerId`,
+or the cidfile when that is unset, so a signal at any `await` from `docker run` onward still finds the id.
 
 ## Change
 
-Files (record `master`):
-- `tools/pg-test-driver.js` (new, 326 lines, `grep -c ''`): the tool. Its `USAGE` constant is the usage header (item 4). It is a string, since the
-  comment gate admits no prose comment. It is printed by `--help` and on a usage error. Its first constant marks it
-  `pending review at the Handoff-At of implementation/pg-test-driver-implementation.md`.
-- `tools/pgTestDriver.test.js` (new): 13 standing cases over fake docker, pnpm, prisma and vitest executables, passed by the tool's own
-  `--docker` and `--pnpm` flags and installed by the fake pnpm, as `tools/website-dependency-audit.js` takes `--pnpm`. One opt-in case runs
-  under `PGTD_REAL_DOCKER=1` against the real daemon.
-- `verification/pg-test-driver/fixer/`: red and green runs, controls, probe and demonstration attempts.
+Files, all on the record's `master`:
+- `tools/pg-test-driver.js` (new, 328 lines, `grep -c ''`): the tool. Its `USAGE` constant is the usage header (item 4). It is a
+  string, not a comment, because the comment gate admits no prose comment. It is printed by `--help` and on a usage error. The file's
+  first constant marks it `pending review at the Handoff-At of implementation/pg-test-driver-implementation.md`.
+- `tools/pgTestDriver.test.js` (new, 469 lines): 19 standing cases. They run against fake docker, pnpm, prisma and vitest executables.
+  The tool's own `--docker` and `--pnpm` flags point it at the fakes (the same seam `tools/website-dependency-audit.js` has with
+  `--pnpm`), and the fake pnpm installs the fake prisma and vitest. One further case is opt-in under `PGTD_REAL_DOCKER=1` and runs
+  against the real daemon.
+- `verification/pg-test-driver/fixer/`: the red and green runs, controls, probe, store fill and demonstration.
 
-Behaviours, each with the case that pins it (all seen red, Test below):
-- Exits with vitest's exit code. Exits 2 on usage or refusal, 3 on a staging failure, 124 on timeout, 128+n on signal n.
-- Publishes `postgres:16` on `127.0.0.1::5432`, named `pgtd-<sha7>-<pid>`, labelled `hooks.pg-test-driver=1`.
-- Removes the container by id on success, on failure, on refusal, on signal and on timeout.
-- Loads the pinned project-utils schema, or `--schema-sql`, then runs `ALTER SEQUENCE "Messages_id_seq" RESTART WITH 900000000000001`
-  and checks the read-back.
-- Exports by `git archive` and installs with `pnpm install --frozen-lockfile --offline --ignore-scripts` in the export.
-- Copies each test into the export and refuses a destination the commit tracks or one outside the export.
-- Runs `vitest run --project node --maxWorkers=<nproc−4, ≥1>` with `DATABASE_URL` at the staged database, under a built environment.
-- Refuses a non-loopback `DATABASE_URL` host, `0.0.0.0` included.
+Behaviours, each pinned by a case that has been seen red (see the Test section):
+- **Exit codes:** vitest's own on a completed run; 2 on a usage error or a refusal, with the usage text and no docker call; 3 on a
+  staging failure; 124 on timeout; 128 + n on signal n.
+- **The container:** `postgres:16`, published on `127.0.0.1::5432`, named `pgtd-<sha7>-<pid>`, labelled `hooks.pg-test-driver=1`. It
+  is removed by id on success, failure, refusal, signal and timeout, and the removal is recorded in `run.json`.
+- **The schema:** the project-utils commit the lockfile resolves (exactly one, otherwise exit 3), or the `--schema-sql` file. Then
+  `ALTER SEQUENCE "Messages_id_seq" RESTART WITH 900000000000001`, with the read-back checked.
+- **The export:** made with `git archive`, then `pnpm install --frozen-lockfile --offline --ignore-scripts` inside it. Each test file
+  is copied in. A destination the commit already tracks, or one outside the export, is refused, as is a test file that does not exist
+  and a commit that does not exist.
+- **The vitest run:** `vitest run --project node --maxWorkers=<nproc−4, at least 1>`, with `DATABASE_URL` pointing at the staged
+  database, under a built environment rather than an inherited one.
+- **The loopback rule:** a `DATABASE_URL` host that is not loopback, `0.0.0.0` included, is refused.
+- **Relative paths:** `--out`, `--work` and a `--pnpm` path resolve against the caller's directory.
 
-Relied on, not changed: the workspace `CLAUDE.md` install form and sequence floor; `git archive` excluding untracked files.
+Relied on, not changed: the workspace `CLAUDE.md` install form and sequence floor, and `git archive` excluding untracked files.
 
-A claim withdrawn in the round: a random suffix on the container name (commit `b006456a`) had no case that failed without it, since two
-runs already differ by pid. It was removed at `1b57767d`, and the usage text was changed to match.
+Claims withdrawn during the run:
+- A random suffix on the container name (`b006456a`) had no case that failed without it, because two runs already differ by pid. It
+  was removed in `1b57767d`, together with its usage text.
+- Resolving a relative `--docker` path had no case, and is not needed, because docker never runs with the export as its working
+  directory. It was reverted before `45076813`.
 
 ## Test
 
-**Red, first.** `tools/pgTestDriver.test.js` was written before the tool, then run against a stub `tools/pg-test-driver.js` that printed
-`stub` and exited 0: `node --test tools/pgTestDriver.test.js` → `ℹ tests 13 · pass 0 · fail 13`, exit 1
-(`verification/pg-test-driver/fixer/red-stub.txt`).
+**Red first.** I wrote `tools/pgTestDriver.test.js` before the tool and ran it against a stub `tools/pg-test-driver.js` that printed
+`stub` and exited 0. `node --test tools/pgTestDriver.test.js` gave `ℹ tests 13 · pass 0 · fail 13`, exit 1 (`red-stub.txt`). Cases
+added later were each seen red when they were added:
+- **Lockfile pin:** after the fake website's `package.json` was changed to carry `#master`, 11 of 13 failed against `1b57767d`
+  (`red-lockfile-pin.txt`).
+- **Relative `--out`:** failed against `eeb4037f` with the same prisma error as the real run (`red-relative-out.txt`).
+- **Relative `--work` / `--pnpm`:** failed against the tool before the fix (`red-relative-work.txt`).
+- **Cases added after a sweep:** these were shown red by the mutants they were written to kill, as listed below.
 
-**Green.** At the tool: `green-1.txt` had 12/13. The failing case was a test defect: the case called `realpathSync` on the export after
-the tool had removed it, so it was changed to compare paths as strings and assert that the export is gone. `green-2.txt` 13/13, exit 0.
-After the name change (`1b57767d`), `green-4.txt` 13/13, exit 0. The full suite with `PGTD_REAL_DOCKER=1` gave `green-3-with-real.txt`
-14/14, exit 0, with 0 containers labelled `hooks.pg-test-driver=1` left (`docker ps -a --filter … -q | wc -l`) and 0 `/tmp/pgtd-*`
-folders. The opt-in case's scratch folders had first leaked, because the cleanup hook sat inside the other describe block. The hook was
-moved to file level and the run repeated.
+**Green.** Every capture is in `verification/pg-test-driver/fixer/`:
+- `green-1.txt`: 12 of 13. The one failure was a test defect: the case called `realpathSync` on the export after the tool had removed
+  it. It now compares paths as strings and asserts the export is gone.
+- `green-2.txt` and `green-4.txt`: 13 of 13.
+- `green-5-lockfile-pin.txt`: 14 of 14.
+- `green-6-relative-out.txt`, `green-7-relative-paths.txt`, `green-8.txt`: 15 of 15.
+- `green-9-closing.txt`, `green-10.txt`: 18 of 18.
+- `green-11.txt`: 19 of 19 at `645ad192`.
+- `green-12-with-real.txt` (with `PGTD_REAL_DOCKER=1`): 20 of 20, exit 0, at `645ad192`. Afterwards, no container labelled
+  `hooks.pg-test-driver=1` remained (`docker ps -a --filter … -q | wc -l` gave 0), and no `/tmp/pgtd-*` folder remained. In an earlier
+  real-Docker run the scratch folders of the opt-in case had leaked, because the cleanup hook sat inside the other `describe` block. The
+  hook now sits at file level.
 
-**Negative controls**, each a hand-made mutant run by `mutation-run.py` in its own export of `1b57767d` (mutants files beside the tables
-in `verification/pg-test-driver/fixer/`):
-- `controls-suite.json`, 24 mutants → `controls/suite-table.json`: 24 of 24 KILLED, control passed. Each kill's failing titles are the
-  case meant for that behaviour. The kills by mutant:
-  - Exit code: `exit-code-not-vitests`.
-  - Loopback publish: `publish-all-interfaces`.
-  - Per-run name: `name-not-per-run`.
-  - Removal by id: `remove-by-name`, `no-removal-on-success`, `error-path-skips-cleanup`, `signal-skips-cleanup`.
-  - vitest group stopped on signal: `signal-leaves-vitest`.
-  - Schema failure stops the run: `schema-failure-ignored`.
-  - Pinned schema: `schema-from-head`.
-  - Sequence moved and checked: `no-sequence-move`, `sequence-read-unchecked`.
-  - Caller SQL: `caller-sql-ignored`.
-  - Export of the commit: `export-from-head`, `export-is-working-tree`.
-  - Install form: `install-online`, `install-runs-scripts`.
-  - Worker cap and project: `no-worker-cap`, `all-projects`.
-  - `DATABASE_URL` passed: `no-database-url`.
-  - Tracked destination refused: `tracked-dest-replaced`.
-  - Loopback refusal: `no-loopback-check`, `any-address-is-loopback`.
-  - Environment built, not inherited: `env-inherited`.
-- `controls-timeout.json` (`no-timeout`, vitest's `timeoutMs` dropped) against `timeout-probe.js` → `controls/timeout-table.json` KILLED.
-  At the tool itself the probe passed: exit 124 after 2257 ms, vitest group gone, one `rm -fv <id>` (`timeout-probe-tool.json`). The
-  timeout is time-based, so it is a recorded probe, kept out of the standing suite.
-- `controls-real-docker.json` (`real-no-sequence-move`, `real-no-publish`) with `PGTD_REAL_DOCKER=1` → `controls/real-docker-table.json`:
-  2 of 2 KILLED. The control ran the real case (`ℹ tests 1 · pass 1`, 2.7 s).
+**Hand negative controls.** Each control is a hand-made mutant run by `mutation-run.py` in its own export:
+- **At `1b57767d`** (`controls-suite.json` → `controls/suite-table.json`): 24 of 24 KILLED. Each kill came from the case written for
+  that behaviour; the titles are in the table.
+- **At `545d98d3` and `645ad192`** (`controls-suite-45076813.json`, the 24 plus 6 → `controls/suite-table-545d98d3.json`,
+  `controls/suite-table-645ad192.json`): 29 of 30 KILLED at each. The six added at `45076813` are `lock-accepts-two-commits`,
+  `lock-accepts-none`, `pin-from-package-json`, `out-not-resolved`, `work-not-resolved` and `pnpm-not-resolved`.
+  - `lock-accepts-none` SURVIVED. Under it, a lockfile with no project-utils commit gives `undefined`, and the run then stops at
+    `git show undefined:prisma/schema.prisma` with the same exit 3, before prisma and before vitest. The case "stops before the schema
+    when the lockfile resolves project-utils to no commit or to two" drives exactly that input, at both SHAs, and its outcome does not
+    move. Disposition: **equivalent** at the tool's boundary, on that run.
+- **Timeout** (`controls-timeout.json`, `no-timeout` against `timeout-probe.js` → `controls/timeout-table.json`): KILLED. At the tool
+  itself the probe gave exit 124 after 2257 ms, the vitest group gone, and one `rm -fv <id>` (`timeout-probe-tool.json`). The timeout
+  is time-based, so it stays a recorded probe and never enters the standing suite.
+- **Real Docker** (`controls-real-docker.json`: `real-no-sequence-move`, `real-no-publish`, with `PGTD_REAL_DOCKER=1` →
+  `controls/real-docker-table.json`): 2 of 2 KILLED. The control ran the real case (`ℹ tests 1 · pass 1`, 2.7 s).
 
-Disclosed in the round: mutants `signal-skips-cleanup` and `signal-leaves-vitest` left their hanging fake vitest alive outside the run's
-process group (mutation-run's stated limit E-4): pids 4003808 and 4007318, read with `ps -eo pid,ppid,lstart,args`. Both were killed
-with `kill -9`, and `ps -p` then listed neither.
+**Generated-mutant sweep** (fixer definition, workflow step 7). Steering released it after consulting `parallelizer`, which advised 6
+local round-robin shards (relayed, not a ruling). I used that form: one systemd scope (RuntimeMaxSec 2700, MemoryMax 6G, TasksMax 1000)
+and 6 `mutation-run.py` processes, each with its own `--work` and `--out`. I checked that each shard's control passed before merging by
+mutant id.
+1. **At `45076813`** (`mutants-gen-45076813.json`, range `caf0f501..45076813`): 196 mutants. 166 were in the tool and 30 in
+   `verification/pg-test-driver/fixer/timeout-probe.js`, which the range picked up from `0901df79`. 91 KILLED. All 30 probe mutants
+   SURVIVED, because the standing suite never runs that instrument: they are out of the sweep's object, and the second sweep generated
+   over the tool alone. Of the tool's 75 survivors, the claimed-but-unasserted ones were closed by new cases at `545d98d3`: usage refusals
+   (exit 2, usage text, no docker call), the not-a-commit, missing-test and outside-export refusals, the staging stops asserted as exit 3,
+   the docker run whose output is not an id (which also exercises the cidfile fallback), `run.json`'s removal record and empty stderr,
+   the name `pgtd-<sha7>-<pid>`, and SIGINT and SIGHUP beside SIGTERM.
+2. **At `545d98d3`** (`mutants-gen-545d98d3.json`, `--files tools/pg-test-driver.js`): 166 mutants, 129 KILLED
+   (`sweep-545d98d3-merged.json`); every shard's control passed with `tests_run` 18. Three survivors were defects in my own cases, fixed
+   at `645ad192`:
+   - Line 95: the usage case appended `--docker` after each argument list, so a bare trailing `--test` took it as its value.
+   - Line 107: no case passed a valid `--timeout`.
+   - Line 197: no case had a container survive `rm`.
+3. **At `645ad192`**, the 37 survivors re-run (`survivors-545d98d3.json` → `controls/survivors-table-645ad192.json`, control
+   `tests_run` 19): 4 KILLED (lines 95 ×2, 107, 197). The tool is unchanged since `45076813` (`git diff --quiet 45076813 HEAD --
+   tools/pg-test-driver.js`), and the suite only gained assertions, so the 129 earlier kills stand. **Final: 133 of 166 KILLED by the
+   standing suite; 33 survive.** The 9 timeout-path mutants were also run against the probe at `545d98d3`
+   (`controls-timeout-path-545d98d3.json` → `controls/timeout-path-table-545d98d3.json`), which killed 3 of the 33 (lines 166, 168
+   and 309).
 
-**Generated-mutant sweep** (fixer definition, workflow step 7): `mutant-gen.js --range caf0f501..1b57767d` gives 166 mutants
-(`mutants-gen-1b57767d.json`). Not yet run: its size and plan were sent to steering for the fan-out reply (msg 23d4ad74).
+How each of the 33 survivors is dispositioned (line: what the mutant changes). This decides nothing that QA's sweep decides:
+- **Time-based, covered by the probe outside the suite:** 166 (no timer), 168 (`timedOut` false), 309 (124 → 125). The probe killed
+  all three.
+- **Time-based residue, not asserted anywhere:**
+  - 75: the default timeout, 240 → 241.
+  - 170: the SIGKILL escalation 10 s after SIGTERM.
+  - 306: `timeout * 1000` → `1001`.
+  - 275–280 (11 mutants): the readiness loop, its 1 s wait and the not-ready stop with exit 3.
+
+  A case for any of these needs real waits, which a standing case may not have. The readiness loop's correctness rests on the
+  real-Docker case, which succeeds only after `pg_isready` passes.
+- **Residue that can't occur on this box:** 136, the worker-cap floor `max(1, …)` → `max(2, …)`. It matters only at 5 or fewer cores;
+  this box has 18.
+- **Equivalent at the boundary, on runs that drive the input:**
+  - 192 (`&&` → `||`): with the id already set, the fallback rereads the cidfile and gets the same id. The removal cases drive the
+    id-set path and the cidfile case drives the unset path, and none moves.
+  - 176 (timer not cleared) and 177 (`state.child` not cleared): after vitest exits, a stale timer or child can only signal an exited
+    group before `process.exit`. Every non-timeout case drives that path, and none moves.
+  - 205 (`force: false` on removing the work folder): the folder always exists at that point. Every case drives it, and none moves.
+- **Residue, message and value only:**
+  - 163: the child's stderr no longer collected, so the tail is missing from failure messages.
+  - 179 (three mutants): the exit code reported for a child killed by a signal. The tool's own exit on signal comes from the handler,
+    which is asserted.
+  - 267: the password's byte length.
+  - 313: the exit code for a non-`Stop` error; no reachable path raises one in the fake world.
+- **Residue, an input that does not occur:**
+  - 238 and 239 (four mutants): a `--test` spec beginning with `:`.
+  - 116: `--timeout` exactly 1 counted as refused (`<= 0` → `<= 1`).
+
+Disclosed during the run: the signal-path mutants left their hanging fake vitest alive outside the run's process group (mutation-run's
+stated limit E-4). Each was read with `ps -eo pid,ppid,lstart,args` and killed with `kill -9`, after which `ps -p` listed none.
+- Hand controls at `1b57767d`: pids 4003808 and 4007318.
+- First sweep: pids 852501, 860238, 924334, 954570 and 1004122.
+- Second sweep: pids 1392443, 1399741, 1493909, 1519602 and 1604750.
+- Re-run at `645ad192`: none.
 
 ## Verification
 
-- **Existing tests:** the record has no other suite over these paths. `git grep -l -e pg-test-driver -e pgTestDriver` at chain start found
-  only steering's files, per the rulings. The tool's own suite is above.
-- **Build:** none (plain Node, no build). `node --test` loading both files is the load check.
-- **Lint and conventions:** `convention-check.js … --since=caf0f501` exit 0, but it SKIPs both files ("under a record repository — exempt
-  from every check"), so its checks are **unchecked** here (`convention-check-1.txt`). In its place, `comment-gate.js --files … --tests
-  --gate` was clean, exit 0 (`comment-gate-1.txt`). The record has no eslint config, so lint is **unchecked**.
-- **Containers and processes this work started:** every fake-world and real-Docker run removed its container (count 0 after each). The
-  two leaked fakes are disclosed above.
+- **Existing tests:** the record has no other suite over these paths. At chain start, `git grep -l -e pg-test-driver -e pgTestDriver`
+  found only steering's files (per the rulings). The tool's own suite is covered in the Test section.
+- **Build:** none; this is plain Node. `node --test` loading both files serves as the load check.
+- **Lint and conventions:**
+  - `convention-check.js … --since=caf0f501` exited 0, but it SKIPs both files ("under a record repository — exempt from every
+    check"), so its checks are **unchecked** here (`convention-check-1.txt`).
+  - In its place, `comment-gate.js --files … --tests --gate` was clean, exit 0, at each commit (`comment-gate-1.txt` through
+    `comment-gate-4.txt`).
+  - The record has no eslint config, so lint is **unchecked**.
+- **Containers and processes this work started:** every fake-world and real-Docker run removed its container; the count was 0 after
+  each. The leaked fakes are disclosed above. Every export was removed by its literal path.
+- **A stop and a re-issue, disclosed:** Claude Code's destructive-command check (answered by `removal-check-gate-hook`) refused a
+  demonstration command whose `rm -rf` target was written `"$PWD/$D/demo-${s:?}"`. I sent it again with the two `demo-*` folders
+  named by their full literal paths, the form the hook's message names. It is a form gate; the removal and its targets did not change.
 
-### The demonstration (scope item 3) — not run, blocked
+### The demonstration (scope item 3)
 
-The tool was run, unchanged, at two runners' own commits. Both stopped at the install step, exit 3, before any container started:
-- `ownership.pg.test.ts` at d597734 (`demo-d597734/`).
-- `getone.pg.test.ts` at b663b35 (`demo-b663b35/`).
+**First attempts, blocked.** At `1b57767d` the tool stopped at the install, exit 3, at d597734 (`ownership.pg.test.ts`), at b663b35
+(`getone.pg.test.ts`) and at 787bec5, each with `ERR_PNPM_NO_OFFLINE_TARBALL … @prisma/engines/-/engines-5.3.1.tgz`. I sent
+`BLOCKED:` (msg c50ad92b), and the owner ruled at 19:51Z.
 
-Each gave `ERR_PNPM_NO_OFFLINE_TARBALL … @prisma/engines/-/engines-5.3.1.tgz`. That pin is in the lockfile at d597734, b663b35, 8f24e65
-and 76da25c (`grep -c engines@5.3.1` gives 2 at each). At website HEAD it gives 0, so this box's store no longer holds it. The original
-runners symlinked the live tree's `node_modules` and never installed. A `demo-787bec5` attempt hit the same failure. The brief lists this
-as unchecked ("whether this box's pnpm store still holds every lockfile's packages offline"). `BLOCKED:` sent to steering with four options
-(msg c50ad92b).
+**Store fill, under that ruling.** I ran one `pnpm install --frozen-lockfile --ignore-scripts`, online, in a throwaway `git archive`
+export of d597734, under a capped scope. It exited 0 with `resolved 1490, reused 1484, downloaded 4`. The website tree was untouched
+(`git -C website diff --quiet`), and the export was then removed (`store-fill/online-install-d597734.{log,exit}`). The other 2 of the 6
+unreused packages were not downloaded tarballs; the log does not say what they were.
+
+**Two tool defects surfaced and fixed** (see the Diagnosis):
+- The `#master` pin in `package.json`: fixed in `eeb4037f`.
+- A relative `--out` in prisma's working directory: fixed in `45076813`.
+
+**Result**, offline, through the tool at `45076813`, which is unchanged since (`demo-d597734/`, `demo-787bec5/`):
+
+| Commit | Through the tool | The runner's own record (`fix-personal-message-access/pg/out-round2/`) |
+|---|---|---|
+| d597734 | exit 0; 17 tests, 17 passed, 0 failed | exit 0; 17, 17, 0 |
+| 787bec5 | exit 1; 17 tests, 7 passed, 10 failed | exit 1; 17, 7, 10 |
+
+At both commits, each case's full name and status are byte-identical to the runner's JSON: `cmp` over the sorted
+`status fullName` lists gave 17 lines identical. The loaded `schema.sql` equals `schema-749606d.sql`, and `run.json` shows
+`projectUtils 749606d…` and `removed {gone: true}`. Afterwards there were 0 containers and 0 `/tmp/pgtd-*` folders. The tool therefore
+replaces that runner's staging: the export, the schema, the sequence, the container and its removal.
 
 ## Handoff
 
-Not yet. Handoff SHA: pending the demonstration and the sweep. Reviewer: `code-reviewer-pg-test-driver`, spawned by steering on this
-stage's cue. Then QA Phase 2 (well over 20 production lines). Merge: none, since the work is on the record's `master`. The push is
-steering's and deploys nothing.
+- **Handoff SHA:** `645ad192` (`tools/pg-test-driver.js` unchanged since `45076813`; the test file last changed in `645ad192`).
+- **Reviewer:** `code-reviewer-pg-test-driver`. Steering spawns it on this stage's cue; no reviewer is live yet, per the brief.
+- **After review:** QA Phase 2 (well over 20 production lines), then QA's verdict at the tip steering pushes.
+- **Merge:** none, since the work is on the record's `master`. The push is steering's and deploys nothing.
+- **Review marker:** the tool keeps its `pending review` marker until QA Phase 2's verdict.
 
 ## Changelog
 
 | Date | Who | What |
 |---|---|---|
-| 2026-11-29T18:33 | fixer-pg-test-driver | Created. Tool and suite at `1b57767d` (first commit `b006456a`); red 13/13 → green 13/13, 14/14 with real Docker; 27 negative controls killed; demonstration blocked on the offline store; generated-mutant sweep awaiting steering's fan-out reply. |
+| 2026-11-29T18:33 | fixer-pg-test-driver | Created. Tool and suite at `1b57767d` (first commit `b006456a`): red 13/13, then green 13/13, then 14/14 with real Docker; 27 negative controls killed. Demonstration blocked on the offline store; generated-mutant sweep awaiting steering's fan-out reply. |
+| 2026-11-29T21:01 | fixer-pg-test-driver | Store filled under his 19:51Z selection. The lockfile pin (`eeb4037f`) and relative paths (`45076813`) fixed, each seen red first. Demonstration green and identical to the runner's record at d597734 and 787bec5. Two sharded generated sweeps and a survivor re-run: 133 of 166 killed; the 33 survivors dispositioned. Cases closing survivors added at `545d98d3` and `645ad192`. Handed off at `645ad192`; Status Blocked → Active. |

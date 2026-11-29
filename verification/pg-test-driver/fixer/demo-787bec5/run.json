@@ -11,9 +11,50 @@
     },
     {
       "step": "pnpm install",
-      "code": 1
+      "code": 0
+    },
+    {
+      "step": "project-utils schema",
+      "code": 0
+    },
+    {
+      "step": "prisma migrate diff",
+      "code": 0
+    },
+    {
+      "step": "docker run",
+      "code": 0
+    },
+    {
+      "step": "schema apply",
+      "code": 0
+    },
+    {
+      "step": "sequence read",
+      "code": 0
+    },
+    {
+      "step": "docker port",
+      "code": 0
+    },
+    {
+      "step": "vitest",
+      "code": 1,
+      "timedOut": false
     }
   ],
-  "error": "pnpm install failed (exit 1)",
-  "exit": 3
+  "schema": {
+    "projectUtils": "749606d01b7f2ab6c8cfd920c6ddf23ef75c3a3f"
+  },
+  "container": {
+    "name": "pgtd-787bec5-755776",
+    "id": "9fd93e711caf058a3deb89e11b94636ee22edd9df6db4b865f4cb018a3ec6e22",
+    "port": "127.0.0.1:32829"
+  },
+  "removed": {
+    "id": "9fd93e711caf058a3deb89e11b94636ee22edd9df6db4b865f4cb018a3ec6e22",
+    "rmExit": 0,
+    "gone": true
+  },
+  "exit": 1
 }

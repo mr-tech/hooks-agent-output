@@ -1,0 +1,27 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (622.633619ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (592.857131ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (616.310956ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (235.845764ms)
+  ✔ removes the container by its id and stops vitest when the driver receives SIGTERM (301.453546ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (309.342087ms)
+  ✔ stops before the schema when the lockfile resolves project-utils to no commit or to two (186.943969ms)
+  ✔ takes a relative --out, --work and --pnpm against the caller's directory, not the export's (308.414738ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (268.773793ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (258.253408ms)
+  ✔ runs vitest in a git archive export of the commit, installed offline with scripts ignored (337.090369ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (314.206669ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (71.393561ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (567.950788ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (292.791374ms)
+✔ pg-test-driver staging (5344.73219ms)
+﹣ pg-test-driver against a real docker daemon (0.051901ms) # SKIP
+ℹ tests 15
+ℹ suites 2
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5407.617994
+exit=0

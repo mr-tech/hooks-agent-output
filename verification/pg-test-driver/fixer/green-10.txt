@@ -1,0 +1,30 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (594.132949ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (602.812336ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (597.226522ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (218.956337ms)
+  ✔ removes the container by its id and stops vitest on SIGTERM, SIGINT and SIGHUP, exiting 128 plus the signal (902.776793ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (292.740273ms)
+  ✔ stops before the schema when the lockfile resolves project-utils to no commit or to two (171.524207ms)
+  ✔ takes a relative --out, --work and --pnpm against the caller's directory, not the export's (287.140041ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (263.238652ms)
+  ✔ refuses a usage error with exit 2 and the usage text, before any docker call (318.061053ms)
+  ✔ refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export (184.353751ms)
+  ✔ stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile (176.136403ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (250.223547ms)
+  ✔ runs vitest in a git archive export of the commit, installed offline with scripts ignored (299.552549ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (299.460847ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (77.129718ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (557.36052ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (301.932611ms)
+✔ pg-test-driver staging (6463.415981ms)
+﹣ pg-test-driver against a real docker daemon (0.05804ms) # SKIP
+ℹ tests 18
+ℹ suites 2
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6533.15915
+exit=0

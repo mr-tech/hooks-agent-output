@@ -1,0 +1,873 @@
+{
+ "sha": "645ad192c2c99bcda917243d016f67ba61200f61",
+ "repo": "/usr/local/bin/hooks/agent-output",
+ "mutantsFile": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/survivors-545d98d3.json",
+ "command": [
+  "node",
+  "--test",
+  "tools/pgTestDriver.test.js"
+ ],
+ "env": {},
+ "deps": [],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 120.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "/usr/local/bin/hooks/agent-output/verification/pg-test-driver/fixer/survivors-545d98d3.json",
+   "blob": "9ca9bd0d38aa1ba95b2ff645ae8a3f3a6a356949"
+  }
+ ],
+ "controls": {
+  "[]": {
+   "id": "control-1",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-control-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-control-1.stderr",
+   "seconds": 7.38,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 19,
+   "tests": [],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "pg-test-driver.js:75:num",
+   "run": "mutant-1",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 75,
+    "text": "timeout: 240,"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.35,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-1.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:95:if-false",
+   "run": "mutant-2",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 95,
+    "text": "if (i + 1 >= argv.length) throw new Stop(2, `${argv[i]} needs a value`);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses a usage error with exit 2 and the usage text, before any docker call"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 7.29,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-2.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-2.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:95:>=",
+   "run": "mutant-3",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": ">=",
+    "line": 95,
+    "text": "if (i + 1 >= argv.length) throw new Stop(2, `${argv[i]} needs a value`);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses a usage error with exit 2 and the usage text, before any docker call"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 7.11,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-3.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-3.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:107:if-false",
+   "run": "mutant-4",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 107,
+    "text": "else if (flag === '--timeout') opts.timeout = Number(v);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "takes a relative --out, --work and --pnpm against the caller's directory, not the export's"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 7.1,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-4.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-4.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:116:num",
+   "run": "mutant-5",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 116,
+    "text": "if (!Number.isFinite(opts.timeout) || opts.timeout <= 0) throw new Stop(2, '--timeout must be a positive number of seconds');"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.34,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-5.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-5.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:136:num",
+   "run": "mutant-6",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 136,
+    "text": "return Math.max(1, os.availableParallelism() - 4);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.4,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-6.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-6.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:163:if-false",
+   "run": "mutant-7",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 163,
+    "text": "if (child.stderr) child.stderr.on('data', (d) => { errText += d; });"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.38,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-7.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-7.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:166:if-false",
+   "run": "mutant-8",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 166,
+    "text": "if (timeoutMs) {"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.57,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-8.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-8.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:168:true",
+   "run": "mutant-9",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "true",
+    "line": 168,
+    "text": "timedOut = true;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.54,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-9.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-9.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:170:num",
+   "run": "mutant-10",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 170,
+    "text": "setTimeout(() => killGroup(child, 'SIGKILL'), 10000).unref();"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.51,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-10.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-10.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:176:if-false",
+   "run": "mutant-11",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 176,
+    "text": "if (timer) clearTimeout(timer);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.3,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-11.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-11.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:177:if-false",
+   "run": "mutant-12",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 177,
+    "text": "if (group) state.child = null;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.62,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-12.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-12.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:179:num",
+   "run": "mutant-13",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 179,
+    "text": "resolve({ code: code === null ? 128 + (SIGNALS[signal] || 9) : code, stdout: text, stderr: errText, timedOut });"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.3,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-13.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-13.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:179:||",
+   "run": "mutant-14",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "||",
+    "line": 179,
+    "text": "resolve({ code: code === null ? 128 + (SIGNALS[signal] || 9) : code, stdout: text, stderr: errText, timedOut });"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.53,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-14.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-14.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:179:num:2",
+   "run": "mutant-15",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 179,
+    "text": "resolve({ code: code === null ? 128 + (SIGNALS[signal] || 9) : code, stdout: text, stderr: errText, timedOut });"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.55,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-15.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-15.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:192:&&:2",
+   "run": "mutant-16",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "&&",
+    "line": 192,
+    "text": "if (!id && state.cidfile && fs.existsSync(state.cidfile)) id = fs.readFileSync(state.cidfile, 'utf8').trim();"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.44,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-16.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-16.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:197:if-false",
+   "run": "mutant-17",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 197,
+    "text": "if (!gone) process.stderr.write(`container ${id} was not removed; remove it by id\\n`);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "says on stderr and in run.json when the container is still there after its removal"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 7.68,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-17.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-17.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:205:true:2",
+   "run": "mutant-18",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "true",
+    "line": 205,
+    "text": "if (state.work) fs.rmSync(state.work, { recursive: true, force: true });"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-18.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-18.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:238:<",
+   "run": "mutant-19",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "<",
+    "line": 238,
+    "text": "const src = at < 0 ? spec : spec.slice(0, at);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.03,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-19.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-19.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:238:num",
+   "run": "mutant-20",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 238,
+    "text": "const src = at < 0 ? spec : spec.slice(0, at);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.1,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-20.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-20.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:239:<",
+   "run": "mutant-21",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "<",
+    "line": 239,
+    "text": "const dest = at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.18,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-21.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-21.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:239:num",
+   "run": "mutant-22",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 239,
+    "text": "const dest = at < 0 ? path.join('src', 'server', '__tests__', path.basename(src)) : spec.slice(at + 1);"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.1,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-22.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-22.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:267:num",
+   "run": "mutant-23",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 267,
+    "text": "const password = crypto.randomBytes(12).toString('hex');"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.05,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-23.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-23.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:275:false",
+   "run": "mutant-24",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "false",
+    "line": 275,
+    "text": "let ready = false;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.68,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-24.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-24.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:276:num",
+   "run": "mutant-25",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 276,
+    "text": "for (let i = 0; i < 60 && !ready; i += 1) {"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.02,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-25.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-25.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:276:<",
+   "run": "mutant-26",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "<",
+    "line": 276,
+    "text": "for (let i = 0; i < 60 && !ready; i += 1) {"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-26.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-26.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:276:num:2",
+   "run": "mutant-27",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 276,
+    "text": "for (let i = 0; i < 60 && !ready; i += 1) {"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.79,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-27.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-27.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:276:&&",
+   "run": "mutant-28",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "&&",
+    "line": 276,
+    "text": "for (let i = 0; i < 60 && !ready; i += 1) {"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 38.42,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-28.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-28.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:276:num:3",
+   "run": "mutant-29",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 276,
+    "text": "for (let i = 0; i < 60 && !ready; i += 1) {"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.64,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-29.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-29.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:278:if-false",
+   "run": "mutant-30",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 278,
+    "text": "if (!ready) await new Promise((resolve) => setTimeout(resolve, 1000));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.45,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-30.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-30.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:278:not",
+   "run": "mutant-31",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "not",
+    "line": 278,
+    "text": "if (!ready) await new Promise((resolve) => setTimeout(resolve, 1000));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 27.49,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-31.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-31.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:278:num",
+   "run": "mutant-32",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 278,
+    "text": "if (!ready) await new Promise((resolve) => setTimeout(resolve, 1000));"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.44,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-32.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-32.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:280:if-false",
+   "run": "mutant-33",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "if-false",
+    "line": 280,
+    "text": "if (!ready) throw new Stop(3, 'postgres did not become ready in 60 s');"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 8.05,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-33.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-33.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:280:num",
+   "run": "mutant-34",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 280,
+    "text": "if (!ready) throw new Stop(3, 'postgres did not become ready in 60 s');"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.27,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-34.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-34.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:306:num",
+   "run": "mutant-35",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 306,
+    "text": "cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000, group: true,"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.29,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-35.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-35.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:309:num",
+   "run": "mutant-36",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 309,
+    "text": "return vitest.timedOut ? 124 : vitest.code;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.79,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-36.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-36.stderr"
+  },
+  {
+   "id": "pg-test-driver.js:313:num",
+   "run": "mutant-37",
+   "file": "tools/pg-test-driver.js",
+   "tests": [],
+   "carried": {
+    "op": "num",
+    "line": 313,
+    "text": "const code = e instanceof Stop ? e.code : 3;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 19,
+   "control_tests_run": 19,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.13,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-37.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/16c1bdbf-c0d4-400f-b4fd-3d24f98c9fd5/scratchpad/r3-out/645ad192c2c99bcda917243d016f67ba61200f61-20261129T204941Z-p1807119-mutant-37.stderr"
+  }
+ ],
+ "score": "4 of 37 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; survivors-545d98d3.json (blob 9ca9bd0d38aa1ba95b2ff645ae8a3f3a6a356949))"
+}

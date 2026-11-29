@@ -1,0 +1,83 @@
+[
+ {
+  "id": "pg-test-driver.js:75:num",
+  "file": "tools/pg-test-driver.js",
+  "old": " 240,",
+  "new": " 241,",
+  "op": "num",
+  "line": 75,
+  "text": "timeout: 240,"
+ },
+ {
+  "id": "pg-test-driver.js:166:if-false",
+  "file": "tools/pg-test-driver.js",
+  "old": "\n    if (timeo",
+  "new": "\n    if (false && timeo",
+  "op": "if-false",
+  "line": 166,
+  "text": "if (timeoutMs) {"
+ },
+ {
+  "id": "pg-test-driver.js:168:true",
+  "file": "tools/pg-test-driver.js",
+  "old": "t = true;\n  ",
+  "new": "t = false;\n  ",
+  "op": "true",
+  "line": 168,
+  "text": "timedOut = true;"
+ },
+ {
+  "id": "pg-test-driver.js:170:num",
+  "file": "tools/pg-test-driver.js",
+  "old": "10000",
+  "new": "10001",
+  "op": "num",
+  "line": 170,
+  "text": "setTimeout(() => killGroup(child, 'SIGKILL'), 10000).unref();"
+ },
+ {
+  "id": "pg-test-driver.js:176:if-false",
+  "file": "tools/pg-test-driver.js",
+  "old": "     if (timer",
+  "new": "     if (false && timer",
+  "op": "if-false",
+  "line": 176,
+  "text": "if (timer) clearTimeout(timer);"
+ },
+ {
+  "id": "pg-test-driver.js:177:if-false",
+  "file": "tools/pg-test-driver.js",
+  "old": "     if (group",
+  "new": "     if (false && group",
+  "op": "if-false",
+  "line": 177,
+  "text": "if (group) state.child = null;"
+ },
+ {
+  "id": "pg-test-driver.js:306:num",
+  "file": "tools/pg-test-driver.js",
+  "old": " 1000,",
+  "new": " 1001,",
+  "op": "num",
+  "line": 306,
+  "text": "cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000, group: true,"
+ },
+ {
+  "id": "pg-test-driver.js:306:true",
+  "file": "tools/pg-test-driver.js",
+  "old": ": true,\n",
+  "new": ": false,\n",
+  "op": "true",
+  "line": 306,
+  "text": "cwd: exportDir, env, stdout: out('vitest.log'), stderr: out('vitest.log'), timeoutMs: opts.timeout * 1000, group: true,"
+ },
+ {
+  "id": "pg-test-driver.js:309:num",
+  "file": "tools/pg-test-driver.js",
+  "old": "? 124 :",
+  "new": "? 125 :",
+  "op": "num",
+  "line": 309,
+  "text": "return vitest.timedOut ? 124 : vitest.code;"
+ }
+]
