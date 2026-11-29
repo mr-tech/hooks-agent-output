@@ -1,0 +1,941 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.37242ms)
+  ✔ refuses an installed version that differs from the pin (0.852507ms)
+  ✔ refuses a pin that is a range (0.366123ms)
+  ✔ refuses when playwright-core is not installed (0.348206ms)
+  ✔ holds its own pin in the lockfile, installed (0.299433ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.249435ms)
+✔ walk-harness pin check (288.299406ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (40.853261ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (89.613894ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (2.103796ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (0.998044ms)
+  ✔ reads the value flags and refuses a flag with no value (0.185631ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.2619ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (0.647989ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.749473ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.289425ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.396328ms)
+✔ walk-harness arguments (136.725193ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.245775ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.378781ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.408516ms)
+  ✔ refuses a step file whose params are not given (1.152625ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.424418ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.472806ms)
+  ✔ runs a step with no mode in every mode (0.311941ms)
+  ✔ loads both first step files in each mode they declare (1.171317ms)
+  ✖ makes an out directory whose parents do not exist yet (3.307553ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.358767ms)
+✖ walk-harness step files (11.743271ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (3.424535ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.740444ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.364773ms)
+  ✖ writes status unavailable and exits 3 from the command line (45.679451ms)
+  ✖ runs a clean context signed out and records the header (2.16864ms)
+  ✖ stops before any step when the session is signed in and the file declares signed out (1.46726ms)
+  ✖ reads a signed-in session that carries no user id as signed in, with no id (2.47863ms)
+  ✖ reports a browser that will not launch as a stopped run (1.784992ms)
+  ✖ opens a headless page at 1300 by 900 unless headed (2.065066ms)
+  ✖ stops before any step when the session cannot be read (1.85897ms)
+  ✖ stops before any step when the base does not answer (2.642886ms)
+  ✖ runs a profile mode on its profile, closes it and empties its cache files (2.20869ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.868734ms)
+  ✔ names a holder only for a live chrome on that profile (45.632623ms)
+  ✖ refuses a profile a running Chrome holds, and leaves its caches alone (8.49506ms)
+  ✖ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (973.407847ms)
+  ✖ launches headed on display :0 when DISPLAY is unset (2.515007ms)
+  ✖ counts a write a service worker makes for the page (1.577234ms)
+✖ walk-harness launch modes (1100.797383ms)
+▶ walk-harness steps and stops
+  ✖ gives a step getJson through the browser, parsed or as text (1.223619ms)
+  ✖ keeps evidence inside the out directory whatever the step id (1.806487ms)
+  ✖ stops on a human check: no screenshot, the browser closed, no later step (3.541277ms)
+  ✖ stops on a human check in a page the walk opens (4.882968ms)
+  ✖ writes the result after each step, so a later step can read the earlier rows (1.969862ms)
+  ✖ stops on a Discord sign-in page it did not expect (2.706436ms)
+  ﹣ stops the run at a step that outlives its timeout (0.102954ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✖ fails a step that does not return pass true, and one that throws, and runs on (2.392336ms)
+  ✖ keeps the first 300 characters of the first line of a step error (1.719961ms)
+  ✖ records a capture that fails on a run that has not stopped (3.567982ms)
+  ✖ fails the run when only a later step fails (2.124248ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (67.241078ms)
+✖ walk-harness steps and stops (94.475773ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.232263ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.361073ms)
+▶ the two-account access step file
+  ✖ passes the owner who reads its message and its marker (1.737204ms)
+  ✖ fails the owner run when the message read carries no marker (1.865519ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.159115ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.079638ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✖ the two-account access step file (4.216217ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (3.132086ms)
+  ✖ counts a write to another origin with its host, and lets it through (1.837183ms)
+  ✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (1.388263ms)
+  ✖ counts a write to a second production host on a production run and runs on (1.783447ms)
+  ✖ counts a write on the production host a base redirects to, and lets it through (2.858079ms)
+  ✖ counts a write to a production host from a run on a local base, as production, and lets it through (3.731741ms)
+  ✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (2.029093ms)
+  ✖ lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself (1.564796ms)
+  ✖ reads a run whose base redirects to production as a production run (2.636863ms)
+  ✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (2.023574ms)
+  ✖ hides a webhook token a step's own error carries, in result.json and on stdout (55.774878ms)
+  ✖ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (2.095762ms)
+  ✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (1.253144ms)
+  ✖ counts a step's Node-side writes off production and lets them through (2.221283ms)
+  ✖ counts a step's Node-side writes to a production host, as production, and sends them (2.055429ms)
+  ✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (1561.193321ms)
+  ✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (2.918888ms)
+  ✖ returns a step's Node-side write redirected off production to the step unfollowed (1.871728ms)
+  ✖ lets a step's Node-side write through whose non-redirect answer names a production Location (1.649478ms)
+  ✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (1.355518ms)
+  ✖ refuses a step's route installs and removals, so a production write still meets the counter (1.215ms)
+  ✖ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (2.680391ms)
+  ✖ gives a step no CDP session to open a page around the guard (4.494373ms)
+  ✖ counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through (1.158579ms)
+  ✖ counts a step's re-send of a browser POST Request by that Request's own method (1.148721ms)
+  ✖ makes a production run of a base, a landed URL or a root URL that alone is production (1.686782ms)
+  ✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (2159.587219ms)
+  ✖ judges a step's relative Node-side write against where the base landed (1.79381ms)
+  ✖ counts a write to production, lets it leave the browser, and runs on to the next step (1.071443ms)
+✖ walk-harness write counter (3831.984126ms)
+ℹ tests 90
+ℹ suites 8
+ℹ pass 30
+ℹ fail 56
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 5602.829407
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:440:3
+✖ makes an out directory whose parents do not exist yet (3.307553ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:442:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:496:3
+✖ writes status unavailable and exits 3 from the command line (45.679451ms)
+  AssertionError [ERR_ASSERTION]: walk-harness: TypeError: (internal.discordHosts && []) is not iterable
+      at runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at main (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:587:20)
+      at Object.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:604:3)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10)
+      at Module.load (node:internal/modules/cjs/loader:1533:32)
+      at Module._load (node:internal/modules/cjs/loader:1335:12)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+      at node:internal/main/run_main_module:33:47
+  
+  
+  1 !== 3
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:503:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:511:3
+✖ runs a clean context signed out and records the header (2.16864ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:515:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:535:3
+✖ stops before any step when the session is signed in and the file declares signed out (1.46726ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:537:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:547:3
+✖ reads a signed-in session that carries no user id as signed in, with no id (2.47863ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:549:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:555:3
+✖ reports a browser that will not launch as a stopped run (1.784992ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:556:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:563:3
+✖ opens a headless page at 1300 by 900 unless headed (2.065066ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:565:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:569:3
+✖ stops before any step when the session cannot be read (1.85897ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:571:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:579:3
+✖ stops before any step when the base does not answer (2.642886ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:584:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:591:3
+✖ runs a profile mode on its profile, closes it and empties its cache files (2.20869ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:599:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:640:3
+✖ refuses a profile a running Chrome holds, and leaves its caches alone (8.49506ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /is held by a running Chrome/. Input:
+  
+  'TypeError: (internal.discordHosts && []) is not iterable'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:645:7
+      at async withLock (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:184:12)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:644:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: (internal.discordHosts && []) is not iterable
+        at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+        at /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:645:36
+        at withLock (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:184:18)
+        at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+        at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:644:5)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: /is held by a running Chrome/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:651:3
+✖ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (973.407847ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /is held by a running Chrome/. Input:
+  
+  'TypeError: (internal.discordHosts && []) is not iterable'
+  
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:658:7)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: (internal.discordHosts && []) is not iterable
+        at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+        at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:658:36)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: /is held by a running Chrome/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:666:3
+✖ launches headed on display :0 when DISPLAY is unset (2.515007ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:671:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:680:3
+✖ counts a write a service worker makes for the page (1.577234ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:689:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:698:3
+✖ gives a step getJson through the browser, parsed or as text (1.223619ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:701:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+
+test at tools/walkHarness.test.js:705:3
+✖ keeps evidence inside the out directory whatever the step id (1.806487ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:708:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:714:3
+✖ stops on a human check: no screenshot, the browser closed, no later step (3.541277ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:720:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:732:3
+✖ stops on a human check in a page the walk opens (4.882968ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:734:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:739:3
+✖ writes the result after each step, so a later step can read the earlier rows (1.969862ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:743:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:747:3
+✖ stops on a Discord sign-in page it did not expect (2.706436ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:750:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:767:3
+✖ fails a step that does not return pass true, and one that throws, and runs on (2.392336ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:770:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:779:3
+✖ keeps the first 300 characters of the first line of a step error (1.719961ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:781:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:785:3
+✖ records a capture that fails on a run that has not stopped (3.567982ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:787:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:793:3
+✖ fails the run when only a later step fails (2.124248ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:794:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:798:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (67.241078ms)
+  AssertionError [ERR_ASSERTION]: walk-harness: TypeError: (internal.discordHosts && []) is not iterable
+      at runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at main (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:587:20)
+      at Object.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:604:3)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10)
+      at Module.load (node:internal/modules/cjs/loader:1533:32)
+      at Module._load (node:internal/modules/cjs/loader:1335:12)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+      at node:internal/main/run_main_module:33:47
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:810:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:856:3
+✖ passes the owner who reads its message and its marker (1.737204ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:851:29)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:857:34)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+
+test at tools/walkHarness.test.js:860:3
+✖ fails the owner run when the message read carries no marker (1.865519ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:851:29)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:861:21)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+
+test at tools/walkHarness.test.js:887:3
+✖ counts and lists each non-GET to the site and lets it through off production (3.132086ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:889:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+
+test at tools/walkHarness.test.js:902:3
+✖ counts a write to another origin with its host, and lets it through (1.837183ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:904:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+
+test at tools/walkHarness.test.js:910:3
+✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (1.388263ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:912:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:919:3
+✖ counts a write to a second production host on a production run and runs on (1.783447ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:921:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:928:3
+✖ counts a write on the production host a base redirects to, and lets it through (2.858079ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:930:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:937:3
+✖ counts a write to a production host from a run on a local base, as production, and lets it through (3.731741ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:939:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:946:3
+✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (2.029093ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:952:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:964:3
+✖ lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself (1.564796ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:971:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:982:3
+✖ reads a run whose base redirects to production as a production run (2.636863ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:984:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:990:3
+✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (2.023574ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:997:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1014:3
+✖ hides a webhook token a step's own error carries, in result.json and on stdout (55.774878ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1026:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1033:3
+✖ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (2.095762ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1036:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1047:3
+✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (1.253144ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1053:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1075:3
+✖ counts a step's Node-side writes off production and lets them through (2.221283ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1078:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1085:3
+✖ counts a step's Node-side writes to a production host, as production, and sends them (2.055429ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1088:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1099:3
+✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (1561.193321ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type object (null)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1109:30)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: /walk-harness refused: POST http:\/\/127\.0\.0\.3:\d+\/api\/v10\/webhooks\/2\/<token> refused/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1120:3
+✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (2.918888ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1123:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1136:3
+✖ returns a step's Node-side write redirected off production to the step unfollowed (1.871728ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1138:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1145:3
+✖ lets a step's Node-side write through whose non-redirect answer names a production Location (1.649478ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1152:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1158:3
+✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (1.355518ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1163:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1172:3
+✖ refuses a step's route installs and removals, so a production write still meets the counter (1.215ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1191:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1198:3
+✖ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (2.680391ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1205:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1210:3
+✖ gives a step no CDP session to open a page around the guard (4.494373ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1218:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1223:3
+✖ counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through (1.158579ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1228:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1238:3
+✖ counts a step's re-send of a browser POST Request by that Request's own method (1.148721ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1244:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1250:3
+✖ makes a production run of a base, a landed URL or a root URL that alone is production (1.686782ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1262:33)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1271:3
+✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (2159.587219ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        300,
+  +     'sign-in-unreadable',
+  -     'refused-write',
+        0,
+  +     []
+  -     [
+  -       [
+  -         '127.0.0.1',
+  -         false
+  -       ],
+  -       [
+  -         '127.0.0.3',
+  -         true
+  -       ]
+  -     ]
+      ],
+      [
+        399,
+  +     'sign-in-unreadable',
+  -     'refused-write',
+        0,
+  +     []
+  -     [
+  -       [
+  -         '127.0.0.1',
+  -         false
+  -       ],
+  -       [
+  -         '127.0.0.3',
+  -         true
+  -       ]
+  -     ]
+      ],
+      [
+        400,
+  +     'sign-in-unreadable',
+  -     null,
+        0,
+  +     []
+  -     [
+  -       [
+  -         '127.0.0.1',
+  -         false
+  -       ]
+  -     ]
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1280:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 300, 'sign-in-unreadable', 0, [] ], [ 399, 'sign-in-unreadable', 0, [] ], [ 400, 'sign-in-unreadable', 0, [] ] ],
+    expected: [ [ 300, 'refused-write', 0, [Array] ], [ 399, 'refused-write', 0, [Array] ], [ 400, null, 0, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1287:3
+✖ judges a step's relative Node-side write against where the base landed (1.79381ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1293:25)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/walkHarness.test.js:1301:3
+✖ counts a write to production, lets it leave the browser, and runs on to the next step (1.071443ms)
+  TypeError: (internal.discordHosts && []) is not iterable
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walk-harness/walk-harness.js:299:69)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-2/export/tools/walkHarness.test.js:1304:29)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)

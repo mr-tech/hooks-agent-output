@@ -1,0 +1,430 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.954405ms)
+  ✔ refuses an installed version that differs from the pin (0.87578ms)
+  ✔ refuses a pin that is a range (0.357823ms)
+  ✔ refuses when playwright-core is not installed (0.37832ms)
+  ✔ holds its own pin in the lockfile, installed (0.307746ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.338934ms)
+✔ walk-harness pin check (174.476881ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (39.991143ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (69.86872ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.890835ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (1.418035ms)
+  ✔ reads the value flags and refuses a flag with no value (0.282837ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.274364ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (0.819741ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.354781ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.318939ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.43821ms)
+✔ walk-harness arguments (115.306469ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.62144ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.356562ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.424955ms)
+  ✔ refuses a step file whose params are not given (0.807226ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.472314ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.474283ms)
+  ✔ runs a step with no mode in every mode (0.307485ms)
+  ✔ loads both first step files in each mode they declare (1.174443ms)
+  ✔ makes an out directory whose parents do not exist yet (1122.070719ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.942426ms)
+✔ walk-harness step files (1131.045638ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (1.761184ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.472772ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.682234ms)
+  ✔ writes status unavailable and exits 3 from the command line (40.141528ms)
+  ✔ runs a clean context signed out and records the header (800.970855ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (700.508444ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (833.88923ms)
+  ✔ reports a browser that will not launch as a stopped run (5.011772ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (790.261623ms)
+  ✔ stops before any step when the session cannot be read (649.881542ms)
+  ✔ stops before any step when the base does not answer (681.118874ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (730.429728ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.914113ms)
+  ✔ names a holder only for a live chrome on that profile (19.915063ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (6.226313ms)
+  ✔ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (529.566386ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (939.364501ms)
+  ✖ counts a write a service worker makes for the page (754.89503ms)
+✖ walk-harness launch modes (7489.201366ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (801.20046ms)
+  ✔ keeps evidence inside the out directory whatever the step id (870.71541ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (868.930603ms)
+  ✔ stops on a human check in a page the walk opens (853.746631ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (777.489314ms)
+  ✔ stops on a Discord sign-in page it did not expect (710.862224ms)
+  ﹣ stops the run at a step that outlives its timeout (0.17619ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (1067.638208ms)
+  ✔ keeps the first 300 characters of the first line of a step error (799.321704ms)
+  ✔ records a capture that fails on a run that has not stopped (745.276255ms)
+  ✔ fails the run when only a later step fails (904.350439ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (2948.095627ms)
+✔ walk-harness steps and stops (11349.293844ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.156323ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.315869ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (1187.576802ms)
+  ✔ fails the owner run when the message read carries no marker (918.799195ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.160415ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.039884ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✔ the two-account access step file (2106.887412ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (625.768175ms)
+  ✖ counts a write to another origin with its host, and lets it through (604.787201ms)
+  ✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (620.41538ms)
+  ✖ counts a write to a second production host on a production run and runs on (710.737032ms)
+  ✖ counts a write on the production host a base redirects to, and lets it through (680.06648ms)
+  ✖ counts a write to a production host from a run on a local base, as production, and lets it through (667.37127ms)
+  ✔ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (893.313267ms)
+  ✔ lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself (3052.379556ms)
+  ✖ reads a run whose base redirects to production as a production run (629.752365ms)
+  ✔ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (5905.747658ms)
+  ✔ hides a webhook token a step's own error carries, in result.json and on stdout (1338.271452ms)
+  ✔ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (1481.59164ms)
+  ✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (570.789255ms)
+  ✖ counts a step's Node-side writes off production and lets them through (851.809722ms)
+  ✖ counts a step's Node-side writes to a production host, as production, and sends them (873.216416ms)
+  ✔ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (1625.093886ms)
+  ✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (925.323772ms)
+  ✖ returns a step's Node-side write redirected off production to the step unfollowed (756.488002ms)
+  ✖ lets a step's Node-side write through whose non-redirect answer names a production Location (693.065624ms)
+  ✔ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (1464.656965ms)
+  ✖ refuses a step's route installs and removals, so a production write still meets the counter (767.28182ms)
+  ✔ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (768.919031ms)
+  ✔ gives a step no CDP session to open a page around the guard (717.468658ms)
+  ✖ counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through (652.95125ms)
+  ✖ counts a step's re-send of a browser POST Request by that Request's own method (605.28219ms)
+  ✔ makes a production run of a base, a landed URL or a root URL that alone is production (2352.487356ms)
+  ✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (2366.242579ms)
+  ✔ judges a step's relative Node-side write against where the base landed (778.268741ms)
+  ✖ counts a write to production, lets it leave the browser, and runs on to the next step (604.993507ms)
+✖ walk-harness write counter (34587.638223ms)
+ℹ Error: Test "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord" at tools/walkHarness.test.js:1047:3 generated asynchronous activity after the test ended. This activity created the error "TypeError: Cannot read properties of null (reading 'reason')" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ tests 90
+ℹ suites 8
+ℹ pass 67
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 77116.62738
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:680:3
+✖ counts a write a service worker makes for the page (754.89503ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:887:3
+✖ counts and lists each non-GET to the site and lets it through off production (625.768175ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:902:3
+✖ counts a write to another origin with its host, and lets it through (604.787201ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:910:3
+✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (620.41538ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:919:3
+✖ counts a write to a second production host on a production run and runs on (710.737032ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:928:3
+✖ counts a write on the production host a base redirects to, and lets it through (680.06648ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:937:3
+✖ counts a write to a production host from a run on a local base, as production, and lets it through (667.37127ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:982:3
+✖ reads a run whose base redirects to production as a production run (629.752365ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:1047:3
+✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (570.789255ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:1075:3
+✖ counts a step's Node-side writes off production and lets them through (851.809722ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   "Cannot read properties of null (reading 'reason')",
+  +   "Cannot read properties of null (reading 'reason')",
+  +   "Cannot read properties of null (reading 'reason')"
+  -   200,
+  -   200,
+  -   200
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walkHarness.test.js:1080:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')" ],
+    expected: [ 200, 200, 200 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1085:3
+✖ counts a step's Node-side writes to a production host, as production, and sends them (873.216416ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   "Cannot read properties of null (reading 'reason')",
+  +   "Cannot read properties of null (reading 'reason')",
+  +   "Cannot read properties of null (reading 'reason')"
+  -   200,
+  -   200,
+  -   200
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walkHarness.test.js:1091:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')" ],
+    expected: [ 200, 200, 200 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1120:3
+✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (925.323772ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + "Cannot read properties of null (reading 'reason')"
+  - 307
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walkHarness.test.js:1125:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "Cannot read properties of null (reading 'reason')",
+    expected: 307,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1136:3
+✖ returns a step's Node-side write redirected off production to the step unfollowed (756.488002ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     "Cannot read properties of null (reading 'reason')",
+  +     "Cannot read properties of null (reading 'reason')",
+  +     "Cannot read properties of null (reading 'reason')"
+  -     307,
+  -     307,
+  -     307
+      ],
+      200
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walkHarness.test.js:1140:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')" ], 200 ],
+    expected: [ [ 307, 307, 307 ], 200 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1145:3
+✖ lets a step's Node-side write through whose non-redirect answer names a production Location (693.065624ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   "Cannot read properties of null (reading 'reason')",
+  +   "Cannot read properties of null (reading 'reason')"
+  -   201,
+  -   404
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walkHarness.test.js:1154:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ "Cannot read properties of null (reading 'reason')", "Cannot read properties of null (reading 'reason')" ],
+    expected: [ 201, 404 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1172:3
+✖ refuses a step's route installs and removals, so a production write still meets the counter (767.28182ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:1223:3
+✖ counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through (652.95125ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:1238:3
+✖ counts a step's re-send of a browser POST Request by that Request's own method (605.28219ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)
+
+test at tools/walkHarness.test.js:1271:3
+✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (2366.242579ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        300,
+  +     null,
+  -     'refused-write',
+        0,
+        [
+          [
+            '127.0.0.1',
+            false
+          ],
+  -       [
+  -         '127.0.0.3',
+  -         true
+  -       ]
+        ]
+      ],
+      [
+        399,
+  +     null,
+  -     'refused-write',
+        0,
+        [
+          [
+            '127.0.0.1',
+            false
+          ],
+  -       [
+  -         '127.0.0.3',
+  -         true
+  -       ]
+        ]
+      ],
+      [
+        400,
+        null,
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walkHarness.test.js:1280:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 300, null, 0, [Array] ], [ 399, null, 0, [Array] ], [ 400, null, 0, [Array] ] ],
+    expected: [ [ 300, 'refused-write', 0, [Array] ], [ 399, 'refused-write', 0, [Array] ], [ 400, null, 0, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1301:3
+✖ counts a write to production, lets it leave the browser, and runs on to the next step (604.993507ms)
+  TypeError: Cannot read properties of null (reading 'reason')
+      at refuse (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:393:41)
+      at guardWrite (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:399:14)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2c35d394-6083-4db0-8e31-afde15dd0d61/scratchpad/shard-3/export/tools/walk-harness/walk-harness.js:405:23
+      at async Promise.all (index 1)
+      at async RouteHandler._handleInternal (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62172:27)
+      at async RouteHandler._handleImpl (/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core/lib/coreBundle.js:62141:18)

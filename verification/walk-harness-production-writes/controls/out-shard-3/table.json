@@ -1,0 +1,412 @@
+{
+ "sha": "5d247eda",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 90,
+  "pass": 86,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "K03-no-guild-read",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 79,
+   "fail": 7,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "K06-estate-second-server",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 79,
+   "fail": 7,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "K09-messages-any-verb",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write"
+   ]
+  },
+  {
+   "id": "K12-path-unanchored-end",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write"
+   ]
+  },
+  {
+   "id": "K15-message-id-any",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write"
+   ]
+  },
+  {
+   "id": "K18-hide-tokens-first-only",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "hides a webhook token wherever a URL or a message carries one"
+   ]
+  },
+  {
+   "id": "K21-stdout-raw",
+   "run": "mutant-7",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "hides a webhook token a step's own error carries, in result.json and on stdout"
+   ]
+  },
+  {
+   "id": "K24-read-failure-unhandled",
+   "run": "mutant-8",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token"
+   ]
+  },
+  {
+   "id": "K28-entry-aborted-flag",
+   "run": "mutant-9",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 81,
+   "fail": 5,
+   "failing": [
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "K31-discord-hosts-seam-ignored",
+   "run": "mutant-10",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 82,
+   "fail": 4,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "K34-blank-page-not-refreshed",
+   "run": "mutant-11",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord"
+   ]
+  },
+  {
+   "id": "K37-browser-refusal-not-aborted",
+   "run": "mutant-12",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 86,
+   "fail": 0,
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:141:if-false",
+   "run": "mutant-13",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 85,
+   "fail": 1,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write"
+   ]
+  },
+  {
+   "id": "walk-harness.js:143:not",
+   "run": "mutant-14",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 79,
+   "fail": 7,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write",
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it"
+   ]
+  },
+  {
+   "id": "walk-harness.js:146:num",
+   "run": "mutant-15",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 81,
+   "fail": 5,
+   "failing": [
+    "reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write",
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent"
+   ]
+  },
+  {
+   "id": "walk-harness.js:155:||",
+   "run": "mutant-16",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 82,
+   "fail": 4,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent"
+   ]
+  },
+  {
+   "id": "walk-harness.js:165:&&",
+   "run": "mutant-17",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 82,
+   "fail": 4,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent"
+   ]
+  },
+  {
+   "id": "walk-harness.js:300:||",
+   "run": "mutant-18",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 82,
+   "fail": 4,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent"
+   ]
+  },
+  {
+   "id": "walk-harness.js:377:if-false",
+   "run": "mutant-19",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 83,
+   "fail": 3,
+   "failing": [
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server",
+    "refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it"
+   ]
+  },
+  {
+   "id": "walk-harness.js:379:not",
+   "run": "mutant-20",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 81,
+   "fail": 5,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent"
+   ]
+  },
+  {
+   "id": "walk-harness.js:386:false",
+   "run": "mutant-21",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 67,
+   "fail": 19,
+   "failing": [
+    "counts and lists each non-GET to the site and lets it through off production",
+    "counts a write to another origin with its host, and lets it through",
+    "reads a production base written with a trailing dot as production, and counts its write and lets it through",
+    "counts a write to a second production host on a production run and runs on",
+    "counts a write to a production host from a run on a local base, as production, and lets it through",
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "reads a run whose base redirects to production as a production run",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "counts a step's Node-side writes off production and lets them through",
+    "counts a step's Node-side writes to a production host, as production, and sends them",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "returns a step's Node-side write redirected off production to the step unfollowed",
+    "lets a step's Node-side write through whose non-redirect answer names a production Location",
+    "refuses a step's route installs and removals, so a production write still meets the counter",
+    "counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step",
+    "judges a step's relative Node-side write against where the base landed",
+    "counts a write to production, lets it leave the browser, and runs on to the next step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:393:if-false",
+   "run": "mutant-22",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 67,
+   "fail": 19,
+   "failing": [
+    "counts a write a service worker makes for the page",
+    "counts and lists each non-GET to the site and lets it through off production",
+    "counts a write to another origin with its host, and lets it through",
+    "reads a production base written with a trailing dot as production, and counts its write and lets it through",
+    "counts a write to a second production host on a production run and runs on",
+    "counts a write on the production host a base redirects to, and lets it through",
+    "counts a write to a production host from a run on a local base, as production, and lets it through",
+    "reads a run whose base redirects to production as a production run",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "counts a step's Node-side writes off production and lets them through",
+    "counts a step's Node-side writes to a production host, as production, and sends them",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "returns a step's Node-side write redirected off production to the step unfollowed",
+    "lets a step's Node-side write through whose non-redirect answer names a production Location",
+    "refuses a step's route installs and removals, so a production write still meets the counter",
+    "counts a browser PUT, PATCH and DELETE to production as it does a POST, and lets each through",
+    "counts a step's re-send of a browser POST Request by that Request's own method",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step",
+    "counts a write to production, lets it leave the browser, and runs on to the next step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:393:not:2",
+   "run": "mutant-23",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 77,
+   "fail": 9,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  },
+  {
+   "id": "walk-harness.js:427:if-false",
+   "run": "mutant-24",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 90,
+   "pass": 84,
+   "fail": 2,
+   "failing": [
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  }
+ ]
+}

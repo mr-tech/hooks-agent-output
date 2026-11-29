@@ -152,7 +152,7 @@ function hideTokens(text) {
 
 function testGuildOf(estatePath = ESTATE) {
   try {
-    return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id || null;
+    return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id;
   } catch {
     return null;
   }

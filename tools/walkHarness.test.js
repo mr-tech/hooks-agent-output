@@ -1030,6 +1030,19 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(JSON.parse(text).steps[0].error, 'POST https://discord.com/api/v10/webhooks/1/<token> failed');
   });
 
+  it('aborts a refused browser write in the browser, as blocked by the client, before the run stops', async () => {
+    state.posts = [];
+    const o = opts(signedOutSteps(`{ id: 'w', run: async (c) => {
+      c.context.on('requestfailed', (q) => require('fs').appendFileSync(c.params.log, q.method() + ' ' + (q.failure() && q.failure().errorText) + '\\n'));
+      await c.page.goto(c.url('/'));
+      return { pass: true, observed: await c.page.evaluate(() => fetch('https://discord.com/api/v10/channels/5/messages', { method: 'POST', body: '{}' }).then((r) => r.status, () => 'blocked')) }; } }`));
+    o.params = { log: path.join(tmp, `failed-${++n}.log`) };
+    const r = await harness.runWalk(o, internal());
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'refused-write');
+    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(fs.readFileSync(o.params.log, 'utf8'), 'POST net::ERR_BLOCKED_BY_CLIENT.Inspector\n');
+  });
+
   it('refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server', async () => {
     state.posts = [];
     state.guildReads = [];
