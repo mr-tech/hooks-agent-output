@@ -1,0 +1,32 @@
+[
+ {
+  "id": "editor-signed-out.js:81:&&",
+  "old": "pen && d.p",
+  "new": "pen || d.p"
+ },
+ {
+  "id": "editor-signed-out.js:81:walk-first",
+  "old": "n && d.previews.some",
+  "new": "n && (Array.isArray(d.previews) ? d.previews.slice(0, 1) : d.previews).some"
+ },
+ {
+  "id": "editor-signed-out.js:81:walk-last",
+  "old": "n && d.previews.some",
+  "new": "n && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some"
+ },
+ {
+  "id": "editor-signed-out.js:81:&&:2",
+  "old": ")) && d.",
+  "new": ")) || d."
+ },
+ {
+  "id": "editor-signed-out.js:81:===",
+  "old": "d === f",
+  "new": "d !== f"
+ },
+ {
+  "id": "editor-signed-out.js:81:false",
+  "old": "= false, ",
+  "new": "= true, "
+ }
+]

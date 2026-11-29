@@ -1,0 +1,2912 @@
+{
+ "export": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102",
+ "stepFile": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/tools/walk-harness/steps/editor-signed-out.js",
+ "controls": {
+  "S": {
+   "exit": 0,
+   "killed": false,
+   "status": "pass",
+   "steps": {
+    "W1-editor": true,
+    "W2-dialog": true,
+    "W3-good": true,
+    "W4-enter": true,
+    "W6-reopen": true,
+    "W7-bad": true,
+    "W8-enter-bad": true,
+    "W9-cancel": true
+   },
+   "writes": 0
+  },
+  "C1": {
+   "exit": 1,
+   "killed": false,
+   "status": "fail",
+   "steps": {
+    "W1-editor": true,
+    "W2-dialog": true,
+    "W3-good": true,
+    "W4-enter": false,
+    "W6-reopen": false,
+    "W7-bad": true,
+    "W8-enter-bad": false,
+    "W9-cancel": false
+   },
+   "writes": 0
+  },
+  "C2": {
+   "exit": 1,
+   "killed": false,
+   "status": "fail",
+   "steps": {
+    "W1-editor": true,
+    "W2-dialog": false,
+    "W3-good": true,
+    "W4-enter": false,
+    "W6-reopen": true,
+    "W7-bad": true,
+    "W8-enter-bad": true,
+    "W9-cancel": true
+   },
+   "writes": 0
+  },
+  "C3": {
+   "exit": 1,
+   "killed": false,
+   "status": "fail",
+   "steps": {
+    "W1-editor": true,
+    "W2-dialog": true,
+    "W3-good": true,
+    "W4-enter": false,
+    "W6-reopen": false,
+    "W7-bad": true,
+    "W8-enter-bad": true,
+    "W9-cancel": true
+   },
+   "writes": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "editor-signed-out.js:70:&&",
+   "old": "open && d.bu",
+   "new": "open || d.bu",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:70:&&:2",
+   "old": ") && !",
+   "new": ") || !",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "outcome": "NOT-APPLIED",
+     "why": "') && !' occurs 0 times"
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:70:not",
+   "old": " !(",
+   "new": " (",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "outcome": "NOT-APPLIED",
+     "why": "' !(' occurs 0 times"
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C1",
+    "C2"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:70:||",
+   "old": "r || '",
+   "new": "r && '",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "outcome": "NOT-APPLIED",
+     "why": "\"r || '\" occurs 0 times"
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:81:&&",
+   "old": "pen && d.p",
+   "new": "pen || d.p",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:walk-first",
+   "old": "n && d.previews.some",
+   "new": "n && (Array.isArray(d.previews) ? d.previews.slice(0, 1) : d.previews).some",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:walk-last",
+   "old": "n && d.previews.some",
+   "new": "n && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:&&:2",
+   "old": ")) && d.",
+   "new": ")) || d.",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:===",
+   "old": "d === f",
+   "new": "d !== f",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C1",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:81:false",
+   "old": "= false, ",
+   "new": "= true, ",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C1",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:===",
+   "old": "s === '",
+   "new": "s !== '",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:&&",
+   "old": "' && !",
+   "new": "' || !",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:not",
+   "old": "& !d.",
+   "new": "& d.",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:&&:2",
+   "old": "& !d.open && !!d.avata",
+   "new": "& !d.open || !!d.avata",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:not:2",
+   "old": "& !d.open && !!d.avatar && d.",
+   "new": "& !d.open && !d.avatar && d.",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:&&:3",
+   "old": "!d.avatar && d.avatar ",
+   "new": "!d.avatar || d.avatar ",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:!==",
+   "old": "!==",
+   "new": "===",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:93:&&:4",
+   "old": "Avatar && d.avat",
+   "new": "Avatar || d.avat",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:105:&&",
+   "old": "open && d.bo",
+   "new": "open || d.bo",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:105:===",
+   "old": "x === G",
+   "new": "x !== G",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C2"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:105:&&:2",
+   "old": "D && d",
+   "new": "D || d",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:105:walk-first",
+   "old": "D && d.previews.some",
+   "new": "D && (Array.isArray(d.previews) ? d.previews.slice(0, 1) : d.previews).some",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:105:walk-last",
+   "old": "D && d.previews.some",
+   "new": "D && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:127:not",
+   "old": " !c",
+   "new": " c",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:127:&&",
+   "old": "d && d",
+   "new": "d || d",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:127:&&:2",
+   "old": " d.open && !!d.ava",
+   "new": " d.open || !!d.ava",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:127:not:2",
+   "old": " d.open && !!d.avatar && ",
+   "new": " d.open && !d.avatar && ",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:127:&&:3",
+   "old": " d.open && !!d.avatar && d.avatar.includes(GOO",
+   "new": " d.open && !!d.avatar || d.avatar.includes(GOO",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:138:not",
+   "old": ": !d.",
+   "new": ": d.",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:138:&&",
+   "old": ": !d.open && !!d.avata",
+   "new": ": !d.open || !!d.avata",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:138:not:2",
+   "old": ": !d.open && !!d.avatar && d.",
+   "new": ": !d.open && !d.avatar && d.",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:138:&&:2",
+   "old": "!d.open && !!d.avatar && d.avatar.includes(GOO",
+   "new": "!d.open && !!d.avatar || d.avatar.includes(GOO",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C1"
+   ]
+  },
+  {
+   "id": "H1-start-not-recorded",
+   "old": "        startAvatar = d.avatar;\n",
+   "new": "",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "H2-W4-change-limb-dropped",
+   "old": " && d.avatar !== startAvatar",
+   "new": "",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2",
+    "C3"
+   ]
+  },
+  {
+   "id": "H3-W2-default-differs-limb-dropped",
+   "old": " && !(d.avatar || '').includes(GOOD_MARK), observed: d };",
+   "new": ", observed: d };",
+   "per": {
+    "S": {
+     "exit": 0,
+     "killed": false,
+     "status": "pass",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    },
+    "C2": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C3": {
+     "outcome": "NOT-APPLIED",
+     "why": "\" && !(d.avatar || '').includes(GOOD_MARK), observed: d };\" occurs 0 times"
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C2"
+   ]
+  },
+  {
+   "id": "H4-mark-too-broad",
+   "old": "const GOOD_MARK = 'avatars/1.png';",
+   "new": "const GOOD_MARK = 'avatars/';",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": true,
+      "W6-reopen": true,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": false,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": true,
+      "W9-cancel": true
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "outcome": "NOT-APPLIED",
+     "why": "\"const GOOD_MARK = 'avatars/1.png';\" occurs 0 times"
+    },
+    "C3": {
+     "outcome": "NOT-APPLIED",
+     "why": "\"const GOOD_MARK = 'avatars/1.png';\" occurs 0 times"
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C1"
+   ]
+  },
+  {
+   "id": "H5-mark-decoupled-from-GOOD",
+   "old": "const GOOD = 'https://cdn.discordapp.com/embed/avatars/1.png';",
+   "new": "const GOOD = 'https://cdn.discordapp.com/embed/avatars/2.png';",
+   "per": {
+    "S": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C1": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    },
+    "C2": {
+     "outcome": "NOT-APPLIED",
+     "why": "\"const GOOD = 'https://cdn.discordapp.com/embed/avatars/1.png';\" occurs 0 times"
+    },
+    "C3": {
+     "outcome": "NOT-APPLIED",
+     "why": "\"const GOOD = 'https://cdn.discordapp.com/embed/avatars/1.png';\" occurs 0 times"
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "S",
+    "C1"
+   ]
+  }
+ ],
+ "tally": {
+  "KILLED": 30,
+  "SURVIVED": 7
+ }
+}

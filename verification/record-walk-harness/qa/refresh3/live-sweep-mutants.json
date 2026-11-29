@@ -1,0 +1,187 @@
+[
+ {
+  "id": "editor-signed-out.js:70:&&",
+  "old": "open && d.bu",
+  "new": "open || d.bu"
+ },
+ {
+  "id": "editor-signed-out.js:70:&&:2",
+  "old": ") && !",
+  "new": ") || !"
+ },
+ {
+  "id": "editor-signed-out.js:70:not",
+  "old": " !(",
+  "new": " ("
+ },
+ {
+  "id": "editor-signed-out.js:70:||",
+  "old": "r || '",
+  "new": "r && '"
+ },
+ {
+  "id": "editor-signed-out.js:81:&&",
+  "old": "pen && d.p",
+  "new": "pen || d.p"
+ },
+ {
+  "id": "editor-signed-out.js:81:walk-first",
+  "old": "n && d.previews.some",
+  "new": "n && (Array.isArray(d.previews) ? d.previews.slice(0, 1) : d.previews).some"
+ },
+ {
+  "id": "editor-signed-out.js:81:walk-last",
+  "old": "n && d.previews.some",
+  "new": "n && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some"
+ },
+ {
+  "id": "editor-signed-out.js:81:&&:2",
+  "old": ")) && d.",
+  "new": ")) || d."
+ },
+ {
+  "id": "editor-signed-out.js:81:===",
+  "old": "d === f",
+  "new": "d !== f"
+ },
+ {
+  "id": "editor-signed-out.js:81:false",
+  "old": "= false, ",
+  "new": "= true, "
+ },
+ {
+  "id": "editor-signed-out.js:93:===",
+  "old": "s === '",
+  "new": "s !== '"
+ },
+ {
+  "id": "editor-signed-out.js:93:&&",
+  "old": "' && !",
+  "new": "' || !"
+ },
+ {
+  "id": "editor-signed-out.js:93:not",
+  "old": "& !d.",
+  "new": "& d."
+ },
+ {
+  "id": "editor-signed-out.js:93:&&:2",
+  "old": "& !d.open && !!d.avata",
+  "new": "& !d.open || !!d.avata"
+ },
+ {
+  "id": "editor-signed-out.js:93:not:2",
+  "old": "& !d.open && !!d.avatar && d.",
+  "new": "& !d.open && !d.avatar && d."
+ },
+ {
+  "id": "editor-signed-out.js:93:&&:3",
+  "old": "!d.avatar && d.avatar ",
+  "new": "!d.avatar || d.avatar "
+ },
+ {
+  "id": "editor-signed-out.js:93:!==",
+  "old": "!==",
+  "new": "==="
+ },
+ {
+  "id": "editor-signed-out.js:93:&&:4",
+  "old": "Avatar && d.avat",
+  "new": "Avatar || d.avat"
+ },
+ {
+  "id": "editor-signed-out.js:105:&&",
+  "old": "open && d.bo",
+  "new": "open || d.bo"
+ },
+ {
+  "id": "editor-signed-out.js:105:===",
+  "old": "x === G",
+  "new": "x !== G"
+ },
+ {
+  "id": "editor-signed-out.js:105:&&:2",
+  "old": "D && d",
+  "new": "D || d"
+ },
+ {
+  "id": "editor-signed-out.js:105:walk-first",
+  "old": "D && d.previews.some",
+  "new": "D && (Array.isArray(d.previews) ? d.previews.slice(0, 1) : d.previews).some"
+ },
+ {
+  "id": "editor-signed-out.js:105:walk-last",
+  "old": "D && d.previews.some",
+  "new": "D && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some"
+ },
+ {
+  "id": "editor-signed-out.js:127:not",
+  "old": " !c",
+  "new": " c"
+ },
+ {
+  "id": "editor-signed-out.js:127:&&",
+  "old": "d && d",
+  "new": "d || d"
+ },
+ {
+  "id": "editor-signed-out.js:127:&&:2",
+  "old": " d.open && !!d.ava",
+  "new": " d.open || !!d.ava"
+ },
+ {
+  "id": "editor-signed-out.js:127:not:2",
+  "old": " d.open && !!d.avatar && ",
+  "new": " d.open && !d.avatar && "
+ },
+ {
+  "id": "editor-signed-out.js:127:&&:3",
+  "old": " d.open && !!d.avatar && d.avatar.includes(GOO",
+  "new": " d.open && !!d.avatar || d.avatar.includes(GOO"
+ },
+ {
+  "id": "editor-signed-out.js:138:not",
+  "old": ": !d.",
+  "new": ": d."
+ },
+ {
+  "id": "editor-signed-out.js:138:&&",
+  "old": ": !d.open && !!d.avata",
+  "new": ": !d.open || !!d.avata"
+ },
+ {
+  "id": "editor-signed-out.js:138:not:2",
+  "old": ": !d.open && !!d.avatar && d.",
+  "new": ": !d.open && !d.avatar && d."
+ },
+ {
+  "id": "editor-signed-out.js:138:&&:2",
+  "old": "!d.open && !!d.avatar && d.avatar.includes(GOO",
+  "new": "!d.open && !!d.avatar || d.avatar.includes(GOO"
+ },
+ {
+  "id": "H1-start-not-recorded",
+  "old": "        startAvatar = d.avatar;\n",
+  "new": ""
+ },
+ {
+  "id": "H2-W4-change-limb-dropped",
+  "old": " && d.avatar !== startAvatar",
+  "new": ""
+ },
+ {
+  "id": "H3-W2-default-differs-limb-dropped",
+  "old": " && !(d.avatar || '').includes(GOOD_MARK), observed: d };",
+  "new": ", observed: d };"
+ },
+ {
+  "id": "H4-mark-too-broad",
+  "old": "const GOOD_MARK = 'avatars/1.png';",
+  "new": "const GOOD_MARK = 'avatars/';"
+ },
+ {
+  "id": "H5-mark-decoupled-from-GOOD",
+  "old": "const GOOD = 'https://cdn.discordapp.com/embed/avatars/1.png';",
+  "new": "const GOOD = 'https://cdn.discordapp.com/embed/avatars/2.png';"
+ }
+]

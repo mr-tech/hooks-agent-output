@@ -1,0 +1,194 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "../../../../../../usr/local/bin/hooks/agent-output/verification/record-walk-harness/qa/refresh3/live-sweep/m32-C2.steps.js",
+    "stepFileName": "signed-out editor walk: the author avatar address dialog",
+    "stepFileSha256": "7c6ca705cf663c4c972fdf1e96799b9da69536eb6c3b32667da9d642ac1f1284",
+    "base": "https://hooks.gg",
+    "production": true,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "https://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T07:36:12.093Z",
+    "endedAt": "2026-11-29T07:36:30.499Z"
+  },
+  "status": "fail",
+  "stopReason": null,
+  "writes": {
+    "count": 0,
+    "requests": []
+  },
+  "steps": [
+    {
+      "id": "W1-editor",
+      "does": "open /message/m/new signed out and dismiss the login panel",
+      "expect": "the editor shows an author avatar edit control",
+      "result": "PASS",
+      "observed": {
+        "url": "https://hooks.gg/message/m/0/edit",
+        "avatarControl": true
+      },
+      "evidence": "01-W1-editor.png",
+      "error": null
+    },
+    {
+      "id": "W2-dialog",
+      "does": "click the author avatar edit control",
+      "expect": "a dialog with an address box and a Save button",
+      "result": "FAIL",
+      "observed": {
+        "open": true,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "text": "Enter Image URL\nImage URL\nCancel\nClear\nSave",
+        "buttons": [
+          "",
+          "Cancel",
+          "Clear",
+          "Save"
+        ],
+        "box": "",
+        "previews": [],
+        "saveDisabled": true
+      },
+      "evidence": "02-W2-dialog.png",
+      "error": null
+    },
+    {
+      "id": "W3-good",
+      "does": "type a reachable image address in the box",
+      "expect": "a preview of it shows and Save is enabled",
+      "result": "PASS",
+      "observed": {
+        "open": true,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "text": "Enter Image URL\nImage URL\nCancel\nClear\nSave",
+        "buttons": [
+          "",
+          "Cancel",
+          "Clear",
+          "Save"
+        ],
+        "box": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "previews": [
+          "https://cdn.discordapp.com/embed/avatars/0.png"
+        ],
+        "saveDisabled": false
+      },
+      "evidence": "03-W3-good.png",
+      "error": null
+    },
+    {
+      "id": "W4-enter",
+      "does": "press Enter with the cursor in the box",
+      "expect": "the dialog closes and the avatar shows the address",
+      "result": "PASS",
+      "observed": {
+        "focusBeforeEnter": "INPUT",
+        "startAvatar": null,
+        "open": false,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "evidence": "04-W4-enter.png",
+      "error": null
+    },
+    {
+      "id": "W6-reopen",
+      "does": "reopen the dialog",
+      "expect": "the box holds the address and a preview shows",
+      "result": "PASS",
+      "observed": {
+        "open": true,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "text": "Enter Image URL\nImage URL\nCancel\nClear\nSave",
+        "buttons": [
+          "",
+          "Cancel",
+          "Clear",
+          "Save"
+        ],
+        "box": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "previews": [
+          "https://cdn.discordapp.com/embed/avatars/0.png"
+        ],
+        "saveDisabled": false
+      },
+      "evidence": "05-W6-reopen.png",
+      "error": null
+    },
+    {
+      "id": "W7-bad",
+      "does": "type a well-formed address that answers 404",
+      "expect": "\"Image not found.\" shows, no preview, Save is disabled",
+      "result": "PASS",
+      "observed": {
+        "open": true,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "text": "Enter Image URL\nImage URL\nImage not found.\nCancel\nClear\nSave",
+        "buttons": [
+          "",
+          "Cancel",
+          "Clear",
+          "Save"
+        ],
+        "box": "https://cdn.discordapp.com/embed/avatars/zz-missing-404-walk.png",
+        "previews": [],
+        "saveDisabled": true
+      },
+      "evidence": "06-W7-bad.png",
+      "error": null
+    },
+    {
+      "id": "W8-enter-bad",
+      "does": "press Enter with the cursor in the box",
+      "expect": "the dialog stays open and the avatar still shows the reachable address",
+      "result": "PASS",
+      "observed": {
+        "open": true,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png",
+        "text": "Enter Image URL\nImage URL\nImage not found.\nCancel\nClear\nSave",
+        "buttons": [
+          "",
+          "Cancel",
+          "Clear",
+          "Save"
+        ],
+        "box": "https://cdn.discordapp.com/embed/avatars/zz-missing-404-walk.png",
+        "previews": [],
+        "saveDisabled": true
+      },
+      "evidence": "07-W8-enter-bad.png",
+      "error": null
+    },
+    {
+      "id": "W9-cancel",
+      "does": "click Cancel",
+      "expect": "the dialog closes and the avatar still shows the reachable address",
+      "result": "PASS",
+      "observed": {
+        "open": false,
+        "avatar": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "evidence": "08-W9-cancel.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

@@ -1,0 +1,186 @@
+{
+ "export": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102",
+ "stepFile": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/tools/walk-harness/steps/editor-signed-out.js",
+ "controls": {
+  "C4": {
+   "exit": 1,
+   "killed": false,
+   "status": "fail",
+   "steps": {
+    "W1-editor": true,
+    "W2-dialog": true,
+    "W3-good": false,
+    "W4-enter": false,
+    "W6-reopen": false,
+    "W7-bad": true,
+    "W8-enter-bad": false,
+    "W9-cancel": false
+   },
+   "writes": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "editor-signed-out.js:81:&&",
+   "old": "pen && d.p",
+   "new": "pen || d.p",
+   "per": {
+    "C4": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": true,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": true
+    }
+   },
+   "outcome": "KILLED",
+   "killedBy": [
+    "C4"
+   ]
+  },
+  {
+   "id": "editor-signed-out.js:81:walk-first",
+   "old": "n && d.previews.some",
+   "new": "n && (Array.isArray(d.previews) ? d.previews.slice(0, 1) : d.previews).some",
+   "per": {
+    "C4": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:walk-last",
+   "old": "n && d.previews.some",
+   "new": "n && (Array.isArray(d.previews) ? d.previews.slice(-1) : d.previews).some",
+   "per": {
+    "C4": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:&&:2",
+   "old": ")) && d.",
+   "new": ")) || d.",
+   "per": {
+    "C4": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:===",
+   "old": "d === f",
+   "new": "d !== f",
+   "per": {
+    "C4": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  },
+  {
+   "id": "editor-signed-out.js:81:false",
+   "old": "= false, ",
+   "new": "= true, ",
+   "per": {
+    "C4": {
+     "exit": 1,
+     "killed": false,
+     "status": "fail",
+     "steps": {
+      "W1-editor": true,
+      "W2-dialog": true,
+      "W3-good": false,
+      "W4-enter": false,
+      "W6-reopen": false,
+      "W7-bad": true,
+      "W8-enter-bad": false,
+      "W9-cancel": false
+     },
+     "writes": 0,
+     "differs": false
+    }
+   },
+   "outcome": "SURVIVED",
+   "killedBy": []
+  }
+ ],
+ "tally": {
+  "KILLED": 1,
+  "SURVIVED": 5
+ }
+}

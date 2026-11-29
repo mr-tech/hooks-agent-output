@@ -1,0 +1,11 @@
+walk-harness: Error: ENOENT: no such file or directory, open '/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/verification/record-walk-harness/qa/refresh3/live-sweep/control-S.steps.js'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at loadStepFile (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/tools/walk-harness/walk-harness.js:220:19)
+    at runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/tools/walk-harness/walk-harness.js:253:16)
+    at main (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/tools/walk-harness/walk-harness.js:518:20)
+    at Object.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/11a5f1dd-0263-429c-baef-1d20575f007e/scratchpad/export-f591102/tools/walk-harness/walk-harness.js:535:3)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)

@@ -1,0 +1,17 @@
+Sun Nov 29 06:30:50 AM UTC 2026
+old trace:
+0 ms "chrome\u0000-e\u0000setTimeout(() => {}, 60000)\u0000--user-data-dir=/x\u0000"
+2 ms ""
+exit event at 3 ms: code 9, signal null, stderr "chrome: bad option: --user-data-dir=/x"
+3 ms "ERR:ENOENT"
+fixed trace:
+1 ms "chrome\u0000-e\u0000setTimeout(() => {}, 60000)\u0000--\u0000--user-data-dir=/x\u0000"
+exit event at 2005 ms: code null, signal SIGTERM, stderr ""
+old argv, 2000 iters:
+{"iterations":2000,"seen":{"chrome":1999,"EMPTY":1}}
+fixed argv, 2000 iters:
+{"iterations":2000,"seen":{"chrome":1999,"EMPTY":1}}
+repeat Sun Nov 29 06:31:11 AM UTC 2026:
+{"iterations":2000,"seen":{"chrome":1997,"EMPTY":3}}
+{"iterations":2000,"seen":{"chrome":1998,"EMPTY":2}}
+{"iterations":2000,"seen":{"chrome":1999,"EMPTY":1}}
