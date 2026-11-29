@@ -1,0 +1,63 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-cr4-run-1/steps-4.js",
+    "stepFileName": "steps-4.js",
+    "stepFileSha256": "f692bce6e61b1796cdb46211f8c0bfc2487f0a38b9d1ff0f2cf6fc4361eb54f8",
+    "base": "http://www.hooks.gg",
+    "production": true,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T02:39:33.371Z",
+    "endedAt": "2026-11-29T02:39:33.874Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "production-write",
+    "detail": "POST http://hooks.gg/api/thing aborted: a write to production (OQ-4: no standing word on scripted production writes)"
+  },
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://hooks.gg/api/thing",
+        "host": "hooks.gg",
+        "via": "browser",
+        "at": "2026-11-29T02:39:33.766Z",
+        "aborted": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "STOPPED",
+      "observed": null,
+      "evidence": null,
+      "error": "page.evaluate: Target page, context or browser has been closed"
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

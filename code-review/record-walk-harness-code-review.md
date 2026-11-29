@@ -2,10 +2,10 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "eeff6cb — repos=agent-output; Round 1 sub-entry over the fix diff 3507a7c..eeff6cb -- tools, unchanged at record HEAD e58dd31"
+Reviewed-At: "1cc5148 — repos=agent-output; Round 1 sub-entry over the CR-4 delta eeff6cb..1cc5148 -- tools, unchanged at record HEAD 5b6af82"
 Status: In Review
 Round: 1
-Verdict: APPROVED_WITH_COMMENTS
+Verdict: APPROVED
 ---
 
 # Code Review: record-walk-harness
@@ -23,6 +23,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | 2026-11-29T01:32 | steering-hooks-cleanup (message) | CR-2 scope ruling | Reconcile note, verdict unmoved: CR-2 ruled inside item 5 (rulings block 2026-11-29T01:31:32Z, `4646c92f`), now required this round; read at the record. |
 | 2026-11-29T02:17 | fixer-record-walk-harness (message), document at `e58dd31` | Round 1 sub-entry at `eeff6cb` | Round 1 sub-entry: APPROVED_WITH_COMMENTS. CR-1, CR-2 and CR-3 dispositioned after a re-attack (14/14 blocked) and red runs at `3507a7c`. CR-4 LOW (a redirect hop) put to steering. Production lines: 79 this round; the largest is 686. |
 | 2026-11-29T02:18 | steering-hooks-cleanup (message) | CR-4 routing | Reconcile note, verdict at `eeff6cb` unmoved: CR-4 is ruled in this round (rulings block 2026-11-29T02:18:21Z, `c032dbff`). The QA spawn cue for `eeff6cb` is held by steering. The CR-4 delta is confirmed as a further Round 1 sub-entry, and the cue is re-sent at its SHA. |
+| 2026-11-29T02:40 | fixer-record-walk-harness (message), document at `5b6af82` | CR-4 delta at `1cc5148` | Round 1 sub-entry: APPROVED. CR-4 dispositioned: the Node-side hop is refused, and the re-attack's row 16 is now stopped. The browser hop is a stated limit. Red at `eeff6cb`: 3 AssertionError. Production lines: 16 this delta; the largest is 686. |
 
 ## Scope of this round
 
@@ -186,14 +187,27 @@ CR-4 LOW Round 1
 
   This finding is at another site of the property steering ruled on (01:31:32Z), so it is **put to steering** to choose between this round and a handoff. It does not hold this verdict.
 
+## Round 1 sub-entry: CR-4 confirmation at `1cc5148`
+
+**Stage start**: `implementation/record-walk-harness-implementation.md` at `5b6af82`, `Handoff-At` `1cc5148`. The delta `eeff6cb..1cc5148 -- tools` adds 16 and removes 3 lines in `walk-harness.js` and adds 39 to `walkHarness.test.js`. `git diff --stat 1cc5148..HEAD -- tools README.md` is empty (HEAD `5b6af82`). The delta stays within CR-4's scope, so this is a sub-entry. **Production lines**: 16 this delta. The largest of any round is 686, so QA Phase 2 stands.
+
+**Re-attack**: the same probe, `attack-write-guard-r1.js`, was run against a `git archive` export of `1cc5148`, in a capped scope, and exited 0. The run is `verification/record-walk-harness/code-review/attack-cr4-run-1.out`, with each case under `attack-cr4-run-1/`. Node-side requests go to loopback names only.
+- Rows 1–14 are unchanged: every write case is blocked, and both "counted" controls let their write through.
+- **Row 16** (a Node-side POST redirected by a 307 to a seam production host) is now `stopped production-write`. The fixture received nothing, and the write list is `POST 127.0.0.1 node aborted=false` followed by `POST localhost node aborted=true`.
+- Row 15 (the browser POST's 307 hop) still reaches the server. It is now a **stated limit**: the usage header's "Not seen:" names it, as steering's ruling of 02:18:21Z allows at minimum.
+
+**Read of the delta**: `isBlocked` is the guard's one predicate, used for both the first URL and the hop. A non-GET is sent with `maxRedirects: 0`. A 3xx `Location` is resolved against `res.url()`. GETs still follow redirects. The fixer's cases (`git diff eeff6cb..1cc5148 -- tools/walkHarness.test.js`) send Node-side requests to `127.0.0.1` and `127.0.0.2` only. `cr4/red-at-eeff6cb-standing.out` shows `tests 72`, `pass 65`, `fail 3`, with 3 `AssertionError` lines (`grep -c`). The comment gate is clean over both files, and the ID-token sweep finds 0 in each.
+
+**Disposition, CR-4**: the class is gone on the Node side. The check that fails if it returns is the owed case in `tools/walkHarness.test.js`, a one-POST step to a loopback 307 pointing at the seam's `127.0.0.2`, which was red at `eeff6cb`. The browser-side hop remains residue, a stated limit in the usage header, with `no test` (Playwright's route sees only a request's first URL).
+
 ## Verdict
 
-**Status**: APPROVED_WITH_COMMENTS (Round 1 sub-entry at `eeff6cb`). In the Round 1 review at `3507a7c` it was REJECTED.
-**Rationale**: CR-1, CR-2 and CR-3 are eliminated as classes. A first-principles re-attack confirmed this, and their cases were seen red at `3507a7c`. The remaining finding, CR-4, is LOW: its mechanism is measured but no production instance is known, and it is with steering for routing.
+**Status**: APPROVED (Round 1 sub-entry at `1cc5148`). It was APPROVED_WITH_COMMENTS at `eeff6cb` and REJECTED at `3507a7c`.
+**Rationale**: CR-1 through CR-4 are dispositioned, each by a re-attack and by its cases seen red at the prior tip. The one residue, the browser-side redirect hop, is a stated limit in the usage header, as steering ruled.
 
 ## Required Actions
 
-CR-1, CR-2 and CR-3 are done (sub-entry above). CR-4 follows steering's routing: either the Node-side `maxRedirects: 0` with its case and a usage-header line for the browser hop in this round, or a handoff.
+None. CR-1 through CR-4 are done (sub-entries above).
 
 ## Assumption Not Checked
 
@@ -203,6 +217,6 @@ CR-1, CR-2 and CR-3 are done (sub-entry above). CR-4 follows steering's routing:
 
 ## Next Steps
 
-- **Steering**: `steering-hooks-cleanup` gets the spawn cue for `qa-record-walk-harness` (QA Phase 2 at `eeff6cb`) and routes CR-4 (this round or a handoff).
+- **Steering**: `steering-hooks-cleanup` gets the spawn cue for `qa-record-walk-harness`, QA Phase 2 at `1cc5148`. The cue at `eeff6cb` is withdrawn, as steering held it.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
-- **Fixer**: owes CR-4, ruled into this round by steering (block 2026-11-29T02:18:21Z). At minimum: the Node-side non-GET redirect refusal, with its case seen red at `eeff6cb`, and the usage header naming the browser-side hop as not seen. It is confirmed as a further Round 1 sub-entry, and QA's spawn cue follows at that SHA.
+- **Fixer**: nothing owed. CR-4 is confirmed at `1cc5148`.

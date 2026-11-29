@@ -1,0 +1,60 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/code-review/attack-cr4-run-1/steps-15.js",
+    "stepFileName": "steps-15.js",
+    "stepFileSha256": "72ef19266bb4c6c27733177e7e93360102659de9dd2d3b0c25a2c744d8e74f4e",
+    "base": "http://127.0.0.1:39013",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:39013/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T02:39:38.849Z",
+    "endedAt": "2026-11-29T02:39:39.382Z"
+  },
+  "status": "pass",
+  "stopReason": null,
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:39013/redir307-hooks",
+        "host": "127.0.0.1",
+        "via": "browser",
+        "at": "2026-11-29T02:39:39.223Z",
+        "aborted": false
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "write",
+      "does": null,
+      "expect": null,
+      "result": "PASS",
+      "observed": 200,
+      "evidence": "01-write.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

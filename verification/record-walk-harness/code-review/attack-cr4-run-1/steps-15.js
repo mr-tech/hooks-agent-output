@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate((t) => fetch(t, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then((r) => r.status, (e) => 'blocked ' + e), "/redir307-hooks"); return { pass: true, observed: s }; } }] };
