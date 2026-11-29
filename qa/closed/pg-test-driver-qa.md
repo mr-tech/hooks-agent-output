@@ -72,7 +72,7 @@ Both runs were offline, through the tool at 6fa2451b, with the derived schema an
 | Commit | Test | Through the tool | The runner's record | Comparison |
 |---|---|---|---|---|
 | d597734 | `fix-personal-message-access/pg/ownership.pg.test.ts` | exit 0; 17/17/0 | `out-round2/pg-d597734.json`: 17/17/0 | sorted `status fullName` lists: `cmp` identical |
-| b663b35 | `fix-get-one-absent-not-found/code-review/getone.pg.test.ts`, `--env PROBE_OUT=…` | exit 0; 3/3/0 | `code-review/out/vitest-b663b35.json`: 3 passed; `vitest exit 0` | status lists identical; `getone-b663b35.json` `cmp` identical to the runner's |
+| b663b35 | `fix-get-one-absent-not-found/code-review/getone.pg.test.ts`, `--env PROBE_OUT=…` | exit 0; 3/3/0 | `verification/fix-get-one-absent-not-found/code-review/out/vitest-b663b35.json`: 3 passed; `vitest exit 0` | status lists identical; `getone-b663b35.json` `cmp` identical to the runner's |
 
 - **Offline install:** it succeeds at both commits. The store fill under the 19:51:13Z selection holds, so the demonstration stands at
   the tip. Neither the store nor the tool was changed for it.
