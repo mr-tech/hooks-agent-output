@@ -193,7 +193,7 @@ The one `await` between the pause and the decision is `guardWrite` (its `judge`,
 whose page or browser goes in that window takes the last row.
 
 **CR-2, cause.** `hideTokens` matched only `webhooks/<id>/<token>` with literal slashes. **Instrument:** the review's
-`token-percent-encoded-in-recorded-url` attack (`code-review/attack-5fe0955c.json`, `tokenInResultFile: true`) and the extended unit
+`token-percent-encoded-in-recorded-url` attack (`verification/walk-harness-production-writes/code-review/attack-5fe0955c.json`, `tokenInResultFile: true`) and the extended unit
 case, red at `5fe0955c`. Fix: each separator is a slash with any run of backslashes before it, or `%2F` percent-encoded at any depth
 (`%252F`, `%25252F`, …), case-blind. The token alphabet `[A-Za-z0-9_-]` is unreserved, so `encodeURIComponent` leaves it as it is.
 The usage now says what is hidden, and names screenshots and other spellings as not covered.
