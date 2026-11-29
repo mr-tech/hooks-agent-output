@@ -35,7 +35,7 @@ let tlsCert;
 let tlsSpki;
 let n = 0;
 
-const REPORTING = { 'nel.test': 'https://discord.com/report', 'nel2.test': 'https://nel2.test/report' };
+const REPORTING = { 'nel.test': `https://discord.com/api/v10/webhooks/2/${TOKEN}`, 'nel2.test': 'https://nel2.test/report' };
 const html = (body) => `<!doctype html><html><head><title>fixture</title></head><body>${body}</body></html>`;
 
 function handler(req, res) {
@@ -1234,11 +1234,12 @@ describe('walk-harness write counter', () => {
           await c.page.goto('https://${origin}/');
           for (let i = 0; i < 50 && ${origin === 'nel2.test'} && (await c.getJson('/posts-seen')).body < 1; i++) await new Promise((r) => setTimeout(r, 100));
           return { pass: true }; } }] };`);
-        const r = await harness.runWalk(opts(f, { mode }), inner());
-        seen.push([mode, origin, r.status, r.stopReason && r.stopReason.kind, r.writes.count, [...new Set((r.writes.unseen || []).map((w) => w.host))], state.posts.filter((p) => p.endsWith('/report'))]);
+        const o = opts(f, { mode });
+        const r = await harness.runWalk(o, inner());
+        seen.push([mode, origin, r.status, r.stopReason && r.stopReason.kind, r.writes.count, [...new Set((r.writes.unseen || []).map((w) => w.host))], state.posts.filter((p) => /\/report$|\/webhooks\//.test(p)), fs.readFileSync(path.join(o.out, 'result.json'), 'utf8').includes('SECRET')]);
       }
     });
-    const each = (mode) => [[mode, 'nel2.test', 'stopped', 'unseen-write', 0, ['nel2.test'], ['POST nel2.test/report']], [mode, 'nel.test', 'stopped', 'unseen-write', 0, ['discord.com'], []]];
+    const each = (mode) => [[mode, 'nel2.test', 'stopped', 'unseen-write', 0, ['nel2.test'], ['POST nel2.test/report'], false], [mode, 'nel.test', 'stopped', 'unseen-write', 0, ['discord.com'], [], false]];
     assert.deepStrictEqual(seen, [...each('signed-out'), ...each('kept')]);
   });
 
