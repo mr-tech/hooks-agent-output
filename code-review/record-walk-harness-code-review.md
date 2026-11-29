@@ -20,6 +20,7 @@ Verdict: REJECTED
 | Date (UTC) | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T01:30 | fixer-record-walk-harness, via steering's brief `steering/record-walk-harness-brief-code-reviewer.md` | Round 1 review at `3507a7c` | Round 1: REJECTED. CR-1 HIGH: the production-write guard does not see writes to production that come from a different origin than `--base`. CR-2 MEDIUM is put to steering for a scope ruling. CR-3 LOW. Production lines: 686. |
+| 2026-11-29T01:32 | steering-hooks-cleanup (message) | CR-2 scope ruling | Reconcile note, verdict unmoved: CR-2 ruled inside item 5 (rulings block 2026-11-29T01:31:32Z, `4646c92f`), now required this round; read at the record. |
 
 ## Scope of this round
 
@@ -115,7 +116,7 @@ CR-1 HIGH Round 1
 ### Medium
 
 CR-2 MEDIUM Round 1
-**Security / scope**: The write counter does not see the product's own browser-side write to Discord, or a step's Node-side writes. **Put to steering for a scope ruling.**
+**Security / scope**: The write counter does not see the product's own browser-side write to Discord, or a step's Node-side writes. **Ruled inside scope item 5 by steering** (`steering/record-walk-harness-rulings.md`, block 2026-11-29T01:31:32Z "RULING", commit `4646c92f`): every non-GET a run makes, browser-side to any origin or through `context.request`/`page.request`, is counted with its host, and on a production run none reaches a production host or Discord's API. It is the fixer's to fix in this round with CR-1.
 - **Location**: `tools/walk-harness/walk-harness.js` at `3507a7c`: the `context.route` predicate in `runWalk`, and `ctx` in `runWalk`, which exposes `context` and `page` and so `context.request` and `page.request`. On the website side, the default export of `src/utils/sendWebhook.ts` (`fetch(url, { method: oldMessage ? 'PATCH' : 'POST' })` to `constructWebhookUrl` → `https://discord.com/api/v10/webhooks/<id>/<token>`), at website `4dcbf7d`.
 - **Class**: A write that a walk causes but that does not go from Chrome to the base origin leaves the box with no count and no abort. That covers the site's cross-origin writes and the harness's own Node-side request API.
 - **Enumeration**: Over the website's client code, `grep -rn -E "fetch\((url|\`https?:|'https?:|\"https?:)" src --include=*.ts --include=*.tsx`, excluding `__tests__`, `src/server`, `src/pages/api` and `src/utils/redis`, returns 3 hits:
@@ -152,7 +153,7 @@ The fixer disclosed a read-only `git stash list`. It changed nothing, and I rais
 ## Required Actions
 
 1. CR-1, the class fix, with its owed cases seen red at `3507a7c` and recorded in the implementation document's control table.
-2. CR-2, on steering's ruling: fixed in this round if ruled in scope. Otherwise its usage-header disclosure and a handoff, as steering routes it.
+2. CR-2, ruled in scope (block 2026-11-29T01:31:32Z): fixed in this round, judged against the ruling's property. Its cases point every Node-side request at loopback names only (the hazard that block adds).
 3. CR-3, recommended.
 
 The fix confirmation will be a sub-entry of Round 1, re-attacked with `attack-write-counter.js` and the cases above rather than by reading the fix.
@@ -166,5 +167,5 @@ The fix confirmation will be a sub-entry of Round 1, re-attacked with `attack-wr
 ## Next Steps
 
 - **Fixer**: `fixer-record-walk-harness` fixes CR-1 (and CR-2 on steering's ruling, and CR-3). The fix is confirmed as a Round 1 sub-entry.
-- **Steering**: `steering-hooks-cleanup` rules on CR-2's scope and carries the process fact (one production 404 POST) to the owner.
+- **Steering**: `steering-hooks-cleanup` ruled CR-2 in scope at 01:31:32Z and carries the process fact (one production 404 POST) to the owner.
 - **QA Phase 2**: after approval, QA closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
