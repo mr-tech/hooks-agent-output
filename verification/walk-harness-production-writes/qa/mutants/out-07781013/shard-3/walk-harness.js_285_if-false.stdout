@@ -1,0 +1,1404 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.870914ms)
+  ✔ refuses an installed version that differs from the pin (1.09336ms)
+  ✔ refuses a pin that is a range (0.484685ms)
+  ✔ refuses when playwright-core is not installed (1.122944ms)
+  ✔ holds its own pin in the lockfile, installed (0.470658ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.574906ms)
+✔ walk-harness pin check (421.678024ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (54.093329ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (105.662788ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.302847ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (1.072903ms)
+  ✔ reads the value flags and refuses a flag with no value (0.270857ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.440993ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (0.775775ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.350789ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.225531ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.502102ms)
+✔ walk-harness arguments (165.428878ms)
+▶ walk-harness browser switches and network log
+  ✔ puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log (0.566372ms)
+  ✔ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (0.507772ms)
+  ✖ finds each non-GET start the interception did not let through, one let-through matching one start (1.84095ms)
+✖ walk-harness browser switches and network log (3.267271ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (2.513111ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.534827ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (2.45927ms)
+  ✔ refuses a step file whose params are not given (1.140541ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (2.116691ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (1.179734ms)
+  ✔ runs a step with no mode in every mode (0.594446ms)
+  ✔ loads both first step files in each mode they declare (1.579855ms)
+  ✖ makes an out directory whose parents do not exist yet (1335.797033ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.568976ms)
+✖ walk-harness step files (1350.03001ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.950734ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.528178ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.259845ms)
+  ✔ writes status unavailable and exits 3 from the command line (54.141251ms)
+  ✖ runs a clean context signed out and records the header (834.391278ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (683.084168ms)
+  ✖ reads a signed-in session that carries no user id as signed in, with no id (840.949605ms)
+  ✔ reports a browser that will not launch as a stopped run (7.895403ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (826.285021ms)
+  ✔ stops before any step when the session cannot be read (673.872763ms)
+  ✔ stops before any step when the base does not answer (697.277678ms)
+  ✖ runs a profile mode on its profile, closes it and empties its cache files (689.911741ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.854891ms)
+  ✔ names a holder only for a live chrome on that profile (17.494494ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (8.592948ms)
+  ✔ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (483.007734ms)
+  ✖ launches headed on display :0 when DISPLAY is unset (791.247887ms)
+  ✔ counts a write a service worker makes for the page (832.029828ms)
+✖ walk-harness launch modes (7444.360787ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (716.961918ms)
+  ✔ keeps evidence inside the out directory whatever the step id (836.574505ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (639.044213ms)
+  ✔ stops on a human check in a page the walk opens (690.388103ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (792.575264ms)
+  ✔ stops on a Discord sign-in page it did not expect (641.770997ms)
+  ﹣ stops the run at a step that outlives its timeout (0.165571ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✖ fails a step that does not return pass true, and one that throws, and runs on (918.622608ms)
+  ✔ keeps the first 300 characters of the first line of a step error (712.35701ms)
+  ✔ records a capture that fails on a run that has not stopped (661.974594ms)
+  ✖ fails the run when only a later step fails (756.543058ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1184.456546ms)
+✖ walk-harness steps and stops (8552.906789ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.142765ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.276321ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (934.663208ms)
+  ✔ fails the owner run when the message read carries no marker (943.437272ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.133177ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.040013ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✔ the two-account access step file (1878.570158ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (901.689685ms)
+  ✔ counts a write to another origin with its host, and lets it through (846.237576ms)
+  ✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (843.668603ms)
+  ✖ counts a write to a second production host on a production run and runs on (942.600753ms)
+  ✖ counts a write on the production host a base redirects to, and lets it through (905.780503ms)
+  ✖ counts a write to a production host from a run on a local base, as production, and lets it through (987.018878ms)
+  ✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (885.752992ms)
+  ✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (3261.846796ms)
+  ✔ reads a run whose base redirects to production as a production run (883.239257ms)
+  ✔ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (5330.2859ms)
+  ✔ hides a webhook token a step's own error carries, in result.json and on stdout (1190.419928ms)
+  ✔ aborts a refused browser write in the browser before it leaves, and stops the run (721.637595ms)
+  ✔ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (1462.357138ms)
+  ✔ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (1520.048429ms)
+  ✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (7371.680868ms)
+  ✖ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (1213.643499ms)
+  ✖ lets a preflight to another origin through uncounted, and does not stop the run on it (884.634718ms)
+  ✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (3297.514031ms)
+  ✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (725.054876ms)
+  ✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (794.728013ms)
+  ✔ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (864.969149ms)
+  ✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (797.012172ms)
+  ✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (950.301047ms)
+  ✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (1600.356889ms)
+  ✖ removes at its start the network log a killed run left, and keeps a live run's and another user's (2134.802795ms)
+  ✔ stops the run as unverified when the browser's network log cannot be read (728.357143ms)
+  ✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (2635.149633ms)
+  ✔ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (6121.772258ms)
+  ✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (3059.904313ms)
+  ✔ does not send an allowed Discord write judged after a refusal has stopped the run (2828.993174ms)
+  ✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (944.754213ms)
+  ✖ counts a step's Node-side writes off production and lets them through (827.181076ms)
+  ✖ counts a step's Node-side writes to a production host, as production, and sends them (873.770443ms)
+  ✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (1464.476609ms)
+  ✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (692.63555ms)
+  ✖ returns a step's Node-side write redirected off production to the step unfollowed (841.773972ms)
+  ✖ lets a step's Node-side write through whose non-redirect answer names a production Location (836.158575ms)
+  ✔ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (1510.411305ms)
+  ✔ refuses a step's route installs and removals, so a production write still meets the counter (1023.375527ms)
+  ✔ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (699.036354ms)
+  ✔ gives a step no CDP session to open a page around the guard (733.312534ms)
+  ✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (2875.56975ms)
+  ✖ counts a step's re-send of a browser POST Request by that Request's own method (724.723849ms)
+  ✖ makes a production run of a base, a landed URL or a root URL that alone is production (2173.201369ms)
+  ✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (2092.611205ms)
+  ✖ judges a step's relative Node-side write against where the base landed, and sends it there (817.702429ms)
+  ✖ counts a write to production, lets it leave the browser, and runs on to the next step (976.075399ms)
+✖ walk-harness write counter (76802.931729ms)
+ℹ tests 111
+ℹ suites 9
+ℹ pass 66
+ℹ fail 41
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 97027.749377
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:488:3
+✖ finds each non-GET start the interception did not let through, one let-through matching one start (1.84095ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        method: 'POST',
+        url: 'https://a.test/x'
+      },
+      {
+  +     method: 'GET',
+  +     url: 'https://a.test/g'
+  +   },
+  +   {
+        method: 'OPTIONS',
+        url: 'https://a.test/x'
+      }
+    ]
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:490:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'POST', url: 'https://a.test/x' }, { method: 'GET', url: 'https://a.test/g' }, { method: 'OPTIONS', url: 'https://a.test/x' } ],
+    expected: [ { method: 'POST', url: 'https://a.test/x' }, { method: 'OPTIONS', url: 'https://a.test/x' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:552:3
+✖ makes an out directory whose parents do not exist yet (1335.797033ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 10 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:9JuJvJ0VOX7_MBu5P9J8l_BIgIh1vUQ2FQvr1gkL4yA&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:555:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:623:3
+✖ runs a clean context signed out and records the header (834.391278ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 10 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:VrEK65MG5NiY8rTntuplhblQA5qGhMW8BemiOxsrUVg&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:628:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:659:3
+✖ reads a signed-in session that carries no user id as signed in, with no id (840.949605ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 9 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:ttm6K5qIygiOyzXxqWqIBAYKo7XtsWo6rZkuauiQ7rc&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:663:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:703:3
+✖ runs a profile mode on its profile, closes it and empties its cache files (689.911741ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 9 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:JHdW-DopbuxNEB7GtXSwR2HqcVDDdZqHoDYpHcRyx38&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:713:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:778:3
+✖ launches headed on display :0 when DISPLAY is unset (791.247887ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 8 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:sJeCPjkBk4a5X4lJAkmtu9AxkYbFzyODQ2zVU8YiNpA&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:784:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:879:3
+✖ fails a step that does not return pass true, and one that throws, and runs on (918.622608ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'stopped' !== 'fail'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:883:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'fail',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:905:3
+✖ fails the run when only a later step fails (756.543058ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'stopped' !== 'fail'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:907:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'fail',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:910:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1184.456546ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:922:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:999:3
+✖ counts and lists each non-GET to the site and lets it through off production (901.689685ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 12 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:ROzWLIqXiPeyU_J8wRuozmmr26tKln4trwmSpJlDKEo&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/after-write, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1003:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1022:3
+✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (843.668603ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 12 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:bYbDmShOnCUenowqy7X8N4HflQ12H_IfvWao0CKtYFs&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://hooks.gg./api/auth/session, GET http://hooks.gg./favicon.ico, GET http://hooks.gg./, GET http://hooks.gg./api/auth/session, GET http://hooks.gg./, GET http://hooks.gg./favicon.ico, GET http://hooks.gg./after-write, GET http://hooks.gg./favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1026:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1031:3
+✖ counts a write to a second production host on a production run and runs on (942.600753ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 12 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:t_J49ctnD0fDUJodSf7_kH9zmc9iJig5ZFgFzgN4FNw&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/after-write, GET http://hooks.gg/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1034:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1040:3
+✖ counts a write on the production host a base redirects to, and lets it through (905.780503ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 15 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:cBjmU6iJClBMc9msU9bs7Fl8eQzZ9u2qY13YQN61CiM&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://www.hooks.gg/api/auth/session, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/api/auth/session, GET http://www.hooks.gg/, GET http://hooks.gg/, GET http://hooks.gg/favicon.ico, GET http://www.hooks.gg/after-write, GET http://hooks.gg/after-write, GET http://hooks.gg/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1045:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1049:3
+✖ counts a write to a production host from a run on a local base, as production, and lets it through (987.018878ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 12 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:ieir2lZY98TDJL67_MPz2TJkMOfLFXv79hgFtNJ0xOM&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/after-write, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1053:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1058:3
+✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (885.752992ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 12 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:tqJRfXY9nF3KVl_IGJ64mlJD7qikRwA4Xv-ez36AX5A&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/after-write, GET http://hooks.gg/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1065:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1076:3
+✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (3261.846796ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'PATCH',
+        '/messages/7',
+  +     'PASS',
+  -     200,
+        1,
+        1,
+  +     'unseen-write',
+  -     null,
+        1,
+        [
+          'PATCH'
+        ]
+      ],
+  ...
+        '/messages/7',
+  +     'PASS',
+  -     200,
+        1,
+        1,
+  +     'unseen-write',
+  -     null,
+        1,
+        [
+          'DELETE'
+        ]
+      ],
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1087:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'PATCH', '/messages/7', 'PASS', 1, 1, 'unseen-write', 1, [Array] ], [ 'DELETE', '/messages/7', 'PASS', 1, 1, 'unseen-write', 1, [Array] ], [ 'PATCH', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ], [ 'DELETE', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ] ],
+    expected: [ [ 'PATCH', '/messages/7', 200, 1, 1, null, 1, [Array] ], [ 'DELETE', '/messages/7', 200, 1, 1, null, 1, [Array] ], [ 'PATCH', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ], [ 'DELETE', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1221:3
+✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (7371.680868ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      counted: [
+        [
+          'signed-out',
+  +       'stopped',
+  -       'pass',
+          [
+            [
+              'POST',
+              '/api/first-page-beacon',
+              false
+  ...
+          'kept',
+  +       'stopped',
+  -       'pass',
+          [
+            [
+              'POST',
+              '/api/first-page-beacon',
+              false
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1238:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      counted: [ [Array], [Array] ],
+      refused: [
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array]
+      ]
+    },
+    expected: {
+      counted: [ [Array], [Array] ],
+      refused: [
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array]
+      ]
+    },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1241:3
+✖ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (1213.643499ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'signed-out',
+        'refused-write',
+        true,
+        true,
+        [],
+  +     [
+  +       {
+  +         host: 'clients2.google.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:fCBLA6dtzmpe8tUdS10swR89XDbFHmLY5x4kXcjkqt0&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  +       },
+  +       {
+  +         host: 'www.gstatic.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM'
+  +       },
+  +       {
+  +         host: 'www.google.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us'
+  +       },
+  +       {
+  +         host: 'www.google.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/api/auth/session'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'http://127.0.0.1:37073',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/favicon.ico'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'http://127.0.0.1:37073',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'http://127.0.0.1:37073',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/api/auth/session'
+  +       }
+  +     ]
+  -     []
+      ],
+      [
+        'kept',
+        'refused-write',
+        true,
+        true,
+        [],
+  +     [
+  +       {
+  +         host: 'clients2.google.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:tFGmx3MAaLg6NMmBq-zLdfIzOzu6mh2GH6BYQarTHJU&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  +       },
+  +       {
+  +         host: 'www.google.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us'
+  +       },
+  +       {
+  +         host: 'www.gstatic.com',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'not an origin',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/api/auth/session'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'http://127.0.0.1:37073',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/favicon.ico'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'http://127.0.0.1:37073',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/'
+  +       },
+  +       {
+  +         host: '127.0.0.1',
+  +         initiator: 'http://127.0.0.1:37073',
+  +         method: 'GET',
+  +         url: 'http://127.0.0.1:37073/api/auth/session'
+  +       }
+  +     ]
+  -     []
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1254:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'refused-write', true, true, [], [Array] ], [ 'kept', 'refused-write', true, true, [], [Array] ] ],
+    expected: [ [ 'signed-out', 'refused-write', true, true, [], [] ], [ 'kept', 'refused-write', true, true, [], [] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1257:3
+✖ lets a preflight to another origin through uncounted, and does not stop the run on it (884.634718ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+  +   'stopped',
+  -   'pass',
+      200,
+      [
+        'PUT'
+      ],
+      [
+  ...
+      ],
+  +   [
+  +     {
+  +       host: 'clients2.google.com',
+  +       initiator: 'not an origin',
+  +       method: 'GET',
+  +       url: 'http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:_IO3f_oZ4Mq0Gt9vV6EzQ3IXqnS_67T9rcKcFwJO_6A&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+  +     },
+  +     {
+  +       host: 'www.gstatic.com',
+  +       initiator: 'not an origin',
+  +       method: 'GET',
+  +       url: 'https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM'
+  +     },
+  +     {
+  +       host: 'www.google.com',
+  +       initiator: 'not an origin',
+  +       method: 'GET',
+  +       url: 'https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us'
+  +     },
+  +     {
+  +       host: 'www.google.com',
+  +       initiator: 'not an origin',
+  +       method: 'GET',
+  +       url: 'https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us'
+  +     },
+  +     {
+  +       host: '127.0.0.1',
+  +       initiator: 'not an origin',
+  +       method: 'GET',
+  +       url: 'http://127.0.0.1:37073/api/auth/session'
+  +     },
+  +     {
+  +       host: '127.0.0.1',
+  +       initiator: 'http://127.0.0.1:37073',
+  +       method: 'GET',
+  +       url: 'http://127.0.0.1:37073/'
+  +     },
+  +     {
+  +       host: '127.0.0.1',
+  +       initiator: 'http://127.0.0.1:37073',
+  +       method: 'GET',
+  +       url: 'http://127.0.0.1:37073/favicon.ico'
+  +     },
+  +     {
+  +       host: '127.0.0.1',
+  +       initiator: 'http://127.0.0.1:37073',
+  +       method: 'GET',
+  +       url: 'http://127.0.0.1:37073/api/auth/session'
+  +     },
+  +     {
+  +       host: '127.0.0.1',
+  +       initiator: 'not an origin',
+  +       method: 'GET',
+  +       url: 'http://127.0.0.1:37073/'
+  +     },
+  +     {
+  +       host: '127.0.0.1',
+  +       initiator: 'http://127.0.0.1:37073',
+  +       method: 'GET',
+  +       url: 'http://127.0.0.1:37073/favicon.ico'
+  +     }
+  +   ]
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1262:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'stopped',
+      200,
+      [ 'PUT' ],
+      [ 'PUT localhost/api/other' ],
+      [ 'PUT localhost/api/other' ],
+      [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object]
+      ]
+    ],
+    expected: [ 'pass', 200, [ 'PUT' ], [ 'PUT localhost/api/other' ], [ 'PUT localhost/api/other' ], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1265:3
+✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (3297.514031ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'signed-out',
+        'nel2.test',
+        'stopped',
+  ...
+        [
+  +       'clients2.google.com',
+  +       'www.gstatic.com',
+  +       'www.google.com',
+  +       '127.0.0.1',
+          'nel2.test'
+        ],
+        [
+          'POST nel2.test/report'
+        ],
+  ...
+        [
+  +       'clients2.google.com',
+  +       'www.gstatic.com',
+  +       'www.google.com',
+  +       '127.0.0.1',
+  +       'nel.test',
+          'discord.com'
+        ],
+        [],
+        false,
+        true
+  ...
+        [
+  +       'clients2.google.com',
+  +       'www.google.com',
+  +       'www.gstatic.com',
+  +       '127.0.0.1',
+          'nel2.test'
+        ],
+        [
+          'POST nel2.test/report'
+        ],
+  ...
+        [
+  +       'clients2.google.com',
+  +       'www.google.com',
+  +       'www.gstatic.com',
+  +       '127.0.0.1',
+  +       'nel.test',
+          'discord.com'
+        ],
+        [],
+        false,
+        true
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1280:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false, true ], [ 'signed-out', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [], false, true ], [ 'kept', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false, true ], [ 'kept', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [], false, true ] ],
+    expected: [ [ 'signed-out', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false, true ], [ 'signed-out', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [], false, true ], [ 'kept', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false, true ], [ 'kept', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [], false, true ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1283:3
+✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (725.054876ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      'unseen-write',
+      [
+  +     'clients2.google.com',
+  +     'www.gstatic.com',
+  +     'www.google.com',
+  +     '127.0.0.1',
+  +     'nel.test',
+        'discord.com'
+      ],
+      []
+    ]
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1294:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], 'unseen-write', [ 'clients2.google.com', 'www.gstatic.com', 'www.google.com', '127.0.0.1', 'nel.test', 'discord.com' ], [] ],
+    expected: [ [], 'unseen-write', [ 'discord.com' ], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1301:3
+✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (794.728013ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  -   'pass',
+      [
+        200,
+        '{"ok":true}'
+      ],
+      [
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1310:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', [ 200, '{"ok":true}' ], [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], true, true, [ [Array] ] ],
+    expected: [ 'pass', [ 200, '{"ok":true}' ], [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], true, true, [ [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1326:3
+✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (797.012172ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  -   'pass',
+      [
+        'cookie page',
+        [
+          'held'
+        ]
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1333:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', [ 'cookie page', [Array] ], [ null ] ],
+    expected: [ 'pass', [ 'cookie page', [Array] ], [ null ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1336:3
+✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (950.301047ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  -   'pass',
+      'blocked',
+      [],
+      [
+        [
+          'failed: ECONNREFUSED',
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1340:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', 'blocked', [], [ [Array] ] ],
+    expected: [ 'pass', 'blocked', [], [ [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1343:3
+✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (1600.356889ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+  +     'stopped',
+  -     'pass',
+        true,
+        '700',
+        [
+          'netlog.json'
+        ],
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1358:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      [
+        'stopped', true,
+        '700',     [Array],
+        false,     [Array],
+        false
+      ],
+      [
+        'stopped', true,
+        '700',     [Array],
+        false,     [Array],
+        false
+      ]
+    ],
+    expected: [
+      [
+        'pass', true,
+        '700',  [Array],
+        false,  [Array],
+        false
+      ],
+      [
+        'stopped', true,
+        '700',     [Array],
+        false,     [Array],
+        false
+      ]
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1361:3
+✖ removes at its start the network log a killed run left, and keeps a live run's and another user's (2134.802795ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      true,
+  +   'stopped',
+  -   'pass',
+      true,
+  +   'stopped',
+  -   'pass',
+      false,
+      true,
+      true,
+      true,
+      true,
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1432:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      true,  'stopped',
+      true,  'stopped',
+      false, true,
+      true,  true,
+      true,  true,
+      true
+    ],
+    expected: [
+      true,   'pass', true,
+      'pass', false,  true,
+      true,   true,   true,
+      true,   true
+    ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1453:3
+✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (2635.149633ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'signed-out',
+  +     'stopped',
+  -     'pass',
+        [
+          [
+            'POST',
+            '/api/beacon-on-close',
+            'browser',
+  ...
+        'kept',
+  +     'stopped',
+  -     'pass',
+        [
+          [
+            'POST',
+            '/api/beacon-on-close',
+            'browser',
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1462:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'stopped', [Array], [Array] ], [ 'kept', 'stopped', [Array], [Array] ] ],
+    expected: [ [ 'signed-out', 'pass', [Array], [Array] ], [ 'kept', 'pass', [Array], [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1480:3
+✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (3059.904313ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        307,
+        false,
+  +     'unseen-write',
+  -     null,
+        [
+          [
+            '/redirect',
+            false
+          ],
+  ...
+        false,
+  +     'unseen-write',
+  -     null,
+        [
+          [
+            '/redirect',
+            false
+          ],
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1495:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 307, false, 'unseen-write', [Array], [Array] ], [ 307, true, 'refused-write', [Array], [] ], [ 308, false, 'unseen-write', [Array], [Array] ], [ 308, true, 'refused-write', [Array], [] ] ],
+    expected: [ [ 307, false, null, [Array], [Array] ], [ 307, true, 'refused-write', [Array], [] ], [ 308, false, null, [Array], [Array] ], [ 308, true, 'refused-write', [Array], [] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1521:3
+✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (944.754213ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  -   'pass',
+      1,
+      200,
+      true,
+      [],
+      []
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1543:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', 1, 200, true, [], [] ],
+    expected: [ 'pass', 1, 200, true, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1555:3
+✖ counts a step's Node-side writes off production and lets them through (827.181076ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 8 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:VE0LTE7aVeF-ksgFMBV5ohwEOgymAlkBr6NT0aI54vs&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1559:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1565:3
+✖ counts a step's Node-side writes to a production host, as production, and sends them (873.770443ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 8 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:0pY9QphRf_yYhwwTHGax5NlocHmDeQMKHTclqfV37F0&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.2:37073/api/auth/session, GET http://127.0.0.2:37073/favicon.ico, GET http://127.0.0.2:37073/, GET http://127.0.0.2:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1570:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1579:3
+✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (1464.476609ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        '1',
+  +     'unseen-write',
+  -     null,
+        [
+          'POST 127.0.0.3/api/v10/webhooks/1/tok-SECRET-1'
+        ],
+        1,
+        [
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1592:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ '1', 'unseen-write', [Array], 1, [Array] ], [ '2', 'refused-write', [], 1, [Array] ] ],
+    expected: [ [ '1', null, [Array], 1, [Array] ], [ '2', 'refused-write', [], 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1600:3
+✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (692.63555ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 8 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:A4VXni9OEIxia4mxBMCfirBOVVYvTY-s1p2ME54ZhUA&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1604:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1616:3
+✖ returns a step's Node-side write redirected off production to the step unfollowed (841.773972ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 8 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:Uh4tpyX4O450RuvGcSnstY60HbYW6EtddmmcOje0PG0&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1619:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1625:3
+✖ lets a step's Node-side write through whose non-redirect answer names a production Location (836.158575ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 8 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:Xmhd0K5pfeU7Zo9jMn-Nvy-KfUNY4c5smkmdN2rzMlQ&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1633:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1703:3
+✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (2875.56975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'PUT',
+  +     'unseen-write',
+  -     null,
+        1,
+        [
+          [
+            'PUT',
+            'browser',
+  ...
+        'PATCH',
+  +     'unseen-write',
+  -     null,
+        1,
+        [
+          [
+            'PATCH',
+            'browser',
+  ...
+        'DELETE',
+  +     'unseen-write',
+  -     null,
+        1,
+        [
+          [
+            'DELETE',
+            'browser',
+  ...
+        'OPTIONS',
+  +     'unseen-write',
+  -     null,
+        1,
+        [
+          [
+            'OPTIONS',
+            'browser',
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1711:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'PUT', 'unseen-write', 1, [Array] ], [ 'PATCH', 'unseen-write', 1, [Array] ], [ 'DELETE', 'unseen-write', 1, [Array] ], [ 'OPTIONS', 'unseen-write', 1, [Array] ] ],
+    expected: [ [ 'PUT', null, 1, [Array] ], [ 'PATCH', null, 1, [Array] ], [ 'DELETE', null, 1, [Array] ], [ 'OPTIONS', null, 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1719:3
+✖ counts a step's re-send of a browser POST Request by that Request's own method (724.723849ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 10 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:ErJvCjVMvu3dw-ZDoup-HOE-JMpNwEsmsEmkkTauvg8&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/favicon.ico, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.1:37073/, GET http://127.0.0.1:37073/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1726:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1731:3
+✖ makes a production run of a base, a landed URL or a root URL that alone is production (2173.201369ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'base',
+        true,
+  +     'stopped'
+  -     'pass'
+      ],
+      [
+        'landed',
+        true,
+  +     'stopped'
+  -     'pass'
+      ],
+      [
+        'root',
+        true,
+  +     'stopped'
+  -     'pass'
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1749:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'base', true, 'stopped' ], [ 'landed', true, 'stopped' ], [ 'root', true, 'stopped' ] ],
+    expected: [ [ 'base', true, 'pass' ], [ 'landed', true, 'pass' ], [ 'root', true, 'pass' ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1752:3
+✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (2092.611205ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        300,
+        'refused-write',
+        0,
+  ...
+        400,
+  +     'unseen-write',
+  -     null,
+        0,
+        [
+          [
+            '127.0.0.1',
+            false
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1761:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 300, 'refused-write', 0, [Array] ], [ 399, 'refused-write', 0, [Array] ], [ 400, 'unseen-write', 0, [Array] ] ],
+    expected: [ [ 300, 'refused-write', 0, [Array] ], [ 399, 'refused-write', 0, [Array] ], [ 400, null, 0, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1768:3
+✖ judges a step's relative Node-side write against where the base landed, and sends it there (817.702429ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 9 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:nU0e7VuYTK4B2earMQJY-bSTj32_yBWcnVENeubQIQg&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://127.0.0.1:37073/api/auth/session, GET http://127.0.0.2:37073/api/auth/session, GET http://127.0.0.2:37073/favicon.ico, GET http://127.0.0.2:37073/, GET http://127.0.0.2:37073/api/auth/session"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1778:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1784:3
+✖ counts a write to production, lets it leave the browser, and runs on to the next step (976.075399ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"unseen-write","detail":"the browser's network log holds 12 non-GET request(s) the interception did not see: GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:_4V06RfSWaVSTcwWhDvR42A2tO43PBwKQUGbIX1oC3A&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, GET https://www.gstatic.com/ohttp_gateway/hpke_public_keys/v1/sbc_prod?key=AIzaSyBqJZh-7pA44blAaAkH6490hUFOwX0KCYM, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET https://www.google.com/async/folae?async=_fmt:pb&udm=50&client_locale=en-US&client_country=us, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/api/auth/session, GET http://hooks.gg/, GET http://hooks.gg/favicon.ico, GET http://hooks.gg/after-write, GET http://hooks.gg/favicon.ico"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-3/x-walk-harness.js_285_if-false/tools/walkHarness.test.js:1790:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

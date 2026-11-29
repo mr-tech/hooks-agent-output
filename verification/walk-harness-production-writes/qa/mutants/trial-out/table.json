@@ -1,0 +1,31 @@
+{
+ "sha": "07781013",
+ "mutants_file": "mutants/trial-1.json",
+ "mutants_blob": "6ba65a1d0742e5e1870750207c3400859b12ac52",
+ "driver_blob": "e53e2339026d7ff86f065d56bcc13d380ed72339",
+ "rows": [
+  {
+   "id": "control",
+   "exit": 0,
+   "tests": 111,
+   "pass": 107,
+   "fail": 0,
+   "outcome": "CONTROL-PASS",
+   "failing": []
+  },
+  {
+   "id": "walk-harness.js:19:num",
+   "blob_before": "efef636e038f7ed4bbbe39081f463d95d9dc2686",
+   "blob_after": "bb26c3604f4388cc5184da532ddff3e2ace913cd",
+   "exit": 0,
+   "tests": 111,
+   "pass": 107,
+   "fail": 0,
+   "outcome": "SURVIVED",
+   "failing": [],
+   "op": "num",
+   "line": 19,
+   "text": "const GUILD_READ_TIMEOUT_MS = 15000;"
+  }
+ ]
+}

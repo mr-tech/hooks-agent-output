@@ -1,0 +1,35 @@
+[
+  {
+    "attack": "pagehide-site-beacon-at-teardown",
+    "status": "stopped",
+    "stopReason": "unseen-write",
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST 127.0.0.1/api/restored via=other"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "unseen": [
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:33683/api/restored",
+        "host": "127.0.0.1",
+        "initiator": "http://127.0.0.1:33683"
+      },
+      {
+        "method": "POST",
+        "url": "https://discord.com/api/webhooks/2/<token>",
+        "host": "discord.com",
+        "initiator": "http://127.0.0.1:33683"
+      }
+    ],
+    "browserReachedDiscord": [],
+    "restoredTabWrote": true,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  }
+]

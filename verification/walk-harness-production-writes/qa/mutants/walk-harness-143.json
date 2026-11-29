@@ -1,0 +1,1289 @@
+[
+ {
+  "id": "walk-harness.js:19:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "15000",
+  "new": "15001",
+  "op": "num",
+  "line": 19,
+  "text": "const GUILD_READ_TIMEOUT_MS = 15000;"
+ },
+ {
+  "id": "walk-harness.js:20:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "30000",
+  "new": "30001",
+  "op": "num",
+  "line": 20,
+  "text": "const RELAY_TIMEOUT_MS = 30000;"
+ },
+ {
+  "id": "walk-harness.js:167:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (!is",
+  "new": "\n  if (false && !is",
+  "op": "if-false",
+  "line": 167,
+  "text": "if (!isDiscordHost(url, hosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:167:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (!isDisco",
+  "new": "\n  if (isDisco",
+  "op": "not",
+  "line": 167,
+  "text": "if (!isDiscordHost(url, hosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:169:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (!m)",
+  "new": "\n  if (false && !m)",
+  "op": "if-false",
+  "line": 169,
+  "text": "if (!m) return null;"
+ },
+ {
+  "id": "walk-harness.js:169:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (!m) r",
+  "new": "if (m) r",
+  "op": "not",
+  "line": 169,
+  "text": "if (!m) return null;"
+ },
+ {
+  "id": "walk-harness.js:171:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[3]",
+  "new": "[4]",
+  "op": "num",
+  "line": 171,
+  "text": "const act = m[3] ? { PATCH: 'edit', DELETE: 'delete' }[verb] : verb === 'POST' ? 'execute' : null;"
+ },
+ {
+  "id": "walk-harness.js:171:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "b === '",
+  "new": "b !== '",
+  "op": "===",
+  "line": 171,
+  "text": "const act = m[3] ? { PATCH: 'edit', DELETE: 'delete' }[verb] : verb === 'POST' ? 'execute' : null;"
+ },
+ {
+  "id": "walk-harness.js:172:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "m[1],",
+  "new": "m[2],",
+  "op": "num",
+  "line": 172,
+  "text": "return act ? { id: m[1], token: m[2], act } : null;"
+ },
+ {
+  "id": "walk-harness.js:172:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "[2]",
+  "new": "[3]",
+  "op": "num",
+  "line": 172,
+  "text": "return act ? { id: m[1], token: m[2], act } : null;"
+ },
+ {
+  "id": "walk-harness.js:181:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "vers[0].id;",
+  "new": "vers[1].id;",
+  "op": "num",
+  "line": 181,
+  "text": "return JSON.parse(fs.readFileSync(estatePath, 'utf8')).servers[0].id;"
+ },
+ {
+  "id": "walk-harness.js:190:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".status === 200 ? a",
+  "new": ".status !== 200 ? a",
+  "op": "===",
+  "line": 190,
+  "text": "const body = res.status === 200 ? await res.json().catch(() => null) : null;"
+ },
+ {
+  "id": "walk-harness.js:190:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "=== 200 ? a",
+  "new": "=== 201 ? a",
+  "op": "num",
+  "line": 190,
+  "text": "const body = res.status === 200 ? await res.json().catch(() => null) : null;"
+ },
+ {
+  "id": "walk-harness.js:191:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "y && b",
+  "new": "y || b",
+  "op": "&&",
+  "line": 191,
+  "text": "return { status: res.status, guild: (body && body.guild_id) || null };"
+ },
+ {
+  "id": "walk-harness.js:191:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || n",
+  "new": ") && n",
+  "op": "||",
+  "line": 191,
+  "text": "return { status: res.status, guild: (body && body.guild_id) || null };"
+ },
+ {
+  "id": "walk-harness.js:198:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`])",
+  "new": "(Array.isArray(hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`])) ? hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).slice(0, 1) : hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]))",
+  "op": "walk-first",
+  "line": 198,
+  "text": "const blocked = hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).map((h) => `MAP ${h} ~NOTFOUND`);"
+ },
+ {
+  "id": "walk-harness.js:198:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`])",
+  "new": "(Array.isArray(hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`])) ? hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).slice(-1) : hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]))",
+  "op": "walk-last",
+  "line": 198,
+  "text": "const blocked = hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).map((h) => `MAP ${h} ~NOTFOUND`);"
+ },
+ {
+  "id": "walk-harness.js:198:walk-first:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= hosts.f",
+  "new": "= (Array.isArray(hosts) ? hosts.slice(0, 1) : hosts).f",
+  "op": "walk-first",
+  "line": 198,
+  "text": "const blocked = hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).map((h) => `MAP ${h} ~NOTFOUND`);"
+ },
+ {
+  "id": "walk-harness.js:198:walk-last:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= hosts.f",
+  "new": "= (Array.isArray(hosts) ? hosts.slice(-1) : hosts).f",
+  "op": "walk-last",
+  "line": 198,
+  "text": "const blocked = hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).map((h) => `MAP ${h} ~NOTFOUND`);"
+ },
+ {
+  "id": "walk-harness.js:199:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "args.filter((a) => a.startsWith(RESOLVER_SWITCH))",
+  "new": "(Array.isArray(args.filter((a) => a.startsWith(RESOLVER_SWITCH))) ? args.filter((a) => a.startsWith(RESOLVER_SWITCH)).slice(0, 1) : args.filter((a) => a.startsWith(RESOLVER_SWITCH)))",
+  "op": "walk-first",
+  "line": 199,
+  "text": "const theirs = args.filter((a) => a.startsWith(RESOLVER_SWITCH)).map((a) => a.slice(RESOLVER_SWITCH.length));"
+ },
+ {
+  "id": "walk-harness.js:199:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "args.filter((a) => a.startsWith(RESOLVER_SWITCH))",
+  "new": "(Array.isArray(args.filter((a) => a.startsWith(RESOLVER_SWITCH))) ? args.filter((a) => a.startsWith(RESOLVER_SWITCH)).slice(-1) : args.filter((a) => a.startsWith(RESOLVER_SWITCH)))",
+  "op": "walk-last",
+  "line": 199,
+  "text": "const theirs = args.filter((a) => a.startsWith(RESOLVER_SWITCH)).map((a) => a.slice(RESOLVER_SWITCH.length));"
+ },
+ {
+  "id": "walk-harness.js:199:walk-first:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s = args.fil",
+  "new": "s = (Array.isArray(args) ? args.slice(0, 1) : args).fil",
+  "op": "walk-first",
+  "line": 199,
+  "text": "const theirs = args.filter((a) => a.startsWith(RESOLVER_SWITCH)).map((a) => a.slice(RESOLVER_SWITCH.length));"
+ },
+ {
+  "id": "walk-harness.js:199:walk-last:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s = args.fil",
+  "new": "s = (Array.isArray(args) ? args.slice(-1) : args).fil",
+  "op": "walk-last",
+  "line": 199,
+  "text": "const theirs = args.filter((a) => a.startsWith(RESOLVER_SWITCH)).map((a) => a.slice(RESOLVER_SWITCH.length));"
+ },
+ {
+  "id": "walk-harness.js:200:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t = args.fil",
+  "new": "t = (Array.isArray(args) ? args.slice(0, 1) : args).fil",
+  "op": "walk-first",
+  "line": 200,
+  "text": "const rest = args.filter((a) => !a.startsWith(RESOLVER_SWITCH));"
+ },
+ {
+  "id": "walk-harness.js:200:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t = args.fil",
+  "new": "t = (Array.isArray(args) ? args.slice(-1) : args).fil",
+  "op": "walk-last",
+  "line": 200,
+  "text": "const rest = args.filter((a) => !a.startsWith(RESOLVER_SWITCH));"
+ },
+ {
+  "id": "walk-harness.js:200:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "> !a.",
+  "new": "> a.",
+  "op": "not",
+  "line": 200,
+  "text": "const rest = args.filter((a) => !a.startsWith(RESOLVER_SWITCH));"
+ },
+ {
+  "id": "walk-harness.js:206:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!r",
+  "new": "  if (false && !r",
+  "op": "if-false",
+  "line": 206,
+  "text": "if (!request.hasPostData) return null;"
+ },
+ {
+  "id": "walk-harness.js:206:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!r",
+  "new": "(r",
+  "op": "not",
+  "line": 206,
+  "text": "if (!request.hasPostData) return null;"
+ },
+ {
+  "id": "walk-harness.js:208:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!A",
+  "new": "  if (false && !A",
+  "op": "if-false",
+  "line": 208,
+  "text": "if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;"
+ },
+ {
+  "id": "walk-harness.js:208:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!A",
+  "new": "(A",
+  "op": "not",
+  "line": 208,
+  "text": "if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;"
+ },
+ {
+  "id": "walk-harness.js:208:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s) || en",
+  "new": "s) && en",
+  "op": "||",
+  "line": 208,
+  "text": "if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;"
+ },
+ {
+  "id": "walk-harness.js:208:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " entries.",
+  "new": " (Array.isArray(entries) ? entries.slice(0, 1) : entries).",
+  "op": "walk-first",
+  "line": 208,
+  "text": "if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;"
+ },
+ {
+  "id": "walk-harness.js:208:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " entries.",
+  "new": " (Array.isArray(entries) ? entries.slice(-1) : entries).",
+  "op": "walk-last",
+  "line": 208,
+  "text": "if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;"
+ },
+ {
+  "id": "walk-harness.js:208:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s !== '",
+  "new": "s === '",
+  "op": "!==",
+  "line": 208,
+  "text": "if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;"
+ },
+ {
+  "id": "walk-harness.js:209:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(entries.",
+  "new": "((Array.isArray(entries) ? entries.slice(0, 1) : entries).",
+  "op": "walk-first",
+  "line": 209,
+  "text": "return Buffer.concat(entries.map((e) => Buffer.from(e.bytes, 'base64')));"
+ },
+ {
+  "id": "walk-harness.js:209:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(entries.",
+  "new": "((Array.isArray(entries) ? entries.slice(-1) : entries).",
+  "op": "walk-last",
+  "line": 209,
+  "text": "return Buffer.concat(entries.map((e) => Buffer.from(e.bytes, 'base64')));"
+ },
+ {
+  "id": "walk-harness.js:215:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s || {",
+  "new": "s && {",
+  "op": "||",
+  "line": 215,
+  "text": "for (const [name, value] of Object.entries(headers || {})) if (!RELAY_REQUEST_DROPPED.has(name.toLowerCase())) kept[name] = value;"
+ },
+ {
+  "id": "walk-harness.js:215:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") if (!R",
+  "new": ") if (false && !R",
+  "op": "if-false",
+  "line": 215,
+  "text": "for (const [name, value] of Object.entries(headers || {})) if (!RELAY_REQUEST_DROPPED.has(name.toLowerCase())) kept[name] = value;"
+ },
+ {
+  "id": "walk-harness.js:215:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") if (!RELAY_",
+  "new": ") if (RELAY_",
+  "op": "not",
+  "line": 215,
+  "text": "for (const [name, value] of Object.entries(headers || {})) if (!RELAY_REQUEST_DROPPED.has(name.toLowerCase())) kept[name] = value;"
+ },
+ {
+  "id": "walk-harness.js:216:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n  if (bod",
+  "new": "\n  if (false && bod",
+  "op": "if-false",
+  "line": 216,
+  "text": "if (body) kept['content-length'] = String(body.length);"
+ },
+ {
+  "id": "walk-harness.js:218:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t || (",
+  "new": "t && (",
+  "op": "||",
+  "line": 218,
+  "text": "const port = u.port || (net.ports && net.ports[u.protocol]);"
+ },
+ {
+  "id": "walk-harness.js:218:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s && n",
+  "new": "s || n",
+  "op": "&&",
+  "line": 218,
+  "text": "const port = u.port || (net.ports && net.ports[u.protocol]);"
+ },
+ {
+  "id": "walk-harness.js:219:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (po",
+  "new": "  if (false && po",
+  "op": "if-false",
+  "line": 219,
+  "text": "if (port) options.port = port;"
+ },
+ {
+  "id": "walk-harness.js:220:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t;\n  if (net.l",
+  "new": "t;\n  if (false && net.l",
+  "op": "if-false",
+  "line": 220,
+  "text": "if (net.lookup) options.lookup = net.lookup;"
+ },
+ {
+  "id": "walk-harness.js:221:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "p;\n  if (net.c",
+  "new": "p;\n  if (false && net.c",
+  "op": "if-false",
+  "line": 221,
+  "text": "if (net.ca) options.ca = net.ca;"
+ },
+ {
+  "id": "walk-harness.js:223:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ol === 'h",
+  "new": "ol !== 'h",
+  "op": "===",
+  "line": 223,
+  "text": "const req = (u.protocol === 'http:' ? http : https).request(u, options, (res) => {"
+ },
+ {
+  "id": "walk-harness.js:229:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "et i = 0; i < r",
+  "new": "et i = 1; i < r",
+  "op": "num",
+  "line": 229,
+  "text": "for (let i = 0; i < res.rawHeaders.length; i += 2) {"
+ },
+ {
+  "id": "walk-harness.js:229:<",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "i < r",
+  "new": "i <= r",
+  "op": "<",
+  "line": 229,
+  "text": "for (let i = 0; i < res.rawHeaders.length; i += 2) {"
+ },
+ {
+  "id": "walk-harness.js:229:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= 2) ",
+  "new": "= 3) ",
+  "op": "num",
+  "line": 229,
+  "text": "for (let i = 0; i < res.rawHeaders.length; i += 2) {"
+ },
+ {
+  "id": "walk-harness.js:230:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!R",
+  "new": "  if (false && !R",
+  "op": "if-false",
+  "line": 230,
+  "text": "if (!RELAY_RESPONSE_DROPPED.has(res.rawHeaders[i].toLowerCase())) responseHeaders.push({ name: res.rawHeaders[i], value: res.rawHeaders[i + 1] });"
+ },
+ {
+  "id": "walk-harness.js:230:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!RELAY_",
+  "new": "  if (RELAY_",
+  "op": "not",
+  "line": 230,
+  "text": "if (!RELAY_RESPONSE_DROPPED.has(res.rawHeaders[i].toLowerCase())) responseHeaders.push({ name: res.rawHeaders[i], value: res.rawHeaders[i + 1] });"
+ },
+ {
+  "id": "walk-harness.js:230:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " 1]",
+  "new": " 2]",
+  "op": "num",
+  "line": 230,
+  "text": "if (!RELAY_RESPONSE_DROPPED.has(res.rawHeaders[i].toLowerCase())) responseHeaders.push({ name: res.rawHeaders[i], value: res.rawHeaders[i + 1] });"
+ },
+ {
+  "id": "walk-harness.js:237:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "y || u",
+  "new": "y && u",
+  "op": "||",
+  "line": 237,
+  "text": "req.end(body || undefined);"
+ },
+ {
+  "id": "walk-harness.js:245:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 0);",
+  "new": ", 1);",
+  "op": "num",
+  "line": 245,
+  "text": "process.kill(pid, 0);"
+ },
+ {
+  "id": "walk-harness.js:246:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n true;\n",
+  "new": "n false;\n",
+  "op": "true",
+  "line": 246,
+  "text": "return true;"
+ },
+ {
+  "id": "walk-harness.js:248:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "de === 'E",
+  "new": "de !== 'E",
+  "op": "===",
+  "line": 248,
+  "text": "return e.code === 'EPERM';"
+ },
+ {
+  "id": "walk-harness.js:255:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!m)",
+  "new": "   if (false && !m)",
+  "op": "if-false",
+  "line": 255,
+  "text": "if (!m) continue;"
+ },
+ {
+  "id": "walk-harness.js:255:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (!m) c",
+  "new": "if (m) c",
+  "op": "not",
+  "line": 255,
+  "text": "if (!m) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    if (fs.l",
+  "new": "    if (false && fs.l",
+  "op": "if-false",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d !== u",
+  "new": "d === u",
+  "op": "!==",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d || a",
+  "new": "d && a",
+  "op": "||",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:258:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "m[1])",
+  "new": "m[2])",
+  "op": "num",
+  "line": 258,
+  "text": "if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;"
+ },
+ {
+  "id": "walk-harness.js:259:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "sive: true });\n ",
+  "new": "sive: false });\n ",
+  "op": "true",
+  "line": 259,
+  "text": "fs.rmSync(full, { recursive: true });"
+ },
+ {
+  "id": "walk-harness.js:275:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')",
+  "new": "(Array.isArray(log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')) ? log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string').slice(0, 1) : log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string'))",
+  "op": "walk-first",
+  "line": 275,
+  "text": "return log.events"
+ },
+ {
+  "id": "walk-harness.js:275:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')",
+  "new": "(Array.isArray(log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')) ? log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string').slice(-1) : log.events\n    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string'))",
+  "op": "walk-last",
+  "line": 275,
+  "text": "return log.events"
+ },
+ {
+  "id": "walk-harness.js:275:walk-first:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "log.events",
+  "new": "(Array.isArray(log.events) ? log.events.slice(0, 1) : log.events)",
+  "op": "walk-first",
+  "line": 275,
+  "text": "return log.events"
+ },
+ {
+  "id": "walk-harness.js:275:walk-last:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "log.events",
+  "new": "(Array.isArray(log.events) ? log.events.slice(-1) : log.events)",
+  "op": "walk-last",
+  "line": 275,
+  "text": "return log.events"
+ },
+ {
+  "id": "walk-harness.js:276:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e === s",
+  "new": "e !== s",
+  "op": "===",
+  "line": 276,
+  "text": ".filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')"
+ },
+ {
+  "id": "walk-harness.js:276:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t && e",
+  "new": "t || e",
+  "op": "&&",
+  "line": 276,
+  "text": ".filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')"
+ },
+ {
+  "id": "walk-harness.js:276:&&:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "s && t",
+  "new": "s || t",
+  "op": "&&",
+  "line": 276,
+  "text": ".filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')"
+ },
+ {
+  "id": "walk-harness.js:276:===:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "od === 's",
+  "new": "od !== 's",
+  "op": "===",
+  "line": 276,
+  "text": ".filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')"
+ },
+ {
+  "id": "walk-harness.js:276:&&:3",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' && t",
+  "new": "' || t",
+  "op": "&&",
+  "line": 276,
+  "text": ".filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')"
+ },
+ {
+  "id": "walk-harness.js:276:===:3",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "rl === 's",
+  "new": "rl !== 's",
+  "op": "===",
+  "line": 276,
+  "text": ".filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')"
+ },
+ {
+  "id": "walk-harness.js:277:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ")[0],",
+  "new": ")[1],",
+  "op": "num",
+  "line": 277,
+  "text": ".map((e) => ({ method: e.params.method.toUpperCase(), url: e.params.url.split('#')[0], initiator: e.params.initiator || null }));"
+ },
+ {
+  "id": "walk-harness.js:277:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "r || n",
+  "new": "r && n",
+  "op": "||",
+  "line": 277,
+  "text": ".map((e) => ({ method: e.params.method.toUpperCase(), url: e.params.url.split('#')[0], initiator: e.params.initiator || null }));"
+ },
+ {
+  "id": "walk-harness.js:282:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || 0",
+  "new": ") && 0",
+  "op": "||",
+  "line": 282,
+  "text": "for (const k of continued) left.set(k, (left.get(k) || 0) + 1);"
+ },
+ {
+  "id": "walk-harness.js:282:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "| 0) ",
+  "new": "| 1) ",
+  "op": "num",
+  "line": 282,
+  "text": "for (const k of continued) left.set(k, (left.get(k) || 0) + 1);"
+ },
+ {
+  "id": "walk-harness.js:282:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "0) + 1);\n  ",
+  "new": "0) + 2);\n  ",
+  "op": "num",
+  "line": 282,
+  "text": "for (const k of continued) left.set(k, (left.get(k) || 0) + 1);"
+ },
+ {
+  "id": "walk-harness.js:285:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " if (j",
+  "new": " if (false && j",
+  "op": "if-false",
+  "line": 285,
+  "text": "if (job.method === 'GET') continue;"
+ },
+ {
+  "id": "walk-harness.js:285:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ".method === 'GET') ",
+  "new": ".method !== 'GET') ",
+  "op": "===",
+  "line": 285,
+  "text": "if (job.method === 'GET') continue;"
+ },
+ {
+  "id": "walk-harness.js:287:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (le",
+  "new": "  if (false && le",
+  "op": "if-false",
+  "line": 287,
+  "text": "if (left.get(k)) left.set(k, left.get(k) - 1);"
+ },
+ {
+  "id": "walk-harness.js:287:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "- 1);",
+  "new": "- 2);",
+  "op": "num",
+  "line": 287,
+  "text": "if (left.get(k)) left.set(k, left.get(k) - 1);"
+ },
+ {
+  "id": "walk-harness.js:421:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "dHosts || [])];\n",
+  "new": "dHosts && [])];\n",
+  "op": "||",
+  "line": 421,
+  "text": "const discordHosts = [...DISCORD_HOSTS, ...(internal.discordHosts || [])];"
+ },
+ {
+  "id": "walk-harness.js:422:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "i || D",
+  "new": "i && D",
+  "op": "||",
+  "line": 422,
+  "text": "const discordApi = internal.discordApi || DISCORD_API;"
+ },
+ {
+  "id": "walk-harness.js:449:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " 0,",
+  "new": " 1,",
+  "op": "num",
+  "line": 449,
+  "text": "writes: { count: 0, requests: [], unseen: null },"
+ },
+ {
+  "id": "walk-harness.js:488:false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "g = false;\n  ",
+  "new": "g = true;\n  ",
+  "op": "false",
+  "line": 488,
+  "text": "let closing = false;"
+ },
+ {
+  "id": "walk-harness.js:491:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (net",
+  "new": "   if (false && net",
+  "op": "if-false",
+  "line": 491,
+  "text": "if (netLogDir) fs.rmSync(netLogDir, { recursive: true, force: true });"
+ },
+ {
+  "id": "walk-harness.js:491:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e: true, f",
+  "new": "e: false, f",
+  "op": "true",
+  "line": 491,
+  "text": "if (netLogDir) fs.rmSync(netLogDir, { recursive: true, force: true });"
+ },
+ {
+  "id": "walk-harness.js:491:true:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " force: true });\n  }",
+  "new": " force: false });\n  }",
+  "op": "true",
+  "line": 491,
+  "text": "if (netLogDir) fs.rmSync(netLogDir, { recursive: true, force: true });"
+ },
+ {
+  "id": "walk-harness.js:495:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "r || o",
+  "new": "r && o",
+  "op": "||",
+  "line": 495,
+  "text": "const tmpRoot = internal.tmpDir || os.tmpdir();"
+ },
+ {
+  "id": "walk-harness.js:496:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d === u",
+  "new": "d !== u",
+  "op": "===",
+  "line": 496,
+  "text": "sweepNetLogs(tmpRoot, internal.uid === undefined ? process.getuid() : internal.uid);"
+ },
+ {
+  "id": "walk-harness.js:508:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!is",
+  "new": "   if (false && !is",
+  "op": "if-false",
+  "line": 508,
+  "text": "if (!isDiscordHost(url, discordHosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:508:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!isDisco",
+  "new": "   if (isDisco",
+  "op": "not",
+  "line": 508,
+  "text": "if (!isDiscordHost(url, discordHosts)) return null;"
+ },
+ {
+  "id": "walk-harness.js:510:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (!ho",
+  "new": "   if (false && !ho",
+  "op": "if-false",
+  "line": 510,
+  "text": "if (!hook) return { reason: 'a write to a Discord host that is not a webhook execute, message edit or message delete' };"
+ },
+ {
+  "id": "walk-harness.js:510:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "f (!hoo",
+  "new": "f (hoo",
+  "op": "not",
+  "line": 510,
+  "text": "if (!hook) return { reason: 'a write to a Discord host that is not a webhook execute, message edit or message delete' };"
+ },
+ {
+  "id": "walk-harness.js:512:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!t",
+  "new": "  if (false && !t",
+  "op": "if-false",
+  "line": 512,
+  "text": "if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };"
+ },
+ {
+  "id": "walk-harness.js:512:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!t",
+  "new": "(t",
+  "op": "not",
+  "line": 512,
+  "text": "if (!testGuild) return { webhook, reason: 'test-estate.json names no test server (servers[0].id)' };"
+ },
+ {
+  "id": "walk-harness.js:515:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "   if (rea",
+  "new": "   if (false && rea",
+  "op": "if-false",
+  "line": 515,
+  "text": "if (read.guild !== testGuild) return { webhook, reason: `the read of webhook ${hook.id} answered ${read.status} with guild ${read.guild}, not the test server ${"
+ },
+ {
+  "id": "walk-harness.js:515:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d !== t",
+  "new": "d === t",
+  "op": "!==",
+  "line": 515,
+  "text": "if (read.guild !== testGuild) return { webhook, reason: `the read of webhook ${hook.id} answered ${read.status} with guild ${read.guild}, not the test server ${"
+ },
+ {
+  "id": "walk-harness.js:519:false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": false }",
+  "new": ": true }",
+  "op": "false",
+  "line": 519,
+  "text": "const entry = { method, url: hideTokens(url), host: hostOf(url), via, at: new Date().toISOString(), production: isProduction(url, prodHosts), aborted: false };"
+ },
+ {
+  "id": "walk-harness.js:525:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " if (v",
+  "new": " if (false && v",
+  "op": "if-false",
+  "line": 525,
+  "text": "if (verdict && verdict.webhook) entry.webhook = verdict.webhook;"
+ },
+ {
+  "id": "walk-harness.js:525:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t && v",
+  "new": "t || v",
+  "op": "&&",
+  "line": 525,
+  "text": "if (verdict && verdict.webhook) entry.webhook = verdict.webhook;"
+ },
+ {
+  "id": "walk-harness.js:526:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!v",
+  "new": "  if (false && !v",
+  "op": "if-false",
+  "line": 526,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:526:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "(!v",
+  "new": "(v",
+  "op": "not",
+  "line": 526,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:526:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "t || !",
+  "new": "t && !",
+  "op": "||",
+  "line": 526,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:526:not:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " !v",
+  "new": " v",
+  "op": "not",
+  "line": 526,
+  "text": "if (!verdict || !verdict.reason) return null;"
+ },
+ {
+  "id": "walk-harness.js:527:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "borted = true;\n      r",
+  "new": "borted = false;\n      r",
+  "op": "true",
+  "line": 527,
+  "text": "entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:536:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "od === 'O",
+  "new": "od !== 'O",
+  "op": "===",
+  "line": 536,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:536:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' && O",
+  "new": "' || O",
+  "op": "&&",
+  "line": 536,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:536:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "Object.keys(request.headers)",
+  "new": "(Array.isArray(Object.keys(request.headers)) ? Object.keys(request.headers).slice(0, 1) : Object.keys(request.headers))",
+  "op": "walk-first",
+  "line": 536,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:536:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "Object.keys(request.headers)",
+  "new": "(Array.isArray(Object.keys(request.headers)) ? Object.keys(request.headers).slice(-1) : Object.keys(request.headers))",
+  "op": "walk-last",
+  "line": 536,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:536:===:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "() === 'a",
+  "new": "() !== 'a",
+  "op": "===",
+  "line": 536,
+  "text": "const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');"
+ },
+ {
+  "id": "walk-harness.js:541:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "       if (refusal",
+  "new": "       if (false && refusal",
+  "op": "if-false",
+  "line": 541,
+  "text": "if (refusal) halt(refusal);"
+ },
+ {
+  "id": "walk-harness.js:546:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ");\n      if (body === ",
+  "new": ");\n      if (false && body === ",
+  "op": "if-false",
+  "line": 546,
+  "text": "if (body === undefined && entry) entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:546:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (body === undefined ",
+  "new": "  if (body !== undefined ",
+  "op": "===",
+  "line": 546,
+  "text": "if (body === undefined && entry) entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:546:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "d && e",
+  "new": "d || e",
+  "op": "&&",
+  "line": 546,
+  "text": "if (body === undefined && entry) entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:546:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "borted = true;\n      i",
+  "new": "borted = false;\n      i",
+  "op": "true",
+  "line": 546,
+  "text": "if (body === undefined && entry) entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:547:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e;\n      if (body === ",
+  "new": "e;\n      if (false && body === ",
+  "op": "if-false",
+  "line": 547,
+  "text": "if (body === undefined) return abort(requestId, { kind: 'refused-write', detail: hideTokens(`${request.method} ${request.url} refused: its body could not be rea"
+ },
+ {
+  "id": "walk-harness.js:547:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (body === undefined)",
+  "new": "  if (body !== undefined)",
+  "op": "===",
+  "line": 547,
+  "text": "if (body === undefined) return abort(requestId, { kind: 'refused-write', detail: hideTokens(`${request.method} ${request.url} refused: its body could not be rea"
+ },
+ {
+  "id": "walk-harness.js:548:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "     if (stop ",
+  "new": "     if (false && stop ",
+  "op": "if-false",
+  "line": 548,
+  "text": "if (stop || closing) {"
+ },
+ {
+  "id": "walk-harness.js:548:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "p || c",
+  "new": "p && c",
+  "op": "||",
+  "line": 548,
+  "text": "if (stop || closing) {"
+ },
+ {
+  "id": "walk-harness.js:549:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "g) {\n        if (entry) entry.",
+  "new": "g) {\n        if (false && entry) entry.",
+  "op": "if-false",
+  "line": 549,
+  "text": "if (entry) entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:549:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "borted = true;\n       ",
+  "new": "borted = false;\n       ",
+  "op": "true",
+  "line": 549,
+  "text": "if (entry) entry.aborted = true;"
+ },
+ {
+  "id": "walk-harness.js:556:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "e) {\n        if (entry) entry.",
+  "new": "e) {\n        if (false && entry) entry.",
+  "op": "if-false",
+  "line": 556,
+  "text": "if (entry) entry.relay = `failed: ${(e && (e.code || e.message)) || 'error'}`;"
+ },
+ {
+  "id": "walk-harness.js:559:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "\n      if (entry) ",
+  "new": "\n      if (false && entry) ",
+  "op": "if-false",
+  "line": 559,
+  "text": "if (entry) entry.relay = res.status;"
+ },
+ {
+  "id": "walk-harness.js:564:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "method !== 'GET' ",
+  "new": "method === 'GET' ",
+  "op": "!==",
+  "line": 564,
+  "text": "const isWrite = method !== 'GET' && !isPreflight(request);"
+ },
+ {
+  "id": "walk-harness.js:564:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "' && !",
+  "new": "' || !",
+  "op": "&&",
+  "line": 564,
+  "text": "const isWrite = method !== 'GET' && !isPreflight(request);"
+ },
+ {
+  "id": "walk-harness.js:564:not",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": " !i",
+  "new": " i",
+  "op": "not",
+  "line": 564,
+  "text": "const isWrite = method !== 'GET' && !isPreflight(request);"
+ },
+ {
+  "id": "walk-harness.js:567:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "l;\n      if (refusal) ",
+  "new": "l;\n      if (false && refusal) ",
+  "op": "if-false",
+  "line": 567,
+  "text": "if (refusal) return abort(requestId, refusal);"
+ },
+ {
+  "id": "walk-harness.js:568:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (is",
+  "new": "  if (false && is",
+  "op": "if-false",
+  "line": 568,
+  "text": "if (isDiscordHost(url, discordHosts)) return relay(requestId, request, entry);"
+ },
+ {
+  "id": "walk-harness.js:569:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ";\n      if (method !",
+  "new": ";\n      if (false && method !",
+  "op": "if-false",
+  "line": 569,
+  "text": "if (method !== 'GET') continued.push(`${method} ${url}`);"
+ },
+ {
+  "id": "walk-harness.js:569:!==",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "method !== 'GET')",
+  "new": "method === 'GET')",
+  "op": "!==",
+  "line": 569,
+  "text": "if (method !== 'GET') continued.push(`${method} ${url}`);"
+ },
+ {
+  "id": "walk-harness.js:581:===",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "method === 'GET' ",
+  "new": "method !== 'GET' ",
+  "op": "===",
+  "line": 581,
+  "text": "const refusal = method === 'GET' ? null : await guardWrite(method, url, 'node');"
+ },
+ {
+  "id": "walk-harness.js:587:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ": 0 }",
+  "new": ": 1 }",
+  "op": "num",
+  "line": 587,
+  "text": "const res = await send(isUrl ? url : target, { ...options, maxRedirects: 0 });"
+ },
+ {
+  "id": "walk-harness.js:591:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (on",
+  "new": "  if (false && on",
+  "op": "if-false",
+  "line": 591,
+  "text": "if (onwardVerdict && onwardVerdict.reason) {"
+ },
+ {
+  "id": "walk-harness.js:591:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "ct && on",
+  "new": "ct || on",
+  "op": "&&",
+  "line": 591,
+  "text": "if (onwardVerdict && onwardVerdict.reason) {"
+ },
+ {
+  "id": "walk-harness.js:721:true",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "g = true;\n  ",
+  "new": "g = false;\n  ",
+  "op": "true",
+  "line": 721,
+  "text": "closing = true;"
+ },
+ {
+  "id": "walk-harness.js:724:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ");\n    if (context",
+  "new": ");\n    if (false && context",
+  "op": "if-false",
+  "line": 724,
+  "text": "if (context) {"
+ },
+ {
+  "id": "walk-harness.js:727:walk-first",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= unseen.m",
+  "new": "= (Array.isArray(unseen) ? unseen.slice(0, 1) : unseen).m",
+  "op": "walk-first",
+  "line": 727,
+  "text": "result.writes.unseen = unseen.map((j) => ({ method: j.method, url: hideTokens(j.url), host: hostOf(j.url), initiator: j.initiator }));"
+ },
+ {
+  "id": "walk-harness.js:727:walk-last",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "= unseen.m",
+  "new": "= (Array.isArray(unseen) ? unseen.slice(-1) : unseen).m",
+  "op": "walk-last",
+  "line": 727,
+  "text": "result.writes.unseen = unseen.map((j) => ({ method: j.method, url: hideTokens(j.url), host: hostOf(j.url), initiator: j.initiator }));"
+ },
+ {
+  "id": "walk-harness.js:728:if-false",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (un",
+  "new": "  if (false && un",
+  "op": "if-false",
+  "line": 728,
+  "text": "if (unseen.length) setStop({ kind: 'unseen-write', detail: hideTokens(`the browser's network log holds ${unseen.length} non-GET request(s) the interception did "
+ },
+ {
+  "id": "walk-harness.js:728:num",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ").slice(0, 2000) ",
+  "new": ").slice(1, 2000) ",
+  "op": "num",
+  "line": 728,
+  "text": "if (unseen.length) setStop({ kind: 'unseen-write', detail: hideTokens(`the browser's network log holds ${unseen.length} non-GET request(s) the interception did "
+ },
+ {
+  "id": "walk-harness.js:728:num:2",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ", 2000) ",
+  "new": ", 2001) ",
+  "op": "num",
+  "line": 728,
+  "text": "if (unseen.length) setStop({ kind: 'unseen-write', detail: hideTokens(`the browser's network log holds ${unseen.length} non-GET request(s) the interception did "
+ }
+]

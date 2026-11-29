@@ -1,0 +1,1348 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.905598ms)
+  ✔ refuses an installed version that differs from the pin (1.765542ms)
+  ✔ refuses a pin that is a range (0.596885ms)
+  ✔ refuses when playwright-core is not installed (0.364597ms)
+  ✔ holds its own pin in the lockfile, installed (0.897794ms)
+  ✔ refuses a run before any browser starts when the pin check fails (2.147495ms)
+✔ walk-harness pin check (155.107168ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (51.471881ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (103.210292ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.290894ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (1.195911ms)
+  ✔ reads the value flags and refuses a flag with no value (0.291819ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.272252ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (0.793801ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.383423ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.207124ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.453971ms)
+✔ walk-harness arguments (160.330197ms)
+▶ walk-harness browser switches and network log
+  ✔ puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log (0.320595ms)
+  ✔ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (7.948636ms)
+  ✔ finds each non-GET start the interception did not let through, one let-through matching one start (0.291879ms)
+✔ walk-harness browser switches and network log (8.793978ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.544011ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.413528ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.667889ms)
+  ✔ refuses a step file whose params are not given (0.932687ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.762382ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.559433ms)
+  ✔ runs a step with no mode in every mode (0.40585ms)
+  ✔ loads both first step files in each mode they declare (1.514735ms)
+  ✖ makes an out directory whose parents do not exist yet (1185.412347ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (4.569599ms)
+✖ walk-harness step files (1199.225959ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (1.788174ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.611114ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.4308ms)
+  ✔ writes status unavailable and exits 3 from the command line (54.673033ms)
+  ✖ runs a clean context signed out and records the header (831.773936ms)
+  ✖ stops before any step when the session is signed in and the file declares signed out (641.552548ms)
+  ✖ reads a signed-in session that carries no user id as signed in, with no id (902.915063ms)
+  ✖ reports a browser that will not launch as a stopped run (4.259217ms)
+  ✖ opens a headless page at 1300 by 900 unless headed (676.526722ms)
+  ✖ stops before any step when the session cannot be read (697.614666ms)
+  ✖ stops before any step when the base does not answer (652.493845ms)
+  ✖ runs a profile mode on its profile, closes it and empties its cache files (761.088987ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (3.483638ms)
+  ✔ names a holder only for a live chrome on that profile (24.206559ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (8.425491ms)
+  ✔ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (532.839133ms)
+(node:497917) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 exit listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ launches headed on display :0 when DISPLAY is unset (813.097091ms)
+  ✖ counts a write a service worker makes for the page (581.373756ms)
+✖ walk-harness launch modes (7191.423818ms)
+▶ walk-harness steps and stops
+  ✖ gives a step getJson through the browser, parsed or as text (592.730001ms)
+  ✖ keeps evidence inside the out directory whatever the step id (570.81149ms)
+  ✖ stops on a human check: no screenshot, the browser closed, no later step (688.841054ms)
+  ✖ stops on a human check in a page the walk opens (628.578639ms)
+  ✖ writes the result after each step, so a later step can read the earlier rows (706.734911ms)
+  ✖ stops on a Discord sign-in page it did not expect (640.092867ms)
+  ﹣ stops the run at a step that outlives its timeout (0.393091ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✖ fails a step that does not return pass true, and one that throws, and runs on (639.612585ms)
+  ✖ keeps the first 300 characters of the first line of a step error (569.286694ms)
+  ✖ records a capture that fails on a run that has not stopped (653.537617ms)
+  ✖ fails the run when only a later step fails (598.574414ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1048.23504ms)
+✖ walk-harness steps and stops (7338.760964ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.208634ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.516555ms)
+▶ the two-account access step file
+  ✖ passes the owner who reads its message and its marker (764.13949ms)
+  ✖ fails the owner run when the message read carries no marker (707.955812ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.319104ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.083841ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✖ the two-account access step file (1472.763061ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (677.549799ms)
+  ✖ counts a write to another origin with its host, and lets it through (672.919638ms)
+  ✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (642.942378ms)
+  ✖ counts a write to a second production host on a production run and runs on (637.747948ms)
+  ✖ counts a write on the production host a base redirects to, and lets it through (645.270315ms)
+  ✖ counts a write to a production host from a run on a local base, as production, and lets it through (643.30499ms)
+  ✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (664.949662ms)
+  ✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (697.747586ms)
+  ✖ reads a run whose base redirects to production as a production run (710.131204ms)
+  ✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (591.619664ms)
+  ✖ hides a webhook token a step's own error carries, in result.json and on stdout (1108.10982ms)
+  ✖ aborts a refused browser write in the browser before it leaves, and stops the run (692.351295ms)
+  ✖ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (681.518743ms)
+  ✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (709.386966ms)
+  ✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (614.225984ms)
+  ✖ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (679.908324ms)
+  ✖ lets a preflight to another origin through uncounted, and does not stop the run on it (798.059572ms)
+  ✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (886.869237ms)
+  ✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (701.797977ms)
+  ✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (615.773624ms)
+  ✖ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (632.653951ms)
+  ✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (708.361365ms)
+  ✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (683.3322ms)
+  ✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (728.650674ms)
+  ✖ removes at its start the network log a killed run left, and keeps a live run's and another user's (1244.639265ms)
+  ✖ stops the run as unverified when the browser's network log cannot be read (657.013452ms)
+  ✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (705.25663ms)
+  ✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (698.614665ms)
+  ✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (625.071205ms)
+  ✖ does not send an allowed Discord write judged after a refusal has stopped the run (646.02403ms)
+  ✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (664.260177ms)
+  ✖ counts a step's Node-side writes off production and lets them through (681.162391ms)
+  ✖ counts a step's Node-side writes to a production host, as production, and sends them (741.815345ms)
+  ✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (658.720989ms)
+  ✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (718.206674ms)
+  ✖ returns a step's Node-side write redirected off production to the step unfollowed (702.533891ms)
+  ✖ lets a step's Node-side write through whose non-redirect answer names a production Location (730.257242ms)
+  ✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (679.566357ms)
+  ✖ refuses a step's route installs and removals, so a production write still meets the counter (674.899276ms)
+  ✖ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (737.094791ms)
+  ✖ gives a step no CDP session to open a page around the guard (677.518983ms)
+  ✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (655.11808ms)
+  ✖ counts a step's re-send of a browser POST Request by that Request's own method (674.171416ms)
+  ✖ makes a production run of a base, a landed URL or a root URL that alone is production (705.483668ms)
+  ✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (685.335094ms)
+  ✖ judges a step's relative Node-side write against where the base landed, and sends it there (648.407394ms)
+  ✖ counts a write to production, lets it leave the browser, and runs on to the next step (660.857437ms)
+✖ walk-harness write counter (33102.857852ms)
+node:internal/errors:542
+      throw error;
+      ^
+
+SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-T13YIQ
+    at Object.rmSync (node:fs:1220:16)
+    at process.dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+    at process.emit (node:events:520:35) {
+  code: 'ERR_FS_EISDIR',
+  info: {
+    code: 'EISDIR',
+    message: 'is a directory',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-T13YIQ',
+    syscall: 'rm',
+    errno: 21
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter],
+  path: [Getter/Setter]
+}
+
+Node.js v24.14.0
+ℹ tests 111
+ℹ suites 9
+ℹ pass 36
+ℹ fail 71
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 50825.263408
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:552:3
+✖ makes an out directory whose parents do not exist yet (1185.412347ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-T13YIQ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:554:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-T13YIQ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-T13YIQ'
+  }
+
+test at tools/walkHarness.test.js:623:3
+✖ runs a clean context signed out and records the header (831.773936ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-03QdHX
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:627:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-03QdHX', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-03QdHX'
+  }
+
+test at tools/walkHarness.test.js:647:3
+✖ stops before any step when the session is signed in and the file declares signed out (641.552548ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-z3TPH8
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:649:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-z3TPH8', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-z3TPH8'
+  }
+
+test at tools/walkHarness.test.js:659:3
+✖ reads a signed-in session that carries no user id as signed in, with no id (902.915063ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qExQ7m
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:661:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qExQ7m', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qExQ7m'
+  }
+
+test at tools/walkHarness.test.js:667:3
+✖ reports a browser that will not launch as a stopped run (4.259217ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-TEN9Yl
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:668:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-TEN9Yl', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-TEN9Yl'
+  }
+
+test at tools/walkHarness.test.js:675:3
+✖ opens a headless page at 1300 by 900 unless headed (676.526722ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-xlQriD
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:677:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-xlQriD', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-xlQriD'
+  }
+
+test at tools/walkHarness.test.js:681:3
+✖ stops before any step when the session cannot be read (697.614666ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-f31nD3
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:683:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-f31nD3', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-f31nD3'
+  }
+
+test at tools/walkHarness.test.js:691:3
+✖ stops before any step when the base does not answer (652.493845ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-M2qLwY
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:696:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-M2qLwY', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-M2qLwY'
+  }
+
+test at tools/walkHarness.test.js:703:3
+✖ runs a profile mode on its profile, closes it and empties its cache files (761.088987ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-yKWS2m
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:711:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-yKWS2m', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-yKWS2m'
+  }
+
+test at tools/walkHarness.test.js:778:3
+✖ launches headed on display :0 when DISPLAY is unset (813.097091ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-rO63mn
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:783:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-rO63mn', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-rO63mn'
+  }
+
+test at tools/walkHarness.test.js:792:3
+✖ counts a write a service worker makes for the page (581.373756ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-50c6RI
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:801:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-50c6RI', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-50c6RI'
+  }
+
+test at tools/walkHarness.test.js:810:3
+✖ gives a step getJson through the browser, parsed or as text (592.730001ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-s61O0Q
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:813:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-s61O0Q', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-s61O0Q'
+  }
+
+test at tools/walkHarness.test.js:817:3
+✖ keeps evidence inside the out directory whatever the step id (570.81149ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-FGzBxy
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:820:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-FGzBxy', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-FGzBxy'
+  }
+
+test at tools/walkHarness.test.js:826:3
+✖ stops on a human check: no screenshot, the browser closed, no later step (688.841054ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-C64TcJ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:832:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-C64TcJ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-C64TcJ'
+  }
+
+test at tools/walkHarness.test.js:844:3
+✖ stops on a human check in a page the walk opens (628.578639ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Rc0crq
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:846:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Rc0crq', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Rc0crq'
+  }
+
+test at tools/walkHarness.test.js:851:3
+✖ writes the result after each step, so a later step can read the earlier rows (706.734911ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Ob5qZ1
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:855:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Ob5qZ1', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Ob5qZ1'
+  }
+
+test at tools/walkHarness.test.js:859:3
+✖ stops on a Discord sign-in page it did not expect (640.092867ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qOGcMN
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:862:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qOGcMN', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qOGcMN'
+  }
+
+test at tools/walkHarness.test.js:879:3
+✖ fails a step that does not return pass true, and one that throws, and runs on (639.612585ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-zcz9CM
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:882:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-zcz9CM', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-zcz9CM'
+  }
+
+test at tools/walkHarness.test.js:891:3
+✖ keeps the first 300 characters of the first line of a step error (569.286694ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HSTQ7G
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:893:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HSTQ7G', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HSTQ7G'
+  }
+
+test at tools/walkHarness.test.js:897:3
+✖ records a capture that fails on a run that has not stopped (653.537617ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HCBSwM
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:899:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HCBSwM', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HCBSwM'
+  }
+
+test at tools/walkHarness.test.js:905:3
+✖ fails the run when only a later step fails (598.574414ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-45DtMn
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:906:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-45DtMn', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-45DtMn'
+  }
+
+test at tools/walkHarness.test.js:910:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1048.23504ms)
+  AssertionError [ERR_ASSERTION]: walk-harness: SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-512841-5GncnU
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async main (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:758:14)
+  node:internal/errors:542
+        throw error;
+        ^
+  
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-512841-5GncnU
+      at Object.rmSync (node:fs:1220:16)
+      at process.dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at process.emit (node:events:508:28) {
+    code: 'ERR_FS_EISDIR',
+    info: {
+      code: 'EISDIR',
+      message: 'is a directory',
+      path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-512841-5GncnU',
+      syscall: 'rm',
+      errno: 21
+    },
+    errno: [Getter/Setter],
+    syscall: [Getter/Setter],
+    path: [Getter/Setter]
+  }
+  
+  Node.js v24.14.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:922:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:968:3
+✖ passes the owner who reads its message and its marker (764.13949ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-vcKsdT
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async runAs (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:963:15)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:969:28)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-vcKsdT', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-vcKsdT'
+  }
+
+test at tools/walkHarness.test.js:972:3
+✖ fails the owner run when the message read carries no marker (707.955812ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-tE5SLt
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async runAs (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:963:15)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:973:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-tE5SLt', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-tE5SLt'
+  }
+
+test at tools/walkHarness.test.js:999:3
+✖ counts and lists each non-GET to the site and lets it through off production (677.549799ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Xgpj5m
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1001:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Xgpj5m', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Xgpj5m'
+  }
+
+test at tools/walkHarness.test.js:1014:3
+✖ counts a write to another origin with its host, and lets it through (672.919638ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-nyeBSo
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1016:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-nyeBSo', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-nyeBSo'
+  }
+
+test at tools/walkHarness.test.js:1022:3
+✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (642.942378ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-dZO3Al
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1024:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-dZO3Al', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-dZO3Al'
+  }
+
+test at tools/walkHarness.test.js:1031:3
+✖ counts a write to a second production host on a production run and runs on (637.747948ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NP9Jqk
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1033:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NP9Jqk', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NP9Jqk'
+  }
+
+test at tools/walkHarness.test.js:1040:3
+✖ counts a write on the production host a base redirects to, and lets it through (645.270315ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QZfSs3
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1042:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QZfSs3', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QZfSs3'
+  }
+
+test at tools/walkHarness.test.js:1049:3
+✖ counts a write to a production host from a run on a local base, as production, and lets it through (643.30499ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NqqxKv
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1051:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NqqxKv', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NqqxKv'
+  }
+
+test at tools/walkHarness.test.js:1058:3
+✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (664.949662ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-uQKQSq
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1064:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-uQKQSq', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-uQKQSq'
+  }
+
+test at tools/walkHarness.test.js:1076:3
+✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (697.747586ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-YxWnKk
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1084:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-YxWnKk', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-YxWnKk'
+  }
+
+test at tools/walkHarness.test.js:1095:3
+✖ reads a run whose base redirects to production as a production run (710.131204ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-DkTuCj
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1097:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-DkTuCj', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-DkTuCj'
+  }
+
+test at tools/walkHarness.test.js:1103:3
+✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (591.619664ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-iSLK1j
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1110:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-iSLK1j', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-iSLK1j'
+  }
+
+test at tools/walkHarness.test.js:1127:3
+✖ hides a webhook token a step's own error carries, in result.json and on stdout (1108.10982ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1139:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1146:3
+✖ aborts a refused browser write in the browser before it leaves, and stops the run (692.351295ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-jsLprL
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1151:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-jsLprL', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-jsLprL'
+  }
+
+test at tools/walkHarness.test.js:1157:3
+✖ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (681.518743ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-k4pcOe
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1160:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-k4pcOe', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-k4pcOe'
+  }
+
+test at tools/walkHarness.test.js:1171:3
+✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (709.386966ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QJOWR8
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1177:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QJOWR8', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QJOWR8'
+  }
+
+test at tools/walkHarness.test.js:1221:3
+✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (614.225984ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qOGxh7
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async /tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1228:17
+      at async inEachContext (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1214:9)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1226:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qOGxh7', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-qOGxh7'
+  }
+
+test at tools/walkHarness.test.js:1241:3
+✖ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (679.908324ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-3HcpTT
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async /tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1251:17
+      at async inEachContext (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1214:9)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1244:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-3HcpTT', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-3HcpTT'
+  }
+
+test at tools/walkHarness.test.js:1257:3
+✖ lets a preflight to another origin through uncounted, and does not stop the run on it (798.059572ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-yCIGqD
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1261:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-yCIGqD', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-yCIGqD'
+  }
+
+test at tools/walkHarness.test.js:1265:3
+✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (886.869237ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-nMgINn
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async /tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1275:19
+      at async inEachContext (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1214:9)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1267:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-nMgINn', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-nMgINn'
+  }
+
+test at tools/walkHarness.test.js:1283:3
+✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (701.797977ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Hu2iBQ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1293:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Hu2iBQ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Hu2iBQ'
+  }
+
+test at tools/walkHarness.test.js:1301:3
+✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (615.773624ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-V2PT9N
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1308:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-V2PT9N', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-V2PT9N'
+  }
+
+test at tools/walkHarness.test.js:1314:3
+✖ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (632.653951ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-IqAMIE
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1321:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-IqAMIE', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-IqAMIE'
+  }
+
+test at tools/walkHarness.test.js:1326:3
+✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (708.361365ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Iq3vkZ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1332:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Iq3vkZ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Iq3vkZ'
+  }
+
+test at tools/walkHarness.test.js:1336:3
+✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (683.3322ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-6K29uO
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1339:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-6K29uO', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-6K29uO'
+  }
+
+test at tools/walkHarness.test.js:1343:3
+✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (728.650674ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-AzO8Tv
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1353:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-AzO8Tv', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-AzO8Tv'
+  }
+
+test at tools/walkHarness.test.js:1361:3
+✖ removes at its start the network log a killed run left, and keeps a live run's and another user's (1244.639265ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-test-CEbobW/own-tmp-PvRNCf/walk-harness-netlog-497917-1nP5ag
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1420:21)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-test-CEbobW/own-tmp-PvRNCf/walk-harness-netlog-497917-1nP5ag', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-test-CEbobW/own-tmp-PvRNCf/walk-harness-netlog-497917-1nP5ag'
+  }
+
+test at tools/walkHarness.test.js:1443:3
+✖ stops the run as unverified when the browser's network log cannot be read (657.013452ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QnOUFn
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1448:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QnOUFn', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QnOUFn'
+  }
+
+test at tools/walkHarness.test.js:1453:3
+✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (705.25663ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-JTb41c
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async /tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1458:17
+      at async inEachContext (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1214:9)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1456:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-JTb41c', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-JTb41c'
+  }
+
+test at tools/walkHarness.test.js:1465:3
+✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (698.614665ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-5mEruw
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async /tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1472:19
+      at async inEachContext (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1214:9)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1468:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-5mEruw', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-5mEruw'
+  }
+
+test at tools/walkHarness.test.js:1480:3
+✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (625.071205ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-BHJU6m
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1487:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-BHJU6m', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-BHJU6m'
+  }
+
+test at tools/walkHarness.test.js:1498:3
+✖ does not send an allowed Discord write judged after a refusal has stopped the run (646.02403ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-9vZjY1
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1513:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-9vZjY1', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-9vZjY1'
+  }
+
+test at tools/walkHarness.test.js:1521:3
+✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (664.260177ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Dm2ZWv
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1535:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Dm2ZWv', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Dm2ZWv'
+  }
+
+test at tools/walkHarness.test.js:1555:3
+✖ counts a step's Node-side writes off production and lets them through (681.162391ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-AX3dEj
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1558:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-AX3dEj', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-AX3dEj'
+  }
+
+test at tools/walkHarness.test.js:1565:3
+✖ counts a step's Node-side writes to a production host, as production, and sends them (741.815345ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-vskDJD
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1568:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-vskDJD', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-vskDJD'
+  }
+
+test at tools/walkHarness.test.js:1579:3
+✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (658.720989ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-IHpaPr
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1587:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-IHpaPr', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-IHpaPr'
+  }
+
+test at tools/walkHarness.test.js:1600:3
+✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (718.206674ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NM5K9j
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1603:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NM5K9j', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NM5K9j'
+  }
+
+test at tools/walkHarness.test.js:1616:3
+✖ returns a step's Node-side write redirected off production to the step unfollowed (702.533891ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-4xcpiW
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1618:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-4xcpiW', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-4xcpiW'
+  }
+
+test at tools/walkHarness.test.js:1625:3
+✖ lets a step's Node-side write through whose non-redirect answer names a production Location (730.257242ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-7HoSK7
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1632:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-7HoSK7', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-7HoSK7'
+  }
+
+test at tools/walkHarness.test.js:1638:3
+✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (679.566357ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QfnWOn
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1643:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QfnWOn', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-QfnWOn'
+  }
+
+test at tools/walkHarness.test.js:1652:3
+✖ refuses a step's route installs and removals, so a production write still meets the counter (674.899276ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Pxr8Ie
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1671:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Pxr8Ie', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Pxr8Ie'
+  }
+
+test at tools/walkHarness.test.js:1678:3
+✖ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (737.094791ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-UAtzgI
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1685:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-UAtzgI', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-UAtzgI'
+  }
+
+test at tools/walkHarness.test.js:1690:3
+✖ gives a step no CDP session to open a page around the guard (677.518983ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NQtjKg
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1698:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NQtjKg', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-NQtjKg'
+  }
+
+test at tools/walkHarness.test.js:1703:3
+✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (655.11808ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-rb9X7n
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1708:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-rb9X7n', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-rb9X7n'
+  }
+
+test at tools/walkHarness.test.js:1719:3
+✖ counts a step's re-send of a browser POST Request by that Request's own method (674.171416ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-TSg5AS
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1725:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-TSg5AS', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-TSg5AS'
+  }
+
+test at tools/walkHarness.test.js:1731:3
+✖ makes a production run of a base, a landed URL or a root URL that alone is production (705.483668ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-JRB4BE
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1743:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-JRB4BE', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-JRB4BE'
+  }
+
+test at tools/walkHarness.test.js:1752:3
+✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (685.335094ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-V30ARK
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1758:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-V30ARK', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-V30ARK'
+  }
+
+test at tools/walkHarness.test.js:1768:3
+✖ judges a step's relative Node-side write against where the base landed, and sends it there (648.407394ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Gxra1I
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1774:11)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Gxra1I', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-Gxra1I'
+  }
+
+test at tools/walkHarness.test.js:1784:3
+✖ counts a write to production, lets it leave the browser, and runs on to the next step (660.857437ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HmCPrZ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:491:23)
+      at Object.runWalk (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walk-harness/walk-harness.js:733:5)
+      at async TestContext.<anonymous> (/tmp/qa-mw-4/x-walk-harness.js_491_true/tools/walkHarness.test.js:1787:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HmCPrZ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/qa-mx-rr_qwbc4/walk-harness-netlog-497917-HmCPrZ'
+  }

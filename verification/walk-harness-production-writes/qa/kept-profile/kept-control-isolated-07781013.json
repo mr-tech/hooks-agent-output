@@ -1,0 +1,16 @@
+{
+  "status": "stopped",
+  "stopReason": "unseen-write",
+  "stopDetailHead": "the browser's network log holds 1 non-GET request(s) the interception did not see: POST https://nelsite.example:41487/report",
+  "writesCounted": 0,
+  "unseen": [
+    "POST nelsite.example:41487/report"
+  ],
+  "baseServerWrites": [],
+  "controlTlsWrites": [
+    "POST /report"
+  ],
+  "profileAccount": "test account 1",
+  "signIn": "signed-out",
+  "seconds": 16
+}
