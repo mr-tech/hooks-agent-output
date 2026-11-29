@@ -1,0 +1,25 @@
+chain: sessions matching '*record-walk-harness' or '*record-walk-harness-<n>' from 2026-11-28T22:39 to 2026-11-29T08:00
+6 of 6 resolved from the registry cache (live entry gone): code-reviewer-record-walk-harness, fixer-record-walk-harness, fixer-record-walk-harness, fixer-record-walk-harness, qa-record-walk-harness, qa-record-walk-harness
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+code-reviewer-record-walk-har claude-opus                148       331  30,624,012    266,914   116,875    10.60
+                                main 148 req $10.60 · cached seen 2026-11-29T01:23:35Z
+fixer-record-walk- [8b0c56d3] claude-opus                217       462  54,499,701    349,699   206,742    17.83
+                                main 217 req $17.83 · cached seen 2026-11-28T22:41:06Z
+fixer-record-walk- [5daa76bc] claude-opus                213       461  45,499,661    304,719   157,924    14.70
+                                main 213 req $14.70 · cached seen 2026-11-29T02:19:28Z
+fixer-record-walk- [4d071b74] claude-opus                 26        53   1,878,059     58,970     8,686     1.02
+                                main 26 req $1.02 · cached seen 2026-11-29T06:50:17Z
+qa-record-walk-har [3aa9f562] claude-haik,claude-opus    166       374  32,728,781    435,222   143,251    11.38
+  own                         claude-opus                140       316  32,139,594    296,053   127,728    11.35
+  general-purpose             claude-haik                 26        58     589,187    139,169    15,523     0.03
+                                main 140 req $11.35 · subagent 26 req $0.03 · cached seen 2026-11-29T02:41:00Z
+qa-record-walk-har [11a5f1dd] claude-haik,claude-opus     85       182  10,590,151    172,517    55,432     4.39
+  own                         claude-opus                 81       174  10,522,211    152,842    52,855     4.38
+  general-purpose             claude-haik                  4         8      67,940     19,675     2,577     0.00
+                                main 81 req $4.38 · subagent 4 req $0.00 · cached seen 2026-11-29T05:19:58Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                      855     1,863 175,820,365  1,588,041   688,910    59.93
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp

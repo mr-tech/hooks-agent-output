@@ -1,0 +1,13 @@
+chain: sessions matching '*hooks-walk-runner' or '*hooks-walk-runner-<n>' from 2026-11-28T22:15 to 2026-11-28T22:42
+1 of 1 resolved from the registry cache (live entry gone): researcher-hooks-walk-runner
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+researcher-hooks-walk-runner  claude-fabl,claude-sonn    304       618  55,100,301  1,194,145   277,723    39.33
+  own                         claude-fabl                 73       156  19,461,999    370,260   101,524    31.94
+  general-purpose-sonnet      claude-sonn                231       462  35,638,302    823,885   176,199     7.39
+                                main 73 req $31.94 · subagent 231 req $7.39 · cached seen 2026-11-28T22:17:31Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                      304       618  55,100,301  1,194,145   277,723    39.33
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp

@@ -1,0 +1,13 @@
+chain: sessions matching '*fix-record-tool-defects' or '*fix-record-tool-defects-<n>' from 2026-11-28T21:35 to 2026-11-28T22:11
+2 of 2 resolved from the registry cache (live entry gone): code-reviewer-fix-record-tool-defects, fixer-fix-record-tool-defects
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+code-reviewer-fix-record-tool claude-opus                 53       110   6,557,720    138,043    36,068     3.14
+                                main 53 req $3.14 · cached seen 2026-11-28T21:45:42Z
+fixer-fix-record-tool-defects claude-opus                 74       149  10,166,091    163,831    45,904     4.26
+                                main 74 req $4.26 · cached seen 2026-11-28T21:36:18Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                      127       259  16,723,811    301,874    81,972     7.40
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp

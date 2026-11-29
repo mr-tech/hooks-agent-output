@@ -1,0 +1,17 @@
+chain: sessions matching '*steering-hooks-cleanup' or '*steering-hooks-cleanup-<n>' from 2026-11-28T21:35 to 2026-11-29T08:00
+2 of 3 resolved from the registry cache (live entry gone): steering-hooks-cleanup, steering-hooks-cleanup
+
+session                       model(s)                  reqs     input    cache_rd   cache_wr    output        $
+----------------------------------------------------------------------------------------------------------------
+steering-hooks-cle [b509b0aa] claude-opus,claude-sonn    193       418  68,053,905    311,926   132,152    17.72
+  own                         claude-opus                159       350  67,051,115    186,061   108,696    17.07
+  general-purpose-sonnet      claude-sonn                 34        68   1,002,790    125,865    23,456     0.65
+                                main 159 req $17.07 · subagent 34 req $0.65 · cached seen 2026-11-28T20:47:55Z
+steering-hooks-cle [5ee9630c] claude-opus                119       278  21,152,030    192,191    64,811     7.07
+                                main 119 req $7.07 · cached seen 2026-11-28T22:46:18Z
+steering-hooks-cle [23db0254] claude-opus                 89       206  13,717,152    156,839    47,603     4.95
+                                main 89 req $4.95 · cached seen 2026-11-29T03:45:14Z
+----------------------------------------------------------------------------------------------------------------
+                              TOTAL                      401       902 102,923,087    660,956   244,566    29.74
+
+subagent usage is filed under its parent session's row; where a session has any, the indented rows beneath it split it into its own requests (own) and each subagent type's (agentType from the subagent's meta file). Membership is bounded by --since/--until, never by a cached `seen` stamp alone: a long-lived session serving consecutive efforts keeps an early `seen`, and a same-named session from an earlier effort is excluded by --since <scoping time>, not by its stamp
