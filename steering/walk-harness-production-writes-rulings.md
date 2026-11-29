@@ -207,3 +207,12 @@ residue as lasting until the next run's start. CR-6 with it: the fixer removes t
 to this thread any it cannot attribute rather than removing it.
 Next: the fixer hands off at a new SHA; the re-review reads the delta from `9eff083f`; the architect reads that delta for AR-5 alone; then
 QA Phase 2. QA is not spawned on `9eff083f`. Cap watch: code review REJECTED 2, unchanged (Round 2 approved); QA Failed 0.
+
+## 2026-11-29T14:16:48Z — the AR-5 round handed off at `07781013`; the browser temporary directories held
+
+The fixer's document at `595dea49` was read this turn: `Handoff-At: 07781013`; CR-6's 192 directories were attributed and removed
+(`ls -d /tmp/walk-harness-netlog-*` returns 0 entries now). It named 1025 `.org.chromium.Chromium.*` and `playwright-artifacts-*` directories in
+`/tmp` (owner `dev`, from 2026-11-19 on) without removing them. **Ruled: held, not cleared by this chain.** These are Chrome's and
+Playwright's own directories, made by every browser-driving session on the box since 11-19, including other chains' live sessions,
+so they are other sessions' state and outside AR-5's class, which is the harness's own token-bearing log. The 11 newer than 13:30Z
+are not attributable either. The architect was told 14:16Z to read `9eff083f..07781013` for AR-5; the fixer cued the re-review.
