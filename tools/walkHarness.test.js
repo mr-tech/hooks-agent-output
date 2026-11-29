@@ -137,7 +137,7 @@ const ONE_STEP = `module.exports = { modes: { 'signed-out': { signedIn: false },
 ] };`;
 
 function fakeChrome(argv0, profile) {
-  const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', `--user-data-dir=${profile}`], { argv0, stdio: 'ignore' });
+  const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', '--', `--user-data-dir=${profile}`], { argv0, stdio: 'ignore' });
   child.ready = (async () => {
     const deadline = Date.now() + 5000;
     while (Date.now() < deadline) {
