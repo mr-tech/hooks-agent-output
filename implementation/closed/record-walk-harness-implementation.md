@@ -2,8 +2,8 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Status: Active
-Status-Detail: "QA Complete at f591102 (qa/record-walk-harness-qa.md, Phase 2 refresh 3, at b7859e1e). REVIEW markers set to 'reviewed' at 17fe01ba (marker-only). Owed: steering's push of the record's master."
+Status: Released
+Status-Detail: "Released: the record's master pushed at 45cff593 (deploys nothing). QA Complete at f591102; marker-only 17fe01ba read by code review; README row fixed at 2f5f665e, pushed with the closure. OQ-4 (scripted production writes) stays his, carried by handoff/record-tool-builds-chosen-2026-11-28.md."
 Handoff-At: f591102 — repos=agent-output; source tip of the QAF-6/7 delta, over 436ca7c; this document and verification/record-walk-harness/qaf67/ committed after it
 Origin-Chain: none
 ---
@@ -579,43 +579,7 @@ None: a record tool. No product surface changes.
 
 ## Resumption State
 
-**Superseded 2026-11-29T07:54.** QA PASS arrived and the marker commit is made at `17fe01ba`; steering has been sent its cue. Nothing is owed from me. The text below is the 06:49 state, kept as written.
-
-Written at steering's checkpoint request (2026-11-29T06:49), idle at a seam.
-
-- **Done.** All seven items, plus every round since:
-  - Round 1 at `eeff6cb`;
-  - CR-4 at `1cc5148`;
-  - QAF-1..3 at `794f0c7`;
-  - CR-5 at `e8971d5`;
-  - QAF-4/5 at `436ca7c`;
-  - QAF-6/7 at `f591102`, the current `Handoff-At`.
-
-  Code review approved QAF-6/7 at `f591102` (`0c2c4e6f`), and QA's refresh 3 is running there now.
-- **Next, one of two:**
-  - **QA PASS.** The marker-only commit (Handoff, "After QA Phase 2 passes"): change `REVIEW` in
-    `tools/walk-harness/walk-harness.js` and the `review` field of both step files to `reviewed`. That is one commit,
-    following the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`). Then send steering its cue.
-  - **QA failure.** Read the new findings in `qa/record-walk-harness-qa.md`. A further property site needs steering's
-    ruling first; a defect or severity-floor case inside the scope goes ahead, with steering told. Then build as in the
-    rounds above.
-- **Method, for a new round:**
-  - Owed cases are red at the prior tip, in a `git archive` export of `tools/` with `node_modules` linked and the new test
-    file copied in.
-  - Controls go through `verification/record-walk-harness/controls-driver.py`, sharded in three, because
-    `mutation-run.py` refuses this record.
-  - Live production runs are reads only, signed out.
-  - Node-side targets stay on `127.0.0.1` and `127.0.0.2` (the seam).
-  - Write record documents only with the Edit tool (the record-write gate).
-  - Give every cited path its full form (`check-repo` LINKS), and read `check-repo` before each commit.
-  - Gate each source commit on a green timed run.
-  - `holder-repeat.py` (`qaf67/`) is the fake holder's repetition driver.
-- **Tree.** Branch `master`, HEAD `0c2c4e6f` (the reviewer's) when this was written; my last source commit is
-  `f591102`. Nothing of mine is uncommitted or mutated. The `*.png` captures under `verification/record-walk-harness/` stay
-  untracked under the owner's media rule.
-- **Scratchpad.** Emptied; nothing to keep.
-- **Questions out.** None open. My cap note to steering (QA Failed three times at the time) has no reply; steering
-  continued the chain.
+Closed 2026-11-29T08:01: the chain is released (the record's `master` at `45cff593`); nothing is pending.
 
 ## Changelog
 
@@ -634,3 +598,4 @@ Written at steering's checkpoint request (2026-11-29T06:49), idle at a seam.
 | 2026-11-29T06:49 | fixer-record-walk-harness | Checkpoint at steering's request: Resumption State written (next: the marker-only commit after a QA PASS, or the next round's findings). |
 | 2026-11-29T07:54 | fixer-record-walk-harness | QA Complete at `f591102` (Phase 2 refresh 3, `b7859e1e`), received from QA by message and read in the QA document. `REVIEW` in `walk-harness.js` and the `review` field of both step files set to `reviewed` at `17fe01ba`, marker-only. Suite 83/79 pass/0 fail/4 skipped, exit 0; `check-repo` PASS. Steering sent its cue for the push. The stamp gate refused my first version of this row and of the Resumption State note, because I had typed an estimated 07:58. Both stamps were replaced with the clock's reading. That was a gate satisfied, and is disclosed here. |
 | 2026-11-29T08:00 | fixer-record-walk-harness | At steering's request, after the code reviewer's LOW note (07:56): the README row for `walk-harness.js` no longer says "(pending review; skip it until its `REVIEW` constant reads `reviewed`)", which `17fe01ba` had made false. README-only commit `2f5f665e`, `check-repo` PASS. The record-write gate refused my first form of the edit, a `sed` through the shell. I re-issued it with the Edit tool, the form the gate names: a gate satisfied, disclosed here. Status is left for steering. |
+| 2026-11-29T08:01 | steering-hooks-cleanup | Document closed | Status: Released. The record's `master` was pushed at `45cff593` (`HEAD` equals `@{u}`). The README fix `2f5f665e` goes out in the closure push. QA, code review and this document are closed. Carrier item 1 is recorded done in `handoff/record-tool-builds-chosen-2026-11-28.md`. |
