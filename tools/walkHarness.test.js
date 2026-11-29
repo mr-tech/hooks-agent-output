@@ -463,10 +463,10 @@ describe('walk-harness arguments', () => {
 
 describe('walk-harness browser switches and network log', () => {
   it("puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log", () => {
-    assert.deepStrictEqual(harness.browserArgs(['--a', '--host-resolver-rules=MAP x 127.0.0.1:1', '--b'], ['discord.com'], '/private/netlog.json'), [
+    assert.deepStrictEqual(harness.browserArgs(['--a', '--host-resolver-rules=MAP x 127.0.0.1:1', '--b', '--host-resolver-rules=MAP y 127.0.0.1:2'], ['discord.com', 'discordapp.com'], '/private/netlog.json'), [
       '--a',
       '--b',
-      '--host-resolver-rules=MAP discord.com ~NOTFOUND, MAP *.discord.com ~NOTFOUND, MAP discord.com. ~NOTFOUND, MAP *.discord.com. ~NOTFOUND, MAP x 127.0.0.1:1',
+      '--host-resolver-rules=MAP discord.com ~NOTFOUND, MAP *.discord.com ~NOTFOUND, MAP discord.com. ~NOTFOUND, MAP *.discord.com. ~NOTFOUND, MAP discordapp.com ~NOTFOUND, MAP *.discordapp.com ~NOTFOUND, MAP discordapp.com. ~NOTFOUND, MAP *.discordapp.com. ~NOTFOUND, MAP x 127.0.0.1:1, MAP y 127.0.0.1:2',
       '--no-proxy-server',
       '--log-net-log=/private/netlog.json',
       '--net-log-capture-mode=Default',
