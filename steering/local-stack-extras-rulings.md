@@ -130,3 +130,48 @@ Standing tests naming the paths come from `git grep -l -e uat-local-stack -e uat
 - the OOM count (3);
 - the fixed container name `hooks-postgres-local`;
 - foreign listeners on the port.
+
+## 2026-11-29T23:26:31Z — SELECTION: `serve`'s env — fake Pusher, keep sign-in
+
+Raised by `fixer-local-stack-extras` as owner-needing (its message 23:23Z), per item 1's env bound. Its reads:
+`implementation/local-stack-extras-implementation.md` at `51ba542d`, § Diagnosis "Env of the served build". Prior rulings searched,
+none found (fixer: `grep -i pusher` over the standing, effort and chain rulings files).
+
+**Premises.** A `general-purpose-sonnet` refutation helper checked them at `website` `4dcbf7d`:
+- The update branch of `shared.ts` 300-309 does a bare `await pusher.trigger` after the DB write; the create branch never reaches it.
+  Read from code, not run.
+- pusher 5.1.3 with cluster `dummy` resolves its host to `api-dummy.pusher.com`. Run with `config.getBaseURL()`; trigger was not
+  called. The env schema has no Pusher host or disable key (read from code).
+- Every save starts the preview upload to `CDN_ENDPOINT`. Its host in `.env.local` is `nyc3.digitaloceanspaces.com`, read by host only.
+- Redis, `PREVIEW_IMAGE_URL`, `NEXTAUTH_URL` and `DATABASE_URL` are on loopback (hosts and ports only).
+- Browser `pusher-js` connects on any message page load. Discord (`discord.com`) is reached on sign-in and sign-out.
+
+Not read: whether the preview upload depends on the preview service answering.
+
+**Put** 23:24:06Z; **answered** 23:26:31Z, by selection; the words are not his. Ledger:
+`steering/selection-ledger/2026-11-29.md`, block "2026-11-29T23:26Z — steering-hooks-cleanup". Header "Serve env". The question
+opened with: "The new `serve <sha>` command starts a local website build for walks. Which settings should that build run with?" It
+went on to the two premises above.
+
+Options, as put:
+- **Fake Pusher, keep sign-in** (chosen). Recommended by the fixer. Pusher and image-bucket settings are fake. Discord sign-in settings
+  and the bot token come from `.env.local` and are never printed. Nothing reaches Pusher or the bucket. Saves that update a message show
+  an error, though the database write lands, so walks of update saves can't pass. Discord sign-in may work; that isn't checked. Never
+  press Log out, as now.
+- **Everything fake.** Every setting except the local database is fake, as the hand-made `serve.sh` does today. Nothing leaves this
+  box. Discord sign-in can't complete, and update saves show an error.
+- **Real .env.local.** The build runs like production except for the database. Update saves send a Pusher event to the production
+  Pusher app, on channels for message ids above 900000000000001. Every save uploads its preview image to the production DigitalOcean
+  bucket.
+- **Don't build serve.** Items 2-5 land alone.
+
+**Binding content.** This is the fixer's option A:
+- dummy Pusher, CDN and preview-image keys;
+- `NEXT_PUBLIC_DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `NEXTAUTH_SECRET`, `DISCORD_URL`, `DISCORD_BOT_TOKEN` and the loopback Redis
+  are passed into the child from `.env.local`, never printed;
+- `NEXTAUTH_URL` is set to the served URL;
+- `DATABASE_URL` is the tool's own `up` container.
+
+The update-save error after the DB write is an accepted, stated limit of `serve`. It is not a defect for this chain to fix.
+
+Recipients: `fixer-local-stack-extras` (executing). The code reviewer and QA are not yet live; each brief cites this block.
