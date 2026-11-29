@@ -1297,7 +1297,7 @@ describe('walk-harness write counter', () => {
     ]);
   });
 
-  it("judges a step's relative Node-side write against where the base landed", async () => {
+  it("judges a step's relative Node-side write against where the base landed, and sends it there", async () => {
     state.posts = [];
     state.redirects = { '127.0.0.1/api/auth/session': `http://127.0.0.2:${port}/api/auth/session` };
     let r;
@@ -1309,6 +1309,8 @@ describe('walk-harness write counter', () => {
     }
     assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
     assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.production, w.aborted]), [['POST', '127.0.0.2', 'node', true, false]]);
+    assert.strictEqual(r.steps[0].observed, 200);
+    assert.deepStrictEqual(state.posts, ['POST 127.0.0.2/api/rel']);
   });
 
   it('counts a write to production, lets it leave the browser, and runs on to the next step', async () => {

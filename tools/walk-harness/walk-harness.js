@@ -420,7 +420,7 @@ async function runWalk(opts, internal = {}) {
         throw new Error(`walk-harness refused: ${refusal.detail}`);
       }
       if (method === 'GET') return send(target, options);
-      const res = await send(target, { ...options, maxRedirects: 0 });
+      const res = await send(isUrl ? url : target, { ...options, maxRedirects: 0 });
       const location = res.status() >= 300 && res.status() < 400 && res.headers().location;
       const hop = location ? new URL(location, res.url()).href : null;
       const onwardVerdict = hop ? await judge(method, hop) : null;
