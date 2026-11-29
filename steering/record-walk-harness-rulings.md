@@ -125,3 +125,12 @@ re-scope. QAF-5 is 13 guard branches in the fixer's own diff that no case discri
 thread's read, wall-clock between hand-offs): implementation with its fix rounds about 259 min (22:41Z-01:22Z, 01:32Z-02:14Z,
 02:19Z-02:39Z, 02:52Z-03:22Z, 03:26Z-03:30Z); review and QA about 60 min. Code review REJECTED 1 of the 3 that cap. Spend by `cc-usage.py
 chain record-walk-harness` at 04:05Z: $40.43 total, fixer rows $25.06, reviewer $7.87, QA $7.50. Not capped. Rounds: CR REJECTED 1, QA Failed 2.
+
+## 2026-11-29T07:19:54Z — BLOCK recorded: one out-of-memory kill at 07:02:02Z, inside a capped scope
+
+`grep -c 'invoked oom-killer' /var/log/kern.log` went from 0 (since the 00:00Z rotation) to 1. Line 240: `Memory cgroup out of memory: Killed
+process 3196765 (MainThread)`, anon-rss 595404 kB, total-vm 38685492 kB, `CONSTRAINT_MEMCG` in
+`run-rec1a851e6f16424c9a4a6a5d36648bd8.scope`. The run was capped, and the cap held. The user journal is empty, so which session started
+it is not established. `qa-record-walk-harness` is the chain's only session with a run in flight (refresh 3 at `f591102`). Told at 07:19Z
+to treat a run of its own under that scope as killed, re-run it capped, and record the kill in its document. Fixer and reviewer: idle.
+QA Failed count unchanged at 3 (refresh 2 at `436ca7c`); refresh 3 pending.
