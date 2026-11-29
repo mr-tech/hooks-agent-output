@@ -1,0 +1,25 @@
+{
+  "envOverride": {
+    "exit": 0,
+    "vitestSaw": "postgresql://u:p@10.1.2.3:5432/prod"
+  },
+  "schemaSqlAbsent": {
+    "exit": 3,
+    "stderr": "ENOENT: no such file or directory, open '/tmp/pgtd-crprobe-c89aXh/absent.sql'",
+    "dockerVerbs": []
+  },
+  "slashRef": {
+    "exit": 3,
+    "stderr": "ENOENT: no such file or directory, mkdtemp '/tmp/pgtd-crprobe-c89aXh/pgtd-feat/sl-XXXXXX'",
+    "dockerVerbs": []
+  },
+  "signalDuringDockerRun": {
+    "toolExit": 143,
+    "createdAt": null,
+    "removedById": false,
+    "dockerVerbs": [
+      "run"
+    ],
+    "stderr": ""
+  }
+}
