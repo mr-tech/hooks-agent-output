@@ -1409,6 +1409,7 @@ describe('walk-harness write counter', () => {
     const sleeper = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore' });
     const liveDir = fs.mkdtempSync(path.join(own, `walk-harness-netlog-${sleeper.pid}-`));
     const rootDir = fs.mkdtempSync(path.join(own, 'walk-harness-netlog-1-'));
+    const pidless = fs.mkdtempSync(path.join(own, 'walk-harness-netlog-'));
     const stuck = path.join(own, `walk-harness-netlog-${killed.pid}-stuck`);
     fs.mkdirSync(path.join(stuck, 'held'), { recursive: true });
     fs.writeFileSync(path.join(stuck, 'held', 'netlog.json'), '{}');
@@ -1419,10 +1420,18 @@ describe('walk-harness write counter', () => {
       const other = await harness.runWalk(opts(look()), internal({ tmpDir: own, uid: process.getuid() + 1 }));
       const keptForOther = !!killedDir && fs.existsSync(killedDir);
       const r = await harness.runWalk(opts(look()), internal({ tmpDir: own }));
+      const running = (pid) => {
+        try {
+          const stat = fs.readFileSync(`/proc/${pid}/stat`, 'utf8');
+          return stat.slice(stat.lastIndexOf(')') + 2).split(' ')[0] !== 'Z';
+        } catch {
+          return false;
+        }
+      };
       const named = new RegExp(`^walk-harness-netlog-${process.pid}-[A-Za-z0-9]{6}$`);
       assert.deepStrictEqual(
-        [left, other.status, keptForOther, r.status, !!killedDir && fs.existsSync(killedDir), fs.existsSync(liveDir), fs.existsSync(rootDir), named.test(r.steps[0] && r.steps[0].observed), fs.existsSync(stuck)],
-        [true, 'pass', true, 'pass', false, true, true, true, true],
+        [left, other.status, keptForOther, r.status, !!killedDir && fs.existsSync(killedDir), fs.existsSync(liveDir), fs.existsSync(rootDir), named.test(r.steps[0] && r.steps[0].observed), fs.existsSync(stuck), fs.existsSync(pidless), running(sleeper.pid)],
+        [true, 'pass', true, 'pass', false, true, true, true, true, true, true],
       );
     } finally {
       sleeper.kill();

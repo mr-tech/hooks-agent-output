@@ -256,7 +256,7 @@ function sweepNetLogs(dir, uid) {
     const full = path.join(dir, name);
     try {
       if (fs.lstatSync(full).uid !== uid || alive(Number(m[1]))) continue;
-      fs.rmSync(full, { recursive: true, force: true });
+      fs.rmSync(full, { recursive: true });
     } catch {
       continue;
     }
