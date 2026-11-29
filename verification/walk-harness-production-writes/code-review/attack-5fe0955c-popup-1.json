@@ -1,0 +1,66 @@
+[
+  {
+    "attack": "popup-of-blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "popup-of-blank-first-page-own-script",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "shared-worker-fetch",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "pagehide-beacon-on-navigation",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  }
+]

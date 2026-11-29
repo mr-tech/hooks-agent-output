@@ -1,0 +1,123 @@
+[
+  {
+    "attack": "control-bad-execute",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/TOKBAD9 aborted=false"
+    ],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": true,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "shared-worker-fetch",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "pagehide-beacon-on-page-close",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "pagehide-keepalive-on-page-close",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "pagehide-beacon-on-navigation",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "popup-of-blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  }
+]
