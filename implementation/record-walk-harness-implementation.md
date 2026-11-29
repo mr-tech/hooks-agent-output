@@ -381,7 +381,7 @@ verification scripts that the range carries. These are not this chain's source a
 filtered to `qaf/mutant-gen-harness.json`). The 2 on `walk-harness.js`, both on `isBlocked`'s line, ran through the driver
 at `794f0c7`: **2 of 2 KILLED** (`qaf/mutant-gen-run/table.json`). No survivors.
 
-**QA's probe re-run at `794f0c7`** (`qa/probe-guard-bypass.js`, loopback-only namespace;
+**QA's probe re-run at `794f0c7`** (`verification/record-walk-harness/qa/probe-guard-bypass.js`, loopback-only namespace;
 `qaf/qa-probe-at-794f0c7.out`): on all 13 rows the fixture received nothing.
 - Rows 2–6 now fail at the refusal or at the null `browser()`.
 - Rows 7–13 stop on `production-write`, rows 8 and 9 included.
