@@ -227,3 +227,19 @@ all aborted (exit 1), none reaching the server. **Not seen by the guard, run:** 
 not name this. The 307/308 browser hop to production also leaves (`aborted: false`), as the usage text names. Read from code, not run:
 a step's own `require` of `http`, `net` or `child_process`, WebSocket frames, and prototype routes are named "Not seen". Scratch
 `refute-guard/` in this generation's scratchpad.
+
+## 2026-11-29T08:24:24Z — SELECTION: change the harness so test steps may write on production (answered by selection)
+
+Put at 08:24Z, answered 08:24Z. Ledger `steering/selection-ledger/2026-11-29.md`, block "2026-11-29T08:24Z — steering-hooks-cleanup".
+Words his: none beyond the label. Option texts are this thread's.
+Question: "You ruled that a test step may save, delete or send on production hooks.gg. The walk harness released this morning still stops
+any run at its first write there. Should I change it?"
+- "Agent: build the change now (Recommended)": one small fix to the walk harness, run by the fixer, code review and QA. Test steps could
+  then save, delete and send on hooks.gg, with sends allowed only to the agents' test server's webhooks. If telling those webhooks apart
+  needs design work, it comes back to him as a plan first. It also closes the beacon hole. Pushing the record deploys nothing.
+  **Chosen.**
+- "Agent: only close the hole": keep the block and close only the beacon hole.
+- "Agent: leave it as is": change nothing, and write the hole down as a known limit.
+Words the prompt replaced: `tools/walk-harness/walk-harness.js` (`PRODUCTION_HOSTS`, `DISCORD_HOSTS`, the guard at lines 329-336);
+`navigator.sendBeacon` from `about:blank`; `~/.claude/skills/discord-test-browser/test-estate.json` (`servers[0]`, its `webhooks` by name and
+channel, no webhook ids). Premises: block 08:23:25Z. The scope sweep runs before the determination is written.
