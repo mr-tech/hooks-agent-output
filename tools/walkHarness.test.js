@@ -5,6 +5,7 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const http = require('node:http');
 const https = require('node:https');
+const net = require('node:net');
 const os = require('node:os');
 const path = require('node:path');
 const { describe, it, before, after } = require('node:test');
@@ -23,15 +24,18 @@ const OTHER_GUILD = '900000000000000002';
 const TOKEN = 'tok-SECRET-1';
 const ESTATE_FIXTURE = path.join(tmp, 'estate-fixture.json');
 fs.writeFileSync(ESTATE_FIXTURE, JSON.stringify({ accounts: [], servers: [{ id: TEST_GUILD, name: 'fixture test server' }, { id: OTHER_GUILD, name: 'not the first server' }] }));
-const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [], preflights: [], holdReads: false, held: [] };
+const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, bodies: [], cookies: [], editorText: '', pageGetOnes: [404], webhooks: {}, guildReads: [], preflights: [], holdReads: false, held: [] };
 let server;
 let server2;
 let server3;
 let tlsServer;
 let port;
 let tlsPort;
+let tlsCert;
+let tlsSpki;
 let n = 0;
 
+const REPORTING = { 'nel.test': 'https://discord.com/report', 'nel2.test': 'https://nel2.test/report' };
 const html = (body) => `<!doctype html><html><head><title>fixture</title></head><body>${body}</body></html>`;
 
 function handler(req, res) {
@@ -55,9 +59,24 @@ function handler(req, res) {
     return res.end();
   }
   if (req.method !== 'GET') {
-    state.posts.push(`${req.method} ${host}${url.pathname}`);
-    res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
-    return res.end('{"ok":true}');
+    const chunks = [];
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => {
+      state.posts.push(`${req.method} ${host}${url.pathname}`);
+      state.bodies.push(Buffer.concat(chunks).toString('latin1'));
+      res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
+      res.end('{"ok":true}');
+    });
+    return undefined;
+  }
+  if (REPORTING[host]) {
+    res.writeHead(200, { 'content-type': 'text/html', 'report-to': JSON.stringify({ group: 'default', max_age: 3600, endpoints: [{ url: REPORTING[host] }] }), nel: JSON.stringify({ report_to: 'default', max_age: 3600, success_fraction: 1.0, failure_fraction: 1.0 }) });
+    return res.end(html('reporting origin'));
+  }
+  if (url.pathname === '/set-cookie') {
+    state.cookies.push(req.headers.cookie || null);
+    res.writeHead(200, { 'content-type': 'text/html', 'set-cookie': 'kept=1; Path=/; Secure' });
+    return res.end(html('cookie page'));
   }
   const hook = /^\/discord-api\/v10\/webhooks\/(\d+)\/([^/]+)$/.exec(url.pathname);
   if (hook) {
@@ -151,8 +170,9 @@ function handler(req, res) {
 }
 
 const chromeArgs = () => [
-  `--host-resolver-rules=MAP alias.example 127.0.0.1:${port}, MAP www.hooks.gg 127.0.0.1:${port}, MAP hooks.gg. 127.0.0.1:${port}, MAP hooks.gg 127.0.0.1:${port}, MAP discord.com 127.0.0.1:${tlsPort}, MAP *.hcaptcha.com 127.0.0.1:${port}`,
+  `--host-resolver-rules=MAP alias.example 127.0.0.1:${port}, MAP www.hooks.gg 127.0.0.1:${port}, MAP hooks.gg. 127.0.0.1:${port}, MAP hooks.gg 127.0.0.1:${port}, MAP discord.com 127.0.0.1:${tlsPort}, MAP nel.test 127.0.0.1:${tlsPort}, MAP nel2.test 127.0.0.1:${tlsPort}, MAP *.hcaptcha.com 127.0.0.1:${port}`,
   '--ignore-certificate-errors',
+  `--ignore-certificate-errors-spki-list=${tlsSpki}`,
   '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable',
 ];
 
@@ -170,7 +190,8 @@ function opts(steps, extra = {}) {
   return { steps, base: `http://127.0.0.1:${port}`, mode: 'signed-out', out: freshOut(), params: {}, headed: false, stepTimeout: 20, ...extra };
 }
 
-const internal = (extra = {}) => ({ chromeArgs: chromeArgs(), estatePath: ESTATE_FIXTURE, discordApi: `http://127.0.0.1:${port}/discord-api/v10`, ...extra });
+const loopbackLookup = (host, options, cb) => (options && options.all ? cb(null, [{ address: '127.0.0.1', family: 4 }]) : cb(null, '127.0.0.1', 4));
+const internal = (extra = {}) => ({ chromeArgs: chromeArgs(), estatePath: ESTATE_FIXTURE, discordApi: `http://127.0.0.1:${port}/discord-api/v10`, discordNet: { lookup: loopbackLookup, ports: { 'https:': tlsPort }, ca: tlsCert }, ...extra });
 
 const signedOutSteps = (steps) => stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [${steps}] };`);
 
@@ -219,8 +240,12 @@ before(async () => {
   await new Promise((r) => server3.listen(port, '127.0.0.3', r));
   const key = path.join(tmp, 'key.pem');
   const cert = path.join(tmp, 'cert.pem');
-  const made = spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', cert, '-days', '1', '-subj', '/CN=discord.com'], { encoding: 'utf8' });
+  const made = spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', cert, '-days', '1', '-subj', '/CN=discord.com', '-addext', 'subjectAltName=DNS:discord.com,DNS:nel.test,DNS:nel2.test'], { encoding: 'utf8' });
   assert.strictEqual(made.status, 0, made.stderr);
+  tlsCert = fs.readFileSync(cert);
+  const spki = spawnSync('sh', ['-c', `openssl x509 -in '${cert}' -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64`], { encoding: 'utf8' });
+  assert.strictEqual(spki.status, 0, spki.stderr);
+  tlsSpki = spki.stdout.trim();
   tlsServer = https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, handler);
   await new Promise((r) => tlsServer.listen(0, '127.0.0.1', r));
   tlsPort = tlsServer.address().port;
@@ -402,6 +427,30 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(harness.classifyFrameUrl('https://discord.com./login'), 'signin');
     assert.strictEqual(harness.classifyFrameUrl('https://hcaptcha.com./x'), 'challenge');
     assert.strictEqual(harness.classifyFrameUrl(''), null);
+  });
+});
+
+describe('walk-harness browser switches and network log', () => {
+  it("puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log", () => {
+    assert.deepStrictEqual(harness.browserArgs(['--a', '--host-resolver-rules=MAP x 127.0.0.1:1', '--b'], ['discord.com'], '/private/netlog.json'), [
+      '--a',
+      '--b',
+      '--host-resolver-rules=MAP discord.com ~NOTFOUND, MAP *.discord.com ~NOTFOUND, MAP discord.com. ~NOTFOUND, MAP *.discord.com. ~NOTFOUND, MAP x 127.0.0.1:1',
+      '--no-proxy-server',
+      '--log-net-log=/private/netlog.json',
+      '--net-log-capture-mode=Default',
+    ]);
+  });
+
+  it('reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped', () => {
+    const file = path.join(tmp, `netlog-${++n}.json`);
+    fs.writeFileSync(file, '{"constants":{"logEventTypes":{"URL_REQUEST_START_JOB":7,"OTHER":8}},\n"events": [\n{"phase":1,"source":{"id":1,"type":1},"type":7,"params":{"method":"post","url":"https://a.test/x#f","initiator":"https://b.test"}},\n{"phase":2,"source":{"id":1,"type":1},"type":7},\n{"phase":1,"source":{"id":2,"type":1},"type":8,"params":{"method":"PUT","url":"https://a.test/y"}},\n{"phase":1,"source":{"id":3,"type":1},"type":7,"params":{"met');
+    assert.deepStrictEqual(harness.readNetLog(file), [{ method: 'POST', url: 'https://a.test/x', initiator: 'https://b.test' }]);
+  });
+
+  it('finds each non-GET start the interception did not let through, one let-through matching one start', () => {
+    const jobs = [{ method: 'POST', url: 'https://a.test/x' }, { method: 'POST', url: 'https://a.test/x' }, { method: 'GET', url: 'https://a.test/g' }, { method: 'OPTIONS', url: 'https://a.test/x' }];
+    assert.deepStrictEqual(harness.unseenOf(jobs, ['POST https://a.test/x']), [{ method: 'POST', url: 'https://a.test/x' }, { method: 'OPTIONS', url: 'https://a.test/x' }]);
   });
 });
 
@@ -1111,8 +1160,14 @@ describe('walk-harness write counter', () => {
     'beacon-on-navigation': `const p = await c.context.newPage(); await p.goto(c.url('/')); await p.evaluate((u) => addEventListener('pagehide', () => navigator.sendBeacon(u, 'x')), U); await p.goto(c.url('/next'));`,
     'shared-worker': `const p = await c.context.newPage(); await p.goto(c.url('/')); await p.evaluate((u) => { const w = new SharedWorker('/shared.js'); w.port.start(); w.port.postMessage(u); }, U);`,
   };
-  const unseenWrites = (mode, forms, urlOf, settle) => stepFile(`module.exports = { modes: { '${mode}': { signedIn: ${mode !== 'signed-out'} } }, steps: [{ id: 'unseen', run: async (c) => {
-      ${forms.map((f) => `{ const U = ${JSON.stringify(urlOf(f))}; ${UNSEEN_FORMS[f]} }`).join('\n      ')}
+  const BLANK_FORMS = {
+    'first-page-beacon': `await c.page.evaluate((u) => navigator.sendBeacon(u, 'x'), U);`,
+    'popup-beacon': `await c.page.evaluate((u) => { const w = window.open(''); w.navigator.sendBeacon(u, 'x'); }, U);`,
+    'popup-own-script': `const [pop] = await Promise.all([c.context.waitForEvent('page'), c.page.evaluate(() => { window.open(''); })]); await pop.evaluate((u) => navigator.sendBeacon(u, 'x'), U);`,
+    'iframe-beacon': `await c.page.evaluate((u) => { const f = document.createElement('iframe'); document.body.appendChild(f); f.contentWindow.navigator.sendBeacon(u, 'x'); }, U);`,
+  };
+  const unseenWrites = (mode, forms, urlOf, settle, table = UNSEEN_FORMS) => stepFile(`module.exports = { modes: { '${mode}': { signedIn: ${mode !== 'signed-out'} } }, steps: [{ id: 'unseen', run: async (c) => {
+      ${forms.map((f) => `{ const U = ${JSON.stringify(urlOf(f))}; ${table[f]} }`).join('\n      ')}
       for (let i = 0; i < 50; i++) { const seen = await c.getJson('/posts-seen').then((x) => x.body, () => null); if (seen === null || seen >= ${settle}) break; await new Promise((r) => setTimeout(r, 100)); }
       return { pass: true, observed: null }; } }] };`);
   const inEachContext = async (fn) => {
@@ -1125,6 +1180,133 @@ describe('walk-harness write counter', () => {
       }
     }
   };
+
+  it("counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context", async () => {
+    const forms = Object.keys(BLANK_FORMS);
+    const counted = [];
+    const refused = [];
+    state.webhooks = { [`2/${TOKEN}`]: { guild: OTHER_GUILD } };
+    await inEachContext(async (mode, inner) => {
+      state.posts = [];
+      const r = await harness.runWalk(opts(unseenWrites(mode, forms, (f) => `http://127.0.0.1:${port}/api/${f}`, forms.length, BLANK_FORMS), { mode }), inner());
+      counted.push([mode, r.status, r.writes.requests.map((w) => [w.method, new URL(w.url).pathname, w.aborted]).sort(), state.posts.sort()]);
+      for (const f of forms) {
+        state.posts = [];
+        const r2 = await harness.runWalk(opts(unseenWrites(mode, [f], () => `https://discord.com/api/v10/webhooks/2/${TOKEN}`, 1, BLANK_FORMS), { mode }), inner());
+        refused.push([mode, f, r2.stopReason && r2.stopReason.kind, r2.writes.count, r2.writes.requests.map((w) => w.aborted), state.posts]);
+      }
+    });
+    const each = (mode) => [mode, 'pass', forms.map((f) => ['POST', `/api/${f}`, false]).sort(), forms.map((f) => `POST 127.0.0.1/api/${f}`).sort()];
+    const no = (mode) => forms.map((f) => [mode, f, 'refused-write', 1, [true], []]);
+    assert.deepStrictEqual({ counted, refused }, { counted: [each('signed-out'), each('kept')], refused: [...no('signed-out'), ...no('kept')] });
+  });
+
+  it("stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context", async () => {
+    const seen = [];
+    await inEachContext(async (mode, inner) => {
+      for (const origin of ['nel2.test', 'nel.test']) {
+        state.posts = [];
+        const f = stepFile(`module.exports = { modes: { '${mode}': { signedIn: ${mode !== 'signed-out'} } }, steps: [{ id: 'reports', run: async (c) => {
+          await c.page.goto('https://${origin}/');
+          for (let i = 0; i < 50 && ${origin === 'nel2.test'} && (await c.getJson('/posts-seen')).body < 1; i++) await new Promise((r) => setTimeout(r, 100));
+          return { pass: true }; } }] };`);
+        const r = await harness.runWalk(opts(f, { mode }), inner());
+        seen.push([mode, origin, r.status, r.stopReason && r.stopReason.kind, r.writes.count, [...new Set((r.writes.unseen || []).map((w) => w.host))], state.posts.filter((p) => p.endsWith('/report'))]);
+      }
+    });
+    const each = (mode) => [[mode, 'nel2.test', 'stopped', 'unseen-write', 0, ['nel2.test'], ['POST nel2.test/report']], [mode, 'nel.test', 'stopped', 'unseen-write', 0, ['discord.com'], []]];
+    assert.deepStrictEqual(seen, [...each('signed-out'), ...each('kept')]);
+  });
+
+  it('sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block', async () => {
+    const tunnels = [];
+    const proxy = net.createServer((s) => s.once('data', (d) => { tunnels.push(String(d).split('\r\n')[0]); s.destroy(); }));
+    await new Promise((r) => proxy.listen(0, '127.0.0.1', r));
+    const saved = { http_proxy: process.env.http_proxy, https_proxy: process.env.https_proxy };
+    process.env.http_proxy = `http://127.0.0.1:${proxy.address().port}`;
+    process.env.https_proxy = process.env.http_proxy;
+    try {
+      state.posts = [];
+      const f = signedOutSteps(`{ id: 'reports', run: async (c) => { await c.page.goto('https://nel.test/'); return { pass: true }; } }`);
+      const r = await harness.runWalk(opts(f), internal());
+      assert.deepStrictEqual([tunnels, r.stopReason && r.stopReason.kind, [...new Set((r.writes.unseen || []).map((w) => w.host))], state.posts], [[], 'unseen-write', ['discord.com'], []]);
+    } finally {
+      for (const [k, v] of Object.entries(saved)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+      proxy.close();
+    }
+  });
+
+  it('sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page', async () => {
+    state.posts = [];
+    state.bodies = [];
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    const f = signedOutSteps(`{ id: 'w', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate(async (u) => {
+      const d = new FormData(); d.append('file[0]', new File([new Uint8Array(70000).fill(7)], 'image.png')); d.append('payload_json', '{"content":"x"}');
+      const res = await fetch(u, { method: 'POST', body: d }); return [res.status, await res.text()]; }, ${JSON.stringify(`https://discord.com/api/v10/webhooks/1/${TOKEN}?wait=true`)}) }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    const body = state.bodies[0] || '';
+    assert.deepStrictEqual([r.status, r.steps[0].observed, state.posts, body.includes('\x07'.repeat(70000)), body.includes('name="payload_json"\r\n\r\n{"content":"x"}'), r.writes.requests.map((w) => [w.relay, w.aborted])],
+      ['pass', [200, '{"ok":true}'], [`POST discord.com/api/v10/webhooks/1/${TOKEN}`], true, true, [[200, false]]]);
+  });
+
+  it('refuses a Discord write whose body the browser does not hand over in full, and sends nothing', async () => {
+    state.posts = [];
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    const upload = path.join(tmp, `upload-${++n}.bin`);
+    fs.writeFileSync(upload, Buffer.alloc(5000, 9));
+    const f = signedOutSteps(`{ id: 'w', run: async (c) => { await c.page.goto(c.url('/')); await c.page.setContent('<input type=file id=f>'); await c.page.setInputFiles('#f', ${JSON.stringify(upload)});
+      return { pass: true, observed: await c.page.evaluate((u) => { const d = new FormData(); d.append('file[0]', document.getElementById('f').files[0]); return fetch(u, { method: 'POST', body: d }).then((x) => x.status, () => 'blocked'); }, ${JSON.stringify(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)}) }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual([r.stopReason && r.stopReason.kind, state.posts, r.writes.requests.map((w) => w.aborted)], ['refused-write', [], [true]]);
+    assert.match(r.stopReason.detail, /its body could not be read from the browser$/);
+  });
+
+  it("sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets", async () => {
+    state.cookies = [];
+    const f = signedOutSteps(`{ id: 'r', run: async (c) => {
+      await c.context.addCookies([{ name: 'held', value: '1', url: 'https://discord.com' }]);
+      await c.page.goto('https://discord.com/set-cookie');
+      return { pass: true, observed: [await c.page.textContent('body'), (await c.context.cookies('https://discord.com')).map((k) => k.name)] }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual([r.status, r.steps[0].observed, state.cookies], ['pass', ['cookie page', ['held']], [null]]);
+  });
+
+  it("goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure", async () => {
+    state.posts = [];
+    state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
+    const r = await harness.runWalk(opts(pageWrite(`https://discord.com/api/v10/webhooks/1/${TOKEN}`)), internal({ discordNet: { lookup: loopbackLookup, ports: { 'https:': 9 }, ca: tlsCert } }));
+    assert.deepStrictEqual([r.status, r.steps[0].observed, state.posts, r.writes.requests.map((w) => [w.relay, w.aborted])], ['pass', 'blocked', [], [['failed: ECONNREFUSED', false]]]);
+  });
+
+  it('keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops', async () => {
+    const logDirs = () => fs.readdirSync(os.tmpdir()).filter((d) => d.startsWith('walk-harness-netlog-'));
+    const seen = [];
+    for (const target of ['/api/thing', `https://discord.com/api/v10/channels/5/messages`]) {
+      const before = new Set(logDirs());
+      const f = signedOutSteps(`{ id: 'look', run: async (c) => {
+        const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+        const dirs = fs.readdirSync(os.tmpdir()).filter((d) => d.startsWith('walk-harness-netlog-') && !${JSON.stringify([...before])}.includes(d));
+        const found = dirs.map((d) => [d, (fs.statSync(path.join(os.tmpdir(), d)).mode & 0o777).toString(8), fs.readdirSync(path.join(os.tmpdir(), d))]);
+        await c.page.goto(c.url('/')); await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).catch(() => {}), ${JSON.stringify(target)});
+        return { pass: true, observed: found }; } }`);
+      const o = opts(f);
+      const r = await harness.runWalk(o, internal());
+      const found = r.steps[0].observed || [];
+      seen.push([r.status, found.map(([, mode, files]) => [mode, files]), found.filter(([d]) => fs.existsSync(path.join(os.tmpdir(), d))).length, fs.readdirSync(o.out).filter((x) => !x.endsWith('.png')), found.some(([d]) => JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(o.out, 'result.json'), 'utf8')), steps: null }).includes(d))]);
+    }
+    assert.deepStrictEqual(seen, [['pass', [['700', ['netlog.json']]], 0, ['result.json'], false], ['stopped', [['700', ['netlog.json']]], 0, ['result.json'], false]]);
+  });
+
+  it("stops the run as unverified when the browser's network log cannot be read", async () => {
+    const before = fs.readdirSync(os.tmpdir()).filter((d) => d.startsWith('walk-harness-netlog-'));
+    const f = signedOutSteps(`{ id: 'gone', run: async (c) => {
+      const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
+      for (const d of fs.readdirSync(os.tmpdir()).filter((x) => x.startsWith('walk-harness-netlog-') && !${JSON.stringify(before)}.includes(x))) fs.rmSync(path.join(os.tmpdir(), d, 'netlog.json'), { force: true });
+      return { pass: true }; } }`);
+    const r = await harness.runWalk(opts(f), internal());
+    assert.deepStrictEqual([r.status, r.stopReason && r.stopReason.kind, r.writes.unseen], ['stopped', 'count-unverified', null]);
+    assert.match(r.stopReason.detail, /ENOENT/);
+  });
 
   it("counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context", async () => {
     const forms = Object.keys(UNSEEN_FORMS);
@@ -1174,6 +1356,7 @@ describe('walk-harness write counter', () => {
   it('runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone', async () => {
     state.webhooks = { [`1/${TOKEN}`]: { guild: TEST_GUILD } };
     state.held = [];
+    state.posts = [];
     state.holdReads = true;
     const rejections = [];
     const onRejection = (e) => rejections.push(String((e && e.message) || e));
@@ -1191,7 +1374,8 @@ describe('walk-harness write counter', () => {
       for (let i = 0; i < 50 && !(entry() && entry().webhook); i++) await new Promise((x) => setTimeout(x, 100));
       await new Promise((x) => setImmediate(x));
       await new Promise((x) => setImmediate(x));
-      assert.deepStrictEqual([r.status, r.steps[0].observed, entry().webhook.guildRead, rejections], ['pass', 1, 200, []]);
+      for (let i = 0; i < 20 && !entry().aborted; i++) await new Promise((x) => setTimeout(x, 50));
+      assert.deepStrictEqual([r.status, r.steps[0].observed, entry().webhook.guildRead, entry().aborted, state.posts.filter((p) => p.includes('discord.com')), rejections], ['pass', 1, 200, true, [], []]);
     } finally {
       state.holdReads = false;
       process.removeListener('unhandledRejection', onRejection);

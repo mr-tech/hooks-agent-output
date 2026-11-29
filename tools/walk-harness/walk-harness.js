@@ -3,6 +3,8 @@
 const REVIEW = 'pending review at 8545c8fc';
 
 const fs = require('node:fs');
+const http = require('node:http');
+const https = require('node:https');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -15,6 +17,10 @@ const DISCORD_HOSTS = ['discord.com', 'discordapp.com'];
 const DISCORD_API = 'https://discord.com/api/v10';
 const WEBHOOK_PATH = /^\/api(?:\/v\d+)?\/webhooks\/(\d{1,20})\/([A-Za-z0-9_-]{1,200})(?:\/messages\/(\d{1,20}))?$/;
 const GUILD_READ_TIMEOUT_MS = 15000;
+const RELAY_TIMEOUT_MS = 30000;
+const RELAY_REQUEST_DROPPED = new Set(['host', 'cookie', 'connection', 'keep-alive', 'content-length', 'transfer-encoding', 'proxy-connection', 'upgrade']);
+const RELAY_RESPONSE_DROPPED = new Set(['set-cookie', 'content-length', 'transfer-encoding', 'connection', 'keep-alive']);
+const RESOLVER_SWITCH = '--host-resolver-rules=';
 const MODES = ['signed-out', 'kept', 'second-account'];
 const CACHE_DIRS = ['Default/Cache', 'Default/Code Cache', 'Default/GPUCache', 'Default/DawnGraphiteCache', 'Default/DawnWebGPUCache', 'GPUPersistentCache'];
 const CHROME = '/usr/bin/google-chrome';
@@ -43,8 +49,10 @@ login or authorize page or a human check (hCaptcha, Cloudflare): the owner answe
 
 Writes: every non-GET the run makes is counted and listed in result.json with its host and whether that host
 is production (${PRODUCTION_HOSTS.join(', ')} or a subdomain): from the browser to any origin, through one
-interception on the browser itself, so a write from any page, frame or worker is met, the step's first, blank
-page, a shared worker and a page's beacon or keepalive fetch as it unloads included; and from a step's
+interception on the browser itself, set up before the step's page exists, so a write from any page, frame or
+worker is met, the step's first, blank page (a page opened after the interception; any page the browser
+started with is closed first), its popups and frames, a shared worker and a page's beacon or keepalive
+fetch as it unloads included; and from a step's
 Node-side requests (context.request, page.request). A browser write's 307 or 308 hop is judged and counted as
 a write of its own. A CORS preflight (an OPTIONS the browser sends with Access-Control-Request-Method) goes out
 uncounted; the write it precedes is judged. A write a page makes as the run closes the browser (a pagehide
@@ -56,7 +64,17 @@ or a subdomain), on any run, leaves only when it is a webhook execute (POST /api
 message edit (PATCH .../<token>/messages/<message id>) or message delete (DELETE, the same path), spelled as
 Discord spells it, and a GET of ${DISCORD_API}/webhooks/<id>/<token>, made just before the write, answers 200
 with the guild_id of the agents' test server (servers[0].id in test-estate.json). Every other Discord write is
-aborted before it leaves and fails the run. The read goes to discord.com alone. A webhook token is shown as
+aborted before it leaves and fails the run. The read goes to discord.com alone. The browser cannot reach a
+Discord host itself: a resolver rule (merged into the browser's switches, ahead of any others) makes each name
+fail to resolve, and the run sets no proxy. The harness sends each request the browser makes to a Discord host
+for it, after the judgement above for a write, without the browser's cookies and keeping none it is sent, and
+hands the answer back to the page. So a Discord write the interception does not see fails in the browser and
+is never sent. A body the browser does not hand over in full is refused. Every run checks its count against
+the browser's own network log (a private temporary file outside <out>, holding URLs and so webhook tokens, read
+when the browser has closed and deleted on every exit the process takes, a kill excepted): a non-GET in the
+log the interception did not let through stops the run ("unseen-write"), listed in result.json under
+writes.unseen, and a log that cannot be read stops it too ("count-unverified"). The browser's own report
+uploads (Reporting API, Network Error Logging) are such writes. A webhook token is shown as
 <token> wherever result.json or the stdout lines carry a webhooks/<id>/<token> path, its slashes raw,
 backslash-escaped or percent-encoded at any depth; a token spelled any other way, and anything a screenshot
 shows, is not hidden. A step's Node-side write does not follow redirects:
@@ -64,8 +82,9 @@ its 3xx comes back to the step, and a 3xx whose Location is a Discord write that
 as a refused write. The guard
 rests on the harness's own interception, so a step's route, routeFromHAR, routeWebSocket, unroute or unrouteAll,
 on the context or any page, and its context.newCDPSession, throw "walk-harness refused"; context.browser() returns
-null. Not seen: a WebSocket frame (Pusher); code a step file runs outside the Playwright objects ctx hands
-it (its own require of http, https, net or child_process, or any process it starts), and a step that goes around
+null. Not seen: a WebSocket frame (Pusher), which the network log does not hold either; code a step file runs
+outside the Playwright objects ctx hands it (its global fetch, any module it requires, http, https, net and
+child_process among them, or any process it starts), and a step that goes around
 those objects on purpose: their private, underscore-named members, or a method called through their prototype
 (Object.getPrototypeOf(context).route.call(context, ...)), which the refusals above do not reach.
 
@@ -172,6 +191,77 @@ async function readWebhookGuild(id, token, api = DISCORD_API) {
   } catch (e) {
     return { status: `unread: ${(e && e.name) || 'error'}`, guild: null };
   }
+}
+
+function browserArgs(args = [], hosts = DISCORD_HOSTS, netLog = null) {
+  const blocked = hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).map((h) => `MAP ${h} ~NOTFOUND`);
+  const theirs = args.filter((a) => a.startsWith(RESOLVER_SWITCH)).map((a) => a.slice(RESOLVER_SWITCH.length));
+  const rest = args.filter((a) => !a.startsWith(RESOLVER_SWITCH));
+  const logArgs = netLog ? [`--log-net-log=${netLog}`, '--net-log-capture-mode=Default'] : [];
+  return [...rest, `${RESOLVER_SWITCH}${[...blocked, ...theirs].join(', ')}`, '--no-proxy-server', ...logArgs];
+}
+
+function bodyOf(request) {
+  if (!request.hasPostData) return null;
+  const entries = request.postDataEntries;
+  if (!Array.isArray(entries) || entries.some((e) => typeof e.bytes !== 'string')) return undefined;
+  return Buffer.concat(entries.map((e) => Buffer.from(e.bytes, 'base64')));
+}
+
+function relayRequest(url, method, headers, body, net = {}) {
+  const u = new URL(url);
+  const kept = {};
+  for (const [name, value] of Object.entries(headers || {})) if (!RELAY_REQUEST_DROPPED.has(name.toLowerCase())) kept[name] = value;
+  if (body) kept['content-length'] = String(body.length);
+  const options = { method, headers: kept, timeout: RELAY_TIMEOUT_MS };
+  const port = u.port || (net.ports && net.ports[u.protocol]);
+  if (port) options.port = port;
+  if (net.lookup) options.lookup = net.lookup;
+  if (net.ca) options.ca = net.ca;
+  return new Promise((resolve, reject) => {
+    const req = (u.protocol === 'http:' ? http : https).request(u, options, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('error', reject);
+      res.on('end', () => {
+        const responseHeaders = [];
+        for (let i = 0; i < res.rawHeaders.length; i += 2) {
+          if (!RELAY_RESPONSE_DROPPED.has(res.rawHeaders[i].toLowerCase())) responseHeaders.push({ name: res.rawHeaders[i], value: res.rawHeaders[i + 1] });
+        }
+        resolve({ status: res.statusCode, headers: responseHeaders, body: Buffer.concat(chunks) });
+      });
+    });
+    req.on('timeout', () => req.destroy(new Error(`no answer in ${RELAY_TIMEOUT_MS / 1000} s`)));
+    req.on('error', reject);
+    req.end(body || undefined);
+  });
+}
+
+function readNetLog(file) {
+  const text = fs.readFileSync(file, 'utf8');
+  let log;
+  try {
+    log = JSON.parse(text);
+  } catch {
+    log = JSON.parse(`${text.slice(0, text.lastIndexOf('\n')).replace(/[\s,]*$/, '')}]}`);
+  }
+  const start = log.constants.logEventTypes.URL_REQUEST_START_JOB;
+  return log.events
+    .filter((e) => e.type === start && e.params && typeof e.params.method === 'string' && typeof e.params.url === 'string')
+    .map((e) => ({ method: e.params.method.toUpperCase(), url: e.params.url.split('#')[0], initiator: e.params.initiator || null }));
+}
+
+function unseenOf(jobs, continued) {
+  const left = new Map();
+  for (const k of continued) left.set(k, (left.get(k) || 0) + 1);
+  const unseen = [];
+  for (const job of jobs) {
+    if (job.method === 'GET') continue;
+    const k = `${job.method} ${job.url}`;
+    if (left.get(k)) left.set(k, left.get(k) - 1);
+    else unseen.push(job);
+  }
+  return unseen;
 }
 
 function checkPin(dir = HERE) {
@@ -330,7 +420,7 @@ async function runWalk(opts, internal = {}) {
     },
     status: null,
     stopReason: null,
-    writes: { count: 0, requests: [] },
+    writes: { count: 0, requests: [], unseen: null },
     steps: [],
     cleanup: null,
   };
@@ -368,8 +458,17 @@ async function runWalk(opts, internal = {}) {
   };
   const origin = opts.base;
   let siteOrigin = origin;
+  let netLogDir = null;
+  let closing = false;
+  const continued = [];
+  const dropNetLog = () => {
+    if (netLogDir) fs.rmSync(netLogDir, { recursive: true, force: true });
+  };
 
   try {
+    netLogDir = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-netlog-'));
+    process.on('exit', dropNetLog);
+    launch.args = browserArgs(internal.chromeArgs, discordHosts, path.join(netLogDir, 'netlog.json'));
     if (resolved.profile) {
       context = await chromium.launchPersistentContext(resolved.profile, { ...launch, ...ctxOpts });
     } else {
@@ -407,14 +506,40 @@ async function runWalk(opts, internal = {}) {
 
     const browserTarget = await context.browser().newBrowserCDPSession();
     const isPreflight = (request) => request.method === 'OPTIONS' && Object.keys(request.headers).some((h) => h.toLowerCase() === 'access-control-request-method');
-    const decide = async ({ requestId, request }) => {
-      const refusal = request.method === 'GET' || isPreflight(request) ? null : await guardWrite(request.method, request.url, 'browser');
-      if (!refusal) return browserTarget.send('Fetch.continueRequest', { requestId });
+    const abort = async (requestId, refusal) => {
       try {
         await browserTarget.send('Fetch.failRequest', { requestId, errorReason: 'BlockedByClient' });
       } finally {
-        halt(refusal);
+        if (refusal) halt(refusal);
       }
+    };
+    const relay = async (requestId, request, entry) => {
+      const body = bodyOf(request);
+      if (body === undefined && entry) entry.aborted = true;
+      if (body === undefined) return abort(requestId, { kind: 'refused-write', detail: hideTokens(`${request.method} ${request.url} refused: its body could not be read from the browser`) });
+      if (stop || closing) {
+        if (entry) entry.aborted = true;
+        return abort(requestId, null);
+      }
+      let res;
+      try {
+        res = await relayRequest(request.url, request.method, request.headers, body, internal.discordNet);
+      } catch (e) {
+        if (entry) entry.relay = `failed: ${(e && (e.code || e.message)) || 'error'}`;
+        return browserTarget.send('Fetch.failRequest', { requestId, errorReason: 'Failed' });
+      }
+      if (entry) entry.relay = res.status;
+      return browserTarget.send('Fetch.fulfillRequest', { requestId, responseCode: res.status, responseHeaders: res.headers, body: res.body.toString('base64') });
+    };
+    const decide = async ({ requestId, request }) => {
+      const { method, url } = request;
+      const isWrite = method !== 'GET' && !isPreflight(request);
+      const entry = isWrite ? record(method, url, 'browser') : null;
+      const refusal = isWrite ? refuse(entry, method, url, await judge(method, url)) : null;
+      if (refusal) return abort(requestId, refusal);
+      if (isDiscordHost(url, discordHosts)) return relay(requestId, request, entry);
+      if (method !== 'GET') continued.push(`${method} ${url}`);
+      return browserTarget.send('Fetch.continueRequest', { requestId });
     };
     browserTarget.on('Fetch.requestPaused', (paused) => decide(paused).catch(() => {}));
     await browserTarget.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
@@ -448,8 +573,9 @@ async function runWalk(opts, internal = {}) {
       if (kind) halt({ kind, detail: `${kind === 'challenge' ? 'a human check' : 'a Discord sign-in page'} at ${frame.url().slice(0, 200)}` });
     };
     context.on('page', (p) => p.on('framenavigated', watch));
-    for (const p of context.pages()) p.on('framenavigated', watch);
-    const page = context.pages()[0] || (await context.newPage());
+    const stale = context.pages();
+    const page = await context.newPage();
+    for (const p of stale) await p.close();
     let probe;
     const fetchIn = (p) =>
       probe.evaluate(async (u) => {
@@ -564,8 +690,20 @@ async function runWalk(opts, internal = {}) {
   } catch (e) {
     setStop({ kind: 'harness-error', detail: String((e && e.message) || e).split('\n')[0].slice(0, 300) });
   } finally {
+    closing = true;
     if (context) await context.close();
     if (browser) await browser.close();
+    if (context) {
+      try {
+        const unseen = unseenOf(readNetLog(path.join(netLogDir, 'netlog.json')), continued);
+        result.writes.unseen = unseen.map((j) => ({ method: j.method, url: hideTokens(j.url), host: hostOf(j.url), initiator: j.initiator && hideTokens(j.initiator) }));
+        if (unseen.length) setStop({ kind: 'unseen-write', detail: hideTokens(`the browser's network log holds ${unseen.length} non-GET request(s) the interception did not see: ${unseen.map((j) => `${j.method} ${j.url}`).join(', ')}`).slice(0, 2000) });
+      } catch (e) {
+        setStop({ kind: 'count-unverified', detail: `the browser's network log could not be read: ${String((e && e.message) || e).split('\n')[0].slice(0, 200)}` });
+      }
+    }
+    dropNetLog();
+    process.removeListener('exit', dropNetLog);
     result.cleanup = resolved.profile ? { profileClosed: true, caches: emptyCaches(resolved.profile) } : { contextClosed: true };
     result.stopReason = stop;
     result.status = stop ? 'stopped' : result.steps.every((r) => r.result === 'PASS') ? 'pass' : 'fail';
@@ -603,7 +741,7 @@ async function main(argv) {
   return result.status === 'pass' ? 0 : 1;
 }
 
-module.exports = { REVIEW, USAGE, DISCORD_API, Refusal, parseArgs, hostOf, isProduction, isDiscordHost, webhookWrite, hideTokens, testGuildOf, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
+module.exports = { REVIEW, USAGE, DISCORD_API, Refusal, parseArgs, hostOf, isProduction, isDiscordHost, webhookWrite, hideTokens, testGuildOf, browserArgs, readNetLog, unseenOf, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(
