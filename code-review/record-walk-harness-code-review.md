@@ -2,7 +2,7 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Reviewed-At: "436ca7c — repos=agent-output; Round 1 sub-entry over the QAF-4/5 delta e8971d5..436ca7c -- tools, unchanged at record HEAD ab2c156"
+Reviewed-At: "f591102 — repos=agent-output; Round 1 sub-entry over the QAF-6/7 delta 436ca7c..f591102 -- tools, unchanged at record HEAD 5144793"
 Status: In Review
 Round: 1
 Verdict: APPROVED
@@ -29,6 +29,7 @@ Verdict: APPROVED
 | 2026-11-29T03:26 | steering-hooks-cleanup (message) | CR-5 routing | Reconcile note, verdict at `794f0c7` unmoved: CR-5 is a stated limit (rulings block 2026-11-29T03:26:13Z, `192f58e2`). Deliberate circumvention (prototype methods, private members, reflection) is outside the bound. The fixer's header-only delta is read as a sub-entry, and QA's refresh pass is held until then. |
 | 2026-11-29T03:31 | fixer-record-walk-harness (message), document at `8bf0199` | CR-5 header delta at `e8971d5` | Round 1 sub-entry: APPROVED. CR-5 is a stated limit, the delta is header text only, and the `--help` assertion was red at `794f0c7`. Production lines: 3 this delta; the largest is 686. |
 | 2026-11-29T04:39 | fixer-record-walk-harness (message), document at `ab2c156` | QAF-4/5 delta at `436ca7c` | Round 1 sub-entry: APPROVED. QAF-4 confirmed by `holder-probe.js` (old tree null, new tree pid), and it closes this review's falsified Assumption Not Checked. QAF-5 is test-only. Production lines: 5 this delta; the largest is 686. |
+| 2026-11-29T06:31 | fixer-record-walk-harness (message), document at `5144793` | QAF-6/7 delta at `f591102` | Round 1 sub-entry: APPROVED. QAF-6 is test-only (the fake holder's exit traced at 3 ms; 200/200 at the fix). QAF-7's limbs are each shown red live. One INFO (module-scope step state). Production lines: 12 this delta; the largest is 686. |
 
 ## Scope of this round
 
@@ -291,10 +292,41 @@ The MCP server that holds the kept profile also launches through Playwright (`~/
 - **QAF-5**: test-only, and QA's to judge.
 - The fixer's one-off null on the fake-holder case in a parallel shard is a suite flake. It is QA's, and is recorded in the fixer's document.
 
+## Round 1 sub-entry: QAF-6 and QAF-7 confirmation at `f591102`
+
+**Stage start**: `implementation/record-walk-harness-implementation.md` at `5144793`, `Handoff-At` `f591102`. The delta `436ca7c..f591102 -- tools` arrives in three commits. It adds 12 and removes 9 lines in `steps/editor-signed-out.js` and adds 17 and removes 1 in `walkHarness.test.js`. `walk-harness.js` is untouched. `git diff --stat f591102..HEAD -- tools README.md` is empty (HEAD `5144793`). **Production lines**: 12 this delta (the step file loads at runtime). The largest is 686.
+
+**QAF-6 (test-only)**: `fakeChrome` now puts its flag after `--` and waits until `/proc/<pid>/cmdline` shows its own `argv0` and flag. I read the fixer's traces:
+- `qaf67/fake-holder-trace-old.out`: node exited with code 9, "bad option: --user-data-dir=/x", at 3 ms. So every fake-holder case, its negative limbs included, held only when the `/proc` read landed inside those 3 ms.
+- `fake-holder-trace-fixed.out`: the fake lives until SIGTERM at 2005 ms.
+- `holder-repeat-at-f591102.json`: 200 runs, 0 non-zero, 0 null, 0 killed.
+- `holder-mutants-run.log`: H25–H27 KILLED.
+
+No production code changes. The case's adequacy is QA's gate.
+
+**QAF-7 (step file)**: I read the diff at `f591102`:
+- `GOOD` moves to `avatars/1.png`.
+- `GOOD_MARK` replaces the literal in every predicate, the browser-side template strings included. It is a constant with no quote characters, so interpolating it is safe.
+- W2 records `startAvatar` and fails if the start avatar already shows `GOOD_MARK`. This makes the walk check itself: if the site's default ever becomes the good address, W2 fails instead of the walk passing vacuously.
+- W4 requires the avatar to differ from `startAvatar`.
+
+Live captures (`qaf67/live-*`, signed out on `https://hooks.gg`, production `true`, `writes` 0 on each):
+- **Shipped**: 8/8 pass. W2's avatar is `avatars/0.png` and W4's is `avatars/1.png`.
+- **QA's cancel-at-W4 transform**: W4, W6, W8 and W9 FAIL.
+- **Each new limb removed alone**: W2 then W4 fail, or W4 then W6 fail.
+
+The oracle is the live site, as in Round 1.
+
+**INFO** (no finding, no action owed): `startAvatar` lives at module scope. `require` caches the step file, so in one process a second run whose W2 fails before assigning it would read the previous run's value at W4. The CLI runs one walk per process, and the suite only loads this file, never runs it. So nothing reads a stale value today. State shared between steps would sit better on `ctx`.
+
+**Dispositions**:
+- **QAF-6**: the class (a fake holder that dies before it is read) is gone. The check is `holder-repeat.py` at `f591102`, 200/200, and H25–H27 KILLED.
+- **QAF-7**: the class (an address walk that passes when the default already shows the good address) is gone. The checks are W2's start-avatar limb and W4's change limb, each shown red by its own live control.
+
 ## Verdict
 
-**Status**: APPROVED (Round 1 sub-entry at `436ca7c`). Earlier verdicts: APPROVED at `e8971d5`; APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
-**Rationale**: every finding is dispositioned. CR-1 to CR-3 and QAF-1 to QAF-4 are eliminated, and CR-4 is fixed on the Node side. CR-5 and the browser redirect hop are stated limits, as steering ruled. QAF-5 is test-only and QA's. No finding remains open.
+**Status**: APPROVED (Round 1 sub-entry at `f591102`). Earlier verdicts: APPROVED at `436ca7c`; APPROVED at `e8971d5`; APPROVED_WITH_COMMENTS at `794f0c7`; APPROVED at `1cc5148`, overtaken by QA Failed at `766aa89c`; APPROVED_WITH_COMMENTS at `eeff6cb`; REJECTED at `3507a7c`.
+**Rationale**: every finding is dispositioned. CR-1 to CR-3, QAF-1 to QAF-4 and QAF-6 to QAF-7 are eliminated, and CR-4 is fixed on the Node side. CR-5 and the browser redirect hop are stated limits, as steering ruled. QAF-5 is test-only and QA's. No finding remains open.
 
 ## Required Actions
 
@@ -309,6 +341,6 @@ None. Every finding is dispositioned (sub-entries above).
 
 ## Next Steps
 
-- **QA**: `qa-record-walk-harness` is live. Its refresh pass runs at `436ca7c` on this approval, which is sent to QA by message. No spawn cue goes to steering.
+- **QA**: `qa-record-walk-harness` is live. Its refresh pass runs at `f591102` on this approval, which is sent to QA by message. No spawn cue goes to steering.
 - **QA Phase 2**: closes the Assumption Not Checked above (the kept-profile holder form, with the MCP browser open).
 - **Fixer**: nothing owed.
