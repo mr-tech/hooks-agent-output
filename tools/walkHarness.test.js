@@ -18,8 +18,9 @@ const TIMED = process.env.WALK_HARNESS_TIMED === '1';
 const HAS_DISPLAY_0 = fs.existsSync('/tmp/.X11-unix/X0');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-test-'));
-const state = { session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404] };
+const state = { hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404] };
 let server;
+let server2;
 let tlsServer;
 let port;
 let tlsPort;
@@ -36,7 +37,12 @@ function handler(req, res) {
     res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
     return res.end('{"ok":true}');
   }
-  if (host !== '127.0.0.1' && host !== 'hooks.gg') {
+  if (host === 'www.hooks.gg') {
+    res.writeHead(308, { location: `http://hooks.gg${url.pathname}${url.search}` });
+    return res.end();
+  }
+  if (url.pathname === '/' && state.hangRoot) return undefined;
+  if (!['127.0.0.1', '127.0.0.2', 'hooks.gg', 'hooks.gg.'].includes(host)) {
     res.writeHead(200, { 'content-type': 'text/html' });
     return res.end(html('outside page'));
   }
@@ -87,7 +93,7 @@ function handler(req, res) {
 }
 
 const chromeArgs = () => [
-  `--host-resolver-rules=MAP hooks.gg 127.0.0.1:${port}, MAP discord.com 127.0.0.1:${tlsPort}, MAP *.hcaptcha.com 127.0.0.1:${port}`,
+  `--host-resolver-rules=MAP www.hooks.gg 127.0.0.1:${port}, MAP hooks.gg. 127.0.0.1:${port}, MAP hooks.gg 127.0.0.1:${port}, MAP discord.com 127.0.0.1:${tlsPort}, MAP *.hcaptcha.com 127.0.0.1:${port}`,
   '--ignore-certificate-errors',
   '--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable',
 ];
@@ -133,6 +139,8 @@ before(async () => {
   server = http.createServer(handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   port = server.address().port;
+  server2 = http.createServer(handler);
+  await new Promise((r) => server2.listen(port, '127.0.0.2', r));
   const key = path.join(tmp, 'key.pem');
   const cert = path.join(tmp, 'cert.pem');
   const made = spawnSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', key, '-out', cert, '-days', '1', '-subj', '/CN=discord.com'], { encoding: 'utf8' });
@@ -144,6 +152,8 @@ before(async () => {
 
 after(() => {
   server.close();
+  server2.close();
+  server.closeAllConnections();
   tlsServer.close();
   fs.rmSync(tmp, { recursive: true, force: true });
 });
@@ -240,6 +250,16 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(harness.isProduction('https://www.hooks.gg'), true);
     assert.strictEqual(harness.isProduction('http://127.0.0.1:3000'), false);
     assert.strictEqual(harness.isProduction('https://nothooks.gg'), false);
+    assert.strictEqual(harness.isProduction('https://hooks.gg.'), true);
+    assert.strictEqual(harness.isProduction('https://WWW.Hooks.GG./x'), true);
+    assert.strictEqual(harness.isProduction('not a url'), false);
+    assert.strictEqual(harness.isProduction('http://127.0.0.2:1/', ['127.0.0.2']), true);
+    assert.strictEqual(harness.isDiscordApi('https://discord.com/api/v10/webhooks/1/t'), true);
+    assert.strictEqual(harness.isDiscordApi('https://canary.discord.com./api/x'), true);
+    assert.strictEqual(harness.isDiscordApi('https://discordapp.com/api'), true);
+    assert.strictEqual(harness.isDiscordApi('https://discord.com/apix'), false);
+    assert.strictEqual(harness.isDiscordApi('https://discord.com/channels/1'), false);
+    assert.strictEqual(harness.isDiscordApi('https://cdn.example.com/api/x'), false);
   });
 
   it('classifies Discord sign-in pages and human checks, and nothing else', () => {
@@ -257,6 +277,8 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(harness.classifyFrameUrl('https://hooks.gg/login'), null);
     assert.strictEqual(harness.classifyFrameUrl('https://nothcaptcha.com/'), null);
     assert.strictEqual(harness.classifyFrameUrl('about:blank'), null);
+    assert.strictEqual(harness.classifyFrameUrl('https://discord.com./login'), 'signin');
+    assert.strictEqual(harness.classifyFrameUrl('https://hcaptcha.com./x'), 'challenge');
     assert.strictEqual(harness.classifyFrameUrl(''), null);
   });
 });
@@ -691,6 +713,20 @@ describe('walk-harness steps and stops', () => {
   });
 });
 
+describe('walk-harness header reads', () => {
+  it('stops a run whose base never answers the header read, within the step timeout', { skip: !TIMED && 'time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1' }, async () => {
+    state.hangRoot = true;
+    try {
+      const r = await harness.runWalk(opts(stepFile(ONE_STEP), { stepTimeout: 2 }), internal());
+      assert.strictEqual(r.status, 'stopped');
+      assert.match(r.stopReason.detail, /the header read timed out after 2 s/);
+      assert.deepStrictEqual(r.steps, []);
+    } finally {
+      state.hangRoot = false;
+    }
+  });
+});
+
 describe('the two-account access step file', () => {
   const ACCESS = path.join(HARNESS_DIR, 'steps', 'access-two-account.js');
   const MARK = 'access-marker-text';
@@ -750,13 +786,90 @@ describe('walk-harness write counter', () => {
     assert.deepStrictEqual(state.posts, ['POST 127.0.0.1/api/thing']);
   });
 
-  it('does not count a write to another origin', async () => {
+  const pageWrite = (target) => signedOutSteps(`{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).then((r) => r.status, () => 'blocked'), ${JSON.stringify(target)}); return { pass: true, observed: s }; } }, { id: 'after', run: async (c) => { await c.page.goto(c.url('/after-write')); return { pass: true }; } }`);
+  const WEBHOOK = 'https://discord.com/api/v10/webhooks/1/tok';
+
+  it('counts a write to another origin with its host, and lets it through', async () => {
     state.posts = [];
-    const f = signedOutSteps(`{ id: 'elsewhere', run: async (c) => { await c.page.goto(c.url('/')); const s = await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).then((r) => r.status, () => 'blocked'), 'http://localhost:${port}/api/other'); return { pass: true, observed: s }; } }`);
-    const r = await harness.runWalk(opts(f), internal());
+    const r = await harness.runWalk(opts(pageWrite(`http://localhost:${port}/api/other`)), internal());
     assert.strictEqual(r.steps[0].observed, 200);
-    assert.strictEqual(r.writes.count, 0);
+    assert.strictEqual(r.writes.count, 1);
+    assert.deepStrictEqual([r.writes.requests[0].host, r.writes.requests[0].via, r.writes.requests[0].aborted], ['localhost', 'browser', false]);
     assert.deepStrictEqual(state.posts, ['POST localhost/api/other']);
+  });
+
+  it('reads a production base written with a trailing dot as production and aborts its write', async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://hooks.gg.' }), internal());
+    assert.strictEqual(r.header.production, true);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(state.posts, []);
+  });
+
+  it('aborts a write to a second production host on a production run', async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(pageWrite('http://www.hooks.gg/api/thing'), { base: 'http://hooks.gg' }), internal());
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(r.steps.map((s) => s.result), ['STOPPED', 'NOT RUN']);
+  });
+
+  it('aborts a write on the production host a base redirects to', async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(signedOutSteps(WRITER), { base: 'http://www.hooks.gg' }), internal());
+    assert.strictEqual(r.header.served.url, 'http://hooks.gg/');
+    assert.strictEqual(r.header.production, true);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(state.posts, []);
+  });
+
+  it('aborts a write to a production host from a run on a local base', async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(pageWrite('http://HOOKS.gg/api/thing')), internal());
+    assert.strictEqual(r.header.production, false);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(state.posts, []);
+  });
+
+  it("aborts the site's write to Discord's API on a production run", async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(pageWrite(WEBHOOK), { base: 'http://hooks.gg' }), internal());
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.match(r.stopReason.detail, /Discord's API/);
+    assert.deepStrictEqual(state.posts, []);
+  });
+
+  it("counts a write to Discord's API off production and lets it through", async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(pageWrite(WEBHOOK)), internal());
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual([r.writes.count, r.writes.requests[0].host, r.writes.requests[0].aborted], [1, 'discord.com', false]);
+    assert.deepStrictEqual(state.posts, ['POST discord.com/api/v10/webhooks/1/tok']);
+  });
+
+  const nodeWrites = (target) => signedOutSteps(`{ id: 'node', run: async (c) => {
+      const out = [];
+      for (const call of [() => c.context.request.post(${JSON.stringify(target)}, { data: 'x' }), () => c.page.request.put(${JSON.stringify(target)}, { data: 'x' }), () => c.context.request.fetch(${JSON.stringify(target)}, { method: 'delete' })]) out.push(await call().then((r) => r.status(), (e) => e.message.slice(0, 60)));
+      return { pass: true, observed: out }; } }, { id: 'reads', run: async (c) => ({ pass: true, observed: (await c.context.request.get(${JSON.stringify(target)})).status() }) }`);
+
+  it("counts a step's Node-side writes off production and lets them through", async () => {
+    state.posts = [];
+    const target = `http://127.0.0.1:${port}/api/node`;
+    const r = await harness.runWalk(opts(nodeWrites(target)), internal());
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.steps[0].observed, [200, 200, 200]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'node', false], ['PUT', 'node', false], ['DELETE', 'node', false]]);
+    assert.deepStrictEqual(state.posts, ['POST 127.0.0.1/api/node', 'PUT 127.0.0.1/api/node', 'DELETE 127.0.0.1/api/node']);
+  });
+
+  it("refuses a step's Node-side write to a production host before it is sent", async () => {
+    state.posts = [];
+    const base = `http://127.0.0.2:${port}`;
+    const r = await harness.runWalk(opts(nodeWrites(`${base}/api/node`), { base }), internal({ productionHosts: ['127.0.0.2'] }));
+    assert.strictEqual(r.header.production, true);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(state.posts, []);
+    assert.strictEqual(r.writes.requests[0].via, 'node');
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {

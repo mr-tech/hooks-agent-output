@@ -11,6 +11,7 @@ const HERE = __dirname;
 const ESTATE = path.join(os.homedir(), '.claude', 'skills', 'discord-test-browser', 'test-estate.json');
 const KEPT_ACCOUNT = 'test account 1';
 const PRODUCTION_HOSTS = ['hooks.gg'];
+const DISCORD_HOSTS = ['discord.com', 'discordapp.com'];
 const MODES = ['signed-out', 'kept', 'second-account'];
 const CACHE_DIRS = ['Default/Cache', 'Default/Code Cache', 'Default/GPUCache', 'Default/DawnGraphiteCache', 'Default/DawnWebGPUCache', 'GPUPersistentCache'];
 const CHROME = '/usr/bin/google-chrome';
@@ -35,9 +36,14 @@ Headed runs use $DISPLAY, or :0 when it is unset.
 
 Before any step the run reads the session and stops when its state is not the one the step file declares
 for the mode. It stops, touching nothing more and taking no screenshot, when any frame shows a Discord
-login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand. Every
-non-GET request to the base URL's origin is counted and listed in the result; against production
-(${PRODUCTION_HOSTS.join(', ')}) the first one is aborted before it leaves the browser and fails the run.
+login or authorize page or a human check (hCaptcha, Cloudflare): the owner answers those, by hand.
+
+Writes: every non-GET the run makes is counted and listed with its host, from the browser to any origin
+and from a step's Node-side requests (context.request, page.request). A host is read lowercased with any
+trailing dot dropped. Any write to a production host (${PRODUCTION_HOSTS.join(', ')} or a subdomain) is aborted
+before it leaves, on any run, and fails the run. On a production run (the base, or where it lands after
+redirects, is a production host) a write to Discord's API (${DISCORD_HOSTS.join(', ')} or a subdomain, /api/...)
+is aborted too. Not seen: a WebSocket frame (Pusher), and a request a step makes outside Playwright.
 
 Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
 tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
@@ -94,9 +100,23 @@ function parseArgs(argv) {
   return opts;
 }
 
-function isProduction(base) {
-  const host = new URL(base).hostname;
-  return PRODUCTION_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+function hostOf(raw) {
+  try {
+    return new URL(raw).hostname.toLowerCase().replace(/\.+$/, '');
+  } catch {
+    return null;
+  }
+}
+
+function isProduction(url, hosts = PRODUCTION_HOSTS) {
+  const host = hostOf(url);
+  return !!host && hosts.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+function isDiscordApi(url) {
+  const host = hostOf(url);
+  if (!host || !DISCORD_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) return false;
+  return /^\/api(\/|$)/.test(new URL(url).pathname);
 }
 
 function checkPin(dir = HERE) {
@@ -175,13 +195,9 @@ function emptyCaches(profile) {
 }
 
 function classifyFrameUrl(raw) {
-  let u;
-  try {
-    u = new URL(raw);
-  } catch {
-    return null;
-  }
-  const host = u.hostname;
+  const host = hostOf(raw);
+  if (!host) return null;
+  const u = new URL(raw);
   if (host === 'hcaptcha.com' || host.endsWith('.hcaptcha.com') || host === 'challenges.cloudflare.com') return 'challenge';
   if (host === 'discord.com' || host.endsWith('.discord.com')) {
     if (/^\/(login|register)(\/|$)/.test(u.pathname)) return 'signin';
@@ -229,7 +245,8 @@ async function runWalk(opts, internal = {}) {
   const resolved = internal.profile !== undefined ? { profile: internal.profile, account: 'test override' } : resolveProfile(opts.mode, internal.estatePath);
   checkOut(opts.out);
   const resultPath = path.join(opts.out, 'result.json');
-  const production = isProduction(opts.base);
+  const prodHosts = [...PRODUCTION_HOSTS, ...(internal.productionHosts || [])];
+  let production = isProduction(opts.base, prodHosts);
   const result = {
     tool: 'walk-harness',
     review: REVIEW,
@@ -290,6 +307,7 @@ async function runWalk(opts, internal = {}) {
     context.close().catch(() => {});
   };
   const origin = opts.base;
+  let siteOrigin = origin;
 
   try {
     if (resolved.profile) {
@@ -299,39 +317,52 @@ async function runWalk(opts, internal = {}) {
       context = await browser.newContext(ctxOpts);
     }
 
-    await context.route(
-      (u) => u.origin === origin,
-      async (route) => {
-        const req = route.request();
-        if (req.method() === 'GET') return route.fallback();
-        const entry = { method: req.method(), url: req.url(), at: new Date().toISOString(), aborted: production };
-        result.writes.count += 1;
-        result.writes.requests.push(entry);
-        if (production) {
-          await route.abort('blockedbyclient');
-          return halt({ kind: 'production-write', detail: `${entry.method} ${entry.url} aborted: a write to production (OQ-4: no standing word on scripted production writes)` });
-        }
-        return route.fallback();
-      },
-    );
+    const guardWrite = (method, url, via) => {
+      const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));
+      const entry = { method, url, host: hostOf(url), via, at: new Date().toISOString(), aborted: blocked };
+      result.writes.count += 1;
+      result.writes.requests.push(entry);
+      if (!blocked) return null;
+      const what = isProduction(url, prodHosts) ? 'a write to production' : "a write to Discord's API on a production run";
+      return { kind: 'production-write', detail: `${method} ${url} aborted: ${what} (OQ-4: no standing word on scripted production writes)` };
+    };
+
+    await context.route('**/*', async (route) => {
+      const req = route.request();
+      if (req.method() === 'GET') return route.fallback();
+      const refusal = guardWrite(req.method(), req.url(), 'browser');
+      if (!refusal) return route.fallback();
+      await route.abort('blockedbyclient');
+      return halt(refusal);
+    });
+
+    const api = context.request;
+    const send = api.fetch.bind(api);
+    api.fetch = async (target, options = {}) => {
+      const isUrl = typeof target === 'string';
+      const method = (options.method || (isUrl ? 'GET' : target.method())).toUpperCase();
+      const url = new URL(isUrl ? target : target.url(), siteOrigin).href;
+      const refusal = method === 'GET' ? null : guardWrite(method, url, 'node');
+      if (refusal) {
+        halt(refusal);
+        throw new Error(`walk-harness refused: ${refusal.detail}`);
+      }
+      return send(target, options);
+    };
 
     const watch = (frame) => {
       const kind = classifyFrameUrl(frame.url());
       if (kind) halt({ kind, detail: `${kind === 'challenge' ? 'a human check' : 'a Discord sign-in page'} at ${frame.url().slice(0, 200)}` });
     };
-    const page = context.pages()[0] || (await context.newPage());
     context.on('page', (p) => p.on('framenavigated', watch));
     for (const p of context.pages()) p.on('framenavigated', watch);
-    const cdp = await context.newCDPSession(page);
-    result.header.browser = (await cdp.send('Browser.getVersion')).product;
-    await cdp.detach();
-
-    const probe = await context.newPage();
+    const page = context.pages()[0] || (await context.newPage());
+    let probe;
     const fetchIn = (p) =>
       probe.evaluate(async (u) => {
         const res = await fetch(u);
         return { status: res.status, url: res.url, text: await res.text() };
-      }, new URL(p, origin).href);
+      }, new URL(p, siteOrigin).href);
     const getJson = async (p) => {
       const res = await fetchIn(p);
       let body;
@@ -342,18 +373,26 @@ async function runWalk(opts, internal = {}) {
       }
       return { status: res.status, body };
     };
+    let session = null;
+    const readHeader = async () => {
+    const cdp = await context.newCDPSession(page);
+    result.header.browser = (await cdp.send('Browser.getVersion')).product;
+    await cdp.detach();
 
+    probe = await context.newPage();
     const landed = await probe.goto(`${origin}/api/auth/session`).catch((e) => ({ error: e }));
     if (landed.error) {
       result.header.served.status = `unreachable: ${String(landed.error.message).split('\n')[0]}`;
       setStop({ kind: 'unreachable', detail: `${origin} did not answer` });
     } else {
+      siteOrigin = new URL(probe.url()).origin;
       const root = await fetchIn('/');
       result.header.served.url = root.url;
       result.header.served.status = root.status;
+      production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);
+      result.header.production = production;
     }
 
-    let session = null;
     if (!stop) {
       const s = await getJson('/api/auth/session');
       result.header.signIn.status = s.status;
@@ -367,6 +406,8 @@ async function runWalk(opts, internal = {}) {
         setStop({ kind: 'sign-in-state', detail: `the profile is ${result.header.signIn.state}; the step file declares ${step.signedIn ? 'signed-in' : 'signed-out'} for mode ${opts.mode}` });
       }
     }
+    };
+    await withTimeout(readHeader(), opts.stepTimeout, 'the header read');
 
     const ctx = {
       page,
@@ -456,7 +497,7 @@ async function main(argv) {
   return result.status === 'pass' ? 0 : 1;
 }
 
-module.exports = { REVIEW, USAGE, Refusal, parseArgs, isProduction, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
+module.exports = { REVIEW, USAGE, Refusal, parseArgs, hostOf, isProduction, isDiscordApi, checkPin, resolveProfile, profileHolder, emptyCaches, classifyFrameUrl, loadStepFile, runWalk, main };
 
 if (require.main === module) {
   main(process.argv.slice(2)).then(
