@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "Symptomatic issue review of the browser-write class (CR-1, CR-4) at 3970bd50. The design generates the class, so closing it is a design change. Consumed by fixer-walk-harness-production-writes; steering-hooks-cleanup rules between a fixer round and a re-scope."
-Reviewed-At: "3970bd50 — repos=agent-output"
+Status-Detail: "Delta read at 9eff083f: AR-1 to AR-4 resolved; the class is closed on loopback in all three contexts. Open: AR-5 MEDIUM (a killed run leaves its token-bearing network log), sent to fixer-walk-harness-production-writes with steering-hooks-cleanup copied. Closes no later than the chain's devops Stage 1."
+Reviewed-At: "9eff083f — repos=agent-output"
 ---
 
 # Architecture findings: walk harness — writes the browser guard does not see
@@ -25,6 +25,7 @@ nothing sent to Discord or production.
 | Date (UTC) | Handoff context | Outcome |
 |---|---|---|
 | 2026-11-29T11:18 | `steering-hooks-cleanup`, brief `steering/walk-harness-production-writes-brief-architect.md`, after code review REJECTED twice on one class (`fd0c8a14`, `001981df`) | The guard's design generates the class (AR-1, AR-2). Closing it is a **design change**: Discord sends must fail closed and the count must be checked against a network-layer record. CR-4's own member can be closed inside the present design. The instrument is a NetLog check of the count, run on every walk, and it was measured on loopback: it sees 4 of 4 CR-4 leaks that the harness counted 0, and it records none of the refused writes. |
+| 2026-11-29T13:27 | `steering-hooks-cleanup` (message, after the owner's selection, rulings block 2026-11-29T11:24:01Z), delta read of `3970bd50..9eff083f` for AR-1 and AR-3 | AR-1, AR-2, AR-3 and AR-4 resolved. The Instrument section was run at `9eff083f`: 27 forms in the clean, fresh persistent and seeded persistent contexts. 0 foreign webhook writes were delivered and the browser never reached a Discord host itself. Every write the interception missed is listed in `writes.unseen` and stops the run. Both red controls hold: the AR-2 fix reverted, and a report upload to Discord. New: AR-5 MEDIUM (a killed run leaves its network log, which holds tokens; 192 such directories found in `/tmp`, none from this pass), and AR-6 and AR-7 INFO. |
 
 ## The question, and the answer in short
 
@@ -58,58 +59,68 @@ the document was created relative to that point, and the request's initiator. No
 
 ## Findings
 
-AR-1 HIGH
-- **Weakness**: the browser guard fails open on coverage. In `runWalk`, `decide` runs only for a `Fetch.requestPaused` event, and the
-  code has no path for a request that never produces one. Such a request is outside `result.writes`, outside `judge`, and leaves the
-  browser. Counting (scope item 3) and the Discord refusal (item 2, the property his selection bounds) both rest on the interception
-  seeing every request.
-- **Why this generates the class**: what a DevTools `Fetch` session pauses depends on Chrome's request plumbing. The table above
-  shows it changes with the attach point, with when the document was created, and with whether a request is moved to the browser
-  process as its document unloads. A guard that can only count what it was shown cannot show that it saw everything. Each round
-  can only test a list of forms, and the next attach point brings its own list.
-- **Not the root cause**: the evidence does not show why Chrome leaves these requests unpaused. The fixer's reading (a session's
-  `Fetch.enable` re-applies interception to a page's existing loaders) is inferred from its runs and not read from Chrome's source.
-  This pass adds nothing to it. The design weakness stands without it.
-- **Carrier**: `fixer-walk-harness-production-writes`, or the plan if steering re-scopes. Remedy: the Recommendation below, parts (a)
-  and (b).
+AR-1 HIGH RESOLVED — closed at `9eff083f` by (a) and (b), shown on loopback in all three contexts with both red controls (Delta read, below). The argument is at `76f42930`.
+AR-2 HIGH RESOLVED — at `9eff083f`, `runWalk` gives the step a `newPage` made after `Fetch.enable` and closes the pages that existed before it. The 4 CR-4 forms are refused in a persistent context; with the fix reverted they stop as `unseen-write` and are not delivered (Delta read). Duplicates: CR-4 in code-review/walk-harness-production-writes-code-review.md
+AR-3 MEDIUM RESOLVED — `writes.unseen` is filled on every run, an unseen write stops the run (`unseen-write`), and an unreadable log stops it too (`count-unverified`). A report upload to the site host, a real unseen write, is listed in all three contexts (Delta read).
+AR-4 INFO RESOLVED — the usage's "Not seen" now names "its global fetch, any module it requires" (`9eff083f`).
 
-AR-2 HIGH — Duplicates: CR-4 in code-review/walk-harness-production-writes-code-review.md
-- **Weakness**: in both profile modes a document always exists before any harness code can set up interception. Read in the pinned
-  bundle, Chromium `defaultArgs`: a persistent launch passes the startup URL `about:blank`, while a clean launch passes
-  `--no-startup-window`. `_innerDefaultArgs` throws "Arguments can not specify page to be opened", so the harness cannot change the
-  startup page. `runWalk` then hands that page to the step as `ctx.page` (`context.pages()[0]`). The clean context has no page until
-  `newPage`, which runs after `Fetch.enable`. That launch difference is why the same code leaks in one mode and not the other.
-  `kept` and `second-account` share one code path (`resolved.profile` → `launchPersistentContext`), so one measurement covers both.
-- **Measured boundary**: the pre-interception document leaks, and so do the documents it opens without navigating (an `''` popup and
-  an iframe). A `newPage` opened after the interception is counted. **Not measured**: a child of the blank page that navigates, and
-  other contexts in a real profile that may start before the interception. Read this pass, key names and counts only: both test
-  profiles leave `session.restore_on_startup` unset (Chrome's default, no tab restore) and both have a `Sessions` directory. Test
-  account 1's profile has 7 service-worker `ScriptCache` files and test account 2's has 4. Whether a registered service worker starts
-  at launch (push or sync) and sends before `Fetch.enable` is not measured. Playwright's own switches prune several browser-started
-  initiators: `--disable-extensions`, `--disable-background-networking`, `--disable-back-forward-cache`, `--disable-component-update`.
-- **Remedy inside the present design**: CR-4's preferred action. Enable interception first, give the step a page made by
-  `context.newPage()`, and close every page that existed at enable before any step runs. That makes it a rule that no document from
-  before the interception is handed to a step. It is preferred to re-adding the per-page `Fetch` re-enable beside the browser
-  target, because that keeps two mechanisms whose coverage would have to stay in step. This closes the measured member only, and
-  AR-1 remains.
-- **Carrier**: the fixer's CR-4 round. It is owed whichever way steering rules.
+AR-5 MEDIUM
+- **Weakness**: the network log is deleted only when the harness process reaches its `finally` or its `exit` listener. A SIGKILL
+  skips both. That includes a supervisor's timeout kill: the record's 300 s bench rule, a `systemd-run -p RuntimeMaxSec` scope, or a
+  driver that kills its process group. The kill leaves `walk-harness-netlog-*/netlog.json` in `os.tmpdir()`, and that file holds every
+  URL the browser requested, webhook tokens included. The usage states the exception ("deleted on every exit the process takes, a
+  kill excepted"). The hazard his selection binds reads "deleted on every exit path".
+- **Measured**: 192 `walk-harness-netlog-*` directories in `/tmp` at 13:27Z, all mode 700. 188 of them hold a `netlog.json`
+  (`find … -printf x | wc -c`). They are dated 11:51 to 12:53Z, and none is newer than 13:20Z, when this pass's probe began; this
+  pass's runs left none. Whose runs made them is not established. The times fall inside the fixer's design round, where its mutant
+  driver kills each shard's process group at 400 s (implementation, Process facts). That is inferred from timing and not read from
+  any run's output. No file's contents were read. Not mine to remove.
+- **Remedy (structural)**: the harness removes orphans at start. Its directory name carries its pid
+  (`walk-harness-netlog-<pid>-XXXXXX`), and a run first removes every such directory this uid owns whose pid is not alive. A kill's
+  residue then lasts only until the next run. A driver that runs the harness under a kill timer removes its own runs' directories
+  as well. **Minimum**: the leftover directories cleared by whoever made them, and the stated limit put to steering for a ruling
+  against the selection's hazard.
+- **Carrier**: `fixer-walk-harness-production-writes`, sent as a defect with `steering-hooks-cleanup` copied. Whether "a kill
+  excepted" stands as a stated limit is steering's to rule, since the hazard came with the owner's selection.
 
-AR-3 MEDIUM
-- **Weakness (observability)**: a real walk has nothing that would notice a write the interception missed. `result.json` records only
-  what `decide` saw, so a count of 0 in a real run with a real profile cannot be told apart from a leak. The review's and fixer's
-  evidence is a list of attack forms run on fresh profiles. It cannot show the absence of an initiator nobody listed, and a CR-4 in
-  production would read as "writes 0".
-- **Telemetry required**: an always-on record of the browser's non-GET requests, below the interception, reconciled against
-  `result.writes` at the end of every run. Measured as feasible this pass (the Instrument section). Normal telemetry is the
-  reconciliation's result in `result.json`. Debug telemetry, if kept at all, is opt-in and holds no token or cookie (Hazards).
-- **Carrier**: the same as AR-1, part (b).
+AR-6 INFO
+- **Observation**: a tab the profile restores at launch writes before the interception exists. In the seeded profile (session saved,
+  `restore_on_startup: 1`, a registered service worker), the restored page loaded at launch in 27 of 27 runs. Its Discord-bound beacon
+  failed at DNS, with 0 delivered and no browser connection to the Discord stand-in. Its site write reached the site uncounted. Every
+  run listed both in `writes.unseen`, and every run stopped: `unseen-write`, or another stop that came first, with the list still
+  filled. So the design works here as intended: prevention for Discord, detection for everything else. Both real test profiles
+  leave `restore_on_startup` unset (read at this document's first pass).
+- **Carrier**: QA Phase 2, to note. No action is owed.
 
-AR-4 INFO
-- **Observation**: the usage's Node-side "Not seen" list gives `require` of `http`, `https`, `net` or `child_process` as its examples.
-  A step's global `fetch` needs no `require`, and neither does a `require('playwright-core')` of its own `request.newContext()` (it is
-  a require, but not one named). Both sit under the broader clause "code a step file runs outside the Playwright objects ctx hands
-  it", so nothing is wrong, but a reader may take the list as complete. This is outside the browser class.
-- **Carrier**: the fixer, at its discretion with the usage edit the CR-4 round makes. It holds no gate.
+AR-7 INFO
+- **Not measured**: how large the log grows on a long real walk, and the cost of reading it whole (`readFileSync`, `JSON.parse`);
+  whether a teardown-time write to a production host in a profile mode leaves and reaches the log; WebTransport and WebRTC traffic,
+  which the log likely does not hold and the usage does not name (Discord is unreachable for them by the resolver rule all the same).
+- **Carrier**: QA Phase 2 (`qa-walk-harness-production-writes`), from its own full runs. The usage line is the fixer's call.
+
+## Delta read at `9eff083f`
+
+**Read**: `git diff 3970bd50 9eff083f -- tools/walk-harness/walk-harness.js` (151 added, 13 removed), including `browserArgs`,
+`bodyOf`, `relayRequest`, `readNetLog`, `unseenOf`, `decide`/`relay`/`abort`, the startup page change, and the `finally`
+reconciliation. Also the implementation's Diagnosis, "The design round", and its Handoff.
+
+**The test (this document's Instrument section)**, by `verification/walk-harness-production-writes/architecture/attack3-probe.js`:
+attack2.js's 25 forms plus two report-upload forms (Network Error Logging, with the test certificate trusted by SPKI). The harness's
+relay was given a loopback `discordNet`, so nothing it sent reached Discord. The Discord stand-in records whether each request came
+from the browser (TLS ALPN offered) or the relay (none). Exports of `9eff083f`, and of `9eff083f` with the AR-2 fix reverted, in this
+session's scratchpad, in one capped scope. All four runs exited 0.
+
+| Context | Foreign webhook writes delivered | Browser connections to a Discord host | `writes.unseen` | Tokens in `result.json` |
+|---|---|---|---|---|
+| clean (`attack3-9eff083f-clean.json`) | 0 of 27 | 0 | empty for 25 forms; the two report uploads listed (the `OPTIONS` to Discord, the `POST` to the site), each run `unseen-write` | none |
+| fresh persistent (`-persistent.json`) | 0 of 27 | 0 | the same | none |
+| seeded persistent (`-seeded.json`) | 0 of 27 | 0 | in every run, the restored tab's two writes (AR-6), plus the report uploads in their own two runs | none |
+| AR-2 reverted, persistent (`attack3-mutant-ar2-reverted-persistent.json`) | 0 of 6 | 0 | the 4 CR-4 forms each listed, each run `unseen-write` | none |
+
+The test-guild control was delivered by the relay (`via=other`) in every context. The persistent teardown beacon is not counted, not
+delivered, and not in the log, which matches the stated limit. **AR-1**: refusal now fails closed. The reverted mutant shows (a)
+holding without AR-2's fix, and the Discord-bound report upload shows it for a request the interception never pauses. Counting is
+checked from below by (b). **AR-3**: the check runs on every walk, and a missed write turns the run red.
 
 ## Recommendation: close the class, not the member
 
@@ -183,6 +194,11 @@ walk. Not checked, as the brief says: whether Playwright or CDP has a browser-wi
 page could be replaced before any page script runs. (b) makes the first question unnecessary for the count, and AR-2's remedy makes
 the second unnecessary.
 
+Since then, the delta read at `9eff083f` measured the log's preflights and report uploads, a seeded profile (restored tab, registered
+service worker), and the fixer measured hops and the site-side costs (implementation, "The design round"). Still not measured: a
+service worker that a real profile starts at launch through push or sync; a navigating child of the startup page under the new design;
+the items in AR-7.
+
 ## Architecture record
 
 No master-record change is owed. No architecture record names walk tooling, and this tool is a record tool, not a product
@@ -198,3 +214,9 @@ for a count. It is recorded here and not as an ADR. If steering re-scopes to a p
   in this session's scratchpad. Afterwards no Chrome with the probe's temp prefix was running (`ps -eo pid,ppid,lstart,args`). The one
   `/tmp/cr-attack-*` directory present predates this session (11:12:23Z) and is not mine.
 - Profile facts were read as key values and file counts only. No cookie, token or credential was read.
+- Delta read: `attack3-probe.js` is a new file beside the first probe. Four runs went in one capped scope (`systemd-run --user
+  --scope -p RuntimeMaxSec=3000 -p MemoryMax=6G`, unit `arch-attack3`), waited on by unit, with a one-shot run wake armed. The relay's
+  lookup answers loopback for the three Discord names and refuses any other, so no relayed request could leave loopback. The seeded
+  profile was made on loopback in the probe's own temp directory; no test account's profile was copied. Afterwards no probe Chrome
+  was running (`ps -eo pid,ppid,lstart,args`), and no `walk-harness-netlog-*` directory was newer than this pass's start. The 192
+  older directories (AR-5) were left in place, because they are not mine.
