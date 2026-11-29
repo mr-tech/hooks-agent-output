@@ -498,8 +498,9 @@ async function runWalk(opts, internal = {}) {
   };
 
   try {
-    sweepNetLogs(os.tmpdir(), internal.uid === undefined ? process.getuid() : internal.uid);
-    netLogDir = fs.mkdtempSync(path.join(os.tmpdir(), `${NET_LOG_PREFIX}${process.pid}-`));
+    const tmpRoot = internal.tmpDir || os.tmpdir();
+    sweepNetLogs(tmpRoot, internal.uid === undefined ? process.getuid() : internal.uid);
+    netLogDir = fs.mkdtempSync(path.join(tmpRoot, `${NET_LOG_PREFIX}${process.pid}-`));
     process.on('exit', dropNetLog);
     launch.args = browserArgs(internal.chromeArgs, discordHosts, path.join(netLogDir, 'netlog.json'));
     if (resolved.profile) {

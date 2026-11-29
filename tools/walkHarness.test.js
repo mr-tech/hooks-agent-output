@@ -1387,7 +1387,8 @@ describe('walk-harness write counter', () => {
       return null;
     };
     const wait = stepFile(`module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [{ id: 'wait', run: async (c) => { await c.page.goto(c.url('/')); await new Promise((r) => setTimeout(r, 60000)); return { pass: true }; } }] };`);
-    const killed = spawn(process.execPath, [HARNESS, '--steps', wait, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', freshOut(), '--step-timeout', '90'], { detached: true, stdio: 'ignore' });
+    const own = fs.mkdtempSync(path.join(tmp, 'own-tmp-'));
+    const killed = spawn(process.execPath, [HARNESS, '--steps', wait, '--base', `http://127.0.0.1:${port}`, '--mode', 'signed-out', '--out', freshOut(), '--step-timeout', '90'], { detached: true, stdio: 'ignore', env: { ...process.env, TMPDIR: own } });
     const gone = new Promise((r) => killed.once('exit', r));
     let log = null;
     for (const deadline = Date.now() + 60000; !log && Date.now() < deadline; ) {
@@ -1406,14 +1407,14 @@ describe('walk-harness write counter', () => {
     await gone;
     const killedDir = log && path.dirname(log);
     const sleeper = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)'], { stdio: 'ignore' });
-    const liveDir = fs.mkdtempSync(path.join(os.tmpdir(), `walk-harness-netlog-${sleeper.pid}-`));
-    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-netlog-1-'));
+    const liveDir = fs.mkdtempSync(path.join(own, `walk-harness-netlog-${sleeper.pid}-`));
+    const rootDir = fs.mkdtempSync(path.join(own, 'walk-harness-netlog-1-'));
     try {
-      const left = !!killedDir && fs.existsSync(killedDir);
+      const left = !!killedDir && path.dirname(killedDir) === own && fs.existsSync(killedDir);
       const look = () => signedOutSteps(`{ id: 'look', run: async () => { const log = require(${JSON.stringify(OWN_NET_LOG)})(); return { pass: true, observed: log && require('node:path').basename(require('node:path').dirname(log)) }; } }`);
-      const other = await harness.runWalk(opts(look()), internal({ uid: process.getuid() + 1 }));
+      const other = await harness.runWalk(opts(look()), internal({ tmpDir: own, uid: process.getuid() + 1 }));
       const keptForOther = !!killedDir && fs.existsSync(killedDir);
-      const r = await harness.runWalk(opts(look()), internal());
+      const r = await harness.runWalk(opts(look()), internal({ tmpDir: own }));
       const named = new RegExp(`^walk-harness-netlog-${process.pid}-[A-Za-z0-9]{6}$`);
       assert.deepStrictEqual(
         [left, other.status, keptForOther, r.status, !!killedDir && fs.existsSync(killedDir), fs.existsSync(liveDir), fs.existsSync(rootDir), named.test(r.steps[0].observed)],
@@ -1421,7 +1422,7 @@ describe('walk-harness write counter', () => {
       );
     } finally {
       sleeper.kill();
-      for (const d of [killedDir, liveDir, rootDir]) if (d) fs.rmSync(d, { recursive: true, force: true });
+      fs.rmSync(own, { recursive: true, force: true });
     }
   });
 
