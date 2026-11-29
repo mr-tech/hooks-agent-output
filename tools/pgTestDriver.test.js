@@ -125,6 +125,8 @@ const path = require('node:path');
 const FAKE = ${JSON.stringify(fake)};
 fs.appendFileSync(FAKE + '/pnpm.log', JSON.stringify({ argv: process.argv.slice(2), cwd: process.cwd() }) + '\\n');
 if (JSON.parse(fs.readFileSync(FAKE + '/pnpm.json', 'utf8')).hang) {
+  const grandchild = require('node:child_process').spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });
+  fs.writeFileSync(FAKE + '/pnpm.grandchild', String(grandchild.pid));
   fs.writeFileSync(FAKE + '/pnpm.started', String(process.pid));
   setInterval(() => {}, 1000);
   return;
@@ -335,18 +337,18 @@ describe('pg-test-driver staging', () => {
     assert.deepStrictEqual(record.removed, { id: null, dockerRunStarted: true });
   });
 
-  it('leaves no child it started alive after it exits on a signal', async () => {
+  it('leaves no child it started, nor that child\'s own child, alive after it exits on a signal', async () => {
     configure(world, { pnpm: { hang: true } });
     const { child, exited } = spawnTool(world);
     const started = path.join(world.fake, 'pnpm.started');
     await untilExists(started);
-    const pnpmPid = Number(fs.readFileSync(started, 'utf8'));
+    const pids = [Number(fs.readFileSync(started, 'utf8')), Number(fs.readFileSync(path.join(world.fake, 'pnpm.grandchild'), 'utf8'))];
     child.kill('SIGTERM');
     const { code } = await exited;
-    const left = alive(pnpmPid);
-    if (left) process.kill(pnpmPid, 'SIGKILL');
+    const left = pids.filter(alive);
+    for (const pid of left) process.kill(pid, 'SIGKILL');
     assert.strictEqual(code, 143);
-    assert.strictEqual(left, false);
+    assert.deepStrictEqual(left, []);
   });
 
   it('refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call', () => {
@@ -470,6 +472,7 @@ describe('pg-test-driver staging', () => {
       ['--sha', 'f'.repeat(40)],
       ['--test', path.join(world.root, 'absent.pg.test.ts')],
       ['--test', `${world.caseFile}:../escaped.pg.test.ts`],
+      ['--test', `${world.caseFile}:${path.join(world.root, 'absolute.pg.test.ts')}`],
     ]) {
       configure(world, {});
       const args = toolArgs(world, scratch('pgtd-out-'));
