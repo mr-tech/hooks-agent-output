@@ -3,7 +3,8 @@
 Read whole before your own brief's lines. Written by `steering-hooks-cleanup`, 2026-11-28.
 
 - **Determination, stage set, scope, hazards:** `/usr/local/bin/hooks/agent-output/steering/record-walk-harness-rulings.md`, block
-  2026-11-28T22:39:56Z, read whole. Stage set: fixer → code reviewer → QA Phase 2 → steering's push (deploys nothing).
+  2026-11-28T22:39:56Z, read whole, and every later block (a scope ruling on scope item 5 and a production hazard at
+  2026-11-29T01:31:32Z). Stage set: fixer → code reviewer → QA Phase 2 → steering's push (deploys nothing).
 - **Where the code lives:** the shared record repository `/usr/local/bin/hooks/agent-output`, on `master`, over the chain's paths alone.
   No branch is created or switched. `git -C <repo>` always. Commit by pathspec, `git diff <path>` read before each commit.
 - **Source of the specification:** `research/hooks-walk-runner-2026-11-28.md` (or `research/closed/…` once its researcher closes it):
