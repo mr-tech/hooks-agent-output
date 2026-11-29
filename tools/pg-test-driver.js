@@ -1,6 +1,6 @@
 'use strict';
 
-const REVIEW = 'pending review at the Handoff-At of implementation/pg-test-driver-implementation.md';
+const REVIEW = 'reviewed';
 
 const fs = require('node:fs');
 const os = require('node:os');
