@@ -1,0 +1,36 @@
+disposition	critical	high	moderate	low	keys
+ABSENT	0	5	11	2	18
+CONDITIONAL	0	2	0	0	2
+UNLOADED	2	14	4	2	22
+UNLOADED 0.21.4; ABSENT 1.6.2	0	6	8	1	15
+UNLOADED 0.21.4; CONDITIONAL 1.6.2	0	3	3	0	6
+UNLOADED 7.2.4; ABSENT 7.5.4	1	5	5	0	11
+All	3	35	31	5	74
+
+module	disposition	keys
+@grpc/grpc-js	ABSENT	4
+@protobufjs/utf8	ABSENT	1
+axios	ABSENT	8
+axios	CONDITIONAL	2
+axios	UNLOADED	2
+axios	UNLOADED 0.21.4; ABSENT 1.6.2	15
+axios	UNLOADED 0.21.4; CONDITIONAL 1.6.2	6
+basic-ftp	UNLOADED	7
+follow-redirects	ABSENT	3
+ip	UNLOADED	2
+pm2	ABSENT	1
+protobufjs	ABSENT	1
+protobufjs	UNLOADED	1
+protobufjs	UNLOADED 7.2.4; ABSENT 7.5.4	11
+semver	UNLOADED	1
+systeminformation	UNLOADED	9
+
+keys with a CONDITIONAL or REACHED version:
+axios|GHSA-35jp-ww65-95wh	high	CONDITIONAL
+axios|GHSA-3g43-6gmg-66jw	high	UNLOADED 0.21.4; CONDITIONAL 1.6.2
+axios|GHSA-6chq-wfr3-2hj9	high	UNLOADED 0.21.4; CONDITIONAL 1.6.2
+axios|GHSA-898c-q2cr-xwhg	moderate	UNLOADED 0.21.4; CONDITIONAL 1.6.2
+axios|GHSA-fvcv-3m26-pcqx	moderate	UNLOADED 0.21.4; CONDITIONAL 1.6.2
+axios|GHSA-mmx7-hfxf-jppx	moderate	UNLOADED 0.21.4; CONDITIONAL 1.6.2
+axios|GHSA-pf86-5x62-jrwf	high	UNLOADED 0.21.4; CONDITIONAL 1.6.2
+axios|GHSA-q8qp-cvcw-x6jj	high	CONDITIONAL

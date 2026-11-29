@@ -1,0 +1,35 @@
+advisories naming prototype pollution (title or CWE-1321): 25
+axios|GHSA-35jp-ww65-95wh	high	1.6.2	(one of the 74)	axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in `config.proxy
+axios|GHSA-3g43-6gmg-66jw	high	0.21.4	(one of the 74)	axios Vulnerable to Credential Theft and Response Hijacking via Prototype Pollution Gadget
+axios|GHSA-3w6x-2g7m-8v23	moderate	1.6.2	(one of the 74)	Axios: Invisible JSON Response Tampering via Prototype Pollution Gadget in `parseReviver`
+axios|GHSA-43fc-jf86-j433	high	0.21.4	(one of the 74)	Axios is Vulnerable to Denial of Service via __proto__ Key in mergeConfig
+axios|GHSA-6chq-wfr3-2hj9	high	0.21.4	(one of the 74)	Axios: Header Injection via Prototype Pollution
+axios|GHSA-7q8q-rj6j-mhjq	moderate	1.6.2	(one of the 74)	Axios: Nested axios option objects can consume polluted prototype values
+axios|GHSA-898c-q2cr-xwhg	moderate	0.21.4	(one of the 74)	axios has DoS & Header Injection via Prototype Pollution Read-Side Gadgets in axios merge 
+axios|GHSA-9fr6-4gfg-395g	moderate	1.6.2	(one of the 74)	Axios: Prototype-Pollution Gadget in the Default Instance Allows Inherited Object.prototyp
+axios|GHSA-j8rh-479h-cp32	moderate	1.6.2	(one of the 74)	Axios: Header Injection via Inherited headers After Minimal Interceptor
+axios|GHSA-mmx7-hfxf-jppx	moderate	0.21.4	(one of the 74)	Axios: Prototype pollution gadgets can alter axios request construction
+axios|GHSA-pf86-5x62-jrwf	high	0.21.4	(one of the 74)	Axios: Prototype Pollution Gadgets - Response Tampering, Data Exfiltration, and Request Hi
+axios|GHSA-q8qp-cvcw-x6jj	high	1.6.2	(one of the 74)	Axios has prototype pollution read-side gadgets in HTTP adapter that allow credential inje
+axios|GHSA-w9j2-pvgh-6h63	moderate	0.21.4	(one of the 74)	Axios: Authentication Bypass via Prototype Pollution Gadget in `validateStatus` Merge Stra
+axios|GHSA-xx6v-rp6x-q39c	moderate	0.21.4	(one of the 74)	Axios: XSRF Token Cross-Origin Leakage via Prototype Pollution Gadget in `withXSRFToken` B
+basic-ftp|GHSA-5pm8-86m8-9m6r	moderate	5.0.3	(one of the 74)	basic-ftp: Uncaught TypeError in MLSD directory-listing parser via __proto__ fact name cau
+fast-loops|GHSA-3q56-9cc2-46j4	high	1.1.3	ABSENT	robinweser fast-loops vulnerable to prototype pollution
+immutable|GHSA-wf6x-7x77-mvgw	high	4.1.0	BUILD	Immutable is vulnerable to Prototype Pollution
+js-cookie|GHSA-qjx8-664m-686j	high	3.0.5,2.2.1	ABSENT	JavaScript Cookie: Per-instance prototype hijack in assign() enables cookie-attribute inje
+lodash|GHSA-xxjr-mmjv-4gpg	moderate	4.17.21	ABSENT	Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functi
+picomatch|GHSA-3v7f-55p6-f55p	moderate	2.3.1	BUILD	Picomatch: Method Injection in POSIX Character Classes causes incorrect Glob Matching
+protobufjs|GHSA-75px-5xx7-5xc7	high	7.5.4,7.2.4	(one of the 74)	protobuf.js: Code generation gadget after prototype pollution
+protobufjs|GHSA-fx83-v9x8-x52w	moderate	7.5.4,7.2.4	(one of the 74)	protobuf.js: Prototype injection in generated message constructors
+protobufjs|GHSA-h755-8qp9-cq85	critical	7.2.4	(one of the 74)	protobufjs Prototype Pollution vulnerability
+protobufjs|GHSA-jvwf-75h9-cwgg	high	7.5.4,7.2.4	(one of the 74)	protobuf.js: Process-wide denial of service through unsafe option paths
+systeminformation|GHSA-7648-jmwf-vw7j	moderate	5.21.18	(one of the 74)	systeminformation has prototype pollution in `networkStats()` via the interface name
+ws GHSA-3h5v-q93c-6h6q [["8.13.0",[".>@vercel/functions>ws"]]]
+ws GHSA-3h5v-q93c-6h6q [["7.5.9",[".>@next/bundle-analyzer>webpack-bundle-analyzer>ws"]],["7.4.6",[".>paracord>pm2>@pm2/agent>ws"]]]
+ws GHSA-58qx-3vcg-4xpx [["8.13.0",[".>@vercel/functions>ws"]]]
+ws GHSA-96hv-2xvq-fx4p [["8.13.0",[".>@vercel/functions>ws"]]]
+ws GHSA-96hv-2xvq-fx4p [["7.5.9",[".>@next/bundle-analyzer>webpack-bundle-analyzer>ws"]],["7.4.6",[".>paracord>pm2>@pm2/agent>ws"]]]
+form-data GHSA-fjxv-7rqg-78g4 [["4.0.0",[".>form-data"]]]
+form-data GHSA-fjxv-7rqg-78g4 [["3.0.1",[".>pusher>@types/node-fetch>form-data"]]]
+form-data GHSA-hmw2-7cc7-3qxx [["4.0.0",[".>form-data"]]]
+form-data GHSA-hmw2-7cc7-3qxx [["3.0.1",[".>pusher>@types/node-fetch>form-data"]]]
