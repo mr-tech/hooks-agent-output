@@ -190,6 +190,37 @@ function opts(steps, extra = {}) {
   return { steps, base: `http://127.0.0.1:${port}`, mode: 'signed-out', out: freshOut(), params: {}, headed: false, stepTimeout: 20, ...extra };
 }
 
+function ownNetLog() {
+  const fs = require('node:fs');
+  const parent = {};
+  for (const p of fs.readdirSync('/proc')) {
+    if (!/^\d+$/.test(p)) continue;
+    try {
+      const stat = fs.readFileSync(`/proc/${p}/stat`, 'utf8');
+      parent[p] = stat.slice(stat.lastIndexOf(')') + 2).split(' ')[1];
+    } catch {
+      continue;
+    }
+  }
+  const under = (p) => {
+    for (let q = parent[p]; q && q !== '0'; q = parent[q]) if (q === String(process.pid)) return true;
+    return false;
+  };
+  for (const p of Object.keys(parent).filter(under)) {
+    let argv = '';
+    try {
+      argv = fs.readFileSync(`/proc/${p}/cmdline`, 'utf8').split('\0').join(' ');
+    } catch {
+      continue;
+    }
+    const m = /--log-net-log=(\S+)/.exec(argv);
+    if (m) return m[1];
+  }
+  return null;
+}
+const OWN_NET_LOG = path.join(tmp, 'own-net-log.js');
+fs.writeFileSync(OWN_NET_LOG, `module.exports = ${ownNetLog.toString()};\n`);
+
 const loopbackLookup = (host, options, cb) => (options && options.all ? cb(null, [{ address: '127.0.0.1', family: 4 }]) : cb(null, '127.0.0.1', 4));
 const internal = (extra = {}) => ({ chromeArgs: chromeArgs(), estatePath: ESTATE_FIXTURE, discordApi: `http://127.0.0.1:${port}/discord-api/v10`, discordNet: { lookup: loopbackLookup, ports: { 'https:': tlsPort }, ca: tlsCert }, ...extra });
 
@@ -1304,32 +1335,30 @@ describe('walk-harness write counter', () => {
   });
 
   it('keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops', async () => {
-    const logDirs = () => fs.readdirSync(os.tmpdir()).filter((d) => d.startsWith('walk-harness-netlog-'));
     const seen = [];
     for (const target of ['/api/thing', `https://discord.com/api/v10/channels/5/messages`]) {
-      const before = new Set(logDirs());
       const f = signedOutSteps(`{ id: 'look', run: async (c) => {
-        const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
-        const dirs = fs.readdirSync(os.tmpdir()).filter((d) => d.startsWith('walk-harness-netlog-') && !${JSON.stringify([...before])}.includes(d));
-        const found = dirs.map((d) => [d, (fs.statSync(path.join(os.tmpdir(), d)).mode & 0o777).toString(8), fs.readdirSync(path.join(os.tmpdir(), d))]);
+        const fs = require('node:fs'); const path = require('node:path');
+        const log = require(${JSON.stringify(OWN_NET_LOG)})();
+        const dir = log && path.dirname(log);
         await c.page.goto(c.url('/')); await c.page.evaluate((u) => fetch(u, { method: 'POST', body: 'x' }).catch(() => {}), ${JSON.stringify(target)});
-        return { pass: true, observed: found }; } }`);
+        return { pass: true, observed: dir && [dir, (fs.statSync(dir).mode & 0o777).toString(8), fs.readdirSync(dir)] }; } }`);
       const o = opts(f);
       const r = await harness.runWalk(o, internal());
-      const found = r.steps[0].observed || [];
-      seen.push([r.status, found.map(([, mode, files]) => [mode, files]), found.filter(([d]) => fs.existsSync(path.join(os.tmpdir(), d))).length, fs.readdirSync(o.out).filter((x) => !x.endsWith('.png')), found.some(([d]) => JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(o.out, 'result.json'), 'utf8')), steps: null }).includes(d))]);
+      const [dir, mode, files] = r.steps[0].observed || [];
+      const header = JSON.stringify({ ...JSON.parse(fs.readFileSync(path.join(o.out, 'result.json'), 'utf8')), steps: null });
+      seen.push([r.status, !!dir && path.dirname(dir) === os.tmpdir() && !dir.startsWith(o.out), mode, files, !!dir && fs.existsSync(dir), fs.readdirSync(o.out).filter((x) => !x.endsWith('.png')), !!dir && header.includes(dir)]);
     }
-    assert.deepStrictEqual(seen, [['pass', [['700', ['netlog.json']]], 0, ['result.json'], false], ['stopped', [['700', ['netlog.json']]], 0, ['result.json'], false]]);
+    assert.deepStrictEqual(seen, [['pass', true, '700', ['netlog.json'], false, ['result.json'], false], ['stopped', true, '700', ['netlog.json'], false, ['result.json'], false]]);
   });
 
   it("stops the run as unverified when the browser's network log cannot be read", async () => {
-    const before = fs.readdirSync(os.tmpdir()).filter((d) => d.startsWith('walk-harness-netlog-'));
     const f = signedOutSteps(`{ id: 'gone', run: async (c) => {
-      const fs = require('node:fs'); const os = require('node:os'); const path = require('node:path');
-      for (const d of fs.readdirSync(os.tmpdir()).filter((x) => x.startsWith('walk-harness-netlog-') && !${JSON.stringify(before)}.includes(x))) fs.rmSync(path.join(os.tmpdir(), d, 'netlog.json'), { force: true });
-      return { pass: true }; } }`);
+      const log = require(${JSON.stringify(OWN_NET_LOG)})();
+      if (log) require('node:fs').rmSync(log, { force: true });
+      return { pass: true, observed: !!log }; } }`);
     const r = await harness.runWalk(opts(f), internal());
-    assert.deepStrictEqual([r.status, r.stopReason && r.stopReason.kind, r.writes.unseen], ['stopped', 'count-unverified', null]);
+    assert.deepStrictEqual([r.steps[0].observed, r.status, r.stopReason && r.stopReason.kind, r.writes.unseen], [true, 'stopped', 'count-unverified', null]);
     assert.match(r.stopReason.detail, /ENOENT/);
   });
 
