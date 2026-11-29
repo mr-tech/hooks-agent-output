@@ -1,0 +1,20 @@
+[
+ {
+  "id": "C02-hop-refusal",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "if (hop && isBlocked(hop)) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "C05-relative-location",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "new URL(location, res.url()).href",
+  "new": "new URL(location).href"
+ },
+ {
+  "id": "C08-hop-halt",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "        halt(onward);\n",
+  "new": ""
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "sha": "1cc5148a",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 73,
+  "pass": 73,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "C03-status-lower",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "lets a step's Node-side write through whose non-redirect answer names a production Location"
+   ]
+  },
+  {
+   "id": "C06-get-follows",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "returns a step's Node-side write redirected off production to the step unfollowed"
+   ]
+  },
+  {
+   "id": "C09-blocked-discord-limb",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run"
+   ]
+  }
+ ]
+}

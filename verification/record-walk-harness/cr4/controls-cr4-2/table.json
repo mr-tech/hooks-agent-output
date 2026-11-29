@@ -1,0 +1,52 @@
+{
+ "sha": "1cc5148a",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 73,
+  "pass": 73,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "C02-hop-refusal",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write that a redirect carries to a production host"
+   ]
+  },
+  {
+   "id": "C05-relative-location",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "returns a step's Node-side write redirected off production to the step unfollowed"
+   ]
+  },
+  {
+   "id": "C08-hop-halt",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write that a redirect carries to a production host"
+   ]
+  }
+ ]
+}

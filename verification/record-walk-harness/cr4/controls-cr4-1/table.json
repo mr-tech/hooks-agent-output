@@ -1,0 +1,66 @@
+{
+ "sha": "1cc5148a",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 73,
+  "pass": 73,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "C01-no-follow",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 71,
+   "fail": 2,
+   "failing": [
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "returns a step's Node-side write redirected off production to the step unfollowed"
+   ]
+  },
+  {
+   "id": "C04-status-upper",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "lets a step's Node-side write through whose non-redirect answer names a production Location"
+   ]
+  },
+  {
+   "id": "C07-hop-via",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write that a redirect carries to a production host"
+   ]
+  },
+  {
+   "id": "C10-usage-browser-hop",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 73,
+   "pass": 72,
+   "fail": 1,
+   "failing": [
+    "prints its usage with the review state and exits 0 on --help"
+   ]
+  }
+ ]
+}

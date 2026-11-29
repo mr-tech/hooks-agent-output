@@ -1,0 +1,26 @@
+[
+ {
+  "id": "C01-no-follow",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const res = await send(target, { ...options, maxRedirects: 0 });",
+  "new": "const res = await send(target, options);"
+ },
+ {
+  "id": "C04-status-upper",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "res.status() >= 300 && res.status() < 400",
+  "new": "res.status() >= 300"
+ },
+ {
+  "id": "C07-hop-via",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "guardWrite(method, hop, 'node')",
+  "new": "guardWrite(method, hop, 'node-redirect')"
+ },
+ {
+  "id": "C10-usage-browser-hop",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "a request a step makes outside Playwright, and a browser write's redirect hop:\na 307 or 308 that carries a browser write onward is judged by the write's first URL alone.",
+  "new": "a request a step makes outside Playwright."
+ }
+]

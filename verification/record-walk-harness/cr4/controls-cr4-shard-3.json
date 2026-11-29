@@ -1,0 +1,20 @@
+[
+ {
+  "id": "C03-status-lower",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "res.status() >= 300 && res.status() < 400",
+  "new": "res.status() < 400"
+ },
+ {
+  "id": "C06-get-follows",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (method === 'GET') return send(target, options);\n",
+  "new": ""
+ },
+ {
+  "id": "C09-blocked-discord-limb",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordApi(url));",
+  "new": "const isBlocked = (url) => isProduction(url, prodHosts);"
+ }
+]

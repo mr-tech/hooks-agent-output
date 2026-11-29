@@ -1,0 +1,118 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.414847ms)
+  ✔ refuses an installed version that differs from the pin (1.357035ms)
+  ✔ refuses a pin that is a range (0.545591ms)
+  ✔ refuses when playwright-core is not installed (0.450603ms)
+  ✔ holds its own pin in the lockfile, installed (0.370219ms)
+  ✔ refuses a run before any browser starts when the pin check fails (6.722254ms)
+✔ walk-harness pin check (133.91302ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (36.372257ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (81.509836ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.276412ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (1.215359ms)
+  ✔ reads the value flags and refuses a flag with no value (0.247413ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.291146ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.57624ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.905937ms)
+✔ walk-harness arguments (123.083663ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (3.848289ms)
+  ✔ refuses a sign-in declaration that is not true or false (1.155026ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.538458ms)
+  ✔ refuses a step file whose params are not given (1.333203ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (5.297392ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (1.559465ms)
+  ✔ runs a step with no mode in every mode (0.71366ms)
+  ✔ loads both first step files in each mode they declare (2.108853ms)
+  ✔ makes an out directory whose parents do not exist yet (1088.150958ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (1.237875ms)
+✔ walk-harness step files (1106.573025ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (0.910709ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.517817ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.241071ms)
+  ✔ writes status unavailable and exits 3 from the command line (39.283067ms)
+  ✔ runs a clean context signed out and records the header (672.067013ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (579.058046ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (644.023693ms)
+  ✔ reports a browser that will not launch as a stopped run (2.944119ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (783.91156ms)
+  ✔ stops before any step when the session cannot be read (672.658967ms)
+  ✔ stops before any step when the base does not answer (635.782548ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (728.881565ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (0.854132ms)
+  ✔ names a holder only for a live chrome on that profile (15.746333ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (7.431127ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (914.44082ms)
+  ✔ counts a write a service worker makes for the page (722.288305ms)
+✔ walk-harness launch modes (6422.676644ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (1002.193506ms)
+  ✔ keeps evidence inside the out directory whatever the step id (848.154606ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (679.631886ms)
+  ✔ stops on a human check in a page the walk opens (790.648811ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (745.996668ms)
+  ✔ stops on a Discord sign-in page it did not expect (647.441298ms)
+  ✔ stops the run at a step that outlives its timeout (1627.551254ms)
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (791.629829ms)
+  ✔ keeps the first 300 characters of the first line of a step error (669.914276ms)
+  ✔ records a capture that fails on a run that has not stopped (670.440772ms)
+  ✔ fails the run when only a later step fails (858.446375ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (2341.990217ms)
+✔ walk-harness steps and stops (11675.208441ms)
+▶ walk-harness header reads
+  ✔ stops a run whose base never answers the header read, within the step timeout (2500.361214ms)
+✔ walk-harness header reads (2500.644056ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (631.93054ms)
+  ✔ fails the owner run when the message read carries no marker (664.390259ms)
+  ✔ passes test account 1 refused the message, and fails it where the message or its page leaks (68551.978038ms)
+  ✔ fails the owner run when its editor never shows the marker (20562.786529ms)
+✔ the two-account access step file (90412.353891ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (603.69997ms)
+  ✔ counts a write to another origin with its host, and lets it through (689.057274ms)
+  ✔ reads a production base written with a trailing dot as production and aborts its write (562.05968ms)
+  ✔ aborts a write to a second production host on a production run (639.682368ms)
+  ✔ aborts a write on the production host a base redirects to (629.204258ms)
+  ✔ aborts a write to a production host from a run on a local base (693.58891ms)
+  ✔ aborts the site's write to Discord's API on a production run (705.711201ms)
+  ✔ reads a run whose base redirects to production as a production run (700.994524ms)
+  ✔ counts a write to Discord's API off production and lets it through (871.518688ms)
+  ✔ counts a step's Node-side writes off production and lets them through (802.468629ms)
+  ✔ refuses a step's Node-side write to a production host before it is sent (750.135162ms)
+  ✖ refuses a step's Node-side write that a redirect carries to a production host (811.174435ms)
+  ✔ returns a step's Node-side write redirected off production to the step unfollowed (687.88661ms)
+  ✔ lets a step's Node-side write through whose non-redirect answer names a production Location (779.467156ms)
+  ✔ aborts the first write to production before it leaves the browser and fails the run (646.519357ms)
+✖ walk-harness write counter (10574.701637ms)
+ℹ tests 73
+ℹ suites 8
+ℹ pass 72
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123185.142966
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:890:3
+✖ refuses a step's Node-side write that a redirect carries to a production host (811.174435ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'production-write'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/5daa76bc-9dd6-4624-9a28-7701a4ece5f6/scratchpad/work-2/export/tools/walkHarness.test.js:895:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'production-write',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
