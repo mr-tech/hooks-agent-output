@@ -20,4 +20,6 @@ permission override), with a private short `TMPDIR` under `/tmp` removed after t
 | `refute/red-persistent-3970bd50.*` | The red control: the refutation's forms at `3970bd50`, persistent context. |
 | `refute/teardown-site-{clean,persistent,seeded}-{1,2,3}.*` | The teardown write to a production-classed site host (AR-7). |
 | `kept-profile-probe.js`, `kept-profile/*` | Walks on the REAL test-account profiles (`kept`, `second-account` via `QA_MODE`) against a loopback base: idle (isolated and networked), a positive control (a Network Error Logging report upload the interception never sees), and the held-profile pairs (`held-*`, `held-refuse-*`). The networked idle runs are the only runs here with the network up. |
+| `handoff-trigger-sweep.py`, `phase3/handoff-sweep.*` | Phase 3 step 1b: open handoffs whose whole `Review-Trigger` matches the patterns given. |
+| `phase3/*-90a8bb2e.*`, `phase3/qaf1-case-timed-*` | Phase 3 at `90a8bb2e`: the untimed and timed suite, and QAF-1's case under `WALK_HARNESS_TIMED=1`, unmutated and under `548:\|\|`. |
 | `netlog-size-probe.js`, `netlog-size/*` | AR-7: the network log's size and `readNetLog`'s cost on 100- and 600-page loopback walks; `v8-string-limit.txt`, the Node string cap. |
