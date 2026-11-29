@@ -174,3 +174,18 @@ Cap watch: code review REJECTED 2 (`fd0c8a14`, `001981df`); a third caps the cha
   every exit path). The class is closed per that document's Instrument section. Re-review at the next `Handoff-At`; the architect reads
   the delta for AR-1 and AR-3; then QA Phase 2. Cap: a third code-review rejection caps the chain (gaps below HIGH then go to stated
   limits without a round).
+
+## 2026-11-29T13:19:35Z — THIS THREAD'S RULING on the fixer's item 5 (a signalled run can end `pass`): a handoff, option (b)
+
+Asked by `fixer-walk-harness-production-writes` (message 13:19Z, with its handoff; document at `f2dc0dbb`, `Handoff-At: 9eff083f`,
+"Found on the way" item 5, lines 600-606, read this turn). A run whose process gets SIGTERM or SIGHUP mid-step can report `pass`,
+exit 0, because Playwright's own handlers close the browser and leave the process running; true at `3970bd50` too; this round reads and
+removes the network log on that path. **Ruled (b): a handoff, not this chain.** It is the run's stop status under an outside signal, not
+the property (writes counted, Discord sends to the test server only), and the fixer records the network log still read on that path, so
+no write goes uncounted by it; changing the status adds a stop kind his selection did not name. A known unfixed defect is carried by a
+handoff (workspace `CLAUDE.md`, axiom D). The fixer writes it this round (handoff skill; Owning-Stage and Review-Trigger its own),
+its path in the implementation document; no source or usage change, so the tree under review stays `9eff083f`.
+Disclosure noted (document lines 227-232): one probe's GET reached the real `cdn.discordapp.com` (a missing path) and Chrome sent its
+Network Error Logging report to `a.nel.cloudflare.com`; one read-only `HEAD https://hooks.gg/`. Nothing to Discord's API, no production
+write. The report-upload class it found is the reconciliation's red control. Next: re-review at `9eff083f` (cued by the fixer), the
+architect's delta read for AR-1 and AR-3 (started by this thread now), then QA Phase 2 (151 added lines in `walk-harness.js` this round).
