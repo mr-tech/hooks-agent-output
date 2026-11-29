@@ -26,7 +26,9 @@ vitest. The caller keeps its test file and its oracle; this tool does the stagin
      --cidfile. The container is removed by that id (\`docker rm -fv <id>\`, anonymous volumes with it) on
      every exit path: success, any failure, the --timeout, and SIGINT, SIGTERM or SIGHUP to this process.
   4. Loads the schema: without --schema-sql, the prisma/schema.prisma of the project-utils commit that the
-     export's package.json pins (read from --project-utils with \`git show\`), turned into SQL by the
+     export's pnpm-lock.yaml resolves it to (the one "resolution: {commit: <40 hex>" under its project-utils@
+     package keys; none, or more than one distinct commit, stops the run, exit 3), read from --project-utils
+     with \`git show\`, turned into SQL by the
      export's own \`prisma migrate diff --from-empty --to-schema-datamodel <file> --script\`; with
      --schema-sql, that file as given. Then runs
      ALTER SEQUENCE "Messages_id_seq" RESTART WITH 900000000000001, and reads the sequence back: a read
@@ -123,11 +125,11 @@ function assertLoopback(url) {
   if (!LOOPBACK.has(host)) throw new Stop(2, `refusing DATABASE_URL host ${host}: not loopback`);
 }
 
-function pinnedProjectUtils(packageJson) {
-  const spec = (JSON.parse(packageJson).dependencies || {})['project-utils'] || '';
-  const m = /#([0-9a-f]{40})$/.exec(spec);
-  if (!m) throw new Stop(3, `package.json pins project-utils as "${spec}", not by a 40-hex commit`);
-  return m[1];
+function pinnedProjectUtils(lockfile) {
+  const commits = new Set();
+  for (const m of lockfile.matchAll(/^ {2}project-utils@[^\n]*:\n {4}resolution: \{commit: ([0-9a-f]{40}),/gm)) commits.add(m[1]);
+  if (commits.size !== 1) throw new Stop(3, `pnpm-lock.yaml resolves project-utils to ${commits.size} commits, not one`);
+  return [...commits][0];
 }
 
 function workerCap() {
@@ -249,7 +251,7 @@ function main() {
       schema = fs.readFileSync(opts.schemaSql, 'utf8');
       record.schema = { from: path.resolve(opts.schemaSql) };
     } else {
-      const pin = pinnedProjectUtils(fs.readFileSync(path.join(exportDir, 'package.json'), 'utf8'));
+      const pin = pinnedProjectUtils(fs.readFileSync(path.join(exportDir, 'pnpm-lock.yaml'), 'utf8'));
       const shown = await step('project-utils schema', run('git', ['-C', opts.projectUtils, 'show', `${pin}:prisma/schema.prisma`]));
       fs.writeFileSync(out('schema.prisma'), shown.stdout);
       const diff = await step('prisma migrate diff', run(path.join(exportDir, 'node_modules', '.bin', 'prisma'),

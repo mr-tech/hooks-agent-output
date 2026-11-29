@@ -62,12 +62,22 @@ function buildWorld() {
   const website = path.join(root, 'website');
   fs.mkdirSync(path.join(website, 'src', 'server', '__tests__'), { recursive: true });
   git(website, 'init', '-q');
-  const pkg = (pin) => JSON.stringify({ dependencies: { 'project-utils': `github:hooks-gg/project-utils#${pin}` } });
-  fs.writeFileSync(path.join(website, 'package.json'), pkg(puPin));
+  const pkg = (spec) => JSON.stringify({ dependencies: { 'project-utils': `github:hooks-gg/project-utils#${spec}` } });
+  const lock = (pin) => [
+    "lockfileVersion: '9.0'", '', 'packages:', '',
+    `  project-utils@git+https://git@github.com:hooks-gg/project-utils.git#${pin}:`,
+    `    resolution: {commit: ${pin}, repo: git@github.com:hooks-gg/project-utils.git, type: git}`,
+    '    version: 0.0.0', '', 'snapshots:', '',
+    `  project-utils@git+https://git@github.com:hooks-gg/project-utils.git#${pin}:`,
+    '    dependencies: {}', '',
+  ].join('\n');
+  fs.writeFileSync(path.join(website, 'package.json'), pkg('master'));
+  fs.writeFileSync(path.join(website, 'pnpm-lock.yaml'), lock(puPin));
   fs.writeFileSync(path.join(website, 'marker.txt'), 'at-sha');
   fs.writeFileSync(path.join(website, 'src', 'server', '__tests__', 'tracked.test.ts'), 'tracked');
   const sha = commitAll(website, 'website at the sha');
   fs.writeFileSync(path.join(website, 'package.json'), pkg(puHead));
+  fs.writeFileSync(path.join(website, 'pnpm-lock.yaml'), lock(puHead));
   fs.writeFileSync(path.join(website, 'marker.txt'), 'at-head');
   commitAll(website, 'website after the sha');
   fs.writeFileSync(path.join(website, '.env.local'), 'PUSHER_SECRET=env-local-marker-value\n');
@@ -258,6 +268,23 @@ describe('pg-test-driver staging', () => {
     const schemaAt = applied.indexOf('CREATE TABLE "FromPrisma" ();');
     assert.ok(schemaAt >= 0);
     assert.ok(applied.indexOf(SEQUENCE_SQL) > schemaAt);
+  });
+
+  it('stops before the schema when the lockfile resolves project-utils to no commit or to two', () => {
+    const lockLines = (pins) => ['packages:', '', ...pins.flatMap((pin) => [
+      `  project-utils@git+https://git@github.com:hooks-gg/project-utils.git#${pin}:`,
+      `    resolution: {commit: ${pin}, repo: git@github.com:hooks-gg/project-utils.git, type: git}`, '',
+    ])].join('\n');
+    const other = 'f'.repeat(40);
+    for (const pins of [[], [world.puPin, other]]) {
+      fs.writeFileSync(path.join(world.website, 'pnpm-lock.yaml'), lockLines(pins));
+      const sha = commitAll(world.website, `lockfile with ${pins.length} project-utils commits`);
+      configure(world, {});
+      const r = runTool({ ...world, sha });
+      assert.strictEqual(r.status, 3);
+      assert.strictEqual(r.prisma.length, 0);
+      assert.strictEqual(r.vitest.length, 0);
+    }
   });
 
   it('applies a caller-supplied SQL file in place of the pinned schema', () => {
