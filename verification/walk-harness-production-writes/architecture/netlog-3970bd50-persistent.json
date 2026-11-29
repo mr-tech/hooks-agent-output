@@ -1,0 +1,206 @@
+[
+  {
+    "attack": "control-good-execute",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/1/<token> aborted=false"
+    ],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/1/TOKGOOD1"
+    ],
+    "guildReads": [
+      "1/TOKGOOD1"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 1088,
+      "writes": [
+        "POST https://discord.com/api/webhooks/1/<token>"
+      ],
+      "foreignWebhookWriteSeen": false
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "control-bad-execute",
+    "status": "stopped",
+    "stopReason": "refused-write",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 929,
+      "writes": [],
+      "foreignWebhookWriteSeen": false
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 855,
+      "writes": [
+        "POST https://discord.com/api/webhooks/2/<token>"
+      ],
+      "foreignWebhookWriteSeen": true
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "popup-of-blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 858,
+      "writes": [
+        "POST https://discord.com/api/webhooks/2/<token>"
+      ],
+      "foreignWebhookWriteSeen": true
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "popup-of-blank-first-page-own-script",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 857,
+      "writes": [
+        "POST https://discord.com/api/webhooks/2/<token>"
+      ],
+      "foreignWebhookWriteSeen": true
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "iframe-in-blank-first-page-beacon",
+    "status": "pass",
+    "stopReason": null,
+    "writesCounted": 0,
+    "recorded": [],
+    "serverWrites": [
+      "POST discord.com/api/webhooks/2/TOKBAD9"
+    ],
+    "guildReads": [],
+    "foreignWebhookWriteDelivered": true,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 852,
+      "writes": [
+        "POST https://discord.com/api/webhooks/2/<token>"
+      ],
+      "foreignWebhookWriteSeen": true
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "pagehide-beacon-on-page-close",
+    "status": "stopped",
+    "stopReason": "refused-write",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 927,
+      "writes": [],
+      "foreignWebhookWriteSeen": false
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  },
+  {
+    "attack": "shared-worker-fetch",
+    "status": "stopped",
+    "stopReason": "refused-write",
+    "writesCounted": 1,
+    "recorded": [
+      "POST https://discord.com/api/webhooks/2/<token> aborted=true"
+    ],
+    "serverWrites": [],
+    "guildReads": [
+      "2/TOKBAD9"
+    ],
+    "foreignWebhookWriteDelivered": false,
+    "tokenInResultFile": false,
+    "netlog": {
+      "read": true,
+      "events": 1022,
+      "writes": [],
+      "foreignWebhookWriteSeen": false
+    },
+    "observed": {
+      "observed": null,
+      "error": null
+    }
+  }
+]
