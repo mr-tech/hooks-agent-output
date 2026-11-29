@@ -274,6 +274,37 @@ None: a record tool. No product surface changes.
 - **After QA Phase 2 passes:** a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
 - **Not mine to settle:** OQ-4, the owner's word on scripted production writes. Until he gives it, the harness fails any production run at its first write, and the access walk can only be run on a message account 2 already owns.
 
+## Resumption State
+
+Written at the checkpoint steering asked for (its message, after Round 1's handback).
+
+- **Done.** The harness, both step files, the suite and the README row are on the record's `master`. The first handoff was
+  at `3507a7c`; code review Round 1 rejected it. The Round 1 fix (CR-1, CR-2, CR-3) is at `eeff6cb`, and this document
+  recorded it at `e58dd31`. The reviewer has since committed a Round 1 sub-entry, `APPROVED_WITH_COMMENTS` at `eeff6cb`
+  (`code-review/record-walk-harness-code-review.md`, `b20118c`). I have not read it yet.
+- **Next.** CR-4, which steering ruled is fixed in this chain before QA (`steering/record-walk-harness-rulings.md`,
+  `c032dbf`). Read the review's Round 1 sub-entry for CR-4's text and owed cases, and read the ruling block. Then build it
+  the same way as Round 1:
+  - each owed case seen red at `eeff6cb` as an assertion outcome, in a `git archive` export of `eeff6cb` with the new test
+    file copied in;
+  - the new guards' negative controls through `verification/record-walk-harness/controls-driver.py`, sharded;
+  - live production runs if the counter or the header changes;
+  - this document's Test § with a new subsection, `Handoff-At` moved, and a SendMessage to
+    `code-reviewer-record-walk-harness`.
+- **Standing method facts.**
+  - `mutation-run.py` refuses this record (it tracks a `.pyc`), so use the driver.
+  - Keep the step-file module cache in mind: `loadStepFile` uses `require`.
+  - Node-side requests in cases go to `127.0.0.1` or `127.0.0.2` only. The `internal.productionHosts` seam makes
+    `127.0.0.2` a production host (steering's hazard, 01:31:32Z).
+  - The time-based cases sit behind `WALK_HARNESS_TIMED=1`.
+  - In a red export, run the timed hang case alone, because it stalls the cases after it.
+  - Gate every commit on a green run (the `fd59d11` slip).
+- **Tree.** Branch `master`, HEAD `c032dbf` when this was written; my last source commit is `eeff6cb`. Nothing of mine is
+  uncommitted or locally mutated. The 32 + round-1 `*.png` captures under `verification/record-walk-harness/` stay
+  untracked by the owner's media rule.
+- **Scratchpad.** Emptied; nothing to keep.
+- **Questions out.** None. The `REVIEW` marker flip to `reviewed` waits on QA Phase 2's verdict.
+
 ## Changelog
 
 | Date (UTC) | Who | What |
@@ -281,3 +312,4 @@ None: a record tool. No product surface changes.
 | 2026-11-28T23:04 | fixer-record-walk-harness | Created. Harness, step files, suite and README row committed on `master` at `1f2751d`, `a605147`, `0525de5`; negative controls running at `0525de5`. |
 | 2026-11-29T01:22 | fixer-record-walk-harness | Controls, mutant-gen and survivor re-runs done; cases added at `0d82a87`, `6e8af11`, `3507a7c`; Test, Verification and Handoff written; live production runs recorded. Handed off at `3507a7c`. |
 | 2026-11-29T02:13 | fixer-record-walk-harness | Round 1 (code review at `1a2e75a`, REJECTED): CR-1, CR-2 (in scope on steering's ruling 01:31:32Z) and CR-3 fixed at `9a37183`..`eeff6cb`; owed cases red at `3507a7c`; round controls 17/17 killed; live runs repeated. Diagnosis "Writes" and "Residue in production" corrected in place. One commit (`fd59d11`) made over a red run, disclosed. Handed back at `eeff6cb`. |
+| 2026-11-29T02:19 | fixer-record-walk-harness | Checkpoint at steering's request: Resumption State written (next: CR-4, steering's ruling at `c032dbf`). |
