@@ -102,3 +102,14 @@ contexts a step opens from them). Code a step file runs outside those objects �
 `child_process`, or any process it starts — is outside the guard and is a stated limit the usage header names; a finding of that kind is
 recorded there, not fixed. QA's refresh pass and the reviewer's read of the delta follow as the QA document's Status-Detail says.
 Rounds so far, for the cap (steering.md, Standing check): code review REJECTED once (`3507a7c`), QA Failed once (`1cc5148`).
+
+## 2026-11-29T03:26:13Z — RULING (this thread's): CR-5 is a stated limit; deliberate circumvention is outside the guard's bound
+
+Asked by `code-reviewer-record-walk-harness` (message 03:2xZ; `code-review/record-walk-harness-code-review.md` at `e31e04b3`, CR-5 LOW,
+line 245; verdict APPROVED_WITH_COMMENTS at `794f0c7`, read this turn). The 02:51:24Z bound is refined, not widened: the guard covers
+the ordinary use of the objects `ctx` hands a step and what that use opens. A step that deliberately goes around them — calling a
+prototype's method on them (`Object.getPrototypeOf(…).route.call(…)`), their private members, or reflection of the same kind — is in the
+same class as code a step runs outside them: a stated limit, not fixed. The usage header already names "a step's use of their private,
+underscore-named members" (`tools/walk-harness/walk-harness.js` line 52-53 at record HEAD, read this turn); the fixer extends that "Not
+seen:" entry to name the prototype route, with no source change beyond the header. Then the reviewer reads that delta, and QA's refresh
+pass runs at its SHA (held until then). A further finding inside this refined class is recorded the same way, without a round.
