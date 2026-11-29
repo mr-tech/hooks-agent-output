@@ -1,0 +1,250 @@
+{
+ "out": {
+  "json": 200,
+  "big": 200,
+  "multipart": 200,
+  "blob": 200,
+  "beaconblob": true,
+  "preflight": 200,
+  "hop": 200,
+  "fulfil": 200,
+  "frag": 200,
+  "discordDNS": "ERR Failed to fetch",
+  "discordDot": "ERR Failed to fetch",
+  "cdn": "ERR Failed to fetch"
+ },
+ "paused": [
+  {
+   "m": "POST",
+   "u": "http://site.test/json",
+   "has": true,
+   "pd": 7,
+   "entries": [
+    7
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/big",
+   "has": true,
+   "pd": 3145728,
+   "entries": [
+    3145728
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/multi",
+   "has": true,
+   "pd": 70310,
+   "entries": [
+    150,
+    70000,
+    160
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/blob",
+   "has": true,
+   "pd": 10,
+   "entries": [
+    10
+   ]
+  },
+  {
+   "m": "OPTIONS",
+   "u": "http://127.0.0.1:37331/cors",
+   "pd": null,
+   "entries": null
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/beacon",
+   "has": true,
+   "pd": 2,
+   "entries": [
+    2
+   ]
+  },
+  {
+   "m": "PUT",
+   "u": "http://127.0.0.1:37331/cors",
+   "has": true,
+   "pd": 2,
+   "entries": [
+    2
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/r307",
+   "has": true,
+   "pd": 1,
+   "entries": [
+    1
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/landed",
+   "has": true,
+   "pd": 1,
+   "entries": [
+    1
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/fulfil",
+   "has": true,
+   "pd": 1,
+   "entries": [
+    1
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "http://site.test/frag",
+   "has": true,
+   "pd": 1,
+   "entries": [
+    1
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "https://discord.com/api/x",
+   "has": true,
+   "pd": 1,
+   "entries": [
+    1
+   ]
+  },
+  {
+   "m": "POST",
+   "u": "https://canary.discord.com./api/x",
+   "has": true,
+   "pd": 1,
+   "entries": [
+    1
+   ]
+  }
+ ],
+ "delivered": [
+  "GET site.test/ 0",
+  "GET site.test/favicon.ico 0",
+  "POST site.test/json 7",
+  "POST site.test/big 3145728",
+  "POST site.test/multi 70310",
+  "POST site.test/blob 10",
+  "OPTIONS 127.0.0.1:37331/cors 0",
+  "POST site.test/beacon 2",
+  "PUT 127.0.0.1:37331/cors 2",
+  "POST site.test/r307 1",
+  "POST site.test/landed 1",
+  "POST site.test/frag 1"
+ ],
+ "netlogNonGetJobs": [
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/json",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/big",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/multi",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/blob",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "OPTIONS",
+   "url": "http://127.0.0.1:37331/cors",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/beacon",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "PUT",
+   "url": "http://127.0.0.1:37331/cors",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/r307",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/landed",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "http://site.test/frag#hash",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "https://discord.com/api/x",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 2
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "https://canary.discord.com./api/x",
+   "initiator": "http://site.test"
+  },
+  {
+   "phase": 2
+  },
+  {
+   "phase": 1,
+   "method": "OPTIONS",
+   "url": "https://a.nel.cloudflare.com/report/v4?<query dropped>",
+   "initiator": "https://cdn.discordapp.com"
+  },
+  {
+   "phase": 1,
+   "method": "POST",
+   "url": "https://a.nel.cloudflare.com/report/v4?<query dropped>",
+   "initiator": "https://cdn.discordapp.com"
+  }
+ ],
+ "jobParamKeys": [
+  "initiator",
+  "load_flags",
+  "method",
+  "network_isolation_key",
+  "request_type",
+  "site_for_cookies",
+  "url"
+ ],
+ "note": "reduced from the raw output: query strings dropped, the CORS event dump left out"
+}

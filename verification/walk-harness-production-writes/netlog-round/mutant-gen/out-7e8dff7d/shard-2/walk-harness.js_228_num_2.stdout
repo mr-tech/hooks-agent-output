@@ -1,0 +1,316 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.83403ms)
+  ✔ refuses an installed version that differs from the pin (1.124173ms)
+  ✔ refuses a pin that is a range (0.422276ms)
+  ✔ refuses when playwright-core is not installed (0.319434ms)
+  ✔ holds its own pin in the lockfile, installed (0.307587ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.402815ms)
+✔ walk-harness pin check (141.373046ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (46.664321ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (100.485618ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (1.537322ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (0.989038ms)
+  ✔ reads the value flags and refuses a flag with no value (0.222871ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.260185ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (0.645818ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.323344ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.198326ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.767817ms)
+✔ walk-harness arguments (152.859674ms)
+▶ walk-harness browser switches and network log
+  ✔ puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log (0.429125ms)
+  ✔ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (0.649907ms)
+  ✔ finds each non-GET start the interception did not let through, one let-through matching one start (0.199346ms)
+✔ walk-harness browser switches and network log (1.474584ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (1.823282ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.441413ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.354769ms)
+  ✔ refuses a step file whose params are not given (1.95113ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.216908ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.435395ms)
+  ✔ runs a step with no mode in every mode (0.28458ms)
+  ✔ loads both first step files in each mode they declare (1.410805ms)
+  ✔ makes an out directory whose parents do not exist yet (1246.709834ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (4.315639ms)
+✔ walk-harness step files (1259.531412ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (3.660243ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (1.054367ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.503732ms)
+  ✔ writes status unavailable and exits 3 from the command line (55.992429ms)
+  ✔ runs a clean context signed out and records the header (812.009379ms)
+  ✔ stops before any step when the session is signed in and the file declares signed out (785.923425ms)
+  ✔ reads a signed-in session that carries no user id as signed in, with no id (1015.483178ms)
+  ✔ reports a browser that will not launch as a stopped run (4.503545ms)
+  ✔ opens a headless page at 1300 by 900 unless headed (870.508251ms)
+  ✔ stops before any step when the session cannot be read (949.108738ms)
+  ✔ stops before any step when the base does not answer (772.397977ms)
+  ✔ runs a profile mode on its profile, closes it and empties its cache files (946.298573ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (1.189812ms)
+  ✔ names a holder only for a live chrome on that profile (25.209896ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (10.09621ms)
+  ✔ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (539.571605ms)
+  ✔ launches headed on display :0 when DISPLAY is unset (1007.307992ms)
+  ✔ counts a write a service worker makes for the page (975.769401ms)
+✔ walk-harness launch modes (8778.337336ms)
+▶ walk-harness steps and stops
+  ✔ gives a step getJson through the browser, parsed or as text (806.160769ms)
+  ✔ keeps evidence inside the out directory whatever the step id (974.397716ms)
+  ✔ stops on a human check: no screenshot, the browser closed, no later step (788.859834ms)
+  ✔ stops on a human check in a page the walk opens (839.053499ms)
+  ✔ writes the result after each step, so a later step can read the earlier rows (794.360851ms)
+  ✖ stops on a Discord sign-in page it did not expect (20734.97995ms)
+  ﹣ stops the run at a step that outlives its timeout (1.553932ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✔ fails a step that does not return pass true, and one that throws, and runs on (1008.129167ms)
+  ✔ keeps the first 300 characters of the first line of a step error (832.656206ms)
+  ✔ records a capture that fails on a run that has not stopped (695.588218ms)
+  ✔ fails the run when only a later step fails (894.697124ms)
+  ✔ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (2764.323305ms)
+✖ walk-harness steps and stops (31136.755629ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.201815ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.333433ms)
+▶ the two-account access step file
+  ✔ passes the owner who reads its message and its marker (1038.795003ms)
+  ✔ fails the owner run when the message read carries no marker (1056.479525ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.331023ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.065879ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✔ the two-account access step file (2096.30348ms)
+▶ walk-harness write counter
+  ✔ counts and lists each non-GET to the site and lets it through off production (1000.720899ms)
+  ✔ counts a write to another origin with its host, and lets it through (944.636046ms)
+  ✔ reads a production base written with a trailing dot as production, and counts its write and lets it through (971.89964ms)
+  ✔ counts a write to a second production host on a production run and runs on (1054.515767ms)
+  ✔ counts a write on the production host a base redirects to, and lets it through (1103.948428ms)
+  ✔ counts a write to a production host from a run on a local base, as production, and lets it through (890.311437ms)
+  ✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (20738.591832ms)
+  ✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (3683.19411ms)
+  ✔ reads a run whose base redirects to production as a production run (996.731525ms)
+  ✔ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (6399.209516ms)
+  ✔ hides a webhook token a step's own error carries, in result.json and on stdout (1261.304578ms)
+  ✔ aborts a refused browser write in the browser before it leaves, and stops the run (788.947688ms)
+  ✔ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (1658.223145ms)
+  ✔ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (1722.713638ms)
+  ✔ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (10998.315206ms)
+  ✔ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (1408.011187ms)
+  ✔ lets a preflight to another origin through uncounted, and does not stop the run on it (982.920343ms)
+  ✔ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (3512.100717ms)
+  ✔ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (853.46677ms)
+  ✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (20739.084736ms)
+  ✔ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (728.879113ms)
+  ✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (20700.606806ms)
+  ✔ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (939.711437ms)
+  ✔ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (1631.282683ms)
+  ✔ stops the run as unverified when the browser's network log cannot be read (799.082634ms)
+  ✔ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (2709.480799ms)
+  ✔ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (5906.725799ms)
+  ✔ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (2625.844993ms)
+  ✔ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (779.108928ms)
+  ✔ counts a step's Node-side writes off production and lets them through (737.556653ms)
+  ✔ counts a step's Node-side writes to a production host, as production, and sends them (810.81214ms)
+  ✔ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (1297.221695ms)
+  ✔ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (1340.228772ms)
+  ✔ returns a step's Node-side write redirected off production to the step unfollowed (756.923637ms)
+  ✔ lets a step's Node-side write through whose non-redirect answer names a production Location (724.824026ms)
+  ✔ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (1232.347055ms)
+  ✔ refuses a step's route installs and removals, so a production write still meets the counter (867.317222ms)
+  ✔ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (767.862856ms)
+  ✔ gives a step no CDP session to open a page around the guard (648.332146ms)
+  ✔ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (2916.639196ms)
+  ✔ counts a step's re-send of a browser POST Request by that Request's own method (635.833811ms)
+  ✔ makes a production run of a base, a landed URL or a root URL that alone is production (2084.055008ms)
+  ✔ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (1843.177668ms)
+  ✔ judges a step's relative Node-side write against where the base landed, and sends it there (691.655853ms)
+  ✔ counts a write to production, lets it leave the browser, and runs on to the next step (816.089102ms)
+✖ walk-harness write counter (136705.877386ms)
+ℹ tests 109
+ℹ suites 9
+ℹ pass 100
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 180520.128957
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:853:3
+✖ stops on a Discord sign-in page it did not expect (20734.97995ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'step-timeout'
+  - 'signin'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-2/x-walk-harness.js_228_num_2/tools/walkHarness.test.js:858:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'step-timeout',
+    expected: 'signin',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1052:3
+✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (20738.591832ms)
+  AssertionError [ERR_ASSERTION]: {"kind":"step-timeout","detail":"step write timed out after 20 s"}
+  
+  'stopped' !== 'pass'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-2/x-walk-harness.js_228_num_2/tools/walkHarness.test.js:1059:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'stopped',
+    expected: 'pass',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1070:3
+✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (3683.19411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [
+        'PATCH',
+        '/messages/7',
+  +     'blocked',
+  +     0,
+  +     0,
+  -     200,
+  -     1,
+  -     1,
+        null,
+        1,
+  +     []
+  -     [
+  -       'PATCH'
+  -     ]
+      ],
+      [
+        'DELETE',
+        '/messages/7',
+  +     'blocked',
+  +     0,
+  +     0,
+  -     200,
+  -     1,
+  -     1,
+        null,
+        1,
+  +     []
+  -     [
+  -       'DELETE'
+  -     ]
+      ],
+      [
+        'PATCH',
+        '',
+  +     'blocked',
+  -     'STOPPED',
+        0,
+        0,
+  +     null,
+  -     'refused-write',
+        1,
+  +     []
+  -     [
+  -       'PATCH'
+  -     ]
+      ],
+      [
+        'DELETE',
+        '',
+  +     'blocked',
+  -     'STOPPED',
+        0,
+        0,
+  +     null,
+  -     'refused-write',
+        1,
+  +     []
+  -     [
+  -       'DELETE'
+  -     ]
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-2/x-walk-harness.js_228_num_2/tools/walkHarness.test.js:1081:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'PATCH', '/messages/7', 'blocked', 0, 0, null, 1, [] ], [ 'DELETE', '/messages/7', 'blocked', 0, 0, null, 1, [] ], [ 'PATCH', '', 'blocked', 0, 0, null, 1, [] ], [ 'DELETE', '', 'blocked', 0, 0, null, 1, [] ] ],
+    expected: [ [ 'PATCH', '/messages/7', 200, 1, 1, null, 1, [Array] ], [ 'DELETE', '/messages/7', 200, 1, 1, null, 1, [Array] ], [ 'PATCH', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ], [ 'DELETE', '', 'STOPPED', 0, 0, 'refused-write', 1, [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1295:3
+✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (20739.084736ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  +   null,
+  -   'pass',
+      [
+  -     200,
+  -     '{"ok":true}'
+  -   ],
+  -   [
+        'POST discord.com/api/v10/webhooks/1/tok-SECRET-1'
+      ],
+      true,
+      true,
+      [
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-2/x-walk-harness.js_228_num_2/tools/walkHarness.test.js:1304:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', null, [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], true, true, [ [Array] ] ],
+    expected: [ 'pass', [ 200, '{"ok":true}' ], [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], true, true, [ [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1320:3
+✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (20700.606806ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  +   null,
+  -   'pass',
+      [
+  -     'cookie page',
+  -     [
+  -       'held'
+  -     ]
+  -   ],
+  -   [
+        null
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-2/x-walk-harness.js_228_num_2/tools/walkHarness.test.js:1327:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', null, [ null ] ],
+    expected: [ 'pass', [ 'cookie page', [Array] ], [ null ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

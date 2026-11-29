@@ -1,0 +1,123 @@
+▶ walk-harness browser switches and network log
+  ✖ puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log (2.328418ms)
+✖ walk-harness browser switches and network log (247.648389ms)
+▶ walk-harness write counter
+  ✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (2678.827908ms)
+  ✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (586.454559ms)
+✖ walk-harness write counter (3266.5763ms)
+ℹ tests 3
+ℹ suites 2
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3622.879937
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:434:3
+✖ puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log (2.328418ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '--a',
+      '--b',
+  +   '--host-resolver-rules=MAP x 127.0.0.1:1',
+  -   '--host-resolver-rules=MAP discord.com ~NOTFOUND, MAP *.discord.com ~NOTFOUND, MAP discord.com. ~NOTFOUND, MAP *.discord.com. ~NOTFOUND, MAP x 127.0.0.1:1',
+      '--no-proxy-server',
+      '--log-net-log=/private/netlog.json',
+      '--net-log-capture-mode=Default'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K07-no-resolver-block/tools/walkHarness.test.js:435:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '--a', '--b', '--host-resolver-rules=MAP x 127.0.0.1:1', '--no-proxy-server', '--log-net-log=/private/netlog.json', '--net-log-capture-mode=Default' ],
+    expected: [ '--a', '--b', '--host-resolver-rules=MAP discord.com ~NOTFOUND, MAP *.discord.com ~NOTFOUND, MAP discord.com. ~NOTFOUND, MAP *.discord.com. ~NOTFOUND, MAP x 127.0.0.1:1', '--no-proxy-server', '--log-net-log=/private/netlog.json', '--net-log-capture-mode=Default' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1228:3
+✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (2678.827908ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'signed-out',
+        'nel2.test',
+        'stopped',
+  ...
+        ],
+  +     [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  +     ],
+  -     [],
+        false
+      ],
+      [
+        'kept',
+        'nel2.test',
+  ...
+        ],
+  +     [
+  +       'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  +     ],
+  -     [],
+        false
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K07-no-resolver-block/tools/walkHarness.test.js:1243:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 17)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'signed-out', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false ], [ 'signed-out', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [Array], false ], [ 'kept', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false ], [ 'kept', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [Array], false ] ],
+    expected: [ [ 'signed-out', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false ], [ 'signed-out', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [], false ], [ 'kept', 'nel2.test', 'stopped', 'unseen-write', 0, [Array], [Array], false ], [ 'kept', 'nel.test', 'stopped', 'unseen-write', 0, [Array], [], false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1246:3
+✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (586.454559ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      [],
+      'unseen-write',
+      [
+        'discord.com'
+      ],
+  +   [
+  +     'POST discord.com/api/v10/webhooks/2/tok-SECRET-1'
+  +   ]
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K07-no-resolver-block/tools/walkHarness.test.js:1257:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [], 'unseen-write', [ 'discord.com' ], [ 'POST discord.com/api/v10/webhooks/2/tok-SECRET-1' ] ],
+    expected: [ [], 'unseen-write', [ 'discord.com' ], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

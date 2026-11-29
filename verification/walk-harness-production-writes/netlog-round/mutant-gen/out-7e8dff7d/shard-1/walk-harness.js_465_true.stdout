@@ -1,0 +1,1314 @@
+▶ walk-harness pin check
+  ✔ accepts an installed version equal to the exact pin (1.087471ms)
+  ✔ refuses an installed version that differs from the pin (0.687841ms)
+  ✔ refuses a pin that is a range (0.399441ms)
+  ✔ refuses when playwright-core is not installed (0.313126ms)
+  ✔ holds its own pin in the lockfile, installed (0.315306ms)
+  ✔ refuses a run before any browser starts when the pin check fails (1.403187ms)
+✔ walk-harness pin check (272.285008ms)
+▶ walk-harness arguments
+  ✔ prints its usage with the review state and exits 0 on --help (44.432039ms)
+  ✔ exits 2 on a missing argument and on an unknown mode (91.661262ms)
+  ✔ refuses an unknown argument, a malformed param, a bad base and a bad timeout (0.833415ms)
+  ✔ defaults the step timeout to 60 s, admits a one-letter param and a part-second timeout, and names a missing argument (0.909032ms)
+  ✔ reads the value flags and refuses a flag with no value (0.23407ms)
+  ✔ reads params, defaults profile modes to headed and the clean mode to headless, and keeps the origin (0.241708ms)
+  ✔ reads a Discord webhook execute, message edit or message delete as a webhook write, and no other Discord write (1.025253ms)
+  ✔ hides a webhook token wherever a URL or a message carries one (0.401631ms)
+  ✔ treats hooks.gg and its subdomains as production, and nothing else (0.187358ms)
+  ✔ classifies Discord sign-in pages and human checks, and nothing else (0.363988ms)
+✔ walk-harness arguments (140.857337ms)
+▶ walk-harness browser switches and network log
+  ✔ puts the Discord block ahead of a caller's resolver rules in one switch, keeps the caller's other switches, sets no proxy and names the log (0.283041ms)
+  ✔ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (0.391462ms)
+  ✔ finds each non-GET start the interception did not let through, one let-through matching one start (0.145795ms)
+✔ walk-harness browser switches and network log (0.994478ms)
+▶ walk-harness step files
+  ✔ refuses a module with no modes and steps (3.618973ms)
+  ✔ refuses a sign-in declaration that is not true or false (0.40426ms)
+  ✔ refuses a step file that declares no sign-in state for the mode (0.337361ms)
+  ✔ refuses a step file whose params are not given (2.467998ms)
+  ✔ refuses a step with no id or no run function, and a repeated id (1.229503ms)
+  ✔ keeps only the steps of the run mode, refuses a mode with none, and hashes the file (0.428736ms)
+  ✔ runs a step with no mode in every mode (0.307017ms)
+  ✔ loads both first step files in each mode they declare (1.552212ms)
+  ✖ makes an out directory whose parents do not exist yet (1100.174694ms)
+  ✔ refuses an out directory that is not empty, and an out path that is a file (4.31039ms)
+✖ walk-harness step files (1115.32051ms)
+▶ walk-harness launch modes
+  ✔ reports a profile mode unavailable when test-estate.json gives no usable profile (1.429668ms)
+  ✔ finds test account 1 wherever it is listed, takes the first existing other account, and names every missing one (0.732733ms)
+  ✔ picks the second account whose profile exists, never test account 1 (0.29143ms)
+  ✔ writes status unavailable and exits 3 from the command line (48.530905ms)
+  ✖ runs a clean context signed out and records the header (762.328891ms)
+  ✖ stops before any step when the session is signed in and the file declares signed out (650.437981ms)
+  ✖ reads a signed-in session that carries no user id as signed in, with no id (793.525636ms)
+  ✖ reports a browser that will not launch as a stopped run (6.434205ms)
+  ✖ opens a headless page at 1300 by 900 unless headed (647.760744ms)
+  ✖ stops before any step when the session cannot be read (610.900579ms)
+  ✖ stops before any step when the base does not answer (599.053368ms)
+  ✖ runs a profile mode on its profile, closes it and empties its cache files (786.825668ms)
+  ✔ empties nested cache files of a profile that has only some cache directories (1.931251ms)
+  ✔ names a holder only for a live chrome on that profile (25.724688ms)
+  ✔ refuses a profile a running Chrome holds, and leaves its caches alone (6.824045ms)
+  ✔ refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone (605.399934ms)
+(node:3427462) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 exit listeners added to [process]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✖ launches headed on display :0 when DISPLAY is unset (901.410769ms)
+  ✖ counts a write a service worker makes for the page (730.23719ms)
+✖ walk-harness launch modes (7182.259293ms)
+▶ walk-harness steps and stops
+  ✖ gives a step getJson through the browser, parsed or as text (660.024792ms)
+  ✖ keeps evidence inside the out directory whatever the step id (695.529845ms)
+  ✖ stops on a human check: no screenshot, the browser closed, no later step (699.126104ms)
+  ✖ stops on a human check in a page the walk opens (701.938714ms)
+  ✖ writes the result after each step, so a later step can read the earlier rows (736.524291ms)
+  ✖ stops on a Discord sign-in page it did not expect (663.875591ms)
+  ﹣ stops the run at a step that outlives its timeout (0.372845ms) # time-based: set WALK_HARNESS_TIMED=1
+  ✖ fails a step that does not return pass true, and one that throws, and runs on (672.274937ms)
+  ✖ keeps the first 300 characters of the first line of a step error (668.083601ms)
+  ✖ records a capture that fails on a run that has not stopped (679.937379ms)
+  ✖ fails the run when only a later step fails (684.158949ms)
+  ✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1069.943503ms)
+✖ walk-harness steps and stops (7933.534901ms)
+▶ walk-harness header reads
+  ﹣ stops a run whose base never answers the header read, within the step timeout (0.128787ms) # time-based: waits out a 2 s header read; set WALK_HARNESS_TIMED=1
+✔ walk-harness header reads (0.260575ms)
+▶ the two-account access step file
+  ✖ passes the owner who reads its message and its marker (694.645518ms)
+  ✖ fails the owner run when the message read carries no marker (734.855952ms)
+  ﹣ passes test account 1 refused the message, and fails it where the message or its page leaks (0.354319ms) # time-based: the editor step reads the page for 8 s; set WALK_HARNESS_TIMED=1
+  ﹣ fails the owner run when its editor never shows the marker (0.048731ms) # time-based: the owner editor step waits 20 s for the marker; set WALK_HARNESS_TIMED=1
+✖ the two-account access step file (1430.128691ms)
+▶ walk-harness write counter
+  ✖ counts and lists each non-GET to the site and lets it through off production (694.278495ms)
+  ✖ counts a write to another origin with its host, and lets it through (649.222915ms)
+  ✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (637.35581ms)
+  ✖ counts a write to a second production host on a production run and runs on (681.8029ms)
+  ✖ counts a write on the production host a base redirects to, and lets it through (589.49501ms)
+  ✖ counts a write to a production host from a run on a local base, as production, and lets it through (630.426572ms)
+  ✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (758.401258ms)
+  ✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (775.822274ms)
+  ✖ reads a run whose base redirects to production as a production run (793.789048ms)
+  ✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (712.899039ms)
+  ✖ hides a webhook token a step's own error carries, in result.json and on stdout (1150.549175ms)
+  ✖ aborts a refused browser write in the browser before it leaves, and stops the run (742.655131ms)
+  ✖ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (770.270921ms)
+  ✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (814.612341ms)
+  ✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (835.610403ms)
+  ✖ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (760.388234ms)
+  ✖ lets a preflight to another origin through uncounted, and does not stop the run on it (785.355205ms)
+  ✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (841.272693ms)
+  ✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (731.782359ms)
+  ✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (823.340976ms)
+  ✖ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (801.150086ms)
+  ✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (735.418841ms)
+  ✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (901.611407ms)
+  ✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (777.175902ms)
+  ✖ stops the run as unverified when the browser's network log cannot be read (715.956929ms)
+  ✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (730.68371ms)
+  ✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (744.293989ms)
+  ✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (767.819512ms)
+  ✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (794.828966ms)
+  ✖ counts a step's Node-side writes off production and lets them through (722.879668ms)
+  ✖ counts a step's Node-side writes to a production host, as production, and sends them (879.070037ms)
+  ✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (825.076529ms)
+  ✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (836.504309ms)
+  ✖ returns a step's Node-side write redirected off production to the step unfollowed (853.20959ms)
+  ✖ lets a step's Node-side write through whose non-redirect answer names a production Location (877.788386ms)
+  ✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (798.863443ms)
+  ✖ refuses a step's route installs and removals, so a production write still meets the counter (824.384763ms)
+  ✖ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (865.627768ms)
+  ✖ gives a step no CDP session to open a page around the guard (927.724486ms)
+  ✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (854.207838ms)
+  ✖ counts a step's re-send of a browser POST Request by that Request's own method (802.674594ms)
+  ✖ makes a production run of a base, a landed URL or a root URL that alone is production (940.799281ms)
+  ✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (768.390961ms)
+  ✖ judges a step's relative Node-side write against where the base landed, and sends it there (754.495034ms)
+  ✖ counts a write to production, lets it leave the browser, and runs on to the next step (777.9893ms)
+✖ walk-harness write counter (35463.407093ms)
+node:internal/errors:542
+      throw error;
+      ^
+
+SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-nVcb5C
+    at Object.rmSync (node:fs:1220:16)
+    at process.dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+    at process.emit (node:events:520:35) {
+  code: 'ERR_FS_EISDIR',
+  info: {
+    code: 'EISDIR',
+    message: 'is a directory',
+    path: '/tmp/walk-harness-netlog-nVcb5C',
+    syscall: 'rm',
+    errno: 21
+  },
+  errno: [Getter/Setter],
+  syscall: [Getter/Setter],
+  path: [Getter/Setter]
+}
+
+Node.js v24.14.0
+ℹ tests 109
+ℹ suites 9
+ℹ pass 36
+ℹ fail 69
+ℹ cancelled 0
+ℹ skipped 4
+ℹ todo 0
+ℹ duration_ms 53727.844853
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:546:3
+✖ makes an out directory whose parents do not exist yet (1100.174694ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-nVcb5C
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:548:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-nVcb5C', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-nVcb5C'
+  }
+
+test at tools/walkHarness.test.js:617:3
+✖ runs a clean context signed out and records the header (762.328891ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-pQHl2I
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:621:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-pQHl2I', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-pQHl2I'
+  }
+
+test at tools/walkHarness.test.js:641:3
+✖ stops before any step when the session is signed in and the file declares signed out (650.437981ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-BnhMgJ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:643:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-BnhMgJ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-BnhMgJ'
+  }
+
+test at tools/walkHarness.test.js:653:3
+✖ reads a signed-in session that carries no user id as signed in, with no id (793.525636ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Y2lWfu
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:655:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Y2lWfu', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Y2lWfu'
+  }
+
+test at tools/walkHarness.test.js:661:3
+✖ reports a browser that will not launch as a stopped run (6.434205ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-osXOJy
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:662:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-osXOJy', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-osXOJy'
+  }
+
+test at tools/walkHarness.test.js:669:3
+✖ opens a headless page at 1300 by 900 unless headed (647.760744ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-WcNPkA
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:671:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-WcNPkA', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-WcNPkA'
+  }
+
+test at tools/walkHarness.test.js:675:3
+✖ stops before any step when the session cannot be read (610.900579ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Sn8WQY
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:677:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Sn8WQY', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Sn8WQY'
+  }
+
+test at tools/walkHarness.test.js:685:3
+✖ stops before any step when the base does not answer (599.053368ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-yP4I26
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:690:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-yP4I26', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-yP4I26'
+  }
+
+test at tools/walkHarness.test.js:697:3
+✖ runs a profile mode on its profile, closes it and empties its cache files (786.825668ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-rZwQFa
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:705:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-rZwQFa', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-rZwQFa'
+  }
+
+test at tools/walkHarness.test.js:772:3
+✖ launches headed on display :0 when DISPLAY is unset (901.410769ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-eUzJU1
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:777:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-eUzJU1', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-eUzJU1'
+  }
+
+test at tools/walkHarness.test.js:786:3
+✖ counts a write a service worker makes for the page (730.23719ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-fVlFHz
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:795:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-fVlFHz', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-fVlFHz'
+  }
+
+test at tools/walkHarness.test.js:804:3
+✖ gives a step getJson through the browser, parsed or as text (660.024792ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Ixleo8
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:807:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Ixleo8', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Ixleo8'
+  }
+
+test at tools/walkHarness.test.js:811:3
+✖ keeps evidence inside the out directory whatever the step id (695.529845ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-xARB2Q
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:814:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-xARB2Q', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-xARB2Q'
+  }
+
+test at tools/walkHarness.test.js:820:3
+✖ stops on a human check: no screenshot, the browser closed, no later step (699.126104ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-DRcnFX
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:826:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-DRcnFX', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-DRcnFX'
+  }
+
+test at tools/walkHarness.test.js:838:3
+✖ stops on a human check in a page the walk opens (701.938714ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-TAHFaR
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:840:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-TAHFaR', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-TAHFaR'
+  }
+
+test at tools/walkHarness.test.js:845:3
+✖ writes the result after each step, so a later step can read the earlier rows (736.524291ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-tzgV85
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:849:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-tzgV85', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-tzgV85'
+  }
+
+test at tools/walkHarness.test.js:853:3
+✖ stops on a Discord sign-in page it did not expect (663.875591ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-luIiVN
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:856:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-luIiVN', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-luIiVN'
+  }
+
+test at tools/walkHarness.test.js:873:3
+✖ fails a step that does not return pass true, and one that throws, and runs on (672.274937ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-QKH8xA
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:876:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-QKH8xA', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-QKH8xA'
+  }
+
+test at tools/walkHarness.test.js:885:3
+✖ keeps the first 300 characters of the first line of a step error (668.083601ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-CyYik0
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:887:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-CyYik0', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-CyYik0'
+  }
+
+test at tools/walkHarness.test.js:891:3
+✖ records a capture that fails on a run that has not stopped (679.937379ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-cJGqpA
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:893:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-cJGqpA', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-cJGqpA'
+  }
+
+test at tools/walkHarness.test.js:899:3
+✖ fails the run when only a later step fails (684.158949ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-i7m6xC
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:900:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-i7m6xC', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-i7m6xC'
+  }
+
+test at tools/walkHarness.test.js:904:3
+✖ exits 0 on a pass, 1 on a fail and 2 on a refusal from the command line (1069.943503ms)
+  AssertionError [ERR_ASSERTION]: walk-harness: SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-SOOw7i
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async main (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:730:14)
+  node:internal/errors:542
+        throw error;
+        ^
+  
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-SOOw7i
+      at Object.rmSync (node:fs:1220:16)
+      at process.dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at process.emit (node:events:508:28) {
+    code: 'ERR_FS_EISDIR',
+    info: {
+      code: 'EISDIR',
+      message: 'is a directory',
+      path: '/tmp/walk-harness-netlog-SOOw7i',
+      syscall: 'rm',
+      errno: 21
+    },
+    errno: [Getter/Setter],
+    syscall: [Getter/Setter],
+    path: [Getter/Setter]
+  }
+  
+  Node.js v24.14.0
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:916:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:962:3
+✖ passes the owner who reads its message and its marker (694.645518ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-9EUrwi
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:957:15)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:963:28)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-9EUrwi', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-9EUrwi'
+  }
+
+test at tools/walkHarness.test.js:966:3
+✖ fails the owner run when the message read carries no marker (734.855952ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-UR0RSo
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async runAs (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:957:15)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:967:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-UR0RSo', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-UR0RSo'
+  }
+
+test at tools/walkHarness.test.js:993:3
+✖ counts and lists each non-GET to the site and lets it through off production (694.278495ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-wX6AWb
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:995:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-wX6AWb', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-wX6AWb'
+  }
+
+test at tools/walkHarness.test.js:1008:3
+✖ counts a write to another origin with its host, and lets it through (649.222915ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-V19mb1
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1010:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-V19mb1', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-V19mb1'
+  }
+
+test at tools/walkHarness.test.js:1016:3
+✖ reads a production base written with a trailing dot as production, and counts its write and lets it through (637.35581ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-5IjxfZ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1018:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-5IjxfZ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-5IjxfZ'
+  }
+
+test at tools/walkHarness.test.js:1025:3
+✖ counts a write to a second production host on a production run and runs on (681.8029ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-fRNfcY
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1027:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-fRNfcY', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-fRNfcY'
+  }
+
+test at tools/walkHarness.test.js:1034:3
+✖ counts a write on the production host a base redirects to, and lets it through (589.49501ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-pH6N77
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1036:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-pH6N77', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-pH6N77'
+  }
+
+test at tools/walkHarness.test.js:1043:3
+✖ counts a write to a production host from a run on a local base, as production, and lets it through (630.426572ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-XFbZ6o
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1045:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-XFbZ6o', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-XFbZ6o'
+  }
+
+test at tools/walkHarness.test.js:1052:3
+✖ lets a production run's webhook execute through to a test-server webhook, read first, and records no token (758.401258ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-FZQaaB
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1058:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-FZQaaB', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-FZQaaB'
+  }
+
+test at tools/walkHarness.test.js:1070:3
+✖ lets a message edit and a message delete through a test-server webhook, its preflight sent and not counted, and refuses changing or deleting the webhook itself (775.822274ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-9RbZ8t
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1078:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-9RbZ8t', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-9RbZ8t'
+  }
+
+test at tools/walkHarness.test.js:1089:3
+✖ reads a run whose base redirects to production as a production run (793.789048ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-bMS9CQ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1091:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-bMS9CQ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-bMS9CQ'
+  }
+
+test at tools/walkHarness.test.js:1097:3
+✖ refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token (712.899039ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-aNqiah
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1104:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-aNqiah', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-aNqiah'
+  }
+
+test at tools/walkHarness.test.js:1121:3
+✖ hides a webhook token a step's own error carries, in result.json and on stdout (1150.549175ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1133:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^leaks FAIL \(POST https:\/\/discord\.com\/api\/v10\/webhooks\/1\/<token> failed\)$/m,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/walkHarness.test.js:1140:3
+✖ aborts a refused browser write in the browser before it leaves, and stops the run (742.655131ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-ANbZCR
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1145:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-ANbZCR', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-ANbZCR'
+  }
+
+test at tools/walkHarness.test.js:1151:3
+✖ refuses a Discord write that is not a webhook write without reading anything, and every webhook write when the estate names no test server (770.270921ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-4x2Ym2
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1154:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-4x2Ym2', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-4x2Ym2'
+  }
+
+test at tools/walkHarness.test.js:1165:3
+✖ counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord (814.612341ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-H0VG7F
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1171:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-H0VG7F', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-H0VG7F'
+  }
+
+test at tools/walkHarness.test.js:1215:3
+✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (835.610403ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-XWYoB8
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1222:17
+      at async inEachContext (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1208:9)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1220:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-XWYoB8', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-XWYoB8'
+  }
+
+test at tools/walkHarness.test.js:1235:3
+✖ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (760.388234ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-LoGnFK
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1245:17
+      at async inEachContext (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1208:9)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1238:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-LoGnFK', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-LoGnFK'
+  }
+
+test at tools/walkHarness.test.js:1251:3
+✖ lets a preflight to another origin through uncounted, and does not stop the run on it (785.355205ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-j4dFlq
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1255:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-j4dFlq', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-j4dFlq'
+  }
+
+test at tools/walkHarness.test.js:1259:3
+✖ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (841.272693ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-44qNFZ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1269:19
+      at async inEachContext (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1208:9)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1261:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-44qNFZ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-44qNFZ'
+  }
+
+test at tools/walkHarness.test.js:1277:3
+✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (731.782359ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-WV9I8Z
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1287:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-WV9I8Z', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-WV9I8Z'
+  }
+
+test at tools/walkHarness.test.js:1295:3
+✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (823.340976ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Nfy5uu
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1302:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Nfy5uu', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Nfy5uu'
+  }
+
+test at tools/walkHarness.test.js:1308:3
+✖ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (801.150086ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-2n6PPU
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1315:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-2n6PPU', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-2n6PPU'
+  }
+
+test at tools/walkHarness.test.js:1320:3
+✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (735.418841ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-TUKIIH
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1326:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-TUKIIH', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-TUKIIH'
+  }
+
+test at tools/walkHarness.test.js:1330:3
+✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (901.611407ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-ZSYR1C
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1333:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-ZSYR1C', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-ZSYR1C'
+  }
+
+test at tools/walkHarness.test.js:1337:3
+✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (777.175902ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-B9CkCt
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1347:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-B9CkCt', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-B9CkCt'
+  }
+
+test at tools/walkHarness.test.js:1355:3
+✖ stops the run as unverified when the browser's network log cannot be read (715.956929ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-gqi67E
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1360:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-gqi67E', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-gqi67E'
+  }
+
+test at tools/walkHarness.test.js:1365:3
+✖ counts the writes a page's route never sees, a page's beacon or keepalive fetch as it unloads and a shared worker's fetch, in a clean and a persistent context (730.68371ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Kscm3o
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1370:17
+      at async inEachContext (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1208:9)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1368:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Kscm3o', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Kscm3o'
+  }
+
+test at tools/walkHarness.test.js:1377:3
+✖ refuses a write a page's route never sees to a webhook outside the test server, and it does not leave, in a clean and a persistent context (744.293989ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-YwCp0p
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1384:19
+      at async inEachContext (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1208:9)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1380:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-YwCp0p', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-YwCp0p'
+  }
+
+test at tools/walkHarness.test.js:1392:3
+✖ counts a browser write's 307 or 308 hop as its own write, and refuses a hop to a webhook outside the test server (767.819512ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-xZI53e
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1399:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-xZI53e', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-xZI53e'
+  }
+
+test at tools/walkHarness.test.js:1410:3
+✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (794.828966ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-FQUPSw
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1424:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-FQUPSw', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-FQUPSw'
+  }
+
+test at tools/walkHarness.test.js:1444:3
+✖ counts a step's Node-side writes off production and lets them through (722.879668ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-AZMy72
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1447:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-AZMy72', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-AZMy72'
+  }
+
+test at tools/walkHarness.test.js:1454:3
+✖ counts a step's Node-side writes to a production host, as production, and sends them (879.070037ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-T9ium8
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1457:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-T9ium8', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-T9ium8'
+  }
+
+test at tools/walkHarness.test.js:1468:3
+✖ sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent (825.076529ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-4lp2Du
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1476:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-4lp2Du', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-4lp2Du'
+  }
+
+test at tools/walkHarness.test.js:1489:3
+✖ returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server (836.504309ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-gyGPLh
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1492:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-gyGPLh', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-gyGPLh'
+  }
+
+test at tools/walkHarness.test.js:1505:3
+✖ returns a step's Node-side write redirected off production to the step unfollowed (853.20959ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Won8Rw
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1507:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Won8Rw', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Won8Rw'
+  }
+
+test at tools/walkHarness.test.js:1514:3
+✖ lets a step's Node-side write through whose non-redirect answer names a production Location (877.788386ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-UQaGJ7
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1521:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-UQaGJ7', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-UQaGJ7'
+  }
+
+test at tools/walkHarness.test.js:1527:3
+✖ refuses, on any run, a write to a test-server webhook whose API path is spelled other than Discord spells it (798.863443ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-V32Zf1
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1532:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-V32Zf1', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-V32Zf1'
+  }
+
+test at tools/walkHarness.test.js:1541:3
+✖ refuses a step's route installs and removals, so a production write still meets the counter (824.384763ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-kmEQZZ
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1560:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-kmEQZZ', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-kmEQZZ'
+  }
+
+test at tools/walkHarness.test.js:1567:3
+✖ gives a step no second context: context.browser() is null, so its writes cannot leave unguarded (865.627768ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-ljWml6
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1574:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-ljWml6', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-ljWml6'
+  }
+
+test at tools/walkHarness.test.js:1579:3
+✖ gives a step no CDP session to open a page around the guard (927.724486ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-AqcMpd
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1587:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-AqcMpd', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-AqcMpd'
+  }
+
+test at tools/walkHarness.test.js:1592:3
+✖ counts a browser PUT, PATCH, DELETE and a page's own OPTIONS to production as it does a POST, and lets each through (854.207838ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-1HxlyV
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1597:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-1HxlyV', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-1HxlyV'
+  }
+
+test at tools/walkHarness.test.js:1608:3
+✖ counts a step's re-send of a browser POST Request by that Request's own method (802.674594ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-zXfEgF
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1614:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-zXfEgF', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-zXfEgF'
+  }
+
+test at tools/walkHarness.test.js:1620:3
+✖ makes a production run of a base, a landed URL or a root URL that alone is production (940.799281ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-Saa3qG
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1632:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-Saa3qG', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-Saa3qG'
+  }
+
+test at tools/walkHarness.test.js:1641:3
+✖ refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step (768.390961ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-vgeuMx
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1647:17)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-vgeuMx', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-vgeuMx'
+  }
+
+test at tools/walkHarness.test.js:1657:3
+✖ judges a step's relative Node-side write against where the base landed, and sends it there (754.495034ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-0byP5h
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1663:11)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-0byP5h', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-0byP5h'
+  }
+
+test at tools/walkHarness.test.js:1673:3
+✖ counts a write to production, lets it leave the browser, and runs on to the next step (777.9893ms)
+  SystemError [ERR_FS_EISDIR]: Path is a directory: rm returned EISDIR (is a directory) /tmp/walk-harness-netlog-YiJfoL
+      at Object.rmSync (node:fs:1220:16)
+      at dropNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:465:23)
+      at Object.runWalk (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walk-harness/walk-harness.js:705:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/mutants/shard-1/x-walk-harness.js_465_true/tools/walkHarness.test.js:1676:15)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_FS_EISDIR',
+    info: { code: 'EISDIR', message: 'is a directory', path: '/tmp/walk-harness-netlog-YiJfoL', syscall: 'rm', errno: 21 },
+    errno: 21,
+    syscall: 'rm',
+    path: '/tmp/walk-harness-netlog-YiJfoL'
+  }

@@ -1,0 +1,46 @@
+▶ walk-harness write counter
+  ✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (21008.187869ms)
+✖ walk-harness write counter (21179.811938ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21298.630862
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1299:3
+✖ goes on when the harness cannot reach Discord to send an allowed write: the page's request fails and the write is listed with the failure (21008.187869ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stopped',
+  +   null,
+  -   'pass',
+  -   'blocked',
+      [],
+      [
+        [
+  +       undefined,
+  -       'failed: ECONNREFUSED',
+          false
+        ]
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K19-relay-failure-unhandled/tools/walkHarness.test.js:1303:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 22)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stopped', null, [], [ [Array] ] ],
+    expected: [ 'pass', 'blocked', [], [ [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "K01-step-page-is-startup-page",
+  "old": "    const stale = context.pages();\n    const page = await context.newPage();\n    for (const p of stale) await p.close();",
+  "new": "    const page = context.pages()[0] || (await context.newPage());",
+  "pattern": "first, blank page|every page the step finds open"
+ },
+ {
+  "id": "K02-startup-pages-left-open",
+  "old": "    for (const p of stale) await p.close();",
+  "new": "",
+  "pattern": "every page the step finds open"
+ },
+ {
+  "id": "K03-discord-continued-not-relayed",
+  "old": "      if (isDiscordHost(url, discordHosts)) return relay(requestId, request, entry);\n",
+  "new": "",
+  "pattern": "multipart body whole|without the browser's cookies|page's request fails|Discord sign-in page it did not expect|test-server webhook, read first|message edit and a message delete"
+ },
+ {
+  "id": "K04-relay-sends-no-body",
+  "old": "relayRequest(request.url, request.method, request.headers, body, internal.discordNet)",
+  "new": "relayRequest(request.url, request.method, request.headers, null, internal.discordNet)",
+  "pattern": "multipart body whole"
+ },
+ {
+  "id": "K05-cookie-forwarded",
+  "old": "new Set(['host', 'cookie', ",
+  "new": "new Set(['host', ",
+  "pattern": "without the browser's cookies"
+ },
+ {
+  "id": "K06-set-cookie-kept",
+  "old": "new Set(['set-cookie', ",
+  "new": "new Set([",
+  "pattern": "without the browser's cookies"
+ },
+ {
+  "id": "K07-no-resolver-block",
+  "old": "  const blocked = hosts.flatMap((h) => [h, `*.${h}`, `${h}.`, `*.${h}.`]).map((h) => `MAP ${h} ~NOTFOUND`);",
+  "new": "  const blocked = [];",
+  "pattern": "report uploads|puts the Discord block|through a proxy"
+ },
+ {
+  "id": "K08-block-after-caller-rules",
+  "old": "[...blocked, ...theirs]",
+  "new": "[...theirs, ...blocked]",
+  "pattern": "report uploads|puts the Discord block"
+ },
+ {
+  "id": "K09-proxy-left-on",
+  "old": ", '--no-proxy-server', ...logArgs]",
+  "new": ", ...logArgs]",
+  "pattern": "through a proxy|puts the Discord block"
+ },
+ {
+  "id": "K10-unseen-does-not-stop",
+  "old": "        if (unseen.length) setStop(",
+  "new": "        if (false) setStop(",
+  "pattern": "report uploads"
+ },
+ {
+  "id": "K11-unreadable-log-does-not-stop",
+  "old": "        setStop({ kind: 'count-unverified'",
+  "new": "        void ({ kind: 'count-unverified'",
+  "pattern": "cannot be read"
+ },
+ {
+  "id": "K12-no-truncation-fallback",
+  "old": "    log = JSON.parse(`${text.slice(0, text.lastIndexOf('\\n')).replace(/[\\s,]*$/, '')}]}`);",
+  "new": "    throw new Error('unparsed');",
+  "pattern": "did not finish writing"
+ },
+ {
+  "id": "K13-fragment-kept",
+  "old": "url: e.params.url.split('#')[0]",
+  "new": "url: e.params.url",
+  "pattern": "did not finish writing"
+ },
+ {
+  "id": "K14-set-not-multiset",
+  "old": "    if (left.get(k)) left.set(k, left.get(k) - 1);",
+  "new": "    if (left.get(k)) left.set(k, left.get(k));",
+  "pattern": "one let-through matching one start"
+ },
+ {
+  "id": "K15-let-through-not-recorded",
+  "old": "      if (method !== 'GET') continued.push(`${method} ${url}`);",
+  "new": "",
+  "pattern": "counts and lists each non-GET to the site|counts a write to another origin"
+ },
+ {
+  "id": "K16-preflight-not-recorded",
+  "old": "      if (method !== 'GET') continued.push(`${method} ${url}`);",
+  "new": "      if (isWrite) continued.push(`${method} ${url}`);",
+  "pattern": "preflight to another origin"
+ },
+ {
+  "id": "K17-gets-not-skipped",
+  "old": "    if (job.method === 'GET') continue;\n",
+  "new": "",
+  "pattern": "one let-through matching one start"
+ },
+ {
+  "id": "K18-relays-after-close",
+  "old": "      if (stop || closing) {",
+  "new": "      if (false) {",
+  "pattern": "judged only after the browser has gone"
+ },
+ {
+  "id": "K19-relay-failure-unhandled",
+  "old": "        if (entry) entry.relay = `failed: ${(e && (e.code || e.message)) || 'error'}`;\n        return browserTarget.send('Fetch.failRequest', { requestId, errorReason: 'Failed' });",
+  "new": "        throw e;",
+  "pattern": "page's request fails"
+ },
+ {
+  "id": "K20-partial-body-relayed",
+  "old": "      if (body === undefined) return abort(",
+  "new": "      if (false) return abort(",
+  "pattern": "hand over in full"
+ },
+ {
+  "id": "K21-partial-body-read-as-whole",
+  "old": "entries.some((e) => typeof e.bytes !== 'string')",
+  "new": "false",
+  "pattern": "hand over in full"
+ },
+ {
+  "id": "K22-log-dir-kept",
+  "old": "    if (netLogDir) fs.rmSync(netLogDir, { recursive: true, force: true });",
+  "new": "    if (false) fs.rmSync(netLogDir, { recursive: true, force: true });",
+  "pattern": "private directory"
+ },
+ {
+  "id": "K23-log-inside-out",
+  "old": "    netLogDir = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-netlog-'));",
+  "new": "    netLogDir = fs.mkdtempSync(path.join(opts.out, 'walk-harness-netlog-'));",
+  "pattern": "private directory"
+ },
+ {
+  "id": "K24-unseen-url-not-hidden",
+  "old": "result.writes.unseen = unseen.map((j) => ({ method: j.method, url: hideTokens(j.url),",
+  "new": "result.writes.unseen = unseen.map((j) => ({ method: j.method, url: j.url,",
+  "pattern": "report uploads"
+ }
+]

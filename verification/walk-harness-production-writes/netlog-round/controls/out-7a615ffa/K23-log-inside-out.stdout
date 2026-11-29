@@ -1,0 +1,66 @@
+▶ walk-harness write counter
+  ✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (1610.604371ms)
+✖ walk-harness write counter (1790.817006ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1886.571281
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1306:3
+✖ keeps the network log in a private directory outside <out> while the run goes on, and deletes it when the run passes and when it stops (1610.604371ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      [
+        'pass',
+  +     [],
+  -     [
+  -       [
+  -         '700',
+  -         [
+  -           'netlog.json'
+  -         ]
+  -       ]
+  -     ],
+        0,
+        [
+          'result.json'
+        ],
+        false
+  ...
+        'stopped',
+  +     [],
+  -     [
+  -       [
+  -         '700',
+  -         [
+  -           'netlog.json'
+  -         ]
+  -       ]
+  -     ],
+        0,
+        [
+          'result.json'
+        ],
+        false
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K23-log-inside-out/tools/walkHarness.test.js:1322:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 23)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'pass', [], 0, [Array], false ], [ 'stopped', [], 0, [Array], false ] ],
+    expected: [ [ 'pass', [Array], 0, [Array], false ], [ 'stopped', [Array], 0, [Array], false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

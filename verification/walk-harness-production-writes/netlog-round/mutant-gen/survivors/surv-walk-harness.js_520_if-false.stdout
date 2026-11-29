@@ -1,0 +1,41 @@
+▶ walk-harness write counter
+  ✔ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (2541.570588ms)
+  ✖ does not send an allowed Discord write judged after a refusal has stopped the run (768.045172ms)
+✖ walk-harness write counter (3530.75762ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3633.738414
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1416:3
+✖ does not send an allowed Discord write judged after a refusal has stopped the run (768.045172ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'refused-write',
+      200,
+  +   false,
+  +   [
+  +     'POST discord.com/api/v10/webhooks/1/tok-SECRET-1'
+  +   ]
+  -   true,
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/survmut/tools/walkHarness.test.js:1433:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'refused-write', 200, false, [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ] ],
+    expected: [ 'refused-write', 200, true, [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

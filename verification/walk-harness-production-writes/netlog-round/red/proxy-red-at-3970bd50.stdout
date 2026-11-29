@@ -1,0 +1,54 @@
+▶ walk-harness write counter
+  ✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (1055.951946ms)
+✖ walk-harness write counter (1505.265407ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1604.643508
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1221:3
+✖ sends nothing through a proxy the environment names, so a proxy cannot carry the browser past the Discord block (1055.951946ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   [],
+  -   'unseen-write',
+      [
+  +     'GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:rcfIm6_sebaqDWe7-J10BcPQQtoJBCQaol7etQJZ03I&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 HTTP/1.1',
+  +     'CONNECT www.gstatic.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT nel.test:443 HTTP/1.1',
+  +     'CONNECT nel.test:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1',
+  +     'CONNECT www.google.com:443 HTTP/1.1'
+  -     'discord.com'
+      ],
+  +   null,
+      [],
+  +   []
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/red-export/tools/walkHarness.test.js:1232:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 16)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'GET http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:rcfIm6_sebaqDWe7-J10BcPQQtoJBCQaol7etQJZ03I&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 HTTP/1.1', 'CONNECT www.gstatic.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT nel.test:443 HTTP/1.1', 'CONNECT nel.test:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1', 'CONNECT www.google.com:443 HTTP/1.1' ], null, [], [] ],
+    expected: [ [], 'unseen-write', [ 'discord.com' ], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

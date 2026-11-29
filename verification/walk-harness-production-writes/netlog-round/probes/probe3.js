@@ -1,0 +1,20 @@
+'use strict';
+const http = require('node:http'); const fs = require('node:fs');
+const { chromium } = require('/usr/local/bin/hooks/agent-output/tools/walk-harness/node_modules/playwright-core');
+const srv = http.createServer((req, res) => { req.resume(); req.on('end', () => { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<input type=file id=f><p>x</p>'); }); });
+(async () => {
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const port = srv.address().port;
+  const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true });
+  const ctx = await browser.newContext(); const bt = await browser.newBrowserCDPSession();
+  const paused = [];
+  bt.on('Fetch.requestPaused', ({ requestId, request }) => { if (request.method !== 'GET') paused.push({ u: request.url, headers: Object.keys(request.headers), has: request.hasPostData, entries: (request.postDataEntries || null) && request.postDataEntries.map((e) => (e.bytes ? Buffer.from(e.bytes, 'base64').length : 'nobytes')) }); bt.send('Fetch.continueRequest', { requestId }).catch(() => {}); });
+  await bt.send('Fetch.enable', { patterns: [{ urlPattern: '*', requestStage: 'Request' }] });
+  await ctx.addCookies([{ name: 's', value: '1', url: `http://127.0.0.1:${port}` }]);
+  const page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${port}/`);
+  await page.setInputFiles('#f', 'up.bin');
+  await page.evaluate(async () => { const f = document.getElementById('f').files[0]; const d = new FormData(); d.append('file', f); await fetch('/disk-form', { method: 'POST', body: d }); await fetch('/disk-raw', { method: 'POST', body: f }); await fetch('/withcookie', { method: 'POST', body: 'x', credentials: 'include' }); });
+  await ctx.close(); await browser.close(); srv.close();
+  console.log(JSON.stringify(paused));
+})().catch((e) => { console.log(e.stack); process.exit(1); });

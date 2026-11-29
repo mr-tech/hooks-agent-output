@@ -1,0 +1,44 @@
+▶ walk-harness write counter
+  ✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (2026.413049ms)
+✖ walk-harness write counter (2154.280285ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2250.965608
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1381:3
+✖ runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone (2026.413049ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'pass',
+      1,
+      200,
+  +   false,
+  +   [
+  +     'POST discord.com/api/v10/webhooks/1/tok-SECRET-1'
+  +   ],
+  -   true,
+      [],
+  -   []
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K18-relays-after-close/tools/walkHarness.test.js:1403:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 28)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'pass', 1, 200, false, [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], [] ],
+    expected: [ 'pass', 1, 200, true, [], [] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

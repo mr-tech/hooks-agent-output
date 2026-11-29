@@ -1,0 +1,45 @@
+▶ walk-harness browser switches and network log
+  ✖ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (2.647913ms)
+✖ walk-harness browser switches and network log (130.32716ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 207.997171
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:445:3
+✖ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (2.647913ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        initiator: 'https://b.test',
+        method: 'POST',
+  +     url: 'https://a.test/x#f'
+  -     url: 'https://a.test/x'
+      }
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K13-fragment-kept/tools/walkHarness.test.js:448:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { method: 'POST', url: 'https://a.test/x#f', initiator: 'https://b.test' } ],
+    expected: [ { method: 'POST', url: 'https://a.test/x', initiator: 'https://b.test' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

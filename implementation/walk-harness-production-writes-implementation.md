@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
 Status: Active
-Status-Detail: "Code review REJECTED at 3970bd50 on CR-4; the next round (CR-4, the Discord-host block and the network-log reconciliation) per steering block 2026-11-29T11:24:01Z. Resumption State current."
-Handoff-At: 3970bd50 — repos=agent-output
+Status-Detail: "The design round (CR-4, the Discord-host block, the network-log reconciliation) built and handed to code review at 9eff083f; then the architect's delta read and QA Phase 2."
+Handoff-At: 9eff083f — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
 
@@ -198,10 +198,79 @@ case, red at `5fe0955c`. Fix: each separator is a slash with any run of backslas
 (`%252F`, `%25252F`, …), case-blind. The token alphabet `[A-Za-z0-9_-]` is unreserved, so `encodeURIComponent` leaves it as it is.
 The usage now says what is hidden, and names screenshots and other spellings as not covered.
 
+### The design round: CR-4, the Discord block and the network-log reconciliation (steering block 2026-11-29T11:24:01Z)
+
+Scope, as his selection gives it: AR-2's remedy; (a) the browser's Discord hosts blocked by a resolver rule merged into Playwright's
+switches, each write `judge` allows sent by the harness itself; (b) each run's count reconciled against a Chrome network log, an unseen
+non-GET failing the run, the log outside `<out>`, private, tokens hidden, deleted on every exit path. Design and hazards:
+`architecture/walk-harness-production-writes-architecture-findings.md` (`76f42930`), read whole.
+
+**CR-4, cause** (the review's, the architect's AR-2, read in the code at `3970bd50`): `runWalk` handed the step `context.pages()[0]`,
+which in a persistent context is the startup `about:blank`, created before `Fetch.enable`. **Instrument:** the suite case "counts the
+writes of the step's first, blank page, a popup it opens and an iframe in it, …", red at `3970bd50` in the persistent context (below).
+**Fix:** interception first, then `context.newPage()` for the step, then every page that existed before it closed. A further case
+drives what the closing guards: a beacon from every page the step finds open at its start.
+
+**The costs the architect left to measure** (scratchpad probes `probe1.js` to `probe4.js` on loopback, pinned `playwright-core`
+1.65.1, Chrome 157; outputs copied to `verification/walk-harness-production-writes/netlog-round/probes/`):
+
+| Question | Measured | Consequence |
+|---|---|---|
+| Does a paused write carry its body? | Yes, in `postDataEntries`: a 7-byte JSON, a 3 MiB string, a 70 000-byte in-memory `File` in a `FormData` (entries 150 / 70 000 / 160 bytes), a `Blob`, a beacon `Blob` (`probe1`). A `File` the page took from disk (`setInputFiles`) inside a `FormData` comes as an entry **without bytes** (`probe3`: `[148, "nobytes", 46]`); the same file sent as the whole body comes with its bytes. | The relay sends the entries' bytes. A body with an entry lacking bytes is refused (`refused-write`, "its body could not be read from the browser"). The site's Send builds its attachments in memory from base64 (`website/src/utils/sendWebhook.ts`, `blobFromBase64`), so it is not affected. |
+| What headers does the paused request carry? | `Accept, Content-Type, Cookie, Origin, Referer, User-Agent, sec-ch-ua*` (`probe3`). **`Cookie` is there.** | The relay drops `Cookie` (load-bearing, K05) and `Set-Cookie` from the answer (K06). |
+| Can a Node `fetch` keep the browser's `Host`? | No: Node 24's `fetch` sends its own `Host` whatever the header says (a loopback echo). | The relay uses `node:https`/`node:http`, so the request goes to the real name. The suite gives it a loopback lookup, port and CA (`internal.discordNet`), so the fixture's Discord stand-in sees `Host: discord.com` over TLS. |
+| Does the resolver rule block a trailing-dot or subdomain spelling? | `https://discord.com/…` and `https://canary.discord.com./…` both fail at DNS under `MAP h`, `MAP *.h`, `MAP h.`, `MAP *.h.` (`probe1`). | The rule is those four per Discord host. No `EXCLUDE` for the CDN: every request to a Discord host, `cdn.discordapp.com` included, goes through the harness. |
+| Does a proxy in the environment go around the rule? | **Yes**: with `https_proxy` set, Chrome sent `CONNECT discord.com:443` to it under the rule; with `--no-proxy-server`, nothing, and `ERR_NAME_NOT_RESOLVED` (`probe4`). | The harness adds `--no-proxy-server` (K09). |
+| What does the NetLog hold? | `URL_REQUEST_START_JOB` (phase 1) with `method`, `url`, `initiator` per network job; a CORS preflight is its own `OPTIONS` job; a 307 hop is a second job; a request answered by `Fetch.fulfillRequest` starts **no** job; the URL keeps its `#fragment`, the paused request's does not (`probe1`). A request failed at the pause starts no job (the architect's). | The reconciliation: every non-GET job must match one request `decide` continued (writes and preflights), by method and URL without the fragment, one for one. Requests the harness relays never start a job, so they are not owed a match. |
+| Is there a browser write the interception never pauses, on loopback? | **Yes: the browser's own report uploads.** With the test certificate trusted by SPKI (`--ignore-certificate-errors-spki-list`), a page whose answer carries `NEL` and `Report-To` gets its Network Error Logging report `POST`ed to the named endpoint, never paused, present in the NetLog (`probe2`). Under `--ignore-certificate-errors` alone Chrome keeps no policy and sends none. | The reconciliation's red control is that upload, a real unseen write. Pointed at a Discord host, its preflight is the Discord block's red control. Chrome sends the first upload at once and later ones after its delivery interval, so each reporting origin has its own run in the case. |
+
+**A disclosure from the probes.** `probe1` first carried an `EXCLUDE cdn.discordapp.com` rule, so its `http://cdn.discordapp.com/c`
+GET went to the real CDN, and Chrome then sent Cloudflare's Network Error Logging report (`OPTIONS` and `POST` to
+`a.nel.cloudflare.com`) about it. That was one GET of a path that does not exist, plus Chrome's own report. Nothing else left loopback.
+That run is where the report-upload class was first seen. hooks.gg itself (Vercel) sends no `NEL` or `Report-To` header (one read-only
+`HEAD https://hooks.gg/`, 0 such headers).
+
+**What the change relies on, base against fix:**
+- Every request to a Discord host is now the harness's own request, the browser's GETs and preflights included (a page's read of a
+  webhook, a navigation to a Discord page). A Discord sign-in page still loads (relayed), so `classifyFrameUrl`'s halt fires as
+  before (the sign-in case, K03).
+- An allowed Discord write the harness cannot send fails in the page and is listed with `relay: "failed: <code>"`, not `aborted`.
+  It may have reached Discord, for example on a timeout. The run goes on, as for a site write that fails.
+- A write `judge` allows after the run has stopped or begun closing is not sent (`aborted: true`); at `3970bd50` its
+  `continueRequest` failed against the closed browser.
+- A run that stops for another reason still reconciles, and `writes.unseen` is filled; the first stop reason stands.
+
+**A lifetime: the paused browser request**, the table above extended:
+
+| Exit | Disposition | Case (control) |
+|---|---|---|
+| a GET or preflight to a non-Discord host | continued, uncounted; a preflight noted for the reconciliation | K49; preflight case (K16) |
+| a write to a non-Discord host the guard allows | counted, continued, noted | the production cases (K15) |
+| a request to a Discord host (GET, preflight, allowed write) | sent by the harness, fulfilled with its answer | multipart, cookie, sign-in, edit/delete cases (K03, K04) |
+| the same, with a body not handed over whole | counted, failed `BlockedByClient`, the run halts | the partial-body case (K20, K21) |
+| the same, after the run stopped or began closing | failed `BlockedByClient`, `aborted: true` | the late-decision case (K18) |
+| the same, when the harness's send fails | failed `Failed`, `relay: "failed: …"` | the relay-failure case (K19) |
+| a refused write | counted, failed `BlockedByClient`, the run halts | unchanged (K43, K44) |
+
+The `await`s between the pause and the decision: `judge` (unchanged), then the harness's send. A browser that goes in either window
+takes the swallowed-rejection row (K45).
+
+**A lifetime: the network-log directory** (acquired by `mkdtempSync` as the first act of the launch `try`, released by `dropNetLog`):
+
+| Exit | Disposition | Instrument |
+|---|---|---|
+| the run ends (pass, fail, stop) | `finally` reads the log after the browser has closed, then removes the directory and the `exit` listener | private-directory case, a pass and a stop (K22) |
+| a throw inside the `try` (launch fails, harness error) | the same `finally`; with no context, no read | by reading (the `finally` is unconditional) |
+| SIGINT, which Playwright's handler (pinned bundle, `sigintHandler`) ends in `processExit(130)` after closing the browser; any other `process.exit` | the `exit` listener removes it | exit probe (Test), with the listener removed as its control |
+| SIGTERM or SIGHUP, which Playwright's handlers (`sigtermHandler`, `sighupHandler`) answer by closing the browser alone, so the process goes on | the run goes on against a closed browser to its `finally` | exit probe (Test) |
+| SIGKILL, power loss | not removed | stated in the usage ("a kill excepted") |
+
 ## Change
 
 | File | Change |
 |---|---|
+| `tools/walk-harness/walk-harness.js` (`6a9478f5`, the design round; 151 added / 13 removed against `3970bd50`) | **AR-2:** the step's page is `context.newPage()` after `Fetch.enable`, and every page from before it is closed. **(a)** `browserArgs`: the caller's switches kept, one `--host-resolver-rules` with `MAP h ~NOTFOUND` for each Discord host, its subdomains and their trailing-dot spellings, ahead of any rules the caller passes, then `--no-proxy-server`. `decide` sends every request to a Discord host through `relay` (`relayRequest` over `node:http`/`node:https`, without `Cookie`, `Host` or hop-by-hop headers, the answer's `Set-Cookie` and framing headers dropped, answered by `Fetch.fulfillRequest`), a write only after `judge`. A body with an entry lacking bytes is refused (`bodyOf`). Nothing is sent once the run has stopped or begun closing (`aborted: true`). A send that fails is listed (`relay: "failed: …"`). **(b)** A private `mkdtemp` directory (`walk-harness-netlog-*`, 0700) outside `<out>`, its `netlog.json` named by `--log-net-log` with `--net-log-capture-mode=Default`. `continued` notes every non-GET the browser is let send. After the browser closes, `readNetLog` (tolerant of a log Chrome did not finish) and `unseenOf` (one-for-one, by method and URL) fill `writes.unseen` and stop the run as `unseen-write`, or as `count-unverified` when the log cannot be read. `dropNetLog` runs in `finally` and on `process` `exit`. The usage states each (Writes paragraph; AR-4's global `fetch` in "Not seen"). New exports `browserArgs`, `readNetLog`, `unseenOf`; internal seam `discordNet` (lookup, ports, CA for the relay), beside `discordApi`. |
+| `tools/walkHarness.test.js` (`6a9478f5` to `18f85e04`) | The CR-4 case (both contexts). New cases (Test, "The design round"). The late-decision case tightened. Fixture: the TLS certificate gains `subjectAltName` for `discord.com`, `nel.test` and `nel2.test` and is trusted by SPKI (`--ignore-certificate-errors-spki-list`); two reporting origins (`NEL` and `Report-To` answers; `nel.test` reports to a Discord webhook URL with the fixture token, `nel2.test` to itself); a `/set-cookie` page recording the `Cookie` it receives; each write's body kept in `state.bodies`; the relay's loopback `discordNet`. |
 | `tools/walk-harness/walk-harness.js` (`652cd9f2`) | The browser guard moves from the context `route` to one `Fetch` interception on the browser target (`decide`: a GET or a preflight continued uncounted; a write judged by `guardWrite`, continued or failed `BlockedByClient` and halted; a rejection from a request already gone swallowed). The first round's blank-page `Fetch` re-enable removed. `hideTokens` hides encoded and escaped spellings. The usage's Writes paragraph states the interception, the hop, the preflight, the teardown write and what token hiding covers. |
 | `tools/walkHarness.test.js` (`652cd9f2`, `3970bd50`) | Cases below (Test, "Code review Round 1"). Fixture: `/shared.js` (a shared worker that POSTs what it is sent), a CORS preflight answer (204, every method and header) recorded in `state.preflights`, a held guild read (`state.holdReads`, `/reads-held`). |
 | `tools/walk-harness/walk-harness.js` (`5fe0955c`) | `api.fetch` sends a string target's write to the URL the guard judged (`isUrl ? url : target`), so a relative write is sent against where the base landed; the GET path unchanged. |
@@ -209,6 +278,11 @@ The usage now says what is hidden, and names screenshots and other spellings as 
 | `tools/walk-harness/steps/access-two-account.js` | The usage comment states the new rule (item 4); `review` marker `pending review at 8545c8fc`. No step changed. |
 | `tools/walkHarness.test.js` | The write-counter block and new cases: below. Fixture additions: a test-estate fixture, a loopback Discord API for the guild read, a third loopback host (`127.0.0.3`) as a Discord host for Node-side writes. |
 | `README.md` | The walk-harness row states the new rule (item 4). |
+
+**Behaviours preserved or relied on in the design round**, each with its control (Test, "The design round"): an allowed Discord
+write reaches Discord with its body whole and its answer reaches the page (K03, K04); a Discord sign-in page still halts the run
+(K03); a GET and a preflight to a non-Discord host still go out uncounted, and a let-through preflight does not stop the run (K16);
+a write judged after the run ends is not sent (K18); the refusal of a Discord write outside the test server (unchanged, K43, K44).
 
 **Behaviours preserved or relied on**, each with its control in the Test section: GET requests are neither counted nor guarded; a
 Node-side write does not follow redirects (K33); a refused Node-side write throws to the step (K36) and a refused browser write is
@@ -220,10 +294,17 @@ landed URL or a root URL that alone is production", unchanged).
 | Effect | Route | Enforcing precondition | Test asserting each limb |
 |---|---|---|---|
 | A step's save, delete or send on production hooks.gg | browser: the browser-target interception → `Fetch.continueRequest` (from `652cd9f2`; the context `route` → `fallback` before it); Node-side `api.fetch` → `send` | None in the harness beyond counting: the owner's standing ruling bounds it to test accounts on test rows; the harness's profile modes are test accounts' (kept: test account 1; second-account: another test account; signed-out: none) | "counts a write to production, lets it leave the browser, and runs on to the next step"; "counts a step's Node-side writes to a production host, as production, and sends them" |
-| A message sent, edited or deleted through a Discord webhook | the same two routes | the path is a webhook execute or message edit/delete (`webhookWrite`); a GET of the webhook just before answers 200 with the test guild's `guild_id` (`judge`) | the webhook-write case (path), "lets a production run's webhook execute through…, read first" (read before write, order asserted), "refuses, on any run, a webhook write whose webhook a read does not place in the test server" (guild, status, redirect, failed read), the Node-side and hop cases; from `652cd9f2`, the unseen-forms refusal case (both contexts) and the 307/308 hop case |
+| A message sent, edited or deleted through a Discord webhook, sent by the harness for the browser (from `6a9478f5`) | browser: the browser-target interception → `relay` → `relayRequest` (the browser itself cannot resolve a Discord host); Node-side `api.fetch` → `send`, unchanged | `judge` as below; the body whole (`bodyOf`); the run neither stopped nor closing | the multipart case (sent, body whole); the partial-body case (refused, nothing sent); the late-decision case (nothing sent after the run); the report-upload case (an unseen write to Discord never sent) |
+| A message sent, edited or deleted through a Discord webhook (to `3970bd50`) | the same two routes | the path is a webhook execute or message edit/delete (`webhookWrite`); a GET of the webhook just before answers 200 with the test guild's `guild_id` (`judge`) | the webhook-write case (path), "lets a production run's webhook execute through…, read first" (read before write, order asserted), "refuses, on any run, a webhook write whose webhook a read does not place in the test server" (guild, status, redirect, failed read), the Node-side and hop cases; from `652cd9f2`, the unseen-forms refusal case (both contexts) and the 307/308 hop case |
 
 **Declined work.** A refused write is not retried and goes nowhere: the run stops (`stopped`, `refused-write`) and its result names
-the write; a step that needs it is rewritten to a test-server webhook.
+the write; a step that needs it is rewritten to a test-server webhook. From `6a9478f5`, three more are declined, each going nowhere
+and named in the result, with no retry: a Discord write whose body the browser does not hand over whole (`refused-write`; the step
+sends the file from memory, as the site does), an allowed write judged after the run stopped or began closing (listed, `aborted:
+true`; it belongs to a run that has already ended), and a run whose network log shows an unseen write or cannot be read
+(`unseen-write`, `count-unverified`). That run's steps stand as recorded, and the walk is re-run once the cause in `writes.unseen` is
+dealt with. The case for each follows its item to the result: the partial-body case, the late-decision case, the report-upload and
+unreadable-log cases.
 
 ## Test
 
@@ -377,6 +458,100 @@ webhook write delivered, every write counted (1 each), no token in `result.json`
 percent-encoded form was recorded as `…%2F<token>`. Clean context only, as the probe is built. The persistent context is covered by
 the unseen-forms cases above, which is the review's Assumption Not Checked, now run.
 
+### The design round (`6a9478f5` to `7e8dff7d`)
+
+Evidence under `verification/walk-harness-production-writes/netlog-round/`.
+
+**The cases**, each named before it was written against the existing case on its surface. The CR-4 case was already there, written
+in the held round. New ones go where no case covered the surface.
+
+| Case | Surface | At `3970bd50` |
+|---|---|---|
+| "counts the writes of the step's first, blank page, a popup it opens and an iframe in it, …" (CR-4, both contexts) | AR-2 | red: persistent context 0 counted where 4, the foreign writes delivered |
+| "counts and refuses a beacon … from every page the step finds open at its start, …" | AR-2's closing | red: persistent context, the startup page's beacon delivered |
+| "stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, …" (both contexts, two origins each) | (a) and (b) together | red: every run `pass`, `unseen` absent, the Discord-bound upload delivered |
+| "sends nothing through a proxy the environment names, …" | (a), `--no-proxy-server` | red: the browser tunnelled through the proxy |
+| "sends an allowed Discord write for the browser with its multipart body whole, …" | (a), the relay | red on `relay` only; the delivery itself passed, as the browser sent it, so K03 and K04 carry it |
+| "refuses a Discord write whose body the browser does not hand over in full, …" | (a), `bodyOf` | red: delivered, not refused |
+| "sends a browser read of a Discord page for it without the browser's cookies, …" | (a), the relay's headers | red: `held=1` reached the stand-in |
+| "goes on when the harness cannot reach Discord to send an allowed write: …" | (a), the relay's failure | red: delivered by the browser |
+| "lets a preflight to another origin through uncounted, and does not stop the run on it" | (b), preflights noted | red on `unseen` only (absent); the behaviour carried by K16 |
+| "keeps the network log in a private directory outside `<out>` while the run goes on, …" (a pass and a stop) | (b), the log's lifetime | red: no log directory |
+| "stops the run as unverified when the browser's network log cannot be read" | (b), `count-unverified` | red: `pass` |
+| "puts the Discord block ahead of a caller's resolver rules in one switch, …"; "reads the request starts from a log the browser did not finish writing, …"; "finds each non-GET start the interception did not let through, …" | `browserArgs`, `readNetLog`, `unseenOf` | red: not exported |
+| "runs on and rejects nothing when a browser write it lets through is judged only after the browser has gone" (tightened: `aborted: true`, nothing delivered) | (a), the closing guard | red on `aborted` only; nothing was delivered at the base either (its `continueRequest` failed), so K18 carries it |
+
+The two log cases find their own run's log through the harness process's Chrome descendant (`ownNetLog`), never by listing `/tmp`.
+Their first form listed every new `walk-harness-netlog-*` directory, and the unreadable-log case deleted every such directory's log.
+Under the first sharded mutant run that deleted the other shards' logs and failed their runs (`count-unverified`). That run was
+stopped and is void. The rewrite was committed at `7e8dff7d`, and its controls were re-run there.
+
+**Red run**: the test file at `1e4490d5` against the harness at `3970bd50`, in a `git archive` export: **106 tests, 90 pass, 12 fail,
+4 skipped, exit 1** (`red/red-at-3970bd50.*`). The 12 are every new or changed case then written. The proxy case and the two cases
+added at `1e4490d5` were run red there alone: `red/proxy-red-at-3970bd50.*` (1 of 1 fail), `red/two-red-at-3970bd50.*` (2 of 2).
+
+**Controls**, each a hand-made change in a `git archive` export of the SHA named, the cases named run by `--test-name-pattern`
+(`controls/controls.json`, `controls/driver.py`; outputs `controls/out-7a615ffa/`, `controls/out-7e8dff7d/`):
+
+| Control | Removes | Outcome |
+|---|---|---|
+| K01 | the fresh page (the step given the startup page) | KILLED (1 of 2: the CR-4 case) |
+| K02 | closing the startup pages | SURVIVED at `7a615ffa`: the case's beacon went to Discord, which (a) stops at DNS anyway. A probe under K02 (`probes/k02probe-startup-page-left-open.stdout`, 3 of 3) showed the startup page's beacon to a site URL uncounted and delivered, and the reconciliation stopping the run on it (`unseen-write`). The case now asserts `writes.unseen` empty: KILLED (`controls/K02-tightened-case-red.stdout`), committed `18f85e04`. |
+| K03 | the relay (Discord requests continued to the browser's network) | KILLED (6 of 6: multipart, cookie, relay failure, sign-in halt, test-server execute, edit/delete) |
+| K04 | the relayed body | KILLED (1) |
+| K05 | dropping `Cookie` | KILLED (1) |
+| K06 | dropping `Set-Cookie` | KILLED (1) |
+| K07 | the resolver block | KILLED (3 of 3) |
+| K08 | the block after the caller's rules | KILLED (2 of 2) |
+| K09 | `--no-proxy-server` | KILLED (2 of 2) |
+| K10 | stopping on an unseen write | KILLED (1) |
+| K11 | stopping on an unreadable log | KILLED (1 of 2), at `7a615ffa` and again at `7e8dff7d` |
+| K12 | reading a log Chrome did not finish | KILLED (1) |
+| K13 | dropping the URL fragment | KILLED (1) |
+| K14 | one-for-one matching (a set) | KILLED (1) |
+| K15 | noting let-through writes | KILLED (1 of 2) |
+| K16 | noting let-through preflights | KILLED (1) |
+| K17 | skipping GET starts | KILLED (1) |
+| K18 | not relaying after stop or close | KILLED (1) |
+| K19 | handling a failed relay | KILLED (1) |
+| K20 | refusing a partial body | KILLED (1) |
+| K21 | reading a partial body as partial | KILLED (1) |
+| K22 | removing the log directory | KILLED (1), at `7a615ffa` and `7e8dff7d` |
+| K23 | the log directory outside `<out>` | KILLED (1), at `7a615ffa` and `7e8dff7d` |
+| K24 | token hiding in `writes.unseen` | SURVIVED, **equivalent for every file**: `write()` hides tokens over the whole `result.json`, and the report-upload case drives a token through an unseen upload (`nel.test` reports to `…/webhooks/2/tok-SECRET-1`) and asserts `result.json` holds none. The in-memory copy mirrors `record`'s, its sibling. |
+
+**Exit probe** (`probes/exitprobe.py`, at `18f85e04` and with `process.on('exit', dropNetLog)` removed, in exports; it finds its
+own run's directory from the Chrome descendant's `--log-net-log`): at the fix, SIGTERM exit 0, SIGHUP exit 0, SIGINT exit 130, the
+directory gone after each (`probes/exitprobe-fix.json`). Without the listener, SIGINT leaves it, and SIGTERM and SIGHUP still remove
+it through `finally` (`probes/exitprobe-nolistener.json`). That matches the lifetime table, and it is how found-on-the-way item 5
+was seen.
+
+**Generated mutants.** `mutant-gen.js --range 3970bd50..7a615ffa` wrote 386. 91 are in `walk-harness.js`
+(`mutant-gen/harness-mutants-3970bd50..7a615ffa.json`). The other 295 are in other stages' probe scripts under `verification/` and
+were not mutated. They ran on `7e8dff7d` (the harness unchanged since `6a9478f5`), whole suite, four parallel shards
+(`controls/mutants-driver.py`). Each shard's unmutated control: 109 / 105 / 0, exit 0. Outcome **81 KILLED, 10 SURVIVED**
+(`mutant-gen/out-7e8dff7d/table.json`). Two runs were void and are not counted:
+- A first five-shard run on `18f85e04`, stopped when its controls failed. The log cases' cross-run interference (above) caused that.
+- The first `7e8dff7d` run's driver crashed on a mutant id holding `||`, which it put unquoted into a shell line. The rows before the
+  crash stand, and the driver was fixed (quoted and sanitised paths) and resumed past them.
+
+| Survivor | Disposition |
+|---|---|
+| `198:walk-first`, `198:walk-last`, `197:walk-first:2` (the caller's resolver switches, the Discord hosts cut to one) | The unit case took one of each. Tightened to two caller switches and two hosts, committed `98827756`: all three KILLED (`mutant-gen/survivors/unit-*.stdout`). |
+| `520:if-false` (the `stop` limb of the no-relay-after-stop guard) | No case drove an allowed write judged after a refusal's halt and before `finally`. New case "does not send an allowed Discord write judged after a refusal has stopped the run" (a held guild read, a refused write, then the read released), committed `ddd43922`: KILLED (`survivors/surv-walk-harness.js_520_if-false.stdout`), green at the tree. |
+| `699:&&` (`initiator && hideTokens(initiator)` → `\|\|`) | The `hideTokens` call is removed (`ddd43922`): an initiator is an origin, which cannot hold a webhook path, and `result.json` is hidden whole at write time. |
+| `699:walk-first` (`writes.unseen` cut to its first entry) | **Residue.** The report case now asserts that the list's length equals the count in the stop detail, but every unseen-write run in the suite has exactly one entry: Chrome sends its first report upload at once and holds later ones for its delivery interval. Still SURVIVED (`survivors/surv-walk-harness.js_699_walk-first.stdout`). No case drives two. |
+| `207:if-false` (`false &&` before `!Array.isArray(entries)`) | **Residue.** Precedence keeps the `entries.some(…)` limb. The mutant differs only for a request with post data and no `postDataEntries` array, an input no probe produced. |
+| `465:true:2` (`force: false` in `dropNetLog`) | **Residue.** It differs only when the directory is already gone at the drop, a path no exit takes (one drop per run; the listener is removed after it). |
+| `700:num:2` (the stop detail's 2000-character cap) | **Residue**, of the `GUILD_READ_TIMEOUT_MS` kind: no case's detail is longer than 2000 characters. |
+| `20:num` (`RELAY_TIMEOUT_MS` + 1) | **Residue**, the same kind. The relay's timeout limb itself (`req.on('timeout')`) is not driven by any case: a hung Discord would need a 30 s case. |
+
+**Green** at `9eff083f`, in a `git archive` export: **110 tests, 106 pass, 0 fail, 4 skipped, exit 0**, 3 runs of 3
+(`green/untimed-9eff083f-run-1..3.*`); timed (`WALK_HARNESS_TIMED=1`) **110 of 110, exit 0** (`green/timed-9eff083f.*`). At
+`ddd43922` two of three untimed runs failed the log-directory case's stop variant (`green/untimed-ddd43922-run-*`). The refused
+write closed the page under the step's `page.evaluate`, so the step threw before returning its observation. That is a race in the
+case, not in the harness. The evaluate is caught, committed `9eff083f`, and the case ran 5 of 5 green alone.
+
 ## Verification
 
 | Gate | Result |
@@ -385,6 +560,7 @@ the unseen-forms cases above, which is the review's Assumption Not Checked, now 
 | Build | none: a Node script. `node --check` on the three changed `.js` files: ok |
 | Lint | `convention-check.js /usr/local/bin/hooks/agent-output --since=8545c8fc`: exit 0, 0 files examined; the three changed `.js` files SKIP "under a record repository — exempt from every check" (`green/convention-check.txt`), so test naming, fixed-wait candidates and eslint are **unchecked** by it; the record has no eslint config. Run directly: `comment-gate.js . --tests --files` over the three files, "clean"; the new titles checked against the ID-token class by `grep`, 0 hits. At `5fe0955c`: `convention-check.js --since=cb3c25f2` exit 0,
 the same SKIPs (`green/convention-check-5fe0955c.txt`); the change adds no comment; `node --check` ok. Fixed waits, by hand: the new cases add none; their waits are bounded condition polls (the server's write count, the `requestfailed` event), the pattern of the existing CDP case. At `3970bd50`: `convention-check.js --since=5fe0955c` exit 0, 0 FAIL, 0 CANDIDATE, the same SKIPs (`green/browser-guard/convention-check-3970bd50.txt`); `comment-gate.js` over the two files clean; new titles 0 ID-token hits; the new waits are bounded condition polls (the server's write and held-read counts, the entry's verdict), and two `setImmediate` turns, none a fixed sleep. |
+| Design round, at `7e8dff7d` (lint) and `9eff083f` (tests) | Existing tests: 95 at `3970bd50`, 110 at `9eff083f`, exit 0 (Test, "The design round"). Build: `node --check` on both files ok. Lint: `convention-check.js --since=3970bd50` exit 0, 0 FAIL, 0 CANDIDATE, every file SKIP as a record file (`netlog-round/green/convention-check-7e8dff7d.txt`), so naming, fixed waits and eslint are **unchecked** by it. `comment-gate.js` over the two files clean (the change adds no comment). The 15 new or changed titles have 0 ID-token hits by `grep`. Fixed waits, by hand: the added waits are bounded condition polls: the server's write count (report case, ending at the first upload), the entry's `aborted` (late-decision case, at most 1 s), and the open-pages case's count, which ends on the run's halt (`getJson` fails once the context closes) or after 2 s when no write arrives, the expected result. None is a bare sleep. |
 | Package manager | none run; the lockfile is unchanged. |
 
 ## User-visible flows
@@ -421,6 +597,14 @@ out of scope, routed to `handoff/walk-harness-suite-chrome-disable-features-2026
    Chrome". A halted kept run followed by a second run on the same profile did not reproduce it at `5fe0955c` or at the fix (3 of 3
    each, scratchpad probe). The case now gives each run a fresh profile. Not tied to the change. Recorded for QA, not routed.
 
+5. **A run whose process gets SIGTERM or SIGHUP mid-step can report `pass`, exit 0** (design round, exit probe,
+   `netlog-round/probes/exitprobe-fix.json`). Playwright's handlers for those two signals close the browser and leave the process
+   running (pinned bundle, `sigtermHandler`, `sighupHandler`), so the step goes on against a closed browser. A step that does not touch
+   the page again (the probe's waits 60 s) returns `pass`, its screenshot fails into `row.error`, and the run ends `pass`. This was
+   true at `3970bd50` (the signal path is unchanged). This round only adds that the network log is still read and removed on that path.
+   Not absorbed: whether a signalled run should stop (`stopped`, a new kind) is a behaviour change outside the selection's three parts.
+   It goes to steering with the handoff.
+
 Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-harness-production-writes-rulings.md`, block
 2026-11-29T11:04:42Z): item 3 is a stated limit, as the usage writes it (option b); item 4 needs no action, and QA may read it.
 
@@ -440,21 +624,48 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
   the Test section names.
 - At `5fe0955c` the green runs ran the suite in the shared tree (no source edit; the suite only reads it); the red run and K39 ran in
   `git archive` exports.
+- Design round (resumed after a `/clear` at 11:25Z on the Resumption State): live network traffic beyond loopback was one
+  `HEAD https://hooks.gg/` (headers only), the probe's one GET of `http://cdn.discordapp.com/c` with Chrome's own Network Error
+  Logging report to Cloudflare about it (Diagnosis, "A disclosure from the probes"), and the background traffic Chrome makes at start
+  (for example its `www.gstatic.com` key fetch, a GET). Nothing was sent to Discord's API, and no production write was made.
+- Green runs ran the suite in the shared tree over my own edits to the two chain files. Reds, controls, mutants and the exit probe ran
+  in `git archive` exports under this session's scratchpad, with the harness's `node_modules` linked in. `mutation-run.py` was not
+  used: it binds `node_modules` only through bwrap (`--dep`), where Chrome does not start (the round at `652cd9f2`). Its stand-in is
+  `netlog-round/controls/mutants-driver.py`, which runs an export per mutant, the whole suite, its own process group killed at 400 s,
+  and an unmutated control first in each shard.
+- The first two exit-probe runs counted log directories by name in `/tmp` while the mutant shards ran beside them, so they counted
+  the shards' directories too. Both are discarded, unrecorded. The probe now finds its own run's directory from its Chrome
+  descendant's `--log-net-log`. The recorded `exitprobe-*.json` are the third run.
+- The source files were edited by a Python replace once (the fixture's first edits), then by the Edit tool. Record documents were
+  written with Edit only.
 
 ## Handoff
 
-- **SHA**: `3970bd50` (record `master`; the source tip; this document's commit follows it). Commits: `5d247eda`, `cb3c25f2`,
-  `5fe0955c`, `652cd9f2`, `3970bd50`. Code review Round 1's re-review is at `3970bd50` (CR-1 and CR-2, block 2026-11-29T10:11:36Z).
-  Production lines added `5fe0955c..3970bd50` in `walk-harness.js`: 28 (`git diff --numstat`: 28 / 23); against the base, 111 / 37.
+- **SHA**: `9eff083f` (record `master`; the source tip; this document's commit follows it). The design round's commits:
+  `6a9478f5`, `1e4490d5`, `7a615ffa`, `18f85e04`, `7e8dff7d`, `98827756`, `ddd43922`, `9eff083f`; before them `5d247eda`, `cb3c25f2`,
+  `5fe0955c`, `652cd9f2`, `3970bd50`. The re-review is at `9eff083f`: CR-4, and the class closed per the architect's Instrument
+  section, under steering's block 2026-11-29T11:24:01Z. Production lines added `3970bd50..9eff083f` in `walk-harness.js`: 151 / 13
+  (`git diff --numstat`); against the base `8545c8fc`, 253 / 41.
+- **Instrument section, item by item** (`architecture/…-architecture-findings.md`): (1) every run reconciles and records
+  `writes.unseen`, its status depending on it: built. (2) Its red control: the report-upload case (a real unseen write) and the K02
+  probe (the startup page's beacon). (3) Across modes: the suite's CR-4, open-pages and report cases run clean and persistent. A
+  pre-interception document's write is shown not delivered to Discord by the report case's Discord-bound upload. **Not run:**
+  `attack2.js`'s 25 forms against `9eff083f`, and context (iii), a persistent scratch profile seeded with a service worker and a
+  stored session. Those are owed to the architect's delta read or to QA. (4) The suite's minimum: built.
+- **Then**: the architect's read of the delta (AR-1, AR-3), steering's to start, and QA Phase 2. Cap: a third code-review
+  rejection caps the chain.
 - **Reviews**: `code-reviewer-walk-harness-production-writes` (code review), then QA Phase 2 (`qa-walk-harness-production-writes`):
   the diff adds more than 20 production lines. Steering spawns both.
 - **Merges**: no merge: the chain's work is on `master`. Steering pushes the record's `master` after QA's Phase 3 at its tip; the
   push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
-- **Held**: no. Found-on-the-way item 3 was ruled a stated limit (block 2026-11-29T11:04:42Z).
+- **Held**: no. Found-on-the-way item 5 (a signalled run can report `pass`) goes to steering with this handoff, not absorbed.
+  Found-on-the-way item 3 was ruled a stated limit (block 2026-11-29T11:04:42Z).
   Steering's earlier ruling (block 2026-11-29T09:50:59Z) acted on. Finding 2's handoff:
   `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
 
 ## Resumption State
+
+**Spent** at 2026-11-29T11:25Z: resumed on it after the `/clear`, on steering's cue. Kept as written below.
 
 Written 2026-11-29T11:25Z for a `/clear` steering asked for (309K prefix). The earlier Resumption State (09:51Z) was spent at 09:58Z and
 is replaced by this one.
@@ -505,3 +716,4 @@ is replaced by this one.
 | 2026-11-29T11:01 | Code review Round 1 REJECTED at `5fe0955c`; on steering's block 2026-11-29T10:11:36Z, CR-1 fixed by one browser-target interception (`652cd9f2`) and CR-2 by encoded-spelling hiding; K45's survivor closed by a case (`3970bd50`); 12 controls, 9 generated mutants and the review's 20 attacks recorded; one finding to steering. `Handoff-At: 3970bd50`. |
 | 2026-11-29T11:05 | Steering's ruling recorded (block 2026-11-29T11:04:42Z): found-on-the-way item 3 a stated limit, item 4 no action. |
 | 2026-11-29T11:25 | Code review sub-entry at `3970bd50` REJECTED on CR-4 (`001981df`); red case written (uncommitted), one remedy probed; held by steering 11:11:18Z, then the round widened by his selection (block 11:24:01Z); Resumption State written for a `/clear`. |
+| 2026-11-29T13:18 | Resumed after the `/clear` (Resumption State spent). Design round built: AR-2, the Discord block with the harness's relay, the network-log reconciliation (`6a9478f5` to `9eff083f`). Red 12 of 106 at `3970bd50`; 24 controls (22 killed, K02 closed by a tightened case, K24 equivalent); 91 generated mutants (81 killed; 4 closed by cases, 1 by removing the code, 5 residues); green 110 / 106 / 0 three of three, timed 110 of 110. Found-on-the-way item 5 to steering. `Handoff-At: 9eff083f`. |

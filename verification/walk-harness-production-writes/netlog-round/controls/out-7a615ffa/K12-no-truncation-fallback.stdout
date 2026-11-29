@@ -1,0 +1,27 @@
+▶ walk-harness browser switches and network log
+  ✖ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (0.716623ms)
+✖ walk-harness browser switches and network log (284.519469ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 360.411915
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:445:3
+✖ reads the request starts from a log the browser did not finish writing, method uppercased and fragment dropped (0.716623ms)
+  Error: unparsed
+      at Object.readNetLog (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K12-no-truncation-fallback/tools/walk-harness/walk-harness.js:246:11)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K12-no-truncation-fallback/tools/walkHarness.test.js:448:36)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9

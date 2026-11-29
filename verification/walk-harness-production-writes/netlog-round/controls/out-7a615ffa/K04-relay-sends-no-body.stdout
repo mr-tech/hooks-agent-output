@@ -1,0 +1,49 @@
+▶ walk-harness write counter
+  ✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (950.985145ms)
+✖ walk-harness write counter (1177.786107ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1271.554306
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1264:3
+✖ sends an allowed Discord write for the browser with its multipart body whole, and hands its answer back to the page (950.985145ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      'pass',
+      [
+        200,
+        '{"ok":true}'
+  ...
+      ],
+  +   false,
+  +   false,
+  -   true,
+  -   true,
+      [
+        [
+          200,
+          false
+        ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K04-relay-sends-no-body/tools/walkHarness.test.js:1273:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 19)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'pass', [ 200, '{"ok":true}' ], [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], false, false, [ [Array] ] ],
+    expected: [ 'pass', [ 200, '{"ok":true}' ], [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], true, true, [ [Array] ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

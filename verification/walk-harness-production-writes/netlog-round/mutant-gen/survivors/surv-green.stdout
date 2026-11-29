@@ -1,0 +1,12 @@
+▶ walk-harness write counter
+  ✔ stops the run on the browser's own report uploads, which the interception never sees, and the one bound for Discord fails to resolve, in a clean and a persistent context (2514.437329ms)
+  ✔ does not send an allowed Discord write judged after a refusal has stopped the run (2641.794218ms)
+✔ walk-harness write counter (5340.715649ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5445.202791

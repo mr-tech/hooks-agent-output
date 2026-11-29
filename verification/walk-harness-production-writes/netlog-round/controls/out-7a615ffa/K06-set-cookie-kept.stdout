@@ -1,0 +1,44 @@
+▶ walk-harness write counter
+  ✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (1163.564287ms)
+✖ walk-harness write counter (1363.50945ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1467.305591
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1289:3
+✖ sends a browser read of a Discord page for it without the browser's cookies, and keeps none the answer sets (1163.564287ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'pass',
+      [
+        'cookie page',
+        [
+          'held',
+  +       'kept'
+        ]
+      ],
+      [
+        null
+      ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K06-set-cookie-kept/tools/walkHarness.test.js:1296:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 21)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'pass', [ 'cookie page', [Array] ], [ null ] ],
+    expected: [ 'pass', [ 'cookie page', [Array] ], [ null ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

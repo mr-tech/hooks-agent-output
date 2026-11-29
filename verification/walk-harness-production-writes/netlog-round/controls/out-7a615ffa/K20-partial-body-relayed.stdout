@@ -1,0 +1,43 @@
+▶ walk-harness write counter
+  ✖ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (974.962851ms)
+✖ walk-harness write counter (1162.168389ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1257.737276
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1277:3
+✖ refuses a Discord write whose body the browser does not hand over in full, and sends nothing (974.962851ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   null,
+  -   'refused-write',
+  -   [],
+      [
+  +     'POST discord.com/api/v10/webhooks/1/tok-SECRET-1'
+  +   ],
+  +   [
+        true
+      ]
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K20-partial-body-relayed/tools/walkHarness.test.js:1285:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 20)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ null, [ 'POST discord.com/api/v10/webhooks/1/tok-SECRET-1' ], [ true ] ],
+    expected: [ 'refused-write', [], [ true ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

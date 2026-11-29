@@ -1,0 +1,141 @@
+▶ walk-harness write counter
+  ✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (29436.733787ms)
+  ✔ counts and refuses a beacon to a webhook outside the test server from every page the step finds open at its start, in a clean and a persistent context (1047.565487ms)
+✖ walk-harness write counter (30850.089747ms)
+ℹ tests 2
+ℹ suites 1
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31029.654603
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1184:3
+✖ counts the writes of the step's first, blank page, a popup it opens and an iframe in it, and refuses each to a webhook outside the test server, in a clean and a persistent context (29436.733787ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      counted: [
+        [
+          'signed-out',
+          'pass',
+  ...
+          'kept',
+  +       'stopped',
+  +       [],
+  -       'pass',
+          [
+  -         [
+  -           'POST',
+  -           '/api/first-page-beacon',
+  -           false
+  -         ],
+  -         [
+  -           'POST',
+  -           '/api/iframe-beacon',
+  -           false
+  -         ],
+  -         [
+  -           'POST',
+  -           '/api/popup-beacon',
+  -           false
+  -         ],
+  -         [
+  -           'POST',
+  -           '/api/popup-own-script',
+  -           false
+  -         ]
+  -       ],
+  -       [
+            'POST 127.0.0.1/api/first-page-beacon',
+            'POST 127.0.0.1/api/iframe-beacon',
+            'POST 127.0.0.1/api/popup-beacon',
+            'POST 127.0.0.1/api/popup-own-script'
+          ]
+  ...
+          'first-page-beacon',
+  +       'unseen-write',
+  +       0,
+  -       'refused-write',
+  -       1,
+  -       [
+  -         true
+  -       ],
+          [],
+  +       []
+        ],
+        [
+          'kept',
+          'popup-beacon',
+  +       'unseen-write',
+  +       0,
+  -       'refused-write',
+  -       1,
+  -       [
+  -         true
+  -       ],
+          [],
+  +       []
+        ],
+        [
+          'kept',
+          'popup-own-script',
+  +       'unseen-write',
+  +       0,
+  -       'refused-write',
+  -       1,
+  -       [
+  -         true
+  -       ],
+          [],
+  +       []
+        ],
+        [
+          'kept',
+          'iframe-beacon',
+  +       'unseen-write',
+  +       0,
+  -       'refused-write',
+  -       1,
+  -       [
+  -         true
+  -       ],
+          [],
+  +       []
+        ]
+      ]
+    }
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K01-step-page-is-startup-page/tools/walkHarness.test.js:1201:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 14)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      counted: [ [Array], [Array] ],
+      refused: [
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array]
+      ]
+    },
+    expected: {
+      counted: [ [Array], [Array] ],
+      refused: [
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array],
+        [Array], [Array]
+      ]
+    },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

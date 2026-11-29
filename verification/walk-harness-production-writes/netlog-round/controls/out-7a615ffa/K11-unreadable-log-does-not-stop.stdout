@@ -1,0 +1,42 @@
+▶ walk-harness launch modes
+  ✔ stops before any step when the session cannot be read (770.253255ms)
+✔ walk-harness launch modes (896.164856ms)
+▶ walk-harness write counter
+  ✖ stops the run as unverified when the browser's network log cannot be read (615.758002ms)
+✖ walk-harness write counter (617.268226ms)
+ℹ tests 2
+ℹ suites 2
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1603.240261
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:1325:3
+✖ stops the run as unverified when the browser's network log cannot be read (615.758002ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'pass',
+  -   'stopped',
+  -   'count-unverified',
+      null,
+  +   null
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2abacc38-a9dd-48db-9d15-988e584c788a/scratchpad/controls/out-7a615ffa/x-K11-unreadable-log-does-not-stop/tools/walkHarness.test.js:1332:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 24)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'pass', null, null ],
+    expected: [ 'stopped', 'count-unverified', null ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
