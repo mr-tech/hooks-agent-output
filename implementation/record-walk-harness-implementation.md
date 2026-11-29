@@ -3,8 +3,8 @@ ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
 Status: Active
-Status-Detail: "Handed off to code review at 3507a7c (record master). Owed: code review, QA Phase 2, steering's push. The tool's REVIEW marker stays 'pending review at cca9ef4b' until QA Phase 2's verdict."
-Handoff-At: 3507a7c — repos=agent-output; source tip, this document and verification/record-walk-harness/ committed after it
+Status-Detail: "Round 1 fix (CR-1, CR-2 on steering's 01:31:32Z ruling, CR-3) handed back to code review at eeff6cb. Owed: the reviewer's Round 1 sub-entry, QA Phase 2, steering's push. REVIEW stays 'pending review at cca9ef4b' until QA Phase 2's verdict."
+Handoff-At: eeff6cb — repos=agent-output; source tip of the Round 1 fix, over 3507a7c; this document and verification/record-walk-harness/round1/ committed after it
 Origin-Chain: none
 ---
 
@@ -70,7 +70,9 @@ No defect, so no cause. What the specification fixes, and the choices inside it 
   no agent can read the commit Vercel serves (`verification/fix-personal-message-access/post-deploy/README.md`).
 - **Reads go through the browser.** The header reads and a step's `getJson` run as `fetch` from a second tab parked on
   `<base>/api/auth/session` (a JSON document, so no site script runs there), not Node-side requests: the browser's own
-  network stack, cookies and host rules decide them, as they decide the walk.
+  network stack, cookies and host rules decide them, as they decide the walk. Since Round 1 they are relative to the origin
+  that tab lands on after redirects (`http://hooks.gg` lands on `https://hooks.gg`, and an `https` page cannot fetch the
+  `http` base), and the whole header read runs under `--step-timeout` (CR-3).
 - **Stops.** A `framenavigated` listener on every page of the context (the first page by a loop; later pages, the probe tab
   and popups by `context.on('page')`) classes each frame URL: `hcaptcha.com` or any subdomain, or
   `challenges.cloudflare.com` → `challenge`; `discord.com` or any subdomain at `/login`, `/register` or
@@ -78,11 +80,21 @@ No defect, so no cause. What the specification fixes, and the choices inside it 
   step's next browser call fails; no later step runs; no screenshot is taken (the context's `shot()` refuses and the
   per-step capture is skipped once stopped). The owner answers a challenge by hand, per `agent-browser.md`; the harness
   does not wait or alert. No walk here expects a Discord sign-in page, so the step file has no "expected login" flag.
-- **Writes.** `context.route` on the base origin sees every non-GET request to it, records method, URL and time, and counts
-  it. "The site's API" is taken as the whole base origin: hooks.gg serves its API on its own origin (research R-4), and a
-  Next server action posts to a page path, which is a write too. Against production (hostname `hooks.gg` or a subdomain)
-  the first one is aborted (`blockedbyclient`) before it leaves the browser and halts the run as `production-write`. A
-  request a service worker makes is routed too (probe below), so no `serviceWorkers` setting is needed.
+- **Writes.** *As built to `3507a7c`, and wrong (CR-1, CR-2):* `context.route` on the base origin alone, with production
+  decided from `--base`'s hostname, so a write under another spelling or redirect target of a production host, or to any
+  other origin, or from a step's Node-side request API, went uncounted and unaborted. *Since Round 1:* one guard,
+  `guardWrite`, sees every non-GET the run makes, from `context.route('**/*')` (the browser, any origin) and from a wrapper of
+  `context.request.fetch` (the object `page.request` also returns; Playwright's `post`, `put`, `patch`, `delete` and `head`
+  all go through it, measured: wrapping them too counted each write twice). Each is listed with method, URL, host and `via`
+  (`browser` or `node`). Production is decided **per request**, from that request's host (`hostOf`: `URL.hostname` with any
+  trailing dot dropped; `URL` already lowercases): a write to `hooks.gg` or a subdomain is aborted on **any** run. A run is a
+  production run when `--base`, the probe's landed URL or the served root URL is a production host; on one, a write to
+  Discord's API (`discord.com`, `discordapp.com` or a subdomain, path `/api` or `/api/...`) is aborted too (steering's
+  ruling, 01:31:32Z). Aborted means `blockedbyclient` in the browser, or a thrown refusal before the Node-side request is
+  sent; then the run halts as `production-write`. `classifyFrameUrl` uses the same `hostOf`. A request a service worker
+  makes is routed too (probe below). Not seen, and said so in the usage: WebSocket frames (Pusher), and requests a step
+  makes outside Playwright. Not enumerable (the review's CR-1): production served under a name outside `hooks.gg` (an IP,
+  a Vercel alias that does not redirect).
 - **Exit paths.** The browser is closed in a `finally`; for a profile mode the cache directories of `agent-browser.md` "On
   every exit path" have their regular files removed, unless a live Chrome holds the profile. A profile a live Chrome holds
   (its `SingletonLock` names a pid whose `/proc` cmdline is `chrome` with that `--user-data-dir`) is refused before launch,
@@ -90,8 +102,12 @@ No defect, so no cause. What the specification fixes, and the choices inside it 
 - **Step timeout.** Each step has `--step-timeout` (default 60 s); a step that outlives it is `FAIL` and halts the run,
   since its code may still be acting.
 
-**Residue in production.** None: the change ships no product code, and its runs on production wrote nothing (Test, live runs:
-`writes.count` 0 on each).
+**Residue in production.** None: the change ships no product code. *Corrected in Round 1:* this line first rested on
+`writes.count` 0 from runs made with the `3507a7c` counter, which saw only the base origin, so it could not show that
+nothing was written elsewhere. The Round 1 counter sees every origin and the Node-side API; the four live runs repeated on
+`3ffd7bb` read `writes.count` 0 with an empty list (Test, Round 1). One scripted request did reach production during code
+review, from the reviewer's own probe (`POST http://hooks.gg/api/thing`, 404, its document line 89, steering's process fact
+01:31:32Z); it is the reviewer's, and none of this stage's.
 
 **Probe: service workers and `context.route`** (Chromium, playwright-core 1.65.1, run 2026-11-28 ~23:00Z, scratch driver
 not kept; the suite case "counts a write a service worker makes for the page" now carries the property). With
@@ -191,12 +207,51 @@ owner's media rule):
 Not run, and not covered (scope): the access walk against a message account 2 owns. None is known, and making one is a
 production write (OQ-4).
 
+### Round 1 (code review `code-review/record-walk-harness-code-review.md` at `1a2e75a`: CR-1 HIGH, CR-2 MEDIUM, CR-3 LOW)
+
+Commits: `9a37183` (the guard, landed-origin reads, header timeout, cases), `fd59d11` (whole-list write assertions;
+**committed over a red run** of the refused Node-side case, whose expectation listed one refused write where the step makes
+three), `35e38a0` (that expectation corrected), `3ffd7bb` (`hostOf` drops a `toLowerCase` that `URL` already applies),
+`eeff6cb` (the alias-redirect case, below). Suite at `eeff6cb`: 70 cases, standing 66 pass and 4 skipped (time-based),
+timed 70/70 (the driver's control run).
+
+**Owed cases, red at `3507a7c` as assertion outcomes.** The `3507a7c` harness in a `git archive` export, with this round's
+test file (`35e38a0`) in it, `node --test --test-timeout=60000`: tests 69, pass 54, **fail 11**, every one an
+`AssertionError` (`round1/red-at-3507a7c-standing.out`). The 11: the `isProduction` and `classifyFrameUrl` unit cases
+(trailing dot); a write to another origin counted; a trailing-dot base read as production with its write aborted; a write to
+a second production host; a write on the production host a base redirects to (`http://www.hooks.gg` 308 to
+`http://hooks.gg`, the fixture map listing `www` first); a production-host write from a local base; the site's Discord
+webhook POST on a production run aborted; one off production counted; a step's Node-side writes counted; a Node-side write to a
+production host refused. The alias case added at `eeff6cb` (a non-production base, `alias.example`, 308 to `hooks.gg`, so a
+production run, Discord write aborted), the same way: 1 fail, `AssertionError` (`round1/red-at-3507a7c-alias.out`). CR-3's
+header-hang case, alone with `WALK_HARNESS_TIMED=1`: cancelled by the runner's 30 s timeout, the one red the review
+accepts as a timeout (`round1/red-at-3507a7c-header-hang.out`).
+
+Process facts: the first red attempt ran the timed set whole; the hang case at `3507a7c` stalled every later case into
+runner timeouts, and the run was killed at 420 s. It is kept as `round1/first-attempt-red-at-3507a7c.*` and was re-run in
+two parts. A standing red at `9a37183`'s test file showed one `TypeError` (an index into an empty write list), so the
+assertions were rewritten to compare whole lists, and the red re-run at `35e38a0` is the one cited (the earlier is
+`round1/superseded-red-at-3507a7c-standing.*`). **Hazard kept** (steering, 01:31:32Z): every Node-side request in a case
+goes to `127.0.0.1` or `127.0.0.2`; the production-host Node-side case reaches a production host only through the suite's
+`internal.productionHosts: ['127.0.0.2']` seam, so even the red run at `3507a7c` sent nothing off the box.
+
+**Negative controls of this round's guards** (`round1/controls-round1-mutants.json`, the driver at `3ffd7bb`, three
+shards, each control 69/69): 16 of 17 KILLED. R16 (header read without its timeout) KILLED by the 300 s run timeout, the
+hang case's red. R15 (a production run decided from `--base` alone) SURVIVED: the redirect case's base, `www.hooks.gg`, is
+production by itself. Closed by the alias case at `eeff6cb`; R15 then KILLED at `eeff6cb` (`round1/controls-round1-r15/`,
+control 70/70, fail 1: "reads a run whose base redirects to production as a production run").
+
+**Live runs on production `hooks.gg` at `3ffd7bb`** (reads only; `round1/prod-*`): the editor walk (pass, 8/8), the access
+walk on message 99999999 in both modes (second-account fail at owner-getOne 404, kept pass, as before), and the editor
+walk with `--base http://hooks.gg` (header `production: true`, served `https://hooks.gg/` 200, pass). Each `writes`
+is `{"count":0,"requests":[]}`, now counted over every origin and the Node-side API.
+
 ## Verification
 
 | Check | Result |
 |---|---|
-| Suite, standing | `node --test tools/walkHarness.test.js` at `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0; repeated twice at `6e8af11` with the same counts |
-| Suite, timed | `WALK_HARNESS_TIMED=1`: tests 60, pass 60, exit 0 (105 s) |
+| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0 |
+| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run) |
 | The record's other tool tests | `recordEntrypoints.test.js` 15/15, `uatLocalStack.test.js` 111/111, `websiteDependencyAudit.test.js` 27/27, each exit 0. None of their files or subjects changed in this chain (last changed `fdab24b`, `b77bea8`, `b77bea8`) |
 | Build | None: a Node script, no build step. `node --check` on all four `.js` files: ok |
 | Lint | No eslint config in the record. `convention-check.js --since=cca9ef4b`: 0 files examined, every file SKIP "under a record repository — exempt from every check". **Unchecked** by that tool: test naming, fixed-wait candidates, eslint. Run directly instead: `comment-gate.js . --tests --files` over the four files, "clean". Fixed waits, dispositioned by hand: `access-two-account.js` 8 s (B-1's observation window) and `editor-signed-out.js` W8 1.5 s (observes that the dialog stays open); the step-timeout case's 1 s is behind the timed flag |
@@ -213,7 +268,7 @@ None: a record tool. No product surface changes.
 
 ## Handoff
 
-- **SHA:** `3507a7c` on the record's `master` (source: `tools/walk-harness/**`, `tools/walkHarness.test.js`, `README.md`; diff `cca9ef4b..3507a7c -- tools README.md`). This document and `verification/record-walk-harness/` are committed after it and change no source.
+- **SHA:** `eeff6cb` on the record's `master`, Round 1's fix over `3507a7c` (diff `3507a7c..eeff6cb -- tools`; the whole chain `cca9ef4b..eeff6cb -- tools README.md`). First handoff: `3507a7c`. This document and `verification/record-walk-harness/round1/` are committed after it and change no source.
 - **Reviews:** `code-reviewer-record-walk-harness` (no session live yet: the spawn cue goes to `steering-hooks-cleanup`, per the brief), then `qa-record-walk-harness` at QA Phase 2. The tool adds well over 20 production lines.
 - **Merges:** nothing to merge. The chain builds on `master` (brief, duty 1 negated). The release act is steering's push of the record's `master`, which deploys nothing (no workflow directory; rulings block 22:39:56Z).
 - **After QA Phase 2 passes:** a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
@@ -225,3 +280,4 @@ None: a record tool. No product surface changes.
 |---|---|---|
 | 2026-11-28T23:04 | fixer-record-walk-harness | Created. Harness, step files, suite and README row committed on `master` at `1f2751d`, `a605147`, `0525de5`; negative controls running at `0525de5`. |
 | 2026-11-29T01:22 | fixer-record-walk-harness | Controls, mutant-gen and survivor re-runs done; cases added at `0d82a87`, `6e8af11`, `3507a7c`; Test, Verification and Handoff written; live production runs recorded. Handed off at `3507a7c`. |
+| 2026-11-29T02:13 | fixer-record-walk-harness | Round 1 (code review at `1a2e75a`, REJECTED): CR-1, CR-2 (in scope on steering's ruling 01:31:32Z) and CR-3 fixed at `9a37183`..`eeff6cb`; owed cases red at `3507a7c`; round controls 17/17 killed; live runs repeated. Diagnosis "Writes" and "Residue in production" corrected in place. One commit (`fd59d11`) made over a red run, disclosed. Handed back at `eeff6cb`. |

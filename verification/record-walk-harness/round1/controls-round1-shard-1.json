@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R01-trailing-dot",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "return new URL(raw).hostname.replace(/\\.+$/, '');",
+  "new": "return new URL(raw).hostname;"
+ },
+ {
+  "id": "R04-block-discord",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));",
+  "new": "const blocked = isProduction(url, prodHosts);"
+ },
+ {
+  "id": "R07-discord-api-path",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "return /^\\/api(\\/|$)/.test(new URL(url).pathname);",
+  "new": "return /^\\/api/.test(new URL(url).pathname);"
+ },
+ {
+  "id": "R10-node-wrap",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    api.fetch = async (target, options = {}) => {",
+  "new": "    api.unused = async (target, options = {}) => {"
+ },
+ {
+  "id": "R13-node-get-uncounted",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const refusal = method === 'GET' ? null : guardWrite(method, url, 'node');",
+  "new": "const refusal = guardWrite(method, url, 'node');"
+ },
+ {
+  "id": "R16-header-timeout",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    await withTimeout(readHeader(), opts.stepTimeout, 'the header read');",
+  "new": "    await readHeader();"
+ }
+]

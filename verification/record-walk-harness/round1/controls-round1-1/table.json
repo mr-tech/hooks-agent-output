@@ -1,0 +1,92 @@
+{
+ "sha": "3ffd7bb",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 69,
+  "pass": 69,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "R01-trailing-dot",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 66,
+   "fail": 3,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else",
+    "classifies Discord sign-in pages and human checks, and nothing else",
+    "reads a production base written with a trailing dot as production and aborts its write"
+   ]
+  },
+  {
+   "id": "R04-block-discord",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 68,
+   "fail": 1,
+   "failing": [
+    "aborts the site's write to Discord's API on a production run"
+   ]
+  },
+  {
+   "id": "R07-discord-api-path",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 68,
+   "fail": 1,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else"
+   ]
+  },
+  {
+   "id": "R10-node-wrap",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 67,
+   "fail": 2,
+   "failing": [
+    "counts a step's Node-side writes off production and lets them through",
+    "refuses a step's Node-side write to a production host before it is sent"
+   ]
+  },
+  {
+   "id": "R13-node-get-uncounted",
+   "run": "mutant-5",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 68,
+   "fail": 1,
+   "failing": [
+    "counts a step's Node-side writes off production and lets them through"
+   ]
+  },
+  {
+   "id": "R16-header-timeout",
+   "run": "mutant-6",
+   "outcome": "KILLED",
+   "exit": null,
+   "timedOut": true,
+   "tests": null,
+   "pass": null,
+   "fail": null,
+   "failing": []
+  }
+ ]
+}

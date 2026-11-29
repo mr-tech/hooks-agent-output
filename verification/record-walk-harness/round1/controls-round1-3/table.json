@@ -1,0 +1,86 @@
+{
+ "sha": "3ffd7bb",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 69,
+  "pass": 69,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "R03-block-production-host",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 63,
+   "fail": 6,
+   "failing": [
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "R06-discord-subdomain",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 68,
+   "fail": 1,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else"
+   ]
+  },
+  {
+   "id": "R09-browser-halt",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 63,
+   "fail": 6,
+   "failing": [
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "aborts the site's write to Discord's API on a production run",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "R12-node-halt",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 68,
+   "fail": 1,
+   "failing": [
+    "refuses a step's Node-side write to a production host before it is sent"
+   ]
+  },
+  {
+   "id": "R15-landed-production",
+   "run": "mutant-5",
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "tests": 69,
+   "pass": 69,
+   "fail": 0,
+   "failing": []
+  }
+ ]
+}

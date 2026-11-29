@@ -1,0 +1,34 @@
+▶ walk-harness write counter
+  ✖ reads a run whose base redirects to production as a production run (759.845569ms)
+✖ walk-harness write counter (909.851101ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 993.170736
+
+✖ failing tests:
+
+test at tools/walkHarness.test.js:841:3
+✖ reads a run whose base redirects to production as a production run (759.845569ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'http://hooks.gg/'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/8b0c56d3-e332-4229-9839-cc35cef43a77/scratchpad/red-export/tools/walkHarness.test.js:844:12)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 7)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'http://hooks.gg/',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

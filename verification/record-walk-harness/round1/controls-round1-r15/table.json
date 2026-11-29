@@ -1,0 +1,26 @@
+{
+ "sha": "eeff6cb",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 70,
+  "pass": 70,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "R15-landed-production",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 70,
+   "pass": 69,
+   "fail": 1,
+   "failing": [
+    "reads a run whose base redirects to production as a production run"
+   ]
+  }
+ ]
+}

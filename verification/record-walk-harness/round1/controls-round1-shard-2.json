@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R02-hostof-unparseable",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  if (!host) return null;\n",
+  "new": ""
+ },
+ {
+  "id": "R05-discord-only-on-production",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));",
+  "new": "const blocked = isProduction(url, prodHosts) || isDiscordApi(url);"
+ },
+ {
+  "id": "R08-browser-abort",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await route.abort('blockedbyclient');\n      return halt(refusal);",
+  "new": "      await route.fallback();\n      return halt(refusal);"
+ },
+ {
+  "id": "R11-node-refusal",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      if (refusal) {\n        halt(refusal);\n        throw new Error(`walk-harness refused: ${refusal.detail}`);\n      }",
+  "new": "      if (false) {\n        halt(refusal);\n        throw new Error(`walk-harness refused: ${refusal.detail}`);\n      }"
+ },
+ {
+  "id": "R14-landed-origin",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      siteOrigin = new URL(probe.url()).origin;\n",
+  "new": ""
+ },
+ {
+  "id": "R17-production-seam",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const prodHosts = [...PRODUCTION_HOSTS, ...(internal.productionHosts || [])];",
+  "new": "const prodHosts = PRODUCTION_HOSTS;"
+ }
+]

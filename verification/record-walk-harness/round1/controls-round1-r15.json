@@ -1,0 +1,8 @@
+[
+ {
+  "id": "R15-landed-production",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "      production = production || false;"
+ }
+]

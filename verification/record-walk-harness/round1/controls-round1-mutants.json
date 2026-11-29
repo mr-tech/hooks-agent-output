@@ -1,0 +1,19 @@
+[
+  {"id": "R01-trailing-dot", "file": "tools/walk-harness/walk-harness.js", "old": "return new URL(raw).hostname.replace(/\\.+$/, '');", "new": "return new URL(raw).hostname;"},
+  {"id": "R02-hostof-unparseable", "file": "tools/walk-harness/walk-harness.js", "old": "  if (!host) return null;\n", "new": ""},
+  {"id": "R03-block-production-host", "file": "tools/walk-harness/walk-harness.js", "old": "const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));", "new": "const blocked = production && isDiscordApi(url);"},
+  {"id": "R04-block-discord", "file": "tools/walk-harness/walk-harness.js", "old": "const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));", "new": "const blocked = isProduction(url, prodHosts);"},
+  {"id": "R05-discord-only-on-production", "file": "tools/walk-harness/walk-harness.js", "old": "const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));", "new": "const blocked = isProduction(url, prodHosts) || isDiscordApi(url);"},
+  {"id": "R06-discord-subdomain", "file": "tools/walk-harness/walk-harness.js", "old": "DISCORD_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))", "new": "DISCORD_HOSTS.some((h) => host === h)"},
+  {"id": "R07-discord-api-path", "file": "tools/walk-harness/walk-harness.js", "old": "return /^\\/api(\\/|$)/.test(new URL(url).pathname);", "new": "return /^\\/api/.test(new URL(url).pathname);"},
+  {"id": "R08-browser-abort", "file": "tools/walk-harness/walk-harness.js", "old": "      await route.abort('blockedbyclient');\n      return halt(refusal);", "new": "      await route.fallback();\n      return halt(refusal);"},
+  {"id": "R09-browser-halt", "file": "tools/walk-harness/walk-harness.js", "old": "      await route.abort('blockedbyclient');\n      return halt(refusal);", "new": "      return route.abort('blockedbyclient');"},
+  {"id": "R10-node-wrap", "file": "tools/walk-harness/walk-harness.js", "old": "    api.fetch = async (target, options = {}) => {", "new": "    api.unused = async (target, options = {}) => {"},
+  {"id": "R11-node-refusal", "file": "tools/walk-harness/walk-harness.js", "old": "      if (refusal) {\n        halt(refusal);\n        throw new Error(`walk-harness refused: ${refusal.detail}`);\n      }", "new": "      if (false) {\n        halt(refusal);\n        throw new Error(`walk-harness refused: ${refusal.detail}`);\n      }"},
+  {"id": "R12-node-halt", "file": "tools/walk-harness/walk-harness.js", "old": "        halt(refusal);\n        throw new Error(`walk-harness refused", "new": "        throw new Error(`walk-harness refused"},
+  {"id": "R13-node-get-uncounted", "file": "tools/walk-harness/walk-harness.js", "old": "const refusal = method === 'GET' ? null : guardWrite(method, url, 'node');", "new": "const refusal = guardWrite(method, url, 'node');"},
+  {"id": "R14-landed-origin", "file": "tools/walk-harness/walk-harness.js", "old": "      siteOrigin = new URL(probe.url()).origin;\n", "new": ""},
+  {"id": "R15-landed-production", "file": "tools/walk-harness/walk-harness.js", "old": "      production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);", "new": "      production = production || false;"},
+  {"id": "R16-header-timeout", "file": "tools/walk-harness/walk-harness.js", "old": "    await withTimeout(readHeader(), opts.stepTimeout, 'the header read');", "new": "    await readHeader();"},
+  {"id": "R17-production-seam", "file": "tools/walk-harness/walk-harness.js", "old": "const prodHosts = [...PRODUCTION_HOSTS, ...(internal.productionHosts || [])];", "new": "const prodHosts = PRODUCTION_HOSTS;"}
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "R03-block-production-host",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));",
+  "new": "const blocked = production && isDiscordApi(url);"
+ },
+ {
+  "id": "R06-discord-subdomain",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "DISCORD_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))",
+  "new": "DISCORD_HOSTS.some((h) => host === h)"
+ },
+ {
+  "id": "R09-browser-halt",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await route.abort('blockedbyclient');\n      return halt(refusal);",
+  "new": "      return route.abort('blockedbyclient');"
+ },
+ {
+  "id": "R12-node-halt",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "        halt(refusal);\n        throw new Error(`walk-harness refused",
+  "new": "        throw new Error(`walk-harness refused"
+ },
+ {
+  "id": "R15-landed-production",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      production = production || isProduction(probe.url(), prodHosts) || isProduction(root.url, prodHosts);",
+  "new": "      production = production || false;"
+ }
+]
