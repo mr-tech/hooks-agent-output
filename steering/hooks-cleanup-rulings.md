@@ -259,3 +259,21 @@ lockfile-only fix (running).
 **Disclosure:** the record-write gate refused a command whose `$S/audit-inbox.md` (a shell variable holding this generation's
 scratchpad) it read as a record path. The gate names record documents as what it guards, and the command wrote none. It was
 re-issued with literal absolute scratchpad paths, the form that shows the gate its true target, and it ran.
+
+## 2026-11-29T08:46:52Z — PREMISES for the M-001 question (8 CONDITIONAL axios advisories), before it is put
+
+Source: `security/website-audit-paracord-security-audit.md` `## Conditional advisories` (`a25c035c`, read this turn). **Refutation** (a
+`general-purpose-sonnet` helper, in an export of website `4dcbf7d`, this turn):
+- (1) CONFIRMED, run: axios 1.6.2 under paracord (`pnpm why`); paracord declares `^1.4.0`.
+- (2) CONFIRMED, read from code, not run: paracord's `Api` requires axios and sends the bot token.
+- (3) CONFIRMED: GitHub's advisory API lists all 8 as affecting 1.6.2, the highest first patched version being 1.18.0.
+- (4) CONFIRMED, read from the advisory texts, not run: each needs a prototype pollution already in the process. None is known, and
+  the site's own code was not searched for one.
+- (5) REFUTED as worded: it is not a lockfile-only change. `pnpm update` moves nothing. A `pnpm.overrides` entry `"paracord>axios":
+  "^1.18.0"` in `package.json` (+6 −1) with a re-locked `pnpm-lock.yaml` (+49 −7) resolves axios 1.21.1 and moves its own dependencies
+  (follow-redirects 1.16.3, form-data 4.0.6, proxy-from-env 2.1.0, hasown 2.0.4, and the new https-proxy-agent 5.0.1). No other top-level
+  package moves. `next build` exits 0. Tests not run.
+**What a website push triggers:** no `.github/workflows` (`ls`), and Vercel's newest production deployment (`vercel inspect`, look-only,
+this turn) carries the aliases `hooks.gg`, `www.hooks.gg` and `hooks-gg-website-git-master-hooks-gg.vercel.app`. So a push of `master`
+deploys production through Vercel's Git integration, and it takes his approval. Every website release runs `pnpm test:discord` at devops
+Stage 1 (workspace `CLAUDE.md`).
