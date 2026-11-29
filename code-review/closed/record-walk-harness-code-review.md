@@ -3,7 +3,8 @@ ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
 Reviewed-At: "17fe01ba — repos=agent-output; Round 1 sub-entry over the marker delta f591102..17fe01ba -- tools, unchanged at record HEAD 6db2dd21"
-Status: In Review
+Status: Released
+Status-Detail: "Released: the record's master pushed at 45cff593 (deploys nothing). Round 1 REJECTED at 3507a7c, then sub-entries to APPROVED at 17fe01ba (marker-only over QA Complete at f591102). The README 'pending review' note is routed to the fixer."
 Round: 1
 Verdict: APPROVED
 ---
@@ -31,6 +32,7 @@ Verdict: APPROVED
 | 2026-11-29T04:39 | fixer-record-walk-harness (message), document at `ab2c156` | QAF-4/5 delta at `436ca7c` | Round 1 sub-entry: APPROVED. QAF-4 confirmed by `holder-probe.js` (old tree null, new tree pid), and it closes this review's falsified Assumption Not Checked. QAF-5 is test-only. Production lines: 5 this delta; the largest is 686. |
 | 2026-11-29T06:31 | fixer-record-walk-harness (message), document at `5144793` | QAF-6/7 delta at `f591102` | Round 1 sub-entry: APPROVED. QAF-6 is test-only (the fake holder's exit traced at 3 ms; 200/200 at the fix). QAF-7's limbs are each shown red live. One INFO (module-scope step state). Production lines: 12 this delta; the largest is 686. |
 | 2026-11-29T07:56 | steering-hooks-cleanup (message) | Marker delta at `17fe01ba` | Round 1 sub-entry: APPROVED. Markers only (3 lines), no test reads them. One LOW note: the README row still says "pending review". Production lines: 3 this delta; the largest is 686. |
+| 2026-11-29T08:00 | steering-hooks-cleanup | Document closed | Status: Released. The record's `master` was pushed at `45cff593` (`HEAD` equals `@{u}`). The README LOW note was sent to `fixer-record-walk-harness` at 07:58Z. The Assumption Not Checked (the MCP server's Chrome as holder) was closed in QA's refresh at `e8971d5`: `holder-kept-mcp-at-e8971d5.out` refused it, exit 2. |
 
 ## Scope of this round
 
