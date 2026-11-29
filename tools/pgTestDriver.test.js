@@ -351,6 +351,20 @@ describe('pg-test-driver staging', () => {
     assert.deepStrictEqual(left, []);
   });
 
+  it('names the signal on stderr, not the staging step the signal stopped', async () => {
+    configure(world, { pnpm: { hang: true } });
+    const { child, exited } = spawnTool(world);
+    const started = path.join(world.fake, 'pnpm.started');
+    await untilExists(started);
+    const pids = [Number(fs.readFileSync(started, 'utf8')), Number(fs.readFileSync(path.join(world.fake, 'pnpm.grandchild'), 'utf8'))];
+    child.kill('SIGTERM');
+    const { code, stderr } = await exited;
+    for (const pid of pids.filter(alive)) process.kill(pid, 'SIGKILL');
+    assert.strictEqual(code, 143);
+    assert.match(stderr, /SIGTERM/);
+    assert.doesNotMatch(stderr, /pnpm install failed/);
+  });
+
   it('refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call', () => {
     for (const assignment of ['DATABASE_URL=postgresql://u:p@10.1.2.3:5432/x', 'NODE_ENV=production', 'SKIP_ENV_VALIDATION=0']) {
       configure(world, {});
@@ -465,6 +479,9 @@ describe('pg-test-driver staging', () => {
     }
     const help = spawnSync(process.execPath, [TOOL, '--help'], { encoding: 'utf8' });
     assert.strictEqual(help.status, 0);
+    const sigkill = help.stderr.split('\n  - ').find((b) => b.startsWith('A SIGKILL'));
+    assert.ok(sigkill, 'no SIGKILL limit in the usage');
+    for (const left of [/child/, /--timeout/, /container/]) assert.match(sigkill, left);
   });
 
   it('refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export', () => {

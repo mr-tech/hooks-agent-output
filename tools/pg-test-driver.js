@@ -68,8 +68,11 @@ Limits:
   - One database per run, created fresh; nothing is reset between the caller's test files.
   - The tool caps vitest by --timeout only. Memory and task caps are the caller's: run it under
     \`systemd-run --user --scope -p RuntimeMaxSec=... -p MemoryMax=... -p TasksMax=...\`.
-  - A SIGKILL to this process cannot be caught: the container then stays, findable by the label
-    hooks.pg-test-driver=1 and its name, and is the caller's to remove by id.
+  - A SIGKILL to this process cannot be caught. The child in flight (vitest, pnpm install, prisma or
+    docker run) then keeps running in its own process group, no longer bounded by --timeout, and stays in
+    the systemd-run scope above when there is one; the container stays too, findable by the label
+    hooks.pg-test-driver=1 and its name. Both are the caller's: the child's process group to kill, the
+    container to remove by id.
 
 Review state: ${REVIEW}`;
 
@@ -244,6 +247,7 @@ function main() {
   for (const [signal, n] of Object.entries(SIGNALS)) {
     process.on(signal, () => {
       record.signal = signal;
+      process.stderr.write(`stopped by ${signal} (exit ${128 + n})\n`);
       finish(128 + n);
     });
   }
@@ -341,7 +345,7 @@ function main() {
   stage().then((code) => finish(code), (e) => {
     const code = e instanceof Stop ? e.code : 3;
     record.error = e.message;
-    process.stderr.write(`${e.message}\n`);
+    if (!record.signal) process.stderr.write(`${e.message}\n`);
     finish(code);
   });
 }

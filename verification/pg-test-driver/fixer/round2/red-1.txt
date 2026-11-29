@@ -1,0 +1,81 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (663.903359ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (629.671266ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (642.127495ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (230.26588ms)
+  ✔ removes the container by its id and stops vitest on SIGTERM, SIGINT and SIGHUP, exiting 128 plus the signal (960.264287ms)
+  ✔ waits for a docker run in flight at a signal and removes the container by the id it then writes (207.683673ms)
+  ✔ says on stderr and in run.json when a docker run in flight at a signal left no container id (148.621297ms)
+  ✔ leaves no child it started, nor that child's own child, alive after it exits on a signal (77.167375ms)
+  ✖ names the signal on stderr, not the staging step the signal stopped (79.580856ms)
+  ✔ refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call (103.596324ms)
+  ✔ refuses an absent --schema-sql file with exit 2 before the export is installed (35.664536ms)
+  ✔ takes a --sha that names a branch with a slash, naming the container by the resolved commit (319.447254ms)
+  ✔ exits 3 with the error and still writes what it can when an unexpected error stops the staging (108.676082ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (314.891182ms)
+  ✔ stops before the schema when the lockfile resolves project-utils to no commit or to two (176.540848ms)
+  ✔ takes a relative --out, --work and --pnpm against the caller's directory, not the export's (319.979788ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (285.884732ms)
+  ✖ refuses a usage error with exit 2 and the usage text, before any docker call (294.01853ms)
+  ✔ refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export (133.088156ms)
+  ✔ says on stderr and in run.json when the container is still there after its removal (317.239779ms)
+  ✔ stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile (179.949509ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (257.562325ms)
+  ✔ runs vitest in a git archive export of the commit, installed offline with scripts ignored (317.863611ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (312.260488ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (74.826856ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (593.697924ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (314.836834ms)
+✖ pg-test-driver staging (8172.000488ms)
+﹣ pg-test-driver against a real docker daemon (0.048126ms) # SKIP
+ℹ tests 27
+ℹ suites 2
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8246.587465
+
+✖ failing tests:
+
+test at tools/pgTestDriver.test.js:354:3
+✖ names the signal on stderr, not the staging step the signal stopped (79.580856ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /SIGTERM/. Input:
+  
+  'pnpm install failed (exit 137)\n'
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:364:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'pnpm install failed (exit 137)\n',
+    expected: /SIGTERM/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/pgTestDriver.test.js:462:3
+✖ refuses a usage error with exit 2 and the usage text, before any docker call (294.01853ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /child/. Input:
+  
+  'A SIGKILL to this process cannot be caught: the container then stays, findable by the label\n' +
+    "    hooks.pg-test-driver=1 and its name, and is the caller's to remove by id.\n" +
+    '\n' +
+    'Review state: pending review at the Handoff-At of implementation/pg-test-driver-implementation.md\n'
+  
+      at TestContext.<anonymous> (/usr/local/bin/hooks/agent-output/tools/pgTestDriver.test.js:484:68)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "A SIGKILL to this process cannot be caught: the container then stays, findable by the label\n    hooks.pg-test-driver=1 and its name, and is the caller's to remove by id.\n\nReview state: pending review at the Handoff-At of implementation/pg-test-driver-implementation.md\n",
+    expected: /child/,
+    operator: 'match',
+    diff: 'simple'
+  }
+exit 1
