@@ -1,7 +1,7 @@
 ---
 UUID: 37e8ea0a
 Status: Open
-Status-Detail: "Three record-tool builds the owner chose on 2026-11-28, each scoped and built as its own chain, one at a time. Item 1 done: the small shared walk harness, tools/walk-harness/, released at the record's 45cff593 (fixer chain record-walk-harness). Items 2 (shared real-Postgres test driver) and 3 (local-stack extras) not started; none blocks anything."
+Status-Detail: "Three record-tool builds the owner chose on 2026-11-28, each scoped and built as its own chain, one at a time. Item 1 done: the small shared walk harness, tools/walk-harness/, released at the record's 45cff593 (fixer chain record-walk-harness). Item 2 done: the shared real-Postgres test driver, tools/pg-test-driver.js, released at the record's e693b242 (fixer chain pg-test-driver). Item 3 (local-stack extras) remains; it blocks nothing."
 Owning-Stage: steering (scopes each build in turn; the stage set follows from its scoping)
 Review-Trigger: "the owner's word starting the first build, or a hooks steering thread's next scoping of record-tool work, whichever comes first; thereafter the close of each build's chain starts the next"
 ---
@@ -23,7 +23,10 @@ The option text he chose from said "each you pick becomes its own small fixer ch
    the small shared harness `tools/walk-harness/` with its two first step files. The record's `master` was pushed at `45cff593`
    (`steering/record-walk-harness-rulings.md`; `implementation/closed/record-walk-harness-implementation.md` <!-- check-repo:ignore: closes in this closure -->). The Save-flow runner is not built, by that selection.
    The production-writes question below is answered and built (fixer chain `walk-harness-production-writes`, released at `f4dbd512`).
-2. **Shared real-Postgres test driver.** One driver for tests of the website routers against a real Postgres, each stage keeping its own
+2. **Shared real-Postgres test driver.** **Done** (2026-11-29): built as fixer chain `pg-test-driver`, the record tool
+   `tools/pg-test-driver.js` (its test `tools/pgTestDriver.test.js`), released with the record's `master` at `e693b242`; his placement
+   selection is `steering/hooks-cleanup-rulings.md`, block 2026-11-29T18:12:29Z. Open assumptions of its first use:
+   `handoff/pg-test-driver-first-use-assumptions-2026-11-29.md`. Original wording: One driver for tests of the website routers against a real Postgres, each stage keeping its own
    oracle; whether it lives in the record's `tools/` or website's `src/**/__tests__/helpers/` is the scoping's question. Source:
    `retrospectives/closed/fixer-batch-2026-11-20-retrospective.md` Recommendation 7 (chain `fix-personal-message-access`'s four stages each
    wrote their own: `verification/fix-personal-message-access/{pg,pg-read-race-983681c,qa,code-review}/`, `verification/access-defects/scoping/`).
@@ -74,3 +77,4 @@ The sixteen record decisions (`handoff/closed/record-decisions-carried-from-the-
 | 2026-11-29T08:00 | steering-hooks-cleanup | Item 1 recorded done: the walk harness released at the record's `45cff593` (fixer chain `record-walk-harness`). Status-Detail updated. Items 2 and 3 remain, scoped next in turn (this handoff's trigger: the close of each build's chain starts the next). |
 | 2026-11-29T08:18 | steering-hooks-cleanup | The production-writes question answered by his standing ruling (rulings block 2026-11-29T08:18:23Z). |
 | 2026-11-29T16:09 | steering-hooks-cleanup | The production-writes change released: fixer chain `walk-harness-production-writes` closed, the record's `master` pushed at `f4dbd512`. Items 2 and 3 remain; by this handoff's trigger, that chain's close starts the next scoping. |
+| 2026-11-29T22:50 | steering-hooks-cleanup | Item 2 recorded done: the shared real-Postgres test driver `tools/pg-test-driver.js`, fixer chain `pg-test-driver`, released with the record's `master` at `e693b242`. Status-Detail updated; item 3 remains. Stays Open. |
