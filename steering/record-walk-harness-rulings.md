@@ -134,3 +134,15 @@ process 3196765 (MainThread)`, anon-rss 595404 kB, total-vm 38685492 kB, `CONSTR
 it is not established. `qa-record-walk-harness` is the chain's only session with a run in flight (refresh 3 at `f591102`). Told at 07:19Z
 to treat a run of its own under that scope as killed, re-run it capped, and record the kill in its document. Fixer and reviewer: idle.
 QA Failed count unchanged at 3 (refresh 2 at `436ca7c`); refresh 3 pending.
+
+## 2026-11-29T08:03:57Z — CLOSE-OUT: released and closed
+
+QA Complete at `f591102` (`qa/closed/record-walk-harness-qa.md`, refresh 3, `b7859e1e`). The fixer's marker-only `17fe01ba` was read and
+APPROVED by code review (`45cff593`), not by QA. The record's `master` was pushed at `45cff593` (`HEAD` = `@{u}`; no `.github`, read
+before each push). The fixer's README row fix `2f5f665e` followed (the reviewer's LOW note). The three documents closed Released
+(`c82d7b05`, `a3bc7cd0`, `b77418bc`). Carrier item 1 is recorded done. `INDEX.md` was rebuilt, its diff only this thread's rows.
+`check-repo` PASS. Pushed at `3b0ad76a`. The three sessions were stopped (`tmux-agent stop`, exit 0). The standing check `06c06794` was
+deleted, and cache-warm `a3017de6` armed. QA's deploy-window assumption was answered: no `website` deploy in 06:50–07:49Z (`vercel ls`).
+Final rounds: CR REJECTED 1, QA Failed 3. Retrospective: the fixer batch with `fix-record-tool-defects`, spawned 08:0xZ. **Open
+carriers:** `handoff/record-tool-builds-chosen-2026-11-28.md` (items 2 and 3; its trigger fires on this close; OQ-4 production writes,
+his, not yet put).
