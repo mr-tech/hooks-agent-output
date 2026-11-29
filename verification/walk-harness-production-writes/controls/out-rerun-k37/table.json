@@ -1,0 +1,26 @@
+{
+ "sha": "cb3c25f2",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 91,
+  "pass": 87,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "K37-browser-refusal-not-aborted",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 91,
+   "pass": 86,
+   "fail": 1,
+   "failing": [
+    "aborts a refused browser write in the browser, as blocked by the client, before the run stops"
+   ]
+  }
+ ]
+}

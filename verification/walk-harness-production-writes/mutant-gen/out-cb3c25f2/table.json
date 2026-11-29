@@ -1,0 +1,32 @@
+{
+ "sha": "cb3c25f2",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 91,
+  "pass": 87,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "walk-harness.js:155:num",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 91,
+   "pass": 80,
+   "fail": 7,
+   "failing": [
+    "lets a production run's webhook execute through to a test-server webhook, read first, and records no token",
+    "lets a message edit and a message delete through a test-server webhook, and refuses changing or deleting the webhook itself",
+    "refuses, on any run, a webhook write whose webhook a read does not place in the test server, and records no token",
+    "counts a beacon and a keepalive fetch from the step's initial blank page, and refuses one to Discord",
+    "sends a step's Node-side webhook write to a test-server webhook after the read, and refuses one to another server's before it is sent",
+    "returns a step's Node-side write redirected to a production host to the step unfollowed, and refuses one redirected to a webhook outside the test server",
+    "refuses a step's Node-side write answered 300 or 399 toward a webhook outside the test server, and returns a 400 to the step"
+   ]
+  }
+ ]
+}

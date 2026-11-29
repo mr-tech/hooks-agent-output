@@ -1,0 +1,8 @@
+[
+ {
+  "id": "K37-browser-refusal-not-aborted",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "      await route.abort('blockedbyclient');\n",
+  "new": "      await route.fallback();\n"
+ }
+]

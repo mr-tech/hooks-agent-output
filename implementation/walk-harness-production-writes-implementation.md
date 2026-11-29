@@ -2,9 +2,9 @@
 ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
-Status: Active
-Status-Detail: "Fix built and green in the working tree; red run recorded; commit, controls and the handoff to code review owed."
-Handoff-At: none
+Status: Blocked
+Status-Detail: "Handoff committed at cb3c25f2; held on steering's ruling on two findings outside the five items (section 'Found on the way'). Code review and QA Phase 2 owed."
+Handoff-At: cb3c25f2 — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
 
@@ -147,22 +147,138 @@ the write; a step that needs it is rewritten to a test-server webhook.
 
 ## Test
 
-*(Filled at the commit; see the Changelog.)*
+**Command** (both trees, every count below): `node --test tools/walkHarness.test.js` from the record root (an export of `tools/`
+for the base), output to files; `WALK_HARNESS_TIMED=1` where marked "timed". Counts from the spec reporter's `ℹ` lines, exit code
+beside them.
+
+**Existing suite at the base** (`17fe01ba` tools, `verification/walk-harness-production-writes/counts/`): untimed 83 tests, 79 pass,
+0 fail, 4 skipped, exit 0; timed 83 tests, 83 pass, exit 0.
+
+**Red run**: the final test file (sha256 in `red/test-file.sha256`) against the released harness, in a `git archive` export of
+`17fe01ba` `tools/` with the test file copied in: **90 tests, 64 pass, 22 fail, 4 skipped, exit 1** (`red/released-harness.stdout`).
+The 22 failing are every changed and new case of item 1 to 3 and 5: the webhook-write and token-hiding unit cases; the production
+cases (trailing dot, second host, landed host, local base, alias base, PUT/PATCH/DELETE, the closing case, Node-side, relative, the
+route-refusal case's ending); the Discord cases (allowed execute with read-before-write, edit/delete and the webhook itself, the
+foreign/401/404/302/403/unreachable reads, not-a-webhook and no test server, the path spellings, the Node-side pair, the hop pair,
+300/399/400); the blank-page case; the token in a step's error. Each fails on its property: the blank-page case, for instance, on
+`[]` writes counted where 2 are expected; the new unit cases on `harness.webhookWrite is not a function` and its `hideTokens`
+counterpart, which is the property's absence at the base.
+
+**Green run** at the fix: **90 tests, 86 pass, 0 fail, 4 skipped, exit 0** (`green/final-untimed.stdout`); three earlier runs of an
+interim file 89/85/0/4, exit 0 each (`green/run-1..3`); timed, interim file: 90/90, exit 0 (`counts/fix-timed.stdout`).
+
+**Item 5's two named targets.** The write-counter block: every case that asserted an abort is rewritten to the new property (titles
+in the red list). The case at line 282 ("treats hooks.gg and its subdomains as production, and nothing else") asserts host
+classification only (`isProduction`, `isDiscordHost`), which the new rule keeps unchanged; its Discord-path spelling lines fed the
+abort, and the new rule's reading of them is the new case "reads a Discord webhook execute, message edit or message delete as a
+webhook write, and no other Discord write", placed before it and red at the base (`harness.webhookWrite is not a function`). The
+line-282 case is unchanged.
+
+**Fixture notes.** Node-side Discord writes go to a loopback name only (`127.0.0.3` through the `discordHosts` seam; the hazard in
+the rulings block); the guild read goes to a loopback Discord API through the `discordApi` seam, whose default is asserted to be
+`https://discord.com/api/v10`. The fixture's read answers in the live shape (`discord-webhook-get-shape.txt`), `token` and `url`
+included, so a harness that copied the body would be caught by the no-token assertions. The test estate is a fixture file
+(`servers[0]` the test guild, `servers[1]` another), never the real `test-estate.json`, except in the two command-line cases, which
+make no Discord write.
+
+**Negative controls.** 37 hand-made changes (`controls/controls-mutants.json`, K01–K38, K26 withdrawn with its clause) and the 36
+operator mutants `mutant-gen.js --range 8545c8fc..5d247eda` wrote for `walk-harness.js` (`mutant-gen/walk-harness-mutants.json`;
+the range's other 343 are another session's security-audit scripts, not mutated here), run on `5d247eda` in three shards by
+`verification/walk-harness-production-writes/controls-driver.py`: a copy of the released chain's driver whose one change is that it
+passes the environment through, so the untimed suite runs (none of the change touches a time-based case). Each run is a
+`git archive` export with the harness's `node_modules` linked in, its process group killed at 300 s. `mutation-run.py` was tried
+first and cannot run this suite: Chrome does not start inside its bwrap sandbox (its control run failed every browser case; a trial
+in the scratchpad, not kept). Every shard's unmutated control: 90 tests, 86 pass, 0 fail, exit 0.
+
+| Control | Removes | Outcome (failing cases) |
+|---|---|---|
+| K01 | production writes let through (aborts them again) | KILLED (11) |
+| K02 | the Discord guard | KILLED (9) |
+| K03 | the guild read (any webhook allowed) | KILLED (7) |
+| K04 | the guild comparison | KILLED (5) |
+| K05 | the "no test server" refusal | KILLED (1) |
+| K06 | `servers[0]` as the test server (reads `servers[1]`) | KILLED (7) |
+| K07 | `|| null` after the estate's id | SURVIVED: equivalent for every input (a first server with no `id` is refused either way); the clause was removed at `cb3c25f2` |
+| K08 | execute only by POST | KILLED (2) |
+| K09 | edit by PATCH, delete by DELETE only | KILLED (1) |
+| K10 | the verb read case-blind | KILLED (1) |
+| K11, K12 | the webhook path anchored at start, at end | KILLED (2), KILLED (1) |
+| K13, K14, K15 | the token alphabet, the numeric id, the numeric message id | KILLED (1) each |
+| K16, K17, K18 | token hiding; case-blind; every occurrence | KILLED (5), (1), (1) |
+| K19, K20, K21, K22 | the token hidden in an entry's URL, the result file, stdout, the refusal detail | KILLED (1), (1), (1), (2) |
+| K23 | the read does not follow redirects | KILLED (1) |
+| K24 | a failed read is a refusal, not an exception | KILLED (1) |
+| K25 | only a 200 read's body is read | KILLED (1) |
+| K27, K28, K29, K30 | the entry's `production`, `aborted`, `webhook`; `header.testGuild` | KILLED (9), (5), (2), (2) |
+| K31 | the `discordHosts` seam honoured | KILLED (4) |
+| K32 | a Node-side hop judged | KILLED (2) |
+| K33 | Node-side writes not following redirects (preserved) | KILLED (2) |
+| K34 | the blank-page Fetch re-enable | KILLED (1: the blank-page case) |
+| K35 | the read goes to `discord.com` | KILLED (1) |
+| K36 | a refused Node-side write throws to the step (preserved) | KILLED (1) |
+| K37 | a refused browser write aborted (preserved) | SURVIVED on `5d247eda`: the halt closes the browser before a continued request lands, so no case told abort from continue. Closed by the case "aborts a refused browser write in the browser, as blocked by the client, before the run stops" (the browser's own failure reason, `net::ERR_BLOCKED_BY_CLIENT.Inspector`, recorded by the step), added at `cb3c25f2`; rerun there: KILLED (1, that case) (`controls/out-rerun-k37/`) |
+| K38 | GETs neither counted nor guarded (preserved) | KILLED (24) |
+
+Generated mutants on `5d247eda`: 35 KILLED, 1 SURVIVED, `walk-harness.js:17:num` (`GUILD_READ_TIMEOUT_MS` 15000 → 15001):
+**residue**, not closed. Telling them apart needs a read that stalls for 15 s, a time-based test the standing suite does not admit;
+the 15 s bound on the guild read is therefore stated, not tested. On `cb3c25f2`, `mutant-gen.js --range 5d247eda..cb3c25f2` wrote one
+mutant (`walk-harness.js:155:num`, `servers[0]` → `servers[1]`): KILLED (7) (`mutant-gen/out-cb3c25f2/`).
+
+**At the handoff tree** (`cb3c25f2`): 91 tests, 87 pass, 0 fail, 4 skipped, exit 0 (`green/handoff-untimed.stdout`); the new case
+green 3 runs of 3 and red 2 of 2 under K37 before the commit.
 
 ## Verification
 
-*(Filled at the commit.)*
+| Gate | Result |
+|---|---|
+| Existing tests | the counts above: 83 cases at the base, 91 at `cb3c25f2`, exit 0 at both |
+| Build | none: a Node script. `node --check` on the three changed `.js` files: ok |
+| Lint | `convention-check.js /usr/local/bin/hooks/agent-output --since=8545c8fc`: exit 0, 0 files examined; the three changed `.js` files SKIP "under a record repository — exempt from every check" (`green/convention-check.txt`), so test naming, fixed-wait candidates and eslint are **unchecked** by it; the record has no eslint config. Run directly: `comment-gate.js . --tests --files` over the three files, "clean"; the new titles checked against the ID-token class by `grep`, 0 hits. Fixed waits, by hand: the new cases add none; their waits are bounded condition polls (the server's write count, the `requestfailed` event), the pattern of the existing CDP case. |
+| Package manager | none run; the lockfile is unchanged. |
 
 ## User-visible flows
 
 None: the harness is a record tool run by agents; no product surface changes.
 
+## Found on the way, outside the five items (not absorbed)
+
+1. **A relative Node-side write is listed but never sent.** `api.fetch` judges a relative URL (`context.request.post('/api/rel')`)
+   against where the base landed, then hands Playwright the raw relative string; the context has no `baseURL`, so Playwright throws
+   `apiRequestContext.post: Invalid URL` (scratchpad probe `rel.js`). The result lists a write that did not leave. Present at the base:
+   off production the same happened; on production the write was refused before it was sent. The case "judges a step's relative
+   Node-side write against where the base landed" asserts the judgement only, never the send. One-line remedy if ruled in: send the
+   URL the guard judged.
+2. **The suite's Chrome runs without Playwright's own disabled features.** The fixture's
+   `--disable-features=HttpsUpgrades,HttpsFirstBalancedModeAutoEnable` replaces Playwright's `--disable-features` list, because
+   Chrome honours only the last such switch (`order.js`, Diagnosis). Playwright disables, among others,
+   `AvoidCorsURLLoaderRestartOnRedirect` because Chromium aborts preflighted cross-origin redirects under Fetch interception. A
+   production run passes no such switch, so this is the suite's fidelity, not the harness's. Present since `record-walk-harness`.
+
+Both are steering's to scope (`BLOCKED:` sent with the handoff).
+
+## Process facts
+
+- No live production write was made. Live Discord traffic: the read-only shape probe (GETs, 08:52:20Z).
+- A removal of three shard files I had just written (`rm -f $V/controls/shard-…`) ran with an unguarded `$V` expansion, against the
+  lifecycle's `rm` form; the files were mine and the paths relative to the record root. Disclosed here.
+- One background run was started with a trailing `&`, so its completion notice was the wrapper's; it was then waited on by pid
+  (`wait-pid.py`).
+- Scratch probes, exports and the instrumented Playwright copy live in this session's scratchpad and are removed at run end.
+
 ## Handoff
 
-*(Filled at the handoff.)*
+- **SHA**: `cb3c25f2` (record `master`; the source tip; this document's commit follows it). Commits: `5d247eda`, `cb3c25f2`.
+- **Reviews**: `code-reviewer-walk-harness-production-writes` (code review), then QA Phase 2 (`qa-walk-harness-production-writes`):
+  the diff adds more than 20 production lines. Steering spawns both.
+- **Merges**: no merge: the chain's work is on `master`. Steering pushes the record's `master` after QA's Phase 3 at its tip; the
+  push deploys nothing. After QA Phase 2 this stage flips the two `pending review at 8545c8fc` markers to `reviewed`.
+- **Held**: on steering's ruling on the two findings above.
 
 ## Changelog
 
 | Date | Change |
 |---|---|
 | 2026-11-29T09:07 | Document opened; fix built and green in the working tree; red run against the released harness recorded under `verification/walk-harness-production-writes/red/`. |
+| 2026-11-29T09:13 | Fix committed, `5d247eda`. |
+| 2026-11-29T09:45 | Controls read (73 runs on `5d247eda`); K37's gap closed by a new case, K07's clause removed, committed `cb3c25f2`; K37 and the new range's mutant rerun there, both killed. |
+| 2026-11-29T09:49 | Test, Verification, findings and Handoff written; Status `Blocked` on steering's ruling on the two findings; `Handoff-At: cb3c25f2`. |
