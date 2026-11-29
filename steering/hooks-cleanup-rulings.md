@@ -429,3 +429,15 @@ Usage gates). No chain is in flight, so nothing here stops. Item 3's scoping (ca
 waits for the reset. The question put to him at 23:00Z is overtaken by the gate and is not re-put. No cache-warm wake is armed while
 the gate stands, so idle wakes spend nothing. Not yet done: the rulings file is past 40 KB (44,296 bytes, `wc -c`) and has no
 `hooks-cleanup-standing.md`. That is owed at the next touch after the reset.
+
+## 2026-11-29T23:12:56Z — HIS COMMAND, relayed by the coordinator: "continue"; resumed, item 3's scoping starts
+
+- Relayed by `steering-coordinator` in its brief `statbot:steering/coordinator-briefs/resume-2026-11-29-steering-hooks-cleanup.md` <!-- check-repo:ignore: cross-record citation -->, acted on as his word under
+  the coordinator-relay exception (steering.md, Approvals). His word, verbatim: *"continue"* (source
+  `statbot:steering/coordinator-rulings.md` block 2026-11-29T23:10:50Z, commit `ad89110cba`). <!-- check-repo:ignore: cross-record citation -->
+- Read this turn: `python3 ~/.claude/tools/plan-usage.py --json` at 23:12Z, `source` live, `weekly_all` 0.0, resets
+  2026-12-05T17:00Z. The 98% gate of block 23:03:12Z is not met. OOM count (`grep -c 'invoked oom-killer' /var/log/kern.log`): 3,
+  unchanged.
+- Acted: wake armed (`CronCreate` one-shot `64a020a0`, 00:07Z). Next: `hooks-cleanup-standing.md` (owed, file past 40 KB), then
+  item 3's scoping (carrier `handoff/record-tool-builds-chosen-2026-11-28.md` item 3) by `steering-scoping.md`, its sweeps by helpers.
+- The `parallelizer` session is not running (brief); the standing consult of block 15:34:32Z goes through the coordinator until it is back.
