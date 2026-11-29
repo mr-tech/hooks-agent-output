@@ -151,3 +151,26 @@ Cap watch: code review REJECTED 2 (`fd0c8a14`, `001981df`); a third caps the cha
 - **Unread, decides nothing between options:** the wall-clock cost of each route (no instrument; stated as stages, not hours).
 - Words the prompt replaces: "fixer" (agent), "AR-1/AR-2/CR-4", "NetLog", "host-resolver-rules", "persistent context" ("the test
   accounts' saved browser profiles"), commit IDs.
+
+## 2026-11-29T11:24:01Z — SELECTION: the fixer adds both safeguards in this chain (answered by selection)
+
+- Put: 11:23Z; answered 11:24Z. Ledger: `steering/selection-ledger/2026-11-29.md`, block "2026-11-29T11:23Z — steering-hooks-cleanup".
+  Premises: block 11:23:14Z above. Words his: none typed; answered by selection. Option text and question are this thread's.
+- Options: **Agent: fixer adds both (Recommended)** (the same small fix keeps going, then code review and QA; closes the blank-page gap
+  and adds two safeguards: the browser can't reach Discord's API at all, so the harness itself sends only the webhook writes it has
+  approved, and every run checks its count against Chrome's own network log and fails on any write it missed; all in the one harness
+  file, so no plan or critic; one more review rejection hits the limit, and smaller gaps after that become stated limits) / **Agent:
+  re-plan it as a chain** (planner, critic and architect, then build, review and test; several more stages than the fix; test steps
+  stay unable to write on hooks.gg until it's released) / **Agent: blank-page fix only** (closes that gap and releases; the underlying
+  flaw stays and a browser write the guard doesn't see could still reach a Discord webhook outside the test server, uncounted; narrows
+  his rule that sends go only to the test server's webhooks; written into the notes as a known limit) / **Agent: stop the change** (not
+  released; the released harness refuses any test-step write on hooks.gg; the work so far stays in the record, unreleased).
+- **Chosen: Agent: fixer adds both (Recommended).**
+- Acted: the fixer's scope gains, in `tools/walk-harness/` and the chain's paths unchanged: AR-2's remedy (interception first, the step
+  given a fresh page, pre-existing pages closed), (a) the browser's Discord API hosts blocked by a resolver rule merged into Playwright's
+  switches, each write `judge` allows sent by the harness itself, and (b) each run's count reconciled against a Chrome network log, an
+  unseen non-GET failing the run, as `architecture/walk-harness-production-writes-architecture-findings.md` (`76f42930`) recommends,
+  the form the fixer's within it, with that document's hazards binding (the log outside `<out>`, private, tokens hidden, deleted on
+  every exit path). The class is closed per that document's Instrument section. Re-review at the next `Handoff-At`; the architect reads
+  the delta for AR-1 and AR-3; then QA Phase 2. Cap: a third code-review rejection caps the chain (gaps below HIGH then go to stated
+  limits without a round).
