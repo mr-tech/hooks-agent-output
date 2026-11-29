@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
-Status: Active
-Status-Detail: "QA Phase 2 PASS at 07781013; the marker commit (markers reviewed, QAF-1 to QAF-3) at 90a8bb2e, handed to QA for Phase 3 at that tip; then steering pushes the record's master."
+Status: Released
+Status-Detail: "Released: the hooks record's master pushed at f4dbd512 (HEAD equals @{u}), its tools/ equal to 90a8bb2e; QA Phase 3 Release Verified at 028b7892. Found-on-the-way items routed to three handoffs."
 Handoff-At: 90a8bb2e — repos=agent-output
 Origin-Chain: record-walk-harness
 ---
@@ -836,39 +836,7 @@ Items 3 and 4 were found in the code review round. **Ruled** (`steering/walk-har
 
 ## Resumption State
 
-**Spent** at 2026-11-29T13:31Z, when the session resumed on steering's block 13:31:03Z (the kill round). It is kept for the record.
-
-Written 2026-11-29T13:22Z for a `/clear` steering asked for (348K prefix). It replaces the 11:25Z state, which was spent at 11:25Z
-and is kept in git at record `84b2d0a8`.
-
-- **Next act:** whatever the re-review of `9eff083f` (`code-reviewer-walk-harness-production-writes`) or the architect's delta read
-  (`architect-walk-harness-production-writes`, AR-1 and AR-3) hands this stage, relayed by `steering-hooks-cleanup`. Read the finding,
-  then the steering block that scopes it, before any code. Cap: code review REJECTED 2 (`fd0c8a14`, `001981df`); a third caps the
-  chain, and gaps below HIGH then go to stated limits without a round.
-- **Done:**
-  - The design round, `6a9478f5` to `9eff083f`. `Handoff-At: 9eff083f`, documented at `f2dc0dbb` (Diagnosis and Test, "The design
-    round"; Change; Verification; Handoff). Its evidence is under `verification/walk-harness-production-writes/netlog-round/`.
-  - Item 5 was routed to `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` (`41862ebf`, `4a3dd72c`) on steering's block
-    13:19:35Z.
-  - Cues sent: re-review to the code reviewer (13:19Z); `Handoff-At` and the ruling ask to steering (13:19Z, 13:22Z).
-- **In flight:** nothing.
-- **Owed by Handoff, not yet run:** the architect's Instrument item 3, `attack2.js`'s 25 forms at `9eff083f` in three contexts,
-  context (iii) a persistent scratch profile seeded with a service worker and a stored session. Left to the architect's delta read or
-  QA unless a finding hands it here.
-- **Tree:** record `master`; the source tip is `9eff083f`. HEAD is this commit. No chain file is uncommitted, nothing is locally
-  mutated, and no shared-tree file needs restoring.
-- **Unrecorded evidence:** none. Everything cited is under `netlog-round/`.
-- **Scratchpad:** nothing kept. The drivers the record needs are copied under `netlog-round/controls/` (`driver.py`,
-  `mutants-driver.py`) and `netlog-round/probes/` (`exitprobe.py`, the probes). The suite run driver is a 12-line Popen with
-  `start_new_session`, output to files and `killpg` at the timeout; rewrite it if needed.
-- **Method notes for a next round:**
-  - Controls and mutants run in `git archive` exports with `node_modules` linked in, never through `mutation-run.py` (bwrap stops
-    Chrome).
-  - Any case or probe that looks for the network log finds its own run's log through a Chrome descendant's `--log-net-log`
-    (`ownNetLog` in the test file), never by listing `/tmp`.
-  - Read each shard's unmutated control before trusting a kill.
-- **Questions out:** none.
-- **Not yet done at run end:** the two tool files' `pending review at 8545c8fc` markers go to `reviewed` after QA Phase 2.
+Closed 2026-11-29T16:09: the chain is released (the record's `master` at `f4dbd512`); nothing is pending.
 
 ## Changelog
 
@@ -888,3 +856,4 @@ and is kept in git at record `84b2d0a8`.
 | 2026-11-29T13:22 | Resumption State written for a `/clear` steering asked for; next act: what the re-review or the architect's delta read hands back. |
 | 2026-11-29T14:16 | Resumed after the `/clear` on steering's block 13:31:03Z (Resumption State spent). CR-6: 192 `walk-harness-netlog-*` directories attributed to the design round and removed; 1025 Chrome and Playwright temporary directories named to steering. AR-5 built (`93e2f6d0` to `07781013`): pid-named log directory, dead-run sweep at start, usage restated. Red at `9eff083f`; 6 controls killed; 13 generated mutants at `30d8543a` (3 survivors: 2 closed, 1 kept as equivalent on a run at `07781013`); green 111 / 107 / 0, exit 0. `Handoff-At: 07781013`. |
 | 2026-11-29T16:00 | QA Phase 2 PASS at `07781013` (`698e01f6`). The marker commit `90a8bb2e` on steering's block 15:51:16Z: markers `reviewed`; QAF-2 and QAF-3 usage sentences; QAF-1, the after-refusal case behind `WALK_HARNESS_TIMED`, red again under `548:||` and with the `stop` limb removed; the `stop` limb's lack of a standing instrument recorded. Untimed 111 / 106 / 0 / 5 skipped, timed 111 / 111, exit 0 each. `Handoff-At: 90a8bb2e`. |
+| 2026-11-29T16:09 | Document closed (steering-hooks-cleanup). Status: Released. QA Phase 3 Release Verified at `028b7892` (source `90a8bb2e`; `f4dbd512`); the record's `master` pushed at `f4dbd512` (`HEAD` equals `@{u}`). Found on the way: items 2 and 5 in `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md` and `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md`; CR-7 and AR-8 in `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`. Resumption State replaced by its closing line. |
