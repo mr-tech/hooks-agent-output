@@ -3,7 +3,8 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Verified-At: a84f062ec686ea7bbb8a1839ffd56d74d221adac — repos=agent-output; record HEAD b7431390 at the run (a document-only commit after the tip), tool files byte-identical to a84f062e; runs from a `git archive` export of a84f062e, blobs verified
-Status: Release Verified
+Status: Released
+Status-Detail: "Chain released: record master pushed at e693b242 (Release Verified at a84f062e). The open assumption (store packages survive until next use) is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md."
 Phase: 3
 ---
 
@@ -20,6 +21,7 @@ Bundled: the one fixer chain `fix-pg-test-driver`.
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T22:47 | fixer-pg-test-driver (SendMessage), on steering's route | Phase 3 at the marker tip a84f062e | Phase 3 Release Verified. The handoff sweep fires 0 (control: 4). Suite 28/28 with real Docker, exit 0. Demonstration d597734 17/17, identical to the runner's record. QAF-1 and QAF-2 are closed, each shown on the real daemon. The fix round's red counts are re-derived. The review's sub-entry 2 assumption is dispositioned: no reader of `run.json` `error` exists at the tip. |
+| 2026-11-29T22:49 | steering-hooks-cleanup | Document closed | Status: Released. closed: chain released, record master e693b242 |
 
 ## Steps
 
