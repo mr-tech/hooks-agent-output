@@ -107,3 +107,16 @@ QA Phase 3: Release Verified at the marker tip `a84f062e` (`qa/pg-test-driver-re
 workflow directory (`ls -d .github`: no such file, read immediately before the push), so the push deploys nothing and needed no word
 from him. `git push origin master`: `f0807db1..e693b242`; after `git fetch`, `HEAD` = `@{u}` = `e693b242`. Next: the chain's closure,
 then the fixer-batch retrospective (the chain took a REJECTED round), then item 3's scoping.
+
+## 2026-11-29T22:52:29Z — CLOSURE
+
+Stage documents closed Released into `closed/` (closure helper): implementation `8c8ca67a`, code review `a2af6e54`, QA Phase 2
+`85aedeb2`, QA Phase 3 `80259f75`; link fix `9f819f4e`; the fixer's three changelog stamps corrected by its author (`ce30225b`).
+Carrier `handoff/record-tool-builds-chosen-2026-11-28.md` item 2 marked done (`f46f47c6`), stays Open for item 3. Fired handoff
+`handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md` dispositioned by a changelog row (`734093ba`), Open by his
+selection. Created: `handoff/pg-test-driver-first-use-assumptions-2026-11-29.md` (`d48191a7`), carrying QA's two Assumptions Not Checked
+and the review's `run.json` `error` note. No architecture findings (no architect stage). `node tools/check-repo.js`: PASS, no new
+failures (256 baselined). INDEX rebuilt (`--tracked`), its diff read: this chain's paths only. Box: 0 containers named `pgtd*`, no
+`/tmp/pgtd-*`. Sessions stopped: code reviewer, QA, fixer. Standing check deleted. OWNER-QUEUE: no section of this thread. Next: the
+fixer-batch retrospective over this chain alone (the earlier batch, `fixes-2026-11-29-steering-hooks-cleanup-2`, covered
+`walk-harness-production-writes`).

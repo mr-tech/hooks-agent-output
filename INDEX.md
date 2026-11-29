@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-906 documents · 20 numbered chains · 678 unnumbered.
+920 documents · 20 numbered chains · 692 unnumbered.
 
 ---
 
@@ -383,6 +383,7 @@ they are the ID-less artifacts that root new efforts.
 | code review | `code-review/closed/fix-v1-guild-messages-auth-code-review.md` | Committed |
 | code review | `code-review/closed/fix-website-dependency-audit-code-review.md` | Released — Closed by devops at the chain's release (crontab line installed 2026-11-21T01:11Z, no push; deployment/closed/fix-website-dependency-audit-deployment.md). The Assumption Not Checked below travels to handoff/fix-website-dependency-audit-first-run-2026-11-21.md, row B-1, read by scheduled reader R1. |
 | code review | `code-review/closed/fix-website-save-gate-embeds-code-review.md` | Committed — Committed with the chain at website 0e3d903 (devops Stage 1, 2026-11-11T10:12Z); verdict APPROVED_WITH_COMMENTS unchanged. |
+| code review | `code-review/closed/pg-test-driver-code-review.md` | Released — Chain released: record master pushed at e693b242. Round 1 APPROVED_WITH_COMMENTS at a8cb884d; the one open assumption (run.json error beside signal) is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | code review | `code-review/closed/record-walk-harness-code-review.md` | Released — Released: the record's master pushed at 45cff593 (deploys nothing). Round 1 REJECTED at 3507a7c, then sub-entries to APPROVED at 17fe01ba (marker-only over QA Complete at f591102). The README 'pending review' note is routed to the fixer. |
 | code review | `code-review/closed/walk-harness-production-writes-code-review.md` | Released — Released: the hooks record's master pushed at f4dbd512 (HEAD equals @{u}), its tools/ equal to 90a8bb2e. Round 3 APPROVED_WITH_COMMENTS at 07781013; the marker delta 07781013..90a8bb2e was read by QA Phase 3, not by this review. |
 | deployment | `deployment/closed/2026-04-07-plan-005.md` | Released |
@@ -486,6 +487,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/mutant-equivalence-by-argument-unverified-2026-11-19.md` | Open · priority normal — Seven surviving mutants from chain 017 are dispositioned 'equivalent' by argument alone, with no case on a separating input. In 017, three of three argued equivalences that a case later tested were wrong. Owed: for each, a case driving the input that would separate the two forms (kill it), or a recorded run that shows none exists. Nothing blocks on it. |
 | handoff | `handoff/newmessagemodal-preexisting-react-hooks-lint-errors-2026-11-21.md` | Open · priority normal — Three eslint errors in website NewMessageModal.tsx, present at f4baebb and left untouched by fix-import-save-conflict (shipped as is, recorded as debt). A later chain fixes them; until then convention-check reports 3 FAIL for any chain that touches the file. |
 | handoff | `handoff/one-hooks-user-several-discord-accounts-2026-11-08.md` | Open · priority normal — Sign-out revokes and clears one arbitrary Discord account row when a Hooks user holds several, and the account lookup returns an arbitrary one. A known limit by the owner's ruling (chain 015 D34); nothing is owed unless such a user is found or reported. |
+| handoff | `handoff/pg-test-driver-first-use-assumptions-2026-11-29.md` | Open · priority normal — Three assumptions the pg-test-driver chain left unchecked: the tool at the other runners' commits, the store packages surviving until next use, and a reader of run.json error beside signal. Each is falsified or confirmed by the first use named in the trigger; nothing blocks on it. |
 | handoff | `handoff/preview-fenced-code-block-test-hand-rolled-renderer-2026-11-24.md` | Open · priority normal — A preview test renders through its own renderToStaticMarkup helper instead of the project's DOM harness, which the Test Conventions call a hand-rolled renderer. Owed: convert it, with a red mutation recorded. Blocks nothing. |
 | handoff | `handoff/preview-image-generator-api-key-in-workflow-files-2026-11-08.md` | Open · priority normal — preview-image-generator's two deploy workflows carry the /generate API key as a literal, not a GitHub secret. Out of chain 015 by the owner's selection; nothing is changed. This record carries no key value. |
 | handoff | `handoff/preview-image-generator-drain-under-load-unobserved-2026-11-08.md` | Open · priority normal — Item 1 (the drain under load) is observed: plan 017's generator deploy stop at 2026-11-19T20:15:08Z drained a process holding a pool in 812 ms against the 12000 ms kill_timeout, no SIGKILL. Item 2 (Chromium after a SIGKILL'd stop with live browsers) is still unobserved: that stop ended in SIGINT, so no SIGKILL happened, and section [5] shows 0 orphaned Chromium. It stays open for item 2 only. Nothing blocks on it. |
@@ -494,7 +496,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/project-utils-consumers-outside-workspace-lose-prisma-kysely-2026-11-22.md` | Open · priority normal — project-utils no longer installs prisma-kysely at runtime (released 2026-11-21). A tree outside the workspace that loads prisma-kysely through project-utils fails at its next re-pin. Known unread: /usr/local/bin/hooks-deprecated/cdn. Waits on a re-pin of such a tree. |
 | handoff | `handoff/pusher-message-update-channels-are-public-2026-11-19.md` | Open · priority normal — Pusher channels message-update-<id> are public and carry a save hash only. Left out of the access-defects fixer chain; no stage owns it yet. |
 | handoff | `handoff/qa-014-bc7-closing-observation-and-test-inventory-2026-11-10.md` | Open · priority normal — Item 1 (BC-7/AC8's terminal write) discharged by QA 2026-11-11. Left: the ID-less test inventory that chain 014 consumed is still Active (the analyst's), and item 3's vocabulary note. Nothing blocks on either. |
-| handoff | `handoff/record-tool-builds-chosen-2026-11-28.md` | Open · priority normal — Three record-tool builds the owner chose on 2026-11-28, each scoped and built as its own chain, one at a time. Item 1 done: the small shared walk harness, tools/walk-harness/, released at the record's 45cff593 (fixer chain record-walk-harness). Items 2 (shared real-Postgres test driver) and 3 (local-stack extras) not started; none blocks anything. |
+| handoff | `handoff/record-tool-builds-chosen-2026-11-28.md` | Open · priority normal — Three record-tool builds the owner chose on 2026-11-28, each scoped and built as its own chain, one at a time. Item 1 done: the small shared walk harness, tools/walk-harness/, released at the record's 45cff593 (fixer chain record-walk-harness). Item 2 done: the shared real-Postgres test driver, tools/pg-test-driver.js, released at the record's e693b242 (fixer chain pg-test-driver). Item 3 (local-stack extras) remains; it blocks nothing. |
 | handoff | `handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` | Open · priority normal — Three items no plan has discharged: the generic failure toast on a refused send (research F-14); a File component's upload path (with removing File from the add menu); and, added 2026-11-28 on the owner's word, uploading images into a Components V2 message (media gallery items and section thumbnails) as attachment:// files. None blocks plan 016. |
 | handoff | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | Open · priority normal — The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so on 12 texts the editor shows code where the preview does not (plan 020 AC-2.8's residue, X-14). Since plan 020 a load runs the same passes as an edit (`withPasses.ts` `runPasses`), so a load and an edit no longer disagree. Owed: a fence count that agrees with the engine. Blocks nothing. |
 | handoff | `handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md` | Open · priority normal — Six small items plan 019 left on the formatting engine, its Discord test oracle and the embed residue count (RK-9). None holds 019's release. |
@@ -542,6 +544,7 @@ they are the ID-less artifacts that root new efforts.
 | implementation | `implementation/closed/fix-v1-guild-messages-auth-implementation.md` | Released — Released 2026-10-10: website master = ddbd750 on origin, as deployment/closed/fix-v1-guild-messages-auth-deployment.md records (Status Released, owner confirmed Vercel live). Nothing is owed by this document. |
 | implementation | `implementation/closed/fix-website-dependency-audit-implementation.md` | Released — Code review APPROVED at c5508c7 (bf39906); QA Complete at ead3ea1 (8762f1b); review markers reviewed at 67f0285. Crontab line installed 2026-11-21T01:11Z, no push. The first scheduled run (06:43Z) is read by reader R1 on handoff/fix-website-dependency-audit-first-run-2026-11-21.md. |
 | implementation | `implementation/closed/fix-website-save-gate-embeds-implementation.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903ce98e108c7ca848b992ad89ac538f4b44 on origin; fix branch merged and deleted. Deployment record deployment/fix-website-save-gate-embeds-deployment.md. |
+| implementation | `implementation/closed/pg-test-driver-implementation.md` | Released — Chain released: record master pushed at e693b242 (marker tip a84f062e, QA Phase 3 Release Verified). Code review APPROVED_WITH_COMMENTS at a8cb884d; QA Phase 2 at 6fa2451b. Nothing owed by this stage; open assumptions carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | implementation | `implementation/closed/record-walk-harness-implementation.md` | Released — Released: the record's master pushed at 45cff593 (deploys nothing). QA Complete at f591102; marker-only 17fe01ba read by code review; README row fixed at 2f5f665e, pushed with the closure. OQ-4 (scripted production writes) stays his, carried by handoff/record-tool-builds-chosen-2026-11-28.md. |
 | implementation | `implementation/closed/walk-harness-production-writes-implementation.md` | Released — Released: the hooks record's master pushed at f4dbd512 (HEAD equals @{u}), its tools/ equal to 90a8bb2e; QA Phase 3 Release Verified at 028b7892. Found-on-the-way items routed to three handoffs. |
 | plan | `planning/closed/slate-editor-rebuild-sizing-2026-11-25.md` | Superseded — Superseded by plan 020 (planning/020-slate-editor-rebuild.md), the rebuild plan that cites it, which carries the decision (its D-1 to D-3), the four Slate-layer handoffs, plan 019's Planner batch read row by row, F-63 to F-65 and UAT-1. |
@@ -564,6 +567,8 @@ they are the ID-less artifacts that root new efforts.
 | QA | `qa/closed/fix-v1-guild-messages-auth-qa.md` | Committed — Production behaviour verified at website 7606149. QAF-1 discharged at ddbd750; release-tip verdict in qa/website-2026-10-10-release-tip-qa.md. B-1 and B-2 EXECUTED (deployment record). B-3 and B-4 carried by handoff/fix-v1-guild-messages-auth-post-deploy-2026-10-10.md. |
 | QA | `qa/closed/fix-website-dependency-audit-qa.md` | Released — Phase 2 verdict QA Complete at ead3ea1 (QAF-1..QAF-5 closed; suite 23/23, exit 0; 63 of 72 mutants killed, 9 equivalent or without a reader). Closed by devops at the chain's release: crontab line installed 2026-11-21T01:11Z, no push. Register row B-1 and the Assumption Not Checked are carried by handoff/fix-website-dependency-audit-first-run-2026-11-21.md, read by scheduled reader R1. |
 | QA | `qa/closed/fix-website-save-gate-embeds-qa.md` | Committed — Phase 2 PASS at website 0e3d903, committed with the chain (devops Stage 1, 2026-11-11T10:12Z). QAF-1 resolved in the pass. Assumption Not Checked (Pusher on hooks.gg) is carried by deployment/fix-website-save-gate-embeds-deployment.md, Owner checks. |
+| QA | `qa/closed/pg-test-driver-qa.md` | Released — Chain released: record master pushed at e693b242. Phase 2 verdict at 6fa2451b was expired by the QAF-1/QAF-2 fix round and re-established by Phase 3 (qa/pg-test-driver-release-2026-11-29.md); the open assumption is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
+| QA | `qa/closed/pg-test-driver-release-2026-11-29.md` | Released — Chain released: record master pushed at e693b242 (Release Verified at a84f062e). The open assumption (store packages survive until next use) is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | QA | `qa/closed/record-walk-harness-qa.md` | Released — Released: the record's master pushed at 45cff593 (deploys nothing; no workflow directory). QA Complete at f591102 (refresh 3); the tip 17fe01ba over it is a marker-only delta that code review read, not QA. QAF-1..7 resolved; 6 step-file survivors a stated limit, lodged in verification/record-walk-harness/README.md. |
 | QA | `qa/closed/release-4a7126b-tip-verification.md` | Released — Closed 2026-08-25 with chain 013. **This line previously read `Release Verified`. That was the verdict, it was correct when written, and it is NOT withdrawn** - `Status` carries lifecycle state, never the verdict, and the `Verified-At` above is untouched. The tip certified here reached production (`a151fb4` -> `4a7126b`, 04:14:02 UTC, deployment record §11) and was later superseded as the serving tip by `b56570d` (§16). **§5's process conditions were never this document's to waive and are terminal at their own authorities, which are not restated here**: the push was made, and `uat/closed/013-components-v2-editing-surfaces-uat.md` stands at rev 53 with the blocking-condition register closed and `NOT EXECUTED` nowhere. **BC-18/BC-19 reached that state AFTER the release act rather than before it**, which the deployment record records as a sequencing ruling by the owner, not a withdrawal - stated here so no reader takes this closure for the condition having been honoured in the order §5 wrote it. The `Assumption Not Checked` above is a standing suite-quality question and is **not** closed by this move. |
 | QA | `qa/closed/release-b56570d-tip-verification.md` | Released — Closed 2026-08-25 with chain 013. **This line previously read `Release Verified`. That was the verdict, it was correct when written, and it is NOT withdrawn** - `Status` carries lifecycle state, never the verdict, and the `Verified-At` and `Criteria-At` above are untouched. **The tip certified here IS the released tree**: `website` serving ref `master` `2d90e8a` -> `b56570d`, 20:30:01 UTC (deployment record §16), where deployed, verified and the UAT anchor are one object. **§6's three process conditions were never this document's to waive and are terminal at their own authorities, which are not restated here**: the push was made; `uat/closed/013-components-v2-editing-surfaces-uat.md` stands at rev 53 with the register closed and `NOT EXECUTED` nowhere; and **CR25-1/CR25-2 remain OPEN residual** under the standing *"record it, leave it"* ruling - unchanged by this closure and not closed by it. The `Assumption Not Checked` above was discharged by devops at the console immediately before the push (§16), which is where it was owed. |
@@ -822,6 +827,11 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/hooks-cleanup-briefs/security-website-audit-paracord-common.md` | — |
 | steering | `steering/hooks-cleanup-briefs/security-website-audit-paracord.md` | — |
 | steering | `steering/hooks-cleanup-rulings.md` | — |
+| steering | `steering/pg-test-driver-brief-code-reviewer.md` | — |
+| steering | `steering/pg-test-driver-brief-common.md` | — |
+| steering | `steering/pg-test-driver-brief-fixer.md` | — |
+| steering | `steering/pg-test-driver-brief-qa.md` | — |
+| steering | `steering/pg-test-driver-rulings.md` | — |
 | steering | `steering/queue-hooks-briefs/architect-016-brief.md` | — |
 | steering | `steering/queue-hooks-briefs/architect-016-respawn-brief.md` | — |
 | steering | `steering/queue-hooks-briefs/code-reviewer-016-brief.md` | — |
@@ -1020,6 +1030,10 @@ they are the ID-less artifacts that root new efforts.
 | verification | `verification/fix-website-dependency-audit/post-deploy/kit/briefs/R1.md` | — |
 | verification | `verification/fixer-queue-2026-11-21/scoping/inventory.md` | — |
 | verification | `verification/fixer-queue-2026-11-21/scoping/refutation-decision-items.md` | — |
+| verification | `verification/pg-test-driver/scoping/open-handoff-sweep.md` | — |
+| verification | `verification/pg-test-driver/scoping/record-read.md` | — |
+| verification | `verification/pg-test-driver/scoping/refutation.md` | — |
+| verification | `verification/pg-test-driver/scoping/site-sweep.md` | — |
 | verification | `verification/slate-editor-rebuild/scoping/code-sweep.md` | — |
 | verification | `verification/slate-editor-rebuild/scoping/record-hits.md` | — |
 | verification | `verification/slate-formatting-effort/scoping/inventory.md` | — |
@@ -1700,12 +1714,23 @@ they are the ID-less artifacts that root new efforts.
 | `one-hooks-user-several-discord-accounts-2026-11-08.md` | `handoff/one-hooks-user-several-discord-accounts-2026-11-08.md` |
 | `open-content-editor-text-not-drafted-until-close-2026-11-20.md` | `handoff/closed/open-content-editor-text-not-drafted-until-close-2026-11-20.md` |
 | `open-documents-survey.md` | `verification/cleanup-2026-11-10/open-documents-survey.md` |
+| `open-handoff-sweep.md` | `verification/pg-test-driver/scoping/open-handoff-sweep.md` |
 | `open-handoffs-vs-plan.md` | `verification/020/critic/open-handoffs-vs-plan.md` |
 | `owner-steps-generator-runner.md` | `verification/017/owner-steps-generator-runner.md` |
 | `p1-after-read.md` | `verification/fix-desktop-draft-as-typed/qa/p1-after-read.md` |
 | `P1R.md` | `verification/fix-message-page-header-decode/post-deploy/kit/briefs/P1R.md` |
 | `part1-results.md` | `verification/017/uat/walk-4/part1-results.md` |
 | `pd1-steps.md` | `verification/fix-import-save-conflict/qa/pd1/pd1-steps.md` |
+| `pg-test-driver-brief-code-reviewer.md` | `steering/pg-test-driver-brief-code-reviewer.md` |
+| `pg-test-driver-brief-common.md` | `steering/pg-test-driver-brief-common.md` |
+| `pg-test-driver-brief-fixer.md` | `steering/pg-test-driver-brief-fixer.md` |
+| `pg-test-driver-brief-qa.md` | `steering/pg-test-driver-brief-qa.md` |
+| `pg-test-driver-code-review.md` | `code-review/closed/pg-test-driver-code-review.md` |
+| `pg-test-driver-first-use-assumptions-2026-11-29.md` | `handoff/pg-test-driver-first-use-assumptions-2026-11-29.md` |
+| `pg-test-driver-implementation.md` | `implementation/closed/pg-test-driver-implementation.md` |
+| `pg-test-driver-qa.md` | `qa/closed/pg-test-driver-qa.md` |
+| `pg-test-driver-release-2026-11-29.md` | `qa/closed/pg-test-driver-release-2026-11-29.md` |
+| `pg-test-driver-rulings.md` | `steering/pg-test-driver-rulings.md` |
 | `plan-020-release-architecture-reconciliation-2026-11-27.md` | `handoff/closed/plan-020-release-architecture-reconciliation-2026-11-27.md` |
 | `plan-extract.md` | `verification/019/retrospective/plan-extract.md` |
 | `plan.md` | `verification/020/steering/retrospective-readouts/plan.md` |
@@ -1744,6 +1769,7 @@ they are the ID-less artifacts that root new efforts.
 | `record-engine-fixer-brief.md` | `steering/record-engine-briefs/record-engine-fixer-brief.md` |
 | `record-engine-qa-brief.md` | `steering/record-engine-briefs/record-engine-qa-brief.md` |
 | `record-hits.md` | `verification/slate-editor-rebuild/scoping/record-hits.md` |
+| `record-read.md` | `verification/pg-test-driver/scoping/record-read.md` |
 | `record-tool-builds-chosen-2026-11-28.md` | `handoff/record-tool-builds-chosen-2026-11-28.md` |
 | `record-tools-defects-carried-from-the-inbox-2026-11-28.md` | `handoff/closed/record-tools-defects-carried-from-the-inbox-2026-11-28.md` |
 | `record-tools-shared-engine-rulings.md` | `steering/record-tools-shared-engine-rulings.md` |
@@ -1760,6 +1786,7 @@ they are the ID-less artifacts that root new efforts.
 | `refutation-decision-items.md` | `verification/fixer-queue-2026-11-21/scoping/refutation-decision-items.md` |
 | `refutation-empty-token.md` | `verification/fix-api-secret-compare/scoping/refutation-empty-token.md` |
 | `refutation.md` | `verification/access-defects/scoping/refutation.md` |
+| `refutation.md` | `verification/pg-test-driver/scoping/refutation.md` |
 | `release-4a7126b-tip-verification.md` | `qa/closed/release-4a7126b-tip-verification.md` |
 | `release-b56570d-tip-verification.md` | `qa/closed/release-b56570d-tip-verification.md` |
 | `report.md` | `verification/015/d28-seed-probes/report.md` |
@@ -1786,6 +1813,7 @@ they are the ID-less artifacts that root new efforts.
 | `setup-edit-snapshot.md` | `verification/017/uat/walk-2/setup-edit-snapshot.md` |
 | `setup-snapshot.md` | `verification/017/uat/walk-2/setup-snapshot.md` |
 | `signed-out-guards-sweep.md` | `verification/backlog-2026-11-18/scoping/signed-out-guards-sweep.md` |
+| `site-sweep.md` | `verification/pg-test-driver/scoping/site-sweep.md` |
 | `slate-changelog-range.md` | `verification/020/analysis/an2/slate-changelog-range.md` |
 | `slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` |
 | `slate-dom-changelog-range.md` | `verification/020/analysis/an2/slate-dom-changelog-range.md` |
