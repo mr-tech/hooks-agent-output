@@ -481,7 +481,7 @@ describe('pg-test-driver staging', () => {
     assert.strictEqual(help.status, 0);
     const sigkill = help.stderr.split('\n  - ').find((b) => b.startsWith('A SIGKILL'));
     assert.ok(sigkill, 'no SIGKILL limit in the usage');
-    for (const left of [/child/, /--timeout/, /container/]) assert.match(sigkill, left);
+    for (const left of [/child[^.]*keeps running/, /--timeout/, /container/]) assert.match(sigkill, left);
   });
 
   it('refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export', () => {
