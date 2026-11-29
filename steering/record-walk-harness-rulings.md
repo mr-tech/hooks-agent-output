@@ -89,3 +89,16 @@ from code, not run** (`~/.claude/tools/record-write-gate-hook.js`): a relative p
 earlier in the same command; and its python test (`[^;|&]*` between `python3` and `open(…,'w')`) stops at a `;` inside a heredoc body.
 A run of the matcher on those shapes was refused by the gate itself (the test command's text named a record path after `>>`); not
 re-issued. Told to him in this thread's next message; the gap lodged in `~/.claude/agents/INBOX.md` for the hook's owner.
+
+## 2026-11-29T02:51:24Z — RULING (this thread's): QAF-1, QAF-2, QAF-3 are in scope and fixed in one round; the property's bound stated
+
+Asked by `fixer-record-walk-harness` (`BLOCKED:` message 02:5xZ; its document Status Blocked at `d9d3ef9a`), on QA Failed at `1cc5148`
+(`qa/record-walk-harness-qa.md` at `766aa89c`, QAF-1 to QAF-3, lines 119-162, read this turn). Each is a further site of the property
+ruled at 01:31:32Z, inside the region, so in scope on this ruling, no re-scope: all three are fixed in this chain in one round (the
+fixer's option 1), the forms the fixer's, judged by review, cases red at `1cc5148`, Node-side targets on loopback names only.
+**The property's bound** (this thread's, so the class is enumerable): the guard covers every write a run makes through the browser and
+through the Playwright objects `ctx` hands a step, and whatever those objects lead to (routes a step installs, contexts or request
+contexts a step opens from them). Code a step file runs outside those objects — its own `require` of `http`, `https`, `net` or
+`child_process`, or any process it starts — is outside the guard and is a stated limit the usage header names; a finding of that kind is
+recorded there, not fixed. QA's refresh pass and the reviewer's read of the delta follow as the QA document's Status-Detail says.
+Rounds so far, for the cap (steering.md, Standing check): code review REJECTED once (`3507a7c`), QA Failed once (`1cc5148`).
