@@ -3,7 +3,8 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Verified-At: 6fa2451b531bdd67e3d08af1c05092d0ed81d3fb — repos=agent-output; record HEAD a2461dac at the run, both tool files byte-identical to 6fa2451b (`git diff --quiet 6fa2451b a2461dac -- tools/pg-test-driver.js tools/pgTestDriver.test.js`, clean in the tree)
-Status: QA Complete
+Status: Released
+Status-Detail: "Chain released: record master pushed at e693b242. Phase 2 verdict at 6fa2451b was expired by the QAF-1/QAF-2 fix round and re-established by Phase 3 (qa/pg-test-driver-release-2026-11-29.md); the open assumption is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md."
 Phase: 2
 ---
 
@@ -18,6 +19,7 @@ items 1–4), and blocks 19:51:13Z and 21:13:36Z. Brief: `steering/pg-test-drive
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-29T22:35 | steering-hooks-cleanup (brief `steering/pg-test-driver-brief-qa.md`, record `49f217df`) | Phase 2 at 6fa2451b | Phase 2 QA Complete. The suite passes 27/27 with the real-Docker case, exit 0, and leaves nothing behind. The demonstration stands at the tip: d597734, 17/17, status list byte-identical to the runner's record. The review's Round 1 assumption is closed at b663b35: 3/3, identical status list and identical outcome file. INFO-1 is answered: the readiness loop is killed twice, by the opt-in real case only, and the rest is residue. QAF-1 LOW (INFO-3, the Limits line omits the children a SIGKILL leaves running; shown by a run) and QAF-2 LOW (INFO-4) go to steering. |
+| 2026-11-29T22:49 | steering-hooks-cleanup | Document closed | Status: Released. closed: chain released, record master e693b242 |
 
 ## Scope of this pass
 
