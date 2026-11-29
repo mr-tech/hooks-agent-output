@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-walk-harness-production-writes
 UUID: 96dcadb9
-Status: Active
-Status-Detail: "AR-1 to AR-5 resolved (AR-5 at 07781013). Open, INFO only: AR-6 and AR-7, carried to QA Phase 2; AR-8, carried to steering-hooks-cleanup. Closes Resolved once those are acknowledged, no later than the chain's devops Stage 1."
+Status: Resolved
+Status-Detail: "AR-1 to AR-8 dispositioned: AR-1 to AR-5 closed in code at 07781013; AR-6 and AR-7 by QA Phase 2 (698e01f6, AR-7 (iii) as QAF-3); AR-8 by handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md. No master-record change owed."
 Reviewed-At: "07781013 — repos=agent-output"
 ---
 
@@ -27,6 +27,7 @@ nothing sent to Discord or production.
 | 2026-11-29T11:18 | `steering-hooks-cleanup`, brief `steering/walk-harness-production-writes-brief-architect.md`, after code review REJECTED twice on one class (`fd0c8a14`, `001981df`) | The guard's design generates the class (AR-1, AR-2). Closing it is a **design change**: Discord sends must fail closed and the count must be checked against a network-layer record. CR-4's own member can be closed inside the present design. The instrument is a NetLog check of the count, run on every walk, and it was measured on loopback: it sees 4 of 4 CR-4 leaks that the harness counted 0, and it records none of the refused writes. |
 | 2026-11-29T13:27 | `steering-hooks-cleanup` (message, after the owner's selection, rulings block 2026-11-29T11:24:01Z), delta read of `3970bd50..9eff083f` for AR-1 and AR-3 | AR-1, AR-2, AR-3 and AR-4 resolved. The Instrument section was run at `9eff083f`: 27 forms in the clean, fresh persistent and seeded persistent contexts. 0 foreign webhook writes were delivered and the browser never reached a Discord host itself. Every write the interception missed is listed in `writes.unseen` and stops the run. Both red controls hold: the AR-2 fix reverted, and a report upload to Discord. New: AR-5 MEDIUM (a killed run leaves its network log, which holds tokens; 192 such directories found in `/tmp`, none from this pass), and AR-6 and AR-7 INFO. |
 | 2026-11-29T14:18 | `steering-hooks-cleanup` (block 2026-11-29T13:31:03Z, AR-5 ruled in scope), delta read of `9eff083f..07781013` for AR-5 alone | AR-5 resolved: the pid-named log directory and the start-of-run sweep, with the kill case red at `9eff083f` and green at `07781013`. `/tmp` holds no leftover logs. Corrected in place: AR-5's guess that the driver's timer killed the leftover runs was wrong (the fixer's table records no timeout exit). New: AR-8 INFO, Chrome's and Playwright's own temporary directories from killed runs, 2035 of them, 0 holding a webhook path; carried to steering. |
+| 2026-11-29T15:52 | `steering-hooks-cleanup` (message: QA Phase 2 recorded AR-6 and AR-7; AR-8 handed off) | Document closed. Status: Resolved. AR-6 and AR-7 dispositioned by QA at `698e01f6`, AR-7 (iii) as QAF-3 (rulings block 15:51:16Z); AR-8 carried by `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`, all three read this turn. No master-record change owed: no architecture record names walk tooling. |
 
 ## The question, and the answer in short
 
@@ -67,29 +68,9 @@ AR-4 INFO RESOLVED — the usage's "Not seen" now names "its global fetch, any m
 
 AR-5 MEDIUM RESOLVED — ruled in scope by steering (rulings block 2026-11-29T13:31:03Z). Built at `07781013` as the structural remedy: the directory is `walk-harness-netlog-<pid>-XXXXXX`, and `sweepNetLogs` removes this uid's entries whose pid is not alive before `mkdtempSync`. The case "removes at its start the network log a killed run left, and keeps a live run's and another user's" SIGKILLs a real CLI run. It is red at `9eff083f` and green in the suite at `07781013` (exit 0, 0 fail). `/tmp` held 0 such directories when read, before 14:18Z; the fixer removed the 192 as its own. The leftovers were the fixer's design-round runs, as it established, but not killed by its driver's 400 s timer as I had inferred from timing: that round's `table.json` records no timeout exit. Argument at `c982dfcd`.
 
-AR-8 INFO
-- **Observation**: the same kill also leaves Chrome's and Playwright's own temporary directories (`.org.chromium.Chromium.*`,
-  `playwright-artifacts-*`, and a clean context's `playwright_chromiumdev_profile-*` user-data directory), which the sweep does not
-  cover. The fixer named them to steering. Measured before 14:18Z: 2035 such directories in `/tmp` (1007 of them profiles), and
-  `grep -rqa "webhooks/[0-9]"` matched in 0 of them (contents not printed). They hold no token today. A cache entry or history row
-  could hold a webhook URL on a real walk, which is not measured.
-- **Carrier**: `steering-hooks-cleanup`, which holds the fixer's naming of them, to rule whether a clean-up or a handoff is owed. It
-  is not a defect of this chain's change.
-
-AR-6 INFO
-- **Observation**: a tab the profile restores at launch writes before the interception exists. In the seeded profile (session saved,
-  `restore_on_startup: 1`, a registered service worker), the restored page loaded at launch in 27 of 27 runs. Its Discord-bound beacon
-  failed at DNS, with 0 delivered and no browser connection to the Discord stand-in. Its site write reached the site uncounted. Every
-  run listed both in `writes.unseen`, and every run stopped: `unseen-write`, or another stop that came first, with the list still
-  filled. So the design works here as intended: prevention for Discord, detection for everything else. Both real test profiles
-  leave `restore_on_startup` unset (read at this document's first pass).
-- **Carrier**: QA Phase 2, to note. No action is owed.
-
-AR-7 INFO
-- **Not measured**: how large the log grows on a long real walk, and the cost of reading it whole (`readFileSync`, `JSON.parse`);
-  whether a teardown-time write to a production host in a profile mode leaves and reaches the log; WebTransport and WebRTC traffic,
-  which the log likely does not hold and the usage does not name (Discord is unreachable for them by the resolver rule all the same).
-- **Carrier**: QA Phase 2 (`qa-walk-harness-production-writes`), from its own full runs. The usage line is the fixer's call.
+AR-6 INFO RESOLVED — acknowledged by QA Phase 2 and re-measured at `07781013`, 28 of 28 seeded runs, no action owed. `qa/walk-harness-production-writes-qa.md` at `698e01f6`, "AR-6 and AR-7". Argument at `c982dfcd`.
+AR-7 INFO RESOLVED — dispositioned item by item by QA Phase 2 (`qa/walk-harness-production-writes-qa.md` at `698e01f6`, "AR-6 and AR-7"). Item (iii) is now QAF-3, a usage sentence on the fixer's marker commit (steering rulings block 2026-11-29T15:51:16Z). Argument at `c982dfcd`.
+AR-8 INFO RESOLVED — carried by `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` (Owning-Stage steering; Review-Trigger the next edit of `sweepNetLogs` or the browser launch options, or the next record-tool scoping in `tools/walk-harness/`). Argument at `a010bd1`.
 
 ## Delta read at `9eff083f`
 
