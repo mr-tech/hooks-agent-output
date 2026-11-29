@@ -55,7 +55,9 @@ those objects on purpose: their private, underscore-named members, or a method c
 
 Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
 tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
-holds the profile. A profile is closed after the run, never signed out, and its cache files are emptied.
+holds the profile. A Chrome that rewrote its command line into one string (as one Playwright launches does) is
+read as space-separated, so a profile path with a space in it is not matched there. A profile is closed after
+the run, never signed out, and its cache files are emptied.
 
 Exit: 0 every step passed; 1 a step failed or the run stopped; 2 usage or refusal; 3 mode unavailable.
 
@@ -180,10 +182,11 @@ function profileHolder(profile) {
   const pid = target.slice(target.lastIndexOf('-') + 1);
   let argv;
   try {
-    argv = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\0');
+    argv = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\0').filter(Boolean);
   } catch {
     return null;
   }
+  if (argv.length === 1) argv = argv[0].split(' ');
   const isChrome = path.basename(argv[0] || '') === 'chrome';
   return isChrome && argv.includes(`--user-data-dir=${profile}`) ? Number(pid) : null;
 }

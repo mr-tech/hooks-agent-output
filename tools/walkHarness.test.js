@@ -18,7 +18,7 @@ const TIMED = process.env.WALK_HARNESS_TIMED === '1';
 const HAS_DISPLAY_0 = fs.existsSync('/tmp/.X11-unix/X0');
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-harness-test-'));
-const state = { hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404] };
+const state = { redirects: {}, hangRoot: false, session: {}, sessionStatus: 200, hits: [], posts: [], getOne: { status: 404, body: {} }, editorText: '', pageGetOnes: [404] };
 let server;
 let server2;
 let tlsServer;
@@ -40,6 +40,10 @@ function handler(req, res) {
     state.posts.push(`${req.method} ${host}${url.pathname}`);
     res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
     return res.end('{"ok":true}');
+  }
+  if (state.redirects[`${host}${url.pathname}`]) {
+    res.writeHead(302, { location: state.redirects[`${host}${url.pathname}`] });
+    return res.end();
   }
   if (host === 'www.hooks.gg' || host === 'alias.example') {
     res.writeHead(308, { location: `http://hooks.gg${url.pathname}${url.search}` });
@@ -100,7 +104,7 @@ function handler(req, res) {
     res.writeHead(302, { location: 'https://discord.com/login?redirect_to=x' });
     return res.end();
   }
-  res.writeHead(200, { 'content-type': 'text/html' });
+  res.writeHead(200, { 'content-type': 'text/html', 'access-control-allow-origin': '*' });
   return res.end(html('<p>page</p>'));
 }
 
@@ -569,6 +573,21 @@ describe('walk-harness launch modes', () => {
     assert.strictEqual(fs.existsSync(path.join(profile, 'Default', 'Cache', 'seeded')), true);
   });
 
+  it('refuses a profile held by a Chrome that Playwright launched, and leaves its caches alone', async () => {
+    const { chromium } = require(path.join(HARNESS_DIR, 'node_modules', 'playwright-core'));
+    const profile = fs.mkdtempSync(path.join(tmp, 'pw-held-'));
+    const holder = await chromium.launchPersistentContext(profile, { executablePath: '/usr/bin/google-chrome', headless: true });
+    try {
+      fs.mkdirSync(path.join(profile, 'Default', 'Cache'), { recursive: true });
+      fs.writeFileSync(path.join(profile, 'Default', 'Cache', 'seeded'), 'x');
+      await assert.rejects(harness.runWalk(opts(stepFile(ONE_STEP), { mode: 'kept' }), internal({ profile })), /is held by a running Chrome/);
+      assert.strictEqual(harness.emptyCaches(profile), 'held');
+      assert.strictEqual(fs.existsSync(path.join(profile, 'Default', 'Cache', 'seeded')), true);
+    } finally {
+      await holder.close();
+    }
+  });
+
   it('launches headed on display :0 when DISPLAY is unset', { skip: !HAS_DISPLAY_0 && 'no X display :0 on this box' }, async () => {
     const saved = process.env.DISPLAY;
     delete process.env.DISPLAY;
@@ -949,9 +968,10 @@ describe('walk-harness write counter', () => {
     const har = path.join(tmp, `routes-${++n}.har`);
     const steps = signedOutSteps(`{ id: 'routes', run: async (c) => {
       const refused = [];
+      const open = c.context.pages().map((p, i) => ['open' + i, p]);
       const later = await c.context.newPage();
       const calls = [];
-      for (const [owner, o] of [['page', c.page], ['later', later], ['context', c.context]]) {
+      for (const [owner, o] of [...open, ['later', later], ['context', c.context]]) {
         calls.push([owner + '.route', () => o.route('**/*', (r) => r.continue())]);
         calls.push([owner + '.routeFromHAR', () => o.routeFromHAR(${JSON.stringify(har)}, { update: true })]);
         calls.push([owner + '.routeWebSocket', () => o.routeWebSocket('**/*', (ws) => ws.connectToServer())]);
@@ -965,7 +985,7 @@ describe('walk-harness write counter', () => {
     const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
     assert.deepStrictEqual(state.posts, []);
     const names = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];
-    assert.deepStrictEqual(r.steps[0].observed, [...['page', 'later', 'context'].flatMap((o) => names.map((m) => `${o}.${m}`)), 'context.newCDPSession']);
+    assert.deepStrictEqual(r.steps[0].observed, [...['open0', 'open1', 'later', 'context'].flatMap((o) => names.map((m) => `${o}.${m}`)), 'context.newCDPSession']);
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
   });
 
@@ -992,6 +1012,85 @@ describe('walk-harness write counter', () => {
     const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
     assert.deepStrictEqual(state.posts, []);
     assert.strictEqual(r.steps[0].observed, 'walk-harness refused');
+  });
+
+  it('aborts a browser PUT, PATCH and DELETE to production as it does a POST', async () => {
+    const seen = [];
+    for (const method of ['PUT', 'PATCH', 'DELETE']) {
+      state.posts = [];
+      const steps = signedOutSteps(`{ id: 'write', run: async (c) => { await c.page.goto(c.url('/')); return { pass: true, observed: await c.page.evaluate(() => fetch('/api/thing', { method: '${method}', body: '{}' }).then((r) => r.status, () => 'blocked')) }; } }`);
+      const r = await harness.runWalk(opts(steps, { base: 'http://hooks.gg' }), internal());
+      seen.push([method, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.method, w.via, w.aborted])]);
+    }
+    assert.deepStrictEqual(seen, [
+      ['PUT', 'production-write', 0, [['PUT', 'browser', true]]],
+      ['PATCH', 'production-write', 0, [['PATCH', 'browser', true]]],
+      ['DELETE', 'production-write', 0, [['DELETE', 'browser', true]]],
+    ]);
+  });
+
+  it("counts a step's re-send of a browser POST Request by that Request's own method", async () => {
+    state.posts = [];
+    const steps = signedOutSteps(`{ id: 'resend', run: async (c) => {
+      await c.page.goto(c.url('/'));
+      const [req] = await Promise.all([c.page.waitForRequest((q) => q.method() === 'POST'), c.page.evaluate(() => fetch('/api/thing', { method: 'POST', body: '{}' }))]);
+      return { pass: true, observed: (await c.context.request.fetch(req)).status() }; } }`);
+    const r = await harness.runWalk(opts(steps), internal());
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via]), [['POST', '127.0.0.1', 'browser'], ['POST', '127.0.0.1', 'node']]);
+    assert.deepStrictEqual(state.posts, ['POST 127.0.0.1/api/thing', 'POST 127.0.0.1/api/thing']);
+  });
+
+  it('makes a production run of a base, a landed URL or a root URL that alone is production', async () => {
+    const p1 = `http://127.0.0.1:${port}`;
+    const p2 = `http://127.0.0.2:${port}`;
+    const fixtures = [
+      ['base', p2, { '127.0.0.2/api/auth/session': `${p1}/api/auth/session` }],
+      ['landed', p1, { '127.0.0.1/api/auth/session': `${p2}/api/auth/session`, '127.0.0.2/': `${p1}/` }],
+      ['root', p1, { '127.0.0.1/': `${p2}/` }],
+    ];
+    const seen = [];
+    try {
+      for (const [name, base, redirects] of fixtures) {
+        state.redirects = redirects;
+        const r = await harness.runWalk(opts(signedOutSteps(`{ id: 'look', run: async () => ({ pass: true }) }`), { base }), internal({ productionHosts: ['127.0.0.2'] }));
+        seen.push([name, r.header.production, r.status]);
+      }
+    } finally {
+      state.redirects = {};
+    }
+    assert.deepStrictEqual(seen, [['base', true, 'pass'], ['landed', true, 'pass'], ['root', true, 'pass']]);
+  });
+
+  it("refuses a step's Node-side write answered 300 or 399 toward production, and returns a 400 to the step", async () => {
+    const prod = `http://127.0.0.2:${port}/api/node`;
+    const seen = [];
+    for (const status of [300, 399, 400]) {
+      state.posts = [];
+      const steps = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(redirector(prod, status))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 20)) }) }`);
+      const r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
+      seen.push([status, r.stopReason && r.stopReason.kind, state.posts.length, r.writes.requests.map((w) => [w.host, w.aborted])]);
+    }
+    assert.deepStrictEqual(seen, [
+      [300, 'production-write', 0, [['127.0.0.1', false], ['127.0.0.2', true]]],
+      [399, 'production-write', 0, [['127.0.0.1', false], ['127.0.0.2', true]]],
+      [400, null, 0, [['127.0.0.1', false]]],
+    ]);
+  });
+
+  it("judges a step's relative Node-side write against where the base landed", async () => {
+    state.posts = [];
+    state.redirects = { '127.0.0.1/api/auth/session': `http://127.0.0.2:${port}/api/auth/session` };
+    let r;
+    try {
+      const steps = signedOutSteps(`{ id: 'rel', run: async (c) => ({ pass: true, observed: await c.context.request.post('/api/rel', { data: 'x' }).then((x) => x.status(), (e) => e.message.slice(0, 20)) }) }`);
+      r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
+    } finally {
+      state.redirects = {};
+    }
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.aborted]), [['POST', '127.0.0.2', 'node', true]]);
+    assert.deepStrictEqual(state.posts, []);
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {
