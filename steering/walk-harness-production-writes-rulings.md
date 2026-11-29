@@ -104,3 +104,15 @@ at `fd0c8a14`, Verdict REJECTED, `Reviewed-At: 5fe0955c`, CR-1 line 110, CR-2 li
 3. **CR-3**: no action, as the review records.
 Cap watch: code review REJECTED 1 (`fd0c8a14`), QA Failed 0. Re-review at the fixer's next `Handoff-At`, then QA Phase 2 (98 added
 production lines, per the review).
+
+## 2026-11-29T11:04:42Z — THIS THREAD'S RULING on the fixer's teardown finding: a stated limit, option (b)
+
+Asked by `fixer-walk-harness-production-writes` (message 11:0xZ, not blocking the re-review; its document at `2e451e1d`, `Handoff-At:
+3970bd50`, "Found on the way" item 3, read this turn). A write a page makes as the run itself closes the browser: in a clean context a
+site write is listed and never sent, a foreign webhook write refused and never sent; in a profile mode neither is counted or sent
+(`probes/teardown-and-hop-at-fix.txt`, the fixer's, one run each). **Ruled: the stated limit stands as the usage writes it.** Nothing
+leaves unjudged, so the Discord limb (scope item 2) and his selection's bound hold, and no write leaves uncounted, so scope item 3 holds.
+What remains is a listing of a write the browser's own close prevented. That differs from finding 1 (block 09:50:59Z), which this
+thread ruled in because a step's write mid-run failed and the run did not go on, the harm scope item 1 names; at teardown the run has
+already ended. This thread's 09:50:59Z sentence "a result naming a write that never left breaks that clause" is narrowed to that case.
+Item 4 (a kept profile held once after a halted run, not reproduced): no action; QA may read it. Next: the re-review at `3970bd50`.
