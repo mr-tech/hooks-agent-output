@@ -32,6 +32,10 @@ function handler(req, res) {
   const host = (req.headers.host || '').split(':')[0];
   const url = new URL(req.url, `http://${req.headers.host}`);
   state.hits.push(`${req.method} ${host}${url.pathname}`);
+  if (url.pathname === '/redirect') {
+    res.writeHead(Number(url.searchParams.get('status')), { location: url.searchParams.get('to') });
+    return res.end();
+  }
   if (req.method !== 'GET') {
     state.posts.push(`${req.method} ${host}${url.pathname}`);
     res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' });
@@ -205,6 +209,7 @@ describe('walk-harness arguments', () => {
     assert.strictEqual(r.status, 0);
     assert.match(r.stdout, /^Review state: /);
     assert.match(r.stdout, /second-account/);
+    assert.match(r.stdout, /Not seen:[\s\S]*a browser write's redirect hop/);
   });
 
   it('exits 2 on a missing argument and on an unknown mode', () => {
@@ -878,6 +883,40 @@ describe('walk-harness write counter', () => {
     assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
     assert.deepStrictEqual(state.posts, []);
     assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.via, w.aborted]), [['POST', 'node', true], ['PUT', 'node', true], ['DELETE', 'node', true]]);
+  });
+
+  const redirector = (to, status = 307) => `http://127.0.0.1:${port}/redirect?status=${status}&to=${encodeURIComponent(to)}`;
+
+  it("refuses a step's Node-side write that a redirect carries to a production host", async () => {
+    state.posts = [];
+    const steps = signedOutSteps(`{ id: 'post', run: async (c) => ({ pass: true, observed: await c.context.request.post(${JSON.stringify(redirector(`http://127.0.0.2:${port}/api/node`))}, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 60)) }) }`);
+    const r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
+    assert.strictEqual(r.header.production, false);
+    assert.strictEqual(r.stopReason && r.stopReason.kind, 'production-write');
+    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.via, w.aborted]), [['POST', '127.0.0.1', 'node', false], ['POST', '127.0.0.2', 'node', true]]);
+  });
+
+  it("returns a step's Node-side write redirected off production to the step unfollowed", async () => {
+    state.posts = [];
+    const r = await harness.runWalk(opts(nodeWrites(redirector('/api/node'))), internal({ productionHosts: ['127.0.0.2'] }));
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.steps.map((s) => s.observed), [[307, 307, 307], 200]);
+    assert.deepStrictEqual(state.posts, []);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.aborted]), [['POST', '127.0.0.1', false], ['PUT', '127.0.0.1', false], ['DELETE', '127.0.0.1', false]]);
+  });
+
+  it("lets a step's Node-side write through whose non-redirect answer names a production Location", async () => {
+    state.posts = [];
+    const prod = `http://127.0.0.2:${port}/api/node`;
+    const steps = signedOutSteps(`{ id: 'post', run: async (c) => {
+      const out = [];
+      for (const u of ${JSON.stringify([201, 404].map((st) => redirector(prod, st)))}) out.push(await c.context.request.post(u, { data: 'x' }).then((r) => r.status(), (e) => e.message.slice(0, 60)));
+      return { pass: true, observed: out }; } }`);
+    const r = await harness.runWalk(opts(steps), internal({ productionHosts: ['127.0.0.2'] }));
+    assert.strictEqual(r.status, 'pass', JSON.stringify(r.stopReason));
+    assert.deepStrictEqual(r.steps[0].observed, [201, 404]);
+    assert.deepStrictEqual(r.writes.requests.map((w) => [w.method, w.host, w.aborted]), [['POST', '127.0.0.1', false], ['POST', '127.0.0.1', false]]);
   });
 
   it('aborts the first write to production before it leaves the browser and fails the run', async () => {

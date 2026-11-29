@@ -43,7 +43,10 @@ and from a step's Node-side requests (context.request, page.request). A host is 
 trailing dot dropped. Any write to a production host (${PRODUCTION_HOSTS.join(', ')} or a subdomain) is aborted
 before it leaves, on any run, and fails the run. On a production run (the base, or where it lands after
 redirects, is a production host) a write to Discord's API (${DISCORD_HOSTS.join(', ')} or a subdomain, /api/...)
-is aborted too. Not seen: a WebSocket frame (Pusher), and a request a step makes outside Playwright.
+is aborted too. A step's Node-side write does not follow redirects: its 3xx comes back to the step, and a
+3xx whose Location is a host a write there would be aborted for fails the run as a refused write. Not seen:
+a WebSocket frame (Pusher), a request a step makes outside Playwright, and a browser write's redirect hop:
+a 307 or 308 that carries a browser write onward is judged by the write's first URL alone.
 
 Refuses to start (exit 2) when the installed playwright-core differs from the exact pin in
 tools/walk-harness/package.json (run "npm ci" there), when <out> is not empty, or when a running Chrome
@@ -317,8 +320,9 @@ async function runWalk(opts, internal = {}) {
       context = await browser.newContext(ctxOpts);
     }
 
+    const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordApi(url));
     const guardWrite = (method, url, via) => {
-      const blocked = isProduction(url, prodHosts) || (production && isDiscordApi(url));
+      const blocked = isBlocked(url);
       const entry = { method, url, host: hostOf(url), via, at: new Date().toISOString(), aborted: blocked };
       result.writes.count += 1;
       result.writes.requests.push(entry);
@@ -347,7 +351,16 @@ async function runWalk(opts, internal = {}) {
         halt(refusal);
         throw new Error(`walk-harness refused: ${refusal.detail}`);
       }
-      return send(target, options);
+      if (method === 'GET') return send(target, options);
+      const res = await send(target, { ...options, maxRedirects: 0 });
+      const location = res.status() >= 300 && res.status() < 400 && res.headers().location;
+      const hop = location ? new URL(location, res.url()).href : null;
+      if (hop && isBlocked(hop)) {
+        const onward = guardWrite(method, hop, 'node');
+        halt(onward);
+        throw new Error(`walk-harness refused: ${onward.detail}`);
+      }
+      return res;
     };
 
     const watch = (frame) => {
