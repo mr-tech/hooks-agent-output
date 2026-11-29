@@ -1,0 +1,10 @@
+tool pid=3260543 vitest child pid=3262038 at 22:34:37
+    PID    PGID COMMAND
+3262038 3262038 node /tmp/claude-1000/-usr-local-bin-hooks-agent-output/7e25e7bb-3663-499f-a599-7f42a2166852/scratchpad/sigkill-work2/pgtd-d
+/bin/bash: line 11: 3260543 Killed                  systemd-run --user --scope -q --unit=pgtd-qa-sigkill2 -p RuntimeMaxSec=600 -p MemoryMax=8G bash -c "echo \$\$ > $W/tool.pid; exec node tools/pg-test-driver.js --sha d597734 --test verification/fix-personal-message-access/pg/ownership.pg.test.ts --work $W --out $Q/sigkill-probe" > $Q/sigkill-probe.stdout 2> $Q/sigkill-probe.stderr
+after SIGKILL to the tool, +2 s:
+tool alive: no
+vitest alive: yes
+containers labelled: 1
+cleanup at 22:34:47: scope stopped (vitest gone); container a0f7a65cde4ac1e363031e693f357ce3b0d060b9468a1f0574d16cafe659aebc removed by id; containers labelled now: 0
+correction to the line above: systemctl --user stop returned 5 (unit not loaded; the scope had already ended); vitest was gone by then, by its own exit or the scope's end, not by the stop

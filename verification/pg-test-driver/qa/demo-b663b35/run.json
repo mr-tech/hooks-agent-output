@@ -1,0 +1,60 @@
+{
+  "sha": "b663b354fb236c3ee58d8b0be01778e1908e0e10",
+  "steps": [
+    {
+      "step": "git archive",
+      "code": 0
+    },
+    {
+      "step": "tar extract",
+      "code": 0
+    },
+    {
+      "step": "pnpm install",
+      "code": 0
+    },
+    {
+      "step": "project-utils schema",
+      "code": 0
+    },
+    {
+      "step": "prisma migrate diff",
+      "code": 0
+    },
+    {
+      "step": "docker run",
+      "code": 0
+    },
+    {
+      "step": "schema apply",
+      "code": 0
+    },
+    {
+      "step": "sequence read",
+      "code": 0
+    },
+    {
+      "step": "docker port",
+      "code": 0
+    },
+    {
+      "step": "vitest",
+      "code": 0,
+      "timedOut": false
+    }
+  ],
+  "schema": {
+    "projectUtils": "749606d01b7f2ab6c8cfd920c6ddf23ef75c3a3f"
+  },
+  "container": {
+    "name": "pgtd-b663b35-3235316",
+    "id": "ac2298a26ebb758e60b813dc49ec9fd314ccf070dc6069bc76b282f0490d6da1",
+    "port": "127.0.0.1:32882"
+  },
+  "removed": {
+    "id": "ac2298a26ebb758e60b813dc49ec9fd314ccf070dc6069bc76b282f0490d6da1",
+    "rmExit": 0,
+    "gone": true
+  },
+  "exit": 0
+}

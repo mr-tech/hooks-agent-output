@@ -1,0 +1,66 @@
+▶ pg-test-driver staging
+  ✔ exits with the code vitest exits with (673.310707ms)
+  ✔ publishes postgres:16 on a loopback port the daemon picks, under a name unique to the run (674.431497ms)
+  ✔ removes the container by its id after a passing and a failing vitest run (707.61768ms)
+  ✔ removes the container by its id when the schema fails to apply, and runs no vitest (245.452138ms)
+  ✔ removes the container by its id and stops vitest on SIGTERM, SIGINT and SIGHUP, exiting 128 plus the signal (1001.582677ms)
+  ✔ waits for a docker run in flight at a signal and removes the container by the id it then writes (212.802086ms)
+  ✔ says on stderr and in run.json when a docker run in flight at a signal left no container id (146.123254ms)
+  ✔ leaves no child it started, nor that child's own child, alive after it exits on a signal (81.110175ms)
+  ✔ refuses an --env that would replace DATABASE_URL, NODE_ENV or SKIP_ENV_VALIDATION, before any docker call (101.130061ms)
+  ✔ refuses an absent --schema-sql file with exit 2 before the export is installed (34.72007ms)
+  ✔ takes a --sha that names a branch with a slash, naming the container by the resolved commit (308.614644ms)
+  ✔ exits 3 with the error and still writes what it can when an unexpected error stops the staging (108.430177ms)
+  ✔ applies the schema of the project-utils commit the website commit pins, then moves the message ids (321.642577ms)
+  ✔ stops before the schema when the lockfile resolves project-utils to no commit or to two (189.708378ms)
+  ✔ takes a relative --out, --work and --pnpm against the caller's directory, not the export's (309.247818ms)
+  ✔ applies a caller-supplied SQL file in place of the pinned schema (283.113829ms)
+  ✔ refuses a usage error with exit 2 and the usage text, before any docker call (297.366522ms)
+  ✔ refuses with exit 2, before any docker call, a commit that does not exist, a test that does not, and a destination outside the export (137.491707ms)
+  ✔ says on stderr and in run.json when the container is still there after its removal (309.371518ms)
+  ✔ stops with exit 3 when docker run prints no container id, and still removes the container by the id in its cidfile (186.855645ms)
+  ✔ runs no vitest when the message-id sequence does not read back past production (272.255841ms)
+  ✔ runs vitest in a git archive export of the commit, installed offline with scripts ignored (314.260639ms)
+  ✔ runs the caller files under vitest with DATABASE_URL at the staged database and the worker cap (311.390211ms)
+  ✔ refuses a test destination that would replace a file the commit tracks (74.373099ms)
+  ✔ refuses a DATABASE_URL whose host is not loopback, before vitest, and removes the container (572.481191ms)
+  ✔ hands vitest no value from the website tree's .env.local nor the caller's environment (309.033548ms)
+✔ pg-test-driver staging (8261.20662ms)
+▶ pg-test-driver against a real docker daemon
+  ✖ stages a reachable postgres:16 with the sequence moved, and leaves no container behind (1874.310716ms)
+✖ pg-test-driver against a real docker daemon (1874.445532ms)
+ℹ tests 27
+ℹ suites 2
+ℹ pass 26
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10218.524258
+
+✖ failing tests:
+
+test at tools/pgTestDriver.test.js:569:3
+✖ stages a reachable postgres:16 with the sequence moved, and leaves no container behind (1874.310716ms)
+  AssertionError [ERR_ASSERTION]: postgres did not become ready in 60 s
+  
+  
+  3 !== 5
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/7e25e7bb-3663-499f-a599-7f42a2166852/scratchpad/qa-mut/export-M2/tools/pgTestDriver.test.js:588:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at node:internal/test_runner/test:1531:71
+      at node:internal/per_context/primordials:466:82
+      at new Promise (<anonymous>)
+      at new SafePromise (node:internal/per_context/primordials:435:3)
+      at node:internal/per_context/primordials:466:9
+      at Array.map (<anonymous>) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

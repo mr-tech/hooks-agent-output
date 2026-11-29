@@ -1,0 +1,29 @@
+
+[1m[46m RUN [49m[22m [36mv4.1.2 [39m[90m/tmp/pgtd-b663b35-XBZ91U/export[39m
+
+ [31m❯[39m [30m[43m node [49m[39m src/server/__tests__/getone.pg.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 58[2mms[22m[39m
+     [32m✓[39m records the absent-number answer[32m 10[2mms[22m[39m
+     [32m✓[39m records the present-row controls[32m 10[2mms[22m[39m
+[31m     [31m×[31m writes the outcome table[39m[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[43m node [49m[39m src/server/__tests__/getone.pg.test.ts[2m > [22mmessage.getOne over project-utils getPostgres on postgres:16[2m > [22mwrites the outcome table
+[31m[1mTypeError[22m: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined[39m
+[36m [2m❯[22m src/server/__tests__/getone.pg.test.ts:[2m82:8[22m[39m
+    [90m 80|[39m   [34mit[39m([32m'writes the outcome table'[39m[33m,[39m [35masync[39m () [33m=>[39m {
+    [90m 81|[39m     [35mconst[39m fs [33m=[39m [35mawait[39m [35mimport[39m([32m'node:fs'[39m)[33m;[39m
+    [90m 82|[39m     fs.writeFileSync(process.env.PROBE_OUT!, `${JSON.stringify({ notFo…
+    [90m   |[39m        [31m^[39m
+    [90m 83|[39m   })[33m;[39m
+    [90m 84|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 22:32:15
+[2m   Duration [22m 1.65s[2m (transform 231ms, setup 0ms, import 1.19s, tests 58ms, environment 0ms)[22m
+
+JSON report written to /usr/local/bin/hooks/agent-output/verification/pg-test-driver/qa/demo-b663b35/vitest.json

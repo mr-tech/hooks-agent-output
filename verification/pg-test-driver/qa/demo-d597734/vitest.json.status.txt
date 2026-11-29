@@ -1,0 +1,17 @@
+passed deleting a number with leading zeros deletes the row and clears the canonical preview prefix
+passed deleting a server admin deletes a server message another admin created
+passed deleting another user cannot delete a personal message
+passed deleting the delete write leaves another user's row in place even past the router's check
+passed reading another user is refused a personal message, with none of it returned
+passed reading the hydrated recent list holds the user's own and server rows, not another user's personal row
+passed reading the owner reads their personal message
+passed recent message data a server admin records it on a server message
+passed recent message data the owner records it on their own message
+passed recent message data the write leaves another user's row unchanged even past the router's check
+passed saving a save naming a number no row holds is refused at the cap
+passed saving a save naming a number no row holds leaves that number empty
+passed saving a save naming the owner's number with leading zeros updates that row and announces its canonical number
+passed saving a server admin saves a server message another admin created
+passed saving an id-less save never writes onto a row already at the next sequence number
+passed saving the owner saves their own message
+passed saving the save write leaves another user's row unchanged even past the router's check
