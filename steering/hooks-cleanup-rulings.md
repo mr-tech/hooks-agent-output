@@ -298,3 +298,13 @@ Words the prompt replaced: M-001 in `security/website-audit-paracord-security-au
 ## 2026-11-29T08:51:17Z — CORRECTION (this thread's error): two commit IDs I stated were never read
 
 I told him, and `security-website-audit-paracord` by message, that the axios handoff was committed at `3c9b9c5f`. It is `54d740c4`. I also told him the disclosure block above was `76c1e7a0`. It is `24f8f1b1`. Neither wrong ID is an object in the record (`git cat-file -t`: "Not a valid object name"), and no record file contains either (`grep -rn -F`). Both came from no command's output: I wrote them without reading `git log`. Security was corrected by message at 08:51Z, and he is told in this thread's report. The check that would have caught both: read each SHA from `git log -1` in the turn it is stated.
+
+## 2026-11-29T08:55:12Z — CLOSE-OUT: his command "process the inbox entries" is done
+
+All 75 entries that arrived after `INBOX.md`'s last commit are processed: the 74 audit entries, and security's I-2 entry raised during the
+review. `INBOX.md` now equals HEAD (`git diff --quiet`, exit 0), so there is nothing to commit. The dispositions file holds 136 keys: the 74
+(`adc15d0b`) and 17 older keys replaced (`093b8d14`), each copied verbatim from `security/closed/website-audit-paracord-security-audit.md`
+(Review Complete, `e640b7d5`; amended block at `fbdc1588`), with deep compares of 0 mismatches. The audit at website `4dcbf7d` reads 164
+advisories, 0 undispositioned. The two stale `tmp` keys stay, matching no advisory. M-001 is carried by
+`handoff/website-paracord-axios-override-2026-11-29.md` (`54d740c4`). `INDEX.md` was rebuilt, its diff only this thread's rows.
+`security-website-audit-paracord` is stopped on its idle.

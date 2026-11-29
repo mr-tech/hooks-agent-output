@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-884 documents · 20 numbered chains · 656 unnumbered.
+894 documents · 20 numbered chains · 666 unnumbered.
 
 ---
 
@@ -505,6 +505,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/uat-local-stack-test-free-port-race-2026-11-11.md` | Open · priority normal — The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated. |
 | handoff | `handoff/website-018-standing-risks-save-toast-and-lint-stack-2026-11-20.md` | Open · priority normal — Two post-release falsifiers from plan 018's Risks table that only later events can decide: RK-3 (a stored message above a new list bound cannot be re-saved with Save, which shows a reason-less toast) and RK-5 (the lint stack sits on an ESLint major npm marks deprecated). Plan 018 is released; both are stated limits he accepted (D-10, X-16). |
 | handoff | `handoff/website-leftovers-outside-the-formatting-region-2026-11-25.md` | Open · priority normal — Three items plan 019 excluded as outside its region, whose only mention was a chain document or a rulings log: dead thumbnail code, the owner's check of rewritten messages, a generator 304. |
+| handoff | `handoff/website-paracord-axios-override-2026-11-29.md` | Open · priority normal — The next website change takes a pnpm override that moves paracord's axios from 1.6.2 to ^1.18.0, closing 8 CONDITIONAL advisories (security M-001). Blocks nothing; the owner chose to carry it, not deploy it alone. |
 | handoff | `handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md` | Open · priority normal — Items 1 to 3 discharged by fixer chain fix-trpc-batch-limit (website master 76da25c, pushed 2026-11-21T00:45:05Z): batching refused, the middleware sets x-pathname on bare /message and no longer writes x-query-params, the dead overrides key deleted. Item 6 discharged by fixer chain fix-website-dependency-audit (tools/website-dependency-audit.js, daily crontab line 43 6 * * * installed 2026-11-21T01:11Z; its first run carried by handoff/fix-website-dependency-audit-first-run-2026-11-21.md). Item 4 discharged by fixer chain fix-git-dependency-pins (project-utils 40ba5d3, pinned by website 4dcbf7d). Items 5 and 7 wait on their own triggers. |
 | handoff | `handoff/website-trpc-batching-refusal-outside-caller-read-2026-11-21.md` | Open · priority normal — Website master 76da25c (pushed 2026-11-21T00:45:05Z) refuses any /api/trpc request naming more than one call, with a 400. Whether any caller outside the site's own client sends one is unknown: the one post-deploy read taken (a 5-minute window) could not decide it. Owed: a read that can see it, when one of the triggers fires. |
 | implementation | `implementation/closed/fix-agent-comment-sweep-merge-implementation.md` | Released — Released 2026-11-10T10:13Z: website master = 6d78b19 on origin. Record: deployment/fix-agent-comment-sweep-merge-deployment.md. |
@@ -599,6 +600,7 @@ they are the ID-less artifacts that root new efforts.
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. Two fixer chains of steering-hooks-cleanup: fix-record-tool-defects and record-walk-harness. |
 | security | `security/closed/fix-message-page-header-decode-security-audit.md` | Review Complete — APPROVED at website 7923a1d, which is website master at origin since 2026-11-20T02:34:40Z (deployment/closed/fix-message-page-header-decode-deployment.md). The change closes H-001 of security/website-deps-review-security-audit.md. No finding against the change. One read is still owed after the release, the production /_next/image request without the direct sharp: row P-1 of handoff/message-page-header-decode-post-deploy-2026-11-20.md, Owning-Stage devops. |
 | security | `security/closed/fix-personal-message-access-security-audit.md` | Review Complete — Review Complete 2026-11-20: security review of the personal-message access fix, APPROVED at website 983681c, which is the SHA released (website master, ls-remote read at closure). M-001 (MEDIUM, the getOne delete race) was fixed and verified at 983681c and is closed. RC-2, the post-deploy read of the session path on production, is carried by handoff/fix-personal-message-access-post-deploy-2026-11-20.md. I-2 (website dependency advisories) is carried by the INBOX.md entry and opened as its own review on the owner's selection. |
+| security | `security/closed/website-audit-paracord-security-audit.md` | Review Complete — Review delivered and applied. The verdict APPROVED binds to website 4dcbf7d: 74 advisory keys dispositioned, none reached, 8 conditional. The 74 and the 17 amended older keys are in tools/website-audit-dispositions.json unchanged (records adc15d0b and 093b8d14). M-001 MEDIUM stays open by design: it is deferred to the next website change on the owner's selection and carried by handoff/website-paracord-axios-override-2026-11-29.md. Nothing else is owed by this document. |
 | security | `security/closed/website-deps-review-security-audit.md` | Review Complete — Review delivered and its three findings CLOSED. The verdict BLOCKED_PENDING_REMEDIATION binds to website 983681c and is discharged: H-001 (HIGH) closed by the release of website 7923a1d (2026-11-20T02:34:40Z), H-002 (HIGH) and M-001 (MEDIUM) by the release of website d1bb9b0 (2026-11-20T08:07:52Z, deployment/closed/018-next-upgrade-save-size-cap-deployment.md). The dependency set production now runs is approved by security/closed/018-next-upgrade-save-size-cap-security-audit.md. On production, devops read Next.js 16.4.6 (row B-7 PASS) and UAT read an over-limit save refused with 1 issue (row B-6 PASS), both in handoff/018-next-upgrade-save-size-cap-post-deploy-2026-11-20.md; security made no request to production. What the review leaves is carried by handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md and one INBOX.md entry for the architect. |
 | steering | `steering/014-rulings.md` | — |
 | steering | `steering/015-rulings.md` | — |
@@ -806,6 +808,8 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/fixer-queue-2026-11-21-standing.md` | — |
 | steering | `steering/hooks-cleanup-briefs/researcher-pm2-show-lines.md` | — |
 | steering | `steering/hooks-cleanup-briefs/researcher-walk-runner.md` | — |
+| steering | `steering/hooks-cleanup-briefs/security-website-audit-paracord-common.md` | — |
+| steering | `steering/hooks-cleanup-briefs/security-website-audit-paracord.md` | — |
 | steering | `steering/hooks-cleanup-rulings.md` | — |
 | steering | `steering/queue-hooks-briefs/architect-016-brief.md` | — |
 | steering | `steering/queue-hooks-briefs/architect-016-respawn-brief.md` | — |
@@ -861,6 +865,11 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/slate-formatting-preview-brief-architect.md` | — |
 | steering | `steering/v1-guild-messages-auth-devops-phase-2d-brief.md` | — |
 | steering | `steering/v1-guild-messages-auth-rulings.md` | — |
+| steering | `steering/walk-harness-production-writes-brief-code-reviewer.md` | — |
+| steering | `steering/walk-harness-production-writes-brief-common.md` | — |
+| steering | `steering/walk-harness-production-writes-brief-fixer.md` | — |
+| steering | `steering/walk-harness-production-writes-brief-qa.md` | — |
+| steering | `steering/walk-harness-production-writes-rulings.md` | — |
 | steering | `steering/website-deps-review-brief-security.md` | — |
 | steering | `steering/website-deps-review-rulings.md` | — |
 | UAT | `uat/closed/004-lazy-loading-preload-overhaul-uat.md` | — |
@@ -1002,6 +1011,7 @@ they are the ID-less artifacts that root new efforts.
 | verification | `verification/slate-editor-rebuild/scoping/code-sweep.md` | — |
 | verification | `verification/slate-editor-rebuild/scoping/record-hits.md` | — |
 | verification | `verification/slate-formatting-effort/scoping/inventory.md` | — |
+| verification | `verification/walk-harness-production-writes/scoping/sweep.md` | — |
 | verification | `verification/website-deps-review/scoping/sweep-next-upgrade.md` | — |
 | verification | `verification/website-deps-review/scoping/sweep-unbounded-input.md` | — |
 
@@ -1754,6 +1764,8 @@ they are the ID-less artifacts that root new efforts.
 | `save-originating-tab-raises-its-own-update-prompt-2026-08-25.md` | `handoff/closed/save-originating-tab-raises-its-own-update-prompt-2026-08-25.md` |
 | `save-tab-notice-sweep.md` | `verification/backlog-2026-11-18/scoping/save-tab-notice-sweep.md` |
 | `security-hooks-017.md` | `steering/backlog-2026-11-18-briefs/security-hooks-017.md` |
+| `security-website-audit-paracord-common.md` | `steering/hooks-cleanup-briefs/security-website-audit-paracord-common.md` |
+| `security-website-audit-paracord.md` | `steering/hooks-cleanup-briefs/security-website-audit-paracord.md` |
 | `send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` | `handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` |
 | `send-check-validity-post-deploy-2026-11-11.md` | `handoff/closed/send-check-validity-post-deploy-2026-11-11.md` |
 | `served-code-read.md` | `verification/020/analysis/an8-code/served-code-read.md` |
@@ -1819,6 +1831,7 @@ they are the ID-less artifacts that root new efforts.
 | `sweep.md` | `verification/fix-recent-message-ids/scoping/sweep.md` |
 | `sweep.md` | `verification/fix-timestamp-edit-target/scoping/sweep.md` |
 | `sweep.md` | `verification/fix-trpc-batch-limit/scoping/sweep.md` |
+| `sweep.md` | `verification/walk-harness-production-writes/scoping/sweep.md` |
 | `system-architecture.md` | `architecture/system-architecture.md` |
 | `table-2217a92.md` | `verification/fix-image-uploader-url/controls/table-2217a92.md` |
 | `table-48c5e87.md` | `verification/fix-image-uploader-url/controls/table-48c5e87.md` |
@@ -1859,6 +1872,11 @@ they are the ID-less artifacts that root new efforts.
 | `walk-3.md` | `verification/018/qa/post-deploy-b8/walk-3.md` |
 | `walk-brief-production.md` | `verification/016/uat/walk-brief-production.md` |
 | `walk-brief.md` | `verification/016/uat/walk-brief.md` |
+| `walk-harness-production-writes-brief-code-reviewer.md` | `steering/walk-harness-production-writes-brief-code-reviewer.md` |
+| `walk-harness-production-writes-brief-common.md` | `steering/walk-harness-production-writes-brief-common.md` |
+| `walk-harness-production-writes-brief-fixer.md` | `steering/walk-harness-production-writes-brief-fixer.md` |
+| `walk-harness-production-writes-brief-qa.md` | `steering/walk-harness-production-writes-brief-qa.md` |
+| `walk-harness-production-writes-rulings.md` | `steering/walk-harness-production-writes-rulings.md` |
 | `walk-results.md` | `verification/fix-normalize-fence-loop/qa/walk/walk-results.md` |
 | `walk-steps.md` | `verification/fix-import-save-conflict/qa/walk/walk-steps.md` |
 | `walk.md` | `verification/018/qa/post-deploy-b8/walk.md` |
@@ -1879,6 +1897,7 @@ they are the ID-less artifacts that root new efforts.
 | `website-983681c-7923a1d-release-tip-qa.md` | `qa/closed/website-983681c-7923a1d-release-tip-qa.md` |
 | `website-af3d95a-release-tip-qa.md` | `qa/closed/website-af3d95a-release-tip-qa.md` |
 | `website-api-handler-hardening-2026-10-10.md` | `handoff/closed/website-api-handler-hardening-2026-10-10.md` |
+| `website-audit-paracord-security-audit.md` | `security/closed/website-audit-paracord-security-audit.md` |
 | `website-b663b35-release-tip-qa.md` | `qa/closed/website-b663b35-release-tip-qa.md` |
 | `website-b68f94c-release-tip-qa.md` | `qa/closed/website-b68f94c-release-tip-qa.md` |
 | `website-b829314-release-tip-qa.md` | `qa/closed/website-b829314-release-tip-qa.md` |
@@ -1888,6 +1907,7 @@ they are the ID-less artifacts that root new efforts.
 | `website-f4baebb-release-tip-qa.md` | `qa/closed/website-f4baebb-release-tip-qa.md` |
 | `website-git-dependencies-resolve-unpinned-2026-11-20.md` | `handoff/closed/website-git-dependencies-resolve-unpinned-2026-11-20.md` |
 | `website-leftovers-outside-the-formatting-region-2026-11-25.md` | `handoff/website-leftovers-outside-the-formatting-region-2026-11-25.md` |
+| `website-paracord-axios-override-2026-11-29.md` | `handoff/website-paracord-axios-override-2026-11-29.md` |
 | `website-paracord-listed-as-devdependency-but-imported-at-runtime-2026-11-22.md` | `handoff/closed/website-paracord-listed-as-devdependency-but-imported-at-runtime-2026-11-22.md` |
 | `website-tests-not-beside-their-module-2026-11-08.md` | `handoff/closed/website-tests-not-beside-their-module-2026-11-08.md` |
 | `website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md` | `handoff/website-trpc-batch-size-and-deps-review-leftovers-2026-11-20.md` |
