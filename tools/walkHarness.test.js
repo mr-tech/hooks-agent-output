@@ -137,10 +137,26 @@ const ONE_STEP = `module.exports = { modes: { 'signed-out': { signedIn: false },
 ] };`;
 
 function fakeChrome(argv0, profile) {
-  return spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', `--user-data-dir=${profile}`], { argv0, stdio: 'ignore' });
+  const child = spawn(process.execPath, ['-e', 'setTimeout(() => {}, 60000)', `--user-data-dir=${profile}`], { argv0, stdio: 'ignore' });
+  child.ready = (async () => {
+    const deadline = Date.now() + 5000;
+    while (Date.now() < deadline) {
+      let first = null;
+      try {
+        first = fs.readFileSync(`/proc/${child.pid}/cmdline`, 'utf8').split('\0')[0];
+      } catch {
+        first = null;
+      }
+      if (first === argv0) return;
+      await new Promise((r) => setImmediate(r));
+    }
+    throw new Error(`fake holder ${child.pid} never showed argv0 ${argv0}`);
+  })();
+  return child;
 }
 
 async function withLock(profile, holder, fn) {
+  await holder.ready;
   fs.symlinkSync(`box-${holder.pid}`, path.join(profile, 'SingletonLock'));
   try {
     return await fn();

@@ -1,6 +1,8 @@
 'use strict';
 
-const GOOD = 'https://cdn.discordapp.com/embed/avatars/0.png';
+const GOOD = 'https://cdn.discordapp.com/embed/avatars/1.png';
+const GOOD_MARK = 'avatars/1.png';
+let startAvatar = null;
 const BAD = 'https://cdn.discordapp.com/embed/avatars/zz-missing-404-walk.png';
 const BOX = 'input[placeholder="https://example.com/image.png"]:visible';
 
@@ -64,7 +66,8 @@ module.exports = {
         await page.locator('[aria-label="edit avatar icon"]').first().click();
         await page.locator(BOX).waitFor({ timeout: 8000 });
         const d = await dialogState(page);
-        return { pass: d.open && d.buttons.includes('Save'), observed: d };
+        startAvatar = d.avatar;
+        return { pass: d.open && d.buttons.includes('Save') && !(d.avatar || '').includes(GOOD_MARK), observed: d };
       },
     },
     {
@@ -73,9 +76,9 @@ module.exports = {
       expect: 'a preview of it shows and Save is enabled',
       run: async ({ page }) => {
         await page.locator(BOX).fill(GOOD);
-        await settle(page, `(() => { const dl = (${findDialog})(); return !!dl && [...dl.querySelectorAll('img')].some((i) => i.src.includes('avatars/0.png')); })()`, null);
+        await settle(page, `(() => { const dl = (${findDialog})(); return !!dl && [...dl.querySelectorAll('img')].some((i) => i.src.includes('${GOOD_MARK}')); })()`, null);
         const d = await dialogState(page);
-        return { pass: d.open && d.previews.some((s) => s.includes('avatars/0.png')) && d.saveDisabled === false, observed: d };
+        return { pass: d.open && d.previews.some((s) => s.includes(GOOD_MARK)) && d.saveDisabled === false, observed: d };
       },
     },
     {
@@ -87,7 +90,7 @@ module.exports = {
         await page.keyboard.press('Enter');
         await settle(page, `!(${findDialog})()`, null);
         const d = await dialogState(page);
-        return { pass: focus === 'INPUT' && !d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: { focusBeforeEnter: focus, ...d } };
+        return { pass: focus === 'INPUT' && !d.open && !!d.avatar && d.avatar !== startAvatar && d.avatar.includes(GOOD_MARK), observed: { focusBeforeEnter: focus, startAvatar, ...d } };
       },
     },
     {
@@ -97,9 +100,9 @@ module.exports = {
       run: async ({ page }) => {
         await page.locator('[aria-label="edit avatar icon"]').first().click();
         await page.locator(BOX).waitFor({ timeout: 8000 });
-        await settle(page, `(() => { const dl = (${findDialog})(); return !!dl && [...dl.querySelectorAll('img')].some((i) => i.src.includes('avatars/0.png')); })()`, null);
+        await settle(page, `(() => { const dl = (${findDialog})(); return !!dl && [...dl.querySelectorAll('img')].some((i) => i.src.includes('${GOOD_MARK}')); })()`, null);
         const d = await dialogState(page);
-        return { pass: d.open && d.box === GOOD && d.previews.some((s) => s.includes('avatars/0.png')), observed: d };
+        return { pass: d.open && d.box === GOOD && d.previews.some((s) => s.includes(GOOD_MARK)), observed: d };
       },
     },
     {
@@ -121,7 +124,7 @@ module.exports = {
         await page.keyboard.press('Enter');
         const closed = await settle(page, `!(${findDialog})()`, null, 1500);
         const d = await dialogState(page);
-        return { pass: !closed && d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: d };
+        return { pass: !closed && d.open && !!d.avatar && d.avatar.includes(GOOD_MARK), observed: d };
       },
     },
     {
@@ -132,7 +135,7 @@ module.exports = {
         await page.getByRole('button', { name: 'Cancel' }).click();
         await settle(page, `!(${findDialog})()`, null);
         const d = await dialogState(page);
-        return { pass: !d.open && !!d.avatar && d.avatar.includes('avatars/0.png'), observed: d };
+        return { pass: !d.open && !!d.avatar && d.avatar.includes(GOOD_MARK), observed: d };
       },
     },
   ],
