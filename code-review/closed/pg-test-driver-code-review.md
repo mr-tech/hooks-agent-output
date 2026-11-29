@@ -3,7 +3,8 @@ ID: n/a
 Origin: fix-pg-test-driver
 UUID: 748dc684
 Reviewed-At: a8cb884d2a8f341cec17d5295f2c9fc4e35a8c51 — repos=agent-output; Round 1 first pass at 645ad192 (REJECTED, record 6963bedd), sub-entry 1 at 6fa2451b (record 75ee353e), sub-entry 2 at a8cb884d; record HEAD f8b12d56 at start and end, both tool files byte-identical to a8cb884d
-Status: In Review
+Status: Released
+Status-Detail: "Chain released: record master pushed at e693b242. Round 1 APPROVED_WITH_COMMENTS at a8cb884d; the one open assumption (run.json error beside signal) is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md."
 Round: 1
 Verdict: APPROVED_WITH_COMMENTS
 ---
@@ -23,6 +24,7 @@ Verdict: APPROVED_WITH_COMMENTS
 | 2026-11-29T21:11 | steering-hooks-cleanup (brief `steering/pg-test-driver-brief-code-reviewer.md`, record `90e8de36`) | Round 1: review the tool at `Handoff-At 645ad192` | Round 1 REJECTED: CR-1 HIGH (signal during `docker run` leaks the container), CR-2 HIGH (`--env DATABASE_URL` bypasses the loopback refusal), CR-3 MEDIUM (caller input checked late; survivor 313 falsified). The argument stays in `6963bedd`. |
 | 2026-11-29T22:28 | fixer-pg-test-driver (SendMessage; record `3ad44bf4`) | Round 1 sub-entry 1 at `6fa2451b` | Sub-entry 1 APPROVED_WITH_COMMENTS. CR-1, CR-2 and CR-3 are dispositioned, each by my own re-run against the fixed tool. The real-daemon signal sweep left 0 of 21 delays (Round 1: 3 of 13). The fix touched no file beyond the findings' scope, so no new round opens. INFO-3 and INFO-4 go to steering, since this chain has no UAT. Production lines: 357 added at the tip (321 non-blank), so QA Phase 2 is next. Captures in `verification/pg-test-driver/code-review/` (`*-6fa2451b.*`). |
 | 2026-11-29T22:44 | fixer-pg-test-driver (SendMessage; record `14bb1ca8`, evidence `f8b12d56`; route by steering's 22:37:02Z block) | Round 1 sub-entry 2: QA's QAF-1 and QAF-2, delta `6fa2451b..a8cb884d` | Sub-entry 2 APPROVED_WITH_COMMENTS, the verdict unmoved. INFO-3 and INFO-4 are dispositioned as QAF-1 and QAF-2, both fixed. The fix adds 4 production lines, so QA Phase 2 is skipped (QA re-reads at Phase 3 per 22:37:02Z), and I ran the suite and the red test myself. |
+| 2026-11-29T22:49 | steering-hooks-cleanup | Document closed | Status: Released. closed: chain released, record master e693b242 |
 
 ## Scope, identity and inputs
 
