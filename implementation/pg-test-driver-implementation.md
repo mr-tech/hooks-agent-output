@@ -378,6 +378,26 @@ eight failing cases:
 - **Merge:** none, since the work is on the record's `master`. The push is steering's and deploys nothing.
 - **Review marker:** the tool keeps its `pending review` marker until QA Phase 2's verdict.
 
+## Resumption State
+
+Written 2026-11-29T22:31Z at steering's checkpoint request (a seam: the document is committed and current).
+
+- **Done:** tool and suite at `6fa2451b` (tool last changed `ab59a399`). Code review Round 1 sub-entry 1 APPROVED_WITH_COMMENTS at
+  `6fa2451b` (record `75ee353e`); nothing owed to the reviewer. INFO-3 and INFO-4 are with steering.
+- **Next, owed by this stage:** the post-PASS marker commit. When `qa-pg-test-driver` (live on `75ee353e`) records a QA Phase 2 PASS
+  at `6fa2451b` or later, change line 3 of `tools/pg-test-driver.js` from
+  `const REVIEW = 'pending review at the Handoff-At of implementation/pg-test-driver-implementation.md';` to
+  `const REVIEW = 'reviewed';` (the form `tools/website-dependency-audit.js` uses). Then run `node --test tools/pgTestDriver.test.js`
+  and the comment gate, read `git diff tools/pg-test-driver.js`, commit it with `git commit --only tools/pg-test-driver.js`, and add
+  a changelog row here naming QA's document and SHA. QA's tip verdict (Phase 3) follows that commit. A QA FAIL instead reopens this
+  stage on its findings, under the same red-first and controls practice as Round 1.
+- **Branch and HEAD:** record `master`, no chain branch. HEAD at writing: `49f217df` (another session's commit above `1568a5c2`).
+- **Uncommitted or mutated:** none of this stage's paths. No local mutation is outstanding: every control ran in an export.
+- **Evidence not yet recorded:** none. Every run is under `verification/pg-test-driver/fixer/` and committed.
+- **Scratchpad entries to keep:** none.
+- **Questions sent:** none open. The BLOCKED (msg c50ad92b) was answered at 19:51Z, and the fan-out ask (msg 23d4ad74) was released.
+- **Wakes:** the cache-warm wake is deleted at this checkpoint. Re-arm it on the next briefed turn (`cache-warm.md` step 1).
+
 ## Changelog
 
 | Date | Who | What |
