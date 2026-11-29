@@ -1,0 +1,65 @@
+{
+ "sha": "794f0c7b",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 77,
+  "pass": 77,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "Q02-withhold-routeFromHAR",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q05-withhold-unrouteAll",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q08-later-pages",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q11-discordapp-limb",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else"
+   ]
+  }
+ ]
+}

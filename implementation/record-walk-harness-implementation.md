@@ -2,9 +2,9 @@
 ID: n/a
 Origin: record-walk-harness
 UUID: 58985337
-Status: Blocked
-Status-Detail: "QA Phase 2 Failed at 1cc5148 (qa/record-walk-harness-qa.md at 766aa89c): QAF-1 MEDIUM, QAF-2 LOW, QAF-3 LOW, further sites of the write-guard property ruled at 01:31:32Z. BLOCKED: to steering for a scope ruling naming them in this chain or routing them out; no source change until it is recorded. CR-4 was approved at 1cc5148 (7d9d885f). REVIEW stays 'pending review at cca9ef4b'."
-Handoff-At: 1cc5148 — repos=agent-output; source tip of the CR-4 delta, over eeff6cb; this document and verification/record-walk-harness/cr4/ committed after it
+Status: Active
+Status-Detail: "QAF-1..3 (QA Failed at 1cc5148; in scope on steering's ruling 2026-11-29T02:51:24Z) fixed at 794f0c7 and handed to code review. Owed: the reviewer's read of the delta, QA's refresh pass with the effort-final guard sweep, steering's push. REVIEW stays 'pending review at cca9ef4b' until QA's verdict."
+Handoff-At: 794f0c7 — repos=agent-output; source tip of the QAF-1..3 delta, over 1cc5148; this document and verification/record-walk-harness/qaf/ committed after it
 Origin-Chain: none
 ---
 
@@ -135,7 +135,18 @@ step's Node-side non-GET is sent with `maxRedirects: 0`, and its 3xx comes back 
 `Location`, resolved against the response URL, is a host a write would be aborted for (the same `isBlocked` predicate the
 write guard uses, which the guard now calls) is recorded as a second, aborted write and fails the run as a refused write. A
 2xx or 4xx carrying a `Location` is not a redirect. A Node-side GET still follows its redirects. The usage header names the
-browser write's redirect hop as not seen.
+browser write's redirect hop as not seen. From QAF-1..3 (`794f0c7`), each removing a way around the guard's own route:
+- After the header read, a step's `route`, `routeFromHAR`, `routeWebSocket`, `unroute` and `unrouteAll` throw
+  `walk-harness refused`, on the context, on each open page, and on every page opened later (the context's `page` event).
+  So does `context.newCDPSession`.
+- `context.browser()` returns null, as it already does in the profile modes.
+- On a production run, every non-GET to a Discord host is aborted, whatever its path (`isDiscordHost` replaces
+  `isDiscordApi`).
+- The header names the guard's bound (steering, 02:51:24Z).
+
+**Behaviour given up**: a step can no longer install a route at all, even one that only calls `fallback()` (QA's probe
+row 4, which the guard already covered). On a production run, a non-API Discord POST is now aborted; a Discord sign-in page
+already stops the run.
 
 **Removed during the build** (each had no case that could fail without it): a whole-run timeout and a bring-to-front call
 (`a605147`); a 300-character URL cap, a filename length cap, a `credentials`/`redirect` pair on the in-browser fetch, a
@@ -303,15 +314,91 @@ editor walk, `--base https://hooks.gg`: pass 8/8, header `production: true`, ser
 `{"count":0,"requests":[]}`. The step files make no Node-side non-GET, so this run shows only that the changed path
 breaks no walk. The access walk was not re-run: its read path is unchanged.
 
+### QAF-1..3 (QA Phase 2 Failed at `1cc5148`, `qa/record-walk-harness-qa.md` at `766aa89c`; in scope on steering's ruling, block 2026-11-29T02:51:24Z)
+
+Commit: `794f0c7` over `1cc5148`, `walk-harness.js` +27 −12 and `walkHarness.test.js` +81 −7. Suite at `794f0c7`: 77
+cases, standing 73 pass and 4 skipped (`qaf/standing-at-794f0c7.out`), timed 77/77, exit 0 both.
+
+**A site found on the way, inside the ruled bound.** The bound is "whatever those objects lead to … contexts a step opens
+from them". Before choosing the form, I probed a step's `context.newCDPSession` against the `1cc5148` harness
+(`qaf/cdp-probe/`: scripts `probe-cdp.js` and its `-a` and `-b` variants, outputs `create-browser-context.out`,
+`create-target.out` and `fetch-disable.out`; network namespace with loopback only, nothing off the box):
+- `Target.createBrowserContext` is refused by Chrome ("Not allowed").
+- `Fetch.disable` followed by a page POST is still aborted by the guard.
+- `Target.createTarget` opened a page whose POST reached the `hooks.gg` fixture **uncounted**, and the run passed.
+
+So `newCDPSession` is withheld too, with its own case. It is named here, in the Handoff and to the reviewer as a site this
+round adds beyond QA's three.
+
+Cases (fixture additions: `/poster`, a page that POSTs on load, and `/posts-seen`, the fixture's write count):
+- **QAF-1**: "refuses a step's route installs and removals, so a production write still meets the guard". A step calls each
+  of the five routing methods on the first page, on a page it opens, and on the context, plus `newCDPSession`. A second step
+  then makes a same-origin page POST on a production base. Asserts: the fixture received nothing, all 16 calls were
+  refused, and the run stops on `production-write`.
+- **QAF-2**: "gives a step no second context: context.browser() is null, so its writes cannot leave unguarded". QA's row 5
+  on the seam host `127.0.0.2`. `context.browser()` and `page.context().browser()` are both null, and the fixture received
+  nothing.
+- **QAF-3**: "aborts a production run's write to a Discord host whatever its API path is spelled". Page POSTs to
+  `https://discord.com//api/…` and `/%61pi/…` (the browser's resolver map sends `discord.com` to the loopback TLS
+  fixture). Both spellings are compared in one assertion. The `isDiscordHost` unit lines replace `isDiscordApi`'s, now
+  true for `/channels/1`, `//api` and `/%61pi`, and false for `notdiscord.com` and `discord.com.example`. The Discord-abort
+  case's detail now reads "a Discord host on a production run".
+- **CDP**: "gives a step no CDP session to open a page around the guard". `Target.createTarget` on `/poster`, polled on
+  `/posts-seen` for up to 5 s at red (the wait is conditional, so it is not a fixed one). The fixture received nothing.
+
+**Red at `1cc5148` as assertion outcomes** (export of `1cc5148` `tools/` with `794f0c7`'s test file, standing set): tests
+77, pass 67, skipped 4, **fail 6**, exit 1 (`qaf/red-at-1cc5148-standing.out`). The fixture received the write in each
+property case:
+- the route case: `['POST hooks.gg/api/thing']`;
+- the second-context case: `['POST 127.0.0.2/api/second']`;
+- the CDP case: `['POST hooks.gg/api/thing']`;
+- the Discord-spelling case: both spellings `null` for `production-write`, the fixture received 1 each, `aborted=false`.
+
+The other two: the Discord-abort detail did not match (an `AssertionError`), and the unit case threw a `TypeError` because
+`isDiscordHost` is new. That `TypeError` is the one non-assertion red; the guard cases above carry the owed red. The red
+export's Node-side writes went to `127.0.0.2` only.
+
+**Negative controls** (`qaf/controls-qaf-mutants.json`, the driver at `794f0c7`, three shards, each shard's unmutated run
+77/77 timed): **12 of 12 KILLED** (`qaf/controls-qaf-{1,2,3}/table.json`).
+
+| Control | Removes | Failing case(s) |
+|---|---|---|
+| Q01–Q05 | each of `route`, `routeFromHAR`, `routeWebSocket`, `unroute`, `unrouteAll` from the withheld set | the route case |
+| Q06 | `newCDPSession` from the withheld set | the route case; the CDP case |
+| Q07 | `context.browser = () => null` | the second-context case |
+| Q08 | the lockdown of pages opened later (`page` event) | the route case (its `later` page) |
+| Q09 | the lockdown of pages already open | the route case |
+| Q10 | host-only (the `/api` path test restored) | the unit case; the Discord-spelling case |
+| Q11 | the `discordapp.com` limb | the unit case |
+| Q12 | the refusal wording | the Discord-abort case |
+
+Q08 being KILLED shows that the `page` event fires before `newPage()` resolves, which the page lockdown rests on. Q01–Q03
+are KILLED by the refused-calls list. No case shows a write escaping through `routeWebSocket`: WebSocket frames were not
+seen before this round either, and that method is withheld because it routes.
+
+**mutant-gen** (`--range 1cc5148a..794f0c7b`; the delta adds 27 production lines): 158 mutants, 156 of them in other stages'
+verification scripts that the range carries. These are not this chain's source and were dropped (`qaf/mutant-gen-mutants.json`,
+filtered to `qaf/mutant-gen-harness.json`). The 2 on `walk-harness.js`, both on `isBlocked`'s line, ran through the driver
+at `794f0c7`: **2 of 2 KILLED** (`qaf/mutant-gen-run/table.json`). No survivors.
+
+**QA's probe re-run at `794f0c7`** (`qa/probe-guard-bypass.js`, loopback-only namespace;
+`qaf/qa-probe-at-794f0c7.out`): on all 13 rows the fixture received nothing.
+- Rows 2–6 now fail at the refusal or at the null `browser()`.
+- Rows 7–13 stop on `production-write`, rows 8 and 9 included.
+
+**Live run on production `hooks.gg` at `794f0c7`** (reads only; `qaf/prod-editor-signed-out-794f0c7.out`): the signed-out
+editor walk passes 8/8. Header `production: true`, served `https://hooks.gg/` 200, `writes` `{"count":0,"requests":[]}`.
+Neither shipped step file installs a route or calls `browser()`.
+
 ## Verification
 
 | Check | Result |
 |---|---|
-| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0. At `1cc5148` (CR-4): tests 73, pass 69, skipped 4, fail 0, exit 0 (`cr4/standing-at-1cc5148.out`) |
-| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run); at `1cc5148` 73/73, exit 0, before the commit and again as each shard's control run |
+| Suite, standing | At `3507a7c`: tests 60, pass 57, skipped 3, fail 0, exit 0. At `eeff6cb` (Round 1): tests 70, pass 66, skipped 4, fail 0, exit 0. At `1cc5148` (CR-4): tests 73, pass 69, skipped 4, fail 0, exit 0 (`cr4/standing-at-1cc5148.out`). At `794f0c7` (QAF-1..3): tests 77, pass 73, skipped 4, fail 0, exit 0 (`qaf/standing-at-794f0c7.out`) |
+| Suite, timed | `WALK_HARNESS_TIMED=1`: at `3507a7c` 60/60 (105 s); at `35e38a0` 69/69; at `eeff6cb` 70/70 (the driver's control run); at `1cc5148` 73/73, exit 0, before the commit and again as each shard's control run; at `794f0c7` 77/77, exit 0, before the commit and as each shard's control run |
 | The record's other tool tests | `recordEntrypoints.test.js` 15/15, `uatLocalStack.test.js` 111/111, `websiteDependencyAudit.test.js` 27/27, each exit 0. None of their files or subjects changed in this chain (last changed `fdab24b`, `b77bea8`, `b77bea8`) |
 | Build | None: a Node script, no build step. `node --check` on all four `.js` files: ok |
-| Lint | CR-4: `convention-check.js --since=eeff6cb`, exit 0, 0 FAIL, 0 CANDIDATE, both changed `.js` files SKIP "under a record repository — exempt from every check", so **unchecked** by it, as before. The delta adds no comment and no fixed wait. Before CR-4: no eslint config in the record. `convention-check.js --since=cca9ef4b`: 0 files examined, every file SKIP "under a record repository — exempt from every check". **Unchecked** by that tool: test naming, fixed-wait candidates, eslint. Run directly instead: `comment-gate.js . --tests --files` over the four files, "clean". Fixed waits, dispositioned by hand: `access-two-account.js` 8 s (B-1's observation window) and `editor-signed-out.js` W8 1.5 s (observes that the dialog stays open); the step-timeout case's 1 s is behind the timed flag |
+| Lint | QAF-1..3: `convention-check.js --since=1cc5148a`, exit 0, 0 FAIL, 0 CANDIDATE, both changed files SKIP (record exempt), so **unchecked** by it; `comment-gate.js . --tests --files` over both, "clean"; `node --check walk-harness.js` ok. The delta adds no comment; the CDP case's poll is conditional, not a fixed wait. CR-4: `convention-check.js --since=eeff6cb`, exit 0, 0 FAIL, 0 CANDIDATE, both changed `.js` files SKIP "under a record repository — exempt from every check", so **unchecked** by it, as before. The delta adds no comment and no fixed wait. Before CR-4: no eslint config in the record. `convention-check.js --since=cca9ef4b`: 0 files examined, every file SKIP "under a record repository — exempt from every check". **Unchecked** by that tool: test naming, fixed-wait candidates, eslint. Run directly instead: `comment-gate.js . --tests --files` over the four files, "clean". Fixed waits, dispositioned by hand: `access-two-account.js` 8 s (B-1's observation window) and `editor-signed-out.js` W8 1.5 s (observes that the dialog stays open); the step-timeout case's 1 s is behind the timed flag |
 | Lockfile | New, one package, `playwright-core` 1.65.1, `npm install --ignore-scripts` under npm 11.9.0 on this box. No deploy host: the tool runs here only |
 | Record check | `node tools/check-repo.js`: PASS, no new failures (256 baselined) |
 
@@ -326,22 +413,29 @@ in the shell. The record-write gate hook did not see that command. It then refus
 change here is made with the Edit tool. The heredoc write is the form that gate forbids. I did not re-issue it in a form the
 hook would miss; it ran before the refusal, and I am reporting it to steering as well.
 
+QAF process fact, **disclosed in this round**: the record-write gate refused one command, a `grep` over
+`tools/walkHarness.test.js`, `tools/walk-harness/steps` and `README.md` followed by a `sed` on `tools/walk-harness/walk-harness.js`.
+The hook read `README.md`, a `grep` argument, as a write target. The command wrote no record document. I re-issued it in the
+form that shows the gate its true target: the `grep` alone, read-only, and the source change through the Edit tool. This
+round writes this document only through the Edit tool.
+
 ## User-visible flows
 
 None: a record tool. No product surface changes.
 
 ## Handoff
 
-- **SHA:** `1cc5148` on the record's `master`, the CR-4 delta over `eeff6cb` (diff `eeff6cb..1cc5148 -- tools`; the whole chain `cca9ef4b..1cc5148 -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1). This document and `verification/record-walk-harness/cr4/` are committed after it and change no source.
-- **Reviews:** `code-reviewer-record-walk-harness` (live, sent the CR-4 delta by SendMessage), then `qa-record-walk-harness` at QA Phase 2 on the reviewer's approval of the delta (steering's ruling, 02:18:21Z). The tool adds well over 20 production lines.
+- **SHA:** `794f0c7` on the record's `master`, the QAF-1..3 delta over `1cc5148` (diff `1cc5148..794f0c7 -- tools`; the whole chain `cca9ef4b..794f0c7 -- tools README.md`). Earlier handoffs: `3507a7c` (first), `eeff6cb` (Round 1), `1cc5148` (CR-4). This document and `verification/record-walk-harness/qaf/` are committed after it and change no source. One site beyond QA's three, `context.newCDPSession`, is in the delta, measured and inside the ruled bound (Test, QAF-1..3).
+- **Reviews:** `code-reviewer-record-walk-harness` (live, sent the QAF delta by SendMessage), then `qa-record-walk-harness`'s refresh pass with the effort-final guard sweep (steering's ruling, 02:51:24Z). The tool adds well over 20 production lines.
 - **Merges:** nothing to merge. The chain builds on `master` (brief, duty 1 negated). The release act is steering's push of the record's `master`, which deploys nothing (no workflow directory; rulings block 22:39:56Z).
 - **After QA Phase 2 passes:** a one-commit change of `REVIEW` in `walk-harness.js` and the `review` fields of both step files to `reviewed`, the record's precedent (`fix-hooks-record-shared-engine`, `05a4a05`).
 - **Not mine to settle:** OQ-4, the owner's word on scripted production writes. Until he gives it, the harness fails any production run at its first write, and the access walk can only be run on a message account 2 already owns.
 
 ## Resumption State
 
-Spent. The checkpoint's "Next" (CR-4) is done at `1cc5148` (Test, CR-4). Nothing of mine is uncommitted. The `*.png`
-captures under `verification/record-walk-harness/cr4/` stay untracked under the owner's media rule.
+Spent. The checkpoint's "Next" (CR-4) is done at `1cc5148` (Test, CR-4), and QAF-1..3 after it at `794f0c7`. Nothing of
+mine is uncommitted. The `*.png` captures under `verification/record-walk-harness/cr4/` and `qaf/` stay untracked under the
+owner's media rule.
 
 ## Changelog
 
@@ -353,3 +447,4 @@ captures under `verification/record-walk-harness/cr4/` stay untracked under the 
 | 2026-11-29T02:19 | fixer-record-walk-harness | Checkpoint at steering's request: Resumption State written (next: CR-4, steering's ruling at `c032dbf`). |
 | 2026-11-29T02:37 | fixer-record-walk-harness | CR-4 (steering's ruling 02:18:21Z): the Node-side non-GET does not follow redirects, a 3xx to a blocked host is a refused write, and the header names the browser hop as not seen, at `1cc5148`. Owed cases red at `eeff6cb` (3 fail); controls 10/10 killed; one live production run. Handed to code review at `1cc5148`. A shell (heredoc) write of this document, made before the record-write gate refused a later one, disclosed in Verification. |
 | 2026-11-29T02:50 | fixer-record-walk-harness | QA Phase 2 Failed at `1cc5148` (QAF-1..3, `qa/record-walk-harness-qa.md` at `766aa89c`), received by message. These are further sites of the 01:31:32Z property, and no recorded ruling names them in scope yet. `BLOCKED:` to steering for that ruling. Status Blocked; no source touched. |
+| 2026-11-29T03:21 | fixer-record-walk-harness | QAF-1..3 (in scope on steering's ruling 02:51:24Z) fixed at `794f0c7`: a step's routing calls and `newCDPSession` are refused, `context.browser()` is null, and a production run decides Discord writes by host. `newCDPSession` was measured as a further escape inside the ruled bound. Owed cases red at `1cc5148` (6 fail); controls 12/12 and mutant-gen 2/2 killed; QA's probe re-run nothing received; one live production run. Status Active; handed to code review at `794f0c7`. One gate refusal re-issued to its true target, disclosed in Verification. |

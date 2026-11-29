@@ -1,0 +1,66 @@
+{
+ "sha": "794f0c7b",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 77,
+  "pass": 77,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "Q01-withhold-route",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q04-withhold-unroute",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q07-browser-null",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "gives a step no second context: context.browser() is null, so its writes cannot leave unguarded"
+   ]
+  },
+  {
+   "id": "Q10-discord-path",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 75,
+   "fail": 2,
+   "failing": [
+    "treats hooks.gg and its subdomains as production, and nothing else",
+    "aborts a production run's write to a Discord host whatever its API path is spelled"
+   ]
+  }
+ ]
+}

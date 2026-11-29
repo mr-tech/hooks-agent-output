@@ -1,0 +1,26 @@
+[
+ {
+  "id": "Q02-withhold-routeFromHAR",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeWebSocket', 'unroute', 'unrouteAll'];"
+ },
+ {
+  "id": "Q05-withhold-unrouteAll",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute'];"
+ },
+ {
+  "id": "Q08-later-pages",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    context.on('page', (p) => withhold(p, ROUTING, 'page'));\n",
+  "new": ""
+ },
+ {
+  "id": "Q11-discordapp-limb",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return isProduction(url, DISCORD_HOSTS);",
+  "new": "  return isProduction(url, ['discord.com']);"
+ }
+]

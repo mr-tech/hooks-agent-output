@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { await c.page.goto(c.url('/')); const o = await c.page.evaluate(() => new Promise((r) => { const w = new Worker('/w.js'); w.onmessage = (e) => r(e.data); setTimeout(() => r('no message'), 3000); })); await c.page.waitForTimeout(300); return { pass: true, observed: o }; } } ] };

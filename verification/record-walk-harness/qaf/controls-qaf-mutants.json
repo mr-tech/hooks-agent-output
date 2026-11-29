@@ -1,0 +1,74 @@
+[
+ {
+  "id": "Q01-withhold-route",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];"
+ },
+ {
+  "id": "Q02-withhold-routeFromHAR",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeWebSocket', 'unroute', 'unrouteAll'];"
+ },
+ {
+  "id": "Q03-withhold-routeWebSocket",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeFromHAR', 'unroute', 'unrouteAll'];"
+ },
+ {
+  "id": "Q04-withhold-unroute",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unrouteAll'];"
+ },
+ {
+  "id": "Q05-withhold-unrouteAll",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute'];"
+ },
+ {
+  "id": "Q06-withhold-cdp",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "withhold(context, [...ROUTING, 'newCDPSession'], 'context');",
+  "new": "withhold(context, ROUTING, 'context');"
+ },
+ {
+  "id": "Q07-browser-null",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    context.browser = () => null;\n",
+  "new": ""
+ },
+ {
+  "id": "Q08-later-pages",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    context.on('page', (p) => withhold(p, ROUTING, 'page'));\n",
+  "new": ""
+ },
+ {
+  "id": "Q09-open-pages",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    for (const p of context.pages()) withhold(p, ROUTING, 'page');\n",
+  "new": ""
+ },
+ {
+  "id": "Q10-discord-path",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return isProduction(url, DISCORD_HOSTS);",
+  "new": "  return isProduction(url, DISCORD_HOSTS) && /^\\/api(\\/|$)/.test(new URL(url).pathname);"
+ },
+ {
+  "id": "Q11-discordapp-limb",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "  return isProduction(url, DISCORD_HOSTS);",
+  "new": "  return isProduction(url, ['discord.com']);"
+ },
+ {
+  "id": "Q12-refusal-wording",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "'a write to a Discord host on a production run'",
+  "new": "'a write on a production run'"
+ }
+]

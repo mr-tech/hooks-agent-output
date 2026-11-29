@@ -1,0 +1,20 @@
+[
+ {
+  "id": "walk-harness.js:325:||",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": ") || (",
+  "new": ") && (",
+  "op": "||",
+  "line": 325,
+  "text": "const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordHost(url));"
+ },
+ {
+  "id": "walk-harness.js:325:&&",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "n && i",
+  "new": "n || i",
+  "op": "&&",
+  "line": 325,
+  "text": "const isBlocked = (url) => isProduction(url, prodHosts) || (production && isDiscordHost(url));"
+ }
+]

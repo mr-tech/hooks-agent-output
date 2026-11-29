@@ -1,0 +1,49 @@
+{
+ "sha": "794f0c7b",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 77,
+  "pass": 77,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "walk-harness.js:325:||",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 66,
+   "fail": 11,
+   "failing": [
+    "reads a production base written with a trailing dot as production and aborts its write",
+    "aborts a write to a second production host on a production run",
+    "aborts a write on the production host a base redirects to",
+    "aborts a write to a production host from a run on a local base",
+    "aborts the site's write to Discord's API on a production run",
+    "reads a run whose base redirects to production as a production run",
+    "refuses a step's Node-side write to a production host before it is sent",
+    "refuses a step's Node-side write that a redirect carries to a production host",
+    "aborts a production run's write to a Discord host whatever its API path is spelled",
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "aborts the first write to production before it leaves the browser and fails the run"
+   ]
+  },
+  {
+   "id": "walk-harness.js:325:&&",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "counts a write to Discord's API off production and lets it through"
+   ]
+  }
+ ]
+}

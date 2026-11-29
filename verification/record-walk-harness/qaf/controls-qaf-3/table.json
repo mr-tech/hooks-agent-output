@@ -1,0 +1,66 @@
+{
+ "sha": "794f0c7b",
+ "control": {
+  "exit": 0,
+  "timedOut": false,
+  "tests": 77,
+  "pass": 77,
+  "fail": 0,
+  "failing": []
+ },
+ "rows": [
+  {
+   "id": "Q03-withhold-routeWebSocket",
+   "run": "mutant-1",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q06-withhold-cdp",
+   "run": "mutant-2",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 75,
+   "fail": 2,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard",
+    "gives a step no CDP session to open a page around the guard"
+   ]
+  },
+  {
+   "id": "Q09-open-pages",
+   "run": "mutant-3",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "refuses a step's route installs and removals, so a production write still meets the guard"
+   ]
+  },
+  {
+   "id": "Q12-refusal-wording",
+   "run": "mutant-4",
+   "outcome": "KILLED",
+   "exit": 1,
+   "timedOut": false,
+   "tests": 77,
+   "pass": 76,
+   "fail": 1,
+   "failing": [
+    "aborts the site's write to Discord's API on a production run"
+   ]
+  }
+ ]
+}

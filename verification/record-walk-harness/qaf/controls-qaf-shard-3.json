@@ -1,0 +1,26 @@
+[
+ {
+  "id": "Q03-withhold-routeWebSocket",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "const ROUTING = ['route', 'routeFromHAR', 'routeWebSocket', 'unroute', 'unrouteAll'];",
+  "new": "const ROUTING = ['route', 'routeFromHAR', 'unroute', 'unrouteAll'];"
+ },
+ {
+  "id": "Q06-withhold-cdp",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "withhold(context, [...ROUTING, 'newCDPSession'], 'context');",
+  "new": "withhold(context, ROUTING, 'context');"
+ },
+ {
+  "id": "Q09-open-pages",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "    for (const p of context.pages()) withhold(p, ROUTING, 'page');\n",
+  "new": ""
+ },
+ {
+  "id": "Q12-refusal-wording",
+  "file": "tools/walk-harness/walk-harness.js",
+  "old": "'a write to a Discord host on a production run'",
+  "new": "'a write on a production run'"
+ }
+]
