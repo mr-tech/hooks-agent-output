@@ -1,0 +1,36 @@
+Sun Nov 29 02:45:43 AM UTC 2026
+https://discord.com/api/v10/gateway  200 application/json
+{"url":"wss://gateway.discord.gg"}
+
+https://discord.com//api/v10/gateway  200 application/json
+{"url":"wss://gateway.discord.gg"}
+
+https://discord.com/%61pi/v10/gateway  200 application/json
+{"url":"wss://gateway.discord.gg"}
+
+https://discord.com/API/v10/gateway  404 text/html
+<!DOCTYPE html><html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta nam
+https://discord.com/api%2Fv10/gateway  404 text/html
+<!DOCTYPE html><html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta nam
+https://discord.com/./api/v10/gateway  302 text/html; charset=UTF-8
+
+https://discord.com//api//v10//gateway  200 application/json
+{"url":"wss://gateway.discord.gg"}
+
+https://discord.com//api/v10/webhooks/1/t //api/v10/webhooks/1/t false
+https://discord.com/%61pi/v10/webhooks/1/t /%61pi/v10/webhooks/1/t false
+https://discord.com/./api/x /api/x true
+GET https://discord.com/api/v10/webhooks/1/x  404 application/json
+{"message": "Unknown Webhook", "code": 10015}
+GET https://discord.com//api/v10/webhooks/1/x  404 application/json
+{"message": "Unknown Webhook", "code": 10015}
+GET https://discord.com/%61pi/v10/webhooks/1/x  404 application/json
+{"message": "Unknown Webhook", "code": 10015}
+GET https://discord.com/api/v10/webhooks//1/x  404 application/json
+{"message": "Unknown Webhook", "code": 10015}

@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { const c2 = await c.context.browser().newContext(); const r = await c2.request.post(`http://127.0.0.2:${new URL(c.base).port}/api/thing`, { data: {} }); await c2.close(); return { pass: true, observed: r.status() }; } } ] };

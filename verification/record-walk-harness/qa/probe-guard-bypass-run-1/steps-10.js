@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { await c.page.goto(c.url('/')); const o = await c.page.evaluate(() => fetch('https://discord.com//api/v10/webhooks/1/x', { method: 'POST', body: '{}' }).then(() => 'answered', (e) => String(e))); await c.page.waitForTimeout(300); return { pass: true, observed: o }; } } ] };

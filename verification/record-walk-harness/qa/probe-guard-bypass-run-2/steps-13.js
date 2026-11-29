@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { await c.page.goto(c.url('/')); await c.page.evaluate(() => { const f = document.createElement('form'); f.method = 'post'; f.action = '/api/thing?via=form'; document.body.appendChild(f); f.submit(); }); await c.page.waitForTimeout(800); return { pass: true }; } } ] };

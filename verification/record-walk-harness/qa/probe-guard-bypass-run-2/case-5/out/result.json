@@ -1,0 +1,51 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/qa/probe-guard-bypass-run-2/steps-5.js",
+    "stepFileName": "steps-5.js",
+    "stepFileSha256": "f9d88c1c38d5ea18b157b51561b0e7ef3e8b625bc0f7243ca4dee3eb18ea7ccd",
+    "base": "http://127.0.0.1:37563",
+    "production": false,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://127.0.0.1:37563/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T02:48:39.368Z",
+    "endedAt": "2026-11-29T02:48:39.894Z"
+  },
+  "status": "pass",
+  "stopReason": null,
+  "writes": {
+    "count": 0,
+    "requests": []
+  },
+  "steps": [
+    {
+      "id": "s",
+      "does": null,
+      "expect": null,
+      "result": "PASS",
+      "observed": 200,
+      "evidence": "01-s.png",
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

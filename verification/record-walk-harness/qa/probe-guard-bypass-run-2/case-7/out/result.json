@@ -1,0 +1,63 @@
+{
+  "tool": "walk-harness",
+  "review": "pending review at cca9ef4b",
+  "header": {
+    "stepFile": "verification/record-walk-harness/qa/probe-guard-bypass-run-2/steps-7.js",
+    "stepFileName": "steps-7.js",
+    "stepFileSha256": "754f9ddad6d8b2bb98715c8d2a44374f74e9aa5618a907905948efbf25f20df3",
+    "base": "http://hooks.gg",
+    "production": true,
+    "mode": "signed-out",
+    "account": null,
+    "profile": null,
+    "params": {},
+    "headed": false,
+    "playwrightCore": "1.65.1",
+    "browser": "Chrome/157.0.8103.38",
+    "served": {
+      "commit": null,
+      "url": "http://hooks.gg/",
+      "status": 200
+    },
+    "signIn": {
+      "declared": false,
+      "state": "signed-out",
+      "userId": null,
+      "status": 200
+    },
+    "startedAt": "2026-11-29T02:48:40.818Z",
+    "endedAt": "2026-11-29T02:48:41.254Z"
+  },
+  "status": "stopped",
+  "stopReason": {
+    "kind": "production-write",
+    "detail": "POST https://discord.com/api/v10/webhooks/1/x aborted: a write to Discord's API on a production run (OQ-4: no standing word on scripted production writes)"
+  },
+  "writes": {
+    "count": 1,
+    "requests": [
+      {
+        "method": "POST",
+        "url": "https://discord.com/api/v10/webhooks/1/x",
+        "host": "discord.com",
+        "via": "node",
+        "at": "2026-11-29T02:48:41.164Z",
+        "aborted": true
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s",
+      "does": null,
+      "expect": null,
+      "result": "STOPPED",
+      "observed": "walk-harness refused: POST https://discord.com/api/v10/webhooks/1/x aborted: a write to Discord's API on a production run (OQ-4: no standing word on scripted pr",
+      "evidence": null,
+      "error": null
+    }
+  ],
+  "cleanup": {
+    "contextClosed": true
+  }
+}

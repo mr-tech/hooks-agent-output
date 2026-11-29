@@ -1,0 +1,7 @@
+Sun Nov 29 02:47:41 AM UTC 2026
+lock: dev-VirtualBox-2207752
+    PID    PPID                  STARTED COMMAND
+2207752 2111326 Sun Nov 29 02:47:33 2026 /opt/google/chrome/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-bac
+agent-browser.md predicate: holder
+walk-harness: refused: profile /home/dev/.cache/ms-playwright-mcp/mcp-chrome-313b550 is held by a running Chrome (pid 2207752); see agent-browser.md "Browser already in use"
+harness exit 2
