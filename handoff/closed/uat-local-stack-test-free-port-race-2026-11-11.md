@@ -1,7 +1,7 @@
 ---
 UUID: 27ac53dc
-Status: Open
-Status-Detail: "Picked up by fixer chain local-stack-extras (item 4): the suite's own listens are held from pick (listen on 0) and every one rejects on error (listenOn); four free() ports are bound later by fixture children and are not held (code review CR-4). QA Phase 2 of that chain judges adequacy; Open until then."
+Status: Addressed
+Status-Detail: "Discharged by fixer chain local-stack-extras (item 4) at 65a3a181. QA Phase 2 (qa/local-stack-extras-qa.md, § Item 4) judged it adequate: every listen the suite makes itself is held from pick, every one rejects on error, and with every free() port held by a foreign listener the file ended in 39 s with no hang."
 Owning-Stage: fixer or implementer (the next chain that edits tools/uatLocalStack.test.js), with qa judging adequacy
 Review-Trigger: "when tools/uatLocalStack.test.js is next edited after fixer chain fix-record-tool-defects (its last edit 0c740df's parent b77bea8), or when a run of it next ends in EADDRINUSE or at a runner timeout"
 ---
@@ -58,3 +58,4 @@ under "Findings (Round 1, all dispositioned)". Raised by
 | 2026-11-28T22:13 | steering-hooks-cleanup | Trigger fired: fixer chain `fix-record-tool-defects` edited `tools/uatLocalStack.test.js` at `b77bea8` (its `rm -fv` stub expectations). The race was excluded from that chain's scope (`steering/fix-record-tool-defects-rulings.md`, block 2026-11-28T21:35:27Z, Exclusions), so it stands; the reviewer's runs there went 111/111 without a hang. `Review-Trigger` restated to the next edit after that chain. |
 | 2026-11-30T00:36 | fixer-local-stack-extras | Trigger fired (the test edited at 9c7c22b0); picked up as item 4 of `steering/local-stack-extras-rulings.md` 2026-11-29T23:19:09Z. `holdPort` and the redis stub listen on 0 and keep the server; `listenOn` rejects on `error`; `free` remains only for ports the suite never listens on. Control `listen-no-reject` (the rejection removed) hung the file to the runner's 120 s timeout, the falsity signature. Adequacy is QA's. Record: `implementation/local-stack-extras-implementation.md`. |
 | 2026-11-30T01:20 | fixer-local-stack-extras | Status-Detail corrected after code review CR-4 (`code-review/local-stack-extras-code-review.md`): the four `free()` ports that fixture children bind are named as not held from pick; the earlier wording claimed every listened port was. |
+| 2026-11-30T02:41 | fixer-local-stack-extras | Document closed. Status: Addressed. QA Phase 2 QA Complete at `65a3a181` judged item 4 adequate by this handoff's own falsity signature (`qa/free-foreign-65a3a181.txt`: tests 143, no hang, no unit left); QA routed the `Addressed` write to the discharging stage. Moved to `closed/`. |
