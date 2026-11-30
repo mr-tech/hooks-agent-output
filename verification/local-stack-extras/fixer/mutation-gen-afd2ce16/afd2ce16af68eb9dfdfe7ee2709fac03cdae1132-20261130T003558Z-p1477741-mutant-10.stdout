@@ -1,0 +1,22 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1902.914295ms)
+    ✔ status names it, and down stops it and frees the port (1292.738578ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1210.589042ms)
+  ✔ images (4407.132266ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (74.828341ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (1.850868ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (55.576319ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (477.41144ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (412.012486ms)
+  ✔ image server (1022.429401ms)
+✔ uat-local-stack.sh (5511.761997ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5599.195041

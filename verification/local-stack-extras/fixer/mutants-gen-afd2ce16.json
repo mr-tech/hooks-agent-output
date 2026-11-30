@@ -1,0 +1,1120 @@
+[
+ {
+  "id": "image-server.js:8:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "96",
+  "new": "97",
+  "op": "num",
+  "line": 8,
+  "text": "const SIZE = 96;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:9:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "60000",
+  "new": "60001",
+  "op": "num",
+  "line": 9,
+  "text": "const MAX_DELAY_MS = 60000;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:22:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(8)",
+  "new": "(9)",
+  "op": "num",
+  "line": 22,
+  "text": "const head = Buffer.alloc(8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:23:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "h, 0);\n",
+  "new": "h, 1);\n",
+  "op": "num",
+  "line": 23,
+  "text": "head.writeUInt32BE(data.length, 0);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:24:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 4,",
+  "new": " 5,",
+  "op": "num",
+  "line": 24,
+  "text": "head.write(type, 4, 'ascii');",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:25:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "c(4);",
+  "new": "c(5);",
+  "op": "num",
+  "line": 25,
+  "text": "const crc = Buffer.alloc(4);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:26:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "y(4),",
+  "new": "y(5),",
+  "op": "num",
+  "line": 26,
+  "text": "crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), data])) >>> 0, 0);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:26:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "> 0, ",
+  "new": "> 1, ",
+  "op": "num",
+  "line": 26,
+  "text": "crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), data])) >>> 0, 0);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:26:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "0, 0);\n",
+  "new": "0, 1);\n",
+  "op": "num",
+  "line": 26,
+  "text": "crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), data])) >>> 0, 0);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:31:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "2166136261",
+  "new": "2166136262",
+  "op": "num",
+  "line": 31,
+  "text": "let h = 2166136261;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:32:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "t(0),",
+  "new": "t(1),",
+  "op": "num",
+  "line": 32,
+  "text": "for (const ch of name) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:32:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "16777619",
+  "new": "16777620",
+  "op": "num",
+  "line": 32,
+  "text": "for (const ch of name) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:32:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "> 0;\n",
+  "new": "> 1;\n",
+  "op": "num",
+  "line": 32,
+  "text": "for (const ch of name) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:33:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "> 8) ",
+  "new": "> 9) ",
+  "op": "num",
+  "line": 33,
+  "text": "const rgb = [h & 0xff, (h >>> 8) & 0xff, (h >>> 16) & 0xff];",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:33:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 16)",
+  "new": " 17)",
+  "op": "num",
+  "line": 33,
+  "text": "const rgb = [h & 0xff, (h >>> 8) & 0xff, (h >>> 16) & 0xff];",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:34:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(1 ",
+  "new": "(2 ",
+  "op": "num",
+  "line": 34,
+  "text": "const row = Buffer.alloc(1 + SIZE * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:34:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "E * 3);\n ",
+  "new": "E * 4);\n ",
+  "op": "num",
+  "line": 34,
+  "text": "const row = Buffer.alloc(1 + SIZE * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:35:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "= 0; ",
+  "new": "= 1; ",
+  "op": "num",
+  "line": 35,
+  "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:35:<",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " < ",
+  "new": " <= ",
+  "op": "<",
+  "line": 35,
+  "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:35:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 1)",
+  "new": " 2)",
+  "op": "num",
+  "line": 35,
+  "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:35:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": ", 1 +",
+  "new": ", 2 +",
+  "op": "num",
+  "line": 35,
+  "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:35:num:4",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "x * 3);\n ",
+  "new": "x * 4);\n ",
+  "op": "num",
+  "line": 35,
+  "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:36:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(13)",
+  "new": "(14)",
+  "op": "num",
+  "line": 36,
+  "text": "const ihdr = Buffer.alloc(13);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:37:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "E, 0);\n",
+  "new": "E, 1);\n",
+  "op": "num",
+  "line": 37,
+  "text": "ihdr.writeUInt32BE(SIZE, 0);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:38:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 4)",
+  "new": " 5)",
+  "op": "num",
+  "line": 38,
+  "text": "ihdr.writeUInt32BE(SIZE, 4);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:39:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "[8,",
+  "new": "[9,",
+  "op": "num",
+  "line": 39,
+  "text": "ihdr.set([8, 2, 0, 0, 0], 8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:39:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 2,",
+  "new": " 3,",
+  "op": "num",
+  "line": 39,
+  "text": "ihdr.set([8, 2, 0, 0, 0], 8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:39:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "2, 0, 0",
+  "new": "2, 1, 0",
+  "op": "num",
+  "line": 39,
+  "text": "ihdr.set([8, 2, 0, 0, 0], 8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:39:num:4",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "0, 0, 0",
+  "new": "0, 1, 0",
+  "op": "num",
+  "line": 39,
+  "text": "ihdr.set([8, 2, 0, 0, 0], 8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:39:num:5",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 0]",
+  "new": " 1]",
+  "op": "num",
+  "line": 39,
+  "text": "ihdr.set([8, 2, 0, 0, 0], 8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:39:num:6",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": ", 8);",
+  "new": ", 9);",
+  "op": "num",
+  "line": 39,
+  "text": "ihdr.set([8, 2, 0, 0, 0], 8);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:44:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "c(0))",
+  "new": "c(1))",
+  "op": "num",
+  "line": 44,
+  "text": "chunk('IEND', Buffer.alloc(0)),",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:50:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " if (g",
+  "new": " if (false && g",
+  "op": "if-false",
+  "line": 50,
+  "text": "if (good) return { status: 200, name: good[1], delay: 0 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:50:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " status: 200, name: g",
+  "new": " status: 201, name: g",
+  "op": "num",
+  "line": 50,
+  "text": "if (good) return { status: 200, name: good[1], delay: 0 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:50:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "d[1],",
+  "new": "d[2],",
+  "op": "num",
+  "line": 50,
+  "text": "if (good) return { status: 200, name: good[1], delay: 0 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:50:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": ": 0 }",
+  "new": ": 1 }",
+  "op": "num",
+  "line": 50,
+  "text": "if (good) return { status: 200, name: good[1], delay: 0 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " if (s",
+  "new": " if (false && s",
+  "op": "if-false",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:&&",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "w && N",
+  "new": "w || N",
+  "op": "&&",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "low[1]) <",
+  "new": "low[2]) <",
+  "op": "num",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:<=",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "<=",
+  "new": "<",
+  "op": "<=",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " status: 200, name: s",
+  "new": " status: 201, name: s",
+  "op": "num",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "[2]",
+  "new": "[3]",
+  "op": "num",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:52:num:4",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "low[1]) }",
+  "new": "low[2]) }",
+  "op": "num",
+  "line": 52,
+  "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:53:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "tus: 404 };\n}",
+  "new": "tus: 405 };\n}",
+  "op": "num",
+  "line": 53,
+  "text": "return { status: 404 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:59:===",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "od === 'G",
+  "new": "od !== 'G",
+  "op": "===",
+  "line": 59,
+  "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:59:||",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "' || r",
+  "new": "' && r",
+  "op": "||",
+  "line": 59,
+  "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:59:===:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": ".method === 'HEAD')",
+  "new": ".method !== 'HEAD')",
+  "op": "===",
+  "line": 59,
+  "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:59:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "tus: 404 };\n ",
+  "new": "tus: 405 };\n ",
+  "op": "num",
+  "line": 59,
+  "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:60:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "   if (r.s",
+  "new": "   if (false && r.s",
+  "op": "if-false",
+  "line": 60,
+  "text": "if (r.status !== 200) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:60:!==",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "s !== 2",
+  "new": "s === 2",
+  "op": "!==",
+  "line": 60,
+  "text": "if (r.status !== 200) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:60:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 200)",
+  "new": " 201)",
+  "op": "num",
+  "line": 60,
+  "text": "if (r.status !== 200) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:61:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(404,",
+  "new": "(405,",
+  "op": "num",
+  "line": 61,
+  "text": "res.writeHead(404, { ...common, 'Content-Type': 'text/plain' });",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:62:===",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "    res.end(req.method === 'HEAD' ? undefined : '",
+  "new": "    res.end(req.method !== 'HEAD' ? undefined : '",
+  "op": "===",
+  "line": 62,
+  "text": "res.end(req.method === 'HEAD' ? undefined : 'not found\\n');",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:67:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(200,",
+  "new": "(201,",
+  "op": "num",
+  "line": 67,
+  "text": "res.writeHead(200, { ...common, 'Content-Type': 'image/png', 'Content-Length': body.length });",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:68:===",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "    res.end(req.method === 'HEAD' ? undefined : b",
+  "new": "    res.end(req.method !== 'HEAD' ? undefined : b",
+  "op": "===",
+  "line": 68,
+  "text": "res.end(req.method === 'HEAD' ? undefined : body);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:70:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "   if (r.d",
+  "new": "   if (false && r.d",
+  "op": "if-false",
+  "line": 70,
+  "text": "if (r.delay === 0) { send(); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:70:===",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "y === 0",
+  "new": "y !== 0",
+  "op": "===",
+  "line": 70,
+  "text": "if (r.delay === 0) { send(); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:70:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "= 0) ",
+  "new": "= 1) ",
+  "op": "num",
+  "line": 70,
+  "text": "if (r.delay === 0) { send(); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "{\n  if (argv",
+  "new": "{\n  if (false && argv",
+  "op": "if-false",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:===",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "h === 1",
+  "new": "h !== 1",
+  "op": "===",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "= 1 &",
+  "new": "= 2 &",
+  "op": "num",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:&&",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "1 && (",
+  "new": "1 || (",
+  "op": "&&",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(argv[0] === ",
+  "new": "(argv[1] === ",
+  "op": "num",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:===:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "[0] === '-h",
+  "new": "[0] !== '-h",
+  "op": "===",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:||",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "' || a",
+  "new": "' && a",
+  "op": "||",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " argv[0] === ",
+  "new": " argv[1] === ",
+  "op": "num",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:84:===:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "[0] === '--",
+  "new": "[0] !== '--",
+  "op": "===",
+  "line": 84,
+  "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "}\n  if (argv",
+  "new": "}\n  if (false && argv",
+  "op": "if-false",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:!==",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "h !== 2",
+  "new": "h === 2",
+  "op": "!==",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 2 ",
+  "new": " 3 ",
+  "op": "num",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:||",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "2 || a",
+  "new": "2 && a",
+  "op": "||",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:num:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "gv[0] !",
+  "new": "gv[1] !",
+  "op": "num",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:!==:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "] !== '",
+  "new": "] === '",
+  "op": "!==",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:||:2",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "' || !",
+  "new": "' && !",
+  "op": "||",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:num:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "rgv[1]) |",
+  "new": "rgv[2]) |",
+  "op": "num",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:||:3",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": ") || N",
+  "new": ") && N",
+  "op": "||",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:num:4",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "rgv[1]) >",
+  "new": "rgv[2]) >",
+  "op": "num",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:>",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " > ",
+  "new": " >= ",
+  "op": ">",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:85:num:5",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "65535",
+  "new": "65536",
+  "op": "num",
+  "line": 85,
+  "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:87:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": " 2;",
+  "new": " 3;",
+  "op": "num",
+  "line": 87,
+  "text": "process.exitCode = 2;",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:90:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "gv[1]))",
+  "new": "gv[2]))",
+  "op": "num",
+  "line": 90,
+  "text": "serve(Number(argv[1])).then((server) => {",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:92:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "t(0))",
+  "new": "t(1))",
+  "op": "num",
+  "line": 92,
+  "text": "for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => { server.close(() => process.exit(0)); server.closeAllConnections(); });",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:95:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(1)",
+  "new": "(2)",
+  "op": "num",
+  "line": 95,
+  "text": "process.exit(1);",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:99:if-false",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "\nif (r",
+  "new": "\nif (false && r",
+  "op": "if-false",
+  "line": 99,
+  "text": "if (require.main === module) main(process.argv.slice(2));",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:99:===",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "n === m",
+  "new": "n !== m",
+  "op": "===",
+  "line": 99,
+  "text": "if (require.main === module) main(process.argv.slice(2));",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "image-server.js:99:num",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "(2)",
+  "new": "(3)",
+  "op": "num",
+  "line": 99,
+  "text": "if (require.main === module) main(process.argv.slice(2));",
+  "tests": [
+   "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+   "tools/uatLocalStack.test.js"
+  ]
+ }
+]

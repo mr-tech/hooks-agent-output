@@ -1,0 +1,46 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (2387.039155ms)
+    ✔ status names it, and down stops it and frees the port (2021.068379ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1967.659456ms)
+  ✔ images (6376.94699ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (244.419012ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (1.753963ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (200.006083ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (722.895544ms)
+    ✖ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (443.900034ms)
+  ✖ image server (1618.865648ms)
+✖ uat-local-stack.sh (8140.231779ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8334.913601
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1477:5
+✖ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (443.900034ms)
+  AssertionError [ERR_ASSERTION]: ["--port","x"]
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T001005Z-p549614/mutant-74/tools/uatLocalStack.test.js:1486:16)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

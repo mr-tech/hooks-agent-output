@@ -1,0 +1,41 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1892.943934ms)
+    ✔ status names it, and down stops it and frees the port (1262.56054ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1200.92298ms)
+  ✔ images (4357.712184ms)
+  ▶ image server
+    ✖ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (50.060915ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (2.463306ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (54.523344ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (480.786371ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (356.954711ms)
+  ✖ image server (945.278751ms)
+✖ uat-local-stack.sh (5368.60876ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5440.767222
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1405:5
+✖ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (50.060915ms)
+  AssertionError [ERR_ASSERTION]: a: pixel 1,0
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T001005Z-p549614/mutant-18/tools/uatLocalStack.test.js:1423:52)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

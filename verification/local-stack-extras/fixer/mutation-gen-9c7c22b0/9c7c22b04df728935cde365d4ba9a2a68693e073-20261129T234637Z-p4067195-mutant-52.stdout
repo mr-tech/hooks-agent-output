@@ -1,0 +1,39 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1237.970394ms)
+    ✔ status names it, and down stops it and frees the port (1368.633362ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1215.304646ms)
+  ✖ images (3822.845999ms)
+✖ uat-local-stack.sh (3887.443655ms)
+ℹ tests 3
+ℹ suites 2
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3975.434699
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1237.970394ms)
+  AssertionError [ERR_ASSERTION]: /missing/a.png
+  
+  405 !== 404
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261129T234637Z-p4067195/mutant-52/tools/uatLocalStack.test.js:1329:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 405,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,68 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (7207.376819ms)
+    ✔ status names it, and down stops it and frees the port (1302.603181ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1212.320297ms)
+  ✖ images (9723.296679ms)
+  ▶ image server
+    ✖ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (6065.620794ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (1.284381ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (65.08445ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (514.0489ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (397.058912ms)
+  ✖ image server (7043.644648ms)
+✖ uat-local-stack.sh (16854.434363ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16943.393336
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (7207.376819ms)
+  TypeError: terminated
+      at Fetch.onAborted (node:internal/deps/undici/undici:12826:53)
+      at Fetch.emit (node:events:508:28)
+      at Fetch.terminate (node:internal/deps/undici/undici:11963:14)
+      at Object.onError (node:internal/deps/undici/undici:12950:38)
+      at Request.onError (node:internal/deps/undici/undici:3015:31)
+      at Object.errorRequest (node:internal/deps/undici/undici:1887:17)
+      at Socket.onHttpSocketClose (node:internal/deps/undici/undici:7661:14)
+      at Socket.emit (node:events:520:35)
+      at TCP.<anonymous> (node:net:346:12) {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7635:26)
+        at Socket.emit (node:events:520:35)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 46562, remoteAddress: '127.0.0.1', remotePort: 34129, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 180, bytesRead: 206 }
+    }
+  }
+
+test at tools/uatLocalStack.test.js:1405:5
+✖ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (6065.620794ms)
+  TypeError: terminated
+      at Fetch.onAborted (node:internal/deps/undici/undici:12826:53)
+      at Fetch.emit (node:events:508:28)
+      at Fetch.terminate (node:internal/deps/undici/undici:11963:14)
+      at Object.onError (node:internal/deps/undici/undici:12950:38)
+      at Request.onError (node:internal/deps/undici/undici:3015:31)
+      at Object.errorRequest (node:internal/deps/undici/undici:1887:17)
+      at Socket.onHttpSocketClose (node:internal/deps/undici/undici:7661:14)
+      at Socket.emit (node:events:520:35)
+      at TCP.<anonymous> (node:net:346:12) {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7635:26)
+        at Socket.emit (node:events:520:35)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 56126, remoteAddress: '127.0.0.1', remotePort: 40803, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 180, bytesRead: 206 }
+    }
+  }

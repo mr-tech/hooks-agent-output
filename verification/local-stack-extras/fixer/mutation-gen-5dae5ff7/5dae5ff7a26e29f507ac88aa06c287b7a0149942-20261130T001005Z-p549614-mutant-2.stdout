@@ -1,0 +1,76 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (61187.606427ms)
+    ✔ status names it, and down stops it and frees the port (1276.299592ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1198.115568ms)
+  ✖ images (63662.90579ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (72.160203ms)
+    ✖ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (2.120727ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (57.178992ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (469.806641ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (340.356205ms)
+  ✖ image server (942.109766ms)
+✖ uat-local-stack.sh (64669.588843ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64740.481482
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (61187.606427ms)
+  AssertionError [ERR_ASSERTION]: /slow/60001/a.png
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T001005Z-p549614/mutant-2/tools/uatLocalStack.test.js:1329:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1429:5
+✖ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (2.120727ms)
+  AssertionError [ERR_ASSERTION]: /slow/60001/a.png
+  + actual - expected
+  
+    {
+  +   delay: 60001,
+  +   name: 'a',
+  +   status: 200
+  -   status: 404
+    }
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T001005Z-p549614/mutant-2/tools/uatLocalStack.test.js:1435:16)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, name: 'a', delay: 60001 },
+    expected: { status: 404 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

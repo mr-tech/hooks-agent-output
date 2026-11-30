@@ -1,0 +1,62 @@
+▶ uat-local-stack.sh
+  ▶ AC-9.1a up, by the state it finds
+    ✔ the tool's container stopped: up starts it, pushes and counts (106.638768ms)
+    ✔ the tool's container stopped: up --seed exits 2 without starting it (48.838126ms)
+    ✔ the tool's container stopped while a stub holds the port: up exits 2 without starting it (48.059474ms)
+  ✔ AC-9.1a up, by the state it finds (204.782023ms)
+  ▶ serve
+    ✖ refuses with exit 2 and starts nothing: no container of the tool's (97.147554ms)
+    ✖ refuses with exit 2 and starts nothing: the tool's container stopped (1205.857588ms)
+  ✖ serve (1303.939139ms)
+✖ uat-local-stack.sh (1567.616694ms)
+ℹ tests 5
+ℹ suites 3
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1633.157099
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: no container of the tool's (97.147554ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not running; run up first/. Input:
+  
+  "uat-local-stack: the tool's container is not publishing 127.0.0.1:45667; nothing was changed\n"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-6/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 4)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "uat-local-stack: the tool's container is not publishing 127.0.0.1:45667; nothing was changed\n",
+    expected: /not running; run up first/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: the tool's container stopped (1205.857588ms)
+  AssertionError [ERR_ASSERTION]: serve: exported 17112506a11219f20a4a93694b90483a97e742b8
+  serve: installed (offline, frozen lockfile)
+  serve: 17112506a112 at http://127.0.0.1:38031/ (unit uls-serve-3944579-1795995537-118876474, memory cap 3G, log /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-6/.mutation-run/tmp/uls-k0CK8C/stack-state/serve.log)
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-6/tools/uatLocalStack.test.js:1227:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

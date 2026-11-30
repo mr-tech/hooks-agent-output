@@ -1,7 +1,7 @@
 ---
 UUID: 27ac53dc
 Status: Open
-Status-Detail: "The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated."
+Status-Detail: "Picked up by fixer chain local-stack-extras (item 4) at record 9c7c22b0: every port the suite listens on is held from pick (listen on 0), and every listen rejects on error (listenOn). QA Phase 2 of that chain judges adequacy; Open until then."
 Owning-Stage: fixer or implementer (the next chain that edits tools/uatLocalStack.test.js), with qa judging adequacy
 Review-Trigger: "when tools/uatLocalStack.test.js is next edited after fixer chain fix-record-tool-defects (its last edit 0c740df's parent b77bea8), or when a run of it next ends in EADDRINUSE or at a runner timeout"
 ---
@@ -56,3 +56,4 @@ under "Findings (Round 1, all dispositioned)". Raised by
 |---|---|---|
 | 2026-11-11T20:09 | code-reviewer-fix-uat-local-stack-id-sequence | Opened from code review Round 1 sub-entry 1's INFO, at steering's request that the INFO's route be named by path |
 | 2026-11-28T22:13 | steering-hooks-cleanup | Trigger fired: fixer chain `fix-record-tool-defects` edited `tools/uatLocalStack.test.js` at `b77bea8` (its `rm -fv` stub expectations). The race was excluded from that chain's scope (`steering/fix-record-tool-defects-rulings.md`, block 2026-11-28T21:35:27Z, Exclusions), so it stands; the reviewer's runs there went 111/111 without a hang. `Review-Trigger` restated to the next edit after that chain. |
+| 2026-11-30T00:36 | fixer-local-stack-extras | Trigger fired (the test edited at 9c7c22b0); picked up as item 4 of `steering/local-stack-extras-rulings.md` 2026-11-29T23:19:09Z. `holdPort` and the redis stub listen on 0 and keep the server; `listenOn` rejects on `error`; `free` remains only for ports the suite never listens on. Control `listen-no-reject` (the rejection removed) hung the file to the runner's 120 s timeout, the falsity signature. Adequacy is QA's. Record: `implementation/local-stack-extras-implementation.md`. |

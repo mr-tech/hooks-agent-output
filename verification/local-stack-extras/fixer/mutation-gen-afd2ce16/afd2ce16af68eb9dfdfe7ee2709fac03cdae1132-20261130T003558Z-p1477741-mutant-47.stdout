@@ -1,0 +1,42 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1946.694322ms)
+    ✔ status names it, and down stops it and frees the port (1829.005772ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1855.989742ms)
+  ✔ images (5633.258914ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (229.905464ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (7.92419ms)
+    ✖ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (169.144511ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (1070.812315ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (1696.806337ms)
+  ✖ image server (3176.732567ms)
+✖ uat-local-stack.sh (8874.043192ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9019.845503
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1439:5
+✖ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (169.144511ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  404 !== 200
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-47/tools/uatLocalStack.test.js:1443:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

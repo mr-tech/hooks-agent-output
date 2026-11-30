@@ -1,0 +1,37 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (1274.844182ms)
+  ✖ serve (1276.38435ms)
+✖ uat-local-stack.sh (1332.017689ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1405.204363
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1141:5
+✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (1274.844182ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^MemoryMax=3221225472$/m. Input:
+  
+  'RuntimeMaxUSec=4h\nMemoryMax=infinity\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-5/tools/uatLocalStack.test.js:1157:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'RuntimeMaxUSec=4h\nMemoryMax=infinity\n',
+    expected: /^MemoryMax=3221225472$/m,
+    operator: 'match',
+    diff: 'simple'
+  }

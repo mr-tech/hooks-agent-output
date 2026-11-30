@@ -1,0 +1,37 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ status names it, and down stops it and frees the port (1211.023553ms)
+  ✖ images (1211.565788ms)
+✖ uat-local-stack.sh (1272.869796ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1342.236898
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1343:5
+✖ status names it, and down stops it and frees the port (1211.023553ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^down: stopped images \(unit uls-images-3989627-1795995707-710511140\)$/m. Input:
+  
+  'down: no container named hooks-postgres-local\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-19/tools/uatLocalStack.test.js:1351:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 1)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'down: no container named hooks-postgres-local\n',
+    expected: /^down: stopped images \(unit uls-images-3989627-1795995707-710511140\)$/m,
+    operator: 'match',
+    diff: 'simple'
+  }

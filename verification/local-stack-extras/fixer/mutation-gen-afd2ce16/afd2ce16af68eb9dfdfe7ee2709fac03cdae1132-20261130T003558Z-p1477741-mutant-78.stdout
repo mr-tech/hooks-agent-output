@@ -1,0 +1,38 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1885.187277ms)
+    ✔ status names it, and down stops it and frees the port (1271.667098ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1197.608253ms)
+  ✔ images (4355.217226ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (63.365746ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (0.954751ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (56.299455ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (485.327449ms)
+    ✖ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (356.022591ms)
+  ✖ image server (963.649724ms)
+✖ uat-local-stack.sh (5389.042402ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5481.016629
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1477:5
+✖ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (356.022591ms)
+  AssertionError [ERR_ASSERTION]: port 65535 is refused as malformed
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-78/tools/uatLocalStack.test.js:1496:14)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 2,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

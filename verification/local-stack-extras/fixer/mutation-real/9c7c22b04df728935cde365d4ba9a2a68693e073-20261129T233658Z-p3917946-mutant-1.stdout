@@ -1,0 +1,38 @@
+▶ uat-local-stack.sh against real docker
+  ✖ a fresh up --seed on a real postgres:16 prints next id 900000000000002, and a reuse holding an id-1 message exits 1 and leaves the container as found (5747.26079ms)
+✖ uat-local-stack.sh against real docker (6383.340277ms)
+ℹ tests 1
+ℹ suites 1
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7055.092233
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1459:3
+✖ a fresh up --seed on a real postgres:16 prints next id 900000000000002, and a reuse holding an id-1 message exits 1 and leaves the container as found (5747.26079ms)
+  AssertionError [ERR_ASSERTION]: schema push: ok
+  message ids: next 900000000000002
+  container: uls-realtest-3924254-42025df1 ready at 127.0.0.1:41079
+  tables: 9
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-real-work/20261129T233658Z-p3917946/mutant-1/tools/uatLocalStack.test.js:1470:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,232 @@
+[
+ {
+  "id": "down-by-name",
+  "file": "tools/uat-local-stack.sh",
+  "old": "\"$DOCKER\" rm -fv \"$CID\" >/dev/null 2>&1 || fail \"docker rm failed\"",
+  "new": "\"$DOCKER\" rm -fv \"$NAME\" >/dev/null 2>&1 || fail \"docker rm failed\"",
+  "tests": [
+   "--test-name-pattern=stops and removes the tool's container",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "undo-stop-by-name",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if \"$DOCKER\" stop \"$CID\"",
+  "new": "if \"$DOCKER\" stop \"$NAME\"",
+  "tests": [
+   "--test-name-pattern=a container the call started is stopped again when the push fails",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-binds-all",
+  "file": "tools/uat-local-stack.sh",
+  "old": "dev -H 127.0.0.1 -p \"$SERVE_PORT\"",
+  "new": "dev -H 0.0.0.0 -p \"$SERVE_PORT\"",
+  "tests": [
+   "--test-name-pattern=serves the commit from an export",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-install-online",
+  "file": "tools/uat-local-stack.sh",
+  "old": "install --frozen-lockfile --offline --ignore-scripts)",
+  "new": "install --frozen-lockfile --ignore-scripts)",
+  "tests": [
+   "--test-name-pattern=serves the commit from an export",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-no-memory-cap",
+  "file": "tools/uat-local-stack.sh",
+  "old": "-p \"MemoryMax=$mem\" ",
+  "new": "",
+  "tests": [
+   "--test-name-pattern=serves the commit from an export",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-no-running-check",
+  "file": "tools/uat-local-stack.sh",
+  "old": "inspect && [ \"$LABELLED\" = 1 ] && [ \"$STATE\" = running ] || die \"the tool's container $NAME is not running; run up first\"",
+  "new": "inspect",
+  "tests": [
+   "--test-name-pattern=no container of the tool|container stopped",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-no-low-id-check",
+  "file": "tools/uat-local-stack.sh",
+  "old": "[ \"$low\" = 0 ] || die \"the tool's database holds message ids below $floor (count: ${low:-unread}); recreate it with down and up\"",
+  "new": "true",
+  "tests": [
+   "--test-name-pattern=a stored message id below the floor",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-no-next-id-check",
+  "file": "tools/uat-local-stack.sh",
+  "old": "[ \"$next\" -ge \"$floor\" ] || die \"the next message id is $next, inside production's range; run up first\"",
+  "new": "true",
+  "tests": [
+   "--test-name-pattern=a next message id inside production",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-no-port-check",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if port_open 127.0.0.1 \"$SERVE_PORT\"; then die",
+  "new": "if false; then die",
+  "tests": [
+   "--test-name-pattern=a served port another listener holds",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-undo-keeps-export",
+  "file": "tools/uat-local-stack.sh",
+  "old": "clear_serve_state && echo \"removed the export this call made\"",
+  "new": "echo \"removed the export this call made\"",
+  "tests": [
+   "--test-name-pattern=a failed install leaves no export|during the install",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-down-skipped",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  down_unit serve\n",
+  "new": "",
+  "tests": [
+   "--test-name-pattern=down stops the unit, ends the server",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-second-start",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if unit_active \"$u\"; then die \"$what is already running",
+  "new": "if false; then die \"$what is already running",
+  "tests": [
+   "--test-name-pattern=refuses a second serve",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "serve-leftover-kept",
+  "file": "tools/uat-local-stack.sh",
+  "old": "clear_serve_state || die \"a previous serve's export $SERVE_EXPORT could not be removed\"",
+  "new": "true",
+  "tests": [
+   "--test-name-pattern=ended on its own",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "env-file-mode",
+  "file": "tools/uat-local-stack.sh",
+  "old": "os.O_TRUNC, 0o600)",
+  "new": "os.O_TRUNC, 0o644)",
+  "tests": [
+   "--test-name-pattern=the served build reads",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "env-real-values",
+  "file": "tools/uat-local-stack.sh",
+  "old": "env = dict(DUMMY)",
+  "new": "env = dict(DUMMY)\nenv.update({k: v for k, v in found.items() if k in DUMMY})",
+  "tests": [
+   "--test-name-pattern=the served build reads",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "env-pusher-passed",
+  "file": "tools/uat-local-stack.sh",
+  "old": "\"DISCORD_URL\", \"DISCORD_BOT_TOKEN\"]",
+  "new": "\"DISCORD_URL\", \"DISCORD_BOT_TOKEN\", \"PUSHER_SECRET\"]",
+  "tests": [
+   "--test-name-pattern=the served build reads",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "env-redis-any-host",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if loopback(found.get(\"REDISHOST\", \"\")):",
+  "new": "if True:",
+  "tests": [
+   "--test-name-pattern=REDISHOST that is not loopback is not passed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "images-no-port-check",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if port_open 127.0.0.1 \"$IMAGES_PORT\"; then die",
+  "new": "if false; then die",
+  "tests": [
+   "--test-name-pattern=a port another listener holds, and a second start",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "images-down-skipped",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  down_unit images\n",
+  "new": "",
+  "tests": [
+   "--test-name-pattern=status names it, and down stops it",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "images-cacheable",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "'Cache-Control': 'no-store', ",
+  "new": "",
+  "tests": [
+   "--test-name-pattern=serves good, missing and delayed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "images-no-delay",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "setTimeout(send, r.delay)",
+  "new": "setTimeout(send, 0)",
+  "tests": [
+   "--test-name-pattern=serves good, missing and delayed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "images-404-as-200",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "  return { status: 404 };\n}",
+  "new": "  return { status: 200, name: 'x', delay: 0 };\n}",
+  "tests": [
+   "--test-name-pattern=serves good, missing and delayed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "listen-no-reject",
+  "file": "tools/uatLocalStack.test.js",
+  "old": "const listenOn = (server, p) => new Promise((resolve, reject) => {\n  server.once('error', reject);",
+  "new": "const listenOn = (server, p) => new Promise((resolve, reject) => {",
+  "tests": [
+   "--test-name-pattern=a listen on a port another listener holds",
+   "tools/uatLocalStack.test.js"
+  ]
+ }
+]

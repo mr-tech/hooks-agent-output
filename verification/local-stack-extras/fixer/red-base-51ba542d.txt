@@ -1,0 +1,1262 @@
+▶ uat-local-stack.sh
+  ▶ arguments
+    ✖ exits 2 for [], names the usage and touches nothing (31.544182ms)
+    ✖ exits 2 for ["bogus"], names the usage and touches nothing (20.750232ms)
+    ✖ exits 2 for ["up","--bogus"], names the usage and touches nothing (25.037806ms)
+    ✖ exits 2 for ["down","--seed"], names the usage and touches nothing (33.727311ms)
+    ✖ exits 2 for ["status","extra"], names the usage and touches nothing (19.073927ms)
+    ✖ exits 2 for ["up","up"], names the usage and touches nothing (16.72435ms)
+    ✖ exits 2 for ["up","--seed","--seed"], names the usage and touches nothing (19.36482ms)
+    ✖ -h prints the usage, exits 0 and touches nothing (20.092306ms)
+    ✖ --help prints the usage, exits 0 and touches nothing (26.135559ms)
+  ✖ arguments (214.450502ms)
+  ▶ AC-9.2 local only
+    ✔ refuses 0.0.0.0 with exit 2 before any docker, prisma or network act, and says "local only" (119.820522ms)
+    ✔ refuses 192.168.1.5 with exit 2 before any docker, prisma or network act, and says "local only" (119.863863ms)
+    ✔ refuses db.internal with exit 2 before any docker, prisma or network act, and says "local only" (126.206302ms)
+    ✔ refuses 10.0.0.7 with exit 2 before any docker, prisma or network act, and says "local only" (131.348447ms)
+    ✔ refuses railway.app with exit 2 before any docker, prisma or network act, and says "local only" (144.149563ms)
+    ✔ takes localhost as local: the verb proceeds to the docker act (47.137939ms)
+    ✔ takes [::1] as local: the verb proceeds to the docker act (54.845842ms)
+    ✔ takes 127.0.0.2 as local: the verb proceeds to the docker act (50.728431ms)
+    ✔ takes 127.0.0.1 as local: the verb proceeds to the docker act (44.401242ms)
+    ✖ takes localhost as local through up: the container is published on 127.0.0.1, and status then finds it there (146.387979ms)
+    ✖ takes [::1] as local through up: the container is published on [::1], and status then finds it there (153.252361ms)
+    ✖ takes 127.0.0.2 as local through up: the container is published on 127.0.0.2, and status then finds it there (136.712334ms)
+    ✔ a URL with no port takes 5432 (39.532591ms)
+    ✔ refuses a DATABASE_URL that cannot be parsed without echoing any part of it (31.092886ms)
+    ✔ refuses a URL that is not a postgres URL, or has no user, password or database (118.512839ms)
+    ✔ takes the last DATABASE_URL line, with an export prefix and single quotes read off (85.81874ms)
+    ✔ refuses a file with no DATABASE_URL line (26.759622ms)
+    ✔ reads the "# production"-labelled line of the real file shape: a loopback host there is taken, a remote host there is refused (66.870186ms)
+  ✖ AC-9.2 local only (1645.006739ms)
+  ▶ AC-9.1a up, by the state it finds
+    ✔ no container, port free: creates it labelled, publishes the URL host and port, passes the password by name, waits ready, pushes with --skip-generate and prints the count (77.45025ms)
+    ✔ never passes --accept-data-loss, and carries the password in no argv (85.125317ms)
+    ✔ up --seed on an empty container this call created applies seed.sql after the push (89.661432ms)
+    ✔ up on a container it creates: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (81.233225ms)
+    ✔ up --seed: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (99.613308ms)
+    ✖ up reusing the tool's running container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (46.749852ms)
+    ✖ up starting the tool's stopped container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (47.363111ms)
+    ✖ a reused database whose ids are already past the floor keeps counting from its own next id (42.837659ms)
+    ✖ the tool's container running: up reuses it (no run, no start), pushes and counts (44.989694ms)
+    ✔ the tool's container running: up --seed exits 2 before any act (no push, no seed, no mutation) (41.221878ms)
+    ✖ the tool's container stopped: up starts it, pushes and counts (44.136165ms)
+    ✔ the tool's container stopped: up --seed exits 2 without starting it (40.030432ms)
+    ✔ a container of that name without the tool's label: up exits 2 before any act and removes nothing (44.513217ms)
+    ✔ a container of that name without the tool's label: up --seed exits 2 before any act and removes nothing (41.409781ms)
+    ✔ the URL's port held by a stub listener, no container: up exits 2 and the prisma argv log is empty (74.31625ms)
+    ✔ the tool's container running but not publishing the URL's host and port: up exits 2 and the prisma argv log is empty (39.947858ms)
+    ✔ the tool's container stopped while a stub holds the port: up exits 2 without starting it (42.248985ms)
+  ✖ AC-9.1a up, by the state it finds (983.838546ms)
+  ▶ AC-9.5 a failed up leaves nothing it started
+    ✔ a container this call created is removed when the schema push fails, and the call reports it (73.095139ms)
+    ✔ a container this call created is removed when it never becomes ready (69.105726ms)
+    ✔ a container this call created is removed when the seed fails (88.701661ms)
+    ✔ a refused docker run leaves no container and reports the failure (75.157473ms)
+    ✖ a container the call only reused is left in place when the push fails (38.582698ms)
+    ✖ a container the call started is stopped again when the push fails (35.912715ms)
+    ✔ cleanup removes only a container carrying this call's label: one relabelled after run is left, and the call says so (65.474975ms)
+    ✖ the tool's stopped container that starts but does not publish the URL's host and port: up fails, stops it again and pushes nothing (36.932042ms)
+    ✔ an empty table count after the push fails the call, and the container it created is removed (82.697405ms)
+    ✔ a sequence move that fails fails the call before any table count, and the container it created is removed (76.994332ms)
+    ✔ a sequence read back inside production's range fails the call before any table count, and the container it created is removed (77.589371ms)
+    ✔ a sequence read back that is not a number fails the call before any table count, and the container it created is removed (80.487781ms)
+    ✔ a seed that leaves a message below the floor fails up --seed before the sequence move, and the container it created is removed (88.375365ms)
+    ✔ a seed whose low-id count is not a number fails up --seed before the sequence move, and the container it created is removed (89.348953ms)
+    ✖ up reusing the tool's running container that holds a message below the floor fails before the sequence move and leaves the container as found (40.44856ms)
+    ✖ up starting the tool's stopped container that holds a message below the floor fails before the sequence move and leaves the container as found (39.505936ms)
+    ✖ a sequence move that fails on a container the call started stops it again (40.0455ms)
+    ✖ a docker start that fails is named as that, exits 1, and has nothing to stop (38.279338ms)
+    ✖ cleanup stops a container it started only while it carries the label: one relabelled after start is left, and the call says so (37.236424ms)
+    ✖ every verb writes nothing in website, project-utils, the record or TMPDIR (306.438755ms)
+  ✖ AC-9.5 a failed up leaves nothing it started (1481.794818ms)
+  ▶ AC-9.3 status
+    ✖ no container: seven lines, each naming the missing piece, none reporting ready (37.634825ms)
+    ✖ a running, ready container with a redis that answers PING: the five stack lines read ready, the readiness taken by pg_isready inside the container (70.284735ms)
+    ✔ a running container that is not accepting connections: ready names it, tables are unknown (40.923714ms)
+    ✖ a stopped container is named stopped and not reported ready (40.35001ms)
+    ✖ a container without the tool's label is named as not the tool's (43.762928ms)
+    ✖ a running container of the tool's that does not publish the URL's host and port, with a stub holding the port, reads as another listener (46.218211ms)
+    ✔ a stub holding the port with no container reads as another listener (41.789116ms)
+    ✔ a redis that needs AUTH is answered with REDISPASSWORD sent, not by a bare PING (75.691537ms)
+    ✔ a redis that replies with an error is named as an error, not as no answer and not as ready (70.366693ms)
+    ✔ a REDISHOST that is not loopback is not contacted and is named (40.936459ms)
+    ✔ missing REDISHOST or REDISPORT is named, not reported ready (37.400331ms)
+    ✔ a redis that does not answer is named, not reported ready (37.742874ms)
+  ✖ AC-9.3 status (584.004436ms)
+  ▶ AC-9.4 down
+    ✖ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (40.254109ms)
+    ✔ refuses to remove a same-named container it did not label, with exit 2 (36.004909ms)
+    ✔ with no container, reports that and exits 0 without a removal (30.075895ms)
+  ✖ AC-9.4 down (106.522775ms)
+  ▶ AC-9.5 / CR-6, CR-7
+    ✔ a docker run that creates the container and then fails leaves none behind and says so (61.500547ms)
+    ✔ a docker run that creates the container and then fails removes it by the label value unique to the call, never by the name (124.916396ms)
+    ✔ a same-named, tool-labelled container another session created in the gap is left as found, and the call fails naming it (68.104395ms)
+    ✔ a docker run that succeeds and prints no id is found by the call's label, and removed when the push fails (70.642303ms)
+    ✔ text on the failed docker run's stdout that is not an id identifies nothing: another session's container is left as found (78.961522ms)
+    ✔ a removal docker refuses is not reported as done, is reported as left behind by id, and the container is still there (64.012002ms)
+    ✔ when one of two containers carrying the call's label is removed and the other refused, the refused one is named (72.3811ms)
+    ✖ a stop docker refuses is reported as left running, with the container named, and the call still fails (38.362593ms)
+    ✔ a lookup line that is not a container id is never handed to docker rm (70.261017ms)
+    ✔ a docker run that fails before creating anything reports no removal and removes nothing (71.418612ms)
+    ✔ a SIGTERM while docker run is in flight removes the container that call created, and says so (135.647208ms)
+    ✖ a SIGTERM while docker start is in flight stops the container that call started, and says so (10004.326077ms)
+    ✔ a SIGINT while docker run is in flight removes the container that call created, and says so (141.25486ms)
+    ✖ a SIGINT while docker start is in flight stops the container that call started, and says so (10019.074466ms)
+    ✔ a SIGHUP while docker run is in flight removes the container that call created, and says so (110.059689ms)
+    ✖ a SIGHUP while docker start is in flight stops the container that call started, and says so (10022.350567ms)
+    ✔ the poison docker on the children's PATH fires when the override is ignored, so the guard is observed to work (33.696231ms)
+  ✖ AC-9.5 / CR-6, CR-7 (31188.45626ms)
+  ▶ AC-9.1 prints no credential
+    ✔ across every verb, success and failure path, no output carries the password (either form) or the URL, and the fixture file does (485.442924ms)
+  ✔ AC-9.1 prints no credential (485.536364ms)
+  ▶ AC-9.1 prints no credential: each failure path of up
+    ✔ a non-loopback host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (27.686137ms)
+    ✔ a LAN host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (25.673759ms)
+    ✔ an unparsable URL: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (26.414166ms)
+    ✔ a URL with no scheme: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (25.892807ms)
+    ✔ a docker run that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (70.781574ms)
+    ✔ a docker run that creates and then fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (73.192097ms)
+    ✔ a docker run that meets another session's container: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (68.093892ms)
+    ✔ a schema push that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (69.387158ms)
+    ✔ a seed that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (69.659394ms)
+    ✔ a container that never becomes ready: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (67.605057ms)
+    ✔ an empty table count: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (85.479836ms)
+    ✔ a sequence move that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (79.383039ms)
+    ✔ a seed that leaves a message below the floor: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (76.197056ms)
+  ✔ AC-9.1 prints no credential: each failure path of up (766.2181ms)
+  ▶ listen helpers
+    ✔ a listen on a port another listener holds rejects with EADDRINUSE instead of hanging the file (1.243215ms)
+  ✔ listen helpers (1.341405ms)
+  ▶ serve
+    ✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (55.020007ms)
+    ✖ the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service (46.278522ms)
+    ✖ a REDISHOST that is not loopback is not passed: the served build gets the dummy redis (46.155376ms)
+    ✖ status names the served commit and URL, and down stops the unit, ends the server and removes the export (43.08372ms)
+    ✖ refuses with exit 2 and starts nothing: no container of the tool's (41.10626ms)
+    ✖ refuses with exit 2 and starts nothing: a same-named container without the tool's label (50.455977ms)
+    ✖ refuses with exit 2 and starts nothing: the tool's container stopped (49.13819ms)
+    ✖ refuses with exit 2 and starts nothing: the tool's container not publishing the URL's port (53.07733ms)
+    ✖ refuses with exit 2 and starts nothing: the tool's container not accepting connections (47.779164ms)
+    ✖ refuses with exit 2 and starts nothing: a stored message id below the floor (47.809199ms)
+    ✖ refuses with exit 2 and starts nothing: a next message id inside production's range (46.966437ms)
+    ✖ refuses with exit 2 and starts nothing: a next message id that cannot be read (47.311298ms)
+    ✖ refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo (50.120253ms)
+    ✖ refuses a second serve while one runs, naming it, and leaves the first serving (42.584127ms)
+    ✖ a failed install leaves no export and no unit, and exits 1 (47.331316ms)
+    ✖ a server that ends before it listens fails the call, and the unit and export are gone (43.830932ms)
+    ✖ a SIGTERM during the install removes the export that call made (10054.251711ms)
+    ✖ a SIGINT during the install removes the export that call made (10062.190756ms)
+    ✖ a SIGHUP during the install removes the export that call made (10053.553102ms)
+    ✖ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (41.900458ms)
+  ✖ serve (30971.393084ms)
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (34.978664ms)
+    ✖ status names it, and down stops it and frees the port (36.795087ms)
+    ✖ refuses with exit 2 a port another listener holds, and a second start while one runs (37.132798ms)
+  ✖ images (109.10336ms)
+  ▶ AC-8.8 / D-16 stubs are found whatever the temp path holds
+    ✔ with the fixture under a folder named with a colon, every docker and prisma the verbs run is the fixture stub (154.018337ms)
+  ✔ AC-8.8 / D-16 stubs are found whatever the temp path holds (154.948773ms)
+✖ uat-local-stack.sh (68772.53151ms)
+﹣ uat-local-stack.sh against real docker (0.064518ms) # opt in with ULS_REAL_DOCKER=1 where docker is present
+ℹ tests 135
+ℹ suites 15
+ℹ pass 76
+ℹ fail 59
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68846.984099
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for [], names the usage and touches nothing (31.544182ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: give a verb\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: give a verb\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for ["bogus"], names the usage and touches nothing (20.750232ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: unknown argument: bogus\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: bogus\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for ["up","--bogus"], names the usage and touches nothing (25.037806ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: unknown argument: --bogus\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: --bogus\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for ["down","--seed"], names the usage and touches nothing (33.727311ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: --seed belongs to up\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: --seed belongs to up\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for ["status","extra"], names the usage and touches nothing (19.073927ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: unknown argument: extra\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: extra\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for ["up","up"], names the usage and touches nothing (16.72435ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: unknown argument: up\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: up\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:325:7
+✖ exits 2 for ["up","--seed","--seed"], names the usage and touches nothing (19.36482ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'uat-local-stack: unknown argument: --seed\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:330:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: --seed\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:337:7
+✖ -h prints the usage, exits 0 and touches nothing (20.092306ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:342:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'usage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:337:7
+✖ --help prints the usage, exits 0 and touches nothing (26.135559ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/. Input:
+  
+  'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:342:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'usage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /uat-local-stack\.sh up \[--seed\] \| serve <sha> \| images \| status \| down/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:374:7
+✖ takes localhost as local through up: the container is published on 127.0.0.1, and status then finds it there (146.387979ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /container: running \(the tool's\)/. Input:
+  
+  "container: stubinspectedid, not the tool's (no label)\n" +
+    'listener: 127.0.0.1:39769 free\n' +
+    "ready: no (no running container of the tool's)\n" +
+    'tables: unknown (not ready)\n' +
+    'redis: 127.0.0.1:39770 no answer to PING\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:380:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "container: stubinspectedid, not the tool's (no label)\nlistener: 127.0.0.1:39769 free\nready: no (no running container of the tool's)\ntables: unknown (not ready)\nredis: 127.0.0.1:39770 no answer to PING\n",
+    expected: /container: running \(the tool's\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:374:7
+✖ takes [::1] as local through up: the container is published on [::1], and status then finds it there (153.252361ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /container: running \(the tool's\)/. Input:
+  
+  "container: stubinspectedid, not the tool's (no label)\n" +
+    'listener: [::1]:39909 free\n' +
+    "ready: no (no running container of the tool's)\n" +
+    'tables: unknown (not ready)\n' +
+    'redis: 127.0.0.1:39910 no answer to PING\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:380:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "container: stubinspectedid, not the tool's (no label)\nlistener: [::1]:39909 free\nready: no (no running container of the tool's)\ntables: unknown (not ready)\nredis: 127.0.0.1:39910 no answer to PING\n",
+    expected: /container: running \(the tool's\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:374:7
+✖ takes 127.0.0.2 as local through up: the container is published on 127.0.0.2, and status then finds it there (136.712334ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /container: running \(the tool's\)/. Input:
+  
+  "container: stubinspectedid, not the tool's (no label)\n" +
+    'listener: 127.0.0.2:36337 free\n' +
+    "ready: no (no running container of the tool's)\n" +
+    'tables: unknown (not ready)\n' +
+    'redis: 127.0.0.1:36338 no answer to PING\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:380:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "container: stubinspectedid, not the tool's (no label)\nlistener: 127.0.0.2:36337 free\nready: no (no running container of the tool's)\ntables: unknown (not ready)\nredis: 127.0.0.1:36338 no answer to PING\n",
+    expected: /container: running \(the tool's\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:481:7
+✖ up reusing the tool's running container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (46.749852ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:485:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:481:7
+✖ up starting the tool's stopped container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (47.363111ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:485:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:496:5
+✖ a reused database whose ids are already past the floor keeps counting from its own next id (42.837659ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:500:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:504:5
+✖ the tool's container running: up reuses it (no run, no start), pushes and counts (44.989694ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:508:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:525:5
+✖ the tool's container stopped: up starts it, pushes and counts (44.136165ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:529:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:627:5
+✖ a container the call only reused is left in place when the push fails (38.582698ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:632:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:637:5
+✖ a container the call started is stopped again when the push fails (35.912715ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'start',
+  -   'stop'
+  - ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:642:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'start', 'stop' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:656:5
+✖ the tool's stopped container that starts but does not publish the URL's host and port: up fails, stops it again and pushes nothing (36.932042ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:660:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:700:7
+✖ up reusing the tool's running container that holds a message below the floor fails before the sequence move and leaves the container as found (40.44856ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:704:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:700:7
+✖ up starting the tool's stopped container that holds a message below the floor fails before the sequence move and leaves the container as found (39.505936ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:704:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:713:5
+✖ a sequence move that fails on a container the call started stops it again (40.0455ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:717:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:721:5
+✖ a docker start that fails is named as that, exits 1, and has nothing to stop (38.279338ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:725:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:732:5
+✖ cleanup stops a container it started only while it carries the label: one relabelled after start is left, and the call says so (37.236424ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'start'
+  - ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:737:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'start' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:742:5
+✖ every verb writes nothing in website, project-utils, the record or TMPDIR (306.438755ms)
+  AssertionError [ERR_ASSERTION]: the verbs ran
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:748:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:756:5
+✖ no container: seven lines, each naming the missing piece, none reporting ready (37.634825ms)
+  AssertionError [ERR_ASSERTION]: container: no container named hooks-postgres-local
+  listener: 127.0.0.1:36437 free
+  ready: no (no running container of the tool's)
+  tables: unknown (not ready)
+  redis: 127.0.0.1:36438 no answer to PING
+  
+  
+  5 !== 7
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:761:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:774:5
+✖ a running, ready container with a redis that answers PING: the five stack lines read ready, the readiness taken by pg_isready inside the container (70.284735ms)
+  AssertionError [ERR_ASSERTION]: container: stubinspectedid, not the tool's (no label)
+  listener: 127.0.0.1:36711 held by another listener
+  ready: no (no running container of the tool's)
+  tables: unknown (not ready)
+  redis: 127.0.0.1:36379 answered PING
+  
+  
+  5 !== 7
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:783:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:804:5
+✖ a stopped container is named stopped and not reported ready (40.35001ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^container: exited \(the tool's\)$/. Input:
+  
+  "container: stubinspectedid, not the tool's (no label)"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:808:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "container: stubinspectedid, not the tool's (no label)",
+    expected: /^container: exited \(the tool's\)$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:812:5
+✖ a container without the tool's label is named as not the tool's (43.762928ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^container: running, not the tool's \(no label\)$/. Input:
+  
+  "container: stubinspectedid, not the tool's (no label)"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:818:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "container: stubinspectedid, not the tool's (no label)",
+    expected: /^container: running, not the tool's \(no label\)$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:824:5
+✖ a running container of the tool's that does not publish the URL's host and port, with a stub holding the port, reads as another listener (46.218211ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^container: running \(the tool's\)$/. Input:
+  
+  "container: stubinspectedid, not the tool's (no label)"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:830:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "container: stubinspectedid, not the tool's (no label)",
+    expected: /^container: running \(the tool's\)$/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:883:5
+✖ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (40.254109ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); not removed
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:887:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:984:5
+✖ a stop docker refuses is reported as left running, with the container named, and the call still fails (38.362593ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /container hooks-postgres-local could not be stopped \(docker stop failed\); it is left running/. Input:
+  
+  "uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed\n"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:990:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "uat-local-stack: a container named hooks-postgres-local exists and is not this tool's (no label); nothing was changed\n",
+    expected: /container hooks-postgres-local could not be stopped \(docker stop failed\); it is left running/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1020:7
+✖ a SIGTERM while docker start is in flight stops the container that call started, and says so (10004.326077ms)
+  Error: start.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1023:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1020:7
+✖ a SIGINT while docker start is in flight stops the container that call started, and says so (10019.074466ms)
+  Error: start.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1023:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1020:7
+✖ a SIGHUP while docker start is in flight stops the container that call started, and says so (10022.350567ms)
+  Error: start.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1023:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1141:5
+✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (55.020007ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: unknown argument: serve
+  usage: uat-local-stack.sh up [--seed] | down | status
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1145:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1162:5
+✖ the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service (46.278522ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: unknown argument: serve
+  usage: uat-local-stack.sh up [--seed] | down | status
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1165:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1185:5
+✖ a REDISHOST that is not loopback is not passed: the served build gets the dummy redis (46.155376ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: unknown argument: serve
+  usage: uat-local-stack.sh up [--seed] | down | status
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1189:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1195:5
+✖ status names the served commit and URL, and down stops the unit, ends the server and removes the export (43.08372ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1197:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: no container of the tool's (41.10626ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not running; run up first/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /not running; run up first/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: a same-named container without the tool's label (50.455977ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not running; run up first/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /not running; run up first/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: the tool's container stopped (49.13819ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not running; run up first/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /not running; run up first/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: the tool's container not publishing the URL's port (53.07733ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not publishing/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /not publishing/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: the tool's container not accepting connections (47.779164ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /not accepting connections/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /not accepting connections/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: a stored message id below the floor (47.809199ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /below 900000000000001/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /below 900000000000001/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: a next message id inside production's range (46.966437ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /next message id is 41/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /next message id is 41/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: a next message id that cannot be read (47.311298ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /could not be read/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1228:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /could not be read/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1236:5
+✖ refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo (50.120253ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /held by another listener/. Input:
+  
+  'uat-local-stack: unknown argument: serve\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1242:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: serve\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /held by another listener/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1251:5
+✖ refuses a second serve while one runs, naming it, and leaves the first serving (42.584127ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1253:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1262:5
+✖ a failed install leaves no export and no unit, and exits 1 (47.331316ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: unknown argument: serve
+  usage: uat-local-stack.sh up [--seed] | down | status
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1265:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1273:5
+✖ a server that ends before it listens fails the call, and the unit and export are gone (43.830932ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: unknown argument: serve
+  usage: uat-local-stack.sh up [--seed] | down | status
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1277:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1284:7
+✖ a SIGTERM during the install removes the export that call made (10054.251711ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1286:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1284:7
+✖ a SIGINT during the install removes the export that call made (10062.190756ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1286:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1284:7
+✖ a SIGHUP during the install removes the export that call made (10053.553102ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1286:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1293:5
+✖ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (41.900458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1295:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (34.978664ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: unknown argument: images
+  usage: uat-local-stack.sh up [--seed] | down | status
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1316:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1343:5
+✖ status names it, and down stops it and frees the port (36.795087ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1346:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1356:5
+✖ refuses with exit 2 a port another listener holds, and a second start while one runs (37.132798ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /held by another listener/. Input:
+  
+  'uat-local-stack: unknown argument: images\n' +
+    'usage: uat-local-stack.sh up [--seed] | down | status\n'
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-base/tools/uatLocalStack.test.js:1363:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uat-local-stack: unknown argument: images\nusage: uat-local-stack.sh up [--seed] | down | status\n',
+    expected: /held by another listener/,
+    operator: 'match',
+    diff: 'simple'
+  }

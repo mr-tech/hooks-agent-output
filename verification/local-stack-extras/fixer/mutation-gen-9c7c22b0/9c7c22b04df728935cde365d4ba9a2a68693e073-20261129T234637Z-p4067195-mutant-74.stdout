@@ -1,0 +1,15 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1904.800068ms)
+    ✔ status names it, and down stops it and frees the port (1382.216522ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1303.823958ms)
+  ✔ images (4591.735155ms)
+✔ uat-local-stack.sh (4663.404922ms)
+ℹ tests 3
+ℹ suites 2
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4751.056174

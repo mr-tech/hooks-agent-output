@@ -1,0 +1,41 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (1379.802172ms)
+  ✖ serve (1380.625903ms)
+✖ uat-local-stack.sh (1463.98561ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1543.232371
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1293:5
+✖ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (1379.802172ms)
+  AssertionError [ERR_ASSERTION]: serve: cleared what the ended unit uls-serve-3972195-1795995644-481623870 left
+  uat-local-stack: cannot make the export folder /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-13/.mutation-run/tmp/uls-BNeJ7p/stack-state/serve-export
+  removed the export this call made
+  mkdir: cannot create directory '/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-13/.mutation-run/tmp/uls-BNeJ7p/stack-state/serve-export': File exists
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-13/tools/uatLocalStack.test.js:1300:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 19)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

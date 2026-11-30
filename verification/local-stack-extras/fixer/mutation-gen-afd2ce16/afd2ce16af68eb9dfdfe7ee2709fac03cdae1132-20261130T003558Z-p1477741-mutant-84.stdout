@@ -1,0 +1,124 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1130.413378ms)
+    ✖ status names it, and down stops it and frees the port (1122.708819ms)
+    ✖ refuses with exit 2 a port another listener holds, and a second start while one runs (1159.846889ms)
+  ✖ images (3413.663624ms)
+  ▶ image server
+    ✖ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (31.532429ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (2.295065ms)
+    ✖ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (29.521876ms)
+    ✖ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (33.927385ms)
+    ✖ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (30.805604ms)
+  ✖ image server (128.511423ms)
+✖ uat-local-stack.sh (3613.404334ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3686.978723
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1130.413378ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: the images unit ended before it listened on 127.0.0.1:34867; its log is /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/.mutation-run/tmp/uls-YXGDnp/stack-state/images.log
+  stopped the unit this call started (uls-images-2255010-1796000451-129329652)
+  
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1316:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1343:5
+✖ status names it, and down stops it and frees the port (1122.708819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1346:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1356:5
+✖ refuses with exit 2 a port another listener holds, and a second start while one runs (1159.846889ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1367:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1405:5
+✖ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (31.532429ms)
+  Error: exited before it listened: 
+      at /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1386:54
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tools/uatLocalStack.test.js:1439:5
+✖ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (29.521876ms)
+  Error: exited before it listened: 
+      at /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1386:54
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tools/uatLocalStack.test.js:1460:5
+✖ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (33.927385ms)
+  Error: exited before it listened: 
+      at /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1386:54
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+test at tools/uatLocalStack.test.js:1477:5
+✖ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (30.805604ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^usage: node image-server\.js --port <n>/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T003558Z-p1477741/mutant-84/tools/uatLocalStack.test.js:1481:16)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /^usage: node image-server\.js --port <n>/,
+    operator: 'match',
+    diff: 'simple'
+  }

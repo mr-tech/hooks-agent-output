@@ -1,0 +1,41 @@
+▶ uat-local-stack.sh
+  ▶ AC-9.4 down
+    ✖ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (65.908019ms)
+  ✖ AC-9.4 down (66.433345ms)
+✖ uat-local-stack.sh (123.184481ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.443693
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:883:5
+✖ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (65.908019ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'rm -fv hooks-postgres-local'
+  -   'rm -fv stubinspectedid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-1/tools/uatLocalStack.test.js:889:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 5)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'rm -fv hooks-postgres-local' ],
+    expected: [ 'rm -fv stubinspectedid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

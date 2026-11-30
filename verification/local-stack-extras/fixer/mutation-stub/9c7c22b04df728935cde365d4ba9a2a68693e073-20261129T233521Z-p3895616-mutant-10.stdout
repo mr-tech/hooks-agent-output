@@ -1,0 +1,67 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ a failed install leaves no export and no unit, and exits 1 (205.719883ms)
+    ✖ a SIGTERM during the install removes the export that call made (10060.070259ms)
+    ✖ a SIGINT during the install removes the export that call made (10085.06564ms)
+    ✖ a SIGHUP during the install removes the export that call made (10074.666289ms)
+  ✖ serve (30426.958412ms)
+✖ uat-local-stack.sh (30492.085532ms)
+ℹ tests 4
+ℹ suites 2
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30556.60128
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1262:5
+✖ a failed install leaves no export and no unit, and exits 1 (205.719883ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:1268:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 14)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1284:7
+✖ a SIGTERM during the install removes the export that call made (10060.070259ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:1286:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1284:7
+✖ a SIGINT during the install removes the export that call made (10085.06564ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:1286:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1284:7
+✖ a SIGHUP during the install removes the export that call made (10074.666289ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:211:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:223:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-10/tools/uatLocalStack.test.js:1286:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)

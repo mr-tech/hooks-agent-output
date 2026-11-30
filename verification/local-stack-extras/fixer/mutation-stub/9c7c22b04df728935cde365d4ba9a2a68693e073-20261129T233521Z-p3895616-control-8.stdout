@@ -1,0 +1,16 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✔ a failed install leaves no export and no unit, and exits 1 (251.519802ms)
+    ✔ a SIGTERM during the install removes the export that call made (263.780563ms)
+    ✔ a SIGINT during the install removes the export that call made (242.265077ms)
+    ✔ a SIGHUP during the install removes the export that call made (245.988889ms)
+  ✔ serve (1004.927071ms)
+✔ uat-local-stack.sh (1081.556259ms)
+ℹ tests 4
+ℹ suites 2
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1162.811307

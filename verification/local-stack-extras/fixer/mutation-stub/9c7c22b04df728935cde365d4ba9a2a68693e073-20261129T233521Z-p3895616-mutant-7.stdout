@@ -1,0 +1,40 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ refuses with exit 2 and starts nothing: a stored message id below the floor (1279.04635ms)
+  ✖ serve (1280.251805ms)
+✖ uat-local-stack.sh (1374.372561ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1458.118733
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1223:7
+✖ refuses with exit 2 and starts nothing: a stored message id below the floor (1279.04635ms)
+  AssertionError [ERR_ASSERTION]: serve: exported 73d102ae72f4f8dcbd09b1d25de51cf47d9f5cc8
+  serve: installed (offline, frozen lockfile)
+  serve: 73d102ae72f4 at http://127.0.0.1:40347/ (unit uls-serve-3946955-1795995549-2204129373, memory cap 3G, log /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-7/.mutation-run/tmp/uls-5gMyQo/stack-state/serve.log)
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-7/tools/uatLocalStack.test.js:1227:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 9)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

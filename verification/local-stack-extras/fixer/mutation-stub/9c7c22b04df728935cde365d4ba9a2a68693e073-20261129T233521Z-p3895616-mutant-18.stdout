@@ -1,0 +1,38 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ refuses with exit 2 a port another listener holds, and a second start while one runs (121.458844ms)
+  ✖ images (121.992177ms)
+✖ uat-local-stack.sh (179.006721ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.892598
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1356:5
+✖ refuses with exit 2 a port another listener holds, and a second start while one runs (121.458844ms)
+  AssertionError [ERR_ASSERTION]: images: http://127.0.0.1:44855/ (good /good/<name>.png, 404 /missing/<name>.png, delayed /slow/<ms>/<name>.png; unit uls-images-3987671-1795995698-1228520542)
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-18/tools/uatLocalStack.test.js:1362:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

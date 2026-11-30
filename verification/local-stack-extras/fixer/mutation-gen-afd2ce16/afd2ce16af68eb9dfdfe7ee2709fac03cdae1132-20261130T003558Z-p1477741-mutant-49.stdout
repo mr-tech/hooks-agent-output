@@ -1,0 +1,50 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1178.891741ms)
+    ✔ status names it, and down stops it and frees the port (1328.887035ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1196.249472ms)
+  ✖ images (3705.006433ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (72.079204ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (0.979476ms)
+    ✖ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (60.786225ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (473.165014ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (513.853805ms)
+  ✖ image server (1121.84445ms)
+✖ uat-local-stack.sh (4898.925118ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4985.154282
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1178.891741ms)
+  [TypeError: fetch failed] {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7635:26)
+        at Socket.emit (node:events:520:35)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 51784, remoteAddress: '127.0.0.1', remotePort: 41289, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 363, bytesRead: 428 }
+    }
+  }
+
+test at tools/uatLocalStack.test.js:1439:5
+✖ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (60.786225ms)
+  [TypeError: fetch failed] {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7635:26)
+        at Socket.emit (node:events:520:35)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 37868, remoteAddress: '127.0.0.1', remotePort: 42411, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 179, bytesRead: 0 }
+    }
+  }

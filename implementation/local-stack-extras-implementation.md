@@ -2,9 +2,9 @@
 ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
-Status: Blocked
-Status-Detail: "Item 1 (serve) env path held on an owner-needing question sent to steering-hooks-cleanup: which env the served build reads (Pusher, CDN, Discord keys). Items 2-5 proceed meanwhile."
-Handoff-At: none
+Status: Active
+Status-Detail: "All five items built and handed to code review at afd2ce16; QA Phase 2 owed after it. serve's env per his selection (rulings 2026-11-29T23:26:31Z)."
+Handoff-At: afd2ce16 — repos=agent-output
 Origin-Chain: none
 ---
 
@@ -59,24 +59,213 @@ Instrument: reads of code and of `website/.env.local` key names, hosts and ports
 Rulings searched for a prior answer: `grep -n -i pusher` over `steering/hooks-cleanup-standing.md`, `steering/hooks-cleanup-rulings.md`
 and `steering/local-stack-extras-rulings.md`. None rules on a served build's env.
 
+### Env ruling
+
+Steering relayed his selection "Fake Pusher, keep sign-in" (option A): `steering/local-stack-extras-rulings.md`, block
+2026-11-29T23:26:31Z, commit `f90846d0`. The binding content is coded as stated:
+- Pusher, CDN and preview-image keys are dummies.
+- These five keys are passed from `.env.local` into the child, never printed: `NEXT_PUBLIC_DISCORD_CLIENT_ID`,
+  `DISCORD_CLIENT_SECRET`, `NEXTAUTH_SECRET`, `DISCORD_URL` and `DISCORD_BOT_TOKEN`. The four `REDIS*` keys are passed only when
+  `REDISHOST` is loopback, and otherwise get dummies.
+- `NEXTAUTH_URL` is the served URL.
+- `DATABASE_URL` is the tool's own database URL, which serve checks the tool's container publishes.
+
+The accepted limit is recorded in the usage header's consequence and in CLAUDE.md: an update save errors after its write.
+
 ## Change
 
-(Filled at handoff.)
+Files (record `master`, commits `9c7c22b0`, `5dae5ff7` and `afd2ce16` over base `51ba542d`; source tip `afd2ce16`):
+- `tools/uat-local-stack.sh` — new verbs `serve <sha>` and `images`, two more `status` lines, and `down` extended. Removal and stop
+  are now by the id `inspect` read. The `ULS_NAME` and `ULS_STATE` overrides are new, along with the tool-path and port overrides.
+  The review marker is set to `pending review at 51ba542d`.
+- `tools/uat-local-stack/image-server.js` — new: the fixture image server. Node, with no dependency.
+- `tools/uatLocalStack.test.js` — the stub reports a container id and the next message id. Ports are held from pick, and every
+  `listen` rejects on `error`. There are new `listen helpers`, `serve` and `images` cases, and the opt-in real-Docker `describe`.
+- `CLAUDE.md` § "Local builds of `website`" — only the paragraph naming the stack's verbs (line 249 at `01406df6`, now lines
+  249-253).
+
+Choices left to the fixer (determination, "Pipeline"), with reasons:
+
+| Choice | Made | Reason |
+|---|---|---|
+| Serve port | 3000 (`ULS_SERVE_PORT`) | `.env.local`'s `NEXTAUTH_URL` is `127.0.0.1:3000`, the origin the Discord app already knows, and the fixer-3 walks used 3000. A held port is refused. |
+| Image server: verb, port, URL | own verb `images`, port 8765 (`ULS_IMAGES_PORT`) | It needs no database and no build, so it is not tied to `up` or `serve`. 8765 is the port of the three hand-built servers (sweep §1(b)). |
+| How a walk learns a URL | the verb's last stdout line (`serve: <sha12> at <url> …`, `images: <url> …`), and the same in `status` lines 6-7 | One parseable line, and `status` reproduces it later without state knowledge. |
+| `status` lines | `serve: not running` / `serve: <sha12> at <url> (unit <u>)` / `serve: unit <u> has ended; down clears what it left`; `images:` likewise | Seven lines in fixed order. The five existing lines are unchanged. |
+| Opt-in switch | `ULS_REAL_DOCKER=1`, and `docker info` must exit 0 | The tool's override prefix. Without both, the `describe` is skipped. |
+| Lifecycle | a transient systemd user unit per call, `uls-serve-<pid>-<time>-<rand>` / `uls-images-…`, with `--collect`, `MemoryMax` (3G serve, 256M images), `TasksMax` and `RuntimeMaxSec` 4 h; stdout and stderr appended to `<state>/<verb>.log` | `systemctl stop` ends the whole cgroup (every `next dev` worker). The unit name is unique to the call, as the per-call container label is, so stopping it never acts on a name another session holds (item 5's class). The caps meet "under a memory cap" and the lifecycle cap rule. |
+| Env file | `<state>/serve.env`, mode 600, read by the unit's `EnvironmentFile=`, removed by `down` | Values never enter an argv (`ps`, `systemctl show`). The user manager's environment carries no app key (`systemctl --user show-environment`, key names read), and website tracks no `.env*` file (`git ls-files`), so the build sees only this file's keys and the manager's. |
+| State and export | `~/.cache/uat-local-stack/<name>/` (`ULS_STATE`); export at `serve-export/` | It is outside every repository and off tmpfs. One serve per container name. |
+| `next dev` form | `node <export>/node_modules/next/dist/bin/next dev -H 127.0.0.1 -p <port>` (`ULS_NEXT` for the test), default bundler | This is website's own `start` script, `next dev`. The export has its own install, so research row 106's symlinked-`node_modules` Turbopack panic does not apply. Whether it holds is shown by the real run below. |
+| Refusals | a sha that is not a commit; a unit already active; a container that is not the tool's running, publishing and ready one; any id below the floor; next id below 900000000000001 (`case when is_called …` on the sequence); a held served port | These are the determination's item 1 properties, checked before any act (exit 2). |
+
+Behaviours preserved or relied on, each with the test that fails without it:
+- Every existing `up`/`status`/`down` guard. The 111 existing cases all still pass.
+- `down`'s refusal of an unlabelled same-named container.
+- The credential non-printing of every verb. It is extended to `serve`'s planted keys.
+- `pg-test-driver.js` was read first and is not reused. It stages a website vitest run and exports nothing, so it does not fit a test
+  of this shell tool. Its by-id removal and stale-container pattern are mirrored in the real-Docker case.
+
+`~/.claude/agent-skills/stage-procedures/agent-browser.md:13` names only `up`, and `serve` does not falsify it, so nothing goes to
+steering for an inbox entry.
+
+Observed, not absorbed: `publishes`, `pg_ready`, `psql_value` and the seed still address the container by name. These are execs and
+reads, not the removals and stops item 5's handoff names. Recorded here as a residue for the reviewer.
 
 ## Test
 
-(Filled at handoff.)
+The brief negates "a red test for the defect" because there is no defect. Each behaviour is a spec-form case seen red, by one of two
+instruments, both run on committed SHAs:
+
+- **Red at base.** The new test file at `9c7c22b0`, run against the base tool `51ba542d`, in a `git archive` export:
+  `verification/local-stack-extras/fixer/red-base-51ba542d.txt`. 135 tests, 59 fail, exit 1. Every new `serve`, `images` and
+  seven-line `status` case fails, and so do the id-argv cases of `down` and `undo`. Some existing cases fail as well, because the base
+  tool misparses the stub's id-first inspect line. The per-behaviour controls below are therefore the evidence of discrimination, and
+  this run shows only that the behaviours are absent at base.
+- **Negative controls** (one hand change each, through `mutation-run.py` on `9c7c22b0`, each run in its own export):
+  - Stub suite: `mutants-stub.json`, results in `mutation-stub/`. 23 of 23 killed, and all 17 controls `fail 0`.
+  - Real Docker (`--env ULS_REAL_DOCKER=1`): `mutants-real.json`, results in `mutation-real/`. 2 of 2 killed. The control ran the
+    case unskipped (`pass 1`, `skipped 0`).
+
+| Control | Behaviour removed | Case that went red |
+|---|---|---|
+| down-by-name | `down` removes by the id `inspect` read (item 5) | stops and removes the tool's container … |
+| undo-stop-by-name | `undo` stops by that id (item 5) | a container the call started is stopped again when the push fails |
+| serve-binds-all | `-H 127.0.0.1` | serves the commit from an export … |
+| serve-install-online | `--offline` in the install | same |
+| serve-no-memory-cap | `MemoryMax` on the unit | same |
+| serve-no-running-check | refusal unless the tool's container runs | refuses …: no container of the tool's / the tool's container stopped |
+| serve-no-low-id-check | refusal on a stored id below the floor | refuses …: a stored message id below the floor |
+| serve-no-next-id-check | refusal on a next id below 900000000000001 | refuses …: a next message id inside production's range |
+| serve-no-port-check | refusal on a held served port | refuses … a served port another listener holds … |
+| serve-undo-keeps-export | the undo's export removal | a failed install leaves no export …; a SIG* during the install … |
+| serve-down-skipped | `down` stopping serve | status names the served commit …, and down stops the unit … |
+| serve-second-start | refusal of a second serve | refuses a second serve while one runs … |
+| serve-leftover-kept | clearing an ended unit's leftovers | a unit that ended on its own is reported as ended … |
+| env-file-mode | mode 600 on the env file | the served build reads … |
+| env-real-values | dummies for every non-passed key | same |
+| env-pusher-passed | Pusher kept off the passed list (the ruling) | same |
+| env-redis-any-host | redis passed only when `REDISHOST` is loopback | a REDISHOST that is not loopback is not passed … |
+| images-no-port-check | refusal on a held images port | refuses with exit 2 a port another listener holds, and a second start … |
+| images-down-skipped | `down` stopping images | status names it, and down stops it and frees the port |
+| images-cacheable | `Cache-Control: no-store` | serves good, missing and delayed paths … |
+| images-no-delay | the per-path delay | same |
+| images-404-as-200 | 404 for every other path | same |
+| listen-no-reject | `listenOn` rejecting on `error` (item 4) | a listen on a port another listener holds rejects …. Killed at the runner's 120 s timeout: without the rejection the file hangs, which is the handoff's own falsity signature. |
+| up-no-low-id-check (real) | `up`'s refusal of a reused database holding a low id | the real-Docker case (reuse exited 0, expected 1) |
+| up-floor-moved (real) | `up`'s sequence floor | the real-Docker case (`next 900000000000005`, expected `…002`) |
+
+Seen red at the base run only (no separate control): the `status` line count and order. Without the two new lines, the
+seven-line assertions fail at base.
+
+**Generated mutants.** The diff adds more than 20 production JS lines (`image-server.js`). `node ~/.claude/tools/mutant-gen.js --range
+51ba542d..9c7c22b0` wrote 86 mutants, all in `image-server.js`, to `mutants-gen.json`. Each round was run through `mutation-run.py`
+against the image cases:
+
+| SHA | Killed | Results | What changed before the next round |
+|---|---|---|---|
+| `9c7c22b0` | 38 of 86 | `mutation-gen-9c7c22b0/` | Survivors in the PNG encoding (chunk lengths, CRCs, IHDR fields, row layout), the route edges, HEAD and non-GET methods, and the command line. Closed by five cases in `describe('image server')`: the PNG decodes, the route table, HEAD and methods, signals and loopback, the command line. Commit `5dae5ff7`. |
+| `5dae5ff7` | 77 of 86 | `mutation-gen-5dae5ff7/` | `85:>`, port 65535 refused. Closed by a 65535 case. Commit `afd2ce16`. |
+| `afd2ce16` | 78 of 86 | `mutation-gen-afd2ce16/` | Final. |
+
+The 8 survivors at `afd2ce16`, dispositioned:
+- `31:num`, `32:num:2`, `32:num:3`, `33:num`, `33:num:2`: the colour hash's constants and shifts. The usage promises only a
+  colour that "follows <name>". The decode case drives `a`, `b` and `longer-name.1`, and the GET case asserts that `a` and `b`
+  differ, which holds under each mutant. Residue: no property is owed for the exact colours. These are not called equivalent.
+- `59:num` (`{ status: 405 }` for a non-GET method): equivalent. The handler writes 404 for every route whose status is not 200
+  (lines 60-61). The HEAD-and-methods case drove POST, PUT and DELETE under the mutant, and they answered 404.
+- `70:if-false` and `70:num`: a delay-0 route goes through `setTimeout(send, 0)` instead of being sent at once, and under `num` a
+  1 ms route is sent at once. Driven by `/good/*` and `/slow/0/*` in the GET and route cases. Residue: a timing difference of under
+  1 ms that no walk observes. Not called equivalent.
+
+**Green.** At the source tip `afd2ce16`, in a `git archive` export:
+- `green-afd2ce16-default.txt`: 140/140, exit 0. The real-Docker `describe` is skipped and is not counted.
+- `green-afd2ce16-real-docker.txt` (`ULS_REAL_DOCKER=1`): 141/141, exit 0.
+
+The same runs at `9c7c22b0`, before the image-server cases, gave 135/135 and 136/136 (`green-9c7c22b0-*.txt`).
+- `real-docker-working-tree.txt`: the opt-in case alone, pass, run before the commit.
+
+**Item 3 properties.**
+- Own name, port and env file: `ULS_NAME=uls-realtest-<pid>-<rand>`, a picked port, and an env file in its own temp folder.
+- `hooks-postgres-local` untouched: the case asserts its inspect line (or `absent`) is identical before and after.
+- Removal also when killed: SIGTERM, SIGINT and SIGHUP handlers and an `exit` handler remove the container by id, then re-raise the
+  signal. A SIGKILL cannot be caught. That residue is covered at the next run's start: a container named `uls-realtest-<pid>-…`
+  whose pid is dead is removed by id. This kill path is argued from code and was not run.
+- The port pick is a pick-and-release. A clash there makes the tool refuse (exit 2) or `docker run` fail (exit 1), and cannot hang
+  the file, because the suite never listens on that port.
+
+**Item 4.** Every port the suite listens on is held from pick: `holdPort` listens on 0 and re-points the env file to that port, and
+the redis stub listens on 0 and reports its port. Every `listen` goes through `listenOn`, which rejects on `error`. `free` remains
+only for ports the suite never listens on (written into env files), and it too rejects on `error`. Residue, named: the one-run
+falsity signature with a foreign listener on a `free` port was not run separately. `free` ports are never listened on by the suite,
+so a clash there changes one case's tool output and cannot hang the file.
+
+**Lifetimes.** Two things with a lifetime are added: the serve unit and its export, and the images unit.
+
+| Exit between acquire and release | Disposition | Case shown red with the release removed |
+|---|---|---|
+| serve: `fail` after the export folder is made (archive, env file or install fails) | `undo` removes the export (`EXPORT_BEGUN`) | a failed install … (serve-undo-keeps-export) |
+| serve: SIGTERM, SIGINT or SIGHUP during the install | trap → `finish` → `undo` removes the export | a SIG* during the install … (serve-undo-keeps-export) |
+| serve: the unit ends before it listens | `undo` stops the unit (`UNIT_BEGUN`, already gone) and removes the export | a server that ends before it listens … |
+| serve: success | the unit and export stay until `down`, which stops by the unit name unique to the call and removes the export | status names the served commit …, and down stops … (serve-down-skipped) |
+| serve: the unit ends on its own (`RuntimeMaxSec`, crash) | status says ended. The next `serve`, or `down`, clears the export | a unit that ended on its own … (serve-leftover-kept) |
+| images: success | stays until `down` | status names it, and down stops it … (images-down-skipped) |
+| images: `fail` while waiting to listen | `undo` stops the unit and clears its state | not given its own control. It shares the `UNIT_BEGUN` path with serve. |
+
+No `await` sits between a read and a guarded write. In the shell, the check-then-act gaps are the ones item 5 names (bounded by id)
+and the port checks (a clash fails the start, which the undo covers).
+
+**Declined work.** `serve` and `images` refuse (exit 2) and queue nothing. The walk re-runs after `down` or `up`, as the message says.
 
 ## Verification
 
-(Filled at handoff.)
+- **Existing tests.** The base suite by the same command, `node --test tools/uatLocalStack.test.js` in an export of `51ba542d`
+  (`base-51ba542d-default.txt`): 111/111, exit 0. At `afd2ce16`: 140/140, exit 0, of which the 111 are unchanged in name and pass. There are 29 new cases (141 with the opt-in).
+  The other record suites (`recordEntrypoints`, `pgTestDriver`, `walkHarness`, `websiteDependencyAudit`) do not import or spawn the
+  changed files (sweep §3, executable callers).
+- **Build.** No build: the record has no package and no build step. Syntax: `bash -n tools/uat-local-stack.sh`, `node --check` on
+  both JS files, all ok.
+- **Lint.** The record has no eslint config and no lint script (`ls -d eslint.config.* .eslintrc* package.json` finds none), and no
+  `shellcheck` is installed. Unchecked.
+- **Convention check.** `node ~/.claude/tools/convention-check.js /usr/local/bin/hooks/agent-output --since=51ba542d`: 0 FAIL,
+  0 CANDIDATE. Every changed file is SKIP, so nothing is checked: the JS files are "under a record repository — exempt from every
+  check", and the `.sh` is outside the examined set. The new test titles carry no ID token by a read of them.
+- **Real `serve` of website** (`real-serve.sh 9c7c22b0 4dcbf7d …`, output in `real-serve-9c7c22b0/`). It uses its own container
+  name and ports, an env file with only `DATABASE_URL` and a non-answering redis, and the other keys dummy. It settles three of the
+  determination's "Not checked" items for `4dcbf7d`:
+  - the offline frozen install succeeds from this box's store (`serve` took 7 s in all);
+  - `next dev` (Turbopack) listens on `127.0.0.1:<port>` alone (`ss -ltn`);
+  - the first page answered 200 in 8.0 s, at `MemoryCurrent` 1.21 GB under the 3 GB cap.
+
+  `images` served good (200, image/png), missing (404) and `/slow/1500/` (200 after 1.50 s). `down` left no unit, listener,
+  container or export. The captures carry no planted password (`grep -c` 0 in each). Discord sign-in and the seed's content remain
+  unchecked.
+- **Background runs this session.** All were removed by the runs that started them. `systemctl --user list-units 'uls-*'` and
+  `docker ps -a` are empty after each run. One exception: the `serve-second-start` mutant left a unit, because its mutated tool
+  overwrote the first unit's record. I stopped it by its name, after reading its command line under my mutation work folder. It
+  cannot occur with the unmutated tool, which refuses the second serve.
+
+## User-visible flows
+
+None. This is a record tool for agents' walks: no product surface changes, and no `website` file is touched.
 
 ## Handoff
 
-(Filled at handoff.)
+- **SHA:** `afd2ce16` (record `master`; source tip). The record documents and captures follow it in the record commit that carries
+  this section.
+- **Reviews:** `code-reviewer-local-stack-extras`, at `afd2ce16`, then `qa-local-stack-extras` (QA Phase 2: the diff adds more than
+  20 production lines, 269 lines added to the `.sh` and 101 in `image-server.js`, by `git diff --numstat 51ba542d afd2ce16`; these counts include comment and blank lines). Each is a session steering starts. Steering is sent
+  the spawn cue, since no reviewer is live (brief).
+- **Merges:** none to make. The work is already on the record's `master`. The push is devops's at release, and it deploys nothing,
+  because the record has no workflows (determination). No owner release approval is taken.
+- **Review markers:** `tools/uat-local-stack.sh` and `tools/uat-local-stack/image-server.js` carry `pending review at 51ba542d`
+  until QA Phase 2's verdict.
+- **Handoffs of items 4 and 5:** Status-Detail and changelog written, and both stay `Open` until QA Phase 2. Item 4's adequacy is
+  QA's (determination).
 
 ## Changelog
 
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-29T23:22 | fixer-local-stack-extras | Created. Entry conditions recorded. Env reads recorded, and the served build's env choice sent to steering-hooks-cleanup as owner-needing. |
+| 2026-11-30T01:03 | fixer-local-stack-extras | Built after his selection (rulings 2026-11-29T23:26:31Z): source at `9c7c22b0`, `5dae5ff7` and `afd2ce16`. Red at base, 25 negative controls and three generated-mutant rounds recorded; real serve and real-Docker runs recorded; handed to code review at `afd2ce16`. Status Active. |

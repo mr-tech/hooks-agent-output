@@ -1,0 +1,92 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1183.917133ms)
+    ✔ status names it, and down stops it and frees the port (1258.143422ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1184.911438ms)
+  ✖ images (3627.761959ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (65.898203ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (0.990328ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (57.786221ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (473.614176ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (360.797163ms)
+  ✔ image server (959.622778ms)
+✖ uat-local-stack.sh (4665.581641ms)
+ℹ tests 8
+ℹ suites 3
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4740.33459
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1183.917133ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+  
+  Buffer(223) [Uint8Array] [
+    137,
+    80,
+    78,
+    71,
+    13,
+    10,
+    26,
+    10,
+    0,
+    0,
+    0,
+    13,
+    73,
+    72,
+    68,
+    82,
+    0,
+    0,
+    0,
+    96,
+    0,
+    0,
+    0,
+    96,
+    8,
+    2,
+    0,
+    0,
+    0,
+    109,
+    250,
+    224,
+    111,
+    0,
+    0,
+    0,
+    166,
+    73,
+    68,
+    65,
+    84,
+    120,
+    156,
+    237,
+    208,
+  ...
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-work/20261130T001005Z-p549614/mutant-11/tools/uatLocalStack.test.js:1326:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 11)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: <Buffer 89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52 00 00 00 60 00 00 00 60 08 02 00 00 00 6d fa e0 6f 00 00 00 a6 49 44 41 54 78 9c ed d0 41 0d 00 20 10 ... 173 more bytes>,
+    expected: <Buffer 89 50 4e 47 0d 0a 1a 0a 00 00 00 0d 49 48 44 52 00 00 00 60 00 00 00 60 08 02 00 00 00 6d fa e0 6f 00 00 00 a6 49 44 41 54 78 9c ed d0 41 0d 00 20 10 ... 173 more bytes>,
+    operator: 'notDeepStrictEqual',
+    diff: 'simple'
+  }

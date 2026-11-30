@@ -1,0 +1,847 @@
+{
+ "sha": "9c7c22b04df728935cde365d4ba9a2a68693e073",
+ "repo": "/usr/local/bin/hooks/agent-output",
+ "mutantsFile": "verification/local-stack-extras/fixer/mutants-stub.json",
+ "command": [
+  "node",
+  "--test"
+ ],
+ "env": {},
+ "deps": [],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 120.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "verification/local-stack-extras/fixer/mutants-stub.json",
+   "blob": "5dfb016d945dfb31703ac9bf49532966687af6ff"
+  }
+ ],
+ "controls": {
+  "[\"--test-name-pattern=stops and removes the tool's container\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-1",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-1.stderr",
+   "seconds": 0.29,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=stops and removes the tool's container",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a container the call started is stopped again when the push fails\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-2",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-2.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-2.stderr",
+   "seconds": 0.3,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=a container the call started is stopped again when the push fails",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=serves the commit from an export\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-3",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-3.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-3.stderr",
+   "seconds": 1.55,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=serves the commit from an export",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=no container of the tool|container stopped\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-4",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-4.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-4.stderr",
+   "seconds": 0.65,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 5,
+   "tests": [
+    "--test-name-pattern=no container of the tool|container stopped",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a stored message id below the floor\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-5",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-5.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-5.stderr",
+   "seconds": 0.36,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=a stored message id below the floor",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a next message id inside production\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-6",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-6.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-6.stderr",
+   "seconds": 0.35,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=a next message id inside production",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a served port another listener holds\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-7",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-7.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-7.stderr",
+   "seconds": 0.48,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=a served port another listener holds",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a failed install leaves no export|during the install\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-8",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-8.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-8.stderr",
+   "seconds": 1.25,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 4,
+   "tests": [
+    "--test-name-pattern=a failed install leaves no export|during the install",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=down stops the unit, ends the server\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-9",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-9.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-9.stderr",
+   "seconds": 1.69,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=down stops the unit, ends the server",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=refuses a second serve\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-10",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-10.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-10.stderr",
+   "seconds": 1.46,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=refuses a second serve",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=ended on its own\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-11",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-11.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-11.stderr",
+   "seconds": 2.67,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=ended on its own",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=the served build reads\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-12",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-12.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-12.stderr",
+   "seconds": 1.46,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=the served build reads",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=REDISHOST that is not loopback is not passed\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-13",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-13.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-13.stderr",
+   "seconds": 1.51,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=REDISHOST that is not loopback is not passed",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a port another listener holds, and a second start\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-14",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-14.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-14.stderr",
+   "seconds": 1.4,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=a port another listener holds, and a second start",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=status names it, and down stops it\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-15",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-15.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-15.stderr",
+   "seconds": 1.51,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=status names it, and down stops it",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=serves good, missing and delayed\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-16",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-16.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-16.stderr",
+   "seconds": 2.11,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=serves good, missing and delayed",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  },
+  "[\"--test-name-pattern=a listen on a port another listener holds\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-17",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-17.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-control-17.stderr",
+   "seconds": 0.21,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 1,
+   "tests": [
+    "--test-name-pattern=a listen on a port another listener holds",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "down-by-name",
+   "run": "mutant-1",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=stops and removes the tool's container",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 0.27,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-1.stderr"
+  },
+  {
+   "id": "undo-stop-by-name",
+   "run": "mutant-2",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=a container the call started is stopped again when the push fails",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "a container the call started is stopped again when the push fails"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 0.28,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-2.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-2.stderr"
+  },
+  {
+   "id": "serve-binds-all",
+   "run": "mutant-3",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=serves the commit from an export",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.47,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-3.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-3.stderr"
+  },
+  {
+   "id": "serve-install-online",
+   "run": "mutant-4",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=serves the commit from an export",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.5,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-4.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-4.stderr"
+  },
+  {
+   "id": "serve-no-memory-cap",
+   "run": "mutant-5",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=serves the commit from an export",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.47,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-5.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-5.stderr"
+  },
+  {
+   "id": "serve-no-running-check",
+   "run": "mutant-6",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=no container of the tool|container stopped",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 5,
+   "control_tests_run": 5,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2 and starts nothing: no container of the tool's",
+    "refuses with exit 2 and starts nothing: the tool's container stopped"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.7,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-6.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-6.stderr"
+  },
+  {
+   "id": "serve-no-low-id-check",
+   "run": "mutant-7",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=a stored message id below the floor",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2 and starts nothing: a stored message id below the floor"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.55,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-7.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-7.stderr"
+  },
+  {
+   "id": "serve-no-next-id-check",
+   "run": "mutant-8",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=a next message id inside production",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2 and starts nothing: a next message id inside production's range"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.43,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-8.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-8.stderr"
+  },
+  {
+   "id": "serve-no-port-check",
+   "run": "mutant-9",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=a served port another listener holds",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 0.53,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-9.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-9.stderr"
+  },
+  {
+   "id": "serve-undo-keeps-export",
+   "run": "mutant-10",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=a failed install leaves no export|during the install",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 4,
+   "control_tests_run": 4,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "a failed install leaves no export and no unit, and exits 1",
+    "a SIGTERM during the install removes the export that call made",
+    "a SIGINT during the install removes the export that call made",
+    "a SIGHUP during the install removes the export that call made"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 30.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-10.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-10.stderr"
+  },
+  {
+   "id": "serve-down-skipped",
+   "run": "mutant-11",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=down stops the unit, ends the server",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "status names the served commit and URL, and down stops the unit, ends the server and removes the export"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.55,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-11.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-11.stderr"
+  },
+  {
+   "id": "serve-second-start",
+   "run": "mutant-12",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=refuses a second serve",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses a second serve while one runs, naming it, and leaves the first serving"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 2.61,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-12.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-12.stderr"
+  },
+  {
+   "id": "serve-leftover-kept",
+   "run": "mutant-13",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=ended on its own",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "a unit that ended on its own is reported as ended, and the next serve clears what it left and serves"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.62,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-13.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-13.stderr"
+  },
+  {
+   "id": "env-file-mode",
+   "run": "mutant-14",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=the served build reads",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.41,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-14.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-14.stderr"
+  },
+  {
+   "id": "env-real-values",
+   "run": "mutant-15",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=the served build reads",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.45,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-15.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-15.stderr"
+  },
+  {
+   "id": "env-pusher-passed",
+   "run": "mutant-16",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=the served build reads",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.44,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-16.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-16.stderr"
+  },
+  {
+   "id": "env-redis-any-host",
+   "run": "mutant-17",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=REDISHOST that is not loopback is not passed",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "a REDISHOST that is not loopback is not passed: the served build gets the dummy redis"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.47,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-17.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-17.stderr"
+  },
+  {
+   "id": "images-no-port-check",
+   "run": "mutant-18",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=a port another listener holds, and a second start",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "refuses with exit 2 a port another listener holds, and a second start while one runs"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 0.32,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-18.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-18.stderr"
+  },
+  {
+   "id": "images-down-skipped",
+   "run": "mutant-19",
+   "file": "tools/uat-local-stack.sh",
+   "tests": [
+    "--test-name-pattern=status names it, and down stops it",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "status names it, and down stops it and frees the port"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.41,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-19.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-19.stderr"
+  },
+  {
+   "id": "images-cacheable",
+   "run": "mutant-20",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=serves good, missing and delayed",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.38,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-20.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-20.stderr"
+  },
+  {
+   "id": "images-no-delay",
+   "run": "mutant-21",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=serves good, missing and delayed",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.41,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-21.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-21.stderr"
+  },
+  {
+   "id": "images-404-as-200",
+   "run": "mutant-22",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=serves good, missing and delayed",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 1,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 1.41,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-22.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-22.stderr"
+  },
+  {
+   "id": "listen-no-reject",
+   "run": "mutant-23",
+   "file": "tools/uatLocalStack.test.js",
+   "tests": [
+    "--test-name-pattern=a listen on a port another listener holds",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {},
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": null,
+   "control_tests_run": 1,
+   "outcome": "KILLED",
+   "failing_titles": [
+    "a listen on a port another listener holds rejects with EADDRINUSE instead of hanging the file"
+   ],
+   "exit": -9,
+   "timedOut": true,
+   "seconds": 120.1,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-23.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-out/9c7c22b04df728935cde365d4ba9a2a68693e073-20261129T233521Z-p3895616-mutant-23.stderr"
+  }
+ ],
+ "score": "23 of 23 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-stub.json (blob 5dfb016d945dfb31703ac9bf49532966687af6ff))"
+}

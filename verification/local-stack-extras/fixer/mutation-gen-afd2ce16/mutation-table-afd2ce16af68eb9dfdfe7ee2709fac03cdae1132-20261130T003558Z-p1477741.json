@@ -1,0 +1,2620 @@
+{
+ "sha": "afd2ce16af68eb9dfdfe7ee2709fac03cdae1132",
+ "repo": "/usr/local/bin/hooks/agent-output",
+ "mutantsFile": "verification/local-stack-extras/fixer/mutants-gen-afd2ce16.json",
+ "command": [
+  "node",
+  "--test"
+ ],
+ "env": {},
+ "deps": [],
+ "protect": [],
+ "readonlyRoots": [],
+ "timeout": 90.0,
+ "instruments": [
+  {
+   "kind": "runner",
+   "path": "/home/dev/.claude/tools/mutation-run.py",
+   "blob": "b26916e7c0bf74ee49a69bb99eff2a627f6d9947"
+  },
+  {
+   "kind": "mutants",
+   "path": "verification/local-stack-extras/fixer/mutants-gen-afd2ce16.json",
+   "blob": "469b04e8e7028797d00ad6274389f02e846a7137"
+  }
+ ],
+ "controls": {
+  "[\"--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line\", \"tools/uatLocalStack.test.js\"]": {
+   "id": "control-1",
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-control-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-control-1.stderr",
+   "seconds": 7.63,
+   "exit": 0,
+   "timedOut": false,
+   "tests_run": 8,
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "passed": true
+  }
+ },
+ "mutants": [
+  {
+   "id": "image-server.js:8:num",
+   "run": "mutant-1",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 8,
+    "text": "const SIZE = 96;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 7.64,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-1.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-1.stderr"
+  },
+  {
+   "id": "image-server.js:9:num",
+   "run": "mutant-2",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 9,
+    "text": "const MAX_DELAY_MS = 60000;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 66.08,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-2.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-2.stderr"
+  },
+  {
+   "id": "image-server.js:22:num",
+   "run": "mutant-3",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 22,
+    "text": "const head = Buffer.alloc(8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.31,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-3.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-3.stderr"
+  },
+  {
+   "id": "image-server.js:23:num",
+   "run": "mutant-4",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 23,
+    "text": "head.writeUInt32BE(data.length, 0);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 6.06,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-4.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-4.stderr"
+  },
+  {
+   "id": "image-server.js:24:num",
+   "run": "mutant-5",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 24,
+    "text": "head.write(type, 4, 'ascii');"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.91,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-5.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-5.stderr"
+  },
+  {
+   "id": "image-server.js:25:num",
+   "run": "mutant-6",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 25,
+    "text": "const crc = Buffer.alloc(4);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.72,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-6.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-6.stderr"
+  },
+  {
+   "id": "image-server.js:26:num",
+   "run": "mutant-7",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 26,
+    "text": "crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), data])) >>> 0, 0);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.66,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-7.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-7.stderr"
+  },
+  {
+   "id": "image-server.js:26:num:2",
+   "run": "mutant-8",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 26,
+    "text": "crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), data])) >>> 0, 0);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.68,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-8.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-8.stderr"
+  },
+  {
+   "id": "image-server.js:26:num:3",
+   "run": "mutant-9",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 26,
+    "text": "crc.writeUInt32BE(zlib.crc32(Buffer.concat([head.subarray(4), data])) >>> 0, 0);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.66,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-9.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-9.stderr"
+  },
+  {
+   "id": "image-server.js:31:num",
+   "run": "mutant-10",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 31,
+    "text": "let h = 2166136261;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 5.67,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-10.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-10.stderr"
+  },
+  {
+   "id": "image-server.js:32:num",
+   "run": "mutant-11",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 32,
+    "text": "for (const ch of name) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.9,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-11.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-11.stderr"
+  },
+  {
+   "id": "image-server.js:32:num:2",
+   "run": "mutant-12",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 32,
+    "text": "for (const ch of name) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 5.71,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-12.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-12.stderr"
+  },
+  {
+   "id": "image-server.js:32:num:3",
+   "run": "mutant-13",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 32,
+    "text": "for (const ch of name) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 5.62,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-13.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-13.stderr"
+  },
+  {
+   "id": "image-server.js:33:num",
+   "run": "mutant-14",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 33,
+    "text": "const rgb = [h & 0xff, (h >>> 8) & 0xff, (h >>> 16) & 0xff];"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 5.67,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-14.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-14.stderr"
+  },
+  {
+   "id": "image-server.js:33:num:2",
+   "run": "mutant-15",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 33,
+    "text": "const rgb = [h & 0xff, (h >>> 8) & 0xff, (h >>> 16) & 0xff];"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 5.76,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-15.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-15.stderr"
+  },
+  {
+   "id": "image-server.js:34:num",
+   "run": "mutant-16",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 34,
+    "text": "const row = Buffer.alloc(1 + SIZE * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.85,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-16.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-16.stderr"
+  },
+  {
+   "id": "image-server.js:34:num:2",
+   "run": "mutant-17",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 34,
+    "text": "const row = Buffer.alloc(1 + SIZE * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.6,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-17.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-17.stderr"
+  },
+  {
+   "id": "image-server.js:35:num",
+   "run": "mutant-18",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 35,
+    "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.59,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-18.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-18.stderr"
+  },
+  {
+   "id": "image-server.js:35:<",
+   "run": "mutant-19",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "<",
+    "line": 35,
+    "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.46,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-19.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-19.stderr"
+  },
+  {
+   "id": "image-server.js:35:num:2",
+   "run": "mutant-20",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 35,
+    "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.57,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-20.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-20.stderr"
+  },
+  {
+   "id": "image-server.js:35:num:3",
+   "run": "mutant-21",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 35,
+    "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.43,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-21.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-21.stderr"
+  },
+  {
+   "id": "image-server.js:35:num:4",
+   "run": "mutant-22",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 35,
+    "text": "for (let x = 0; x < SIZE; x += 1) row.set(rgb, 1 + x * 3);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.5,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-22.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-22.stderr"
+  },
+  {
+   "id": "image-server.js:36:num",
+   "run": "mutant-23",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 36,
+    "text": "const ihdr = Buffer.alloc(13);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.54,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-23.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-23.stderr"
+  },
+  {
+   "id": "image-server.js:37:num",
+   "run": "mutant-24",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 37,
+    "text": "ihdr.writeUInt32BE(SIZE, 0);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.84,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-24.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-24.stderr"
+  },
+  {
+   "id": "image-server.js:38:num",
+   "run": "mutant-25",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 38,
+    "text": "ihdr.writeUInt32BE(SIZE, 4);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.86,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-25.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-25.stderr"
+  },
+  {
+   "id": "image-server.js:39:num",
+   "run": "mutant-26",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 39,
+    "text": "ihdr.set([8, 2, 0, 0, 0], 8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.6,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-26.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-26.stderr"
+  },
+  {
+   "id": "image-server.js:39:num:2",
+   "run": "mutant-27",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 39,
+    "text": "ihdr.set([8, 2, 0, 0, 0], 8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.71,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-27.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-27.stderr"
+  },
+  {
+   "id": "image-server.js:39:num:3",
+   "run": "mutant-28",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 39,
+    "text": "ihdr.set([8, 2, 0, 0, 0], 8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.58,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-28.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-28.stderr"
+  },
+  {
+   "id": "image-server.js:39:num:4",
+   "run": "mutant-29",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 39,
+    "text": "ihdr.set([8, 2, 0, 0, 0], 8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-29.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-29.stderr"
+  },
+  {
+   "id": "image-server.js:39:num:5",
+   "run": "mutant-30",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 39,
+    "text": "ihdr.set([8, 2, 0, 0, 0], 8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.52,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-30.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-30.stderr"
+  },
+  {
+   "id": "image-server.js:39:num:6",
+   "run": "mutant-31",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 39,
+    "text": "ihdr.set([8, 2, 0, 0, 0], 8);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.49,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-31.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-31.stderr"
+  },
+  {
+   "id": "image-server.js:44:num",
+   "run": "mutant-32",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 44,
+    "text": "chunk('IEND', Buffer.alloc(0)),"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.52,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-32.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-32.stderr"
+  },
+  {
+   "id": "image-server.js:50:if-false",
+   "run": "mutant-33",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 50,
+    "text": "if (good) return { status: 200, name: good[1], delay: 0 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.97,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-33.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-33.stderr"
+  },
+  {
+   "id": "image-server.js:50:num",
+   "run": "mutant-34",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 50,
+    "text": "if (good) return { status: 200, name: good[1], delay: 0 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.76,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-34.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-34.stderr"
+  },
+  {
+   "id": "image-server.js:50:num:2",
+   "run": "mutant-35",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 50,
+    "text": "if (good) return { status: 200, name: good[1], delay: 0 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.77,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-35.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-35.stderr"
+  },
+  {
+   "id": "image-server.js:50:num:3",
+   "run": "mutant-36",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 50,
+    "text": "if (good) return { status: 200, name: good[1], delay: 0 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.51,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-36.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-36.stderr"
+  },
+  {
+   "id": "image-server.js:52:if-false",
+   "run": "mutant-37",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.08,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-37.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-37.stderr"
+  },
+  {
+   "id": "image-server.js:52:&&",
+   "run": "mutant-38",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "&&",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.59,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-38.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-38.stderr"
+  },
+  {
+   "id": "image-server.js:52:num",
+   "run": "mutant-39",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.22,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-39.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-39.stderr"
+  },
+  {
+   "id": "image-server.js:52:<=",
+   "run": "mutant-40",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "<=",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 6.4,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-40.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-40.stderr"
+  },
+  {
+   "id": "image-server.js:52:num:2",
+   "run": "mutant-41",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.96,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-41.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-41.stderr"
+  },
+  {
+   "id": "image-server.js:52:num:3",
+   "run": "mutant-42",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.36,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-42.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-42.stderr"
+  },
+  {
+   "id": "image-server.js:52:num:4",
+   "run": "mutant-43",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 52,
+    "text": "if (slow && Number(slow[1]) <= MAX_DELAY_MS) return { status: 200, name: slow[2], delay: Number(slow[1]) };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.29,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-43.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-43.stderr"
+  },
+  {
+   "id": "image-server.js:53:num",
+   "run": "mutant-44",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 53,
+    "text": "return { status: 404 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 6.73,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-44.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-44.stderr"
+  },
+  {
+   "id": "image-server.js:59:===",
+   "run": "mutant-45",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 59,
+    "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.05,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-45.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-45.stderr"
+  },
+  {
+   "id": "image-server.js:59:||",
+   "run": "mutant-46",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 59,
+    "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 7.12,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-46.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-46.stderr"
+  },
+  {
+   "id": "image-server.js:59:===:2",
+   "run": "mutant-47",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 59,
+    "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 9.19,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-47.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-47.stderr"
+  },
+  {
+   "id": "image-server.js:59:num",
+   "run": "mutant-48",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 59,
+    "text": "const r = (req.method === 'GET' || req.method === 'HEAD') ? route(new URL(req.url, `http://${HOST}`).pathname) : { status: 404 };"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 7.08,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-48.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-48.stderr"
+  },
+  {
+   "id": "image-server.js:60:if-false",
+   "run": "mutant-49",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 60,
+    "text": "if (r.status !== 200) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.11,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-49.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-49.stderr"
+  },
+  {
+   "id": "image-server.js:60:!==",
+   "run": "mutant-50",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "!==",
+    "line": 60,
+    "text": "if (r.status !== 200) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.13,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-50.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-50.stderr"
+  },
+  {
+   "id": "image-server.js:60:num",
+   "run": "mutant-51",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 60,
+    "text": "if (r.status !== 200) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.39,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-51.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-51.stderr"
+  },
+  {
+   "id": "image-server.js:61:num",
+   "run": "mutant-52",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 61,
+    "text": "res.writeHead(404, { ...common, 'Content-Type': 'text/plain' });"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.97,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-52.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-52.stderr"
+  },
+  {
+   "id": "image-server.js:62:===",
+   "run": "mutant-53",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 62,
+    "text": "res.end(req.method === 'HEAD' ? undefined : 'not found\\n');"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 6.71,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-53.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-53.stderr"
+  },
+  {
+   "id": "image-server.js:67:num",
+   "run": "mutant-54",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 67,
+    "text": "res.writeHead(200, { ...common, 'Content-Type': 'image/png', 'Content-Length': body.length });"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-54.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-54.stderr"
+  },
+  {
+   "id": "image-server.js:68:===",
+   "run": "mutant-55",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 68,
+    "text": "res.end(req.method === 'HEAD' ? undefined : body);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 17.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-55.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-55.stderr"
+  },
+  {
+   "id": "image-server.js:70:if-false",
+   "run": "mutant-56",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 70,
+    "text": "if (r.delay === 0) { send(); return; }"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 6.64,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-56.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-56.stderr"
+  },
+  {
+   "id": "image-server.js:70:===",
+   "run": "mutant-57",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 70,
+    "text": "if (r.delay === 0) { send(); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.64,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-57.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-57.stderr"
+  },
+  {
+   "id": "image-server.js:70:num",
+   "run": "mutant-58",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 70,
+    "text": "if (r.delay === 0) { send(); return; }"
+   },
+   "controlPassed": true,
+   "killed": false,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "SURVIVED",
+   "exit": 0,
+   "timedOut": false,
+   "seconds": 5.61,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-58.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-58.stderr"
+  },
+  {
+   "id": "image-server.js:84:if-false",
+   "run": "mutant-59",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.24,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-59.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-59.stderr"
+  },
+  {
+   "id": "image-server.js:84:===",
+   "run": "mutant-60",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.3,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-60.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-60.stderr"
+  },
+  {
+   "id": "image-server.js:84:num",
+   "run": "mutant-61",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.28,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-61.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-61.stderr"
+  },
+  {
+   "id": "image-server.js:84:&&",
+   "run": "mutant-62",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "&&",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.34,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-62.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-62.stderr"
+  },
+  {
+   "id": "image-server.js:84:num:2",
+   "run": "mutant-63",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.25,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-63.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-63.stderr"
+  },
+  {
+   "id": "image-server.js:84:===:2",
+   "run": "mutant-64",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.28,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-64.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-64.stderr"
+  },
+  {
+   "id": "image-server.js:84:||",
+   "run": "mutant-65",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.23,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-65.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-65.stderr"
+  },
+  {
+   "id": "image-server.js:84:num:3",
+   "run": "mutant-66",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.33,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-66.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-66.stderr"
+  },
+  {
+   "id": "image-server.js:84:===:3",
+   "run": "mutant-67",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 84,
+    "text": "if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) { process.stdout.write(`${USAGE}\\n`); return; }"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.28,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-67.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-67.stderr"
+  },
+  {
+   "id": "image-server.js:85:if-false",
+   "run": "mutant-68",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-68.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-68.stderr"
+  },
+  {
+   "id": "image-server.js:85:!==",
+   "run": "mutant-69",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "!==",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.0,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-69.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-69.stderr"
+  },
+  {
+   "id": "image-server.js:85:num",
+   "run": "mutant-70",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 3.99,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-70.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-70.stderr"
+  },
+  {
+   "id": "image-server.js:85:||",
+   "run": "mutant-71",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.45,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-71.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-71.stderr"
+  },
+  {
+   "id": "image-server.js:85:num:2",
+   "run": "mutant-72",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.06,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-72.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-72.stderr"
+  },
+  {
+   "id": "image-server.js:85:!==:2",
+   "run": "mutant-73",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "!==",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 3.99,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-73.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-73.stderr"
+  },
+  {
+   "id": "image-server.js:85:||:2",
+   "run": "mutant-74",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.35,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-74.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-74.stderr"
+  },
+  {
+   "id": "image-server.js:85:num:3",
+   "run": "mutant-75",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.08,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-75.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-75.stderr"
+  },
+  {
+   "id": "image-server.js:85:||:3",
+   "run": "mutant-76",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "||",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.43,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-76.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-76.stderr"
+  },
+  {
+   "id": "image-server.js:85:num:4",
+   "run": "mutant-77",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.39,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-77.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-77.stderr"
+  },
+  {
+   "id": "image-server.js:85:>",
+   "run": "mutant-78",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": ">",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.61,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-78.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-78.stderr"
+  },
+  {
+   "id": "image-server.js:85:num:5",
+   "run": "mutant-79",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 85,
+    "text": "if (argv.length !== 2 || argv[0] !== '--port' || !/^[0-9]{1,5}$/.test(argv[1]) || Number(argv[1]) > 65535) {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.38,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-79.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-79.stderr"
+  },
+  {
+   "id": "image-server.js:87:num",
+   "run": "mutant-80",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 87,
+    "text": "process.exitCode = 2;"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.29,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-80.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-80.stderr"
+  },
+  {
+   "id": "image-server.js:90:num",
+   "run": "mutant-81",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 90,
+    "text": "serve(Number(argv[1])).then((server) => {"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 4.13,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-81.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-81.stderr"
+  },
+  {
+   "id": "image-server.js:92:num",
+   "run": "mutant-82",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 92,
+    "text": "for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(sig, () => { server.close(() => process.exit(0)); server.closeAllConnections(); });"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.32,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-82.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-82.stderr"
+  },
+  {
+   "id": "image-server.js:95:num",
+   "run": "mutant-83",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 95,
+    "text": "process.exit(1);"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 5.63,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-83.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-83.stderr"
+  },
+  {
+   "id": "image-server.js:99:if-false",
+   "run": "mutant-84",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "if-false",
+    "line": 99,
+    "text": "if (require.main === module) main(process.argv.slice(2));"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 3.76,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-84.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-84.stderr"
+  },
+  {
+   "id": "image-server.js:99:===",
+   "run": "mutant-85",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "===",
+    "line": 99,
+    "text": "if (require.main === module) main(process.argv.slice(2));"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 3.75,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-85.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-85.stderr"
+  },
+  {
+   "id": "image-server.js:99:num",
+   "run": "mutant-86",
+   "file": "tools/uat-local-stack/image-server.js",
+   "tests": [
+    "--test-name-pattern=^images$|^image server$|serves good, missing and delayed|status names it, and down stops it and frees|a port another listener holds, and a second start|every PNG decodes|routes: a good|HEAD answers|listens on 127|its command line",
+    "tools/uatLocalStack.test.js"
+   ],
+   "carried": {
+    "op": "num",
+    "line": 99,
+    "text": "if (require.main === module) main(process.argv.slice(2));"
+   },
+   "controlPassed": true,
+   "killed": true,
+   "applied": true,
+   "tests_run": 8,
+   "control_tests_run": 8,
+   "outcome": "KILLED",
+   "count": "checked",
+   "failing_titles": [
+    "serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last",
+    "status names it, and down stops it and frees the port",
+    "refuses with exit 2 a port another listener holds, and a second start while one runs",
+    "every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour",
+    "HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store",
+    "listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open",
+    "its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it"
+   ],
+   "exit": 1,
+   "timedOut": false,
+   "seconds": 3.78,
+   "stdout": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-86.stdout",
+   "stderr": "/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-gen-out/afd2ce16af68eb9dfdfe7ee2709fac03cdae1132-20261130T003558Z-p1477741-mutant-86.stderr"
+  }
+ ],
+ "score": "78 of 86 mutants killed (denominator: mutants whose suite started under a passing control, stillborn and aborted excluded; stillborn 0, not-applied 0, aborted 0, control-failed 0; mutants-gen-afd2ce16.json (blob 469b04e8e7028797d00ad6274389f02e846a7137))"
+}

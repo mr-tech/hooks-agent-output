@@ -1,0 +1,41 @@
+▶ uat-local-stack.sh
+  ▶ AC-9.5 a failed up leaves nothing it started
+    ✖ a container the call started is stopped again when the push fails (90.388983ms)
+  ✖ AC-9.5 a failed up leaves nothing it started (91.314802ms)
+✖ uat-local-stack.sh (147.883531ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 214.354995
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:637:5
+✖ a container the call started is stopped again when the push fails (90.388983ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stop hooks-postgres-local'
+  -   'stop stubinspectedid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-2/tools/uatLocalStack.test.js:644:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 5)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 3)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stop hooks-postgres-local' ],
+    expected: [ 'stop stubinspectedid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

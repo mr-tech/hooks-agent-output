@@ -1,0 +1,41 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ refuses a second serve while one runs, naming it, and leaves the first serving (2403.411506ms)
+  ✖ serve (2404.200577ms)
+✖ uat-local-stack.sh (2465.980029ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2537.638815
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1251:5
+✖ refuses a second serve while one runs, naming it, and leaves the first serving (2403.411506ms)
+  AssertionError [ERR_ASSERTION]: serve: cleared what the ended unit uls-serve-3968007-1795995632-2211210682 left
+  serve: exported b43eb93c65153b78ef43c39ccccd6bd2c53bcaa6
+  serve: installed (offline, frozen lockfile)
+  serve: b43eb93c6515 at http://127.0.0.1:35711/ (unit uls-serve-3968399-1795995633-210616907, memory cap 3G, log /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-12/.mutation-run/tmp/uls-IQUCvX/stack-state/serve.log)
+  
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-12/tools/uatLocalStack.test.js:1256:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 13)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

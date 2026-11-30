@@ -1,0 +1,30 @@
+▶ uat-local-stack.sh
+  ▶ images
+    ✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1188.583533ms)
+    ✔ status names it, and down stops it and frees the port (1357.433956ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1204.24078ms)
+  ✖ images (3751.298577ms)
+✖ uat-local-stack.sh (3813.850733ms)
+ℹ tests 3
+ℹ suites 2
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3883.715105
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1312:5
+✖ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1188.583533ms)
+  [TypeError: fetch failed] {
+    [cause]: Error [SocketError]: other side closed
+        at Socket.onHttpSocketEnd (node:internal/deps/undici/undici:7635:26)
+        at Socket.emit (node:events:520:35)
+        at endReadableNT (node:internal/streams/readable:1729:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+      code: 'UND_ERR_SOCKET',
+      socket: { localAddress: '127.0.0.1', localPort: 54560, remoteAddress: '127.0.0.1', remotePort: 37987, remoteFamily: 'IPv4', timeout: undefined, bytesWritten: 363, bytesRead: 428 }
+    }
+  }

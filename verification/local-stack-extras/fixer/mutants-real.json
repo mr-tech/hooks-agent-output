@@ -1,0 +1,22 @@
+[
+ {
+  "id": "up-no-low-id-check",
+  "file": "tools/uat-local-stack.sh",
+  "old": "[ \"$low\" = 0 ] || fail \"the database holds stored message ids below 900000000000001",
+  "new": "true || fail \"the database holds stored message ids below 900000000000001",
+  "tests": [
+   "--test-name-pattern=real postgres",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "up-floor-moved",
+  "file": "tools/uat-local-stack.sh",
+  "old": "local low floor=900000000000000 v",
+  "new": "local low floor=900000000000004 v",
+  "tests": [
+   "--test-name-pattern=real postgres",
+   "tools/uatLocalStack.test.js"
+  ]
+ }
+]

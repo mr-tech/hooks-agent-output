@@ -1,0 +1,19 @@
+▶ uat-local-stack.sh
+  ▶ AC-9.1a up, by the state it finds
+    ✔ the tool's container stopped: up starts it, pushes and counts (108.061368ms)
+    ✔ the tool's container stopped: up --seed exits 2 without starting it (45.732476ms)
+    ✔ the tool's container stopped while a stub holds the port: up exits 2 without starting it (48.756219ms)
+  ✔ AC-9.1a up, by the state it finds (203.52967ms)
+  ▶ serve
+    ✔ refuses with exit 2 and starts nothing: no container of the tool's (97.874ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container stopped (139.17694ms)
+  ✔ serve (237.97299ms)
+✔ uat-local-stack.sh (502.306259ms)
+ℹ tests 5
+ℹ suites 3
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.469386

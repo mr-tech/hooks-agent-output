@@ -1,0 +1,45 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (1271.65371ms)
+  ✖ serve (1273.056665ms)
+✖ uat-local-stack.sh (1335.290503ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1404.559488
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1141:5
+✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (1271.65371ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'dev',
+      '-H',
+  +   '0.0.0.0',
+  -   '127.0.0.1',
+      '-p',
+      '44453'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr-stub-work/20261129T233521Z-p3895616/mutant-3/tools/uatLocalStack.test.js:1150:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'dev', '-H', '0.0.0.0', '-p', '44453' ],
+    expected: [ 'dev', '-H', '127.0.0.1', '-p', '44453' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
