@@ -2,18 +2,18 @@
 ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
-Reviewed-At: afd2ce16af68eb9dfdfe7ee2709fac03cdae1132 — repos=agent-output; record HEAD 5cf35307 at start and end, tools/ and CLAUDE.md byte-identical to afd2ce16 (git diff --quiet afd2ce16 HEAD -- tools/ CLAUDE.md)
+Reviewed-At: 65a3a181a982c9c6d67b459f7a5ea91100b1c850 — repos=agent-output; Round 1 first pass at afd2ce16 (REJECTED, record d538f98a), sub-entry 1 at 65a3a181; record HEAD ea3e2101 at sub-entry start and end, tools/ and CLAUDE.md byte-identical to 65a3a181
 Status: In Review
 Round: 1
-Verdict: REJECTED
+Verdict: APPROVED_WITH_COMMENTS
 ---
 
 # Code Review: local-stack-extras
 
 **Plan Reference**: none (fixer route). Scope: `steering/local-stack-extras-rulings.md`, block 2026-11-29T23:19:09Z (five items,
 exclusions, paths), and the selection block 2026-11-29T23:26:31Z ("Fake Pusher, keep sign-in").
-**Implementation Reference**: `implementation/local-stack-extras-implementation.md` at record `443a1fc5`, `Handoff-At afd2ce16`
-(base `51ba542d`)
+**Implementation Reference**: `implementation/local-stack-extras-implementation.md`. The first pass read record `443a1fc5`,
+`Handoff-At afd2ce16` (base `51ba542d`). Sub-entry 1 read record `ea3e2101`, § "Code review Round 1 response", source `65a3a181`.
 **Date**: 2026-11-30
 **Reviewer**: Code Reviewer (`code-reviewer-local-stack-extras`)
 
@@ -21,201 +21,123 @@ exclusions, paths), and the selection block 2026-11-29T23:26:31Z ("Fake Pusher, 
 
 | Date (UTC) | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
-| 2026-11-30T01:09 | steering-hooks-cleanup (brief `steering/local-stack-extras-brief-code-reviewer.md`, record `5cf35307`) | Round 1: review the tool at `Handoff-At afd2ce16` | Round 1 REJECTED. CR-1 MEDIUM (floor): `serve` and `images` report success when a foreign listener answers the port. CR-2 MEDIUM (floor): a failed `serve` removes an export folder another call made. CR-3 LOW: the usage header misstates which env keys are passed. CR-4 LOW: the record's `free` claim is inaccurate (QA's adequacy call). Both MEDIUMs reproduced by the probe `verification/local-stack-extras/code-review/probe-serve-images.sh`. Production lines: 370 added, so QA Phase 2 is owed. |
+| 2026-11-30T01:09 | steering-hooks-cleanup (brief `steering/local-stack-extras-brief-code-reviewer.md`, record `5cf35307`) | Round 1: review the tool at `Handoff-At afd2ce16` | Round 1 REJECTED. CR-1 MEDIUM (floor): `serve` and `images` report success when a foreign listener answers the port. CR-2 MEDIUM (floor): a failed `serve` removes an export folder another call made. CR-3 LOW: the usage header misstates which env keys are passed. CR-4 LOW: the record's `free` claim is inaccurate (QA's adequacy call). Both MEDIUMs reproduced by the probe `verification/local-stack-extras/code-review/probe-serve-images.sh`. Production lines: 370 added, so QA Phase 2 is owed. The argument stays in `d538f98a`. |
+| 2026-11-30T01:23 | fixer-local-stack-extras (SendMessage; record `ea3e2101`) | Round 1 sub-entry 1 at `65a3a181` | Sub-entry 1 APPROVED_WITH_COMMENTS. CR-1 to CR-4 are dispositioned, each by my own re-run against the fixed tool: probe P1, P2 and P3, plus the addendum I1, I2 and D1. The fix touched only the findings' scope (`tools/uat-local-stack.sh` 42/10, test 69/0), so no new round opens. Production lines: 402 added at the tip, so QA Phase 2 is next. |
 
 ## Scope, identity and inputs
 
-- **Tree.** Record `master`. HEAD was `5cf35307` at the start and end. `git diff --quiet afd2ce16 HEAD -- tools/ CLAUDE.md` passes,
-  and `git status --porcelain -- tools/ CLAUDE.md` is empty. I read the files with `git show afd2ce16:<path>`.
+- **Tree.** Record `master`.
+  - First pass: HEAD `5cf35307` at the start and end, with `tools/` and `CLAUDE.md` identical to `afd2ce16`.
+  - Sub-entry 1: HEAD `ea3e2101` at the start and end. `git diff --quiet 65a3a181 HEAD -- tools CLAUDE.md` passes.
+  - Files were read with `git show <sha>:<path>`.
 - **Criteria assessed** (recorded at round open): the determination's items 1 to 5 and their properties, the selection's binding
   content, both fired handoffs' acceptance, and the brief's safety properties.
-- **Paths.** `git diff --numstat 51ba542d afd2ce16` shows changes to `tools/uat-local-stack.sh`, `tools/uat-local-stack/image-server.js`,
-  `tools/uatLocalStack.test.js` and `CLAUDE.md`. The rest are steering's own files. All four are in the determination's paths.
-- **`CLAUDE.md`.** The hunk changes only the § "Local builds" paragraph naming the stack's verbs (old line 249, now 249-253). It
-  removes "(`down` removes it)" and adds the `serve`/`images`/`status`/`down` sentence. It is inside the allowed line, and its
-  statement of what is faked is accurate against the code (Pusher, CDN, preview; the update-save limit).
-- **Production lines** (the largest of any round): `git diff --numstat 51ba542d afd2ce16 -- tools/uat-local-stack.sh
-  tools/uat-local-stack/image-server.js` gives 269 + 101 = 370 added. That is 20 or more, so QA Phase 2 is owed.
+- **Paths.** The tool changes are in `tools/uat-local-stack.sh`, `tools/uat-local-stack/image-server.js`,
+  `tools/uatLocalStack.test.js` and `CLAUDE.md`. All four are in the determination's paths. The fix diff `afd2ce16..65a3a181` touches
+  only the `.sh` (42/10) and the test (69/0).
+- **`CLAUDE.md`.** The hunk changes only the § "Local builds" paragraph naming the stack's verbs (old line 249, now 249-253). It is
+  inside the allowed line, and its statement of what is faked is accurate against the code (Pusher, CDN, preview; the update-save
+  limit).
+- **Production lines** (the largest of any round): `git diff --numstat 51ba542d 65a3a181 -- tools/uat-local-stack.sh
+  tools/uat-local-stack/image-server.js` gives 301 + 101 = 402 added. At `afd2ce16` it was 370. QA Phase 2 is owed.
 - **Architecture.** `architecture/system-architecture.md` exists (`ls -d` succeeds; `git ls-tree -r --name-only afd2ce16 --
   architecture/` lists it). It names no local-stack tooling: `git grep -c -i -e uat-local-stack -e local-stack afd2ce16 --
   architecture/` gives 0 hits (rc 1). **Alignment: ALIGNED** (no applicable entries).
-- **Process whose output is the evidence.** For CR-1 and CR-2 it is the tool at `afd2ce16`, run from a `git archive` export with a stub
-  docker and pnpm and a real systemd user unit. I wrote the stubs. The tool's own control flow produced the verdicts, and the control
-  case (C) shows the same harness yields exit 0 and the served fake when nothing interferes.
+- **Process whose output is the evidence.** For CR-1 and CR-2 it is the tool itself, run from a `git archive` export with a stub docker
+  and pnpm and real systemd user units. I wrote the stubs. The tool's control flow produced the verdicts. Control C, and I1 for
+  `images`, show that the same harness gives exit 0 and the unit's own answer when nothing interferes.
 
 ## Reads against the brief
 
 | Item | Read | Result |
 |---|---|---|
 | 1 `serve` export and install | `cmd_serve`: `git archive "$full" \| tar -x` into `$STATE_DIR/serve-export` (pipefail set), then `pnpm install --frozen-lockfile --offline --ignore-scripts` in it, under `timeout $INSTALL_MAX_SEC` | Meets it. Never the website tree. |
-| 1 loopback alone | `next … dev -H 127.0.0.1 -p`; fixer's `ss -ltn` on the real run | Meets it. |
+| 1 loopback alone | `next … dev -H 127.0.0.1 -p`; fixer's `ss -ltn` on the real runs at `9c7c22b0` and `65a3a181` | Meets it. |
 | 1 refuses without the tool's `up` container and moved ids | `cmd_serve`: `inspect` labelled and running, `publishes`, `pg_ready`, a low-id count of 0, next id ≥ 900000000000001 (`case when is_called …`) | Meets it. The checks run before any act. |
 | 1 memory cap | `start_unit`: `MemoryMax=$SERVE_MEM` (3G), `TasksMax`, `RuntimeMaxSec` | Meets it for the served build. The `pnpm install` runs in the caller, uncapped except by time. Not a finding: the property names the build. |
-| 1 `down`/`status` | `down_unit serve`, `unit_line serve` | Meets it. CR-2 has the export-removal edge. |
+| 1 `down`/`status` | `down_unit serve`, `unit_line serve` | Meets it at `65a3a181`, including a unit-less export (CR-2). |
 | Selection: faked keys | `write_serve_env` `DUMMY`: Pusher (4), CDN (5 with `NEXT_PUBLIC_CDN_HOST`), preview (2) | Meets it. |
 | Selection: five passed keys | `PASSED` = `NEXT_PUBLIC_DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `NEXTAUTH_SECRET`, `DISCORD_URL`, `DISCORD_BOT_TOKEN`; the four `REDIS*` only when `REDISHOST` is loopback | Meets it. The values go to a mode-600 file read by `EnvironmentFile=`, never to argv or stdout. |
 | Selection: `NEXTAUTH_URL`, DB | `env["NEXTAUTH_URL"] = served`, `env["DATABASE_URL"] = db_url` (the loopback-checked URL the container publishes) | Meets it. |
 | Env schema coverage | `git show 4dcbf7d:src/env.mjs` names 26 keys; each is in `DUMMY` or set explicitly. `ENCRYPTION_*` has no caller in `src` (`git grep "encrypt(\|decrypt("` 0 hits outside the module). `git log --all -- '.env*'` in website is empty | Meets it at `4dcbf7d`. |
 | Create saves under dummies | `shared.ts` 298: `waitUntil(runPreviewContinuation(…))`; `requestPreview` catches every fetch error | A create save does not wait on the dummy preview or CDN. This closes the determination's unread premise by reading the code, without a run. |
-| Item 2 image server | `image-server.js`: `HOST = '127.0.0.1'`, `no-store` on every response, `/good`, `/slow/<ms>` (≤ 60000), 404 otherwise | Meets it. CR-1 applies to its start. |
+| Item 2 image server | `image-server.js`: `HOST = '127.0.0.1'`, `no-store` on every response, `/good`, `/slow/<ms>` (≤ 60000), 404 otherwise | Meets it. |
 | Item 3 real-Docker case | `describe('… against real docker')`: own `ULS_NAME`, port, env file and state; `watched()` of `hooks-postgres-local` before and after; removal by id on exit and on signals; stale removal by dead pid | Meets it. The SIGKILL path is argued, not run (fixer's residue). `pg-test-driver.js` read and not reused, with the reason recorded. |
-| Item 4 | `listenOn` rejects on `error`; `holdPort` and the redis stub listen on 0 | The suite's own listens meet it. CR-4 covers the children's ports. |
+| Item 4 | `listenOn` rejects on `error`; `holdPort` and the redis stub listen on 0 | The suite's own listens meet it. CR-4 names the children's 4 ports, for QA. |
 | Item 5 | Enumeration below: 3 `rm`/`stop` sites, each by id | Meets it. |
 | Nothing prints an `.env.local` value | Every `die`/`fail` message prints paths, hosts and ports only. `redis_line` prints host:port. The env file is written by python to a file only | Meets it, by read. The test plants every key's value and greps the output. |
 
-**Item 5 sweep.** `grep -nE '"\$DOCKER" (rm|stop|kill)'` over `git show afd2ce16:tools/uat-local-stack.sh` gives 3 hits, and each is
-addressed by id: `undo` `rm -fv "$id"` (from the call-label `ps`), `undo` `stop "$CID"`, and `cmd_down` `rm -fv "$CID"`. A
-second predicate, `grep -nE '"\$DOCKER" [a-z]+ .*"\$NAME"'`, lists the by-name calls, 6 hits: `port`, two `exec`s and the seed `exec`
-(the fixer's named residue), `start` and `run --name`. None of them removes or stops a container. Blind spot: a docker call built
-through a variable verb would pass both predicates. None exists (the tool calls `"$DOCKER" <literal verb>` throughout).
+**Item 5 sweep.** `grep -nE '"\$DOCKER" (rm|stop|kill)'` over the tool gives 3 hits at both `afd2ce16` and `65a3a181`, and each is
+addressed by id: `undo` `rm -fv "$id"` (from the call-label `ps`), `undo` `stop "$CID"`, and `cmd_down` `rm -fv "$CID"`. A second
+predicate, `grep -nE '"\$DOCKER" [a-z]+ .*"\$NAME"'`, lists the by-name calls, 6 hits: `port`, two `exec`s and the seed `exec` (the
+fixer's named residue), `start` and `run --name`. None of them removes or stops a container. Blind spot: a docker call built through
+a variable verb would pass both predicates. None exists.
 
-**Generated-mutant survivors** (8 at `afd2ce16`, implementation § Test). These dispositions are accepted:
+**Generated-mutant survivors** (8 at `afd2ce16`, all in `image-server.js`, which the fix does not touch). These dispositions are
+accepted:
 - Hash constants: no property is owed for the exact colours.
 - `59:num`: shown equivalent by the recorded run of POST, PUT and DELETE.
 - `70:*`: a timing difference under 1 ms.
 
-None of them bears on CR-1 or CR-2. No control in the fixer's 25 covers a listener that arrives after the pre-check, or an export that
-predates the call.
-
 ## TDD Compliance Check
 
-**TDD Table Present**: Yes, the control table in § Test, with the red-at-base run.
-**All Rows Complete**: Yes for the rows given.
-**Concerns**: the brief negates "a red test for the defect", since this is a feature. CR-1 and CR-2 are behaviours the change relies on
-with no assertion that fails when they are lost (the severity floor). `tdd-check.py` is for Python sources and does not apply. The
-convention check, `node ~/.claude/tools/convention-check.js /usr/local/bin/hooks/agent-output --since=51ba542d`, exits 0 with 0 FAIL
-and 0 CANDIDATE. Every changed file is a SKIP: the `.sh` is outside the examined set, and both JS files are "under a record repository
-— exempt". **The comment gate is therefore unchecked over all three files.**
+**TDD Table Present**: Yes. It is the control table in § Test with the red-at-base run, plus the Round 1 response's red and controls.
+**All Rows Complete**: Yes.
+**Concerns**:
+- The three new cases fail at `afd2ce16`: `review-r1/red-afd2ce16.txt` shows tests 3, pass 0, fail 3.
+- Each new case's control is killed (3 of 3 in `review-r1/mutation/`).
+- Green at `65a3a181`: 143/143, and 144/144 with `ULS_REAL_DOCKER=1`.
+- Each new case carries a positive control (the foreign pid file). It fails on an assertion, never a timeout.
+- `tdd-check.py` does not apply (no Python).
+- The convention check exits 0 with 0 FAIL and 0 CANDIDATE. Every changed file is a SKIP (`.sh` outside the set; the JS files exempt
+  in a record repository). **The comment gate is unchecked over all three files.**
 
-## Findings
+## Findings (Round 1, all dispositioned at sub-entry 1, `65a3a181`)
 
-### Critical
-None.
+- **CR-1 MEDIUM Round 1** (a readiness check accepts any listener as the unit's own): **fixed, class gone.**
+  - **The fix:** `start_unit` counts the port as ready only when every `ss -ltneH "sport = :$port"` socket's `cgroup:` is the unit's
+    `ControlGroup` or a child of it. It fails closed on an `ss` error, an empty ControlGroup, or a missing cgroup field.
+  - **Re-attack.** I re-ran the original probe; output `verification/local-stack-extras/code-review/probe-65a3a181.txt`:
+    - **P1 (`serve`):** a foreign listener bound during the install gives exit 1, and the export is removed by this call.
+    - **P2 (`images`):** exit 1 on 5 of 5 runs.
+    - **Control C:** exit 0, with the answer from the fake next.
+  - **New cases, first principles** (`probe-r1-addendum.sh`, output `probe-r1-addendum-65a3a181.txt`):
+    - **I1:** `images` with no interference exits 0 and serves `image/png`, so the real image server's own socket is read as
+      `mine`.
+    - **I2:** a foreign listener on `0.0.0.0:<port>` gives exit 1, `another listener holds 127.0.0.1:<port>, not the images unit`.
+  - **Match pattern:** `"$cg"/*` needs a slash, so a sibling unit whose name extends this one's cannot match.
+  - **Not exercised:** IPv6 is disabled on this box (a `::` listen gives `EAFNOSUPPORT`), so a `[::]` listener was not run. The
+    sport filter matches every address family.
+  - **Falsity check:** the two new spec-form cases; `owner-any-listener` killed.
+- **CR-2 MEDIUM Round 1** (the undo flag was set before the acquire): **fixed, class gone.**
+  - **The fix:** the exclusive `mkdir` is the acquire. `EXPORT_BEGUN` and `serve.sha` follow it, and a failed `mkdir` refuses with
+    exit 2.
+  - **P3:** exit 2, and the marker survives.
+  - **D1:** `down` removes an export and `serve.env` that no unit owns (`down: removed a serve export that no unit owned`). D1's exit
+    1 comes from my stub docker's `rm`, which exits 64, not from the tool.
+  - **Re-run sweep:** the 4 flag sets are unchanged in kind, and `EXPORT_BEGUN=1` now follows `mkdir`.
+  - **Falsity check:** the case "an export folder no unit owns …"; `export-flag-before-mkdir` and `down-keeps-orphan-export` killed.
+- **CR-3 LOW Round 1** (the header misstated the env set): **fixed.** The header names the five keys, loopback redis, mode 600, values
+  never printed, and the update-save error. The record is reconciled. `no test` (prose).
+- **CR-4 LOW Round 1** (the record said `free` ports are never listened on): **record and handoff Status-Detail corrected**, naming the
+  4 child-bound ports. Adequacy is QA's. `no test`.
 
-### High
-None.
+### Comments (INFO, not blocking)
 
-### Medium
-
-**CR-1 MEDIUM Round 1 Correctness**: `serve` and `images` report success when a foreign listener answers the port
-- **Location**: `tools/uat-local-stack.sh`, `start_unit`, its `until port_open 127.0.0.1 "$port"` loop and the `unit_active` check
-  after it, at `afd2ce16`. Callers: `cmd_serve` and `cmd_images`.
-- **Class**: A readiness check that accepts any answer on the port as the unit's own, so a listener that binds after the pre-check is
-  reported as the served build or the image server.
-- **Enumeration**: `grep -c port_open` over the tool gives 5 hits:
-  - the definition;
-  - `listening` (the DB port; `docker run -p` fails loudly on a clash, so not a member);
-  - the two pre-checks in `cmd_images` and `cmd_serve` (they refuse early, so not members);
-  - the readiness loop in `start_unit`, the one member, shared by both verbs.
-
-  Blind spot: the predicate finds only `port_open`. A readiness check written another way, such as `curl` or `ss`, would not be
-  matched. There is none in the tool.
-- **Issue**: the probe `verification/local-stack-extras/code-review/probe-serve-images.sh`, output `probe-afd2ce16.txt`:
-  - **P1.** A listener binds the served port during the install, and next is still compiling. `serve` exits 0 and prints
-    `serve: 3cacfd638ad7 at http://127.0.0.1:43443/ …`, and the URL answers `FOREIGN`.
-  - **P2.** A listener binds inside `systemd-run`. `images` exits 0 on 5 of 5 runs, and every answer is `FOREIGN`.
-  - **Control C.** With no interference, the same harness gives exit 0 and the answer `fake next`.
-
-  The window for `serve` is the install plus the first compile: 7 s and 8 s on the fixer's real run, and up to 900 s for the install
-  cap. Port 3000 is every hand-rolled `next dev` on this box (determination hazard "foreign listeners on the port"). A walk then
-  drives a foreign build. That build may read the real `.env.local`, with the production Pusher app and a database other than the
-  tool's, which defeats item 1's "against the tool's own `up` database alone". The likelihood is an unmeasured hypothesis; the
-  mechanism is measured. The usage claim "A held port is refused" and the record's "a clash fails the start, which the undo covers"
-  (§ Test, "No `await` …") are each false for a clash after the pre-check.
-- **Required Action**: eliminate the class. Readiness means the listener is the unit's own.
-  - **Preferred (structural)**: in `start_unit`, count the port as ready only when the listening socket belongs to a process in the
-    unit's cgroup. For example, take the pid from `ss -ltnpH "sport = :$port"`, then require that `/proc/<pid>/cgroup` names the
-    unit's `ControlGroup` (`systemctl --user show -p ControlGroup "$u"`). Where another process holds the port, fail (exit 1) naming
-    another listener, and let `undo` stop the unit and remove the export. Both callers then refuse a foreign answer, which is the
-    intended change for each, and no caller outside the class changes.
-  - **Minimum**: the same ownership check at the one site. Re-wording the message without the check is not acceptable.
-  - **Test** (spec-form; it obeys expectations independence): bind a foreign listener after the pre-check, from the pnpm stub for
-    `serve` and from a `ULS_SYSTEMD_RUN` wrapper for `images`, as the probe does. The call must exit 1 naming another listener, and
-    leave no unit and (for `serve`) no export. At `afd2ce16` that assertion fails on the exit code (0). Its outcome is an assertion
-    failure, never a runner timeout, because `ULS_SERVE_TRIES` bounds the loop.
-
-**CR-2 MEDIUM Round 1 Correctness**: a failed `serve` removes an export folder another call made
-- **Location**: `tools/uat-local-stack.sh`, `cmd_serve`: `EXPORT_BEGUN=1` is set before `mkdir "$SERVE_EXPORT"`. `undo` then runs
-  `clear_serve_state`, which `rm -rf`s `serve-export` and removes `serve.unit`, `serve.url`, `serve.sha` and `serve.env`.
-- **Class**: An undo flag set before the act that acquires the resource, so the undo releases a resource the call never acquired.
-- **Enumeration**: `grep -nE '(EXPORT_BEGUN|UNIT_BEGUN|RUN_BEGUN|STARTED)=1|UNIT_BEGUN=\$'` gives 4 hits:
-  - `EXPORT_BEGUN=1` before `mkdir`, a member;
-  - `UNIT_BEGUN=$u` before `systemd-run`, not a member: the name is unique to the call, so no other owner exists;
-  - `RUN_BEGUN=1` before `docker run`, not a member: undo removes by the call label;
-  - `STARTED=1` before `docker start`, not a member: it is reset on failure and undo re-checks the label.
-
-  Blind spot: an acquire that is a plain write with no flag, such as `serve.sha` written before the archive, is not matched. It is
-  removed by the same `clear_serve_state`, so it is covered by this remedy.
-- **Issue**: probe P3. An export folder with a marker file and no `serve.unit` exists when `serve` starts, as during another call's
-  install on the same state folder, or after a SIGKILL. `serve` exits 1 with `cannot make the export folder`, then prints
-  `removed the export this call made`, and the marker is gone. For a concurrent call that call's export and `serve.env` are
-  deleted under its install. This is item 5's property (act only on what the check or this call holds) on the export. `down` also does
-  not clear an export that has no `serve.unit` (`down_unit` returns at the empty unit read), so the orphan case has no clean path
-  except this accidental removal.
-- **Required Action**: eliminate the class.
-  - **Preferred (structural)**: make the exclusive `mkdir` the acquire. Set `EXPORT_BEGUN=1` only after it succeeds, and write
-    `serve.sha` after it.
-    - On `mkdir` failure, refuse (exit 2) and name the folder: another serve is starting, or one was killed, and `down` clears it.
-    - Make `down` (and `leftover`) remove `serve-export` and `serve.env` when no unit is recorded, so the orphan has a deliberate path.
-    - A whole-verb `flock` on `$STATE_DIR/lock` is the stronger form, and the fixer's choice. If chosen, it must not block `down`
-      behind a 900 s install without saying so.
-  - **Minimum**: the flag after `mkdir`, plus `down` clearing a unit-less export. The flag move alone leaves an orphan that blocks
-    every later `serve`.
-  - **Test**: with an export holding a marker and no `serve.unit`, `serve` exits non-zero and the marker survives, and a following
-    `down` removes it. At `afd2ce16` the marker is removed by `serve`, so the assertion fails on the marker's absence.
-
-### Low/Info
-
-**CR-3 LOW Round 1 Documentation**: the usage header misstates which env keys the served build receives
-- **Location**: `tools/uat-local-stack.sh`, the usage header's `serve <sha>` entry ("a dummy value for every other key website's env
-  schema names").
-- **Class**: Interface prose that misstates which `.env.local` values leave the box through the served build.
-- **Enumeration**: the statements of the env set are the usage header, `CLAUDE.md` § "Local builds" (accurate), and implementation
-  § "Env ruling" (accurate). That is 1 inaccurate of 3. The record also says "the accepted limit is recorded in the usage header's
-  consequence", but the header carries no update-save limit (`grep -c -i "update" ` over the header block gives 0). Cannot enumerate
-  mechanically beyond these: prose statements have no shared token.
-- **Issue**: a reader of the header concludes that the Discord client secret, the bot token and `NEXTAUTH_SECRET` are dummies. Under
-  the selection they are real and reach `discord.com` on sign-in.
-- **Required Action**: state the passed set in the header, meaning the five keys and loopback redis with values never printed, and
-  state the accepted update-save error. Then correct the record's sentence.
-
-**CR-4 LOW Round 1 Record accuracy**: `free` ports are listened on by the suite's own fixtures
-- **Location**: `tools/uatLocalStack.test.js`, `servePort = await free()` in `ready`, and `imagesPort = await free()` in three
-  `images` cases. Implementation § Test, "Item 4": "`free` remains only for ports the suite never listens on".
-- **Class**: A picked-and-released port that a child of the suite later binds.
-- **Enumeration**: `grep -c 'await free()'` gives 8 hits:
-  - 4 are bound later by a child: `ready`'s `servePort`, and `imagesPort` in 3 cases;
-  - 1 is never bound (the refused second serve);
-  - 2 are DB ports written into env files (`fresh`, `freshAt`);
-  - 1 is the real-Docker port (`docker run -p`, which fails loudly).
-
-  `fakeNext`'s `.listen(…)` has no `error` handler. Blind spot: a port picked by another helper name is not matched. None exists:
-  `grep -c '\.listen('` gives 3, all accounted for.
-- **Issue**: a clash crashes the fixture child, so the unit ends and the call exits 1, or the foreign answer fails the fetch assertion
-  (see CR-1). One case fails and the file does not hang, so the handoff's falsity signature holds. The record's sentence is still
-  false, and the handoff's first limb, "held from pick", is not met for these 4 ports. A child cannot be handed a held port without
-  fd passing.
-- **Required Action**: correct the record's sentence. QA judges item 4's adequacy against the handoff (determination). This is routed
-  to QA with these 4 sites named.
+- **INFO-1.** `leftover serve` still clears an ended unit's export without a lock. Two `serve` calls on one state folder can both read
+  the same ended `serve.unit`. The later one's `clear_serve_state` can then remove the earlier one's freshly made export. The window
+  runs from the second call's read of `serve.unit` to the first call's removal of it. That is an unmeasured hypothesis, in the
+  microseconds, and it needs two simultaneous `serve` calls on one `ULS_NAME`. The fixer declined a whole-verb `flock` so that `down`
+  never waits behind an install, which is a stated trade-off. Routed to QA Phase 2 as a residue to probe or name.
+- **INFO-2.** `mkdir` stderr is discarded, and any failure is reported as "already exists with no unit" (a permission error, for
+  instance). Nothing is removed either way, so the message is only imprecise. Fixer's choice.
 
 ## Verdict
 
-**Status**: REJECTED
-**Rationale**: CR-1 and CR-2 each meet the severity floor. Each is a behaviour the change relies on, with no assertion that fails when
-it is lost:
-- CR-1 is the usage's "A held port is refused" and the record's "a clash fails the start". It breaks item 1's own-database property
-  in the way it fails.
-- CR-2 is "undo removes the export this call made".
-
-Both were reproduced at `afd2ce16`. Each blocks hand-off to QA. Everything else in the brief's list is met: the scope and paths, the
-selection's binding content, items 3 and 5, the loopback binds and the non-printing.
-
-## Required Actions
-
-1. CR-1: readiness counts only the unit's own listener, with the spec-form test above.
-2. CR-2: the export flag after the exclusive `mkdir`, and `down` clearing a unit-less export, with the test above.
-3. CR-3: the header states the passed keys and the update-save limit, and the record is corrected.
-4. CR-4: the record's `free` sentence is corrected (QA judges adequacy).
+**Status**: APPROVED_WITH_COMMENTS
+**Rationale**: both severity-floor findings are fixed structurally. Each was re-attacked by my own probes, with a control, at
+`65a3a181`. Each is now guarded by a spec-form case seen red at `afd2ce16`. CR-3 and CR-4 are corrected. Every other property in the
+brief's list was met at the first pass and is untouched by the fix diff.
 
 ## Assumption Not Checked
 
@@ -229,9 +151,9 @@ it.
 
 ## Next Steps
 
-- Handoff to the fixer `fixer-local-stack-extras` for CR-1 to CR-4. The re-verification is a sub-entry of Round 1: I re-run the probe
-  and both sweeps against the fixed SHA, and re-attack CR-1 from first principles.
-- After approval, QA Phase 2 (`qa-local-stack-extras`): 370 production lines. It owns the Assumption Not Checked above and CR-4's
-  adequacy call.
-- Not a finding, for the owner's interface view: `serve` can be stopped only by `down`, which also removes the database. A walk
-  comparing base and tip therefore loses its database between SHAs. That is the fixer's interface choice within scope.
+- **QA Phase 2** (`qa-local-stack-extras`): 402 production lines. It owns:
+  - the Assumption Not Checked above;
+  - CR-4's adequacy call on item 4;
+  - INFO-1.
+- **Not a finding**, for the owner's interface view: `serve` can be stopped only by `down`, which also removes the database. A walk
+  comparing base and tip therefore loses its database between SHAs.

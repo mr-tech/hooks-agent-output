@@ -1,0 +1,21 @@
+record sha: 65a3a181a982c9c6d67b459f7a5ea91100b1c850
+== C control: no foreign listener, fake next listens
+exit 0
+serve: 10f103859ff1 at http://127.0.0.1:45035/ (unit uls-serve-2630121-1796001731-2684118956, memory cap 3G, log /tmp/uls-cr-probe-cXC7nR/stC/serve.log)
+answer: fake next
+== P1 foreign-serve: a foreign listener binds the served port during the install; next still compiling
+exit 1
+removed the export this call made
+answer: FOREIGN
+== P2 foreign-images: a foreign listener binds the images port inside systemd-run (5 runs)
+run 1: exit 1; last: stopped the unit this call started (uls-images-2630680-17960; answer: FOREIGN
+run 2: exit 1; last: stopped the unit this call started (uls-images-2630894-17960; answer: FOREIGN
+run 3: exit 1; last: stopped the unit this call started (uls-images-2631101-17960; answer: FOREIGN
+run 4: exit 1; last: stopped the unit this call started (uls-images-2631307-17960; answer: FOREIGN
+run 5: exit 1; last: stopped the unit this call started (uls-images-2631520-17960; answer: FOREIGN
+== P3 export-lock: an export another call made exists, no serve.unit
+exit 2
+uat-local-stack: the export folder <work>/st3/serve-export already exists with no unit: another serve is starting, or one was killed; down clears it
+marker: survived
+== after: uls units for this probe
+0
