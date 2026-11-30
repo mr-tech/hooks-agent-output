@@ -1,7 +1,7 @@
 ---
 UUID: 37e8ea0a
-Status: Open
-Status-Detail: "Three record-tool builds the owner chose on 2026-11-28, each scoped and built as its own chain, one at a time. Item 1 done: the small shared walk harness, tools/walk-harness/, released at the record's 45cff593 (fixer chain record-walk-harness). Item 2 done: the shared real-Postgres test driver, tools/pg-test-driver.js, released at the record's e693b242 (fixer chain pg-test-driver). Item 3 (local-stack extras) remains; it blocks nothing."
+Status: Addressed
+Status-Detail: "All three record-tool builds the owner chose on 2026-11-28 are built and released. Item 1: the walk harness, tools/walk-harness/, at the record's 45cff593 (fixer chain record-walk-harness). Item 2: the real-Postgres test driver, tools/pg-test-driver.js, at e693b242 (fixer chain pg-test-driver). Item 3: the local-stack extras (serve, images, the opt-in real-Docker case) at 69d015e8 (fixer chain local-stack-extras). Carried on: the order note on wiring the harness to serve, by handoff/walk-harness-serve-wiring-2026-11-30.md; B-1 and the unread serve points, by handoff/uat-local-stack-serve-unread-2026-11-30.md."
 Owning-Stage: steering (scopes each build in turn; the stage set follows from its scoping)
 Review-Trigger: "the owner's word starting the first build, or a hooks steering thread's next scoping of record-tool work, whichever comes first; thereafter the close of each build's chain starts the next"
 ---
@@ -35,6 +35,9 @@ The option text he chose from said "each you pick becomes its own small fixer ch
    real-Docker case covering a fresh `up --seed` and a reuse with a low id (fix-uat-local-stack-id-sequence, recommendation 8). The open
    `handoff/uat-local-stack-test-free-port-race-2026-11-11.md` and `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` fire on the
    same file edits and are read at that scoping.
+   **Done** (2026-11-30): built as fixer chain `local-stack-extras` (`serve <sha>`, `images`, the opt-in real-Docker case), released
+   with the record's `master` at `69d015e8` (`deployment/closed/local-stack-extras-deployment.md`). Both fired handoffs are Addressed in
+   `handoff/closed/`.
 
 ## Evidence
 
@@ -78,3 +81,4 @@ The sixteen record decisions (`handoff/closed/record-decisions-carried-from-the-
 | 2026-11-29T08:18 | steering-hooks-cleanup | The production-writes question answered by his standing ruling (rulings block 2026-11-29T08:18:23Z). |
 | 2026-11-29T16:09 | steering-hooks-cleanup | The production-writes change released: fixer chain `walk-harness-production-writes` closed, the record's `master` pushed at `f4dbd512`. Items 2 and 3 remain; by this handoff's trigger, that chain's close starts the next scoping. |
 | 2026-11-29T22:50 | steering-hooks-cleanup | Item 2 recorded done: the shared real-Postgres test driver `tools/pg-test-driver.js`, fixer chain `pg-test-driver`, released with the record's `master` at `e693b242`. Status-Detail updated; item 3 remains. Stays Open. |
+| 2026-11-30T02:58 | steering-hooks-cleanup | Document closed. Status: Addressed. Item 3 recorded done: fixer chain `local-stack-extras` released with the record's `master` at `69d015e8`. All three builds are done. The order note and the chain's unread points are carried by the two handoffs named in Status-Detail. |
