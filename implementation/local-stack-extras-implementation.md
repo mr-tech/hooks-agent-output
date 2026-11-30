@@ -336,7 +336,7 @@ Written 2026-11-30T01:51 for a `/clear` at steering's request.
 - **Uncommitted or mutated:** none. `git status -- tools/` and this document are clean. Every capture is committed under
   `verification/local-stack-extras/fixer/`.
 - **Scratchpad:** empty. No entry is kept.
-- **Box state:** no `uls-*` unit, no `uls-real*` container, and no foreign-listener stub running.
+- **Box state:** no unit, container or stub of mine is running. At 01:51 four `uls-*` units were running that belong to another session (three from a mutation sweep under scratchpad `00326607…`, and one serve of `hooks-postgres-local` on 3000). They were left for their owner.
 - **Questions:** none open. The env question was answered (rulings 2026-11-29T23:26:31Z).
 
 ## Changelog
