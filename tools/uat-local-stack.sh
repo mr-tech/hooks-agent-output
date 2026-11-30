@@ -12,21 +12,25 @@
 #   serve <sha>  `next dev` of website at <sha> on http://127.0.0.1:3000/, from a `git archive` export under the state
 #                folder with its own `pnpm install --frozen-lockfile --offline --ignore-scripts`; never the website tree.
 #                Refused unless the tool's container is running, ready, holds no message id below 900000000000001 and its
-#                next message id is at least 900000000000001. The build reads only the env file the tool writes: the
-#                tool's database URL, NEXTAUTH_URL set to the served URL, and a dummy value for every other key
-#                website's env schema names. It runs as a systemd user unit, memory-capped (3G) and time-capped
-#                (4 h). The last line printed is `serve: <sha12> at <url> ...`
+#                next message id is at least 900000000000001. The build reads only the env file the tool writes (mode
+#                600, values never printed): the tool's database URL; NEXTAUTH_URL set to the served URL; from
+#                .env.local, NEXT_PUBLIC_DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, NEXTAUTH_SECRET, DISCORD_URL and
+#                DISCORD_BOT_TOKEN, and the REDIS* keys when REDISHOST is loopback; a dummy value for every other key
+#                website's env schema names, Pusher, the CDN and the preview service among them. So a save that updates
+#                an existing message errors at the Pusher publish after its database write. It runs as a systemd user
+#                unit, memory-capped (3G) and time-capped (4 h), and counts as started only when the port's listener is
+#                in that unit. The last line printed is `serve: <sha12> at <url> ...`
 #   images       the fixture image server on http://127.0.0.1:8765/, every response Cache-Control: no-store:
 #                /good/<name>.png 200, /slow/<ms>/<name>.png 200 after <ms> (0 to 60000), /missing/<name>.png and
 #                anything else 404. A systemd user unit, capped as serve is. The last line printed is `images: <url> ...`
 #   status       seven lines: container, listener, ready, tables, redis, serve, images. Changes nothing
-#   down         stop serve and images and remove serve's export, then stop and remove the tool's container with its
+#   down         stop serve and images and remove serve's export (also one no unit owns), then stop and remove the tool's container with its
 #                anonymous volumes, by the id its check read; the image stays. Refuses a same-named container it did
 #                not label
 #
 # Overrides: ULS_NAME (container name), ULS_ENV_FILE, ULS_STATE (state folder, default ~/.cache/uat-local-stack/<name>),
 # ULS_SERVE_PORT, ULS_IMAGES_PORT, ULS_SERVE_MEM, ULS_SERVE_MAX_SEC, ULS_WEBSITE, and the tool paths ULS_DOCKER,
-# ULS_PRISMA, ULS_PNPM, ULS_NODE, ULS_NEXT, ULS_SYSTEMD_RUN, ULS_SYSTEMCTL.
+# ULS_PRISMA, ULS_PNPM, ULS_NODE, ULS_NEXT, ULS_SYSTEMD_RUN, ULS_SYSTEMCTL, ULS_SS.
 #
 # Exit 0 done; 1 a step failed (what this call started is undone: a created container with its anonymous volumes, a
 # started unit with its export); 2 refused or misused.
@@ -53,6 +57,7 @@ NODE=${ULS_NODE:-/usr/local/bin/node}
 PNPM=${ULS_PNPM:-/home/dev/.local/share/pnpm/pnpm}
 SYSTEMD_RUN=${ULS_SYSTEMD_RUN:-/usr/bin/systemd-run}
 SYSTEMCTL=${ULS_SYSTEMCTL:-/usr/bin/systemctl}
+SS=${ULS_SS:-/usr/bin/ss}
 SERVE_PORT=${ULS_SERVE_PORT:-3000}
 IMAGES_PORT=${ULS_IMAGES_PORT:-8765}
 SERVE_MEM=${ULS_SERVE_MEM:-3G}
@@ -390,7 +395,13 @@ unit_line() {
 down_unit() {
   local what=$1 u
   u=$(read_state "$what.unit")
-  [ -n "$u" ] || return 0
+  if [ -z "$u" ]; then
+    if [ "$what" = serve ] && { [ -e "$SERVE_EXPORT" ] || [ -e "$STATE_DIR/serve.env" ]; }; then
+      clear_serve_state || fail "serve's export $SERVE_EXPORT could not be removed"
+      echo "down: removed a serve export that no unit owned"
+    fi
+    return 0
+  fi
   unit_stop "$u" || fail "$what unit $u could not be stopped"
   if [ "$what" = serve ]; then
     clear_serve_state || fail "serve's export $SERVE_EXPORT could not be removed"
@@ -410,6 +421,20 @@ cmd_down() {
   echo "down: removed $NAME (the image stays)"
 }
 
+port_owner() {
+  local port=$1 cg=$2 lines l scg found=none
+  lines=$("$SS" -ltneH "sport = :$port" 2>/dev/null) || { echo foreign; return; }
+  [ -n "$lines" ] || { echo none; return; }
+  [ -n "$cg" ] || { echo foreign; return; }
+  while IFS= read -r l; do
+    [ -n "$l" ] || continue
+    scg=$(grep -o 'cgroup:[^ ]*' <<<"$l")
+    scg=${scg#cgroup:}
+    case "$scg" in "$cg"|"$cg"/*) found=mine ;; *) echo foreign; return ;; esac
+  done <<<"$lines"
+  echo "$found"
+}
+
 start_unit() {
   local what=$1 port=$2 mem=$3 tasks=$4 dir=$5 envf=$6 i=0
   shift 6
@@ -421,13 +446,19 @@ start_unit() {
   UNIT_BEGUN=$u
   "$SYSTEMD_RUN" "${args[@]}" "$@" >/dev/null 2>&1 || fail "systemd-run failed to start the $what unit"
   printf '%s\n' "$u" >"$STATE_DIR/$what.unit"
-  until port_open 127.0.0.1 "$port"; do
+  local cg=""
+  while :; do
+    [ -n "$cg" ] || cg=$("$SYSTEMCTL" --user show -p ControlGroup --value "$u" 2>/dev/null)
+    case "$(port_owner "$port" "$cg")" in
+      mine) break ;;
+      foreign) fail "another listener holds 127.0.0.1:$port, not the $what unit; it is not reported as served" ;;
+    esac
     unit_active "$u" || fail "the $what unit ended before it listened on 127.0.0.1:$port; its log is $STATE_DIR/$what.log"
     i=$((i + 1))
     [ "$i" -lt "$SERVE_TRIES" ] || fail "the $what unit did not listen on 127.0.0.1:$port after $SERVE_TRIES tries; its log is $STATE_DIR/$what.log"
     sleep 1
   done
-  unit_active "$u" || fail "the $what unit ended after 127.0.0.1:$port answered; another listener holds it"
+  unit_active "$u" || fail "the $what unit ended after it listened on 127.0.0.1:$port"
   STARTED_UNIT=$u
 }
 
@@ -531,8 +562,9 @@ cmd_serve() {
   if port_open 127.0.0.1 "$SERVE_PORT"; then die "127.0.0.1:$SERVE_PORT is held by another listener; nothing was changed"; fi
 
   mkdir -p "$STATE_DIR" || fail "cannot make the state folder $STATE_DIR"
+  mkdir "$SERVE_EXPORT" 2>/dev/null \
+    || die "the export folder $SERVE_EXPORT already exists with no unit: another serve is starting, or one was killed; down clears it"
   EXPORT_BEGUN=1
-  mkdir "$SERVE_EXPORT" || fail "cannot make the export folder $SERVE_EXPORT"
   printf '%s\n' "$full" >"$STATE_DIR/serve.sha"
   git -C "$WEBSITE" archive "$full" | tar -x -C "$SERVE_EXPORT" || fail "git archive of $full failed"
   echo "serve: exported $full"

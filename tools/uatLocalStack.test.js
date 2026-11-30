@@ -125,10 +125,23 @@ echo "Datasource db at $DATABASE_URL"
 exit "\${STUB_PRISMA_EXIT:-0}"
 `;
 
+const FOREIGN = `foreign() {
+  [ -n "\${STUB_FOREIGN_PORT:-}" ] || return 0
+  setsid "$STUB_NODE" -e "require('net').createServer((c) => c.end('FOREIGN')).listen(\${STUB_FOREIGN_PORT}, '127.0.0.1', () => require('fs').writeFileSync('$STUB_STATE/foreign.pid', String(process.pid)))" </dev/null >/dev/null 2>&1 &
+  for _ in $(seq 1 200); do [ -s "$STUB_STATE/foreign.pid" ] && return 0; sleep 0.05; done
+}
+`;
+
+const SYSTEMD_RUN_WRAPPER = `#!/usr/bin/env bash
+${FOREIGN}foreign
+exec /usr/bin/systemd-run "$@"
+`;
+
 const PNPM_STUB = `#!/usr/bin/env bash
 S="$STUB_STATE"
 printf '%s\\n' "$*" >> "$S/pnpm.argv"
 pwd >> "$S/pnpm.cwd"
+${FOREIGN}foreign
 if [ -n "\${STUB_PNPM_HOLDS:-}" ]; then
   : > "$S/pnpm.began"
   for _ in $(seq 1 400); do [ -e "$S/pnpm.go" ] && break; sleep 0.05; done
@@ -288,6 +301,7 @@ describe('uat-local-stack.sh', () => {
     sh(path.join(made, 'bin', 'docker'), DOCKER_STUB.replace('echo "$NAME_ARG"', `echo ${NAME}`));
     sh(path.join(made, 'bin', 'prisma'), PRISMA_STUB);
     sh(path.join(made, 'bin', 'pnpm'), PNPM_STUB);
+    sh(path.join(made, 'bin', 'systemd-run'), SYSTEMD_RUN_WRAPPER);
     fs.writeFileSync(path.join(made, 'bin', 'next.js'), fakeNext(path.join(made, 'state', 'next.json'), path.join(made, 'next.mode')));
     return made;
   };
@@ -310,6 +324,11 @@ describe('uat-local-stack.sh', () => {
     return ['serve.unit', 'images.unit'].map((f) => { try { return fs.readFileSync(path.join(dir, f), 'utf8').trim(); } catch { return ''; } }).filter(Boolean);
   };
   const stopUnits = () => { for (const u of units()) spawnSync('systemctl', ['--user', 'stop', u], { timeout: 30000 }); };
+  const killForeign = () => {
+    const pid = Number(stateOf('foreign.pid'));
+    if (pid > 0) { try { process.kill(pid); } catch { fs.rmSync(path.join(root, 'state', 'foreign.pid'), { force: true }); } }
+    fs.rmSync(path.join(root, 'state', 'foreign.pid'), { force: true });
+  };
 
   after(() => { stopUnits(); fs.rmSync(root, { recursive: true, force: true }); fs.rmSync(poison, { recursive: true, force: true }); });
 
@@ -1259,6 +1278,43 @@ describe('uat-local-stack.sh', () => {
       assert.ok(fs.existsSync(exportDir()));
     });
 
+    it('a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export', async () => {
+      await ready();
+      try {
+        const r = run(['serve', sha()], serveEnv({ STUB_FOREIGN_PORT: String(servePort), STUB_NODE: process.execPath }));
+        assert.ok(Number(stateOf('foreign.pid')) > 0, 'positive control: the foreign listener was started');
+        assert.strictEqual(r.status, 1, r.out);
+        assert.match(r.out, new RegExp(`another listener holds 127\\.0\\.0\\.1:${servePort}, not the serve unit`));
+        assert.doesNotMatch(r.stdout, /^serve: \S+ at http/m);
+        assert.deepStrictEqual(units(), []);
+        assert.strictEqual(fs.existsSync(exportDir()), false);
+        const answer = await new Promise((resolve, reject) => {
+          let got = '';
+          const c = net.connect(servePort, '127.0.0.1');
+          c.on('data', (d) => { got += d; });
+          c.on('end', () => resolve(got));
+          c.on('error', reject);
+        });
+        assert.strictEqual(answer, 'FOREIGN', 'the foreign listener was disturbed');
+      } finally { killForeign(); }
+    });
+
+    it('an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it', async () => {
+      await ready();
+      fs.mkdirSync(exportDir(), { recursive: true });
+      fs.writeFileSync(path.join(exportDir(), 'marker'), 'another call\n');
+      const r = run(['serve', sha()], serveEnv());
+      assert.strictEqual(r.status, 2, r.out);
+      assert.match(r.stderr, /already exists with no unit/);
+      assert.strictEqual(fs.readFileSync(path.join(exportDir(), 'marker'), 'utf8'), 'another call\n');
+      assert.strictEqual(stateOf('pnpm.argv'), '');
+      assert.deepStrictEqual(units(), []);
+      const d = run(['down'], serveEnv());
+      assert.strictEqual(d.status, 0, d.out);
+      assert.match(d.stdout, /^down: removed a serve export that no unit owned$/m);
+      assert.strictEqual(fs.existsSync(exportDir()), false);
+    });
+
     it('a failed install leaves no export and no unit, and exits 1', async () => {
       await ready();
       const r = run(['serve', sha()], serveEnv({ STUB_PNPM_EXIT: '1' }));
@@ -1351,6 +1407,19 @@ describe('uat-local-stack.sh', () => {
       assert.match(d.stdout, new RegExp(`^down: stopped images \\(unit ${u}\\)$`, 'm'));
       await assert.rejects(get('/good/a.png'));
       assert.strictEqual(run(['status'], imagesEnv()).stdout.split('\n')[6], 'images: not running');
+    });
+
+    it('a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit', async () => {
+      await fresh();
+      imagesPort = await free();
+      try {
+        const r = run(['images'], { ...imagesEnv(), ULS_SYSTEMD_RUN: path.join(bin, 'systemd-run'), STUB_FOREIGN_PORT: String(imagesPort), STUB_NODE: process.execPath });
+        assert.ok(Number(stateOf('foreign.pid')) > 0, 'positive control: the foreign listener was started');
+        assert.strictEqual(r.status, 1, r.out);
+        assert.match(r.out, new RegExp(`another listener holds 127\\.0\\.0\\.1:${imagesPort}, not the images unit`));
+        assert.doesNotMatch(r.stdout, /^images: http/m);
+        assert.deepStrictEqual(units(), []);
+      } finally { killForeign(); }
     });
 
     it('refuses with exit 2 a port another listener holds, and a second start while one runs', async () => {
