@@ -1,0 +1,413 @@
+▶ uat-local-stack.sh
+  ▶ arguments
+    ✔ exits 2 for [], names the usage and touches nothing (38.370457ms)
+    ✔ exits 2 for ["bogus"], names the usage and touches nothing (31.306735ms)
+    ✔ exits 2 for ["up","--bogus"], names the usage and touches nothing (30.864254ms)
+    ✔ exits 2 for ["down","--seed"], names the usage and touches nothing (27.743073ms)
+    ✔ exits 2 for ["status","extra"], names the usage and touches nothing (29.274365ms)
+    ✔ exits 2 for ["up","up"], names the usage and touches nothing (28.525043ms)
+    ✔ exits 2 for ["up","--seed","--seed"], names the usage and touches nothing (31.22933ms)
+    ✔ -h prints the usage, exits 0 and touches nothing (30.54613ms)
+    ✔ --help prints the usage, exits 0 and touches nothing (32.782847ms)
+  ✔ arguments (281.776375ms)
+  ▶ AC-9.2 local only
+    ✔ refuses 0.0.0.0 with exit 2 before any docker, prisma or network act, and says "local only" (111.53396ms)
+    ✔ refuses 192.168.1.5 with exit 2 before any docker, prisma or network act, and says "local only" (111.82572ms)
+    ✔ refuses db.internal with exit 2 before any docker, prisma or network act, and says "local only" (112.549947ms)
+    ✔ refuses 10.0.0.7 with exit 2 before any docker, prisma or network act, and says "local only" (110.820313ms)
+    ✔ refuses railway.app with exit 2 before any docker, prisma or network act, and says "local only" (113.574939ms)
+    ✔ takes localhost as local: the verb proceeds to the docker act (52.918386ms)
+    ✔ takes [::1] as local: the verb proceeds to the docker act (49.779539ms)
+    ✔ takes 127.0.0.2 as local: the verb proceeds to the docker act (50.124405ms)
+    ✔ takes 127.0.0.1 as local: the verb proceeds to the docker act (47.00587ms)
+    ✔ takes localhost as local through up: the container is published on 127.0.0.1, and status then finds it there (131.566781ms)
+    ✔ takes [::1] as local through up: the container is published on [::1], and status then finds it there (134.686485ms)
+    ✔ takes 127.0.0.2 as local through up: the container is published on 127.0.0.2, and status then finds it there (141.05513ms)
+    ✔ a URL with no port takes 5432 (45.972802ms)
+    ✔ refuses a DATABASE_URL that cannot be parsed without echoing any part of it (25.786582ms)
+    ✔ refuses a URL that is not a postgres URL, or has no user, password or database (105.77132ms)
+    ✔ takes the last DATABASE_URL line, with an export prefix and single quotes read off (70.352279ms)
+    ✔ refuses a file with no DATABASE_URL line (26.306763ms)
+    ✔ reads the "# production"-labelled line of the real file shape: a loopback host there is taken, a remote host there is refused (73.478378ms)
+  ✔ AC-9.2 local only (1516.024781ms)
+  ▶ AC-9.1a up, by the state it finds
+    ✔ no container, port free: creates it labelled, publishes the URL host and port, passes the password by name, waits ready, pushes with --skip-generate and prints the count (76.05565ms)
+    ✔ never passes --accept-data-loss, and carries the password in no argv (73.229333ms)
+    ✔ up --seed on an empty container this call created applies seed.sql after the push (80.694113ms)
+    ✔ up on a container it creates: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (75.540572ms)
+    ✔ up --seed: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (83.136408ms)
+    ✔ up reusing the tool's running container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (102.28291ms)
+    ✔ up starting the tool's stopped container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (84.691015ms)
+    ✔ a reused database whose ids are already past the floor keeps counting from its own next id (79.343437ms)
+    ✔ the tool's container running: up reuses it (no run, no start), pushes and counts (80.10523ms)
+    ✔ the tool's container running: up --seed exits 2 before any act (no push, no seed, no mutation) (42.647769ms)
+    ✔ the tool's container stopped: up starts it, pushes and counts (85.114067ms)
+    ✔ the tool's container stopped: up --seed exits 2 without starting it (42.132291ms)
+    ✔ a container of that name without the tool's label: up exits 2 before any act and removes nothing (44.879592ms)
+    ✔ a container of that name without the tool's label: up --seed exits 2 before any act and removes nothing (41.110166ms)
+    ✔ the URL's port held by a stub listener, no container: up exits 2 and the prisma argv log is empty (76.046331ms)
+    ✔ the tool's container running but not publishing the URL's host and port: up exits 2 and the prisma argv log is empty (45.206051ms)
+    ✔ the tool's container stopped while a stub holds the port: up exits 2 without starting it (43.681098ms)
+  ✔ AC-9.1a up, by the state it finds (1156.72582ms)
+  ▶ AC-9.5 a failed up leaves nothing it started
+    ✔ a container this call created is removed when the schema push fails, and the call reports it (69.474148ms)
+    ✔ a container this call created is removed when it never becomes ready (70.697615ms)
+    ✔ a container this call created is removed when the seed fails (70.983753ms)
+    ✔ a refused docker run leaves no container and reports the failure (65.757945ms)
+    ✔ a container the call only reused is left in place when the push fails (59.393198ms)
+    ✔ a container the call started is stopped again when the push fails (76.460742ms)
+    ✔ cleanup removes only a container carrying this call's label: one relabelled after run is left, and the call says so (71.925852ms)
+    ✔ the tool's stopped container that starts but does not publish the URL's host and port: up fails, stops it again and pushes nothing (68.772946ms)
+    ✔ an empty table count after the push fails the call, and the container it created is removed (87.437435ms)
+    ✔ a sequence move that fails fails the call before any table count, and the container it created is removed (86.862721ms)
+    ✔ a sequence read back inside production's range fails the call before any table count, and the container it created is removed (89.246631ms)
+    ✔ a sequence read back that is not a number fails the call before any table count, and the container it created is removed (87.312769ms)
+    ✔ a seed that leaves a message below the floor fails up --seed before the sequence move, and the container it created is removed (91.267085ms)
+    ✔ a seed whose low-id count is not a number fails up --seed before the sequence move, and the container it created is removed (88.302505ms)
+    ✔ up reusing the tool's running container that holds a message below the floor fails before the sequence move and leaves the container as found (71.883584ms)
+    ✔ up starting the tool's stopped container that holds a message below the floor fails before the sequence move and leaves the container as found (95.562101ms)
+    ✔ a sequence move that fails on a container the call started stops it again (97.315534ms)
+    ✔ a docker start that fails is named as that, exits 1, and has nothing to stop (52.00372ms)
+    ✔ cleanup stops a container it started only while it carries the label: one relabelled after start is left, and the call says so (83.057054ms)
+    ✔ every verb writes nothing in website, project-utils, the record or TMPDIR (495.825793ms)
+  ✔ AC-9.5 a failed up leaves nothing it started (1980.573213ms)
+  ▶ AC-9.3 status
+    ✔ no container: seven lines, each naming the missing piece, none reporting ready (47.702527ms)
+    ✔ a running, ready container with a redis that answers PING: the five stack lines read ready, the readiness taken by pg_isready inside the container (102.594333ms)
+    ✔ a running container that is not accepting connections: ready names it, tables are unknown (59.011764ms)
+    ✔ a stopped container is named stopped and not reported ready (55.612074ms)
+    ✔ a container without the tool's label is named as not the tool's (52.701006ms)
+    ✔ a running container of the tool's that does not publish the URL's host and port, with a stub holding the port, reads as another listener (73.403642ms)
+    ✔ a stub holding the port with no container reads as another listener (47.802178ms)
+    ✔ a redis that needs AUTH is answered with REDISPASSWORD sent, not by a bare PING (96.790988ms)
+    ✔ a redis that replies with an error is named as an error, not as no answer and not as ready (80.950358ms)
+    ✔ a REDISHOST that is not loopback is not contacted and is named (47.2486ms)
+    ✔ missing REDISHOST or REDISPORT is named, not reported ready (45.822748ms)
+    ✔ a redis that does not answer is named, not reported ready (45.177316ms)
+  ✔ AC-9.3 status (756.564386ms)
+  ▶ AC-9.4 down
+    ✔ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (105.803796ms)
+    ✔ refuses to remove a same-named container it did not label, with exit 2 (45.851454ms)
+    ✔ with no container, reports that and exits 0 without a removal (44.838158ms)
+  ✔ AC-9.4 down (196.660138ms)
+  ▶ AC-9.5 / CR-6, CR-7
+    ✔ a docker run that creates the container and then fails leaves none behind and says so (67.775546ms)
+    ✔ a docker run that creates the container and then fails removes it by the label value unique to the call, never by the name (123.638888ms)
+    ✔ a same-named, tool-labelled container another session created in the gap is left as found, and the call fails naming it (67.476603ms)
+    ✔ a docker run that succeeds and prints no id is found by the call's label, and removed when the push fails (67.910603ms)
+    ✔ text on the failed docker run's stdout that is not an id identifies nothing: another session's container is left as found (68.482999ms)
+    ✔ a removal docker refuses is not reported as done, is reported as left behind by id, and the container is still there (62.831358ms)
+    ✔ when one of two containers carrying the call's label is removed and the other refused, the refused one is named (70.487045ms)
+    ✔ a stop docker refuses is reported as left running, with the container named, and the call still fails (84.008591ms)
+    ✔ a lookup line that is not a container id is never handed to docker rm (68.583628ms)
+    ✔ a docker run that fails before creating anything reports no removal and removes nothing (61.810817ms)
+    ✔ a SIGTERM while docker run is in flight removes the container that call created, and says so (110.903747ms)
+    ✔ a SIGTERM while docker start is in flight stops the container that call started, and says so (63.122745ms)
+    ✔ a SIGINT while docker run is in flight removes the container that call created, and says so (110.920164ms)
+    ✔ a SIGINT while docker start is in flight stops the container that call started, and says so (124.237088ms)
+    ✔ a SIGHUP while docker run is in flight removes the container that call created, and says so (117.498856ms)
+    ✔ a SIGHUP while docker start is in flight stops the container that call started, and says so (117.749851ms)
+    ✔ the poison docker on the children's PATH fires when the override is ignored, so the guard is observed to work (44.097252ms)
+  ✔ AC-9.5 / CR-6, CR-7 (1432.437996ms)
+  ▶ AC-9.1 prints no credential
+    ✔ across every verb, success and failure path, no output carries the password (either form) or the URL, and the fixture file does (664.814769ms)
+  ✔ AC-9.1 prints no credential (664.910191ms)
+  ▶ AC-9.1 prints no credential: each failure path of up
+    ✔ a non-loopback host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (28.47528ms)
+    ✔ a LAN host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (26.826821ms)
+    ✔ an unparsable URL: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (31.705613ms)
+    ✔ a URL with no scheme: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (30.318543ms)
+    ✔ a docker run that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (71.00784ms)
+    ✔ a docker run that creates and then fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (68.81736ms)
+    ✔ a docker run that meets another session's container: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (71.084764ms)
+    ✔ a schema push that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (63.716606ms)
+    ✔ a seed that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (70.485107ms)
+    ✔ a container that never becomes ready: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (68.246942ms)
+    ✔ an empty table count: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (85.388446ms)
+    ✔ a sequence move that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (75.817983ms)
+    ✔ a seed that leaves a message below the floor: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (86.403753ms)
+  ✔ AC-9.1 prints no credential: each failure path of up (778.884929ms)
+  ▶ listen helpers
+    ✔ a listen on a port another listener holds rejects with EADDRINUSE instead of hanging the file (1.126404ms)
+  ✔ listen helpers (1.229546ms)
+  ▶ serve
+    ✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (138.770992ms)
+    ✖ the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service (120.040741ms)
+    ✖ a REDISHOST that is not loopback is not passed: the served build gets the dummy redis (123.281744ms)
+    ✖ status names the served commit and URL, and down stops the unit, ends the server and removes the export (122.591668ms)
+    ✔ refuses with exit 2 and starts nothing: no container of the tool's (84.959543ms)
+    ✔ refuses with exit 2 and starts nothing: a same-named container without the tool's label (88.075528ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container stopped (97.863178ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container not publishing the URL's port (108.41115ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container not accepting connections (114.02525ms)
+    ✔ refuses with exit 2 and starts nothing: a stored message id below the floor (112.319942ms)
+    ✔ refuses with exit 2 and starts nothing: a next message id inside production's range (123.180009ms)
+    ✔ refuses with exit 2 and starts nothing: a next message id that cannot be read (117.760131ms)
+    ✖ refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo (117.870306ms)
+    ✖ refuses a second serve while one runs, naming it, and leaves the first serving (126.191233ms)
+    ✖ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (122.723453ms)
+    ✖ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (124.298949ms)
+    ✖ a failed install leaves no export and no unit, and exits 1 (117.562373ms)
+    ✖ a server that ends before it listens fails the call, and the unit and export are gone (131.513581ms)
+    ✖ a SIGTERM during the install removes the export that call made (10063.930707ms)
+    ✖ a SIGINT during the install removes the export that call made (10061.562114ms)
+    ✖ a SIGHUP during the install removes the export that call made (10069.734469ms)
+    ✖ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (119.552407ms)
+  ✖ serve (32408.704286ms)
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1899.298235ms)
+    ✔ status names it, and down stops it and frees the port (1279.279668ms)
+    ✔ a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit (183.364721ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1221.766569ms)
+  ✔ images (4584.213331ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (63.750842ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (1.357377ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (58.595863ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (487.473601ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (399.855175ms)
+  ✔ image server (1011.381364ms)
+  ▶ AC-8.8 / D-16 stubs are found whatever the temp path holds
+    ✔ with the fixture under a folder named with a colon, every docker and prisma the verbs run is the fixture stub (193.348482ms)
+  ✔ AC-8.8 / D-16 stubs are found whatever the temp path holds (193.433647ms)
+✖ uat-local-stack.sh (47027.548323ms)
+﹣ uat-local-stack.sh against real docker (0.044122ms) # opt in with ULS_REAL_DOCKER=1 where docker is present
+ℹ tests 143
+ℹ suites 16
+ℹ pass 129
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47098.088496
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1160:5
+✖ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (138.770992ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: the next message id is 900000000000001, inside production's range; run up first
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1164:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1181:5
+✖ the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service (120.040741ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: the next message id is 900000000000001, inside production's range; run up first
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1184:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1204:5
+✖ a REDISHOST that is not loopback is not passed: the served build gets the dummy redis (123.281744ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: the next message id is 900000000000001, inside production's range; run up first
+  
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1208:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1214:5
+✖ status names the served commit and URL, and down stops the unit, ends the server and removes the export (122.591668ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1216:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1255:5
+✖ refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo (117.870306ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /held by another listener/. Input:
+  
+  "uat-local-stack: the next message id is 900000000000001, inside production's range; run up first\n"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1261:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "uat-local-stack: the next message id is 900000000000001, inside production's range; run up first\n",
+    expected: /held by another listener/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1270:5
+✖ refuses a second serve while one runs, naming it, and leaves the first serving (126.191233ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1272:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1281:5
+✖ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (122.723453ms)
+  AssertionError [ERR_ASSERTION]: positive control: the foreign listener was started
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1285:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1302:5
+✖ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (124.298949ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /already exists with no unit/. Input:
+  
+  "uat-local-stack: the next message id is 900000000000001, inside production's range; run up first\n"
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1308:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "uat-local-stack: the next message id is 900000000000001, inside production's range; run up first\n",
+    expected: /already exists with no unit/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1318:5
+✖ a failed install leaves no export and no unit, and exits 1 (117.562373ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: the next message id is 900000000000001, inside production's range; run up first
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1321:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1329:5
+✖ a server that ends before it listens fails the call, and the unit and export are gone (131.513581ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: the next message id is 900000000000001, inside production's range; run up first
+  
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1333:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1340:7
+✖ a SIGTERM during the install removes the export that call made (10063.930707ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:224:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:236:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1342:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1340:7
+✖ a SIGINT during the install removes the export that call made (10061.562114ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:224:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:236:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1342:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1340:7
+✖ a SIGHUP during the install removes the export that call made (10069.734469ms)
+  Error: pnpm.began never appeared
+      at appeared (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:224:35)
+      at async interrupted (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:236:5)
+      at async TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1342:19)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tools/uatLocalStack.test.js:1349:5
+✖ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (119.552407ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 0
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-16/tools/uatLocalStack.test.js:1351:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

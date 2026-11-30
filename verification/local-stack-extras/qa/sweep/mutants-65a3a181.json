@@ -1,0 +1,134 @@
+[
+ {
+  "id": "R1-down-label-guard-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "[ \"$LABELLED\" = 1 ] || die \"a container named $NAME exists and is not this tool's (no label); not removed\"",
+  "new": "true"
+ },
+ {
+  "id": "R1-down-rm-by-name",
+  "file": "tools/uat-local-stack.sh",
+  "old": "\"$DOCKER\" rm -fv \"$CID\" >/dev/null 2>&1 || fail \"docker rm failed\"",
+  "new": "\"$DOCKER\" rm -fv \"$NAME\" >/dev/null 2>&1 || fail \"docker rm failed\""
+ },
+ {
+  "id": "R2-undo-rm-filter-by-name",
+  "file": "tools/uat-local-stack.sh",
+  "old": "for id in $(\"$DOCKER\" ps -aq --filter \"label=$CALL_KEY=$CALL_VAL\" 2>/dev/null); do",
+  "new": "for id in $(\"$DOCKER\" ps -aq --filter \"name=$NAME\" 2>/dev/null); do"
+ },
+ {
+  "id": "R3-undo-stop-label-guard-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "    if inspect && [ \"$LABELLED\" = 1 ]; then\n      if \"$DOCKER\" stop",
+  "new": "    if inspect; then\n      if \"$DOCKER\" stop"
+ },
+ {
+  "id": "R3-undo-stop-by-name",
+  "file": "tools/uat-local-stack.sh",
+  "old": "\"$DOCKER\" stop \"$CID\"",
+  "new": "\"$DOCKER\" stop \"$NAME\""
+ },
+ {
+  "id": "R4-leftover-clears-active",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if unit_active \"$u\"; then die \"$what is already running",
+  "new": "if false; then die \"$what is already running"
+ },
+ {
+  "id": "R4-export-flag-before-mkdir",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  mkdir \"$SERVE_EXPORT\" 2>/dev/null \\\n",
+  "new": "  EXPORT_BEGUN=1\n  mkdir \"$SERVE_EXPORT\" 2>/dev/null \\\n"
+ },
+ {
+  "id": "R4-mkdir-not-exclusive",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  mkdir \"$SERVE_EXPORT\" 2>/dev/null \\\n",
+  "new": "  mkdir -p \"$SERVE_EXPORT\" 2>/dev/null \\\n"
+ },
+ {
+  "id": "R4-undo-clears-export-always",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  if [ \"$EXPORT_BEGUN\" = 1 ]; then\n    clear_serve_state",
+  "new": "  if true; then\n    clear_serve_state"
+ },
+ {
+  "id": "R5-unit-stop-name-guard-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "case \"$u\" in uls-serve-*|uls-images-*) ;; *) echo \"unit name $u is not one this tool makes; not stopped\"; return 1 ;; esac",
+  "new": ":"
+ },
+ {
+  "id": "R6-pusher-cdn-passed",
+  "file": "tools/uat-local-stack.sh",
+  "old": "PASSED = [\"NEXT_PUBLIC_DISCORD_CLIENT_ID\",",
+  "new": "PASSED = [\"PUSHER_APP_ID\", \"PUSHER_SECRET\", \"NEXT_PUBLIC_PUSHER_KEY\", \"NEXT_PUBLIC_PUSHER_CLUSTER\", \"CDN_ENDPOINT\", \"CDN_KEY\", \"CDN_SECRET\", \"NEXT_PUBLIC_DISCORD_CLIENT_ID\","
+ },
+ {
+  "id": "R6-preview-passed",
+  "file": "tools/uat-local-stack.sh",
+  "old": "PASSED = [\"NEXT_PUBLIC_DISCORD_CLIENT_ID\",",
+  "new": "PASSED = [\"PREVIEW_IMAGE_URL\", \"PREVIEW_IMAGE_API_KEY\", \"NEXT_PUBLIC_DISCORD_CLIENT_ID\","
+ },
+ {
+  "id": "R6-redis-loopback-guard-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "if loopback(found.get(\"REDISHOST\", \"\")):",
+  "new": "if True:"
+ },
+ {
+  "id": "R6-newline-guard-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "        if \"\\n\" in value or \"\\r\" in value:\n            sys.exit(5)\n",
+  "new": ""
+ },
+ {
+  "id": "R7-serve-low-id-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "[ \"$low\" = 0 ] || die \"the tool's database holds message ids below $floor",
+  "new": "true || die \"the tool's database holds message ids below $floor"
+ },
+ {
+  "id": "R7-serve-next-id-ge-to-gt",
+  "file": "tools/uat-local-stack.sh",
+  "old": "[ \"$next\" -ge \"$floor\" ] || die \"the next message id is $next",
+  "new": "[ \"$next\" -gt \"$floor\" ] || die \"the next message id is $next"
+ },
+ {
+  "id": "R7-serve-floor-minus-one",
+  "file": "tools/uat-local-stack.sh",
+  "old": "local low next floor=900000000000001",
+  "new": "local low next floor=900000000000000"
+ },
+ {
+  "id": "R7-serve-label-running-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "inspect && [ \"$LABELLED\" = 1 ] && [ \"$STATE\" = running ] || die",
+  "new": "inspect || die"
+ },
+ {
+  "id": "R7-serve-publishes-off",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  publishes || die \"the tool's container is not publishing $HOSTPORT; nothing was changed\"\n  pg_ready",
+  "new": "  pg_ready"
+ },
+ {
+  "id": "R8-serve-binds-all",
+  "file": "tools/uat-local-stack.sh",
+  "old": "dev -H 127.0.0.1 -p",
+  "new": "dev -H 0.0.0.0 -p"
+ },
+ {
+  "id": "R8-no-memory-cap",
+  "file": "tools/uat-local-stack.sh",
+  "old": " -p \"MemoryMax=$mem\"",
+  "new": ""
+ },
+ {
+  "id": "R8-install-online",
+  "file": "tools/uat-local-stack.sh",
+  "old": "install --frozen-lockfile --offline --ignore-scripts)",
+  "new": "install --frozen-lockfile --ignore-scripts)"
+ }
+]

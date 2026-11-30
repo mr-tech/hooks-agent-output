@@ -1,0 +1,4 @@
+orig: rc=0 lines=28 injected_values_present=['injected-nel', 'injected-ls']
+mut: rc=0 lines=28 injected_values_present=['injected-nel', 'injected-ls']
+identical: True
+follow-up greps on serve-orig.env (65a3a181 writer): '^DISCORD_CLIENT_SECRET=.*injected-nel' 1; '^DISCORD_URL=.*injected-ls' 1; '^CDN_SECRET="dummy"$' 1; '^CDN_KEY="dummy"$' 1; '^PUSHER_SECRET="dummy"$' 1 — the separators stay inside one quoted value; no key is injected

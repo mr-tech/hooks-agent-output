@@ -1,0 +1,31 @@
+unit uls-serve-2887038-1796002628-153495490 cgroup /user.slice/user-1000.slice/user@1000.service/app.slice/uls-serve-2887038-1796002628-153495490.service pids 2
+-- pid 2887823 /usr/local/bin/node keys=63
+  NEXT_PUBLIC_DISCORD_CLIENT_ID: present=True equals_env_local=True
+  DISCORD_CLIENT_SECRET: present=True equals_env_local=True
+  NEXTAUTH_SECRET: present=True equals_env_local=True
+  DISCORD_URL: present=True equals_env_local=True
+  DISCORD_BOT_TOKEN: present=True equals_env_local=True
+  REDISHOST: present=True equals_env_local=True
+  REDISPORT: present=True equals_env_local=True
+  REDISUSER: present=True equals_env_local=True
+  REDISPASSWORD: present=True equals_env_local=True
+  CDN_KEY: value=dummy equals_env_local=False
+  CDN_SECRET: value=dummy equals_env_local=False
+  CDN_BUCKET: value=dummy equals_env_local=False
+  CDN_ENDPOINT: value=https://cdn.dummy.invalid equals_env_local=False
+  NEXT_PUBLIC_CDN_HOST: value=cdn.dummy.invalid equals_env_local=False
+  PREVIEW_IMAGE_URL: value=https://preview.dummy.invalid equals_env_local=False
+  PREVIEW_IMAGE_API_KEY: value=dummy equals_env_local=False
+  PUSHER_APP_ID: value=dummy equals_env_local=False
+  PUSHER_SECRET: value=dummy equals_env_local=False
+  NEXT_PUBLIC_PUSHER_KEY: value=dummy equals_env_local=False
+  NEXT_PUBLIC_PUSHER_CLUSTER: value=dummy equals_env_local=False
+  DISCORD_PUBLIC_KEY: value=dummy equals_env_local=False
+  ENCRYPTION_KEY: value=dummy equals_env_local=False
+  ENCRYPTION_IV: value=dummy equals_env_local=False
+  HOOKS_API_TOKEN: value=dummy equals_env_local=False
+  NEXTAUTH_URL: http://127.0.0.1:3000
+  DATABASE_URL: host=127.0.0.1 port=5432 equals_env_local=True
+  other credential-shaped keys in env: []
+  keys whose value equals .env.local outside the passed set: []
+node processes read: 1

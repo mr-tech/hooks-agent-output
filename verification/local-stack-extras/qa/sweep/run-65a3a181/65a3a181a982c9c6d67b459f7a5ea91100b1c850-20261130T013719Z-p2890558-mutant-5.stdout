@@ -1,0 +1,206 @@
+▶ uat-local-stack.sh
+  ▶ arguments
+    ✔ exits 2 for [], names the usage and touches nothing (43.64791ms)
+    ✔ exits 2 for ["bogus"], names the usage and touches nothing (35.790764ms)
+    ✔ exits 2 for ["up","--bogus"], names the usage and touches nothing (31.156064ms)
+    ✔ exits 2 for ["down","--seed"], names the usage and touches nothing (27.239584ms)
+    ✔ exits 2 for ["status","extra"], names the usage and touches nothing (29.508949ms)
+    ✔ exits 2 for ["up","up"], names the usage and touches nothing (33.476936ms)
+    ✔ exits 2 for ["up","--seed","--seed"], names the usage and touches nothing (31.822913ms)
+    ✔ -h prints the usage, exits 0 and touches nothing (30.302433ms)
+    ✔ --help prints the usage, exits 0 and touches nothing (33.040339ms)
+  ✔ arguments (297.199609ms)
+  ▶ AC-9.2 local only
+    ✔ refuses 0.0.0.0 with exit 2 before any docker, prisma or network act, and says "local only" (108.368974ms)
+    ✔ refuses 192.168.1.5 with exit 2 before any docker, prisma or network act, and says "local only" (111.023173ms)
+    ✔ refuses db.internal with exit 2 before any docker, prisma or network act, and says "local only" (107.759118ms)
+    ✔ refuses 10.0.0.7 with exit 2 before any docker, prisma or network act, and says "local only" (105.033889ms)
+    ✔ refuses railway.app with exit 2 before any docker, prisma or network act, and says "local only" (102.551555ms)
+    ✔ takes localhost as local: the verb proceeds to the docker act (46.087372ms)
+    ✔ takes [::1] as local: the verb proceeds to the docker act (46.793611ms)
+    ✔ takes 127.0.0.2 as local: the verb proceeds to the docker act (43.713029ms)
+    ✔ takes 127.0.0.1 as local: the verb proceeds to the docker act (43.640681ms)
+    ✔ takes localhost as local through up: the container is published on 127.0.0.1, and status then finds it there (136.15433ms)
+    ✔ takes [::1] as local through up: the container is published on [::1], and status then finds it there (143.291553ms)
+    ✔ takes 127.0.0.2 as local through up: the container is published on 127.0.0.2, and status then finds it there (135.268254ms)
+    ✔ a URL with no port takes 5432 (47.815324ms)
+    ✔ refuses a DATABASE_URL that cannot be parsed without echoing any part of it (24.767808ms)
+    ✔ refuses a URL that is not a postgres URL, or has no user, password or database (108.015512ms)
+    ✔ takes the last DATABASE_URL line, with an export prefix and single quotes read off (80.565755ms)
+    ✔ refuses a file with no DATABASE_URL line (29.195178ms)
+    ✔ reads the "# production"-labelled line of the real file shape: a loopback host there is taken, a remote host there is refused (71.180239ms)
+  ✔ AC-9.2 local only (1492.278601ms)
+  ▶ AC-9.1a up, by the state it finds
+    ✔ no container, port free: creates it labelled, publishes the URL host and port, passes the password by name, waits ready, pushes with --skip-generate and prints the count (69.314665ms)
+    ✔ never passes --accept-data-loss, and carries the password in no argv (68.111573ms)
+    ✔ up --seed on an empty container this call created applies seed.sql after the push (77.797327ms)
+    ✔ up on a container it creates: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (66.835098ms)
+    ✔ up --seed: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (75.535109ms)
+    ✔ up reusing the tool's running container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (71.78062ms)
+    ✔ up starting the tool's stopped container: moves the message-id sequence out of production's range after the push and any seed, and prints the next id (92.743257ms)
+    ✔ a reused database whose ids are already past the floor keeps counting from its own next id (83.549479ms)
+    ✔ the tool's container running: up reuses it (no run, no start), pushes and counts (85.535102ms)
+    ✔ the tool's container running: up --seed exits 2 before any act (no push, no seed, no mutation) (47.753715ms)
+    ✔ the tool's container stopped: up starts it, pushes and counts (95.717502ms)
+    ✔ the tool's container stopped: up --seed exits 2 without starting it (43.752431ms)
+    ✔ a container of that name without the tool's label: up exits 2 before any act and removes nothing (80.471153ms)
+    ✔ a container of that name without the tool's label: up --seed exits 2 before any act and removes nothing (41.755147ms)
+    ✔ the URL's port held by a stub listener, no container: up exits 2 and the prisma argv log is empty (77.215221ms)
+    ✔ the tool's container running but not publishing the URL's host and port: up exits 2 and the prisma argv log is empty (45.899637ms)
+    ✔ the tool's container stopped while a stub holds the port: up exits 2 without starting it (44.356151ms)
+  ✔ AC-9.1a up, by the state it finds (1168.976892ms)
+  ▶ AC-9.5 a failed up leaves nothing it started
+    ✔ a container this call created is removed when the schema push fails, and the call reports it (70.285443ms)
+    ✔ a container this call created is removed when it never becomes ready (70.638831ms)
+    ✔ a container this call created is removed when the seed fails (78.042972ms)
+    ✔ a refused docker run leaves no container and reports the failure (69.699302ms)
+    ✔ a container the call only reused is left in place when the push fails (55.051786ms)
+    ✖ a container the call started is stopped again when the push fails (81.479896ms)
+    ✔ cleanup removes only a container carrying this call's label: one relabelled after run is left, and the call says so (74.058551ms)
+    ✔ the tool's stopped container that starts but does not publish the URL's host and port: up fails, stops it again and pushes nothing (73.994495ms)
+    ✔ an empty table count after the push fails the call, and the container it created is removed (79.608332ms)
+    ✔ a sequence move that fails fails the call before any table count, and the container it created is removed (85.625647ms)
+    ✔ a sequence read back inside production's range fails the call before any table count, and the container it created is removed (85.457549ms)
+    ✔ a sequence read back that is not a number fails the call before any table count, and the container it created is removed (84.585922ms)
+    ✔ a seed that leaves a message below the floor fails up --seed before the sequence move, and the container it created is removed (86.283381ms)
+    ✔ a seed whose low-id count is not a number fails up --seed before the sequence move, and the container it created is removed (81.479778ms)
+    ✔ up reusing the tool's running container that holds a message below the floor fails before the sequence move and leaves the container as found (62.81092ms)
+    ✔ up starting the tool's stopped container that holds a message below the floor fails before the sequence move and leaves the container as found (88.612417ms)
+    ✔ a sequence move that fails on a container the call started stops it again (92.065635ms)
+    ✔ a docker start that fails is named as that, exits 1, and has nothing to stop (47.651124ms)
+    ✔ cleanup stops a container it started only while it carries the label: one relabelled after start is left, and the call says so (74.959734ms)
+    ✔ every verb writes nothing in website, project-utils, the record or TMPDIR (450.968269ms)
+  ✖ AC-9.5 a failed up leaves nothing it started (1894.392271ms)
+  ▶ AC-9.3 status
+    ✔ no container: seven lines, each naming the missing piece, none reporting ready (48.536692ms)
+    ✔ a running, ready container with a redis that answers PING: the five stack lines read ready, the readiness taken by pg_isready inside the container (113.159198ms)
+    ✔ a running container that is not accepting connections: ready names it, tables are unknown (62.449174ms)
+    ✔ a stopped container is named stopped and not reported ready (56.057192ms)
+    ✔ a container without the tool's label is named as not the tool's (52.112762ms)
+    ✔ a running container of the tool's that does not publish the URL's host and port, with a stub holding the port, reads as another listener (75.094728ms)
+    ✔ a stub holding the port with no container reads as another listener (49.110857ms)
+    ✔ a redis that needs AUTH is answered with REDISPASSWORD sent, not by a bare PING (92.760237ms)
+    ✔ a redis that replies with an error is named as an error, not as no answer and not as ready (84.941304ms)
+    ✔ a REDISHOST that is not loopback is not contacted and is named (45.736754ms)
+    ✔ missing REDISHOST or REDISPORT is named, not reported ready (49.869286ms)
+    ✔ a redis that does not answer is named, not reported ready (48.642842ms)
+  ✔ AC-9.3 status (779.190817ms)
+  ▶ AC-9.4 down
+    ✔ stops and removes the tool's container with its anonymous volumes, keeps the image, and status then reports no container and a free port (101.418176ms)
+    ✔ refuses to remove a same-named container it did not label, with exit 2 (45.14523ms)
+    ✔ with no container, reports that and exits 0 without a removal (37.785494ms)
+  ✔ AC-9.4 down (184.524107ms)
+  ▶ AC-9.5 / CR-6, CR-7
+    ✔ a docker run that creates the container and then fails leaves none behind and says so (69.160551ms)
+    ✔ a docker run that creates the container and then fails removes it by the label value unique to the call, never by the name (128.993198ms)
+    ✔ a same-named, tool-labelled container another session created in the gap is left as found, and the call fails naming it (71.877015ms)
+    ✔ a docker run that succeeds and prints no id is found by the call's label, and removed when the push fails (68.34996ms)
+    ✔ text on the failed docker run's stdout that is not an id identifies nothing: another session's container is left as found (72.125047ms)
+    ✔ a removal docker refuses is not reported as done, is reported as left behind by id, and the container is still there (67.655757ms)
+    ✔ when one of two containers carrying the call's label is removed and the other refused, the refused one is named (68.914549ms)
+    ✔ a stop docker refuses is reported as left running, with the container named, and the call still fails (75.941726ms)
+    ✔ a lookup line that is not a container id is never handed to docker rm (62.30268ms)
+    ✔ a docker run that fails before creating anything reports no removal and removes nothing (60.632681ms)
+    ✔ a SIGTERM while docker run is in flight removes the container that call created, and says so (112.637773ms)
+    ✔ a SIGTERM while docker start is in flight stops the container that call started, and says so (121.15099ms)
+    ✔ a SIGINT while docker run is in flight removes the container that call created, and says so (114.359599ms)
+    ✔ a SIGINT while docker start is in flight stops the container that call started, and says so (114.333811ms)
+    ✔ a SIGHUP while docker run is in flight removes the container that call created, and says so (109.794256ms)
+    ✔ a SIGHUP while docker start is in flight stops the container that call started, and says so (116.702015ms)
+    ✔ the poison docker on the children's PATH fires when the override is ignored, so the guard is observed to work (43.761212ms)
+  ✔ AC-9.5 / CR-6, CR-7 (1479.568219ms)
+  ▶ AC-9.1 prints no credential
+    ✔ across every verb, success and failure path, no output carries the password (either form) or the URL, and the fixture file does (661.503955ms)
+  ✔ AC-9.1 prints no credential (661.597857ms)
+  ▶ AC-9.1 prints no credential: each failure path of up
+    ✔ a non-loopback host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (27.373361ms)
+    ✔ a LAN host: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (26.525746ms)
+    ✔ an unparsable URL: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (25.233661ms)
+    ✔ a URL with no scheme: exit 2 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (25.909211ms)
+    ✔ a docker run that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (63.830572ms)
+    ✔ a docker run that creates and then fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (66.460258ms)
+    ✔ a docker run that meets another session's container: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (66.911806ms)
+    ✔ a schema push that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (67.191185ms)
+    ✔ a seed that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (73.907821ms)
+    ✔ a container that never becomes ready: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (68.593024ms)
+    ✔ an empty table count: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (90.983694ms)
+    ✔ a sequence move that fails: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (86.327939ms)
+    ✔ a seed that leaves a message below the floor: exit 1 and no output carries the password (either form), the URL's userinfo or a postgresql:// URL (88.431634ms)
+  ✔ AC-9.1 prints no credential: each failure path of up (778.462045ms)
+  ▶ listen helpers
+    ✔ a listen on a port another listener holds rejects with EADDRINUSE instead of hanging the file (1.09047ms)
+  ✔ listen helpers (1.222656ms)
+  ▶ serve
+    ✔ serves the commit from an export with its own frozen offline install, on 127.0.0.1 at the served port, under the memory and time caps, and prints the URL last (1290.867918ms)
+    ✔ the served build reads the tool's database, the served URL, the sign-in keys and loopback redis from the env file, and a dummy for Pusher, the CDN and the preview service (1227.108287ms)
+    ✔ a REDISHOST that is not loopback is not passed: the served build gets the dummy redis (1217.79581ms)
+    ✔ status names the served commit and URL, and down stops the unit, ends the server and removes the export (1384.709175ms)
+    ✔ refuses with exit 2 and starts nothing: no container of the tool's (81.829334ms)
+    ✔ refuses with exit 2 and starts nothing: a same-named container without the tool's label (91.411996ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container stopped (96.06461ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container not publishing the URL's port (106.171725ms)
+    ✔ refuses with exit 2 and starts nothing: the tool's container not accepting connections (110.126214ms)
+    ✔ refuses with exit 2 and starts nothing: a stored message id below the floor (108.560385ms)
+    ✔ refuses with exit 2 and starts nothing: a next message id inside production's range (119.490075ms)
+    ✔ refuses with exit 2 and starts nothing: a next message id that cannot be read (124.48141ms)
+    ✔ refuses with exit 2 a served port another listener holds, and a sha that is not a commit of the website repo (150.952934ms)
+    ✔ refuses a second serve while one runs, naming it, and leaves the first serving (1277.030254ms)
+    ✔ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (274.968772ms)
+    ✔ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (188.282758ms)
+    ✔ a failed install leaves no export and no unit, and exits 1 (154.704006ms)
+    ✔ a server that ends before it listens fails the call, and the unit and export are gone (1196.698879ms)
+    ✔ a SIGTERM during the install removes the export that call made (214.841476ms)
+    ✔ a SIGINT during the install removes the export that call made (212.221241ms)
+    ✔ a SIGHUP during the install removes the export that call made (227.755876ms)
+    ✔ a unit that ended on its own is reported as ended, and the next serve clears what it left and serves (2449.234665ms)
+  ✔ serve (12307.256004ms)
+  ▶ images
+    ✔ serves good, missing and delayed paths on 127.0.0.1 with no-store, and prints the URL last (1870.738445ms)
+    ✔ status names it, and down stops it and frees the port (1295.717325ms)
+    ✔ a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit (176.708425ms)
+    ✔ refuses with exit 2 a port another listener holds, and a second start while one runs (1215.919293ms)
+  ✔ images (4559.430214ms)
+  ▶ image server
+    ✔ every PNG decodes: each chunk's length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour (70.314492ms)
+    ✔ routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404 (1.448184ms)
+    ✔ HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store (57.528999ms)
+    ✔ listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open (484.155877ms)
+    ✔ its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it (397.684363ms)
+  ✔ image server (1011.475272ms)
+  ▶ AC-8.8 / D-16 stubs are found whatever the temp path holds
+    ✔ with the fixture under a folder named with a colon, every docker and prisma the verbs run is the fixture stub (180.87382ms)
+  ✔ AC-8.8 / D-16 stubs are found whatever the temp path holds (180.958704ms)
+✖ uat-local-stack.sh (26870.346677ms)
+﹣ uat-local-stack.sh against real docker (0.074806ms) # opt in with ULS_REAL_DOCKER=1 where docker is present
+ℹ tests 143
+ℹ suites 16
+ℹ pass 142
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26946.982957
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:656:5
+✖ a container the call started is stopped again when the push fails (81.479896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'stop hooks-postgres-local'
+  -   'stop stubinspectedid'
+    ]
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/sweep-work/20261130T013719Z-p2890558/mutant-5/tools/uatLocalStack.test.js:663:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'stop hooks-postgres-local' ],
+    expected: [ 'stop stubinspectedid' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
