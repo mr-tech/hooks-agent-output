@@ -2,9 +2,14 @@
 
 Rewritten whole at every touch; declarative; each entry points into `steering/hooks-cleanup-rulings.md` by block heading time.
 
-As of: 2026-11-30T07:49Z (rulings file through block 2026-11-30T07:49:20Z)
+As of: 2026-11-30T08:03Z (rulings file through block 2026-11-30T08:03:24Z)
 
 ## In force
+
+- Work that cuts future work time (PI008) goes first wherever it competes for a shared resource: the parallelizer, the 12 local CPUs,
+  a shared tree, steering attention. PI008's asks of the hooks record come first. Other chains keep moving on what it leaves. His
+  words, relayed by the coordinator: "orchestrate all the efforts and agents to prioritize work that decreases the time of future work
+  (i.e., PI008) …" (`statbot:steering/coordinator-rulings.md` block 2026-11-30T08:02Z). (block 2026-11-30T08:03:24Z)
 
 - A test step may file save, delete or send on production hooks.gg as a test account, as a standing rule. His words: "a test step may file
   save, delete or send on production hooks.gg as a test account as a standing rule". Read as already bounded: a send reaches only the
