@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
-Status: Active
-Status-Detail: "Stage 1 and Phase 2A done at tip 69d015e8. Waiting on QA Phase 3 on that tip; nothing pushed. The push deploys nothing and takes no approval."
+Status: Released
+Status-Detail: "Record master pushed 7b7f233a..69d015e8 on 2026-11-30T02:55Z and read back. The push deploys nothing. B-1 and the unread serve points are carried by handoff/uat-local-stack-serve-unread-2026-11-30.md."
 ---
 
 # Deployment: local-stack-extras (fixer chain)
@@ -21,7 +21,7 @@ None (fixer route). Scope: `steering/local-stack-extras-rulings.md`, block 2026-
 
 ## Release Date
 
-Not yet released.
+2026-11-30T02:55:22Z.
 
 ## Execution Mode
 
@@ -69,8 +69,11 @@ and `qa/`.
 
 ### Release-Tip Verdict
 
-**Pending.** QA Phase 3 on `69d015e8`. The tip's tree (`7c15f58e`) is not the tree of Phase 2's `Verified-At` (`41fd1afa`), so
-Phase 2 does not cover it.
+`qa/closed/agent-output-69d015e-release-tip-qa.md`, committed at `6935114c`: **Release Verified**, `Phase: 3`, `Verified-At
+69d015e8`. Suite 144/144 by default and 145/145 opted in to real Docker, exit 0 both; QAF-1's fix killed 4 of 4 of QA's mutants; the
+handoff sweep matched B-1's carrier alone, which had not fired. The full pass was needed because the tip's tree (`7c15f58e`) is not
+the tree of Phase 2's `Verified-At` (`41fd1afa`). That Phase 3 also settles the point Phase 2 left open: the two marker lines change
+no behaviour.
 
 ### Release Consistency
 
@@ -100,6 +103,7 @@ No build and no package: the tool is a shell script and two JavaScript files, ru
   the loopback or mode values `LOCAL_HOST`, `REDISHOST`, `NEXTAUTH_URL`, `NODE_ENV` and `NEXT_PUBLIC_VERCEL_ENV`. Values under 8
   characters were not searched.
 - Tests are QA's: Phase 2 at `65a3a181`, the fixer's runs at `72c1ab55`, and Phase 3 at the tip.
+- The env scan loads the values of `website/.env.local` into its own process to count them. It writes and prints none.
 
 ### Workspace Cleanliness
 
@@ -129,9 +133,14 @@ No build and no package: the tool is a shell script and two JavaScript files, ru
 
 ### Predecessors' Assumptions Not Checked
 
-The push exercises none of them. Sign-in and `serve` on a later `website` commit are read when `serve` is used
-(`handoff/uat-local-stack-serve-unread-2026-11-30.md`). Neither can be run usefully before the push: the browser profile was held,
-and `website` `HEAD` is still `4dcbf7d`.
+| Source | Assumption | Disposition |
+|---|---|---|
+| Code review; QA Phase 2, "Sign-in" | Discord sign-in completes against a `serve`d build | Carried: `handoff/uat-local-stack-serve-unread-2026-11-30.md`, section 1 (B-1) |
+| QA Phase 2 | `serve`'s dummy keys cover website's env schema after `4dcbf7d` | Carried: same handoff, section 2, with the scoping's pnpm-store and memory-cap points. `website` `HEAD` was still `4dcbf7d` |
+| Scoping, "Not checked" | The seed file's content | Settled for its property: the real-Docker case runs `up --seed` and reads next id `900000000000002`, green at the tip in QA Phase 3 |
+| QA Phase 3 | The push of `master` deploys nothing | No workflow file at the pushed commit (runbook steps 2 and 5), so no GitHub Actions workflow can run from it. A webhook or app on the GitHub repository is not readable from its files: accepted as a named risk |
+
+The push exercises none of the first three.
 
 ## User Confirmation
 
@@ -139,22 +148,49 @@ Not required: no act of this release takes an approval. The push deploys nothing
 
 ## Release Execution
 
-### Runbook (blank results are not yet run)
+### Runbook
 
-`TIP=69d015e833059f2b0d6af4788b74eaa92a786d31`, `R=/usr/local/bin/hooks/agent-output`, `QA=` the committed Phase 3 record.
+`TIP=69d015e833059f2b0d6af4788b74eaa92a786d31`, `R=/usr/local/bin/hooks/agent-output`, `QA=` the committed Phase 3 record
+(`qa/agent-output-69d015e-release-tip-qa.md` when run). Captures are in `verification/local-stack-extras/devops/`:
+`runbook-steps-1-4.txt`, `runbook-step-5.txt`, `runbook-step-6.txt`.
 
 | # | Step | Predicted | Abort if | Result |
 |---|---|---|---|---|
-| 1 | Read `$QA`: `Phase`, `Status`, `Verified-At` | `3`, `Release Verified`, `$TIP` | anything else: no push | |
-| 2 | `ls -d $R/.github`; `git -C $R ls-tree -r --name-only $TIP \| grep -c '^\.github/'` | fails; `0` | any workflow: stop, the push then needs reading again and may need approval | |
-| 3 | `git -C $R ls-remote origin refs/heads/master` | `7b7f233af8baf322c86231b4b7e87be0b057ec7b`, or another ancestor of `$TIP` | not an ancestor of `$TIP` | |
-| 4 | `node ~/.claude/tools/release-move.js $R master $TIP --push-only --dry-run --qa-record $QA` | every check passes, workflows none | `REFUSED` | |
-| 5 | `node ~/.claude/tools/release-move.js $R master $TIP --push-only --qa-record $QA` | exit 0 | exit 1 or 2: report the printed state, do not retry in another form | |
-| 6 | `git -C $R ls-remote origin refs/heads/master` | `$TIP` | another SHA: report | |
+| 1 | Read `$QA`: `Phase`, `Status`, `Verified-At` | `3`, `Release Verified`, `$TIP` | anything else: no push | 02:55:15Z: `3`, `Release Verified`, `69d015e8`; record equals `HEAD`; no `tools/` change since `$TIP` |
+| 2 | `ls -d $R/.github`; `git -C $R ls-tree -r --name-only $TIP \| grep -c '^\.github/'` | fails; `0` | any workflow: stop, the push then needs reading again and may need approval | fails; `0` (again `0` at 02:55:22Z, in step 5's command) |
+| 3 | `git -C $R ls-remote origin refs/heads/master` | `7b7f233af8baf322c86231b4b7e87be0b057ec7b`, or another ancestor of `$TIP` | not an ancestor of `$TIP` | `7b7f233a`, an ancestor |
+| 4 | `node ~/.claude/tools/release-move.js $R master $TIP --push-only --dry-run --qa-record $QA` | every check passes, workflows none | `REFUSED` | every check passed, workflows none, exit 0 |
+| 5 | `node ~/.claude/tools/release-move.js $R master $TIP --push-only --qa-record $QA` | exit 0 | exit 1 or 2: report the printed state, do not retry in another form | 02:55:22Z: `OK moved master: 7b7f233a -> 69d015e8`, exit 0 |
+| 6 | `git -C $R ls-remote origin refs/heads/master` | `$TIP` | another SHA: report | 02:55:31Z: `69d015e833059f2b0d6af4788b74eaa92a786d31` |
 
 ## Post-Release Status
 
-Not yet released.
+**Released** 2026-11-30T02:55:22Z. Authorizer: none needed (the push deploys nothing); the release was devops's by steering's brief.
+Environment: the record's `origin`. Included: fixer chain `fix-local-stack-extras`.
+
+**Deployed against verified.** `origin` `master` is `69d015e8`, the commit pushed and the commit QA Phase 3 verified. They are the
+same commit, so there is nothing to diff. The push is the evidence. Local `master` is ahead of `origin` by record documents written
+after the tip; they are not part of this release and are not pushed by it.
+
+**Chain documents.**
+
+| Document | Status |
+|---|---|
+| `implementation/closed/local-stack-extras-implementation.md` | `Released` (`b071385`) |
+| `code-review/closed/local-stack-extras-code-review.md` | `Released` (`b071385`) |
+| `qa/closed/local-stack-extras-qa.md` | `Released` (`b071385`) |
+| `qa/closed/agent-output-69d015e-release-tip-qa.md` | `Released` (`ffe49a2`) |
+| this record | `Released` |
+
+- **Other fix chains shipped by this push:** none. Of 72 implementation records, 8 `Handoff-At` SHAs are in this repository, and one
+  is in `7b7f233a..69d015e8`: this chain's.
+- **Fix branch:** none; the chain worked on `master`.
+- **Consumers:** no product repository calls the tool.
+- **Handoffs the chain answered:** `handoff/closed/uat-local-stack-test-free-port-race-2026-11-11.md` `Addressed`;
+  `handoff/closed/uat-local-stack-down-removes-by-name-2026-11-28.md` `Addressed`;
+  `handoff/record-tool-builds-chosen-2026-11-28.md` `Open`: item 3, its last, is released here, and recording it is steering's.
+- **Architecture:** no line to route (`git grep -c -i -e uat-local-stack -e local-stack -- architecture/` matches nothing).
+- **Roadmap:** none owed (a `fix-` chain whose determination names no epic).
 
 - **Carried:** B-1 and the unread `serve` assumptions: `handoff/uat-local-stack-serve-unread-2026-11-30.md`. The deferred harness
   wiring: `handoff/walk-harness-serve-wiring-2026-11-30.md`.
@@ -164,12 +200,12 @@ Not yet released.
 
 ## Next Actions
 
-1. QA Phase 3 on `69d015e8`.
-2. The runbook.
-3. Phase 2D.
+None held by this record. At its closure, steering is told: item 3 of the builds handoff, the `INDEX.md` rebuild, and the
+retrospective's cue.
 
 ## Changelog
 
 | Date | Author | Change |
 |---|---|---|
 | 2026-11-30T02:49 | devops-local-stack-extras | Created at Stage 1. Stage start re-derived on QA's Phase 2 record (`9f88e3ff`). Implementation, code review and QA closed `Committed`. Tip `69d015e8` assembled and checked; runbook written; QA Phase 3 requested. |
+| 2026-11-30T02:56 | devops-local-stack-extras | Document closed. QA Phase 3 `Release Verified`; runbook run; `master` pushed `7b7f233a..69d015e8`; Phase 2D done. Status: Released. |
