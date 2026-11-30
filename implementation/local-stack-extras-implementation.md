@@ -3,7 +3,7 @@ ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
 Status: Active
-Status-Detail: "Code review Round 1 (REJECTED at afd2ce16) answered at 65a3a181: CR-1 to CR-3 fixed, CR-4 corrected in the record; re-verify owed by code-reviewer-local-stack-extras, then QA Phase 2."
+Status-Detail: "Code review APPROVED_WITH_COMMENTS at 65a3a181 (Round 1 sub-entry 1, record 372f921f). QA Phase 2 owed (qa-local-stack-extras); INFO-1 routed to it by the reviewer."
 Handoff-At: 65a3a181 — repos=agent-output
 Origin-Chain: none
 ---
@@ -295,6 +295,14 @@ Evidence (`verification/local-stack-extras/fixer/review-r1/`):
 - **Clean-up disclosure:** after the red run I ran `pkill -f "c.end\('FOREIGN'\)"`, a pattern matching only this suite's foreign-
   listener stub. `pgrep` with the same pattern then counted 0.
 
+**Re-verify.** Round 1 sub-entry 1 is APPROVED_WITH_COMMENTS at `65a3a181` (record `372f921f`). The two INFOs, dispositioned:
+- **INFO-1, the race on clearing an ended unit's leftovers.** It needs two `serve` calls on one `ULS_NAME` at once. The reviewer
+  routed it to QA Phase 2 as a residue to probe or name. It is not changed here. The trade-off stands: no `flock`, so `down` never
+  waits behind an install.
+- **INFO-2, the discarded `mkdir` stderr.** Left as is, the fixer's choice. Any failure of the export `mkdir` refuses before
+  anything is removed, so only the message's wording is imprecise (a permission error reads "already exists with no unit"). Changing
+  it would move the approved SHA for wording alone.
+
 ## User-visible flows
 
 None. This is a record tool for agents' walks: no product surface changes, and no `website` file is touched.
@@ -320,3 +328,4 @@ None. This is a record tool for agents' walks: no product surface changes, and n
 | 2026-11-29T23:22 | fixer-local-stack-extras | Created. Entry conditions recorded. Env reads recorded, and the served build's env choice sent to steering-hooks-cleanup as owner-needing. |
 | 2026-11-30T01:03 | fixer-local-stack-extras | Built after his selection (rulings 2026-11-29T23:26:31Z): source at `9c7c22b0`, `5dae5ff7` and `afd2ce16`. Red at base, 25 negative controls and three generated-mutant rounds recorded; real serve and real-Docker runs recorded; handed to code review at `afd2ce16`. Status Active. |
 | 2026-11-30T01:20 | fixer-local-stack-extras | Round 1 response: CR-1 to CR-3 fixed at `65a3a181`, CR-4 corrected; three record sentences reconciled; red at `afd2ce16`, controls 3 of 3, green 143/144 recorded. Handoff-At moved to `65a3a181`. |
+| 2026-11-30T01:24 | fixer-local-stack-extras | Code review APPROVED_WITH_COMMENTS at `65a3a181` recorded; INFO-1 left to QA, INFO-2 left as is with its reason. |
