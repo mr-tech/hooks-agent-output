@@ -226,4 +226,8 @@ Close-out acts:
   new failures.
 - There is no architecture findings document for the chain. `OWNER-QUEUE.md` stays empty. Devops's Phase 2D ran the forward-item sweep.
 - The fixer-batch retrospective is a batch of one. It runs because Review Round 1 was REJECTED, and it was spawned as a subagent. The
-  fixer batch gets no deweeder pass. A helper is listing what the chain left on the box.
+  fixer batch gets no deweeder pass.
+- Box: the chain left no Docker container or volume, and nothing in `/var/tmp`. The three images are older than the chain and were left. Of
+  the helper's session-directory candidates, two carry the live name `steering-coordinator` in their transcript and stay. Three were
+  removed by literal path. The sizes, the `ls -d` checks and the prune figure are in this commit's message. The helper's non-session
+  directories (`lc/`, `ref1/`, `refute-081-handler/`, `s/`) fall outside the closure rule's scope and were left.
