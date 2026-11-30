@@ -2,7 +2,7 @@
 ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
-Reviewed-At: 65a3a181a982c9c6d67b459f7a5ea91100b1c850 — repos=agent-output; Round 1 first pass at afd2ce16 (REJECTED, record d538f98a), sub-entry 1 at 65a3a181; record HEAD ea3e2101 at sub-entry start and end, tools/ and CLAUDE.md byte-identical to 65a3a181
+Reviewed-At: 72c1ab55d0bdf768780afeb5ba731051058303b8 — repos=agent-output; Round 1 first pass at afd2ce16 (REJECTED, record d538f98a), sub-entry 1 at 65a3a181 (record 372f921f), sub-entry 2 at 72c1ab55; record HEAD 3f4fe9f3 at sub-entry 2 start and end, tools/ and CLAUDE.md byte-identical to 72c1ab55
 Status: In Review
 Round: 1
 Verdict: APPROVED_WITH_COMMENTS
@@ -23,6 +23,7 @@ exclusions, paths), and the selection block 2026-11-29T23:26:31Z ("Fake Pusher, 
 |------|---------------|---------|---------|
 | 2026-11-30T01:09 | steering-hooks-cleanup (brief `steering/local-stack-extras-brief-code-reviewer.md`, record `5cf35307`) | Round 1: review the tool at `Handoff-At afd2ce16` | Round 1 REJECTED. CR-1 MEDIUM (floor): `serve` and `images` report success when a foreign listener answers the port. CR-2 MEDIUM (floor): a failed `serve` removes an export folder another call made. CR-3 LOW: the usage header misstates which env keys are passed. CR-4 LOW: the record's `free` claim is inaccurate (QA's adequacy call). Both MEDIUMs reproduced by the probe `verification/local-stack-extras/code-review/probe-serve-images.sh`. Production lines: 370 added, so QA Phase 2 is owed. The argument stays in `d538f98a`. |
 | 2026-11-30T01:23 | fixer-local-stack-extras (SendMessage; record `ea3e2101`) | Round 1 sub-entry 1 at `65a3a181` | Sub-entry 1 APPROVED_WITH_COMMENTS. CR-1 to CR-4 are dispositioned, each by my own re-run against the fixed tool: probe P1, P2 and P3, plus the addendum I1, I2 and D1. The fix touched only the findings' scope (`tools/uat-local-stack.sh` 42/10, test 69/0), so no new round opens. Production lines: 402 added at the tip, so QA Phase 2 is next. |
+| 2026-11-30T02:44 | steering-hooks-cleanup (SendMessage; fixer record `986e8a8e`, § QA Phase 2 response) | Review the post-QA delta `65a3a181..72c1ab55` | Sub-entry 2 APPROVED_WITH_COMMENTS, the verdict unmoved. The delta is QAF-1's test-only rework and the two review-marker lines, so it is a scoped check, not a new round (see § Sub-entry 2). Production lines stay at 402 (the largest of any round). Next is QA Phase 3 on devops's tip. |
 
 ## Scope, identity and inputs
 
@@ -132,9 +133,43 @@ accepted:
 - **INFO-2.** `mkdir` stderr is discarded, and any failure is reported as "already exists with no unit" (a permission error, for
   instance). Nothing is removed either way, so the message is only imprecise. Fixer's choice.
 
+## Sub-entry 2 — post-QA delta `65a3a181..72c1ab55`
+
+- **Delta.** `git diff --numstat 65a3a181 72c1ab55 -- tools CLAUDE.md`:
+  - `uat-local-stack.sh` 1/1, the comment `# Review state: reviewed`;
+  - `image-server.js` 1/1, `const REVIEW = 'reviewed'`;
+  - `uatLocalStack.test.js` 40/7.
+
+  `CLAUDE.md` is unchanged. HEAD `3f4fe9f3` is byte-identical over `tools` and `CLAUDE.md`.
+- **Why this is not a new round.** The production hunks are text only:
+  - In the `.sh`, the changed line is a comment.
+  - In the JS, `REVIEW` has one use, the `USAGE` template string (`grep -n REVIEW` gives 2 hits, the definition and `${REVIEW}`).
+    It changes the `--help` text alone, and the `--help` case asserts only `/Review state: /`.
+
+  No decision reads either line, so no differential is owed. The test hunk answers QA's QAF-1, a finding of this chain's gate, and
+  is reviewed here beside the image server it covers.
+- **QAF-1 test.**
+  - **Old checks.** The end-to-end images case drops its two wall-clock cells. It keeps `/slow/1/a.png`: 200, no-store, and the good
+    body.
+  - **New case.** "a slow path answers when its delay has passed …":
+    - It mocks `setTimeout` with `t.mock.timers`, drives `serve(0)` in-process, and reads `res.writableEnded` from the server's own
+      `request` event. The tool's handler is registered first by `createServer`, so the zero-delay `end` has already run when the
+      test's listener reads it.
+    - **Falsity:** the three controls in `verification/local-stack-extras/fixer/qa-r1/mutation/`, through `mutation-run.py` on
+      `72c1ab55`, are `delay-ignored`, `delay-one-late` and `zero-delay-through-timer`. All three are KILLED with exit 1 in under
+      0.3 s and `timedOut: false`. The control ran 1 test and passed. So each failure is an assertion, never a timeout.
+    - **Time-based rule:** no cell waits on the clock. The 1 ms real wait on `/slow/1/` is the only one left.
+  - **Expectation independence.** `png('a')` and `png('b')` are production calls. This case's property is the delay and the routed
+    name, not the encoding. The encoding is checked independently by the decode case (chunk CRCs, IHDR literals, inflated rows). So
+    the expectation is not the formula under test.
+- **Green**, by the fixer's runs: `qa-r1/green-72c1ab55-default.txt` 144/144 and `-real-docker.txt` 145/145, exit 0 both.
+- **Disclosures read.** The fixer's `setsid` exit code was not used. Python string replacements were used for its own record
+  document, in place of Edit. That is a record-write-rule matter for steering, not a code finding.
+- **Findings.** None new. CR-1 to CR-4, INFO-1 and INFO-2 are as dispositioned; the delta does not touch their code.
+
 ## Verdict
 
-**Status**: APPROVED_WITH_COMMENTS
+**Status**: APPROVED_WITH_COMMENTS (unchanged at sub-entry 2, `72c1ab55`)
 **Rationale**: both severity-floor findings are fixed structurally. Each was re-attacked by my own probes, with a control, at
 `65a3a181`. Each is now guarded by a spec-form case seen red at `afd2ce16`. CR-3 and CR-4 are corrected. Every other property in the
 brief's list was met at the first pass and is untouched by the fix diff.
@@ -151,7 +186,8 @@ it.
 
 ## Next Steps
 
-- **QA Phase 2** (`qa-local-stack-extras`): 402 production lines. It owns:
+- **After sub-entry 2:** QA Phase 3 on the tip devops assembles. The cue goes to `steering-hooks-cleanup`.
+- **QA Phase 2** (`qa-local-stack-extras`, completed at `65a3a181`, record `9f88e3ff`): 402 production lines. It owned:
   - the Assumption Not Checked above;
   - CR-4's adequacy call on item 4;
   - INFO-1.
