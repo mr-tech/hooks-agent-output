@@ -209,3 +209,21 @@ close.
 Edit or Write only, and no control blocked the write. It is disclosed in its document. The record-write gate does not see a Python
 write; that gap is the kind the agents-domain inbox entries of 2026-11-29 lodge (record-write-gate gaps). This thread puts the
 disclosure to him in its report. It does not judge the write.
+
+## 2026-11-30T02:59:29Z — released; the chain's close-out
+
+Devops's close cue (02:5xZ) says the chain is released. `deployment/closed/local-stack-extras-deployment.md` is `Released` (`68b2c9c5`),
+and record `master` was pushed `7b7f233a..69d015e8`. `origin/master` reads `69d015e8` (`git rev-parse`, this turn). QA Phase 3 is Release
+Verified at `69d015e8` (`6935114c`). The implementation, code review and both QA records are `Released` in `closed/`, read this turn.
+The disclosure owed to him in a report (block 02:43:30Z) was put to him at 02:46Z.
+
+Close-out acts:
+- `fixer-`, `code-reviewer-`, `qa-` and `devops-local-stack-extras` were stopped with `tmux-agent stop`.
+- Carrier item 3 was recorded done, and `handoff/closed/record-tool-builds-chosen-2026-11-28.md` is now `Addressed` (`5591576c`). The two
+  handoffs that fired are already `Addressed` in `handoff/closed/`. The two new carriers stay Open:
+  `handoff/uat-local-stack-serve-unread-2026-11-30.md` (QA) and `handoff/walk-harness-serve-wiring-2026-11-30.md` (steering).
+- `INDEX.md` was rebuilt. Its diff held only this chain's rows and this thread's, and it was committed. `check-repo.js` exited 0 with no
+  new failures.
+- There is no architecture findings document for the chain. `OWNER-QUEUE.md` stays empty. Devops's Phase 2D ran the forward-item sweep.
+- The fixer-batch retrospective is a batch of one. It runs because Review Round 1 was REJECTED, and it was spawned as a subagent. The
+  fixer batch gets no deweeder pass. A helper is listing what the chain left on the box.
