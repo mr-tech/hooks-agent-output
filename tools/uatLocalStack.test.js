@@ -1487,6 +1487,13 @@ describe('uat-local-stack.sh', () => {
         assert.match(r.stderr, /^image-server: usage:/, JSON.stringify(args));
         assert.strictEqual(r.stdout, '', JSON.stringify(args));
       }
+      const top = await new Promise((resolve) => {
+        const child = spawn(process.execPath, [IMAGE_SERVER, '--port', '65535'], { stdio: ['ignore', 'pipe', 'pipe'] });
+        let out = '';
+        child.stdout.on('data', (d) => { out += d; if (/^listening 65535$/m.test(out)) child.kill(); });
+        child.on('close', (code) => resolve({ code, out }));
+      });
+      assert.notStrictEqual(top.code, 2, 'port 65535 is refused as malformed');
       const held = await listenOn(net.createServer(), 0);
       try {
         const p = held.address().port;
