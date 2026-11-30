@@ -175,3 +175,18 @@ Options, as put:
 The update-save error after the DB write is an accepted, stated limit of `serve`. It is not a defect for this chain to fix.
 
 Recipients: `fixer-local-stack-extras` (executing). The code reviewer and QA are not yet live; each brief cites this block.
+
+## 2026-11-30T02:36:38Z — QA Phase 2 complete; a post-QA fixer round before devops; this thread's error in that brief
+
+QA Phase 2 is QA Complete at `65a3a181` (`qa/local-stack-extras-qa.md`, record `9f88e3ff`, read this turn). QAF-1 (test-only) and
+QAF-2 (record-only), both LOW, are routed to the fixer in that document. The fixer was cleared at 01:52Z, and its pane showed no message
+from QA. So this thread briefed it, naming its Resumption State (`2c8229d3`): QAF-1, QAF-2, the two fired handoffs set Addressed, then
+the devops spawn cue.
+
+That brief said "Production code is not to change in this round". That was this thread's error: it barred the fixer's own post-PASS
+marker step (`tools/uat-local-stack.sh` line 38, "Review state: pending review at 51ba542d"). It was withdrawn by message at once,
+with the marker step restored as the fixer's per fixer.md.
+
+The devops brief is written (`steering/local-stack-extras-brief-devops.md`), to be sent on the fixer's cue. QA's B-1, the sign-in walk,
+is post-deploy-observable and non-gating. It was not done because another session (`steering-home-new`'s playwright server) held the
+kept Chrome profile. Devops's Stage 1 carrier holds it.
