@@ -456,3 +456,13 @@ He chose "Agent: whole box (Recommended)" by selection. It refines block 2026-11
 together use at most `$(( $(nproc) - 4 ))` workers (`nproc` 18, so 14). Decision: acted. The standing file carries it, and every later
 brief of a stage that runs `website`'s vitest cites both blocks. Chain `local-stack-extras` runs no vitest: its tests are the record's
 `node --test` files, and `serve` runs `next dev`.
+
+## 2026-11-30T00:21:44Z — standing check: OOM count 3 → 7, none of this chain's
+
+`grep -c 'invoked oom-killer' /var/log/kern.log` gives 7, against the baseline of 3 at 23:12Z. The four new `Killed process` lines
+(23:55:16, and 23:58:09 three times) are each `python3`, about 65 MB RSS, inside the memory cgroups
+`app.slice/qa-pi008-probe-mem{,1,2,3}.scope` (`CONSTRAINT_MEMCG`). These are another chain's capped memory probes (PI008), not a run
+of `local-stack-extras`, so no session of this chain is told to stop anything. The baseline is now 7.
+
+The ended UTC day's selection-ledger file `steering/selection-ledger/2026-11-29.md` is committed whole beside this block. It holds six
+hook blocks and nothing else (python check: every non-blank line outside a fence is a heading).
