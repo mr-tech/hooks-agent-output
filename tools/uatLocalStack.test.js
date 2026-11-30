@@ -1371,6 +1371,137 @@ describe('uat-local-stack.sh', () => {
     });
   });
 
+  describe('image server', () => {
+    const IMAGE_SERVER = path.join(__dirname, 'uat-local-stack', 'image-server.js');
+    const zlib = require('node:zlib');
+    const start = async (args) => {
+      const child = spawn(process.execPath, [IMAGE_SERVER, ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
+      let out = '';
+      let err = '';
+      child.stdout.on('data', (d) => { out += d; });
+      child.stderr.on('data', (d) => { err += d; });
+      const closed = new Promise((resolve) => child.on('close', (code, signal) => resolve({ code, signal })));
+      const port = await new Promise((resolve, reject) => {
+        const t = setInterval(() => { const m = /^listening (\d+)$/m.exec(out); if (m) { clearInterval(t); resolve(Number(m[1])); } }, 10);
+        closed.then(() => { clearInterval(t); reject(new Error(`exited before it listened: ${err}`)); });
+      });
+      return { child, port, closed, err: () => err };
+    };
+    const cli = (args) => spawnSync(process.execPath, [IMAGE_SERVER, ...args], { encoding: 'utf8', timeout: 10000 });
+    const chunks = (buf) => {
+      const out = [];
+      let at = 8;
+      while (at < buf.length) {
+        const len = buf.readUInt32BE(at);
+        const type = buf.toString('ascii', at + 4, at + 8);
+        const data = buf.subarray(at + 8, at + 8 + len);
+        const crc = buf.readUInt32BE(at + 8 + len);
+        out.push({ type, data, crcOk: crc === (zlib.crc32(buf.subarray(at + 4, at + 8 + len)) >>> 0) });
+        at += 12 + len;
+      }
+      return out;
+    };
+
+    it('every PNG decodes: each chunk\'s length and CRC hold, IHDR is 96x96 8-bit RGB, and IDAT inflates to 96 unfiltered rows of one colour', async () => {
+      const s = await start(['--port', '0']);
+      try {
+        for (const name of ['a', 'b', 'longer-name.1']) {
+          const buf = Buffer.from(await (await fetch(`http://127.0.0.1:${s.port}/good/${name}.png`)).arrayBuffer());
+          const c = chunks(buf);
+          assert.deepStrictEqual(c.map((x) => x.type), ['IHDR', 'IDAT', 'IEND'], name);
+          assert.ok(c.every((x) => x.crcOk), `${name}: a chunk's CRC does not hold`);
+          const ihdr = c[0].data;
+          assert.strictEqual(ihdr.length, 13);
+          assert.deepStrictEqual([ihdr.readUInt32BE(0), ihdr.readUInt32BE(4), ...ihdr.subarray(8)], [96, 96, 8, 2, 0, 0, 0]);
+          assert.strictEqual(c[2].data.length, 0);
+          const raw = zlib.inflateSync(c[1].data);
+          assert.strictEqual(raw.length, 96 * (1 + 96 * 3));
+          const px = raw.subarray(1, 4);
+          for (let y = 0; y < 96; y += 1) {
+            const row = raw.subarray(y * 289, (y + 1) * 289);
+            assert.strictEqual(row[0], 0, `${name}: row ${y} filter`);
+            for (let x = 0; x < 96; x += 1) assert.ok(row.subarray(1 + x * 3, 4 + x * 3).equals(px), `${name}: pixel ${x},${y}`);
+          }
+        }
+      } finally { s.child.kill(); await s.closed; }
+    });
+
+    it('routes: a good path answers at once, a slow path waits up to 60000 ms, and every other path or method is a 404', () => {
+      const { route } = require(IMAGE_SERVER);
+      assert.deepStrictEqual(route('/good/a.png'), { status: 200, name: 'a', delay: 0 });
+      assert.deepStrictEqual(route('/slow/60000/a.png'), { status: 200, name: 'a', delay: 60000 });
+      assert.deepStrictEqual(route('/slow/0/b.png'), { status: 200, name: 'b', delay: 0 });
+      for (const p of ['/slow/60001/a.png', '/slow/123456/a.png', '/missing/a.png', '/good/a.jpg', '/good/../a.png', '/', '/good/a.png/x']) {
+        assert.deepStrictEqual(route(p), { status: 404 }, p);
+      }
+    });
+
+    it('HEAD answers like GET with no body, and a method other than GET or HEAD is a 404 with no-store', async () => {
+      const s = await start(['--port', '0']);
+      try {
+        const head = await fetch(`http://127.0.0.1:${s.port}/good/a.png`, { method: 'HEAD' });
+        assert.strictEqual(head.status, 200);
+        assert.strictEqual(head.headers.get('content-type'), 'image/png');
+        assert.ok(Number(head.headers.get('content-length')) > 0);
+        assert.strictEqual((await head.arrayBuffer()).byteLength, 0);
+        const missHead = await fetch(`http://127.0.0.1:${s.port}/missing/a.png`, { method: 'HEAD' });
+        assert.strictEqual(missHead.status, 404);
+        assert.strictEqual((await missHead.arrayBuffer()).byteLength, 0);
+        const miss = await fetch(`http://127.0.0.1:${s.port}/missing/a.png`);
+        assert.strictEqual(await miss.text(), 'not found\n');
+        for (const method of ['POST', 'PUT', 'DELETE']) {
+          const r = await fetch(`http://127.0.0.1:${s.port}/good/a.png`, { method });
+          assert.strictEqual(r.status, 404, method);
+          assert.strictEqual(r.headers.get('cache-control'), 'no-store', method);
+        }
+      } finally { s.child.kill(); await s.closed; }
+    });
+
+    it('listens on 127.0.0.1 alone, prints its port, and exits 0 on SIGTERM, SIGINT or SIGHUP even with a delayed reply open', async () => {
+      for (const sig of ['SIGTERM', 'SIGINT', 'SIGHUP']) {
+        const s = await start(['--port', '0']);
+        const pending = fetch(`http://127.0.0.1:${s.port}/slow/60000/a.png`).catch(() => 'closed');
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        s.child.kill(sig);
+        const end = await s.closed;
+        assert.deepStrictEqual(end, { code: 0, signal: null }, sig);
+        assert.strictEqual(await pending, 'closed', sig);
+      }
+      const s = await start(['--port', '0']);
+      try {
+        const lan = Object.values(os.networkInterfaces()).flat().find((i) => i && i.family === 'IPv4' && !i.internal);
+        if (lan) await assert.rejects(fetch(`http://${lan.address}:${s.port}/good/a.png`));
+      } finally { s.child.kill(); await s.closed; }
+    });
+
+    it('its command line: --help exits 0 with the usage, a malformed one exits 2, and a held port exits 1 naming it', async () => {
+      for (const flag of ['-h', '--help']) {
+        const r = cli([flag]);
+        assert.strictEqual(r.status, 0, flag);
+        assert.match(r.stdout, /^usage: node image-server\.js --port <n>/);
+        assert.match(r.stdout, /Review state: /);
+      }
+      for (const args of [[], ['--port'], ['--port', 'x'], ['--port', '65536'], ['--port', '123456'], ['--pork', '1'], ['--port', '1', 'extra'], ['-h', 'extra']]) {
+        const r = cli(args);
+        assert.strictEqual(r.status, 2, JSON.stringify(args));
+        assert.match(r.stderr, /^image-server: usage:/, JSON.stringify(args));
+        assert.strictEqual(r.stdout, '', JSON.stringify(args));
+      }
+      const held = await listenOn(net.createServer(), 0);
+      try {
+        const p = held.address().port;
+        const r = await new Promise((resolve) => {
+          const child = spawn(process.execPath, [IMAGE_SERVER, '--port', String(p)], { stdio: ['ignore', 'pipe', 'pipe'] });
+          let err = '';
+          child.stderr.on('data', (d) => { err += d; });
+          child.on('close', (code) => resolve({ code, err }));
+        });
+        assert.strictEqual(r.code, 1);
+        assert.strictEqual(r.err, `image-server: cannot listen on 127.0.0.1:${p} (EADDRINUSE)\n`);
+      } finally { held.close(); }
+    });
+  });
+
   describe('AC-8.8 / D-16 stubs are found whatever the temp path holds', () => {
     it('with the fixture under a folder named with a colon, every docker and prisma the verbs run is the fixture stub', async () => {
       const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'uls-colon-'));
