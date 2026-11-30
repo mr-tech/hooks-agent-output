@@ -523,3 +523,13 @@ mutation) goes through the parallelizer to the Mac, or to Boat after about 09:47
 most 4 workers. This replaces the box-wide `$(( $(nproc) - 4 ))` cap (blocks 2026-11-29T11:19:13Z, 2026-11-29T23:42:22Z) for every
 chain this thread opens. It changes no run now: no chain is in flight, and no run of mine is held. Every later brief that runs tests
 cites this block.
+
+## 2026-11-30T07:48:47Z — HIS RULING, relayed by the coordinator: local runs return, at most 12 CPUs in all
+
+`steering-coordinator` relayed his words verbatim: "I'm allowing runs on this machine of no more than 12 CPUs". Its block is
+`statbot:steering/coordinator-rulings.md` 2026-11-30T07:48Z "HIS RULING" (`07657fcf29`), read this turn. It replaces the local limb of
+block 2026-11-30T05:46:29Z. Test, suite and mutation runs may run on this box again, with all local runs together using at most 12
+workers. Reading the 12 as a box total is the coordinator's reading, which it told him. Before any local run over 1 worker, the running
+stage asks its go through this thread, naming its worker count, and this thread asks the coordinator. Builds and installs run one at a
+time and count as 2. The memory terms stand (coordinator block 2026-11-29T23:56:14Z). Off-box runs through the parallelizer stay
+available. No chain is in flight, and no run of mine is held. Every later brief that runs tests cites this block.

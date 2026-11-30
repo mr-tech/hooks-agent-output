@@ -2,17 +2,20 @@
 
 Rewritten whole at every touch; declarative; each entry points into `steering/hooks-cleanup-rulings.md` by block heading time.
 
-As of: 2026-11-30T05:46Z (rulings file through block 2026-11-30T05:46:29Z)
+As of: 2026-11-30T07:48Z (rulings file through block 2026-11-30T07:48:47Z)
 
 ## In force
 
 - A test step may file save, delete or send on production hooks.gg as a test account, as a standing rule. His words: "a test step may file
   save, delete or send on production hooks.gg as a test account as a standing rule". Read as already bounded: a send reaches only the
   agents' Discord test server, and the kept profile stays test account 1's. (block 2026-11-29T08:18:23Z)
-- Multi-worker test runs (whole-suite, multi-spec, mutation) do not run on this box. They go through the parallelizer to the Mac, or to
-  Boat after about 09:47Z. A local run is single-file or targeted, with at most 4 workers. His selection "Agent: move them off", relayed
-  by the coordinator (`statbot:steering/coordinator-rulings.md` block 2026-11-30T05:45:46Z). It replaces the box-wide
-  `$(( $(nproc) - 4 ))` cap. Every later brief of a stage that runs tests cites the block. (block 2026-11-30T05:46:29Z)
+- Local test, suite and mutation runs are allowed, with all local runs together using at most 12 workers. His words, relayed by the
+  coordinator: "I'm allowing runs on this machine of no more than 12 CPUs" (`statbot:steering/coordinator-rulings.md` block
+  2026-11-30T07:48Z). Before any local run over 1 worker, the stage asks its go through this thread, naming its worker count, and this
+  thread asks the coordinator. Builds and installs run one at a time and count as 2, and the memory terms stand. Off-box runs through
+  the parallelizer stay available. This replaces the 4-worker local limb of the 05:45:46Z ruling, which itself replaced the
+  `$(( $(nproc) - 4 ))` cap. Every later brief of a stage that runs tests cites the block. (blocks 2026-11-30T05:46:29Z,
+  2026-11-30T07:48:47Z)
 - Before a stage launches work that splits into independent runs (mutant shards, probe or suite matrices), steering consults `parallelizer`
   by SendMessage, and each brief says such a stage sends its plan first. His words: "In the future, consult with `parallelizer` on this kind
   of work." While the session is not running, the consult goes through the coordinator. (blocks 2026-11-29T15:34:32Z, 2026-11-29T23:12:56Z)
