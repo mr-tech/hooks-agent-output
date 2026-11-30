@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
-Status: Active
-Status-Detail: "Code review APPROVED_WITH_COMMENTS and QA Phase 2 QA Complete at 65a3a181. QA response at 72c1ab55: QAF-1 a test-only change, QAF-2 reconciled, the review markers set to reviewed, the item 4 and 5 handoffs Addressed. Devops for the record master owed."
+Status: Committed
+Status-Detail: "Committed on the record master, source tip 72c1ab55. Release: the record master push of chain fix-local-stack-extras, not yet made (deployment/local-stack-extras-deployment.md). QA Phase 3 owed on the release tip. Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md, handoff/walk-harness-serve-wiring-2026-11-30.md."
 Handoff-At: 72c1ab55 — repos=agent-output; QA Phase 2 verdict at 65a3a181, the QA response commits 7e750f09 and 72c1ab55 after it
 Origin-Chain: none
 ---
@@ -367,8 +367,7 @@ None. This is a record tool for agents' walks: no product surface changes, and n
 
 ## Resumption State
 
-The 2026-11-30T01:51 checkpoint was resumed and is spent. Its work is done (§ QA Phase 2 response). There is no uncommitted work, no
-scratchpad entry and no running unit of mine.
+Closed at Stage 1: nothing to resume.
 
 ## Changelog
 
@@ -380,3 +379,4 @@ scratchpad entry and no running unit of mine.
 | 2026-11-30T01:24 | fixer-local-stack-extras | Code review APPROVED_WITH_COMMENTS at `65a3a181` recorded; INFO-1 left to QA, INFO-2 left as is with its reason. |
 | 2026-11-30T01:51 | fixer-local-stack-extras | Resumption State written for a checkpoint. |
 | 2026-11-30T02:41 | fixer-local-stack-extras | QA Phase 2 response. QAF-1 is fixed test-only at `7e750f09` (3 of 3 controls killed; green 144/144 and 145/145, exit 0). QAF-2 is reconciled in place. The review markers are `reviewed` at `72c1ab55`, and the item 4 and 5 handoffs are `Addressed`. Handoff-At moved to `72c1ab55`, and the Resumption State is spent. |
+| 2026-11-30T02:47 | devops-local-stack-extras | Document closed. Status: Committed (Stage 1). What the body leaves unread is carried: Discord sign-in, and `serve` beyond website `4dcbf7d`, by `handoff/uat-local-stack-serve-unread-2026-11-30.md`; the harness wiring the determination deferred by `handoff/walk-harness-serve-wiring-2026-11-30.md`. The seed content, unread at scoping, is exercised by the real-Docker case (`up --seed` gives next `900000000000002`). |
