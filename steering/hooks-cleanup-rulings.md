@@ -533,3 +533,12 @@ workers. Reading the 12 as a box total is the coordinator's reading, which it to
 stage asks its go through this thread, naming its worker count, and this thread asks the coordinator. Builds and installs run one at a
 time and count as 2. The memory terms stand (coordinator block 2026-11-29T23:56:14Z). Off-box runs through the parallelizer stay
 available. No chain is in flight, and no run of mine is held. Every later brief that runs tests cites this block.
+
+## 2026-11-30T07:49:20Z — HIS CORRECTION, relayed by the coordinator: the parallelizer allocates the 12 CPUs
+
+`steering-coordinator` relayed his words verbatim: "the parallelizer should be the one deciding, not you". Its block is
+`statbot:steering/coordinator-rulings.md` 2026-11-30T07:49Z "HIS CORRECTION" (`3122602ffa`), read this turn. The coordinator withdrew
+its allocation limb of block 07:48Z and said the error was its own. Before a local run over 1 worker, the running stage asks
+`parallelizer` directly, naming its worker count. The parallelizer keeps the local total at 12 or under and decides between local and
+off-box. The 12-CPU limit and the memory terms stand. In block 2026-11-30T07:48:47Z, the sentence routing the go through this thread to
+the coordinator is replaced by this one.
