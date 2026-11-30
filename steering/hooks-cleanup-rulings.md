@@ -478,7 +478,7 @@ Decision: held. Chain `local-stack-extras` runs no walk as any account. The fixe
 `serve`, and `tools/` names account 2 only in `walkHarness.test.js` fixtures. So no session is told to stop. The code reviewer and QA
 briefs of this chain carry the hold. No walk or check as test account 2 starts from this thread until the coordinator ends it.
 
-## 2026-11-30T00:52:00Z — standing check: OOM count 7 → 8, PI008's again
+## 2026-11-30T00:51:31Z — standing check: OOM count 7 → 8, PI008's again
 
 The new `Killed process` line (00:39:41, `python3`, about 65 MB RSS) is inside `qa.slice/qa-pi008.slice/qa-pi008-probe.slice`
 (`CONSTRAINT_MEMCG`). That is PI008's capped probe, not this chain's, so no session is told to stop. The baseline is now 8.
