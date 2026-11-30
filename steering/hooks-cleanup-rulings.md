@@ -492,3 +492,12 @@ coordinator's; this thread did not re-run it.
 
 Decision: acted. Walks and checks as test account 2 may resume, and the hold is removed from the standing file. Nothing here was paused
 by it.
+
+## 2026-11-30T01:51:22Z — standing check: OOM count 8 → 11, PI008's again; the fixer is asked to checkpoint
+
+There are three new `Killed process` lines (01:30:13, and 01:30:59 twice), each `python3`, about 65 MB RSS. They are inside
+`app.slice/qapi8swapswap0.scope`, `qapi8local.slice/qapi8localR.scope` and `qapi8local.slice`. These are PI008's capped probes, not
+this chain's, so no session is told to stop. The baseline is now 11.
+
+`fixer-local-stack-extras` is idle at a seam (code review approved at `65a3a181`, record `fa1c7194`) at 339,510 tokens
+(`cc-usage.py sessions`), past its role's 325K mark. It is asked to run `/checkpoint`, and is cleared once that is committed.
