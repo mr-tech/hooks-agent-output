@@ -3,7 +3,8 @@ ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
 Verified-At: "65a3a181 — repos=agent-output; the tree under test (tools/ and CLAUDE.md byte-identical at record HEAD fa1c7194)"
-Status: Testing In Progress
+Status: QA Complete
+Status-Detail: "Phase 2 at 65a3a181. B-1 (sign-in, post-deploy-observable, non-gating) open: browser held by steering-home-new. QAF-1, QAF-2 LOW routed to the fixer."
 Phase: 2
 ---
 
@@ -25,6 +26,7 @@ strategy. On a `fix-` chain the TDD evidence is the fixer document's § Test (re
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-30T01:26 | steering-hooks-cleanup (brief `steering/local-stack-extras-brief-qa.md`) | Phase 2 at `65a3a181` | Phase 2 opened. Status Testing In Progress. Criteria recorded below before any run. |
+| 2026-11-30T02:34 | — | Phase 2 verdict | Phase 2 QA Complete at `65a3a181`. Suites 143/143 and 144/144, exit 0. Register sweep: 20 of 22 killed, R5 a residue, the newline guard equivalent by run. Binding content read on the running build. Item 4 adequate and item 5 discharged. INFO-1 a measured residue. QAF-1 and QAF-2 LOW. Sign-in not done (browser held by `steering-home-new`), so it is row B-1. Stack torn down; no message id was written. |
 
 ## Criteria assessed (recorded before execution)
 
@@ -197,6 +199,110 @@ unit, container or network act, and runs under `unshare -rn`. `serve.unit` names
   and unit start, B removes A's export and `serve.unit` while A's unit runs. That unit is then orphaned: `status` reads "not
   running" and `down` does not stop it. It stays bounded by `RuntimeMaxSec` (4 h) and `MemoryMax` (3G), holds the port, and later
   serves refuse while it does. It needs a stall of seconds inside one call.
+
+## Binding content — the selection read at the mechanism
+
+The tool was run from the verified export: `up` (`real-serve/up.txt`: schema push ok, next 900000000000001, 9 tables), then
+`serve 4dcbf7d` (`real-serve/serve.txt`: exported, installed offline and frozen, served at `http://127.0.0.1:3000/` in unit
+`uls-serve-2887038-1796002628-153495490`, exit 0). This is website's HEAD.
+
+`real-serve/env-probe.py` read `/proc/<pid>/environ` of the node process in that unit's cgroup and compared it with
+`.env.local`. It printed key names, booleans and the tool's own dummy literals only. Output: `real-serve/env-probe-4dcbf7d.txt`.
+- The five passed keys (`NEXT_PUBLIC_DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `NEXTAUTH_SECRET`, `DISCORD_URL`,
+  `DISCORD_BOT_TOKEN`) and the four `REDIS*` keys are present, and each equals `.env.local`'s value. `.env.local`'s `REDISHOST` is
+  loopback.
+- All 15 other credential-shaped keys (Pusher ×4, CDN ×5, preview ×2, `DISCORD_PUBLIC_KEY`, `ENCRYPTION_*`, `HOOKS_API_TOKEN`) hold the
+  tool's dummy literals, and none equals `.env.local`.
+- `NEXTAUTH_URL` is `http://127.0.0.1:3000`.
+- `DATABASE_URL` is host 127.0.0.1, port 5432: the tool's labelled container, which `up` created from that URL.
+- No other key in the environment carries an `.env.local` value.
+
+**The built tool honours the selection's binding content.**
+
+## Sign-in (the review's Assumption Not Checked)
+
+- NextAuth's side, run without a browser (`real-serve/signin/providers.json`, `signin-redirect.txt`). The provider is `discord`,
+  with callback `http://127.0.0.1:3000/api/auth/callback/discord`. A POST to `/api/auth/signin/discord` with the CSRF token
+  redirects to `https://discord.com/api/oauth2/authorize` with `redirect_uri=http://127.0.0.1:3000/api/auth/callback/discord`,
+  `scope=identify guilds`, `response_type=code`, `state` and `client_id` (value not printed).
+- Discord's side, tried anonymously (`signin/discord-authorize-anon.txt`): **not discriminating**. Discord answers the served
+  `redirect_uri` and a control on port 3999 with the same 302 to its web consent page, so it validates only after sign-in. This
+  settles nothing.
+- The browser walk (`browser-walker`, 01:38 to 02:13Z): **not done**, cause "browser held by another session". The profile's
+  `SingletonLock` holder was Chrome pid 2796057, started 01:32Z. Its ancestry is `playwright-mcp` → `npm exec @playwright/mcp` →
+  `claude --agent steering -n steering-home-new` (`ps -o pid,ppid,lstart,args` read up the chain). No Discord page was shown, no
+  alert was sent and no page file was written.
+- Retry at 02:28Z, after `wait-pid.py 2796057` reported it gone and the lock read empty: **not done**, same cause. The same
+  `steering-home-new` server had relaunched Chrome on the profile at 02:28:22 (pid 3860410). Carried as register row B-1.
+- Stack teardown: `real-serve/status-before-down.txt`, `messages-written.txt` and `down.txt`. The `Messages` table holds 0 rows, so
+  the walk wrote no message id. `down` exited 0, stopping the serve unit, removing its export and removing the container by id.
+  Afterwards there was no `uls-*` unit, no container and no listener on 3000 or 5432.
+
+## Findings
+
+QAF-1 LOW Phase 2
+- **Defect.** A time-based cell is in the standing suite. The images case "serves good, missing and delayed paths on 127.0.0.1 with
+  no-store, and prints the URL last" (`tools/uatLocalStack.test.js` at `65a3a181`) waits 700 ms of wall-clock time on
+  `/slow/700/a.png` and asserts `took >= 700`. It also asserts that `/slow/0/a.png` answers in under 700 ms. The testing-patterns
+  rule keeps such cells out of the default run, and the second assertion can fail on a loaded box with no defect present.
+- **Property to check.** The image server delays a `/slow/<ms>/` reply by `<ms>`, shown in the default run without a wall-clock
+  wait (an injected timer, or the existing `route()` table plus a delay seam). Any cell that does wait goes behind an opt-in such as
+  `ULS_REAL_DOCKER`.
+- **Not verdict-moving.** The route table case already covers the delay mapping. Routed to `fixer-local-stack-extras` as a test-only
+  change. If it does not ride this chain, it needs a carrier at the next edit of the test file.
+
+QAF-2 LOW Phase 2
+- **Defect.** A record inaccuracy. `implementation/local-stack-extras-implementation.md` § Verification says that at the tip "the
+  111 are unchanged in name and pass". Two base titles are absent at the tip: "no container: five lines, …" and "a running, ready
+  container … all five lines read ready, …", both renamed to the seven-line form.
+- **Fix.** Routed to the fixer for one dated reconcile line: 109 unchanged, and 2 renamed for the seven-line `status`. Not
+  verdict-moving.
+
+Residues named: R5's unit-name guard (survivor); the floor's last unit (message-only kill); INFO-1 (above).
+
+## Blocking-condition register
+
+This is the chain's register. Later stage documents (the deployment record, any handoff) are authoritative on each row's execution
+state. Point in time, as of this pass.
+
+| ID | Class | Condition | Primary instrument | Subject / fallback | Earliest-decidable condition | Predicted value | Failure mode | Owner | Discharging document | State |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B-1 | post-deploy-observable: the record push changes nothing this reads | Discord sign-in completes against a `serve`d build at `http://127.0.0.1:3000` with the five passed keys. It settles the review's Assumption Not Checked. No acceptance criterion: the selection left sign-in "may work; that isn't checked". | One browser sign-in after `uat-local-stack.sh up` and `serve <website HEAD>`: `/api/auth/signin` → Discord consent → Authorize → `/api/auth/session` | Subject: QA through the stage browser, on the kept profile signed in to Discord as the test account; it can exercise the branch because the OAuth consent is the test account's own. Fallback: none beyond the stage browser. | The kept profile has no `SingletonLock` holder (agent-browser.md holder read), and the stack is up and served on 127.0.0.1:3000. Any day or time. | `/api/auth/session` returns a `user` object. One observation refutes: a `redirect_uri` error on Discord's page, or a landing on `/api/auth/error`. | If Discord refuses the `127.0.0.1:3000` callback, a walk that needs a signed-in user on a served build still sets up sign-in by hand, and `serve` gives it only the database and the build. | qa | the carrier `handoff/<name>.md` devops creates at Stage 1 | Open. Walk not done at 01:38-02:13Z and 02:28-02:34Z, cause "browser held by another session" (`steering-home-new`'s Chrome, pids 2796057 and 3860410). NextAuth's half shown (`redirect_uri` correct). |
+
+## Verdict
+
+**QA Complete at `65a3a181`.**
+- Every criterion assessed is met:
+  - suites green with exit 0 (143 default, 144 opted in);
+  - the register sweep at 20 of 22, its two survivors dispositioned;
+  - the selection's binding content shown on the running build;
+  - item 4 adequate by its own falsity signature;
+  - item 5 discharged.
+- INFO-1 is a measured residue.
+- QAF-1 and QAF-2 are LOW and do not move the verdict.
+- Sign-in, which the owner's selection left unchecked, is register row B-1, post-deploy-observable and non-gating.
+
+The verdict expires on any change to `tools/uat-local-stack.sh` or `tools/uat-local-stack/image-server.js`. A test-only change for
+QAF-1 does not expire it. That change is audited when it lands.
+
+## Assumption Not Checked
+
+This pass assumes `serve`'s `DUMMY` set covers every key website's env schema requires at website commits later than `4dcbf7d`, and
+does not test it. It read the schema at `4dcbf7d` (26 keys, via the reviewer and fixer) and served only that commit.
+- **Falsity signature:** `serve <later sha>` ends with "the serve unit ended before it listened", and `serve.log` names an env
+  validation error for a key outside `DUMMY` and `PASSED`.
+- **Owner:** the next chain that changes website's `src/env.mjs`, or the next stage that serves a later website commit with this
+  tool.
+- No production instrument is known.
+
+## Hand-off
+
+- **Consuming stage:** devops for the record's `master` (no session is live). `steering-hooks-cleanup` gets the spawn cue.
+- **Release consequence:** the push deploys nothing. Re-read this pass: `ls -d .github/workflows` fails, and `git ls-tree -r
+  --name-only HEAD | grep -c '^\.github/'` gives 0.
+- **Items 4 and 5:** both handoffs can be set `Addressed` by their discharging stage on this record.
+- **Residues for the reader of `serve`:** INFO-1, R5 and the floor's last unit.
+- **Review markers:** the tool's `pending review at 51ba542d` markers are the fixer's to clear on this verdict.
 
 **Disposition: residue, LOW, not blocking.** It needs two `serve` calls on one `ULS_NAME` within the other call's check time, plus
 an ended unit's leftover file. The consequence seen is that both calls fail loudly (exit 1). The orphan branch needs a

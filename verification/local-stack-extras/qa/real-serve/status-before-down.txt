@@ -1,0 +1,8 @@
+container: running (the tool's)
+listener: 127.0.0.1:5432 the tool's container
+ready: yes (pg_isready in the container, 127.0.0.1:5432)
+tables: 9
+redis: 127.0.0.1:6379 answered PING
+serve: 4dcbf7da0e38 at http://127.0.0.1:3000/ (unit uls-serve-2887038-1796002628-153495490)
+images: not running
+status rc=0
