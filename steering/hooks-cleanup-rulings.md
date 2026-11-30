@@ -508,3 +508,9 @@ this chain's, so no session is told to stop. The baseline is now 11.
 `local-stack-extras` waits on `code-reviewer-local-stack-extras`'s review of the post-QA delta `65a3a181..72c1ab55` (chain block
 2026-11-30T02:43:30Z). Resumption State: this thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md`
 (outside any repository; this block is its committed pointer).
+
+Two later acts, before the turn ended:
+- The reviewer's cue came in, with the review still approving at `72c1ab55` (`d17b1137`), so `devops-local-stack-extras` was spawned
+  on brief `3f4fe9f3`.
+- Disclosed: Claude Code's destructive-command check stopped this thread's scratchpad `rm`, whose targets were built from a variable.
+  It was re-issued with every target named by its full literal path, the form the check's message names.
