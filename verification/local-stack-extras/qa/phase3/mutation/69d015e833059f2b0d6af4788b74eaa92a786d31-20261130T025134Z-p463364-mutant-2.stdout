@@ -1,0 +1,37 @@
+▶ uat-local-stack.sh
+  ▶ image server
+    ✖ a slow path answers when its delay has passed on the clock and not a millisecond before, and a good or zero-delay path answers at once (21.478419ms)
+  ✖ image server (22.822738ms)
+✖ uat-local-stack.sh (86.474946ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.222461
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1503:5
+✖ a slow path answers when its delay has passed on the clock and not a millisecond before, and a good or zero-delay path answers at once (21.478419ms)
+  AssertionError [ERR_ASSERTION]: answered at 699 ms of a 700 ms delay
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/00326607-8a7d-4844-a5c5-ff7d225e226c/scratchpad/p3work/20261130T025134Z-p463364/mutant-2/tools/uatLocalStack.test.js:1521:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 12)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

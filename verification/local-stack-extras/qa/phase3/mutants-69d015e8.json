@@ -1,0 +1,42 @@
+[
+ {
+  "id": "delay-zero-through-timer",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "    if (r.delay === 0) { send(); return; }\n",
+  "new": "",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay has passed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "delay-short-by-one",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "const t = setTimeout(send, r.delay);",
+  "new": "const t = setTimeout(send, r.delay - 1);",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay has passed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "delay-ignored",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "const t = setTimeout(send, r.delay);",
+  "new": "const t = setTimeout(send, 0);",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay has passed",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "delay-sent-at-once",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "const t = setTimeout(send, r.delay);",
+  "new": "const t = (send(), setTimeout(() => {}, r.delay));",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay has passed",
+   "tools/uatLocalStack.test.js"
+  ]
+ }
+]
