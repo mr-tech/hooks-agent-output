@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-922 documents · 20 numbered chains · 694 unnumbered.
+938 documents · 20 numbered chains · 710 unnumbered.
 
 ---
 
@@ -383,6 +383,7 @@ they are the ID-less artifacts that root new efforts.
 | code review | `code-review/closed/fix-v1-guild-messages-auth-code-review.md` | Committed |
 | code review | `code-review/closed/fix-website-dependency-audit-code-review.md` | Released — Closed by devops at the chain's release (crontab line installed 2026-11-21T01:11Z, no push; deployment/closed/fix-website-dependency-audit-deployment.md). The Assumption Not Checked below travels to handoff/fix-website-dependency-audit-first-run-2026-11-21.md, row B-1, read by scheduled reader R1. |
 | code review | `code-review/closed/fix-website-save-gate-embeds-code-review.md` | Committed — Committed with the chain at website 0e3d903 (devops Stage 1, 2026-11-11T10:12Z); verdict APPROVED_WITH_COMMENTS unchanged. |
+| code review | `code-review/closed/local-stack-extras-code-review.md` | Released — APPROVED_WITH_COMMENTS at 72c1ab55. Released: record master pushed at 69d015e8 on 2026-11-30T02:55Z. Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md. |
 | code review | `code-review/closed/pg-test-driver-code-review.md` | Released — Chain released: record master pushed at e693b242. Round 1 APPROVED_WITH_COMMENTS at a8cb884d; the one open assumption (run.json error beside signal) is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | code review | `code-review/closed/record-walk-harness-code-review.md` | Released — Released: the record's master pushed at 45cff593 (deploys nothing). Round 1 REJECTED at 3507a7c, then sub-entries to APPROVED at 17fe01ba (marker-only over QA Complete at f591102). The README 'pending review' note is routed to the fixer. |
 | code review | `code-review/closed/walk-harness-production-writes-code-review.md` | Released — Released: the hooks record's master pushed at f4dbd512 (HEAD equals @{u}), its tools/ equal to 90a8bb2e. Round 3 APPROVED_WITH_COMMENTS at 07781013; the marker delta 07781013..90a8bb2e was read by QA Phase 3, not by this review. |
@@ -412,6 +413,7 @@ they are the ID-less artifacts that root new efforts.
 | deployment | `deployment/closed/fix-v1-guild-messages-auth-deployment.md` | Released — Released 2026-10-10: website master = ddbd750 on origin (move by steering, f4b7fb0); owner confirmed Vercel live. Every register row terminal: B-3 PASS (401, 16:52Z); B-4 PASS (owner's observation, 2026-11-10). Phase 2D complete. |
 | deployment | `deployment/closed/fix-website-dependency-audit-deployment.md` | Released — Crontab line installed 2026-11-21T01:11Z; no push and no serving ref (record origin deploys nothing). The first scheduled run (06:43Z) and both Assumptions Not Checked are carried on handoff/fix-website-dependency-audit-first-run-2026-11-21.md and read by reader R1. |
 | deployment | `deployment/closed/fix-website-save-gate-embeds-deployment.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903 on origin (release-move.js exit 0; ls-remote read back). Fix branch merged and deleted. The owner's hooks.gg check and optional live-database read ride handoff/save-gate-embeds-owner-checks-on-hooks-gg-2026-11-11.md; they do not hold this record open. |
+| deployment | `deployment/closed/local-stack-extras-deployment.md` | Released — Record master pushed 7b7f233a..69d015e8 on 2026-11-30T02:55Z and read back. The push deploys nothing. B-1 and the unread serve points are carried by handoff/uat-local-stack-serve-unread-2026-11-30.md. |
 | handoff | `handoff/017-existing-items-backlog-post-deploy-2026-11-19.md` | Open · priority normal — Carrier of plan 017's post-deploy rows B-6 to B-11 (QA's register) and the forward items that only production can decide, opened at devops Stage 1; both releases are live (E-WEBSITE-PUSH 2026-11-19T20:11Z, E-GENERATOR-PUSH 20:14Z, E-GENERATOR-START 20:15Z) and B-11 is executed; B-6 to B-10 are unread but B-7's first post-website read is 0 failures. B-7 is read by the scheduled headless reader B7R and B-10 by B10R (kit verification/017/post-deploy/kit/); B-6, B-8 and B-9 were moved to a test-account session by his selection (017 rulings block 2026-11-20T02:41Z) and executed PASS on 2026-11-20 (aaccb15), their item handoffs closed Addressed; B-11 is devops's at each deploy. Open: B-7 and B-10. No row gates the release act or the commit. |
 | handoff | `handoff/anchored-popover-first-load-test-is-order-dependent-2026-11-18.md` | Open · priority normal — The red test for a portaled popover's first load inside an open dialog discriminates only while its first case is the file's first render of Child.tsx. Owed: make every case a first load. Blocks nothing; the fix it guards is a static import. |
 | handoff | `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Nineteen architecture-record obligations that chains lodged in INBOX.md and no architect pass has landed (counts in Evidence): Problem Areas, dependency and release reconciliations for website releases 1ad625e to 48eb60a, and the 019 evergreen updates. Nothing here blocks a chain. 2026-11-26: devops-019's entry and architect-019 limb (3) discharged; limb (1) moved to plan 020's closing pass; the rest open (Changelog). |
@@ -456,6 +458,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/closed/preview-image-failure-shows-broken-not-stale-2026-08-24.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 and generator 8512a1d on 2026-11-19) and its post-deploy row B-6, executed PASS on live hooks.gg on 2026-11-20 02:47-02:50Z by uat-hooks-017-looks as a test account: two saves on one message each updated the list card preview about 6 s later and kept it; no Invalid message data image and no frozen preview. F-4 (the bucket listing) stays unverified: no access. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-6, record aaccb15. |
 | handoff | `handoff/closed/providers-query-params-header-decode-throws-2026-11-08.md` | Addressed · priority low — Discharged by fixer chain fix-message-page-header-decode, released at website 7923a1d (2026-11-20T02:34:40Z): Providers.tsx no longer reads or decodes x-query-params; getMessage is removed. Red test Providers.request-headers.test.ts was 4/4 red at the base (a URIError on a malformed header) and is green at the fix. middleware.ts still sets the now-unread header; that residue is carried in steering/website-deps-review-rulings.md block 02:11Z. |
 | handoff | `handoff/closed/record-decisions-carried-from-the-inbox-2026-11-25.md` | Addressed · priority normal — All sixteen inbox entries decided by the owner on 2026-11-28 in four groups (steering/hooks-cleanup-rulings.md, blocks 21:39:03Z, 21:58:32Z, 22:05:10Z, 22:10:50Z); the changes taken are made, and the three tool builds he chose are carried by handoff/record-tool-builds-chosen-2026-11-28.md. Nothing is owed by this document. |
+| handoff | `handoff/closed/record-tool-builds-chosen-2026-11-28.md` | Addressed · priority normal — All three record-tool builds the owner chose on 2026-11-28 are built and released. Item 1: the walk harness, tools/walk-harness/, at the record's 45cff593 (fixer chain record-walk-harness). Item 2: the real-Postgres test driver, tools/pg-test-driver.js, at e693b242 (fixer chain pg-test-driver). Item 3: the local-stack extras (serve, images, the opt-in real-Docker case) at 69d015e8 (fixer chain local-stack-extras). Carried on: the order note on wiring the harness to serve, by handoff/walk-harness-serve-wiring-2026-11-30.md; B-1 and the unread serve points, by handoff/uat-local-stack-serve-unread-2026-11-30.md. |
 | handoff | `handoff/closed/record-tools-defects-carried-from-the-inbox-2026-11-28.md` | Addressed · priority normal — Both defects fixed by fixer chain fix-record-tool-defects (fix b77bea8, review markers 0c740df; code review APPROVED_WITH_COMMENTS carried to 0c740df), pushed with the record's master aa3e255e. The audit's next scheduled run reads the export without pnpm-workspace.yaml and patches/; a failure there appends its own INBOX.md entry. Nothing is owed by this document. |
 | handoff | `handoff/closed/save-gate-embeds-owner-checks-on-hooks-gg-2026-11-11.md` | Addressed · priority normal — Released 2026-11-11T10:13Z (website master 0e3d903). Check 1 (the Save flows on hooks.gg) is closed by the owner's selection of 2026-11-11T21:18Z on an agent's run: ordinary saves passed, the two named flows NOT EXECUTED because the live editor cannot build their shapes; they stay unobserved on hooks.gg. Check 2 (his optional live-database read) was dropped on his word the same day ('drop it'): not run, no count taken. Nothing is owed. |
 | handoff | `handoff/closed/save-originating-tab-raises-its-own-update-prompt-2026-08-25.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 on 2026-11-19) and its post-deploy row B-8, executed PASS 5 of 5 on live hooks.gg on 2026-11-20 02:55-02:56Z by uat-hooks-017-looks as a test account: with two tabs on one message, the saving tab never showed Message Update Detected while typing 38-263 ms after the save, and the other tab showed it 0.64-0.71 s after each save. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-8, record aaccb15. |
@@ -466,6 +469,8 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/closed/slate-quote-marker-normalize-iteration-cap-2026-11-24.md` | Superseded · priority normal — Superseded by plan 019 AC-6.9 (revision 21, D-24): the owner chose to fix the throw inside chain 019 before its release, so an open chain now carries the fix. |
 | handoff | `handoff/closed/slate-smart-quote-repair-untested-2026-11-24.md` | Addressed · priority normal — Discharged by plan 020's release (website master 4dcbf7d, 2026-11-28): under D-7 and AN-8 the smart-quote repair is removed, so the editor keeps every curly quote, as Discord's box does (AC-2.15). withNormalizeNode.ts is absent from the released tree, so the untested code this handoff named is gone. |
 | handoff | `handoff/closed/slateeditor-index-preexisting-react-hooks-lint-errors-2026-11-24.md` | Addressed · priority normal — Discharged by plan 020's release (website master 4dcbf7d, 2026-11-28) through AC-2.18: QA Phase 2 read eslint --max-warnings=0, without --fix, over src/components/SlateEditor at 0 errors and 0 warnings, exit 0, against 8 errors at the base. |
+| handoff | `handoff/closed/uat-local-stack-down-removes-by-name-2026-11-28.md` | Addressed · priority normal — Discharged by fixer chain local-stack-extras (item 5) at 65a3a181. QA Phase 2 (qa/local-stack-extras-qa.md, § Item 5) re-derived the three docker rm/stop sites as by id, and its mutants R1, R2 and R3 (by name restored) were each killed. |
+| handoff | `handoff/closed/uat-local-stack-test-free-port-race-2026-11-11.md` | Addressed · priority normal — Discharged by fixer chain local-stack-extras (item 4) at 65a3a181. QA Phase 2 (qa/local-stack-extras-qa.md, § Item 4) judged it adequate: every listen the suite makes itself is held from pick, every one rejects on error, and with every free() port held by a foreign listener the file ended in 39 s with no hang. |
 | handoff | `handoff/closed/uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` | Addressed · priority normal — Addressed 2026-11-11 by fix-uat-local-stack-id-sequence's third round at 7d59233 (steering's ruling 7cb07bc), and verified at code review Round 1 sub-entry 1. Original detail: tools/uat-local-stack.sh `up` exits 0 when it reuses its own container while \"Messages\" already holds an id below 900000000000001. Only `--seed` (fresh containers only) checks for low ids. Raised as CR-1 LOW in code-review/fix-uat-local-stack-id-sequence-code-review.md and routed here. |
 | handoff | `handoff/closed/unsaved-change-guards-disabled-for-unauthenticated-users-2026-08-24.md` | Addressed · priority normal — Discharged by plan 017 (released website 787bec5 on 2026-11-19) and its post-deploy row B-9, executed PASS on live hooks.gg on 2026-11-20 02:56-03:07Z by uat-hooks-017-looks as a test account: a signed-out draft survived reload, a new tab and signing in; an unsaved edit came back after a forced sign-out; the Servers link raised the unsaved-changes prompt (Cancel kept the edits, Leave Page navigated). Stated limit, carried by handoff/open-content-editor-text-not-drafted-until-close-2026-11-20.md: text in a still-open content editor is drafted only when the editor closes. Carrier handoff/017-existing-items-backlog-post-deploy-2026-11-19.md, row B-9, record aaccb15. |
 | handoff | `handoff/closed/update-preferences-recent-message-ids-accepts-non-int8-2026-11-19.md` | Addressed · priority normal — Discharged by fixer chain fix-recent-message-ids, released to website master 6f76c6d at 2026-11-21T06:45:05Z: updatePreferences refuses a recentMessageIds element that is not a valid message number, and the hydration drops one stored before the fix. |
@@ -497,7 +502,6 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/project-utils-consumers-outside-workspace-lose-prisma-kysely-2026-11-22.md` | Open · priority normal — project-utils no longer installs prisma-kysely at runtime (released 2026-11-21). A tree outside the workspace that loads prisma-kysely through project-utils fails at its next re-pin. Known unread: /usr/local/bin/hooks-deprecated/cdn. Waits on a re-pin of such a tree. |
 | handoff | `handoff/pusher-message-update-channels-are-public-2026-11-19.md` | Open · priority normal — Pusher channels message-update-<id> are public and carry a save hash only. Left out of the access-defects fixer chain; no stage owns it yet. |
 | handoff | `handoff/qa-014-bc7-closing-observation-and-test-inventory-2026-11-10.md` | Open · priority normal — Item 1 (BC-7/AC8's terminal write) discharged by QA 2026-11-11. Left: the ID-less test inventory that chain 014 consumed is still Active (the analyst's), and item 3's vocabulary note. Nothing blocks on either. |
-| handoff | `handoff/record-tool-builds-chosen-2026-11-28.md` | Open · priority normal — Three record-tool builds the owner chose on 2026-11-28, each scoped and built as its own chain, one at a time. Item 1 done: the small shared walk harness, tools/walk-harness/, released at the record's 45cff593 (fixer chain record-walk-harness). Item 2 done: the shared real-Postgres test driver, tools/pg-test-driver.js, released at the record's e693b242 (fixer chain pg-test-driver). Item 3 (local-stack extras) remains; it blocks nothing. |
 | handoff | `handoff/send-check-validity-excluded-toast-and-file-upload-2026-11-11.md` | Open · priority normal — Three items no plan has discharged: the generic failure toast on a refused send (research F-14); a File component's upload path (with removing File from the add menu); and, added 2026-11-28 on the owner's word, uploading images into a Components V2 message (media gallery items and section thumbnails) as attachment:// files. None blocks plan 016. |
 | handoff | `handoff/slate-code-line-emoji-load-normaliser-disagree-2026-11-25.md` | Open · priority normal — The editor's fence count (`codeFence.ts` `afterLine`) treats a triple backtick that Discord's formatter does not read as a fence as a fence, so on 12 texts the editor shows code where the preview does not (plan 020 AC-2.8's residue, X-14). Since plan 020 a load runs the same passes as an edit (`withPasses.ts` `runPasses`), so a load and an edit no longer disagree. Owed: a fence count that agrees with the engine. Blocks nothing. |
 | handoff | `handoff/slate-formatting-engine-and-oracle-follow-ups-2026-11-25.md` | Open · priority normal — Six small items plan 019 left on the formatting engine, its Discord test oracle and the embed residue count (RK-9). None holds 019's release. |
@@ -506,11 +510,11 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/source-defects-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Five website test-hygiene findings (two files with comments outside the comment-gate allowlist, a test that mocks react, a load-sensitive timeout, a real-time sleep, a second load-sensitive timeout) and one seeded edge-import-graph suite test, lodged in INBOX.md and carried by no handoff. None blocks a chain. |
 | handoff | `handoff/statbot-api-key-env-schema-2026-11-21.md` | Open · priority normal — STATBOT_API_KEY is read from process.env directly by the two Statbot API handlers rather than through src/env.mjs. Owed only when env.mjs next enters a scope; blocks nothing. |
 | handoff | `handoff/typed-back-edit-leaves-saved-message-draft-2026-11-21.md` | Open · priority normal — Pre-existing, seen before and after fix-desktop-draft-as-typed: on a saved message, typing an edit back to the saved text and clicking away leaves the draft, and a reload still raises the leave prompt. One mechanism is read: an emptied author name stays {name:''}. A second, content-only case is unexplained. Blocks nothing; owed to the planner as a scoping input. |
-| handoff | `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` | Open · priority normal — uat-local-stack.sh cmd_down checks the tool's label on the container named hooks-postgres-local, then removes by that name in a second docker call; a container swapped in between is removed with its anonymous data volume. Owed: bind the removal to the id the check read. Blocks nothing. |
-| handoff | `handoff/uat-local-stack-test-free-port-race-2026-11-11.md` | Open · priority normal — The free-port helper in tools/uatLocalStack.test.js picks a port, releases it, and listens on it again later with no 'error' handler. If another process takes the port in between, the file hangs on EADDRINUSE until the runner's cap. This was seen once, at code review of fix-uat-local-stack-id-sequence. Nothing blocks on it; a run that hangs is repeated. |
+| handoff | `handoff/uat-local-stack-serve-unread-2026-11-30.md` | Open · priority normal — Owed: B-1, the Discord sign-in walk against a serve'd build (post-deploy-observable, non-gating), and a read of serve on a website commit later than 4dcbf7d. Blocks nothing. |
 | handoff | `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` | Open · priority normal — The walk harness's relay of a Discord webhook write was verified only against a loopback stand-in. Owed: the first live write walk reads its result.json relay fields and the site's own result for each write it sends. Blocks nothing released. |
 | handoff | `handoff/walk-harness-guard-attack-opt-in-case-2026-11-29.md` | Open · priority normal — The walk harness's guard attack (28 browser and Node-side write forms in three context modes) exists only as stage-local probe copies. Owed: one opt-in command that runs it with its red control. Blocks nothing released. |
 | handoff | `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md` | Open · priority normal — A killed walk-harness run leaves Chrome's and Playwright's own temporary directories in /tmp, which the harness's start-of-run sweep does not remove. None held a webhook token when measured; on a real walk a cache entry or history row might, which is not measured. Owed: measure that, and if it can, scope a clean-up; and decide the sweep's bare-pid key (item 4). Blocks nothing released. |
+| handoff | `handoff/walk-harness-serve-wiring-2026-11-30.md` | Open · priority normal — Owed: a decision at the next walk-harness scoping on wiring the harness to uat-local-stack.sh serve. Deferred by the local-stack-extras determination. Blocks nothing. |
 | handoff | `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` | Open · priority normal — A walk-harness run whose process gets SIGTERM or SIGHUP mid-step can end 'pass', exit 0, against a browser Playwright already closed. Owed: a scoping of whether a signalled run stops with its own stop kind; blocks nothing released. |
 | handoff | `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md` | Open · priority normal — The walk-harness suite's Chrome runs without Playwright's own disabled features: the fixture's one --disable-features switch replaces Playwright's list. Owed: a scoping of the fix; blocks nothing released. |
 | handoff | `handoff/website-018-standing-risks-save-toast-and-lint-stack-2026-11-20.md` | Open · priority normal — Two post-release falsifiers from plan 018's Risks table that only later events can decide: RK-3 (a stored message above a new list bound cannot be re-saved with Save, which shows a reason-less toast) and RK-5 (the lint stack sits on an ESLint major npm marks deprecated). Plan 018 is released; both are stated limits he accepted (D-10, X-16). |
@@ -545,12 +549,14 @@ they are the ID-less artifacts that root new efforts.
 | implementation | `implementation/closed/fix-v1-guild-messages-auth-implementation.md` | Released — Released 2026-10-10: website master = ddbd750 on origin, as deployment/closed/fix-v1-guild-messages-auth-deployment.md records (Status Released, owner confirmed Vercel live). Nothing is owed by this document. |
 | implementation | `implementation/closed/fix-website-dependency-audit-implementation.md` | Released — Code review APPROVED at c5508c7 (bf39906); QA Complete at ead3ea1 (8762f1b); review markers reviewed at 67f0285. Crontab line installed 2026-11-21T01:11Z, no push. The first scheduled run (06:43Z) is read by reader R1 on handoff/fix-website-dependency-audit-first-run-2026-11-21.md. |
 | implementation | `implementation/closed/fix-website-save-gate-embeds-implementation.md` | Released — Released 2026-11-11T10:13Z: website master 6d78b19 -> 0e3d903ce98e108c7ca848b992ad89ac538f4b44 on origin; fix branch merged and deleted. Deployment record deployment/fix-website-save-gate-embeds-deployment.md. |
+| implementation | `implementation/closed/local-stack-extras-implementation.md` | Released — Released: record master pushed at 69d015e8 on 2026-11-30T02:55Z, source tip 72c1ab55 (deployment/closed/local-stack-extras-deployment.md). Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md, handoff/walk-harness-serve-wiring-2026-11-30.md. |
 | implementation | `implementation/closed/pg-test-driver-implementation.md` | Released — Chain released: record master pushed at e693b242 (marker tip a84f062e, QA Phase 3 Release Verified). Code review APPROVED_WITH_COMMENTS at a8cb884d; QA Phase 2 at 6fa2451b. Nothing owed by this stage; open assumptions carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | implementation | `implementation/closed/record-walk-harness-implementation.md` | Released — Released: the record's master pushed at 45cff593 (deploys nothing). QA Complete at f591102; marker-only 17fe01ba read by code review; README row fixed at 2f5f665e, pushed with the closure. OQ-4 (scripted production writes) stays his, carried by handoff/record-tool-builds-chosen-2026-11-28.md. |
 | implementation | `implementation/closed/walk-harness-production-writes-implementation.md` | Released — Released: the hooks record's master pushed at f4dbd512 (HEAD equals @{u}), its tools/ equal to 90a8bb2e; QA Phase 3 Release Verified at 028b7892. Found-on-the-way items routed to three handoffs. |
 | plan | `planning/closed/slate-editor-rebuild-sizing-2026-11-25.md` | Superseded — Superseded by plan 020 (planning/020-slate-editor-rebuild.md), the rebuild plan that cites it, which carries the decision (its D-1 to D-3), the four Slate-layer handoffs, plan 019's Planner batch read row by row, F-63 to F-65 and UAT-1. |
 | process improvement | `process-improvement/closed/012-013-batch7-agent-instruction-updates.md` | Applied — Mirror ledger. The analysis and the full ledger live in the statbot record: /usr/local/bin/statbot/agent-output/process-improvement/closed/023-012-013-batch7-*.md. First pi run over this repository; 012 and 013 retrospectives Processed and moved to closed/. |
 | process improvement | `process-improvement/closed/014-batch10-agent-instruction-updates.md` | Applied — Mirror ledger. The analysis and the full ledger live in the statbot record: /usr/local/bin/statbot/agent-output/process-improvement/closed/014-batch10-*.md. Retrospective 014 Processed and moved to closed/. Definitions ~/.claude/agents 96a3980; skill ~/.claude/agent-skills c6dd817. |
+| QA | `qa/closed/agent-output-69d015e-release-tip-qa.md` | Released — Release Verified at 69d015e8; record master pushed at that commit on 2026-11-30T02:55Z. B-1 (sign-in) stays open on handoff/uat-local-stack-serve-unread-2026-11-30.md, non-gating. |
 | QA | `qa/closed/agent-output-master-push-walk-harness-production-writes-release-qa.md` | Released — Released: steering pushed the hooks record's master 1bfe8413..f4dbd512 (HEAD equals @{u}); git diff --quiet 90a8bb2e f4dbd512 -- tools README.md CLAUDE.md exit 0, so the pushed tree is the one this verdict covers. |
 | QA | `qa/closed/fix-api-secret-compare-qa.md` | Released — Phase 2 PASS at website 0c14d5b, released to origin/master 2026-11-21T18:35Z (the release-tip verdict: the tip's tree is this record's Verified-At tree); register B-1 (post-deploy, devops) carried by handoff/fix-api-secret-compare-post-deploy-2026-11-21.md. |
 | QA | `qa/closed/fix-decorator-offsets-qa.md` | Released — Released with the chain: website master at febf20e, 2026-11-22T22:44:37Z; this Phase 2 verdict (QA Complete at febf20e) covered the release tip. QAF-1 and QAF-2 resolved; stated limits under the cap (rulings 22:27). Row B-1 executed PASS after the deploy (handoff/closed/fix-decorator-offsets-post-deploy-browser-look-2026-11-22.md). |
@@ -568,6 +574,7 @@ they are the ID-less artifacts that root new efforts.
 | QA | `qa/closed/fix-v1-guild-messages-auth-qa.md` | Committed — Production behaviour verified at website 7606149. QAF-1 discharged at ddbd750; release-tip verdict in qa/website-2026-10-10-release-tip-qa.md. B-1 and B-2 EXECUTED (deployment record). B-3 and B-4 carried by handoff/fix-v1-guild-messages-auth-post-deploy-2026-10-10.md. |
 | QA | `qa/closed/fix-website-dependency-audit-qa.md` | Released — Phase 2 verdict QA Complete at ead3ea1 (QAF-1..QAF-5 closed; suite 23/23, exit 0; 63 of 72 mutants killed, 9 equivalent or without a reader). Closed by devops at the chain's release: crontab line installed 2026-11-21T01:11Z, no push. Register row B-1 and the Assumption Not Checked are carried by handoff/fix-website-dependency-audit-first-run-2026-11-21.md, read by scheduled reader R1. |
 | QA | `qa/closed/fix-website-save-gate-embeds-qa.md` | Committed — Phase 2 PASS at website 0e3d903, committed with the chain (devops Stage 1, 2026-11-11T10:12Z). QAF-1 resolved in the pass. Assumption Not Checked (Pusher on hooks.gg) is carried by deployment/fix-website-save-gate-embeds-deployment.md, Owner checks. |
+| QA | `qa/closed/local-stack-extras-qa.md` | Released — Phase 2 QA Complete at 65a3a181. Released: record master pushed at 69d015e8 on 2026-11-30T02:55Z. B-1 (sign-in, non-gating) unread, carried by handoff/uat-local-stack-serve-unread-2026-11-30.md. QAF-1 and QAF-2 answered at 7e750f09 and 986e8a8e. |
 | QA | `qa/closed/pg-test-driver-qa.md` | Released — Chain released: record master pushed at e693b242. Phase 2 verdict at 6fa2451b was expired by the QAF-1/QAF-2 fix round and re-established by Phase 3 (qa/pg-test-driver-release-2026-11-29.md); the open assumption is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | QA | `qa/closed/pg-test-driver-release-2026-11-29.md` | Released — Chain released: record master pushed at e693b242 (Release Verified at a84f062e). The open assumption (store packages survive until next use) is carried by handoff/pg-test-driver-first-use-assumptions-2026-11-29.md. |
 | QA | `qa/closed/record-walk-harness-qa.md` | Released — Released: the record's master pushed at 45cff593 (deploys nothing; no workflow directory). QA Complete at f591102 (refresh 3); the tip 17fe01ba over it is a marker-only delta that code review read, not QA. QAF-1..7 resolved; 6 step-file survivors a stated limit, lodged in verification/record-walk-harness/README.md. |
@@ -829,6 +836,13 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/hooks-cleanup-briefs/security-website-audit-paracord-common.md` | — |
 | steering | `steering/hooks-cleanup-briefs/security-website-audit-paracord.md` | — |
 | steering | `steering/hooks-cleanup-rulings.md` | — |
+| steering | `steering/hooks-cleanup-standing.md` | — |
+| steering | `steering/local-stack-extras-brief-code-reviewer.md` | — |
+| steering | `steering/local-stack-extras-brief-common.md` | — |
+| steering | `steering/local-stack-extras-brief-devops.md` | — |
+| steering | `steering/local-stack-extras-brief-fixer.md` | — |
+| steering | `steering/local-stack-extras-brief-qa.md` | — |
+| steering | `steering/local-stack-extras-rulings.md` | — |
 | steering | `steering/pg-test-driver-brief-code-reviewer.md` | — |
 | steering | `steering/pg-test-driver-brief-common.md` | — |
 | steering | `steering/pg-test-driver-brief-fixer.md` | — |
@@ -879,6 +893,7 @@ they are the ID-less artifacts that root new efforts.
 | steering | `steering/selection-ledger/2026-11-26.md` | — |
 | steering | `steering/selection-ledger/2026-11-27.md` | — |
 | steering | `steering/selection-ledger/2026-11-28.md` | — |
+| steering | `steering/selection-ledger/2026-11-29.md` | — |
 | steering | `steering/slate-editor-design-brief-researcher.md` | — |
 | steering | `steering/slate-editor-rebuild-steering-brief.md` | — |
 | steering | `steering/slate-formatting-brief-common.md` | — |
@@ -1032,6 +1047,7 @@ they are the ID-less artifacts that root new efforts.
 | verification | `verification/fix-website-dependency-audit/post-deploy/kit/briefs/R1.md` | — |
 | verification | `verification/fixer-queue-2026-11-21/scoping/inventory.md` | — |
 | verification | `verification/fixer-queue-2026-11-21/scoping/refutation-decision-items.md` | — |
+| verification | `verification/local-stack-extras/scoping/sweep.md` | — |
 | verification | `verification/pg-test-driver/scoping/open-handoff-sweep.md` | — |
 | verification | `verification/pg-test-driver/scoping/record-read.md` | — |
 | verification | `verification/pg-test-driver/scoping/refutation.md` | — |
@@ -1343,6 +1359,8 @@ they are the ID-less artifacts that root new efforts.
 | `2026-11-26.md` | `steering/selection-ledger/2026-11-26.md` |
 | `2026-11-27.md` | `steering/selection-ledger/2026-11-27.md` |
 | `2026-11-28.md` | `steering/selection-ledger/2026-11-28.md` |
+| `2026-11-29.md` | `steering/selection-ledger/2026-11-29.md` |
+| `agent-output-69d015e-release-tip-qa.md` | `qa/closed/agent-output-69d015e-release-tip-qa.md` |
 | `agent-output-master-push-walk-harness-production-writes-release-qa.md` | `qa/closed/agent-output-master-push-walk-harness-production-writes-release-qa.md` |
 | `an3-table.md` | `verification/019/analysis/an3/an3-table.md` |
 | `an7-stop-refutation.md` | `verification/020/steering/an7-stop-refutation.md` |
@@ -1681,6 +1699,7 @@ they are the ID-less artifacts that root new efforts.
 | `handoffs-survey.md` | `verification/cleanup-2026-11-10/handoffs-survey.md` |
 | `handoffs.md` | `verification/020/steering/retrospective-readouts/handoffs.md` |
 | `hooks-cleanup-rulings.md` | `steering/hooks-cleanup-rulings.md` |
+| `hooks-cleanup-standing.md` | `steering/hooks-cleanup-standing.md` |
 | `hooks-walk-runner-2026-11-28.md` | `research/closed/hooks-walk-runner-2026-11-28.md` |
 | `hydrated-recent-ids-not-canonicalised-2026-11-21.md` | `handoff/hydrated-recent-ids-not-canonicalised-2026-11-21.md` |
 | `hydrated-recent-list-returns-guild-message-rows-2026-11-19.md` | `handoff/closed/hydrated-recent-list-returns-guild-message-rows-2026-11-19.md` |
@@ -1701,6 +1720,16 @@ they are the ID-less artifacts that root new efforts.
 | `leave-prompt-and-field-results.md` | `verification/fix-desktop-draft-as-typed/qa/leave-prompt-and-field-results.md` |
 | `ledger.md` | `verification/018/implementation/m3/b0b0158/ledger.md` |
 | `ledger.md` | `verification/018/implementation/m3/ledger.md` |
+| `local-stack-extras-brief-code-reviewer.md` | `steering/local-stack-extras-brief-code-reviewer.md` |
+| `local-stack-extras-brief-common.md` | `steering/local-stack-extras-brief-common.md` |
+| `local-stack-extras-brief-devops.md` | `steering/local-stack-extras-brief-devops.md` |
+| `local-stack-extras-brief-fixer.md` | `steering/local-stack-extras-brief-fixer.md` |
+| `local-stack-extras-brief-qa.md` | `steering/local-stack-extras-brief-qa.md` |
+| `local-stack-extras-code-review.md` | `code-review/closed/local-stack-extras-code-review.md` |
+| `local-stack-extras-deployment.md` | `deployment/closed/local-stack-extras-deployment.md` |
+| `local-stack-extras-implementation.md` | `implementation/closed/local-stack-extras-implementation.md` |
+| `local-stack-extras-qa.md` | `qa/closed/local-stack-extras-qa.md` |
+| `local-stack-extras-rulings.md` | `steering/local-stack-extras-rulings.md` |
 | `local-walk-save-can-write-a-client-sent-low-message-id-2026-11-11.md` | `handoff/closed/local-walk-save-can-write-a-client-sent-low-message-id-2026-11-11.md` |
 | `m0-baseline.md` | `verification/014/m0-baseline.md` |
 | `message-edit-header-preexisting-lint-findings-2026-11-21.md` | `handoff/message-edit-header-preexisting-lint-findings-2026-11-21.md` |
@@ -1774,7 +1803,7 @@ they are the ID-less artifacts that root new efforts.
 | `record-engine-qa-brief.md` | `steering/record-engine-briefs/record-engine-qa-brief.md` |
 | `record-hits.md` | `verification/slate-editor-rebuild/scoping/record-hits.md` |
 | `record-read.md` | `verification/pg-test-driver/scoping/record-read.md` |
-| `record-tool-builds-chosen-2026-11-28.md` | `handoff/record-tool-builds-chosen-2026-11-28.md` |
+| `record-tool-builds-chosen-2026-11-28.md` | `handoff/closed/record-tool-builds-chosen-2026-11-28.md` |
 | `record-tools-defects-carried-from-the-inbox-2026-11-28.md` | `handoff/closed/record-tools-defects-carried-from-the-inbox-2026-11-28.md` |
 | `record-tools-shared-engine-rulings.md` | `steering/record-tools-shared-engine-rulings.md` |
 | `record-walk-harness-brief-code-reviewer.md` | `steering/record-walk-harness-brief-code-reviewer.md` |
@@ -1877,6 +1906,7 @@ they are the ID-less artifacts that root new efforts.
 | `sweep.md` | `verification/fix-recent-message-ids/scoping/sweep.md` |
 | `sweep.md` | `verification/fix-timestamp-edit-target/scoping/sweep.md` |
 | `sweep.md` | `verification/fix-trpc-batch-limit/scoping/sweep.md` |
+| `sweep.md` | `verification/local-stack-extras/scoping/sweep.md` |
 | `sweep.md` | `verification/walk-harness-production-writes/scoping/sweep.md` |
 | `system-architecture.md` | `architecture/system-architecture.md` |
 | `table-2217a92.md` | `verification/fix-image-uploader-url/controls/table-2217a92.md` |
@@ -1900,8 +1930,9 @@ they are the ID-less artifacts that root new efforts.
 | `uat-access-check.md` | `steering/backlog-2026-11-18-briefs/uat-access-check.md` |
 | `uat-fix-dialog-closes-on-first-portal-load.md` | `steering/backlog-2026-11-18-briefs/uat-fix-dialog-closes-on-first-portal-load.md` |
 | `uat-hooks-017.md` | `steering/backlog-2026-11-18-briefs/uat-hooks-017.md` |
-| `uat-local-stack-down-removes-by-name-2026-11-28.md` | `handoff/uat-local-stack-down-removes-by-name-2026-11-28.md` |
-| `uat-local-stack-test-free-port-race-2026-11-11.md` | `handoff/uat-local-stack-test-free-port-race-2026-11-11.md` |
+| `uat-local-stack-down-removes-by-name-2026-11-28.md` | `handoff/closed/uat-local-stack-down-removes-by-name-2026-11-28.md` |
+| `uat-local-stack-serve-unread-2026-11-30.md` | `handoff/uat-local-stack-serve-unread-2026-11-30.md` |
+| `uat-local-stack-test-free-port-race-2026-11-11.md` | `handoff/closed/uat-local-stack-test-free-port-race-2026-11-11.md` |
 | `uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` | `handoff/closed/uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` |
 | `uat-save-gate-embeds-hooks-gg-check-brief.md` | `steering/queue-hooks-briefs/uat-save-gate-embeds-hooks-gg-check-brief.md` |
 | `unsaved-change-guards-disabled-for-unauthenticated-users-2026-08-24.md` | `handoff/closed/unsaved-change-guards-disabled-for-unauthenticated-users-2026-08-24.md` |
@@ -1931,6 +1962,7 @@ they are the ID-less artifacts that root new efforts.
 | `walk-harness-production-writes-implementation.md` | `implementation/closed/walk-harness-production-writes-implementation.md` |
 | `walk-harness-production-writes-qa.md` | `qa/closed/walk-harness-production-writes-qa.md` |
 | `walk-harness-production-writes-rulings.md` | `steering/walk-harness-production-writes-rulings.md` |
+| `walk-harness-serve-wiring-2026-11-30.md` | `handoff/walk-harness-serve-wiring-2026-11-30.md` |
 | `walk-harness-signalled-run-ends-pass-2026-11-29.md` | `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md` |
 | `walk-harness-suite-chrome-disable-features-2026-11-29.md` | `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md` |
 | `walk-results.md` | `verification/fix-normalize-fence-loop/qa/walk/walk-results.md` |
