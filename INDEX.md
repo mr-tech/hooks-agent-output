@@ -7,7 +7,7 @@ closed. A document's path changes when it closes; its name does not.
 
 **Scope: committed documents only** (generated with `--tracked`). Uncommitted and owner-held drafts are omitted by design — this index is safe to commit and correct in a fresh clone.
 
-938 documents · 20 numbered chains · 710 unnumbered.
+940 documents · 20 numbered chains · 712 unnumbered.
 
 ---
 
@@ -510,6 +510,7 @@ they are the ID-less artifacts that root new efforts.
 | handoff | `handoff/source-defects-carried-from-the-inbox-2026-11-25.md` | Open · priority normal — Five website test-hygiene findings (two files with comments outside the comment-gate allowlist, a test that mocks react, a load-sensitive timeout, a real-time sleep, a second load-sensitive timeout) and one seeded edge-import-graph suite test, lodged in INBOX.md and carried by no handoff. None blocks a chain. |
 | handoff | `handoff/statbot-api-key-env-schema-2026-11-21.md` | Open · priority normal — STATBOT_API_KEY is read from process.env directly by the two Statbot API handlers rather than through src/env.mjs. Owed only when env.mjs next enters a scope; blocks nothing. |
 | handoff | `handoff/typed-back-edit-leaves-saved-message-draft-2026-11-21.md` | Open · priority normal — Pre-existing, seen before and after fix-desktop-draft-as-typed: on a saved message, typing an edit back to the saved text and clicking away leaves the draft, and a reload still raises the leave prompt. One mechanism is read: an emptied author name stays {name:''}. A second, content-only case is unexplained. Blocks nothing; owed to the planner as a scoping input. |
+| handoff | `handoff/uat-local-stack-probes-as-opt-in-cases-2026-11-30.md` | Open · priority normal — Owed: three probes that fixer chain local-stack-extras ran by hand against uat-local-stack.sh, lifted into opt-in cases of tools/uatLocalStack.test.js, each with a red control. Blocks nothing. |
 | handoff | `handoff/uat-local-stack-serve-unread-2026-11-30.md` | Open · priority normal — Owed: B-1, the Discord sign-in walk against a serve'd build (post-deploy-observable, non-gating), and a read of serve on a website commit later than 4dcbf7d. Blocks nothing. |
 | handoff | `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` | Open · priority normal — The walk harness's relay of a Discord webhook write was verified only against a loopback stand-in. Owed: the first live write walk reads its result.json relay fields and the site's own result for each write it sends. Blocks nothing released. |
 | handoff | `handoff/walk-harness-guard-attack-opt-in-case-2026-11-29.md` | Open · priority normal — The walk harness's guard attack (28 browser and Node-side write forms in three context modes) exists only as stage-local probe copies. Owed: one opt-in command that runs it with its red control. Blocks nothing released. |
@@ -623,6 +624,7 @@ they are the ID-less artifacts that root new efforts.
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. A batch of one fixer chain of steering-hooks-cleanup: walk-harness-production-writes (two REJECTED code-review rounds). |
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` | Active |
 | retrospective | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | Active — Written; rests Active until pi processes it on the owner's word. Two fixer chains of steering-hooks-cleanup: fix-record-tool-defects and record-walk-harness. |
+| retrospective | `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md` | Active |
 | security | `security/closed/fix-message-page-header-decode-security-audit.md` | Review Complete — APPROVED at website 7923a1d, which is website master at origin since 2026-11-20T02:34:40Z (deployment/closed/fix-message-page-header-decode-deployment.md). The change closes H-001 of security/website-deps-review-security-audit.md. No finding against the change. One read is still owed after the release, the production /_next/image request without the direct sharp: row P-1 of handoff/message-page-header-decode-post-deploy-2026-11-20.md, Owning-Stage devops. |
 | security | `security/closed/fix-personal-message-access-security-audit.md` | Review Complete — Review Complete 2026-11-20: security review of the personal-message access fix, APPROVED at website 983681c, which is the SHA released (website master, ls-remote read at closure). M-001 (MEDIUM, the getOne delete race) was fixed and verified at 983681c and is closed. RC-2, the post-deploy read of the session path on production, is carried by handoff/fix-personal-message-access-post-deploy-2026-11-20.md. I-2 (website dependency advisories) is carried by the INBOX.md entry and opened as its own review on the owner's selection. |
 | security | `security/closed/website-audit-paracord-security-audit.md` | Review Complete — Review delivered and applied. The verdict APPROVED binds to website 4dcbf7d: 74 advisory keys dispositioned, none reached, 8 conditional. The 74 and the 17 amended older keys are in tools/website-audit-dispositions.json unchanged (records adc15d0b and 093b8d14). M-001 MEDIUM stays open by design: it is deferred to the next website change on the owner's selection and carried by handoff/website-paracord-axios-override-2026-11-29.md. Nothing else is owed by this document. |
@@ -1691,6 +1693,7 @@ they are the ID-less artifacts that root new efforts.
 | `fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-2-retrospective.md` |
 | `fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` |
 | `fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` | `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-retrospective.md` |
+| `fixes-2026-11-30-steering-hooks-cleanup-retrospective.md` | `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md` |
 | `formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` | `handoff/formatting-preview-and-oracle-019-batch-rows-2026-11-26.md` |
 | `gap-dispositions.md` | `verification/015/effort-final/gap-dispositions.md` |
 | `get-one-absent-number-fails-without-not-found-2026-11-19.md` | `handoff/closed/get-one-absent-number-fails-without-not-found-2026-11-19.md` |
@@ -1931,6 +1934,7 @@ they are the ID-less artifacts that root new efforts.
 | `uat-fix-dialog-closes-on-first-portal-load.md` | `steering/backlog-2026-11-18-briefs/uat-fix-dialog-closes-on-first-portal-load.md` |
 | `uat-hooks-017.md` | `steering/backlog-2026-11-18-briefs/uat-hooks-017.md` |
 | `uat-local-stack-down-removes-by-name-2026-11-28.md` | `handoff/closed/uat-local-stack-down-removes-by-name-2026-11-28.md` |
+| `uat-local-stack-probes-as-opt-in-cases-2026-11-30.md` | `handoff/uat-local-stack-probes-as-opt-in-cases-2026-11-30.md` |
 | `uat-local-stack-serve-unread-2026-11-30.md` | `handoff/uat-local-stack-serve-unread-2026-11-30.md` |
 | `uat-local-stack-test-free-port-race-2026-11-11.md` | `handoff/closed/uat-local-stack-test-free-port-race-2026-11-11.md` |
 | `uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` | `handoff/closed/uat-local-stack-up-reuses-low-message-ids-2026-11-11.md` |
