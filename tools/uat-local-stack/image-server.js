@@ -1,6 +1,6 @@
 'use strict';
 
-const REVIEW = 'pending review at 51ba542d';
+const REVIEW = 'reviewed';
 const http = require('node:http');
 const zlib = require('node:zlib');
 

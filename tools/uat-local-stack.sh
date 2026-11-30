@@ -35,7 +35,7 @@
 # Exit 0 done; 1 a step failed (what this call started is undone: a created container with its anonymous volumes, a
 # started unit with its export); 2 refused or misused.
 #
-# Review state: pending review at 51ba542d
+# Review state: reviewed
 
 set -uo pipefail
 
