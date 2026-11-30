@@ -2,8 +2,8 @@
 ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
-Status: Committed
-Status-Detail: "Committed on the record master, source tip 72c1ab55. Release: the record master push of chain fix-local-stack-extras, not yet made (deployment/local-stack-extras-deployment.md). QA Phase 3 owed on the release tip. Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md, handoff/walk-harness-serve-wiring-2026-11-30.md."
+Status: Released
+Status-Detail: "Released: record master pushed at 69d015e8 on 2026-11-30T02:55Z, source tip 72c1ab55 (deployment/closed/local-stack-extras-deployment.md). Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md, handoff/walk-harness-serve-wiring-2026-11-30.md."
 Handoff-At: 72c1ab55 — repos=agent-output; QA Phase 2 verdict at 65a3a181, the QA response commits 7e750f09 and 72c1ab55 after it
 Origin-Chain: none
 ---
@@ -380,3 +380,4 @@ Closed at Stage 1: nothing to resume.
 | 2026-11-30T01:51 | fixer-local-stack-extras | Resumption State written for a checkpoint. |
 | 2026-11-30T02:41 | fixer-local-stack-extras | QA Phase 2 response. QAF-1 is fixed test-only at `7e750f09` (3 of 3 controls killed; green 144/144 and 145/145, exit 0). QAF-2 is reconciled in place. The review markers are `reviewed` at `72c1ab55`, and the item 4 and 5 handoffs are `Addressed`. Handoff-At moved to `72c1ab55`, and the Resumption State is spent. |
 | 2026-11-30T02:47 | devops-local-stack-extras | Document closed. Status: Committed (Stage 1). What the body leaves unread is carried: Discord sign-in, and `serve` beyond website `4dcbf7d`, by `handoff/uat-local-stack-serve-unread-2026-11-30.md`; the harness wiring the determination deferred by `handoff/walk-harness-serve-wiring-2026-11-30.md`. The seed content, unread at scoping, is exercised by the real-Docker case (`up --seed` gives next `900000000000002`). |
+| 2026-11-30T02:56 | devops-local-stack-extras | Released: record `master` pushed `7b7f233a..69d015e8` at 02:55:22Z, read back by `ls-remote`. Status: Released. |

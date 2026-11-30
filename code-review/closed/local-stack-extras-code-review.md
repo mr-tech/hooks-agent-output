@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
 Reviewed-At: 72c1ab55d0bdf768780afeb5ba731051058303b8 — repos=agent-output; Round 1 first pass at afd2ce16 (REJECTED, record d538f98a), sub-entry 1 at 65a3a181 (record 372f921f), sub-entry 2 at 72c1ab55; record HEAD 3f4fe9f3 at sub-entry 2 start and end, tools/ and CLAUDE.md byte-identical to 72c1ab55
-Status: Committed
-Status-Detail: "APPROVED_WITH_COMMENTS at 72c1ab55, committed on the record master. Release: the record master push of chain fix-local-stack-extras, not yet made. Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md."
+Status: Released
+Status-Detail: "APPROVED_WITH_COMMENTS at 72c1ab55. Released: record master pushed at 69d015e8 on 2026-11-30T02:55Z. Carriers: handoff/uat-local-stack-serve-unread-2026-11-30.md."
 Round: 1
 Verdict: APPROVED_WITH_COMMENTS
 ---
@@ -26,6 +26,7 @@ exclusions, paths), and the selection block 2026-11-29T23:26:31Z ("Fake Pusher, 
 | 2026-11-30T01:23 | fixer-local-stack-extras (SendMessage; record `ea3e2101`) | Round 1 sub-entry 1 at `65a3a181` | Sub-entry 1 APPROVED_WITH_COMMENTS. CR-1 to CR-4 are dispositioned, each by my own re-run against the fixed tool: probe P1, P2 and P3, plus the addendum I1, I2 and D1. The fix touched only the findings' scope (`tools/uat-local-stack.sh` 42/10, test 69/0), so no new round opens. Production lines: 402 added at the tip, so QA Phase 2 is next. |
 | 2026-11-30T02:44 | steering-hooks-cleanup (SendMessage; fixer record `986e8a8e`, § QA Phase 2 response) | Review the post-QA delta `65a3a181..72c1ab55` | Sub-entry 2 APPROVED_WITH_COMMENTS, the verdict unmoved. The delta is QAF-1's test-only rework and the two review-marker lines, so it is a scoped check, not a new round (see § Sub-entry 2). Production lines stay at 402 (the largest of any round). Next is QA Phase 3 on devops's tip. |
 | 2026-11-30T02:47 | devops-local-stack-extras | Document closed | Status: Committed (Stage 1). The Assumption Not Checked (sign-in), and the Next Steps note that `down` removes the database with `serve`, are carried by `handoff/uat-local-stack-serve-unread-2026-11-30.md`. INFO-1 was probed by QA Phase 2 and is a named residue; INFO-2 stays as the fixer left it. |
+| 2026-11-30T02:56 | devops-local-stack-extras | Released | Status: Released. Record `master` pushed at `69d015e8`, 02:55:22Z. |
 
 ## Scope, identity and inputs
 

@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
 Verified-At: "65a3a181 — repos=agent-output; the tree under test (tools/ and CLAUDE.md byte-identical at record HEAD fa1c7194)"
-Status: Committed
-Status-Detail: "Phase 2 QA Complete at 65a3a181; committed on the record master, release push not yet made. B-1 (sign-in, non-gating) unread, carried by handoff/uat-local-stack-serve-unread-2026-11-30.md. QAF-1 and QAF-2 answered by the fixer at 7e750f09 and 986e8a8e."
+Status: Released
+Status-Detail: "Phase 2 QA Complete at 65a3a181. Released: record master pushed at 69d015e8 on 2026-11-30T02:55Z. B-1 (sign-in, non-gating) unread, carried by handoff/uat-local-stack-serve-unread-2026-11-30.md. QAF-1 and QAF-2 answered at 7e750f09 and 986e8a8e."
 Phase: 2
 ---
 
@@ -28,6 +28,7 @@ strategy. On a `fix-` chain the TDD evidence is the fixer document's § Test (re
 | 2026-11-30T01:26 | steering-hooks-cleanup (brief `steering/local-stack-extras-brief-qa.md`) | Phase 2 at `65a3a181` | Phase 2 opened. Status Testing In Progress. Criteria recorded below before any run. |
 | 2026-11-30T02:34 | — | Phase 2 verdict | Phase 2 QA Complete at `65a3a181`. Suites 143/143 and 144/144, exit 0. Register sweep: 20 of 22 killed, R5 a residue, the newline guard equivalent by run. Binding content read on the running build. Item 4 adequate and item 5 discharged. INFO-1 a measured residue. QAF-1 and QAF-2 LOW. Sign-in not done (browser held by `steering-home-new`), so it is row B-1. Stack torn down; no message id was written. |
 | 2026-11-30T02:47 | devops-local-stack-extras | Document closed | Status: Committed (Stage 1). B-1 (post-deploy-observable, state unread) and the Assumption Not Checked on later website commits are carried in full by `handoff/uat-local-stack-serve-unread-2026-11-30.md`, which is B-1's discharging document. QAF-1 is fixed at `7e750f09` and QAF-2 reconciled at `986e8a8e`. The markers at `72c1ab55` changed two files this verdict names as expiring it; the release tip's verdict is QA Phase 3's. |
+| 2026-11-30T02:56 | devops-local-stack-extras | Released | Status: Released. Record `master` pushed at `69d015e8`, 02:55:22Z; Phase 3 was `Release Verified` at that commit. |
 
 ## Criteria assessed (recorded before execution)
 
