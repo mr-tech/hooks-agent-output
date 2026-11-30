@@ -558,3 +558,10 @@ only. They come from `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-ret
 - `mutation-run.py` leaves systemd user units behind after each mutant.
 - Five handoffs this thread owns fire at the next `tools/walk-harness/` scoping or edit. PI008's plan lists the harness as EX-6, already
   built (line 949).
+
+## 2026-11-30T23:41:36Z — HIS COMMAND, relayed by the coordinator: the 98% weekly gate is lifted until it resets
+
+`steering-coordinator` relayed his words verbatim: "lift the 98% gate until it resets." Its block is
+`statbot:steering/coordinator-rulings.md` 2026-11-30T23:41:14Z (`1d91fde96c`), read this turn. The coordinator reads it as follows.
+steering.md's Usage gates 98% `weekly_all` close does not fire for any chain until the weekly reset, read as 2026-12-05T17:00Z. The 90%
+session-limit hold stands. No chain of this thread is in flight.
