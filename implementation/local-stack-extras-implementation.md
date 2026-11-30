@@ -321,6 +321,24 @@ None. This is a record tool for agents' walks: no product surface changes, and n
 - **Handoffs of items 4 and 5:** Status-Detail and changelog written, and both stay `Open` until QA Phase 2. Item 4's adequacy is
   QA's (determination).
 
+## Resumption State
+
+Written 2026-11-30T01:51 for a `/clear` at steering's request.
+- **Done:** all five items are built. Source tip `65a3a181` on the record's `master`, with no branch, which is `Handoff-At`. Code
+  review is APPROVED_WITH_COMMENTS at `65a3a181`, and INFO-1 and INFO-2 are dispositioned above.
+- **In flight elsewhere:** QA Phase 2, `qa-local-stack-extras`, at `65a3a181`.
+- **Next:** a fix round only if QA sends findings. Read its document `qa/local-stack-extras-…-qa.md` and fix in the tool and test.
+  - Each fix needs a red run against `65a3a181` in an export, a control through `mutation-run.py` on the new SHA, and a green full
+    run in both modes (`ULS_REAL_DOCKER=1` for the second).
+  - Then move `Handoff-At`, and send the SHA to the stage that asked.
+  - The two `pending review at 51ba542d` markers stay until QA's verdict. The item 4 and 5 handoffs go to `Addressed` on QA's
+    verdict; that is the discharging stage's write, or steering's.
+- **Uncommitted or mutated:** none. `git status -- tools/` and this document are clean. Every capture is committed under
+  `verification/local-stack-extras/fixer/`.
+- **Scratchpad:** empty. No entry is kept.
+- **Box state:** no `uls-*` unit, no `uls-real*` container, and no foreign-listener stub running.
+- **Questions:** none open. The env question was answered (rulings 2026-11-29T23:26:31Z).
+
 ## Changelog
 
 | Date | Author | Change |
@@ -329,3 +347,4 @@ None. This is a record tool for agents' walks: no product surface changes, and n
 | 2026-11-30T01:03 | fixer-local-stack-extras | Built after his selection (rulings 2026-11-29T23:26:31Z): source at `9c7c22b0`, `5dae5ff7` and `afd2ce16`. Red at base, 25 negative controls and three generated-mutant rounds recorded; real serve and real-Docker runs recorded; handed to code review at `afd2ce16`. Status Active. |
 | 2026-11-30T01:20 | fixer-local-stack-extras | Round 1 response: CR-1 to CR-3 fixed at `65a3a181`, CR-4 corrected; three record sentences reconciled; red at `afd2ce16`, controls 3 of 3, green 143/144 recorded. Handoff-At moved to `65a3a181`. |
 | 2026-11-30T01:24 | fixer-local-stack-extras | Code review APPROVED_WITH_COMMENTS at `65a3a181` recorded; INFO-1 left to QA, INFO-2 left as is with its reason. |
+| 2026-11-30T01:51 | fixer-local-stack-extras | Resumption State written for a checkpoint. |
