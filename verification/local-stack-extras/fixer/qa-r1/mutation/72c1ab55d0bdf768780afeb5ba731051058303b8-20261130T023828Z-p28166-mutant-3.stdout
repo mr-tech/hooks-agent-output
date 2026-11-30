@@ -1,0 +1,38 @@
+▶ uat-local-stack.sh
+  ▶ image server
+    ✖ a slow path answers when its delay has passed on the clock and not a millisecond before, and a good or zero-delay path answers at once (30.556527ms)
+  ✖ image server (31.835202ms)
+✖ uat-local-stack.sh (100.426697ms)
+ℹ Error: Test "a slow path answers when its delay has passed on the clock and not a millisecond before, and a good or zero-delay path answers at once" at tools/uatLocalStack.test.js:1503:5 generated asynchronous activity after the test ended. This activity created the error "Error: socket hang up" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.170033
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1503:5
+✖ a slow path answers when its delay has passed on the clock and not a millisecond before, and a good or zero-delay path answers at once (30.556527ms)
+  AssertionError [ERR_ASSERTION]: /slow/0/b.png waited on the clock
+  
+  false !== true
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/ed53e6b5-9e94-4848-8de6-f70c29f1296f/scratchpad/mwork/20261130T023828Z-p28166/mutant-3/tools/uatLocalStack.test.js:1530:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 12)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

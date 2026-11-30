@@ -1,0 +1,32 @@
+[
+ {
+  "id": "delay-ignored",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "const t = setTimeout(send, r.delay);",
+  "new": "const t = setTimeout(send, 0);",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "delay-one-late",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "const t = setTimeout(send, r.delay);",
+  "new": "const t = setTimeout(send, r.delay + 1);",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "zero-delay-through-timer",
+  "file": "tools/uat-local-stack/image-server.js",
+  "old": "    if (r.delay === 0) { send(); return; }\n",
+  "new": "",
+  "tests": [
+   "--test-name-pattern=a slow path answers when its delay",
+   "tools/uatLocalStack.test.js"
+  ]
+ }
+]
