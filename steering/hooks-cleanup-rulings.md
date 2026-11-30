@@ -514,3 +514,12 @@ Two later acts, before the turn ended:
   on brief `3f4fe9f3`.
 - Disclosed: Claude Code's destructive-command check stopped this thread's scratchpad `rm`, whose targets were built from a variable.
   It was re-issued with every target named by its full literal path, the form the check's message names.
+
+## 2026-11-30T05:46:29Z — HIS RULING, by selection, relayed by the coordinator: multi-worker test runs move off this box
+
+`steering-coordinator` relayed this at 05:46Z. Its block is `statbot:steering/coordinator-rulings.md` 2026-11-30T05:45:46Z
+(`dbc424b784`), read this turn. His selection was "Agent: move them off". Every multi-worker test run (whole-suite, multi-spec or
+mutation) goes through the parallelizer to the Mac, or to Boat after about 09:47Z. A run on this box is single-file or targeted, with at
+most 4 workers. This replaces the box-wide `$(( $(nproc) - 4 ))` cap (blocks 2026-11-29T11:19:13Z, 2026-11-29T23:42:22Z) for every
+chain this thread opens. It changes no run now: no chain is in flight, and no run of mine is held. Every later brief that runs tests
+cites this block.
