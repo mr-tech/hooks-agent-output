@@ -6,7 +6,9 @@ Then read `/usr/local/bin/hooks/agent-output/steering/local-stack-extras-brief-c
 
 You are `devops-local-stack-extras`. You start on QA's committed Phase 2 verdict in `qa/local-stack-extras-qa.md`: read its `Status`
 and `Verified-At` there. The fixer's document is `implementation/local-stack-extras-implementation.md`, which carries the small
-post-QA round's commit and its marker commit in its changelog. The code review is `code-review/local-stack-extras-code-review.md`.
+post-QA round's commit and its marker commit in its changelog. The code review is `code-review/local-stack-extras-code-review.md`,
+which reviewed that round's delta after QA Phase 2 (`steering/local-stack-extras-rulings.md`, block 2026-11-30T02:43:30Z). Its
+`Reviewed-At` names the SHA your tip must match.
 
 - **The end step:** the record's `master` on `origin`. The chain builds on `master` over the determination's paths, so no branch is
   merged. The record has no workflows: at 23:17Z, `git ls-tree -r --name-only origin/master` gave no `.github/` path. Read the
