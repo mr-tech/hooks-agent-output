@@ -2,7 +2,7 @@
 
 Rewritten whole at every touch; declarative; each entry points into `steering/hooks-cleanup-rulings.md` by block heading time.
 
-As of: 2026-11-30T00:48Z (rulings file through block 2026-11-30T00:48:38Z)
+As of: 2026-11-30T01:00Z (rulings file through block 2026-11-30T01:00:52Z)
 
 ## In force
 
@@ -30,8 +30,6 @@ As of: 2026-11-30T00:48Z (rulings file through block 2026-11-30T00:48:38Z)
 - `handoff/backfill-valid-guard-has-no-db-backed-instrument-2026-08-26.md` stays open; it comes up again when the backfill script changes or a
   harness is proposed for it. (block 2026-11-29T18:12:29Z)
 
-- HOLD (coordinator): no walk or check as Discord test account 2 until the coordinator says it is over. PI008 gives it an Administrator
-  role in the test server for live reads. (block 2026-11-30T00:48:38Z)
 
 ## Open items held by this thread
 

@@ -482,3 +482,13 @@ briefs of this chain carry the hold. No walk or check as test account 2 starts f
 
 The new `Killed process` line (00:39:41, `python3`, about 65 MB RSS) is inside `qa.slice/qa-pi008.slice/qa-pi008-probe.slice`
 (`CONSTRAINT_MEMCG`). That is PI008's capped probe, not this chain's, so no session is told to stop. The baseline is now 8.
+
+## 2026-11-30T01:00:52Z — the coordinator ends the account-2 hold of block 00:48:38Z
+
+From `steering-coordinator` (message 01:00Z). Source: `statbot:steering/coordinator-rulings.md` <!-- check-repo:ignore: cross-record citation -->,
+the account-2 lines under block 2026-11-30T00:48:06Z (lines 2150-2152, read this turn). At 01:00:41Z the coordinator read the test
+bot's REST API: account 2 holds only `qa-prc-received`, with no Administrator bit, and no PI008 role exists. That read is the
+coordinator's; this thread did not re-run it.
+
+Decision: acted. Walks and checks as test account 2 may resume, and the hold is removed from the standing file. Nothing here was paused
+by it.
