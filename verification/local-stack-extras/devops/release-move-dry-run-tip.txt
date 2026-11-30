@@ -1,0 +1,12 @@
+repo     /usr/local/bin/hooks/agent-output
+ref      master
+target   69d015e833059f2b0d6af4788b74eaa92a786d31
+remote   origin/master 7b7f233af8baf322c86231b4b7e87be0b057ec7b
+local    master 69d015e833059f2b0d6af4788b74eaa92a786d31
+untracked 1812 path(s) left alone
+evidence none: a real move refuses without --qa-record or --reason
+mode     push-only: no branch move, no checkout; tree on master with 1 dirty tracked path(s) left alone
+checks   ff-from-remote ok; sibling serving refs (none) on one line ok
+workflows none — /usr/local/bin/hooks/agent-output/.github/workflows absent: a push to master triggers no GitHub Actions workflow in this repository
+DRY RUN: every check passed; nothing moved
+release-move exit 0

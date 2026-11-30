@@ -1,0 +1,42 @@
+# packaging at tip 69d015e833059f2b0d6af4788b74eaa92a786d31, 2026-11-30T02:48:51Z, in a git archive export
+## blobs: tip vs reviewed 72c1ab55
+tools/uat-local-stack.sh tip=327468cf8d884c1dc635c22bd104fb55629d06ba reviewed=327468cf8d884c1dc635c22bd104fb55629d06ba export=327468cf8d884c1dc635c22bd104fb55629d06ba
+tools/uat-local-stack/image-server.js tip=978963991cda0b00407595469420c2be4f9e8a8e reviewed=978963991cda0b00407595469420c2be4f9e8a8e export=978963991cda0b00407595469420c2be4f9e8a8e
+tools/uatLocalStack.test.js tip=a9e1d7f6336a9405c4a9797dacfbd2ae29683142 reviewed=a9e1d7f6336a9405c4a9797dacfbd2ae29683142 export=a9e1d7f6336a9405c4a9797dacfbd2ae29683142
+CLAUDE.md tip=eb266aa34c186835933b74b258530b2839e30aee reviewed=eb266aa34c186835933b74b258530b2839e30aee export=eb266aa34c186835933b74b258530b2839e30aee
+## mode
+100755 blob 327468cf8d884c1dc635c22bd104fb55629d06ba	tools/uat-local-stack.sh
+100644 blob 978963991cda0b00407595469420c2be4f9e8a8e	tools/uat-local-stack/image-server.js
+## syntax
+bash -n exit 0
+node --check image-server exit 0
+node --check test exit 0
+## usage
+usage: uat-local-stack.sh up [--seed] | serve <sha> | images | status | down
+uat-local-stack.sh --help exit 0
+usage: node image-server.js --port <n>
+
+Fixture images for a UAT walk, on 127.0.0.1 alone. Every response carries Cache-Control: no-store.
+  GET /good/<name>.png          200, a 96x96 PNG whose colour follows <name>
+  GET /slow/<ms>/<name>.png     the same PNG after <ms> milliseconds (0 to 60000)
+  GET /missing/<anything>       404
+  anything else                 404
+--port 0 takes a port the system picks. The bound port is printed as "listening <port>" once it accepts.
+
+Review state: reviewed
+image-server --help exit 0
+## ancestry
+65a3a181 ancestor-of-tip exit 0
+72c1ab55 ancestor-of-tip exit 0
+9f88e3ff ancestor-of-tip exit 0
+d17b1137 ancestor-of-tip exit 0
+## trees
+tip^{tree}=7c15f58e04e95c442c552bdfccce4164af4c682b 65a3a181^{tree}=41fd1afaca994baba2b4256d6ac02e056299e037
+## workflows at tip and at origin/master
+tip .github paths: 0
+origin/master .github paths: 0
+ls: cannot access '.github': No such file or directory
+## remote
+7b7f233af8baf322c86231b4b7e87be0b057ec7b	HEAD
+7b7f233af8baf322c86231b4b7e87be0b057ec7b	refs/heads/master
+0	42

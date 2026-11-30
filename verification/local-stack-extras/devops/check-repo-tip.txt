@@ -1,0 +1,23 @@
+  links: 4724 in-repo citations checked across 1068 documents; 1906 resolved across a closure (open↔closed identity); 31 external (sibling-repo) links noted but not verified; 40 deliberately suppressed; 9 backticked, unverified
+  basenames: 24510 distinct, 8 unexpected collisions, 1458 shared only across different verification/ folders (allowed), 2 declared exceptions
+  origin-uuid: 3 Origin group(s) with an open document read
+  frontmatter: 502 documents carry frontmatter, 81 distinct chains
+  scope suffixes: 0 document(s) carry one, all validated against their plan
+  duplicate-id: 2 Rev or D table(s) read in 620 open document(s)
+  handoff-priority: 3 handoff(s) carrying a Priority field checked
+  index: stale (node tools/build-index.js --tracked --check)
+  out-of-scope: 0 milestone block(s) in 0 open plan(s) read
+  changelog-rows: gate tree 7b4419a; 718 file(s) with judged lines of 1068 markdown file(s); 1822 changelog row(s) and 4681 heading(s) judged
+  changelog-future-timestamp: 2362 table row(s) with a timestamp-shaped first cell checked
+  status-length: 57 non-closed document(s) with a Status field checked
+  terminal-status-negated-act: 0 document(s) with a terminal-looking Status checked
+  status-vocabulary: 346 document(s) checked against seam.js --vocabulary (290 closed since the vocabulary instant)
+  resumption-state: 23 closed document(s) closed at or after the Resumption-State instant read
+
+  INDEX — 1 warning(s)
+    INDEX.md is stale — run `node tools/build-index.js --tracked` and commit it.
+
+  baseline: 256 pre-existing failure(s) suppressed (see tools/check-repo-baseline.json; run with --full to see everything)
+
+  PASS — no new failures (256 baselined).
+check-repo exit 0

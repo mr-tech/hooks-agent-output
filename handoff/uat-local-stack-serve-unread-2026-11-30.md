@@ -35,8 +35,8 @@ State at this write:
 - NextAuth's half is shown: `verification/local-stack-extras/qa/real-serve/signin/signin-redirect.txt` has
   `redirect_uri=http://127.0.0.1:3000/api/auth/callback/discord`. An anonymous request to Discord does not discriminate
   (`discord-authorize-anon.txt` in the same folder).
-- The holder read run by devops at 2026-11-30T02:4xZ printed `holder` (Chrome pid 3860410, started 02:28:22Z), so the walk could not
-  run at this write. The stack half of the instrument ran at QA Phase 2 (`real-serve/up.txt`, `serve.txt`).
+- The holder read run by devops shortly before 2026-11-30T02:47Z printed `holder` (Chrome pid 3860410, started 02:28:22Z), so the
+  walk could not run at this write. The stack half of the instrument ran at QA Phase 2 (`real-serve/up.txt`, `serve.txt`).
 
 QA's blocks on this row after the register: `qa/closed/local-stack-extras-qa.md`, "Sign-in (the review's Assumption Not Checked)". A
 Phase 3 record of this chain may add a later block; the reader reads it too (`grep -rl 'B-1' qa/ | xargs grep -l local-stack-extras`).

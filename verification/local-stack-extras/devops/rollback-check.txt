@@ -1,0 +1,17 @@
+# git apply --check -R of the chain's source diff 51ba542d..69d015e833059f2b0d6af4788b74eaa92a786d31 (tools, CLAUDE.md) against the tree; writes nothing
+Checking patch tools/uatLocalStack.test.js...
+Checking patch tools/uat-local-stack/image-server.js...
+Checking patch tools/uat-local-stack.sh...
+Checking patch CLAUDE.md...
+exit 0
+4	2	CLAUDE.md
+300	19	tools/uat-local-stack.sh
+101	0	tools/uat-local-stack/image-server.js
+685	30	tools/uatLocalStack.test.js
+# source commits
+72c1ab55 tools(uat-local-stack): review markers set to reviewed
+7e750f09 tools(uat-local-stack): the image server's delay shown under a mocked clock; the default run waits on no wall clock
+65a3a181 tools(uat-local-stack): a unit counts as started only by its own listener; serve's export acquired by its mkdir; down clears an orphan export
+afd2ce16 tools(uat-local-stack): the image server takes port 65535
+5dae5ff7 tools(uat-local-stack): the image server's PNG decodes, its route table, methods, signals and command line are cases
+9c7c22b0 tools(uat-local-stack): serve <sha>, a fixture image server, down by id, held test ports, an opt-in real-docker case
