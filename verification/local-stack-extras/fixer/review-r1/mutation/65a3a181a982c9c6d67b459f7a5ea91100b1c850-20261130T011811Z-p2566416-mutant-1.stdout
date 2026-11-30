@@ -1,0 +1,64 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (281.114162ms)
+  ✖ serve (282.005825ms)
+  ▶ images
+    ✖ a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit (209.377614ms)
+  ✖ images (209.629988ms)
+✖ uat-local-stack.sh (557.203251ms)
+ℹ tests 2
+ℹ suites 3
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 625.58736
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1281:5
+✖ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (281.114162ms)
+  AssertionError [ERR_ASSERTION]: serve: exported d2a9c84c247e633fd585c1c8073f12d2caac6a66
+  serve: installed (offline, frozen lockfile)
+  serve: d2a9c84c247e at http://127.0.0.1:45239/ (unit uls-serve-2571680-1796001517-40596275, memory cap 3G, log /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr1-work/20261130T011811Z-p2566416/mutant-1/.mutation-run/tmp/uls-754SI8/stack-state/serve.log)
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr1-work/20261130T011811Z-p2566416/mutant-1/tools/uatLocalStack.test.js:1286:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 14)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1412:5
+✖ a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit (209.377614ms)
+  AssertionError [ERR_ASSERTION]: images: http://127.0.0.1:43839/ (good /good/<name>.png, 404 /missing/<name>.png, delayed /slow/<ms>/<name>.png; unit uls-images-2571798-1796001517-220330074)
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr1-work/20261130T011811Z-p2566416/mutant-1/tools/uatLocalStack.test.js:1418:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

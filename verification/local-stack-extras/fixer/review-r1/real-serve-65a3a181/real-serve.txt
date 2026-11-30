@@ -1,0 +1,47 @@
+record=65a3a181 website=4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8 name=uls-realserve-2577187 db=55875 serve=40259 images=33511 start=2026-11-30T01:19:03Z
+## up --seed
+schema push: ok
+seed: applied
+message ids: next 900000000000002
+container: uls-realserve-2577187 ready at 127.0.0.1:55875
+tables: 9
+exit=0
+## serve
+serve: exported 4dcbf7da0e389457e232ebdc2ab08841ccd9c2a8
+serve: installed (offline, frozen lockfile)
+serve: 4dcbf7da0e38 at http://127.0.0.1:40259/ (unit uls-serve-2578491-1796001550-175113612, memory cap 3G, log /tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/real-serve-work/state/serve.log)
+exit=0 seconds=5
+## listeners on the served port
+LISTEN 0      511    127.0.0.1:40259 0.0.0.0:*
+## unit caps
+RuntimeMaxUSec=4h
+MemoryMax=3221225472
+TasksMax=4096
+ActiveState=active
+## first page (http code, seconds)
+200 5.336970
+## memory after first page
+MemoryCurrent=1201348608
+## images
+images: http://127.0.0.1:33511/ (good /good/<name>.png, 404 /missing/<name>.png, delayed /slow/<ms>/<name>.png; unit uls-images-2580749-1796001557-2127628864)
+exit=0
+good 200 image/png
+missing 404
+slow 200 1.505569
+## status
+container: running (the tool's)
+listener: 127.0.0.1:55875 the tool's container
+ready: yes (pg_isready in the container, 127.0.0.1:55875)
+tables: 9
+redis: 127.0.0.1:1 no answer to PING
+serve: 4dcbf7da0e38 at http://127.0.0.1:40259/ (unit uls-serve-2578491-1796001550-175113612)
+images: http://127.0.0.1:33511/ (unit uls-images-2580749-1796001557-2127628864)
+## down
+down: stopped serve (unit uls-serve-2578491-1796001550-175113612) and removed its export
+down: stopped images (unit uls-images-2580749-1796001557-2127628864)
+down: removed uls-realserve-2577187 (the image stays)
+exit=0
+## after down
+inactive
+ls: cannot access '/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/real-serve-work/state/serve-export': No such file or directory
+end=2026-11-30T01:19:22Z

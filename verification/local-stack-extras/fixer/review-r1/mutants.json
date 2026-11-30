@@ -1,0 +1,32 @@
+[
+ {
+  "id": "owner-any-listener",
+  "file": "tools/uat-local-stack.sh",
+  "old": "case \"$scg\" in \"$cg\"|\"$cg\"/*) found=mine ;; *) echo foreign; return ;; esac",
+  "new": "found=mine",
+  "tests": [
+   "--test-name-pattern=takes the served port after the check|takes the port after the check, while the unit starts",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "export-flag-before-mkdir",
+  "file": "tools/uat-local-stack.sh",
+  "old": "  mkdir \"$SERVE_EXPORT\" 2>/dev/null \\\n",
+  "new": "  EXPORT_BEGUN=1\n  mkdir \"$SERVE_EXPORT\" 2>/dev/null \\\n",
+  "tests": [
+   "--test-name-pattern=an export folder no unit owns",
+   "tools/uatLocalStack.test.js"
+  ]
+ },
+ {
+  "id": "down-keeps-orphan-export",
+  "file": "tools/uat-local-stack.sh",
+  "old": "      clear_serve_state || fail \"serve's export $SERVE_EXPORT could not be removed\"\n      echo \"down: removed a serve export that no unit owned\"",
+  "new": "      echo \"down: removed a serve export that no unit owned\"",
+  "tests": [
+   "--test-name-pattern=an export folder no unit owns",
+   "tools/uatLocalStack.test.js"
+  ]
+ }
+]

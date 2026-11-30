@@ -3,8 +3,8 @@ ID: n/a
 Origin: fix-local-stack-extras
 UUID: 092a4b8d
 Status: Active
-Status-Detail: "All five items built and handed to code review at afd2ce16; QA Phase 2 owed after it. serve's env per his selection (rulings 2026-11-29T23:26:31Z)."
-Handoff-At: afd2ce16 — repos=agent-output
+Status-Detail: "Code review Round 1 (REJECTED at afd2ce16) answered at 65a3a181: CR-1 to CR-3 fixed, CR-4 corrected in the record; re-verify owed by code-reviewer-local-stack-extras, then QA Phase 2."
+Handoff-At: 65a3a181 — repos=agent-output
 Origin-Chain: none
 ---
 
@@ -70,7 +70,9 @@ Steering relayed his selection "Fake Pusher, keep sign-in" (option A): `steering
 - `NEXTAUTH_URL` is the served URL.
 - `DATABASE_URL` is the tool's own database URL, which serve checks the tool's container publishes.
 
-The accepted limit is recorded in the usage header's consequence and in CLAUDE.md: an update save errors after its write.
+The accepted limit is recorded in the usage header and in CLAUDE.md: an update save errors after its write.
+
+> Reconcile 2026-11-30T01:20 (CR-3): at `afd2ce16` this sentence said the usage header carried the limit. It did not, and the header also said "a dummy value for every other key", though the five sign-in keys and loopback redis are passed. That was written from the CLAUDE.md line, which was right, and not checked against the header. From `65a3a181` the header names the passed keys and the update-save error.
 
 ## Change
 
@@ -88,7 +90,7 @@ Choices left to the fixer (determination, "Pipeline"), with reasons:
 
 | Choice | Made | Reason |
 |---|---|---|
-| Serve port | 3000 (`ULS_SERVE_PORT`) | `.env.local`'s `NEXTAUTH_URL` is `127.0.0.1:3000`, the origin the Discord app already knows, and the fixer-3 walks used 3000. A held port is refused. |
+| Serve port | 3000 (`ULS_SERVE_PORT`) | `.env.local`'s `NEXTAUTH_URL` is `127.0.0.1:3000`, the origin the Discord app already knows, and the fixer-3 walks used 3000. A held port is refused, and from `65a3a181` so is one taken after that check (CR-1). |
 | Image server: verb, port, URL | own verb `images`, port 8765 (`ULS_IMAGES_PORT`) | It needs no database and no build, so it is not tied to `up` or `serve`. 8765 is the port of the three hand-built servers (sweep §1(b)). |
 | How a walk learns a URL | the verb's last stdout line (`serve: <sha12> at <url> …`, `images: <url> …`), and the same in `status` lines 6-7 | One parseable line, and `status` reproduces it later without state knowledge. |
 | `status` lines | `serve: not running` / `serve: <sha12> at <url> (unit <u>)` / `serve: unit <u> has ended; down clears what it left`; `images:` likewise | Seven lines in fixed order. The five existing lines are unchanged. |
@@ -195,10 +197,16 @@ The same runs at `9c7c22b0`, before the image-server cases, gave 135/135 and 136
   the file, because the suite never listens on that port.
 
 **Item 4.** Every port the suite listens on is held from pick: `holdPort` listens on 0 and re-points the env file to that port, and
-the redis stub listens on 0 and reports its port. Every `listen` goes through `listenOn`, which rejects on `error`. `free` remains
-only for ports the suite never listens on (written into env files), and it too rejects on `error`. Residue, named: the one-run
-falsity signature with a foreign listener on a `free` port was not run separately. `free` ports are never listened on by the suite,
-so a clash there changes one case's tool output and cannot hang the file.
+the redis stub listens on 0 and reports its port. Every `listen` goes through `listenOn`, which rejects on `error`. `free` remains for
+ports the suite itself does not listen on, and it too rejects on `error`. Four of its ports are bound later by a child of the suite:
+`ready`'s `servePort`, taken by the fake next inside the serve unit, and `imagesPort` in three `images` cases, taken by the image
+server's unit. A child cannot be handed a held port without passing it an fd. A clash on one of those four fails that one case (the
+unit ends, or the readiness check reports another listener) and cannot hang the file. The handoff's first limb, "held from pick", is
+not met for these four, and adequacy is QA's (CR-4, routed to QA with the four sites). Residue, named: the falsity-signature run with
+a foreign listener on a `free` port was not run separately.
+
+> Reconcile 2026-11-30T01:20 (CR-4): at `afd2ce16` this paragraph said `free` serves "only ports the suite never listens on". That
+> held for the suite's own `listen` calls, which was the scope I checked, and missed the four ports that fixture children bind.
 
 **Lifetimes.** Two things with a lifetime are added: the serve unit and its export, and the images unit.
 
@@ -211,9 +219,16 @@ so a clash there changes one case's tool output and cannot hang the file.
 | serve: the unit ends on its own (`RuntimeMaxSec`, crash) | status says ended. The next `serve`, or `down`, clears the export | a unit that ended on its own … (serve-leftover-kept) |
 | images: success | stays until `down` | status names it, and down stops it … (images-down-skipped) |
 | images: `fail` while waiting to listen | `undo` stops the unit and clears its state | not given its own control. It shares the `UNIT_BEGUN` path with serve. |
+| serve or images: another listener takes the port after the pre-check (from `65a3a181`) | readiness fails naming it. `undo` stops the unit, and for serve removes the export. The foreign listener is left as found. | a listener that takes the served port after the check … / … while the unit starts … (owner-any-listener) |
+| serve: the export folder already exists with no unit (another call's install, or a killed call) (from `65a3a181`) | refused (exit 2) before the flag is set, so nothing is removed. `down` removes it deliberately. | an export folder no unit owns … (export-flag-before-mkdir, down-keeps-orphan-export) |
 
 No `await` sits between a read and a guarded write. In the shell, the check-then-act gaps are the ones item 5 names (bounded by id)
-and the port checks (a clash fails the start, which the undo covers).
+and the port checks. From `65a3a181` a clash fails the start, which the undo covers: readiness counts a listener only when the
+socket's cgroup, read by `ss -ltneH`, is the unit's own (CR-1).
+
+> Reconcile 2026-11-30T01:20 (CR-1): at `afd2ce16` "a clash fails the start" was false for a listener that binds after the
+> pre-check. The readiness loop accepted any answer on the port, as the reviewer's probe P1/P2 showed. I had reasoned only about a
+> clash at the start's own bind.
 
 **Declined work.** `serve` and `images` refuse (exit 2) and queue nothing. The walk re-runs after `down` or `up`, as the message says.
 
@@ -245,13 +260,48 @@ and the port checks (a clash fails the start, which the undo covers).
   overwrote the first unit's record. I stopped it by its name, after reading its command line under my mutation work folder. It
   cannot occur with the unmutated tool, which refuses the second serve.
 
+## Code review Round 1 response
+
+Review: `code-review/local-stack-extras-code-review.md`, Round 1 REJECTED at `afd2ce16` (record `d538f98a`). Fixed at `65a3a181`.
+
+- **CR-1, fixed structurally.** `start_unit` counts the port as ready only when every listening socket on it carries the unit's
+  `ControlGroup` (or a child cgroup) in `ss -ltneH`'s `cgroup:` field. Any other listener fails the call (exit 1, "another listener
+  holds 127.0.0.1:<port>, not the <verb> unit"), and `undo` stops the unit and removes serve's export.
+  - First form tried, not shipped: matching the `ss -p` pid's `/proc/<pid>/cgroup`. In the full suite it reported the unit's own
+    listener as foreign, because `ss -p` lists a socket bound after its `/proc` scan with no pid. The socket's own cgroup field has
+    no such race. Traced by a throwaway debug edit of the working-tree tool, restored before commit (`git diff` clean, except the fix).
+  - Tests: from the pnpm stub for serve, and from a `ULS_SYSTEMD_RUN` wrapper for images.
+  - The real serve of `4dcbf7d` at `65a3a181` (`review-r1/real-serve-65a3a181/`) still starts: `next dev`'s listener is in the unit,
+    and the first page answered 200.
+- **CR-2, fixed (the minimum plus the refusal).**
+  - The exclusive `mkdir` is the acquire. `EXPORT_BEGUN=1` and `serve.sha` follow it, and a failed `mkdir` refuses (exit 2) naming
+    the folder.
+  - `down` removes an export, or `serve.env`, that no unit owns.
+  - `leftover` does not: it runs at every `serve`'s start, and removing a unit-less export there would delete a concurrent call's
+    export during its install, which is the very removal CR-2 forbids.
+  - No `flock`: `down` would block behind a 900 s install.
+- **CR-3, fixed.** The usage header names the five passed keys, loopback redis, mode 600, no printing, and the update-save error.
+  The record's sentence is reconciled above.
+- **CR-4.** The record's sentence is reconciled above. Adequacy is QA's.
+
+Evidence (`verification/local-stack-extras/fixer/review-r1/`):
+- **Red at `afd2ce16`:** `red-afd2ce16.txt`, the three new cases against the reviewed tool in an export. All three fail. The two
+  foreign-listener cases fail on exit code 0, the reviewer's falsity signature, and the orphan-export case fails on exit 1 where 2
+  is expected.
+- **Controls on `65a3a181`:** `mutants.json` and `mutation/`. `owner-any-listener`, `export-flag-before-mkdir` and
+  `down-keeps-orphan-export`: 3 of 3 killed.
+- **Green at `65a3a181`:** `green-65a3a181-default.txt` 143/143, and `green-65a3a181-real-docker.txt` 144/144, exit 0 both.
+- **Generated mutants:** not re-run. `image-server.js` is unchanged since `afd2ce16`, and the shell is outside `mutant-gen.js`.
+- **Clean-up disclosure:** after the red run I ran `pkill -f "c.end\('FOREIGN'\)"`, a pattern matching only this suite's foreign-
+  listener stub. `pgrep` with the same pattern then counted 0.
+
 ## User-visible flows
 
 None. This is a record tool for agents' walks: no product surface changes, and no `website` file is touched.
 
 ## Handoff
 
-- **SHA:** `afd2ce16` (record `master`; source tip). The record documents and captures follow it in the record commit that carries
+- **SHA:** `65a3a181` (record `master`; source tip; Round 1 was reviewed at `afd2ce16`). The record documents and captures follow it in the record commit that carries
   this section.
 - **Reviews:** `code-reviewer-local-stack-extras`, at `afd2ce16`, then `qa-local-stack-extras` (QA Phase 2: the diff adds more than
   20 production lines, 269 lines added to the `.sh` and 101 in `image-server.js`, by `git diff --numstat 51ba542d afd2ce16`; these counts include comment and blank lines). Each is a session steering starts. Steering is sent
@@ -269,3 +319,4 @@ None. This is a record tool for agents' walks: no product surface changes, and n
 |---|---|---|
 | 2026-11-29T23:22 | fixer-local-stack-extras | Created. Entry conditions recorded. Env reads recorded, and the served build's env choice sent to steering-hooks-cleanup as owner-needing. |
 | 2026-11-30T01:03 | fixer-local-stack-extras | Built after his selection (rulings 2026-11-29T23:26:31Z): source at `9c7c22b0`, `5dae5ff7` and `afd2ce16`. Red at base, 25 negative controls and three generated-mutant rounds recorded; real serve and real-Docker runs recorded; handed to code review at `afd2ce16`. Status Active. |
+| 2026-11-30T01:20 | fixer-local-stack-extras | Round 1 response: CR-1 to CR-3 fixed at `65a3a181`, CR-4 corrected; three record sentences reconciled; red at `afd2ce16`, controls 3 of 3, green 143/144 recorded. Handoff-At moved to `65a3a181`. |

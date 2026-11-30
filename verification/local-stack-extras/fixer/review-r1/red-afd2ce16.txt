@@ -1,0 +1,87 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (260.10667ms)
+    ✖ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (135.66703ms)
+  ✖ serve (396.777854ms)
+  ▶ images
+    ✖ a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit (169.931889ms)
+  ✖ images (170.19383ms)
+✖ uat-local-stack.sh (623.23235ms)
+ℹ tests 3
+ℹ suites 3
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 694.054596
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1281:5
+✖ a listener that takes the served port after the check, during the install, fails the call naming it, and leaves no unit and no export (260.10667ms)
+  AssertionError [ERR_ASSERTION]: serve: exported 7c6c222d1909b4654e55d90721532313f75b2f01
+  serve: installed (offline, frozen lockfile)
+  serve: 7c6c222d1909 at http://127.0.0.1:34787/ (unit uls-serve-2563014-1796001475-136977047, memory cap 3G, log /tmp/uls-oxtxmE/stack-state/serve.log)
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-r1/tools/uatLocalStack.test.js:1286:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 14)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1302:5
+✖ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (135.66703ms)
+  AssertionError [ERR_ASSERTION]: uat-local-stack: cannot make the export folder /tmp/uls-oxtxmE/stack-state/serve-export
+  removed the export this call made
+  mkdir: cannot create directory '/tmp/uls-oxtxmE/stack-state/serve-export': File exists
+  
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-r1/tools/uatLocalStack.test.js:1307:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools/uatLocalStack.test.js:1412:5
+✖ a listener that takes the port after the check, while the unit starts, fails the call naming it, and leaves no unit (169.931889ms)
+  AssertionError [ERR_ASSERTION]: images: http://127.0.0.1:34401/ (good /good/<name>.png, 404 /missing/<name>.png, delayed /slow/<ms>/<name>.png; unit uls-images-2563241-1796001475-2409720973)
+  
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/red-r1/tools/uatLocalStack.test.js:1418:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 2)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit=1

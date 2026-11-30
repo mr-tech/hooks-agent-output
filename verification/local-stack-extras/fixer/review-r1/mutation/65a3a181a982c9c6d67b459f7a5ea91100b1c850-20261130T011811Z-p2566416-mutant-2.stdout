@@ -1,0 +1,33 @@
+▶ uat-local-stack.sh
+  ▶ serve
+    ✖ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (148.481894ms)
+  ✖ serve (149.636884ms)
+✖ uat-local-stack.sh (217.279147ms)
+ℹ tests 1
+ℹ suites 2
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 295.714775
+
+✖ failing tests:
+
+test at tools/uatLocalStack.test.js:1302:5
+✖ an export folder no unit owns is left as found by serve, which refuses naming it, and down removes it (148.481894ms)
+  Error: ENOENT: no such file or directory, open '/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr1-work/20261130T011811Z-p2566416/mutant-2/.mutation-run/tmp/uls-NuhHHO/stack-state/serve-export/marker'
+      at Object.readFileSync (node:fs:440:20)
+      at TestContext.<anonymous> (/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr1-work/20261130T011811Z-p2566416/mutant-2/tools/uatLocalStack.test.js:1309:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Promise.all (index 15)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async Promise.all (index 10)
+      at async Suite.run (node:internal/test_runner/test:1533:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/claude-1000/-usr-local-bin-hooks-agent-output/2024b588-1d62-4676-816a-523d38075bbb/scratchpad/mr1-work/20261130T011811Z-p2566416/mutant-2/.mutation-run/tmp/uls-NuhHHO/stack-state/serve-export/marker'
+  }
