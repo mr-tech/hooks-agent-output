@@ -542,3 +542,19 @@ its allocation limb of block 07:48Z and said the error was its own. Before a loc
 `parallelizer` directly, naming its worker count. The parallelizer keeps the local total at 12 or under and decides between local and
 off-box. The 12-CPU limit and the memory terms stand. In block 2026-11-30T07:48:47Z, the sentence routing the go through this thread to
 the coordinator is replaced by this one.
+
+## 2026-11-30T08:03:24Z — HIS COMMAND, relayed by the coordinator: work that cuts future work time (PI008) goes first
+
+`steering-coordinator` relayed his words verbatim: "orchestrate all the efforts and agents to prioritize work that decreases the time of
+future work (i.e., PI008), additionally, run a helper to understand that 5% and how they can be cut down". Its block is
+`statbot:steering/coordinator-rulings.md` 2026-11-30T08:02Z "HIS COMMAND" (`8102943386`), read this turn. The coordinator reads it as
+follows. Where work competes for a shared resource (the parallelizer, the 12 local CPUs, a shared tree, steering attention), PI008 goes
+first. Other chains keep moving on what PI008 leaves. PI008's M11 and M12 touch this domain, so its asks of the hooks record come first.
+The residue helper is the coordinator's own commission. This thread has no chain in flight, so nothing competes now.
+
+The coordinator asked each thread to name anything of its own that would speed PI008. This thread named the following, as candidates
+only. They come from `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md`, Recommendations 3 and 4:
+- `convention-check.js` skips the record's `tools/*.test.js`. PI008's plan names `convention-check` (9 lines matched by `grep -c`).
+- `mutation-run.py` leaves systemd user units behind after each mutant.
+- Five handoffs this thread owns fire at the next `tools/walk-harness/` scoping or edit. PI008's plan lists the harness as EX-6, already
+  built (line 949).
