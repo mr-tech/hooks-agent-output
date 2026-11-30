@@ -1,0 +1,23 @@
+record sha: afd2ce16af68eb9dfdfe7ee2709fac03cdae1132
+== C control: no foreign listener, fake next listens
+exit 0
+serve: 3cacfd638ad7 at http://127.0.0.1:39771/ (unit uls-serve-2378365-1796000890-1080124804, memory cap 3G, log /tmp/uls-cr-probe-GW22Uz/stC/serve.log)
+answer: fake next
+== P1 foreign-serve: a foreign listener binds the served port during the install; next still compiling
+exit 0
+serve: 3cacfd638ad7 at http://127.0.0.1:43443/ (unit uls-serve-2378781-1796000892-252027740, memory cap 3G, log <work>/st1/serve.log)
+answer: FOREIGN
+== P2 foreign-images: a foreign listener binds the images port inside systemd-run (5 runs)
+run 1: exit 0; last: images: http://127.0.0.1:40123/ (good /good/<name>.png, 404 ; answer: FOREIGN
+run 2: exit 0; last: images: http://127.0.0.1:37599/ (good /good/<name>.png, 404 ; answer: FOREIGN
+run 3: exit 0; last: images: http://127.0.0.1:39403/ (good /good/<name>.png, 404 ; answer: FOREIGN
+run 4: exit 0; last: images: http://127.0.0.1:37987/ (good /good/<name>.png, 404 ; answer: FOREIGN
+run 5: exit 0; last: images: http://127.0.0.1:33015/ (good /good/<name>.png, 404 ; answer: FOREIGN
+== P3 export-lock: an export another call made exists, no serve.unit
+exit 1
+mkdir: cannot create directory '<work>/st3/serve-export': File exists
+uat-local-stack: cannot make the export folder <work>/st3/serve-export
+removed the export this call made
+marker: REMOVED
+== after: uls units for this probe
+0
