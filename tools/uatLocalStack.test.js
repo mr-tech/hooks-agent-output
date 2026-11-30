@@ -1385,15 +1385,10 @@ describe('uat-local-stack.sh', () => {
         assert.strictEqual(miss.status, 404, p);
         assert.strictEqual(miss.headers.get('cache-control'), 'no-store', p);
       }
-      const t0 = Date.now();
-      const slow = await get('/slow/700/a.png');
-      const took = Date.now() - t0;
+      const slow = await get('/slow/1/a.png');
       assert.strictEqual(slow.status, 200);
-      assert.ok(took >= 700, `answered after ${took} ms`);
+      assert.strictEqual(slow.headers.get('cache-control'), 'no-store');
       assert.deepStrictEqual(Buffer.from(await slow.arrayBuffer()), body);
-      const t1 = Date.now();
-      await get('/slow/0/a.png');
-      assert.ok(Date.now() - t1 < 700);
     });
 
     it('status names it, and down stops it and frees the port', async () => {
@@ -1502,6 +1497,44 @@ describe('uat-local-stack.sh', () => {
       assert.deepStrictEqual(route('/slow/0/b.png'), { status: 200, name: 'b', delay: 0 });
       for (const p of ['/slow/60001/a.png', '/slow/123456/a.png', '/missing/a.png', '/good/a.jpg', '/good/../a.png', '/', '/good/a.png/x']) {
         assert.deepStrictEqual(route(p), { status: 404 }, p);
+      }
+    });
+
+    it('a slow path answers when its delay has passed on the clock and not a millisecond before, and a good or zero-delay path answers at once', async (t) => {
+      const http = require('node:http');
+      const { once } = require('node:events');
+      const { serve, png } = require(IMAGE_SERVER);
+      t.mock.timers.enable({ apis: ['setTimeout'] });
+      const server = await serve(0);
+      const ask = (p) => new Promise((resolve, reject) => {
+        http.get({ host: '127.0.0.1', port: server.address().port, path: p, agent: false }, (res) => {
+          const parts = [];
+          res.on('data', (d) => parts.push(d));
+          res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(parts) }));
+        }).on('error', reject);
+      });
+      try {
+        const slowAnswer = ask('/slow/700/a.png');
+        const [, slowRes] = await once(server, 'request');
+        assert.strictEqual(slowRes.writableEnded, false, 'answered before the clock moved');
+        t.mock.timers.tick(699);
+        assert.strictEqual(slowRes.writableEnded, false, 'answered at 699 ms of a 700 ms delay');
+        t.mock.timers.tick(1);
+        assert.strictEqual(slowRes.writableEnded, true, 'not answered at 700 ms');
+        const slow = await slowAnswer;
+        assert.strictEqual(slow.status, 200);
+        assert.deepStrictEqual(slow.body, png('a'));
+        for (const p of ['/slow/0/b.png', '/good/b.png']) {
+          const answer = ask(p);
+          const [, res] = await once(server, 'request');
+          assert.strictEqual(res.writableEnded, true, `${p} waited on the clock`);
+          const got = await answer;
+          assert.strictEqual(got.status, 200, p);
+          assert.deepStrictEqual(got.body, png('b'), p);
+        }
+      } finally {
+        server.closeAllConnections();
+        await new Promise((resolve) => server.close(resolve));
       }
     });
 
