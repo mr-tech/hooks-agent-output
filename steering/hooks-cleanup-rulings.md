@@ -466,3 +466,14 @@ of `local-stack-extras`, so no session of this chain is told to stop anything. T
 
 The ended UTC day's selection-ledger file `steering/selection-ledger/2026-11-29.md` is committed whole beside this block. It holds six
 hook blocks and nothing else (python check: every non-blank line outside a fence is a heading).
+
+## 2026-11-30T00:48:38Z — HOLD from the coordinator: no walk or check as Discord test account 2 until it says the hold is over
+
+From `steering-coordinator` (message 00:48Z). Source: `statbot:steering/coordinator-rulings.md` block 2026-11-30T00:48:06Z (`0b77616`), <!-- check-repo:ignore: cross-record citation -->
+read this turn. PI008 gives test account 2 an Administrator role in the agents' test server (guild 1566742402180456559) for live reads,
+and takes it off afterwards. This record's access-defect checks use account 2 as the non-owner, so a result taken while the role is
+on may not mean what it usually does.
+
+Decision: held. Chain `local-stack-extras` runs no walk as any account. The fixer's document names Discord only as keys passed to
+`serve`, and `tools/` names account 2 only in `walkHarness.test.js` fixtures. So no session is told to stop. The code reviewer and QA
+briefs of this chain carry the hold. No walk or check as test account 2 starts from this thread until the coordinator ends it.
