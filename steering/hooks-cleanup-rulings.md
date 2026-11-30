@@ -501,3 +501,10 @@ this chain's, so no session is told to stop. The baseline is now 11.
 
 `fixer-local-stack-extras` is idle at a seam (code review approved at `65a3a181`, record `fa1c7194`) at 339,510 tokens
 (`cc-usage.py sessions`), past its role's 325K mark. It is asked to run `/checkpoint`, and is cleared once that is committed.
+
+## 2026-11-30T02:44:32Z — checkpoint for a clear, on the coordinator's request
+
+`steering-coordinator` asked for `/checkpoint` (its message, 02:4xZ: idle at 240K, past its 225K mark). This is a seam: chain
+`local-stack-extras` waits on `code-reviewer-local-stack-extras`'s review of the post-QA delta `65a3a181..72c1ab55` (chain block
+2026-11-30T02:43:30Z). Resumption State: this thread's docket, `~/.claude/projects/-usr-local-bin-hooks/memory/docket-hooks-cleanup.md`
+(outside any repository; this block is its committed pointer).
