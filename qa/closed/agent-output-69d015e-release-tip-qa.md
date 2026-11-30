@@ -3,8 +3,8 @@ ID: n/a
 Origin: "release fix-local-stack-extras -> agent-output master 69d015e833059f2b0d6af4788b74eaa92a786d31"
 UUID: 6f826530
 Verified-At: "69d015e8 — repos=agent-output; the assembled release tip itself (no merge: the chain ran on the record's master); tools/ blobs uat-local-stack.sh 327468cf, uatLocalStack.test.js a9e1d7f6, image-server.js 97896399"
-Status: Release Verified
-Status-Detail: "Release tip agent-output master 69d015e8. One chain ships. B-1 (sign-in) stays open on handoff/uat-local-stack-serve-unread-2026-11-30.md, non-gating."
+Status: Released
+Status-Detail: "Release Verified at 69d015e8; record master pushed at that commit on 2026-11-30T02:55Z. B-1 (sign-in) stays open on handoff/uat-local-stack-serve-unread-2026-11-30.md, non-gating."
 Phase: 3
 ---
 
@@ -20,6 +20,7 @@ Phase: 3
 | Date | Agent Handoff | Request | Summary |
 |------|---------------|---------|---------|
 | 2026-11-30T02:54 | devops-local-stack-extras (SendMessage) | Phase 3 on master tip `69d015e8` | Phase 3 Release Verified at `69d015e8`. |
+| 2026-11-30T02:56 | devops-local-stack-extras | Document closed | Status: Released. Record `master` pushed at `69d015e8`, 02:55:22Z. The Assumption Not Checked is dispositioned in `deployment/closed/local-stack-extras-deployment.md`, "Predecessors' Assumptions Not Checked". |
 
 ## What the tip carries beyond the Phase 2 tree
 
