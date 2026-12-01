@@ -249,3 +249,23 @@ hooks steering thread starts from `steering/fixer-queue-2026-11-21-standing.md` 
   - Handoff 5b19c3e4 (emoji picker): `discord-test-browser` for the guild-picker limb; the IME limb needs a phone.
   - F-7 (handoff 017): a per-frame focus sampler with a browser-walker at its next touch.
   - A stale `.next/types/validator.ts` makes the in-tree typecheck exit 2 (build output, held).
+
+## Take over the hooks-cleanup carriers (retired `steering-hooks-cleanup`)
+
+Lodged 2026-12-01 by `steering-hooks-cleanup`, which the owner retired with `/retire`. No chain is in flight. All three record-tool
+builds he chose on 2026-11-28 are released (`handoff/closed/record-tool-builds-chosen-2026-11-28.md`). A new hooks steering thread starts
+from `steering/hooks-cleanup-standing.md` (read whole), then `steering/hooks-cleanup-rulings.md` from block "2026-12-01T10:22:21Z —
+HIS COMMAND, typed in this session: `/retire`" to the tail.
+- **Carriers this thread owned (Owning-Stage steering).** Each fires at the next `tools/walk-harness/` scoping or edit, which PI008's M12
+  (the walk runner) may be:
+  - `handoff/walk-harness-serve-wiring-2026-11-30.md`. Its first step file is B-1's sign-in walk (retrospective Recommendation 6).
+  - `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`.
+  - `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md`.
+  - `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`.
+  - `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md`.
+- **This thread's open TODO items:**
+  - QA's six step-file survivors from `record-walk-harness` are lodged only in `verification/record-walk-harness/README.md`. Decide
+    whether they need a handoff.
+  - Not recorded in its document: the 06:43Z (2026-11-29) audit run shows `fix-record-tool-defects`' Assumption Not Checked holds true.
+  - The retrospectives `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` and
+    `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md` stay Active. Pi is his word alone.
