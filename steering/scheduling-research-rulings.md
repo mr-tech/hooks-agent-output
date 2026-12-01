@@ -48,6 +48,19 @@ steering-hooks-new2 holds the requirement ledger for the 10:13:50Z requirement, 
 until a chain opens. Then the planner holds it in the plan, handed over by pointer. The coordinator's standing check reads the
 uncarried rows here. Rows are filled from researcher-scheduling's census when its document lands. No rows yet.
 
+## 2026-12-01T10:30:43Z — RESEARCH LANDED; owner questions held for a refutation read
+
+`research/scheduling-groundwork-2026-12-01.md` (commit d70ae2e6, Status Active, read by this thread: lines 1–209 and 340–535). It
+holds four questions only he can answer (its Open Questions Q1–Q4) and a spawn cue for an architect once he has answered. Before
+they are put to him, a general-purpose-sonnet helper is trying to refute the premises the options rest on (escalation.md).
+Ledger rows wait for his rulings on the competitor set (Q1) and on what "applies to scheduling" covers (Q2): those two decide which
+rows exist.
+Controls, reported by the researcher: (a) secret-file-gate-hook refused its grep, written as a `cd` into agent-output followed by
+relative paths. It re-issued the grep once with absolute paths under agent-output/verification and deployment (the doc's Methodology
+item 1). (b) It read project-utils at origin/master a47e683 with object-only reads, outside the coordinator's go, which named only
+website (disclosed in Methodology); reported to the coordinator. Finding with a destination: system-architecture.md still names
+cron.ts; carried by `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limb (4), per the doc's Context.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
