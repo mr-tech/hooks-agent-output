@@ -204,6 +204,13 @@ are read against his 10:37:21Z limits selection: no count cap. Columns from the 
 Control: the helper's first write was refused by record-write-gate-hook, which read a shell variable as a record path. It re-issued
 the command with the literal scratchpad path, which shows the control its true target.
 
+Rows added 2026-12-01T10:59Z: 96, from F9b's 15 columns at 39881fff, by a second sonnet helper. Row 49 is counted on his Q5 answer
+(block 10:58:49Z) and has one row, Sapphire's. F9's 14 columns have no row-49 cell. Ledger total: 317 rows (221 + 96), all
+uncarried. Inconsistency left visible: in rows 46 and 47, BotGhost's and MEE6 Bot Maker's price-only cells were included, while
+Shofar's and Announcement Bot's unnumbered cells were not. Those rows are read against "no count cap" either way. Carl-bot's cells
+may change if the open walk lands. Control: this helper's first write (a heredoc with a relative output name) was refused by
+record-write-gate-hook, and it re-did the write with the Write tool and a literal scratchpad path.
+
 | Capability | Competitor | Source (census cell) | Carried by |
 |---|---|---|---|
 | 1 Send once at a date and time | Embed Generator | V: (mark only) | |
@@ -427,3 +434,99 @@ the command with the literal scratchpad path, which shows the control its true t
 | 47 Schedules allowed, paid, and the price | MEE6 | D: 100 | |
 | 47 Schedules allowed, paid, and the price | Nekotina | D: 100 | |
 | 47 Schedules allowed, paid, and the price | Reminder Bot | d: $2 a month | |
+| 1 Send once | Reminder Pro | D: D | |
+| 1 Send once | Announcement Bot | D: D (paid) | |
+| 1 Send once | AnnounceDock | D: D | |
+| 1 Send once | Zimmy | D: D | |
+| 1 Send once | Embed.UI | D: D | |
+| 1 Send once | DWEEB | D: D "schedule", no detail | |
+| 1 Send once | Scheduler (discordbotlist listing) | d: d "send messages", no detail | |
+| 1 Send once | Message Scheduler by Qucy | D: D, from a message's Apps menu | |
+| 1 Send once | Sapphire | D: D "Specific date" | |
+| 1 Send once | Shofar | D: D | |
+| 1 Send once | Announce | d: d | |
+| 1 Send once | MEE6 Bot Maker Scheduled announcements | D: D `once` | |
+| 3 Repeat every N min/hours/days | Reminder Pro | D: D, a custom interval (paid) | |
+| 3 Repeat every N min/hours/days | Announcement Bot | D: D "recurring", shape not stated (paid) | |
+| 3 Repeat every N min/hours/days | Zimmy | D: D "each X minutes" | |
+| 3 Repeat every N min/hours/days | Circle | D: D "on an interval" | |
+| 3 Repeat every N min/hours/days | BotGhost Timed Messages | D: D, days, hours and minutes | |
+| 3 Repeat every N min/hours/days | Arcbots Timed messages | D: D, a list from 30 seconds to 24 hours | |
+| 3 Repeat every N min/hours/days | Sapphire | D: D "Short interval" | |
+| 4 Weekly on weekdays | Reminder Pro | D: D weekly | |
+| 4 Weekly on weekdays | AnnounceDock | D: D weekly | |
+| 4 Weekly on weekdays | Sapphire | D: D, selected weekdays | |
+| 4 Weekly on weekdays | Shofar | D: D weekly | |
+| 4 Weekly on weekdays | MEE6 Bot Maker Scheduled announcements | D: D weekly | |
+| 5 Monthly on a day | Reminder Pro | D: D (paid) | |
+| 5 Monthly on a day | AnnounceDock | D: D | |
+| 5 Monthly on a day | Sapphire | D: D, chosen days of the month | |
+| 5 Monthly on a day | MEE6 Bot Maker Scheduled announcements | D: D | |
+| 6 Every Nth period | MEE6 Bot Maker Scheduled announcements | D: D `biweekly` | |
+| 7 Calendar rules beyond | Reminder Pro | D: D daily; yearly (paid) | |
+| 7 Calendar rules beyond | AnnounceDock | D: D daily | |
+| 7 Calendar rules beyond | Sapphire | D: D daily at a time | |
+| 7 Calendar rules beyond | Shofar | D: D daily | |
+| 7 Calendar rules beyond | MEE6 Bot Maker Scheduled announcements | D: D daily | |
+| 8 Raw cron expression | Zimmy | D: D | |
+| 9 Start date / first send | Reminder Pro | D: D | |
+| 9 Start date / first send | MEE6 Bot Maker Scheduled announcements | D: D | |
+| 10 End on a date | Reminder Pro | D: D | |
+| 12 Skip dates / exclude | Reminder Pro | D: D, up to 3 weekdays | |
+| 13 Pause and resume | Reminder Pro | D: D, one or all at once | |
+| 13 Pause and resume | MEE6 Bot Maker Scheduled announcements | D: D | |
+| 14 Timezone per schedule | Announce | d: d, the user's local zone | |
+| 16 Shortest repeat | Reminder Pro | D: D, 24 hours free, 30 minutes paid | |
+| 16 Shortest repeat | BotGhost Timed Messages | D: D, minutes in steps of 5 | |
+| 16 Shortest repeat | Arcbots Timed messages | D: D, 30 seconds | |
+| 17 Longest repeat / ahead / timing | Reminder Pro | D: D, 7 days ahead free, any date paid | |
+| 17 Longest repeat / ahead / timing | Arcbots Timed messages | D: D, 24 hours | |
+| 17 Longest repeat / ahead / timing | Announce | d: d, 7 days ahead | |
+| 17 Longest repeat / ahead / timing | MEE6 Bot Maker Scheduled announcements | d: d, 1 year ahead | |
+| 18 What a schedule sends | AnnounceDock | D: D, a reusable template | |
+| 18 What a schedule sends | Zimmy | D: own copy, started from a template (D) | |
+| 18 What a schedule sends | Embed.UI | D: D, a stored message | |
+| 18 What a schedule sends | Message Scheduler by Qucy | D: own copy of the chosen message (D) | |
+| 18 What a schedule sends | BotGhost Timed Messages | D: own copy (D) | |
+| 18 What a schedule sends | Arcbots Timed messages | D: own copy (D) | |
+| 18 What a schedule sends | Sapphire | D: D, a template | |
+| 18 What a schedule sends | Shofar | D: D, drafts and templates | |
+| 18 What a schedule sends | MEE6 Bot Maker Scheduled announcements | D: own copy (D) | |
+| 19 Embeds | Reminder Pro | D: D | |
+| 19 Embeds | Announcement Bot | D: D | |
+| 19 Embeds | AnnounceDock | D: D | |
+| 19 Embeds | Embed.UI | D: D | |
+| 19 Embeds | BotGhost Timed Messages | D: D | |
+| 19 Embeds | Sapphire | D: D | |
+| 19 Embeds | Shofar | D: D | |
+| 19 Embeds | Announce | D: D | |
+| 20 Working buttons and menus | Sapphire | D: D | |
+| 21 Files or images | Reminder Pro | D: D, images | |
+| 21 Files or images | Announce | d: d | |
+| 22 Who sends | Reminder Pro | D: D, the bot | |
+| 22 Who sends | Zimmy | D: D, the bot or a webhook (`/schedule webhook`) | |
+| 23 Custom name and avatar | Reminder Pro | D: D (paid) | |
+| 23 Custom name and avatar | Message Scheduler by Qucy | D: D | |
+| 23 Custom name and avatar | Announce | D: D | |
+| 25 Several channels/messages | AnnounceDock | D: D, several channels at once | |
+| 27 Delete after delay / keep latest | Reminder Pro | D: D, deletes the previous post (paid) | |
+| 27 Delete after delay / keep latest | MEE6 Bot Maker Scheduled announcements | D: D, deletes the previous post | |
+| 28 Variables at send time | Arcbots Timed messages | D: D `{online}`, `{chat}` | |
+| 29 Mentions and pings | Reminder Pro | D: D | |
+| 31 Rotate through messages | MEE6 Bot Maker Scheduled announcements | D: D, a random pick from five | |
+| 32 List with status | Zimmy | D: D `/planned` | |
+| 32 List with status | Embed.UI | D: D | |
+| 32 List with status | Message Scheduler by Qucy | D: D `schedules list` | |
+| 32 List with status | MEE6 Bot Maker Scheduled announcements | D: D, paused or active | |
+| 36 History of sends | AnnounceDock | D: D "Full announcement history" | |
+| 36 History of sends | Announce | D: D, a logging channel | |
+| 39 Who may manage | AnnounceDock | D: D, invited editors and admins | |
+| 39 Who may manage | Zimmy | D: D, admins and one chosen role, in one channel | |
+| 39 Who may manage | Embed.UI | D: D, roles with "modify messages" | |
+| 45 Send only if people talked | BotGhost Timed Messages | d: d "Block Stacked Messages" | |
+| 46 Schedules allowed, free | Reminder Pro | D: D, 3 per server | |
+| 46 Schedules allowed, free | MEE6 Bot Maker Scheduled announcements | d: d, 10 in the module | |
+| 47 Schedules allowed, paid, price | Reminder Pro | d: d, 50 at $3.99 a month per server | |
+| 47 Schedules allowed, paid, price | BotGhost Timed Messages | d: d, plans from $6.25 a month | |
+| 47 Schedules allowed, paid, price | MEE6 Bot Maker Scheduled announcements | d: d, $19.99 a month for Bot Maker | |
+| 49 Send after N user messages | Sapphire | D: D "After 100 messages" | |
