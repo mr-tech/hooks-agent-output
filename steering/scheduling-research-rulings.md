@@ -157,6 +157,22 @@ D-007 "Scheduled sends" (owner-selected, not built, G1 open). Read by this threa
 file only. It left the diagram unedited, by its own judgement: drawing an unbuilt executor would declare what is not, and removing
 the stale cron box belongs with Components and Runtime Flow 6, under handoff limb (4). No further go was asked.
 
+## 2026-12-01T10:52:17Z — RESEARCH PASS 2 LANDED (39881fff); Q5 held for a refutation read; a human check is open
+
+The census is now 29 products × 49 capabilities (F9b), per researcher-scheduling's report, not re-counted by this thread. The 15 new
+columns: 12 of the 13 named, plus Shofar, Announce and MEE6 Bot Maker sorted from the 17. ProBot has no column (its docs list no
+scheduling). The other 14 sorted names are out, in groups (c), (d) and (e) or not found. The researcher's own judgement: the helper
+put MEE6 Bot Maker in (c), and the researcher counted it, by analogy with BotGhost and Arcbots. That widens the set; it is told
+to him. New owner question Q5: Sapphire's "send after a number of user messages" (row 49). Its guide says Sapphire's scheduling is
+"currently disabled". A sonnet helper is refuting both before the prompt.
+Controls. (1) A test-account-1 sign-in alert at 10:41:42Z, cleared about 105 s later. (2) An OAuth grant to discord-webhook.com
+(identify, email, guilds, guilds.join) is still in place. This thread told the researcher: the skill gives it the estate-file
+update; revoke the grant as cleanup (this thread's guidance); record both. (3) The researcher's sorting helper had two scratchpad
+writes refused by record-write-gate-hook, which read README file names as record documents. It re-issued once with absolute paths
+and was refused again, then decoded to stdout. Its Write of a report file was refused, and it returned text instead. (4) A Discord
+human check on Carl-bot's Authorize, alerted at 10:50:53Z, is waiting on the owner. The researcher waits up to 30 min, else
+records the walk as not done.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
