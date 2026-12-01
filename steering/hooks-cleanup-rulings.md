@@ -571,3 +571,25 @@ session-limit hold stands. No chain of this thread is in flight.
 `steering-coordinator` relayed his words verbatim: "reset occurred". Its block is `statbot:steering/coordinator-rulings.md`
 2026-12-01T01:26:44Z (`31f4580cfb`). This thread read `plan-usage.py --json` at 01:27Z: source live, `weekly_all` 0.0%. His lift of block
 2026-11-30T23:41:36Z ran "until it resets", so it has ended. The 98% weekly close of steering.md's Usage gates is in force again.
+
+## 2026-12-01T10:22:21Z — HIS COMMAND, typed in this session: `/retire`. Inventory
+
+He ran `/retire` in this session. That is his word for the acts the retire skill names.
+
+Inventory, read this turn:
+- **Chains:** none in flight. Every chain this thread steered is terminal and its record is closed: `local-stack-extras`, `pg-test-driver`,
+  `walk-harness-production-writes`, `record-walk-harness` and `fix-record-tool-defects`, plus the `website-audit-paracord` security
+  assessment. The latest close-out is block 2026-11-30T02:59:29Z of `steering/local-stack-extras-rulings.md`.
+- **Sessions started by this thread:** none live. `ListAgents` at 10:2xZ lists no session of these chains. The four
+  `local-stack-extras` sessions were stopped at 02:5xZ.
+- **Jobs:** the cache-warm wake `3b93a9d6` alone (`CronList`). No crontab line was installed by these chains (`crontab -l`). The plan
+  017 readers and the `fix-website-dependency-audit` line belong to other chains.
+- **`OWNER-QUEUE.md`:** empty, with no section of this thread's.
+- **Docket:** `docket-hooks-cleanup.md`. Unstarted items move to `TODO.md` (step 6).
+- **Fixer chains closed since the last retrospective:** none. `local-stack-extras` is covered by
+  `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md`, so step 4 runs nothing.
+- **Open carriers owned by this thread (Owning-Stage steering):** `handoff/walk-harness-suite-chrome-disable-features-2026-11-29.md`,
+  `handoff/walk-harness-signalled-run-ends-pass-2026-11-29.md`, `handoff/walk-harness-killed-run-browser-temp-dirs-2026-11-29.md`,
+  `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` and `handoff/walk-harness-serve-wiring-2026-11-30.md`. Each fires at
+  the next `tools/walk-harness/` scoping or edit. They are handed on by a `TODO.md` line.
+- **Selection ledger:** no day file of 2026-11-30 or later is present in this record. 2026-11-29's is committed.
