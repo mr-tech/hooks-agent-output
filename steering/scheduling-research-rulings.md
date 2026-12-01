@@ -61,6 +61,38 @@ item 1). (b) It read project-utils at origin/master a47e683 with object-only rea
 website (disclosed in Methodology); reported to the coordinator. Finding with a destination: system-architecture.md still names
 cron.ts; carried by `handoff/architect-obligations-carried-from-the-inbox-2026-11-25.md` limb (4), per the doc's Context.
 
+## 2026-12-01T10:37:21Z — SELECTION (four questions, one prompt; answered by selection, labels his choice, wording this thread's)
+
+Put 10:33:54Z, answered 10:36Z. Hook record: hooks record `steering/selection-ledger/2026-12-01.md`, block "2026-12-01T10:36Z —
+steering-hooks-new2". Source: the research doc's Q1–Q4 (d70ae2e6). Prompt gate on (`ls -d ~/.claude/state/prompt-gate-off`: absent).
+
+**Competitors** (Q1). Options: *Agent: the 14, plus 13 more once read (Recommended)*, which also counts the 13 that claim scheduling or
+have unreadable docs once a second research pass reads each and sorts 17 unclassified names. That pass comes before planning. Left out:
+automation tools, event bots (Sesh, Apollo), Discord's own scheduled-messages beta, small hobby projects, user-account posters.
+*Agent: count every name found* (all 67; a pass reads every one). *Agent: only the 14 already read*. **Chosen: the 14, plus 13 more
+once read.** This thread's reading: the sorting applies the same groups, so a sorted name that falls in a counted group counts.
+**Scope edge** (Q2). Options: *Agent: count three (Recommended)*: post only if people talked since the last post (census row 45);
+working buttons in a scheduled post (row 20; needs the bot); scheduled edits or auto-deletes (rows 26, 27). It leaves out sticky,
+welcome, RSVP events, reminders to a person, time polls and expiring roles. *Agent: count all eight*. *Agent: count none*.
+**Chosen: count three.**
+**Limits** (Q3). Options: *Agent: architect proposes, you decide (Recommended)*. *Agent: no count cap, 1-minute repeat*, which
+matches the most generous competitor (WebhookStudio's paid "unlimited", Embed Generator's 1 minute); abuse is guarded some other way.
+*Agent: 120 per server, 1-minute repeat*. **Chosen: no count cap, 1-minute repeat** (not the recommendation). The researcher's
+proposed option, "match the highest paid limit any competitor states, 120 …", was corrected before it was put: WebhookStudio states
+"unlimited" paid, which is higher.
+**Sender** (Q4). Options: *Agent: architect designs it, you decide (Recommended)*: who sends, where the timer runs and how the webhook
+address is stored, designed as one, with the choice brought back to him before any plan. *Agent: user's webhook only*; *Agent: bot
+sending only*; *Agent: don't design yet*. **Chosen: architect designs it, you decide.**
+Premises, each read this turn by a general-purpose-sonnet refutation helper (its report, 10:33Z). Holds: cron.ts and vercel.json are
+absent at website origin/master, and 132a7ab deleted them on 2026-11-21 (ls-tree, show -s). No writer of ScheduledMessages (git grep;
+read from code, not run). His 2026-11-21 selection, `steering/fixer-queue-2026-11-21-rulings.md` 05:50Z. Embed Generator: 5 free,
+1 recurring, 1 minute, $4.99/25, $9.99/100 (message.style docs). Embed Generator sends via a bot-made webhook (manager.go, source).
+Discohook sends via the user's stored URL, every 2 h (source). WebhookStudio Pro is $2.99, "unlimited" (docs). MsgPlanner 3 free and
+120 at $2.99; Schedule Pro up to 120 at $2.99 (vendor and bot-list pages). Not confirmed: the 10/3/1 sender tally. MEE6 posts as
+its app; Dyno's and Carl-bot's scheduling pages were not reachable. The option text said "about 10 … 3 of those by inference".
+Acts that follow: researcher pass over the 13 plus sorting the 17 (ledger columns); architect session for the sender, executor and
+credential design (the researcher's spawn cue); ledger rows for the 14 columns. All three need the coordinator's go first.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
