@@ -5,10 +5,11 @@ Status: Active
 Status-Detail: >-
   Groundwork delivered on both limbs. Limb 1: Hooks.gg holds a schedule table and read-side joins
   only; the executor and its Vercel schedule were deleted on 2026-11-21 (F1), so scheduling is a
-  build, not a finish. Limb 2: a census of 14 products over 48 capabilities (F9), under the owner's
-  2026-12-01 requirement to match every competitor. Not Answered: the competitor set and the meaning
-  of "applies to scheduling" are his to rule (Q1, Q2), and 53 candidates have no column yet (G3).
-  Stays Active until he rules Q1 to Q4; a planner then cites this document.
+  build, not a finish. Limb 2: a census of 29 products over 49 capabilities (F9, F9b), under the
+  owner's 2026-12-01 requirement to match every competitor. He ruled Q1 to Q4 at 10:37Z; the second
+  pass read the 13 named products and sorted the 17 unclassified names. Not Answered: Q5 (one new
+  edge capability) is his, and most second-pass cells rest on bot-list pages (G3). Stays Active until
+  a planner cites it.
 ---
 
 # Research — scheduling for Hooks.gg: what it entails, and what every competitor's scheduling does
@@ -18,6 +19,7 @@ Status-Detail: >-
 | When (UTC) | Who | What | Result |
 |---|---|---|---|
 | 2026-12-01T10:22 | researcher-scheduling | Document created. Read `website` at `origin/master` `4dcbf7d` (object-only), `project-utils` at `origin/master` `a47e683`, two fresh competitor clones, Vercel's and Discord's documentation, and nine helper sweeps. The owner's 10:13:50Z requirement (relayed by steering) turned the competitor limb into a census | Status: Active |
+| 2026-12-01T10:47 | researcher-scheduling | Second pass, on his Q1 selection (`steering/scheduling-research-rulings.md`, block 10:37:21Z). Added F9b: 15 columns, for the 13 named products that schedule (12; ProBot documents none) and 3 of the 17 sorted names. Filled Discord Webhook Builder's column from its form, seen signed in. Added row 49 and mark P. Q1 to Q4 collapsed to their dispositions; Q5 added | Status: Active |
 
 ## Question
 
@@ -95,6 +97,24 @@ competitors ship both. Where this document would leave a competitor or a capabil
   a Discord login and a server. No login was made, no bot was added, **no schedule was created, so
   none had to be deleted**. The browser was closed, its four page files removed and the profile's
   cache directories emptied. Why the login walk was not made: G4.
+- **Second pass (10:39Z to 10:47Z).** Three helpers read the 13 products of Q1's groups (a) and (b)
+  and sorted the 17 names of group (f). This session then:
+  - fetched and read Reminder Pro's site, Sapphire's raw documentation (`docs.sapph.xyz/*.md`),
+    BotGhost's and Arcbots' guides and Discord Webhook Builder's scheduling article;
+  - read nine top.gg listings through the test-account browser, which top.gg serves where it refuses
+    `curl`: Announcement Bot, AnnounceDock, Zimmy, Circle, DWEEB, Message Scheduler, Embed.UI,
+    Schedule Pro and MsgPlanner;
+  - opened Discord Webhook Builder's "Schedule message" form signed in as test account 1 and read it.
+    **Nothing was scheduled there, no bot was added to the test server, and nothing was removed.**
+  - **The sign-in.** The form needs a Discord login. Discord's page showed "Please log in again" for
+    the test account, so the owner was alerted (`challenge-alert.js signin`, 10:41:42Z) and nothing on
+    that page was touched. It cleared about 105 s later and the alert was closed (`resolved`). The
+    login gave `discord-webhook.com` the scopes `identify`, `email`, `guilds` and `guilds.join` on
+    test account 1. That grant is still in place. The test estate file was not edited: this pass may
+    edit only this document. Steering was told.
+  - **Walks not made:** Carl-bot's dashboard, Message Scheduler's command flow and Sapphire's
+    dashboard. Each needs a bot added to the test server or a further login (G3).
+  - The browser was closed, its eight page files removed and the profile's caches emptied.
 - **Process facts.**
   1. One search of the record was not completed in its first form and was re-issued with absolute
      paths under `agent-output/verification` and `agent-output/deployment`, which is the form that
@@ -104,6 +124,9 @@ competitors ship both. Where this document would leave a competitor or a capabil
   3. Two fetched pages (WebhookStudio's pricing page and `discord-webhook.com/app`) carried text
      addressed to an automated reader. A helper reported it and did not act on it. Neither did this
      session.
+  4. In the second pass, the sorting helper's write of two decoded README files into the scratchpad
+     was not completed, and neither was its report file. It returned its report as text. Reported to
+     steering.
 
 ### How the competitor set was drawn
 
@@ -348,11 +371,13 @@ time, a per-schedule timezone, daylight-saving-following times, and any interval
 - **D** — documented on the vendor's own page or its bot-list page, read by this session from a
   fetched copy. Not seen working.
 - **d** — documented, read by a helper only.
-- **✗** — established absent: the source excludes it, or the vendor says it has none.
+- **P** — seen in the hosted product's own form by this session, signed in. The control exists; no
+  send was made or watched.
+- **✗** — established absent: the source excludes it, the form seen has no such control, or the
+  vendor says it has none.
 - **·** — not stated in anything read. This is unknown, not absent.
 
-No cell is marked as seen working in a hosted product. No scheduled send by any competitor was
-observed (G4).
+No scheduled send by any competitor was observed (G4). Only Discord Webhook Builder's cells carry P.
 
 **Columns.** EG Embed Generator (message.style) · DH Discohook · WS WebhookStudio · WB Discord Webhook
 Builder (discord-webhook.com) · WM Discord Webhook Manager (edgarqs, self-hosted) · MP MsgPlanner ·
@@ -368,9 +393,9 @@ Miona, Mamba, Phantom and Guildbase.
 
 | # | Capability | EG | DH | WS | WB | WM | MP | SP | DY | M6 | NK | YG | CB | RB | MS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Send once at a date and time | V | V, at least 30 s ahead | D | D "for later" | v | D, to the second | D; free up to 30 days ahead (d) | D "One Time" | D "Single Message" | · | · | · | D | D |
+| 1 | Send once at a date and time | V | V, at least 30 s ahead | D | P, a date and time picker to the minute | v | D, to the second | D; free up to 30 days ahead (d) | D "One Time" | D "Single Message" | · | · | · | D | D |
 | 2 | Several chosen dates in one schedule | V, up to 100, several times a day | ✗ | · | · | ✗ | · | · | · | · | · | · | · | · | · |
-| 3 | Repeat every N minutes, hours or days | V | ✗ | d "Every few hours" (paid) | · | ✗ | D "Every 45 minutes" | D custom interval (paid) | D | D | D | D, hours or minutes | d repeating autofeed | D (paid) | D "how often" |
+| 3 | Repeat every N minutes, hours or days | V | ✗ | d "Every few hours" (paid) | ✗ the form has one date and time and no repeat (P) | ✗ | D "Every 45 minutes" | D custom interval (paid) | D | D | D | D, hours or minutes | d repeating autofeed | D (paid) | D "how often" |
 | 4 | Weekly on chosen weekdays | V | V | D (paid) | · | v | D | D daily and weekly free | · | D "designated days" | D | via cron | · | · | · |
 | 5 | Monthly on a day of the month | V | V | D (paid) | · | v | D | D (paid); the 31st falls on the last day | · | · | · | via cron | · | D | · |
 | 6 | Every Nth period, counted from a start (every 2 weeks, every 3 months) | V, up to 1,000 | ✗ | · | · | ✗ | · | · | · | · | · | · | · | · | · |
@@ -380,32 +405,32 @@ Miona, Mamba, Phantom and Guildbase.
 | 10 | End on a date | V | · | D (paid) | · | · | D | · | · | D "end times" | · | · | · | d | · |
 | 11 | End after N sends | V, up to 1,000 | · | d (paid) | · | v | · | · | · | · | · | · | · | · | · |
 | 12 | Skip dates, or exclude hours or weekdays | · | · | D skip dates (paid) | · | · | D time windows | · | · | · | · | D, in UTC | · | · | · |
-| 13 | Pause and resume | V | ·; the schedule can be switched off, and whether its rule is kept was not read | · | · | v | D (paid) | D (paid) | · | · | D | · | · | · | · |
+| 13 | Pause and resume | V | ·; the schedule can be switched off, and whether its rule is kept was not read | · | ✗ cancel before sending only (D) | v | D (paid) | D (paid) | · | · | D | · | · | · | · |
 
 #### Time
 
 | # | Capability | EG | DH | WS | WB | WM | MP | SP | DY | M6 | NK | YG | CB | RB | MS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 14 | Timezone per schedule | V, defaults to the browser's | V, the browser's, taken silently | d "Time zone" field | · | v, six zones offered | D, any IANA zone | ✗ the viewer's browser, or a personal `/timezone` (D) | · | · | ✗ one server zone (D) | ✗ UTC only (D) | D, in the dashboard | · | · |
+| 14 | Timezone per schedule | V, defaults to the browser's | V, the browser's, taken silently | d "Time zone" field | ✗ one zone, shown as "Your timezone: UTC" with no control to change it in the form (P); "uses UTC by default" (D) | v, six zones offered | D, any IANA zone | ✗ the viewer's browser, or a personal `/timezone` (D) | · | · | ✗ one server zone (D) | ✗ UTC only (D) | D, in the dashboard | · | · |
 | 15 | Times follow daylight saving | V | V passes the zone to its cron library; the behaviour is the library's | · | · | · | D, with an option | · | · | · | · | ✗ | · | ✗ "may become offset by an hour" (D) | · |
 | 16 | Shortest repeat | V, 1 minute | V, 2 hours | · | · | · | · | · | D, 1 hour free | · | D, 1 hour free, 1 minute paid | D, 5 minutes; cron over 10 | · | · | · |
-| 17 | Longest repeat, how far ahead, and the timing promised | V, a 10 s tick | · | · | · | · | D, no limit ahead, "to the second" | d, 30 days ahead free | D, 3 days free; times "may drift overtime" | · | D, 3 days free, 30 paid | D, 1 month | · | · | · |
+| 17 | Longest repeat, how far ahead, and the timing promised | V, a 10 s tick | · | · | D "The server checks that queue every 30 seconds" | · | D, no limit ahead, "to the second" | d, 30 days ahead free | D, 3 days free; times "may drift overtime" | · | D, 3 days free, 30 paid | D, 1 month | · | · | · |
 
 #### What is sent, and where
 
 | # | Capability | EG | DH | WS | WB | WM | MP | SP | DY | M6 | NK | YG | CB | RB | MS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 18 | What a schedule sends: a saved message it points at (a later edit changes what is sent), or its own copy | saved message (V) | saved backup (V) | own copy, composed at scheduling (D) | · | own copy (v) | own copy or a template (D) | · | own copy (D) | own copy (D) | own copy (D) | a command's output (D) | · | · | · |
+| 18 | What a schedule sends: a saved message it points at (a later edit changes what is sent), or its own copy | saved message (V) | saved backup (V) | own copy, composed at scheduling (D) | own copy: "Schedules the current message as it is now." (P) | own copy (v) | own copy or a template (D) | · | own copy (D) | own copy (D) | own copy (D) | a command's output (D) | · | · | · |
 | 19 | Embeds | V | V | D | · | v | D, up to 10 (paid) | D, 1 free, 10 paid | D | D | D | · | · | · | · |
 | 20 | Working buttons and menus in the scheduled post | V | · | · | · | · | · | · | · | · | D | · | · | · | · |
 | 21 | Files or images attached | · | ✗ `// TODO: pull files from S3` | · | · | v | D, up to 10 images | D, 1 free, 10 paid | · | · | · | · | · | · | · |
-| 22 | Who sends | V, a webhook the bot manages in the channel | V, the user's stored webhook URL | D, a saved webhook | · | v, a saved webhook URL | D, the bot | D, the bot | D, webhooks, through the bot | D, the bot | D, the bot | D, the bot | the bot, by its nature (not stated) | the bot, by its nature (not stated) | the bot, by its nature (not stated) |
+| 22 | Who sends | V, a webhook the bot manages in the channel | V, the user's stored webhook URL | D, a saved webhook | the webhook URL typed into the editor (P: the form sits in the "Send messages via Webhook URL" editor) | v, a saved webhook URL | D, the bot | D, the bot | D, webhooks, through the bot | D, the bot | D, the bot | D, the bot | the bot, by its nature (not stated) | the bot, by its nature (not stated) | the bot, by its nature (not stated) |
 | 23 | A custom name and avatar on the post | V, a custom bot (paid) | V, the webhook's or the message's own | · | · | · | D (paid) | D avatar (paid) | · | · | · | · | · | · | · |
 | 24 | A new forum post, or a thread, each run | V `thread_name` | · | · | · | · | D | D, opens a discussion thread under the post | · | · | · | · | · | · | · |
 | 25 | Several channels, or several messages, in one schedule | ✗ | V, every message to every target | · | · | · | · | · | · | · | D, up to 10 channels | · | · | · | · |
 | 26 | Edit one existing message each run instead of posting | V | · | · | · | ✗ (v) | · | · | · | · | · | · | · | · | · |
 | 27 | Delete after a delay, or keep only the latest post | · | · | · | · | ✗ (v) | D | · | · | · | · | · | · | · | · |
-| 28 | Variables filled in at send time | V | ✗ "In the future" | · | · | · | D, a timestamp of the next delivery | · | ✗ "no variables" (D) | D | · | d | · | · | · |
+| 28 | Variables filled in at send time | V | ✗ "In the future" | · | · | · | D, a timestamp of the next delivery | · | ✗ "no variables" (D) | D | · | d | d `{server}`, `{channel}`, `{unix}` | · | · |
 | 29 | Mentions and pings | V, the message's own settings | · | · | · | · | D | · | D, by id | · | · | · | d, a role each run | · | · |
 | 30 | Publish to followers of an announcement channel | V | · | · | · | · | D | D | · | · | · | · | · | · | · |
 | 31 | Rotate through a list of messages | · | · | · | · | · | D (paid) | · | · | · | · | · | · | · | · |
@@ -414,14 +439,14 @@ Miona, Mamba, Phantom and Guildbase.
 
 | # | Capability | EG | DH | WS | WB | WM | MP | SP | DY | M6 | NK | YG | CB | RB | MS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 32 | A list with each schedule's status | V | D | D | · | v | D | D | D | · | D | · | D | d | D |
+| 32 | A list with each schedule's status | V | D | D | P, a list of pending messages under the form | v | D | D | D | · | D | · | D | d | D |
 | 33 | A calendar of upcoming sends | V | ✗ | D; drag to another day (d) | · | · | · | · | · | · | · | · | · | · | · |
 | 34 | The next sends shown before saving | V | V, the rule in words and the next run | d | · | · | D | · | · | · | · | · | · | · | · |
 | 35 | Send a test, or send now | V | · | · | · | · | D | · | · | · | · | D "Run now" | · | · | · |
 | 36 | A history of what was sent | V, the last result, plus a server audit log entry | V, the last run only | D, the last 5 free, 200 paid | · | · | · | d | · | · | · | · | · | · | · |
 | 37 | Export or import of schedules | · | v | D, an account export | · | · | D, import paid | · | · | · | · | · | · | · | · |
 | 38 | Move every schedule by a fixed amount | · | · | · | · | · | · | D `/shift` (paid) | · | · | · | · | · | D `/offset` | · |
-| 39 | Who may manage | V, a per-server "scheduled messages" capability; its blog says Manage Webhooks (D) | D, the account that owns the backup | D, the account; a team plan shows who made each | · | v, the account | D, moderators by role | D, a role granted in `/config` | · | · | · | · | D, Manage Server | · | · |
+| 39 | Who may manage | V, a per-server "scheduled messages" capability; its blog says Manage Webhooks (D) | D, the account that owns the backup | D, the account; a team plan shows who made each | P, any Discord login: "Sign in with Discord to schedule messages for later." | v, the account | D, moderators by role | D, a role granted in `/config` | · | · | · | · | D, Manage Server | · | · |
 | 40 | The message is checked when the schedule is saved | V | · | · | · | · | · | · | · | · | · | · | · | · | · |
 
 #### When a send fails
@@ -438,9 +463,10 @@ Miona, Mamba, Phantom and Guildbase.
 
 | # | Capability | EG | DH | WS | WB | WM | MP | SP | DY | M6 | NK | YG | CB | RB | MS |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 46 | Schedules allowed, free | V and D: 5 per server, 1 of them repeating | ·; none in the schedule route read (`backups.$id.ts`) | D, 1 at a time, one-off only | D, a "0/25" counter, unexplained | self-hosted | D, 3 per server | d, 1 | D, 1 | D, 1 | D, 3 | · | · | repeating is paid (D) | · |
-| 47 | Schedules allowed, paid, and the price | D: 25 at $4.99 a month, 100 at $9.99 | · | D, unlimited at $2.99 a month | · | none | D, 120 at $2.99 a month per server | d, 120 at $2.99 a month | · | D, 100 | D, 100 | · | · | d, $2 a month | · |
-| 48 | Capabilities behind payment | more than 1 repeating; a custom bot | none found | repeating, end conditions, several times a day, skip dates | · | none | pause, rotation, import, embed count | pause, edit, monthly, custom intervals | intervals outside 1 hour to 3 days | · | intervals under 1 hour | · | · | repeating | · |
+| 46 | Schedules allowed, free | V and D: 5 per server, 1 of them repeating | ·; none in the schedule route read (`backups.$id.ts`) | D, 1 at a time, one-off only | P and D: 25 pending at once ("0/25" in the form; "up to 25 messages scheduled at once"), with a free account | self-hosted | D, 3 per server | d, 1 | D, 1 | D, 1 | D, 3 | · | · | repeating is paid (D) | · |
+| 47 | Schedules allowed, paid, and the price | D: 25 at $4.99 a month, 100 at $9.99 | · | D, unlimited at $2.99 a month | none: "no paid plan" (D) | none | D, 120 at $2.99 a month per server | d, 120 at $2.99 a month | · | D, 100 | D, 100 | · | · | d, $2 a month | · |
+| 48 | Capabilities behind payment | more than 1 repeating; a custom bot | none found | repeating, end conditions, several times a day, skip dates | · | none | pause, rotation, import, embed count | pause, edit, monthly, custom intervals | intervals outside 1 hour to 3 days | · | intervals under 1 hour | · | · | repeating | paid features exist, not described (D) |
+| 49 | Send after a number of user messages, in place of a time (added in the second pass; see F9b and Q5) | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 
 **Embed Generator's failure rule, in full (V, `manager.go` and `failure.go`).** A failed send has
 three outcomes. *Retry*: any unclassified error is tried again on each tick until 30 minutes past the
@@ -451,7 +477,96 @@ inaccessible, the member who created it left (where the message has actions), or
 is gone. A run is recorded even when sending used up its time, "or it's sent again".
 
 **Scale signals, as the pages state them:** Embed Generator "280,000+ servers"; Message Scheduler
-69,600; MsgPlanner "10,600+"; Schedule Pro 362.
+69,600 (discordbotlist) and 65,135 (top.gg); MsgPlanner "10,600+"; Schedule Pro 362.
+
+### F9b — The census, second pass: 15 more columns
+
+These columns share F9's rows and marks. They are a second block only because 29 columns do not fit
+one table. **A row that is not listed below is "·" for all 15.**
+
+**Columns.** RP Reminder Pro · AB Announcement Bot · AD AnnounceDock · ZM Zimmy · CI Circle ·
+EU Embed.UI · DW DWEEB · SC Scheduler (the discordbotlist listing) · QM Message Scheduler by Qucy ·
+BG BotGhost Timed Messages · AR Arcbots Timed messages · SA Sapphire · SH Shofar · AN Announce ·
+MB MEE6 Bot Maker's "Scheduled announcements" module.
+
+**What was read for each.** A vendor's own page: RP (reminderpro.net), BG and AR (their guides), SA
+(its raw documentation), MB (the module's page, which prints its code). A bot-list page only: AB, AD,
+ZM, CI, EU, DW (top.gg, read here through the browser); SC and QM (discordbotlist); SH and AN
+(directory listings, helper-read; Shofar's own site returns 404 and Announce's is a parked domain).
+ProBot, the thirteenth named product, documents no scheduling: its documentation sidebar holds
+Welcome and Goodbye Messages, Self-Assignable Roles, Embed and Level System (helper-read), so it has
+no column.
+
+| # | Capability | RP | AB | AD | ZM | CI | EU | DW | SC | QM | BG | AR | SA | SH | AN | MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Send once at a date and time | D | D (paid) | D | D | · | D | D "schedule", no detail | d "send messages", no detail | D, from a message's Apps menu | · | · | D "Specific date" | D | d | D `once` |
+| 3 | Repeat every N minutes, hours or days | D, a custom interval (paid) | D "recurring", shape not stated (paid) | · | D "each X minutes" | D "on an interval" | · | · | · | · | D, days, hours and minutes | D, a list from 30 seconds to 24 hours | D "Short interval" | · | · | · |
+| 4 | Weekly on chosen weekdays | D weekly | · | D weekly | · | · | · | · | · | · | · | · | D, selected weekdays | D weekly | · | D weekly |
+| 5 | Monthly on a day of the month | D (paid) | · | D | · | · | · | · | · | · | · | · | D, chosen days of the month | · | · | D |
+| 6 | Every Nth period, counted from a start | · | · | · | · | · | · | · | · | · | · | · | · | · | · | D `biweekly` |
+| 7 | Calendar rules beyond those | D daily; yearly (paid) | · | D daily | · | · | · | · | · | · | · | · | D daily at a time | D daily | · | D daily |
+| 8 | A raw cron expression | · | · | · | D | · | · | · | · | · | · | · | · | · | · | · |
+| 9 | A start date or first-send time | D | · | · | · | · | · | · | · | · | · | · | · | · | · | D |
+| 10 | End on a date | D | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| 12 | Skip dates, or exclude hours or weekdays | D, up to 3 weekdays | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| 13 | Pause and resume | D, one or all at once | · | · | · | · | · | · | · | · | · | · | · | · | · | D |
+| 14 | Timezone per schedule | ✗ one per server (D) | · | · | ✗ one bot setting (D) | · | · | · | · | · | · | · | · | ✗ the server's (D) | d, the user's local zone | ✗ UTC only (D) |
+| 16 | Shortest repeat | D, 24 hours free, 30 minutes paid | · | · | · | · | · | · | · | · | D, minutes in steps of 5 | D, 30 seconds | · | · | · | · |
+| 17 | Longest repeat, how far ahead, and the timing promised | D, 7 days ahead free, any date paid | · | · | · | · | · | · | · | · | · | D, 24 hours | · | · | d, 7 days ahead | d, 1 year ahead |
+| 18 | What a schedule sends: a saved message it points at, or its own copy | · | · | D, a reusable template | own copy, started from a template (D) | · | D, a stored message | · | · | own copy of the chosen message (D) | own copy (D) | own copy (D) | D, a template | D, drafts and templates | · | own copy (D) |
+| 19 | Embeds | D | D | D | · | · | D | · | · | ✗ "Future updates will introduce support for message embeds" (D) | D | · | D | D | D | · |
+| 20 | Working buttons and menus in the scheduled post | · | · | · | · | · | · | · | · | · | · | · | D | · | · | · |
+| 21 | Files or images attached | D, images | · | · | · | · | · | · | · | · | · | · | · | · | d | · |
+| 22 | Who sends | D, the bot | · | · | D, the bot or a webhook (`/schedule webhook`) | · | · | · | · | · | · | · | · | · | · | · |
+| 23 | A custom name and avatar on the post | D (paid) | · | · | · | · | · | · | · | D | · | · | · | · | D | · |
+| 25 | Several channels, or several messages, in one schedule | · | · | D, several channels at once | · | · | · | · | · | · | · | · | · | · | · | · |
+| 27 | Delete after a delay, or keep only the latest post | D, deletes the previous post (paid) | · | · | · | · | · | · | · | · | · | · | · | · | · | D, deletes the previous post |
+| 28 | Variables filled in at send time | · | · | · | ·; template variables are filled when the schedule is made (D) | · | · | · | · | · | · | D `{online}`, `{chat}` | · | · | · | · |
+| 29 | Mentions and pings | D | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| 31 | Rotate through a list of messages | · | · | · | · | · | · | · | · | · | · | · | · | · | · | D, a random pick from five |
+| 32 | A list with each schedule's status | · | · | · | D `/planned` | · | D | · | · | D `schedules list` | · | · | · | · | · | D, paused or active |
+| 36 | A history of what was sent | · | · | D "Full announcement history" | · | · | · | · | · | · | · | · | · | · | D, a logging channel | · |
+| 39 | Who may manage | · | · | D, invited editors and admins | D, admins and one chosen role, in one channel | · | D, roles with "modify messages" | · | · | · | · | · | · | · | · | · |
+| 45 | Sends only if people have talked since the last one | · | · | · | · | · | · | · | · | · | d "Block Stacked Messages" | · | · | · | · | · |
+| 46 | Schedules allowed, free | D, 3 per server | ✗ none: scheduling is paid (D) | · | · | · | · | · | · | · | · | · | · | D, a free plan, limits not stated | · | d, 10 in the module |
+| 47 | Schedules allowed, paid, and the price | d, 50 at $3.99 a month per server | D "Loud Mode", price not read | · | · | · | · | · | · | · | d, plans from $6.25 a month | · | · | D "Paid features", no price | · | d, $19.99 a month for Bot Maker |
+| 48 | Capabilities behind payment | D: monthly and yearly, custom intervals, delete previous, custom name | D: all scheduling | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| 49 | Send after a number of user messages, in place of a time | · | · | · | · | · | · | · | · | · | · | · | D "After 100 messages" | · | · | · |
+
+**Notes on these columns.**
+- **Sapphire's scheduling is switched off today.** Its guide opens: "As this feature is causing issues,
+  it is currently disabled. A fix is being worked on." It offers six schedule types: specific date,
+  short interval, daily, weekly, monthly, and "Messages" (row 49).
+- **AnnounceDock is very small:** 4 servers on its listing, and a helper found its dashboard address
+  answering "This deployment is temporarily paused".
+- **Scale, as the listings state it:** Circle 255,000 servers; Reminder Pro 12,800 (helper-read);
+  Scheduler 8,540 (helper-read); DWEEB 468; Announcement Bot 224; Zimmy 189.
+- **MEE6 Bot Maker** is MEE6's separate bot-building product. The module is one entry in its library.
+  The sorting helper proposed leaving it out as "a different kind of product". This document counts
+  it, because BotGhost and Arcbots are bot builders of the same kind and sit in the counted group.
+
+**The 17 unclassified names, sorted** (by the first pass's own groups, tested in the order (e), (c),
+(d), (a); each row rests on a page the helper saved, spot-checked here for the three counted names):
+
+| Name | Group | Why |
+|---|---|---|
+| Shofar | (a), counted: column SH | A hosted bot: "Choose the exact date, time, channel, and server timezone." |
+| Announce | (a), counted: column AN | A hosted bot: its listing has "Scheduling and editing" and an `announce` command that "Lets you send or schedule a message" |
+| MEE6 Bot Maker | (a), counted: column MB | A hosted bot builder whose library has a "Scheduled announcements" module |
+| Postiz | (c), out | "the agentic social media scheduler", posting to 30 or more networks |
+| Taskade | (c), out | An AI workspace; Discord appears only as a notification target |
+| Ordinal (tryordinal.com) | (c), out | "A social media scheduler for B2B teams" |
+| crontap.com | (c), out | "Run any URL on a schedule": a generic HTTP scheduler |
+| timetopost.co | (c), out | A social-media scheduler; Discord is not among its 17 networks |
+| posteverywhere.ai | (c), out | "Social Media Scheduling Tool for AI Agents" |
+| Harmiox/discord-repeat | (d), out | A self-hosted repository, last pushed 2019 |
+| rak3rman/remindcord | (d), out | A self-hosted repository ("Clone the repo") |
+| wynyga/Discord-WebHook | (d), out | A self-hosted repository, built for a technical test |
+| renemu/discord-task-scheduler | (d), out | A self-hosted repository ("How to Run the Application Locally") |
+| keegan-carey/python-discord-scheduler-bot | (d), out | A self-hosted bot for one gaming community. The helper proposed (c); either way it is out |
+| venipa/discord-scheduled-messages | (e), out | Its description: "works for bots & selfbot usage (which is bannable if found out/abused)" |
+| Lempki/discord-api-scheduler | not found, out | The repository answers 404 |
+| z3n1938/webhooktool | not found, out | The repository answers 404; the one snippet seen mentions no scheduling |
 
 ### F10 — What users ask for (the parent's census, with its scope)
 
@@ -491,14 +606,17 @@ No line carries a webhook token or a message body.
 
 ## Open Questions
 
-Q1 to Q4 are the owner's. They are sent to `steering-hooks-new2` in one message.
+Q1 to Q4 were ruled by the owner on 2026-12-01 (`steering/scheduling-research-rulings.md`, block
+10:37:21Z). Each is collapsed to its disposition; the option labels are steering's wording of his
+choices. Q5 is open, and it is his.
 
 | # | Question | Why it is his | What would close it |
 |---|---|---|---|
-| Q1 | **Which products are "competitors" for the requirement?** The 14 columns of F9 are the ones with something read. 53 more names have no column, in six groups. (a) *Scheduling claimed, nothing read but a search snippet or one bot-list page (11):* Reminder Pro, Announcement Bot, AnnounceDock, Zimmy, BotGhost timed messages, Arcbots timed messages, Circle, Embed.UI, DWEEB, the "Scheduler" listing, Qucy's Message Scheduler. (b) *Docs unreadable or silent (2):* Sapphire (its docs are a client-rendered shell; the bot is already in the test server), ProBot (its docs sidebar lists no scheduling). (c) *A different kind of product (10):* Discord's own scheduled-messages beta; seven automation platforms (Zapier, IFTTT, Make, n8n, Pipedream, cron-job.org, GitHub Actions); two event bots (Sesh, Apollo), for which no arbitrary scheduled message was found. (d) *Small self-hosted projects (7):* Taaku18/discord-message-scheduler (42 stars), peterthehan/discord-cron-bot (9, archived), gustavoabel/discord-reminder-daemon (9), DorianAarno/SchedulerBot (8), wrtr-w15/Scheduled-discord-webhooks (5), MarwanGalal746/Messages-scheduler-discord-bot (5), stuyy/discord.js-v14-schedule-messages (5). (e) *Posting from a user account, or built for spam (6):* sttaseen/auto-mate (its README says self-bots "are against Discord's Terms of Service"), NaufalIndraR/discord-webhook-scheduler, the islavikfx extension, m13-burner, ScheduleBot (Ibbs620), alaikar/discord-webhook-orchestrator. (f) *Seen in search results and never classified (17):* Shofar, Postiz, Taskade, Ordinal, Announce, crontap.com, timetopost.co, posteverywhere.ai, MEE6 Bot Maker, and eight small repositories (Harmiox/discord-repeat, rak3rman/remindcord, venipa/discord-scheduled-messages, Lempki/discord-api-scheduler, wynyga/Discord-WebHook, renemu/discord-task-scheduler, z3n1938/webhooktool, keegan-carey/python-discord-scheduler-bot) | His requirement is worded over "all competitors". Leaving a product out narrows it | His selection per group. This document's recommendation: count the 14 columns, and groups (a) and (b) once each is read; leave out (c), (d) and (e), because they are not message builders, are not hosted products, or break Discord's terms; classify (f) before deciding it |
-| Q2 | **What does "as it applies to scheduling" cover?** Eight things the same products offer sit at the edge. (1) Sticky messages that repost to stay at the bottom of a channel (Carl-bot, Schedule Pro). (2) Welcome messages on a member joining (Schedule Pro). (3) Events with RSVPs (Schedule Pro, Sesh, Apollo). (4) Reminders sent to a person rather than a channel (Reminder Bot, Carl-bot). (5) Time polls and expiring roles (Schedule Pro). (6) Posting only if people have talked since the last post (MEE6, row 45). (7) Working buttons inside a scheduled post (row 20: it needs Hooks.gg to send as its bot, which his "sure" answered for buttons in general, not for scheduling). (8) Edit-in-place and auto-delete (rows 26 and 27), which are scheduling of an edit or a delete rather than of a send | The phrase is his, and each item adds or removes ledger rows | His selection per item. This document's recommendation: (6), (7) and (8) apply, because each changes what a scheduled send does; (1) to (5) do not, because none of them sends a composed message at a time the user set |
-| Q3 | **What do the limit rows mean under "everything free forever"?** Every competitor gates a count or an interval (rows 46 to 48): 5 free at Embed Generator, 120 paid at MsgPlanner and Schedule Pro, "unlimited" paid at WebhookStudio, a 1-minute repeat at Embed Generator and paid Nekotina. Steering's relay counts limits as capabilities. Hooks.gg has no paid tier, so a limit can only be an abuse bound | It sets cost and abuse exposure, and it reads his two rulings together | His ruling on the bound: per server or per user, how many, and the shortest repeat. This document makes no recommendation on the numbers: no Hooks.gg usage data exists to size them (the parent's G1), and "unlimited" is a paid tier's wording elsewhere |
-| Q4 | **Does a scheduled send go through the user's webhook, through the bot, or both?** Ten of the 14 products send as their bot or through a webhook the bot manages (row 22). Three send through a webhook the user saved: Discohook, WebhookStudio and Discord Webhook Manager. Discord Webhook Builder's sender is not stated. Hooks.gg today sends only through a webhook the user picks or pastes, from the browser. Three rows need the bot whatever is chosen (F7): 20, 30 and 44 | His "sure" covered bot sending "so it can offer interactive buttons". Its own row in the parent says it does not settle "whether webhook sending stays the default" | The architect's design, put back to him as a selection. Not for this document to recommend: it is a system-design choice (Handoff) |
+| Q1 | RULED 2026-12-01: "Agent: the 14, plus 13 more once read (Recommended)". The 14 columns of F9 count. The 13 named products of groups (a) and (b) count once read: 12 have F9b columns, and ProBot documents no scheduling. The 17 names of group (f) are sorted in F9b, and 3 of them count. Left out on his selection: automation tools, event bots, Discord's own beta, small self-hosted projects and tools that post from a user account | — | Closed. Rulings block 10:37:21Z; F9b |
+| Q2 | RULED 2026-12-01: "Agent: count three (Recommended)". Counted: posting only if people have talked since the last post (row 45), working buttons in a scheduled post (row 20), and scheduled edits or auto-deletes (rows 26 and 27). Left out on his selection: sticky messages, welcome messages, events with RSVPs, reminders to a person, time polls and expiring roles | — | Closed. Rulings block 10:37:21Z |
+| Q3 | RULED 2026-12-01: "Agent: no count cap, 1-minute repeat", which was not this document's recommendation. Steering corrected an option this session had sent before it was put: the highest paid limit a competitor states is WebhookStudio's "unlimited", not 120 | — | Closed. Rulings block 10:37:21Z. The abuse guard that stands in for a cap is the architect's to design |
+| Q4 | RULED 2026-12-01: "Agent: architect designs it, you decide (Recommended)". The sender, the executor's home and the stored credential are designed as one by `architect-scheduling`, and the choice returns to him before any plan | — | Closed. Rulings block 10:37:21Z; the architect's document |
+| Q5 | **Does "send after a number of user messages" apply to scheduling?** Sapphire offers it as one of six schedule types (row 49: "Sends the message after a specific number of user messages"). It fires on activity, not on a clock. He counted its nearest neighbour, row 45 (post only if people have talked since the last post), but his Q2 selection named three items and this is a fourth | Each edge item adds or removes ledger rows, and widening his selection is not this document's to do | His selection. This document's recommendation: count it, because the one product that has it presents it as a schedule type, and it is the same family as row 45 |
 
 ## Remaining Gaps
 
@@ -506,8 +624,8 @@ Q1 to Q4 are the owner's. They are sent to `steering-hooks-new2` in one message.
 |---|---|---|---|---|
 | G1 | Whether the Vercel team is on Pro or Enterprise, and its current function limit | F6 infers "paid" from build logs. The exact plan is account data, and no read of the Vercel account was in this run's scope | A read-only `vercel` read under the team, in the form plan 017 D-10 used, by a session with that sanction | a stage with the Vercel read |
 | G2 | Whether production's `ScheduledMessages` holds rows | Unread at the deletion, on his selection to go ahead without checking. A production database read is gate-bound | A read-only count on the table. It matters only if the table is reused | a stage with the database read |
-| G3 | 53 names have no census column (Q1). Of the 14 that do, Discord Webhook Builder has two cells known, and Message Scheduler and Carl-bot are thin | top.gg blocks fetches; several vendor sites are client-rendered or have no documentation | For each: its dashboard walked with the test account. Sapphire and MEE6 are already in the test server | researcher, after Q1 |
-| G4 | No competitor's scheduling was seen working. Every F9 cell is source (V, v) or documentation (D, d) | For Embed Generator the walk needs a Discord login to message.style and its bot added to the test server. The source at today's commit and the vendor's guide agree on every point checked (the 5 and 1 limits, the 1-minute floor, the three failure outcomes), so the walk would add observation, not a new cell | A walk as the test account: add the bot to the test server, save a message, schedule a one-off and a repeat to a test channel, watch one send, then delete both | researcher or uat |
+| G3 | Thin evidence in the census. (1) Eight F9b columns rest on a bot-list page alone (AB, AD, ZM, CI, EU, DW, SC, QM), and SH and AN on directory listings a helper read. (2) Three F9 columns are still thin: Carl-bot (its dashboard's autofeed form was not seen), Message Scheduler (its command flow was not seen) and Discord Webhook Builder (its form was seen; no send was made). (3) Sapphire's form was not seen, and its feature is switched off | The walks need a bot added to the test server (Carl-bot, Message Scheduler and each bot-list-only product) or a further login (Sapphire's dashboard). The second pass committed its columns first, for the architect, and did not start them | A walk per product as test account 1: add the bot, open its schedule form or command, read every field, remove the bot. Carl-bot, Message Scheduler and Circle first, by size | researcher |
+| G4 | No competitor's scheduled send was seen. Every census cell is source (V, v), documentation (D, d) or a form seen without sending (P, Discord Webhook Builder only) | For Embed Generator the walk needs a Discord login to message.style and its bot added to the test server. The source at today's commit and the vendor's guide agree on every point checked (the 5 and 1 limits, the 1-minute floor, the three failure outcomes), so the walk would add observation, not a new cell | A walk as the test account: add the bot to the test server, save a message, schedule a one-off and a repeat to a test channel, watch one send, then delete both | researcher or uat |
 | G5 | The `d` and `v` cells rest on a helper's read | Spot-checked, not re-read in full. The checked pages (Dyno, MEE6, Nekotina, YAGPDB, Schedule Pro, MsgPlanner, WebhookStudio, Reminder Bot) agreed with the helpers | Re-read at the point a ledger row is written from one | planner's analyst |
 | G6 | Discord's limits on publishing announcements. "10 messages per hour in a channel" is Embed Generator's statement, in its guide and in a source comment | A helper did not find it in Discord's documentation | A read of Discord's message resource page, or a measured 429 on the test server | analyst |
 | G7 | Whether sends from Vercel share Discord's IP-scoped limits with other tenants (F7, Hypothesis) | No send telemetry exists | The debug lines under Instrumentation Gaps, over a week | whoever builds the first server-side send |
@@ -516,19 +634,19 @@ Q1 to Q4 are the owner's. They are sent to `steering-hooks-new2` in one message.
 
 ## Recommendations (investigation only)
 
-1. **Put Q1 to Q4 to the owner before any chain opens.** The requirement is worded over two classes,
-   and both are still undrawn at their edges.
+1. **Put Q5 to the owner.** Q1 to Q4 are ruled. Q5 is one more edge capability of the kind Q2 asked
+   about.
 2. **Commission the architect before the planner.** F4, F5, F6 and Q4 are one design question: where
    the executor runs, who sends, and what credential is stored. The census cannot be planned row by
    row until that is drawn.
-3. **Close G3 after Q1 is ruled,** with a researcher pass that walks each remaining product's
-   dashboard as the test account, so every ledger cell rests on a read.
+3. **Close G3 with walks,** one researcher pass that adds each thin product's bot to the test server,
+   reads its schedule form and removes it, so every ledger cell rests on a read of the product.
 4. **Treat the 2023 table as a sketch.** F4 lists what it cannot hold. Whether to extend or replace it
    is the architect's and planner's.
 
 ## Handoff
 
 Recommend next: the **architect** (the executor's home, the sender, the stored credential: a
-system-design question, not an implementation one); then the **planner**, once the owner has ruled Q1
-to Q4 (it mints the ID and cites this document); the **researcher** again for G3, G4 and G9. This
+system-design question, not an implementation one); then the **planner**, once he has ruled on the
+architect's design and on Q5 (it mints the ID and cites this document); the **researcher** again for G3, G4 and G9. This
 document is never promoted.
