@@ -104,6 +104,18 @@ the master-document changelog update, and the NNN- prefix. Reason: the go, and n
 Disclosure: one `sed -i` over this thread's scratch brief was refused by record-write-gate-hook. It parsed the variable assignment
 as a record path. Redone with Edit (the gate's remedy).
 
+## 2026-12-01T10:44:47Z — ARCHITECT FINDINGS LANDED; two owner choices held for a refutation read
+
+`architecture/scheduling-sender-architecture-findings.md` (7cc67fe3, ID-less, Active, APPROVED_WITH_CHANGES conditional on his
+selection; read by this thread at lines 80–319). It drafts two choices for him: A, who sends (both senders with the bot first,
+recommended; bot-found webhooks only; don't build); B, what fires the sends (Vercel per-minute cron, recommended; a process on our
+own host; don't build). Its recommendation on B flips to the own-host process if the plan is Hobby (G1: inferred paid, not read).
+It used the census at d70ae2e6, before the second pass. Choices it took as agent-designed (Standing Defaults: a design choice inside
+the agreed scope): replace the 2023 table; slot claims; lateness and fairness; AES-256-GCM; telemetry; the route is not /api/cron.
+This thread's note: the table design is the architect's, but purging any production rows is an irreversible act. It keeps its own
+ask of him when a plan reaches it, after G2 is read. A general-purpose-sonnet helper is refuting A's and B's premises before the prompt.
+Proposed edits to system-architecture.md are listed in the doc and not made; they need a coordinator go before they land.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
