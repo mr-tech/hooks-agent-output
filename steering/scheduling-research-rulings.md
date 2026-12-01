@@ -41,3 +41,19 @@ It is worded over two classes: every competitor, and every scheduling capability
 a list. The researcher's census is the ledger's first input. Any narrowing — of the competitor set, of what counts as "applies to
 scheduling", or a row judged not needed — goes back to him as a selection before a chain opens on it (steering.md, Planner). Holder
 of the ledger: asked of steering-coordinator (steering.md, Coordinating). Relayed to researcher-scheduling by pointer to this block.
+
+## 2026-12-01T10:14:25Z — LEDGER HOLDER NAMED (coordinator-rulings.md block 2026-12-01T10:14:10Z, 50cd807f8e)
+
+steering-hooks-new2 holds the requirement ledger for the 10:13:50Z requirement, in this file's section "Requirement ledger" below,
+until a chain opens. Then the planner holds it in the plan, handed over by pointer. The coordinator's standing check reads the
+uncarried rows here. Rows are filled from researcher-scheduling's census when its document lands. No rows yet.
+
+---
+
+# Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
+
+One row per capability × competitor. Carried by: a named milestone or chain, or "declined — his words, block <time>". Source: the
+research document's census cell, verified or documented-only. A row with an empty "Carried by" is uncarried.
+
+| Capability | Competitor | Source (census cell) | Carried by |
+|---|---|---|---|
