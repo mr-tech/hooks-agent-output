@@ -77,6 +77,12 @@ competitors ship both. Where this document would leave a competitor or a capabil
   (2026-11-24). The workspace's own `../embed-generator` clone (2025-11-13) was not used.
 - **Web pages** were fetched to scratchpad files with `curl`, through `r.jina.ai` where a page renders
   client-side, and read from those files. Vercel's pages were fetched as its own Markdown.
+- **Kept and removed.** The fetched pages and the Statbot extraction are kept, outside the repository
+  because they hold third-party text, at
+  `/tmp/claude-1000/-usr-local-bin-hooks/df939b50-0bf9-438e-9b35-5f6282a14f2e/scratchpad/web/` and
+  `/tmp/claude-1000/-usr-local-bin-hooks/df939b50-0bf9-438e-9b35-5f6282a14f2e/scratchpad/statbot-084-extract.md`.
+  A reboot clears that folder; every page is named by its address in the text and can be fetched
+  again. The two clones were removed at run end and can be re-cloned at the SHAs above.
 - **Helpers.** Nine `Explore` and `general-purpose` helpers ran: Embed Generator, Discohook, a first
   market sweep, platform limits, the Statbot plan extraction, and four census sweeps (set discovery,
   web builders, general bots, dedicated schedulers). Their prose is treated as a summary. F9 marks
