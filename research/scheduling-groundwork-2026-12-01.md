@@ -21,6 +21,7 @@ Status-Detail: >-
 | 2026-12-01T10:22 | researcher-scheduling | Document created. Read `website` at `origin/master` `4dcbf7d` (object-only), `project-utils` at `origin/master` `a47e683`, two fresh competitor clones, Vercel's and Discord's documentation, and nine helper sweeps. The owner's 10:13:50Z requirement (relayed by steering) turned the competitor limb into a census | Status: Active |
 | 2026-12-01T10:47 | researcher-scheduling | Second pass, on his Q1 selection (`steering/scheduling-research-rulings.md`, block 10:37:21Z). Added F9b: 15 columns, for the 13 named products that schedule (12; ProBot documents none) and 3 of the 17 sorted names. Filled Discord Webhook Builder's column from its form, seen signed in. Added row 49 and mark P. Q1 to Q4 collapsed to their dispositions; Q5 added | Status: Active |
 | 2026-12-01T11:01 | researcher-scheduling | Carl-bot's column filled from its dashboard's autofeed form, seen signed in (bot added to the test server and removed; both site grants revoked; the walk recorded in Methodology and in the test estate file). Q5 set to his answer, "count it" (rulings block 10:58:49Z) | Status: Active |
+| 2026-12-01T11:14 | researcher-scheduling | Checkpoint, asked for by `steering-hooks-new2` on its retirement. Resumption State written; no unit was in progress | Status: Active |
 
 ## Question
 
@@ -661,3 +662,45 @@ Recommend next: the **architect** (the executor's home, the sender, the stored c
 system-design question, not an implementation one); then the **planner**, once he has ruled on the
 architect's design (it mints the ID and cites this document); the **researcher** again for G3, G4 and G9. This
 document is never promoted.
+
+## Resumption State
+
+Written 2026-12-01T11:14Z at a checkpoint that `steering-hooks-new2` asked for as it retired. A later thread starts
+a fresh researcher session from this section and the document above.
+
+- **Done.** Both passes. The first answered both limbs of the question (F1 to F10). The second added
+  F9b, sorted the 17 names, and filled Discord Webhook Builder's and Carl-bot's columns from their
+  forms. Q1 to Q5 are ruled and collapsed to their dispositions. Three reports went to
+  `steering-hooks-new2` by SendMessage, the last after commit `c750e96`.
+- **Next.** Nothing is scheduled. The effort's next act is the owner's decision on whether to open a
+  chain. `architect-scheduling` was designing the sender, the executor's home and the stored
+  credential from this document (Q4).
+- **If a researcher pass is commissioned,** its work is the Remaining Gaps table. G3: walk Message
+  Scheduler's command flow, Sapphire's dashboard and the ten products read only from a bot-list or
+  directory page (Circle first, by size). G4: watch one competitor's scheduled send. G9: read
+  Discord's own page on its scheduled-messages beta from a signed-in browser. G1, G2 and G8 need a
+  Vercel or production-database read that this session was never given.
+- **Approach in flight.** None. No unit was in progress and no edit is half made.
+- **What a walk costs.** Adding a bot to the test server met a Discord human check that waited on the
+  owner for about 450 s. Budget one per bot. The walk's form is in Methodology: add the bot, read the
+  form, remove the bot through the test bot, revoke any site login in the account's Authorized Apps,
+  and note it in the skill's `test-estate.json`.
+- **Branch and HEAD.** The hooks record, branch `master`; this document's last commit before the
+  checkpoint is `c750e96`. `website` was read at `origin/master` `4dcbf7d` and `project-utils` at
+  `origin/master` `a47e683`, object-only. Neither tree was touched.
+- **Uncommitted or locally changed.** Nothing in any repository. Outside the record, one note was
+  added to `~/.claude/skills/discord-test-browser/test-estate.json` under test account 1. The test
+  server and the account's authorised apps are as they were before the walks.
+- **Evidence run and not recorded.** None.
+- **Scratchpad entries kept.** The fetched pages, the top.gg page text and the sorting helper's saved
+  pages, in
+  `/tmp/claude-1000/-usr-local-bin-hooks/df939b50-0bf9-438e-9b35-5f6282a14f2e/scratchpad/web/`
+  (the sorting pages in its `sort/` folder), and the Statbot 084 extraction at
+  `/tmp/claude-1000/-usr-local-bin-hooks/df939b50-0bf9-438e-9b35-5f6282a14f2e/scratchpad/statbot-084-extract.md`.
+  A reboot clears them. Every page is named by its address in the text and can be fetched again; the
+  competitor clones re-clone at the SHAs in Methodology.
+- **Questions sent, and to whom.** None is open. Q1 to Q5 went to the owner through
+  `steering-hooks-new2` and are answered in `steering/scheduling-research-rulings.md`.
+- **Helpers and processes.** Twelve helper runs, all finished. No process this session started is
+  running. The browser is closed.
+- **Wake.** The cache-warm wake is deleted at this checkpoint. A resumed session arms its own.
