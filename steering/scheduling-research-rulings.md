@@ -211,6 +211,12 @@ Shofar's and Announcement Bot's unnumbered cells were not. Those rows are read a
 may change if the open walk lands. Control: this helper's first write (a heredoc with a relative output name) was refused by
 record-write-gate-hook, and it re-did the write with the Write tool and a literal scratchpad path.
 
+Carl-bot rows revised 2026-12-01T11:02Z from its walked dashboard (research doc c750e96, F9 column CB, mark P), read by this thread
+with an awk extract of that column. Revised: rows 3, 29, 32. Removed: row 14, now "✗ the viewer's own time zone". Added: rows 1, 6,
+9, 18, 19, 28. Ledger total: 322 (`grep -c '^| [0-9]'`), Carl-bot 11, all uncarried. Researcher's walk cleanup, per its report:
+Carl-bot added at 10:58:21Z and removed at 10:59:39Z. The carl.gg and discord-webhook.com authorisations on test account 1 were
+revoked at about 11:00Z. test-estate.json notes the walk, with no net estate change.
+
 | Capability | Competitor | Source (census cell) | Carried by |
 |---|---|---|---|
 | 1 Send once at a date and time | Embed Generator | V: (mark only) | |
@@ -224,6 +230,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 1 Send once at a date and time | MEE6 | D: "Single Message" | |
 | 1 Send once at a date and time | Reminder Bot | D: (mark only) | |
 | 1 Send once at a date and time | Message Scheduler | D: (mark only) | |
+| 1 Send once at a date and time | Carl-bot | P: a date and time, at least 5 minutes ahead | |
 | 2 Several chosen dates in one schedule | Embed Generator | V: up to 100, several times a day | |
 | 3 Repeat every N minutes, hours or days | Embed Generator | V: (mark only) | |
 | 3 Repeat every N minutes, hours or days | WebhookStudio | d: "Every few hours" (paid) | |
@@ -233,7 +240,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 3 Repeat every N minutes, hours or days | MEE6 | D: (mark only) | |
 | 3 Repeat every N minutes, hours or days | Nekotina | D: (mark only) | |
 | 3 Repeat every N minutes, hours or days | YAGPDB | D: hours or minutes | |
-| 3 Repeat every N minutes, hours or days | Carl-bot | d: repeating autofeed | |
+| 3 Repeat every N minutes, hours or days | Carl-bot | P: every N months, days, hours and minutes | |
 | 3 Repeat every N minutes, hours or days | Reminder Bot | D: (paid) | |
 | 3 Repeat every N minutes, hours or days | Message Scheduler | D: "how often" | |
 | 4 Weekly on chosen weekdays | Embed Generator | V: (mark only) | |
@@ -254,6 +261,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 5 Monthly on a day of the month | YAGPDB | none: via cron | |
 | 5 Monthly on a day of the month | Reminder Bot | D: (mark only) | |
 | 6 Every Nth period from a start | Embed Generator | V: up to 1,000 | |
+| 6 Every Nth period from a start | Carl-bot | P: every N months or days, from the first date | |
 | 7 Calendar rules beyond those | Embed Generator | none: via cron | |
 | 7 Calendar rules beyond those | Discohook | V: several hours a day; chosen months | |
 | 7 Calendar rules beyond those | WebhookStudio | D: several times a day (paid) | |
@@ -273,6 +281,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 9 Start date or first-send time | Nekotina | D: (mark only) | |
 | 9 Start date or first-send time | Reminder Bot | D: (mark only) | |
 | 9 Start date or first-send time | Message Scheduler | D: (mark only) | |
+| 9 Start date or first-send time | Carl-bot | P: (mark only) | |
 | 10 End on a date | Embed Generator | V: (mark only) | |
 | 10 End on a date | WebhookStudio | D: (paid) | |
 | 10 End on a date | MsgPlanner | D: (mark only) | |
@@ -294,7 +303,6 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 14 Timezone per schedule | WebhookStudio | d: "Time zone" field | |
 | 14 Timezone per schedule | Discord Webhook Manager | v: six zones offered | |
 | 14 Timezone per schedule | MsgPlanner | D: any IANA zone | |
-| 14 Timezone per schedule | Carl-bot | D: in the dashboard | |
 | 15 Times follow daylight saving | Embed Generator | V: (mark only) | |
 | 15 Times follow daylight saving | Discohook | V: passes the zone to its cron library | |
 | 15 Times follow daylight saving | MsgPlanner | D: with an option | |
@@ -318,6 +326,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 18 What a schedule sends (saved message or own copy) | MEE6 | D: own copy (D) | |
 | 18 What a schedule sends (saved message or own copy) | Nekotina | D: own copy (D) | |
 | 18 What a schedule sends (saved message or own copy) | YAGPDB | D: a command's output (D) | |
+| 18 What a schedule sends (saved message or own copy) | Carl-bot | P: own copy, typed into the form | |
 | 19 Embeds | Embed Generator | V: (mark only) | |
 | 19 Embeds | Discohook | V: (mark only) | |
 | 19 Embeds | WebhookStudio | D: (mark only) | |
@@ -327,6 +336,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 19 Embeds | Dyno | D: (mark only) | |
 | 19 Embeds | MEE6 | D: (mark only) | |
 | 19 Embeds | Nekotina | D: (mark only) | |
+| 19 Embeds | Carl-bot | P: an embed builder | |
 | 20 Working buttons and menus | Embed Generator | V: (mark only) | |
 | 20 Working buttons and menus | Nekotina | D: (mark only) | |
 | 21 Files or images attached | Discord Webhook Manager | v: (mark only) | |
@@ -360,10 +370,11 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 28 Variables filled in at send time | MsgPlanner | D: a timestamp of the next delivery | |
 | 28 Variables filled in at send time | MEE6 | D: (mark only) | |
 | 28 Variables filled in at send time | YAGPDB | d: (mark only) | |
+| 28 Variables filled in at send time | Carl-bot | d: {server}, {channel}, {unix} | |
 | 29 Mentions and pings | Embed Generator | V: the message's own settings | |
 | 29 Mentions and pings | MsgPlanner | D: (mark only) | |
 | 29 Mentions and pings | Dyno | D: by id | |
-| 29 Mentions and pings | Carl-bot | d: a role each run | |
+| 29 Mentions and pings | Carl-bot | P: one role to mention, or silent | |
 | 30 Publish to announcement-channel followers | Embed Generator | V: (mark only) | |
 | 30 Publish to announcement-channel followers | MsgPlanner | D: (mark only) | |
 | 30 Publish to announcement-channel followers | Schedule Pro | D: (mark only) | |
@@ -376,7 +387,7 @@ record-write-gate-hook, and it re-did the write with the Write tool and a litera
 | 32 List with each schedule's status | Schedule Pro | D: (mark only) | |
 | 32 List with each schedule's status | Dyno | D: (mark only) | |
 | 32 List with each schedule's status | Nekotina | D: (mark only) | |
-| 32 List with each schedule's status | Carl-bot | D: (mark only) | |
+| 32 List with each schedule's status | Carl-bot | P: a table with each autofeed's next announcement | |
 | 32 List with each schedule's status | Reminder Bot | d: (mark only) | |
 | 32 List with each schedule's status | Message Scheduler | D: (mark only) | |
 | 33 Calendar of upcoming sends | Embed Generator | V: (mark only) | |
