@@ -345,3 +345,27 @@ per-schedule beta is not offered: its 10,000-schedule team limit conflicts with 
    removal of `cron` (handoff limb (4) already carries the stale entry).
 5. `website.md`: a candidate agent-designed entry for "a scheduled send and the browser send share one
    request builder" once implemented — landed then, not now.
+
+**Landed 2026-12-01 under the coordinator's go** (rulings block 2026-12-01T10:48:20Z): items 1–3 in
+`system-architecture.md`, commit 19b2ef639f (changelog row; two Problem Areas rows; D-007). Item 4
+was not made: nothing D-007 decides is built, and removing `cron` from the figure alone would leave
+Components and Runtime Flow 6 stale; that belongs to handoff limb (4). Item 5 waits for the
+implementation.
+
+## Resumption State
+
+Written 2026-12-01T11:13Z at steering-hooks-new2's request (thread being retired).
+
+- **Done**: this document (commits 7cc67fe3, 1894a08d, and this checkpoint); owner selection recorded
+  (S2 built S1 first, E1; rulings block 2026-12-01T10:47:38Z); `system-architecture.md` items 1–3,
+  commit 19b2ef639f. Two reports sent to steering-hooks-new2; nothing is unanswered.
+- **Next**: nothing scheduled. The effort's next act is the owner's word on opening a chain. When a
+  plan exists, this role's next act is its conformance pass, reading the plan against D-007 and AF-1
+  to AF-9; the plan must read G1 before relying on the 1-minute repeat.
+- **Open, carried here**: G1 to G5 (§ Remaining gaps); Proposed Record Edits items 4 and 5;
+  re-reading WebhookStudio and Discord Webhook Manager before the link-limb milestone; the research
+  document's second pass, which had not landed at d70ae2e6 (re-read it at the conformance pass).
+- **Repos and reads**: hooks record `master`; website read at `origin/master` `4dcbf7da0e38`,
+  object-only. Nothing uncommitted or locally mutated; no runs, no probes; no scratchpad entries kept.
+- **Closure**: Status stays Active. The document closes Resolved no later than the chain's devops
+  Stage 1; if the owner declines the effort, steering or the owner closes it.
