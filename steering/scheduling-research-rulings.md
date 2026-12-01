@@ -1,0 +1,25 @@
+# Rulings — scheduling research (steering-hooks-new2)
+
+Thread: `steering-hooks-new2` (no alias yet). Coordinator: `steering-coordinator`. No chain open, no ID minted.
+Event log, newest last; heading times from `date -u`.
+
+## 2026-12-01T10:09:54Z — OWNER COMMAND (his words, typed in steering-hooks-new2's pane, about 10:08Z)
+
+> I want to add scheduling to the product. Run a researcher to do some initial groundwork on what that entails, and who else may
+> have such a thing. I know of at least one service that does https://message.style/app/editor/new
+
+Determination (this thread's): research first, no pipeline. The researcher stands outside the pipeline; nothing is in scope for a
+plan until he opens a chain. One `researcher` role session, `researcher-scheduling`, category hooks-new2, cwd /usr/local/bin/hooks,
+spawned with --browser (the discord-test-browser skill, for message.style behind login). Brief:
+`steering/hooks-new2-briefs/researcher-scheduling.md`. Reason for a session and not a subagent: steering.md, Sessions.
+Prior record read this turn: `research/competitive-feature-landscape-2026-11-08.md` (Active) already scores scheduling (S1, S2, S26)
+and names message.style as Embed Generator (`grep -n -i schedul`, 24 lines). It is the likely parent of the new document.
+
+## 2026-12-01T10:09:54Z — COORDINATOR GO (coordinator-rulings.md block 2026-12-01T10:09:11Z, a8bcdd82a7)
+
+The coordinator gave its go on the terms this thread asked for: new files only in the hooks record (master 013f7a44a0); one
+researcher-scheduling session; object-only git reads of website at named refs; statbot 084's plan read only. Any heavy run, or any
+other act in either tree, asks again.
+Disclosure: one of this thread's `grep -rli` over the hooks record, issued after a `cd`, was refused by secret-file-gate-hook (it flags
+preview-image-generator/.github/workflows/prod.yml). That file was outside the target tree; the command was re-issued with an
+absolute path under agent-output and `-l`, which shows the control its true target. Reported to the owner in the chat.
