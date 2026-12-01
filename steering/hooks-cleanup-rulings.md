@@ -593,3 +593,24 @@ Inventory, read this turn:
   `handoff/walk-harness-first-live-write-walk-relay-2026-11-29.md` and `handoff/walk-harness-serve-wiring-2026-11-30.md`. Each fires at
   the next `tools/walk-harness/` scoping or edit. They are handed on by a `TODO.md` line.
 - **Selection ledger:** no day file of 2026-11-30 or later is present in this record. 2026-11-29's is committed.
+
+## 2026-12-01T10:26:07Z — /retire: close
+
+- **Chains:** all are terminal and closed (inventory block above). None was checkpointed or handed to a live thread.
+- **Retrospective:** none run here. `local-stack-extras` is covered by
+  `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md` (`ca646083`). No fixer chain is left without one.
+- **Sessions stopped:** none this run. None was live, and the last four were stopped at the 2026-11-30 close-out.
+- **Removed from the box:** this thread's chains left no container, image or `/var/tmp` capture. The scratch sweep removed 144
+  `/tmp/claude-1000/<slug>/<session-id>/` directories, about 779,160 KB by `du -s`. Each one was re-checked just before removal: no live
+  session id or transcript title, no file newer than 24 hours, no process cwd or fd, and no cited path. They were removed by literal path,
+  and none remained afterwards. `docker volume prune -f` reclaimed 5.325GB from 57 dangling volumes, with no container on the box. The
+  helper's caveat: the 296 root-owned processes' links were unreadable to it. The non-session folders `lc/`, `ref1/`,
+  `refute-081-handler/` and `s/` under `/tmp/claude-1000` are outside the rule and were left for him.
+- **Carriers still open, handed on by `TODO.md` (`abb8d611`, "Take over the hooks-cleanup carriers"):** the five walk-harness handoffs
+  named in the inventory. Also open but owned by QA: `handoff/uat-local-stack-serve-unread-2026-11-30.md` and
+  `handoff/uat-local-stack-probes-as-opt-in-cases-2026-11-30.md`.
+- **Jobs:** the cache-warm wake is deleted. No crontab line was this thread's.
+- **Owner queue:** empty, with no section of this thread's. The docket `docket-hooks-cleanup.md` and its `dockets.md` line are
+  deleted after this commit.
+- **Not done:** record `master` is ahead of `origin/master` by commits of several sessions. This thread does not push it, since no
+  release step calls for it.
