@@ -269,3 +269,14 @@ HIS COMMAND, typed in this session: `/retire`" to the tail.
   - Not recorded in its document: the 06:43Z (2026-11-29) audit run shows `fix-record-tool-defects`' Assumption Not Checked holds true.
   - The retrospectives `retrospectives/fixes-2026-11-29-steering-hooks-cleanup-3-retrospective.md` and
     `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-retrospective.md` stay Active. Pi is his word alone.
+
+## Scheduling for Hooks.gg — start a steering thread when he says open the chain
+
+Lodged 2026-12-01 by `steering-hooks-new2` (retired). The owner's decision is in `OWNER-QUEUE.md`, held by `steering-coordinator`.
+A new thread starts from `steering/scheduling-research-rulings.md`: read every block, and the "Requirement ledger" section, which
+holds 322 rows, all uncarried. That file also has the research, at `research/scheduling-groundwork-2026-12-01.md`, and the design,
+at `architecture/scheduling-sender-architecture-findings.md` and in system-architecture.md D-007. The briefs for the stopped
+researcher-scheduling and architect-scheduling sessions are in `steering/hooks-new2-briefs/`, and their Resumption States are in their
+own Checkpoints. The thread's first act is the scoping determination (steering.md), with the coordinator's go for the website tree.
+Related: the item above about the competitor-research selection (S1–S33) covers scheduling as S1, S2 and S26, so settle the two
+together.

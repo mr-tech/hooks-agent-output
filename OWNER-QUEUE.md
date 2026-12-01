@@ -25,3 +25,14 @@ commit message states what the deleted text carried and where it went. **The sam
 lines about items nobody is waiting on.** If it does not need the owner to act, it is not here.
 
 ---
+
+## Scheduling for Hooks.gg — do you want a chain opened to build it?
+
+Held by `steering-coordinator`, from the retired `steering-hooks-new2`. The research and the architect's design are done, and both
+of your design choices are made (bot-first sender, Vercel every-minute timer). A list of 322 competitor features is waiting to be
+planned. What you decide: whether a planner starts now.
+- **Agent: open the chain (recommended).** A new steering thread scopes the work and shows you the scope, then a planner writes the
+  plan and every stage follows. The Vercel plan and any rows in the old table are checked first.
+- **Agent: not yet.** Everything stays as it is.
+- **Agent: don't build scheduling.** The research and design close as not pursued.
+Tell `steering-coordinator` which one.
