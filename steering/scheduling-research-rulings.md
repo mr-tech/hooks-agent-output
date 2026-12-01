@@ -111,5 +111,236 @@ as a record path. Redone with Edit (the gate's remedy).
 One row per capability × competitor. Carried by: a named milestone or chain, or "declined — his words, block <time>". Source: the
 research document's census cell, verified or documented-only. A row with an empty "Carried by" is uncarried.
 
+Rows 2026-12-01T10:41Z, from the 14 columns of the research doc's F9 at d70ae2e6. A general-purpose-sonnet helper extracted them;
+this thread did not re-read them cell by cell. 221 rows (`grep -c '^|'` on the helper's file). One row per cell that records the
+product having the capability in any form (V, v, D, d, "via cron", "by its nature"). Cells marked "·" (unknown) and "✗" (absent)
+have no row. Census row 48 ("capabilities behind payment") describes gating, not a capability, and has no rows: under his "free
+forever" every gated capability is a row of its own above. Borderline inclusions: row 14 Carl-bot (dashboard timezone, maybe not
+per schedule); row 46 Discord Webhook Builder (an unexplained "0/25"); row 47 Reminder Bot (a price, no count). Rows 46 and 47
+are read against his 10:37:21Z limits selection: no count cap. Columns from the second research pass are added when it lands.
+Control: the helper's first write was refused by record-write-gate-hook, which read a shell variable as a record path. It re-issued
+the command with the literal scratchpad path, which shows the control its true target.
+
 | Capability | Competitor | Source (census cell) | Carried by |
 |---|---|---|---|
+| 1 Send once at a date and time | Embed Generator | V: (mark only) | |
+| 1 Send once at a date and time | Discohook | V: V, at least 30 s ahead | |
+| 1 Send once at a date and time | WebhookStudio | D: (mark only) | |
+| 1 Send once at a date and time | Discord Webhook Builder | D: "for later" | |
+| 1 Send once at a date and time | Discord Webhook Manager | v: (mark only) | |
+| 1 Send once at a date and time | MsgPlanner | D: to the second | |
+| 1 Send once at a date and time | Schedule Pro | D: D; free up to 30 days ahead (d) | |
+| 1 Send once at a date and time | Dyno | D: "One Time" | |
+| 1 Send once at a date and time | MEE6 | D: "Single Message" | |
+| 1 Send once at a date and time | Reminder Bot | D: (mark only) | |
+| 1 Send once at a date and time | Message Scheduler | D: (mark only) | |
+| 2 Several chosen dates in one schedule | Embed Generator | V: up to 100, several times a day | |
+| 3 Repeat every N minutes, hours or days | Embed Generator | V: (mark only) | |
+| 3 Repeat every N minutes, hours or days | WebhookStudio | d: "Every few hours" (paid) | |
+| 3 Repeat every N minutes, hours or days | MsgPlanner | D: "Every 45 minutes" | |
+| 3 Repeat every N minutes, hours or days | Schedule Pro | D: custom interval (paid) | |
+| 3 Repeat every N minutes, hours or days | Dyno | D: (mark only) | |
+| 3 Repeat every N minutes, hours or days | MEE6 | D: (mark only) | |
+| 3 Repeat every N minutes, hours or days | Nekotina | D: (mark only) | |
+| 3 Repeat every N minutes, hours or days | YAGPDB | D: hours or minutes | |
+| 3 Repeat every N minutes, hours or days | Carl-bot | d: repeating autofeed | |
+| 3 Repeat every N minutes, hours or days | Reminder Bot | D: (paid) | |
+| 3 Repeat every N minutes, hours or days | Message Scheduler | D: "how often" | |
+| 4 Weekly on chosen weekdays | Embed Generator | V: (mark only) | |
+| 4 Weekly on chosen weekdays | Discohook | V: (mark only) | |
+| 4 Weekly on chosen weekdays | WebhookStudio | D: (paid) | |
+| 4 Weekly on chosen weekdays | Discord Webhook Manager | v: (mark only) | |
+| 4 Weekly on chosen weekdays | MsgPlanner | D: (mark only) | |
+| 4 Weekly on chosen weekdays | Schedule Pro | D: daily and weekly free | |
+| 4 Weekly on chosen weekdays | MEE6 | D: "designated days" | |
+| 4 Weekly on chosen weekdays | Nekotina | D: (mark only) | |
+| 4 Weekly on chosen weekdays | YAGPDB | none: via cron | |
+| 5 Monthly on a day of the month | Embed Generator | V: (mark only) | |
+| 5 Monthly on a day of the month | Discohook | V: (mark only) | |
+| 5 Monthly on a day of the month | WebhookStudio | D: (paid) | |
+| 5 Monthly on a day of the month | Discord Webhook Manager | v: (mark only) | |
+| 5 Monthly on a day of the month | MsgPlanner | D: (mark only) | |
+| 5 Monthly on a day of the month | Schedule Pro | D: (paid); the 31st falls on the last day | |
+| 5 Monthly on a day of the month | YAGPDB | none: via cron | |
+| 5 Monthly on a day of the month | Reminder Bot | D: (mark only) | |
+| 6 Every Nth period from a start | Embed Generator | V: up to 1,000 | |
+| 7 Calendar rules beyond those | Embed Generator | none: via cron | |
+| 7 Calendar rules beyond those | Discohook | V: several hours a day; chosen months | |
+| 7 Calendar rules beyond those | WebhookStudio | D: several times a day (paid) | |
+| 7 Calendar rules beyond those | MsgPlanner | D: last day of month, third Friday, time windows | |
+| 7 Calendar rules beyond those | Schedule Pro | D: yearly (paid) | |
+| 7 Calendar rules beyond those | YAGPDB | none: via cron | |
+| 7 Calendar rules beyond those | Reminder Bot | D: yearly | |
+| 8 Raw cron expression | Embed Generator | V: (mark only) | |
+| 8 Raw cron expression | Discohook | V: ✗ in the form; the API field takes one (V) | |
+| 8 Raw cron expression | YAGPDB | D: UTC | |
+| 9 Start date or first-send time | Embed Generator | V: (mark only) | |
+| 9 Start date or first-send time | Discord Webhook Manager | v: (mark only) | |
+| 9 Start date or first-send time | MsgPlanner | D: (mark only) | |
+| 9 Start date or first-send time | Schedule Pro | D: (mark only) | |
+| 9 Start date or first-send time | Dyno | D: (mark only) | |
+| 9 Start date or first-send time | MEE6 | D: (mark only) | |
+| 9 Start date or first-send time | Nekotina | D: (mark only) | |
+| 9 Start date or first-send time | Reminder Bot | D: (mark only) | |
+| 9 Start date or first-send time | Message Scheduler | D: (mark only) | |
+| 10 End on a date | Embed Generator | V: (mark only) | |
+| 10 End on a date | WebhookStudio | D: (paid) | |
+| 10 End on a date | MsgPlanner | D: (mark only) | |
+| 10 End on a date | MEE6 | D: "end times" | |
+| 10 End on a date | Reminder Bot | d: (mark only) | |
+| 11 End after N sends | Embed Generator | V: up to 1,000 | |
+| 11 End after N sends | WebhookStudio | d: (paid) | |
+| 11 End after N sends | Discord Webhook Manager | v: (mark only) | |
+| 12 Skip dates or exclude hours/weekdays | WebhookStudio | D: skip dates (paid) | |
+| 12 Skip dates or exclude hours/weekdays | MsgPlanner | D: time windows | |
+| 12 Skip dates or exclude hours/weekdays | YAGPDB | D: in UTC | |
+| 13 Pause and resume | Embed Generator | V: (mark only) | |
+| 13 Pause and resume | Discord Webhook Manager | v: (mark only) | |
+| 13 Pause and resume | MsgPlanner | D: (paid) | |
+| 13 Pause and resume | Schedule Pro | D: (paid) | |
+| 13 Pause and resume | Nekotina | D: (mark only) | |
+| 14 Timezone per schedule | Embed Generator | V: defaults to the browser's | |
+| 14 Timezone per schedule | Discohook | V: the browser's, taken silently | |
+| 14 Timezone per schedule | WebhookStudio | d: "Time zone" field | |
+| 14 Timezone per schedule | Discord Webhook Manager | v: six zones offered | |
+| 14 Timezone per schedule | MsgPlanner | D: any IANA zone | |
+| 14 Timezone per schedule | Carl-bot | D: in the dashboard | |
+| 15 Times follow daylight saving | Embed Generator | V: (mark only) | |
+| 15 Times follow daylight saving | Discohook | V: passes the zone to its cron library | |
+| 15 Times follow daylight saving | MsgPlanner | D: with an option | |
+| 16 Shortest repeat | Embed Generator | V: 1 minute | |
+| 16 Shortest repeat | Discohook | V: 2 hours | |
+| 16 Shortest repeat | Dyno | D: 1 hour free | |
+| 16 Shortest repeat | Nekotina | D: 1 hour free, 1 minute paid | |
+| 16 Shortest repeat | YAGPDB | D: 5 minutes; cron over 10 | |
+| 17 Longest repeat, how far ahead, timing promised | Embed Generator | V: a 10 s tick | |
+| 17 Longest repeat, how far ahead, timing promised | MsgPlanner | D: no limit ahead, "to the second" | |
+| 17 Longest repeat, how far ahead, timing promised | Schedule Pro | d: 30 days ahead free | |
+| 17 Longest repeat, how far ahead, timing promised | Dyno | D: 3 days free; times "may drift overtime" | |
+| 17 Longest repeat, how far ahead, timing promised | Nekotina | D: 3 days free, 30 paid | |
+| 17 Longest repeat, how far ahead, timing promised | YAGPDB | D: 1 month | |
+| 18 What a schedule sends (saved message or own copy) | Embed Generator | V: saved message (V) | |
+| 18 What a schedule sends (saved message or own copy) | Discohook | V: saved backup (V) | |
+| 18 What a schedule sends (saved message or own copy) | WebhookStudio | D: own copy, composed at scheduling (D) | |
+| 18 What a schedule sends (saved message or own copy) | Discord Webhook Manager | v: own copy (v) | |
+| 18 What a schedule sends (saved message or own copy) | MsgPlanner | D: own copy or a template (D) | |
+| 18 What a schedule sends (saved message or own copy) | Dyno | D: own copy (D) | |
+| 18 What a schedule sends (saved message or own copy) | MEE6 | D: own copy (D) | |
+| 18 What a schedule sends (saved message or own copy) | Nekotina | D: own copy (D) | |
+| 18 What a schedule sends (saved message or own copy) | YAGPDB | D: a command's output (D) | |
+| 19 Embeds | Embed Generator | V: (mark only) | |
+| 19 Embeds | Discohook | V: (mark only) | |
+| 19 Embeds | WebhookStudio | D: (mark only) | |
+| 19 Embeds | Discord Webhook Manager | v: (mark only) | |
+| 19 Embeds | MsgPlanner | D: up to 10 (paid) | |
+| 19 Embeds | Schedule Pro | D: 1 free, 10 paid | |
+| 19 Embeds | Dyno | D: (mark only) | |
+| 19 Embeds | MEE6 | D: (mark only) | |
+| 19 Embeds | Nekotina | D: (mark only) | |
+| 20 Working buttons and menus | Embed Generator | V: (mark only) | |
+| 20 Working buttons and menus | Nekotina | D: (mark only) | |
+| 21 Files or images attached | Discord Webhook Manager | v: (mark only) | |
+| 21 Files or images attached | MsgPlanner | D: up to 10 images | |
+| 21 Files or images attached | Schedule Pro | D: 1 free, 10 paid | |
+| 22 Who sends | Embed Generator | V: a webhook the bot manages in the channel | |
+| 22 Who sends | Discohook | V: the user's stored webhook URL | |
+| 22 Who sends | WebhookStudio | D: a saved webhook | |
+| 22 Who sends | Discord Webhook Manager | v: a saved webhook URL | |
+| 22 Who sends | MsgPlanner | D: the bot | |
+| 22 Who sends | Schedule Pro | D: the bot | |
+| 22 Who sends | Dyno | D: webhooks, through the bot | |
+| 22 Who sends | MEE6 | D: the bot | |
+| 22 Who sends | Nekotina | D: the bot | |
+| 22 Who sends | YAGPDB | D: the bot | |
+| 22 Who sends | Carl-bot | none: the bot, by its nature (not stated) | |
+| 22 Who sends | Reminder Bot | none: the bot, by its nature (not stated) | |
+| 22 Who sends | Message Scheduler | none: the bot, by its nature (not stated) | |
+| 23 Custom name and avatar on the post | Embed Generator | V: a custom bot (paid) | |
+| 23 Custom name and avatar on the post | Discohook | V: the webhook's or the message's own | |
+| 23 Custom name and avatar on the post | MsgPlanner | D: (paid) | |
+| 23 Custom name and avatar on the post | Schedule Pro | D: avatar (paid) | |
+| 24 New forum post or thread each run | Embed Generator | V: thread_name | |
+| 24 New forum post or thread each run | MsgPlanner | D: (mark only) | |
+| 24 New forum post or thread each run | Schedule Pro | D: opens a discussion thread under the post | |
+| 25 Several channels or messages in one schedule | Discohook | V: every message to every target | |
+| 25 Several channels or messages in one schedule | Nekotina | D: up to 10 channels | |
+| 26 Edit one existing message each run | Embed Generator | V: (mark only) | |
+| 27 Delete after a delay / keep latest only | MsgPlanner | D: (mark only) | |
+| 28 Variables filled in at send time | Embed Generator | V: (mark only) | |
+| 28 Variables filled in at send time | MsgPlanner | D: a timestamp of the next delivery | |
+| 28 Variables filled in at send time | MEE6 | D: (mark only) | |
+| 28 Variables filled in at send time | YAGPDB | d: (mark only) | |
+| 29 Mentions and pings | Embed Generator | V: the message's own settings | |
+| 29 Mentions and pings | MsgPlanner | D: (mark only) | |
+| 29 Mentions and pings | Dyno | D: by id | |
+| 29 Mentions and pings | Carl-bot | d: a role each run | |
+| 30 Publish to announcement-channel followers | Embed Generator | V: (mark only) | |
+| 30 Publish to announcement-channel followers | MsgPlanner | D: (mark only) | |
+| 30 Publish to announcement-channel followers | Schedule Pro | D: (mark only) | |
+| 31 Rotate through a list of messages | MsgPlanner | D: (paid) | |
+| 32 List with each schedule's status | Embed Generator | V: (mark only) | |
+| 32 List with each schedule's status | Discohook | D: (mark only) | |
+| 32 List with each schedule's status | WebhookStudio | D: (mark only) | |
+| 32 List with each schedule's status | Discord Webhook Manager | v: (mark only) | |
+| 32 List with each schedule's status | MsgPlanner | D: (mark only) | |
+| 32 List with each schedule's status | Schedule Pro | D: (mark only) | |
+| 32 List with each schedule's status | Dyno | D: (mark only) | |
+| 32 List with each schedule's status | Nekotina | D: (mark only) | |
+| 32 List with each schedule's status | Carl-bot | D: (mark only) | |
+| 32 List with each schedule's status | Reminder Bot | d: (mark only) | |
+| 32 List with each schedule's status | Message Scheduler | D: (mark only) | |
+| 33 Calendar of upcoming sends | Embed Generator | V: (mark only) | |
+| 33 Calendar of upcoming sends | WebhookStudio | D: drag to another day (d) | |
+| 34 Next sends shown before saving | Embed Generator | V: (mark only) | |
+| 34 Next sends shown before saving | Discohook | V: the rule in words and the next run | |
+| 34 Next sends shown before saving | WebhookStudio | d: (mark only) | |
+| 34 Next sends shown before saving | MsgPlanner | D: (mark only) | |
+| 35 Send a test or send now | Embed Generator | V: (mark only) | |
+| 35 Send a test or send now | MsgPlanner | D: (mark only) | |
+| 35 Send a test or send now | YAGPDB | D: "Run now" | |
+| 36 History of what was sent | Embed Generator | V: the last result, plus a server audit log entry | |
+| 36 History of what was sent | Discohook | V: the last run only | |
+| 36 History of what was sent | WebhookStudio | D: the last 5 free, 200 paid | |
+| 36 History of what was sent | Schedule Pro | d: (mark only) | |
+| 37 Export or import of schedules | Discohook | v: (mark only) | |
+| 37 Export or import of schedules | WebhookStudio | D: an account export | |
+| 37 Export or import of schedules | MsgPlanner | D: import paid | |
+| 38 Move every schedule by a fixed amount | Schedule Pro | D: /shift (paid) | |
+| 38 Move every schedule by a fixed amount | Reminder Bot | D: /offset | |
+| 39 Who may manage | Embed Generator | V: per-server capability; blog: Manage Webhooks (D) | |
+| 39 Who may manage | Discohook | D: the account that owns the backup | |
+| 39 Who may manage | WebhookStudio | D: the account; a team plan shows who made each | |
+| 39 Who may manage | Discord Webhook Manager | v: the account | |
+| 39 Who may manage | MsgPlanner | D: moderators by role | |
+| 39 Who may manage | Schedule Pro | D: a role granted in /config | |
+| 39 Who may manage | Carl-bot | D: Manage Server | |
+| 40 Message checked when schedule is saved | Embed Generator | V: (mark only) | |
+| 41 Reason shown on the schedule | Embed Generator | V: (mark only) | |
+| 41 Reason shown on the schedule | Discohook | V: (mark only) | |
+| 41 Reason shown on the schedule | WebhookStudio | D: sent or failed | |
+| 41 Reason shown on the schedule | Discord Webhook Manager | v: (mark only) | |
+| 41 Reason shown on the schedule | Schedule Pro | D: a warning on a channel it cannot post to | |
+| 42 Retry | Embed Generator | V: each 10 s tick for 30 minutes, on transient errors only | |
+| 42 Retry | WebhookStudio | D: "auto-retry" | |
+| 42 Retry | Discord Webhook Manager | v: 3 tries | |
+| 43 Stops for good when it can no longer succeed | Embed Generator | V: (mark only) | |
+| 43 Stops for good when it can no longer succeed | Discord Webhook Manager | v: failed after 3 tries | |
+| 43 Stops for good when it can no longer succeed | Schedule Pro | d: pauses if it cannot post | |
+| 44 Someone is told | Discord Webhook Manager | v: a notification class exists; where it is sent was not found | |
+| 44 Someone is told | Schedule Pro | D: a notify target is messaged on send | |
+| 45 Sends only if people have talked since the last | MEE6 | D: (mark only) | |
+| 46 Schedules allowed, free | Embed Generator | V: V and D: 5 per server, 1 of them repeating | |
+| 46 Schedules allowed, free | WebhookStudio | D: 1 at a time, one-off only | |
+| 46 Schedules allowed, free | Discord Webhook Builder | D: a "0/25" counter, unexplained | |
+| 46 Schedules allowed, free | MsgPlanner | D: 3 per server | |
+| 46 Schedules allowed, free | Schedule Pro | d: 1 | |
+| 46 Schedules allowed, free | Dyno | D: 1 | |
+| 46 Schedules allowed, free | MEE6 | D: 1 | |
+| 46 Schedules allowed, free | Nekotina | D: 3 | |
+| 47 Schedules allowed, paid, and the price | Embed Generator | D: 25 at $4.99 a month, 100 at $9.99 | |
+| 47 Schedules allowed, paid, and the price | WebhookStudio | D: unlimited at $2.99 a month | |
+| 47 Schedules allowed, paid, and the price | MsgPlanner | D: 120 at $2.99 a month per server | |
+| 47 Schedules allowed, paid, and the price | Schedule Pro | d: 120 at $2.99 a month | |
+| 47 Schedules allowed, paid, and the price | MEE6 | D: 100 | |
+| 47 Schedules allowed, paid, and the price | Nekotina | D: 100 | |
+| 47 Schedules allowed, paid, and the price | Reminder Bot | d: $2 a month | |
