@@ -150,6 +150,13 @@ At 10:48Z the file had no working-tree change, and its last commit was ad04a27d.
 `architecture/website.md`, or finding the file changed under it, asks the coordinator first, through this thread. This lifts the
 brief's second negated duty for those four edits only. Relayed to architect-scheduling by pointer to this block.
 
+## 2026-12-01T10:49:41Z — ARCHITECTURE RECORD EDITED (19b2ef639f)
+
+architect-scheduling committed three of the four edits to system-architecture.md: a changelog row, two Problem Areas rows, and
+D-007 "Scheduled sends" (owner-selected, not built, G1 open). Read by this thread: `git show --numstat`, 30 added, 0 removed, that
+file only. It left the diagram unedited, by its own judgement: drawing an unbuilt executor would declare what is not, and removing
+the stale cron box belongs with Components and Runtime Flow 6, under handoff limb (4). No further go was asked.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
