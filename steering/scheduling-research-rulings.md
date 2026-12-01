@@ -141,6 +141,15 @@ Both rest on the research's census row 22 (D and v) and on the 10:33Z helper's r
 Carried open: G1, the Vercel plan, is a precondition of E1. The plan reads it before relying on the 1-minute repeat. Recipients:
 architect-scheduling (owning stage), by pointer to this block.
 
+## 2026-12-01T10:48:20Z — COORDINATOR GO (statbot coordinator-rulings.md block 2026-12-01T10:48:04Z, 8f1095dc2d)
+
+architect-scheduling may edit `architecture/system-architecture.md` on base 4a202766aa. The go covers the four edits listed in its
+findings' § Proposed Record Edits (7cc67fe3): the changelog row; the Problem Areas entry; the Decisions entry for the 10:47:38Z
+selections, with G1 carried open as E1's precondition; the diagram update. Text only. It reads the diff and commits by pathspec.
+At 10:48Z the file had no working-tree change, and its last commit was ad04a27d. Any other edit to it, any edit to
+`architecture/website.md`, or finding the file changed under it, asks the coordinator first, through this thread. This lifts the
+brief's second negated duty for those four edits only. Relayed to architect-scheduling by pointer to this block.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
