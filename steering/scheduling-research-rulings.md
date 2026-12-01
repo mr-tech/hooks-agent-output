@@ -200,6 +200,24 @@ for F9b's 15 columns are added next.
 - Jobs: CronList, none. Crontab lines: none (`crontab -l | grep -c`, 0). OWNER-QUEUE.md section: none. Docket: docket-hooks-new2.md.
   Fixer chains closed: none, so no retrospective. Containers, images, captures: none.
 
+## 2026-12-01T11:15:29Z — RETIRE, close-out (last block of steering-hooks-new2)
+
+- Effort: scheduling for Hooks.gg, pre-chain. It rests on his open decision (open the chain / not yet / don't build). The decision
+  and the requirement ledger (322 rows, all uncarried) are taken by steering-coordinator (statbot coordinator-rulings.md block
+  2026-12-01T11:14:32Z, daa0715abf). Carriers: hooks record `OWNER-QUEUE.md` "Scheduling for Hooks.gg"; `TODO.md` "Scheduling for
+  Hooks.gg — start a steering thread when he says open the chain" (both 9adbb8dc78).
+- Documents still Active, on their own criteria: `research/scheduling-groundwork-2026-12-01.md` (checkpoint 413085fa) and
+  `architecture/scheduling-sender-architecture-findings.md` (checkpoint ca12923c).
+- Sessions stopped at 11:15Z after their /checkpoint commits: researcher-scheduling (pid 336840) and architect-scheduling (pid 967719).
+- No retrospective: no fixer chain closed, and no planned chain exists.
+- Box: no container, image or capture of this effort. `docker volume prune -f` reclaimed 0B. Scratch sweep (steering-closure.md
+  tests: no live sessionId or name, no file within 24 h, no process, no citation in the three records' open documents, dockets or
+  agents INBOX/TODO): 11 directories under `/tmp/claude-1000/-usr-local-bin-statbot/` removed by literal path. `ls -d` fails for
+  each after. `du -s /tmp/claude-1000` went from 4364708 to 4341964 kB (22,744 kB). 253 directories were kept.
+- Jobs: none (CronList). Crontab: none. Docket deleted, and its dockets.md line removed. Selection ledger: only today's day file,
+  which is not committable.
+- Close-out commit: the commit carrying this block.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
