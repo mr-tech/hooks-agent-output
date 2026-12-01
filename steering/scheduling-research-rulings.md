@@ -31,3 +31,13 @@ absolute path under agent-output and `-l`, which shows the control its true targ
 Thread error: this file and the brief were first written through the shell (a heredoc and `cp`; commit ce3ff71920), against the
 lifecycle rule that record documents are written with Edit or Write. That write passed unchecked. A later shell write to the docket
 was refused by record-write-gate-hook and re-done with Write/Edit (the gate's remedy). This block is written with Edit.
+
+## 2026-12-01T10:13:50Z — OWNER REQUIREMENT (his words, typed in steering-hooks-new2's pane; worded over a class)
+
+> Requirement for the eventual planner, we must support **everything** **all** competitors do, as it applies to scheduling.
+
+It is worded over two classes: every competitor, and every scheduling capability each one has. It is carried as a requirement ledger
+(GLOSSARY): one row per capability × competitor, each row carried by a named milestone or chain, or declined on his word. It is never
+a list. The researcher's census is the ledger's first input. Any narrowing — of the competitor set, of what counts as "applies to
+scheduling", or a row judged not needed — goes back to him as a selection before a chain opens on it (steering.md, Planner). Holder
+of the ledger: asked of steering-coordinator (steering.md, Coordinating). Relayed to researcher-scheduling by pointer to this block.
