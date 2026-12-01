@@ -93,6 +93,17 @@ its app; Dyno's and Carl-bot's scheduling pages were not reachable. The option t
 Acts that follow: researcher pass over the 13 plus sorting the 17 (ledger columns); architect session for the sender, executor and
 credential design (the researcher's spawn cue); ledger rows for the 14 columns. All three need the coordinator's go first.
 
+## 2026-12-01T10:38:34Z — COORDINATOR GO (statbot coordinator-rulings.md block 2026-12-01T10:37:55Z, 2129dacefc)
+
+Go for researcher-scheduling's second pass (web reads; test-account walks on the agents' Discord test server, adding competitor
+bots and removing them afterwards; edits only its own research document; no act in website or project-utils). Go to spawn
+architect-scheduling (object-only git reads of hooks/website and hooks/project-utils at named refs; one new file in the hooks record).
+Any edit to architecture/system-architecture.md or website.md, any read of another hooks tree, and any heavy run asks first.
+Architect brief: `steering/hooks-new2-briefs/architect-scheduling.md`. It negates three duties: Session Start reconciliation,
+the master-document changelog update, and the NNN- prefix. Reason: the go, and no ID exists.
+Disclosure: one `sed -i` over this thread's scratch brief was refused by record-write-gate-hook. It parsed the variable assignment
+as a record path. Redone with Edit (the gate's remedy).
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
