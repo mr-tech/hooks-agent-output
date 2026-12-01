@@ -116,6 +116,31 @@ This thread's note: the table design is the architect's, but purging any product
 ask of him when a plan reaches it, after G2 is read. A general-purpose-sonnet helper is refuting A's and B's premises before the prompt.
 Proposed edits to system-architecture.md are listed in the doc and not made; they need a coordinator go before they land.
 
+## 2026-12-01T10:47:38Z — SELECTION (two questions, one prompt; answered by selection; labels his, wording this thread's)
+
+Put 10:46:42Z, answered 10:47Z. Hook record: hooks record `steering/selection-ledger/2026-12-01.md`, block "2026-12-01T10:47Z —
+steering-hooks-new2". Source: the architect findings' Owner Choice (7cc67fe3). Prompt gate on.
+**Sender** (Choice A). Options: *Agent: both senders, bot first (Recommended)*: in servers with the Hooks.gg bot, a webhook the bot
+looks up at send time, with no link stored; a later step adds scheduling from a pasted link, stored encrypted. Cost: one encrypted
+store; link schedules can't have working buttons, publishing or "only if people talked". *Agent: bot-found webhooks only*: no link
+ever stored; scheduling needs the bot; it narrows his requirement. *Agent: don't build scheduling yet*.
+**Chosen: both senders, bot first.** (Design S2, built S1 first.)
+**Trigger** (Choice B). Options: *Agent: Vercel's every-minute timer (Recommended)*: no new server; Vercel calls it legacy, and a
+move is a settings change for us; on the free plan it can't meet the 1-minute repeat, and the recommendation becomes our own
+process. *Agent: our own always-running process*: up to every 10 s, any plan; a second holder of the bot and DB secrets; a new
+deploy surface. *Agent: don't build scheduling yet*. **Chosen: Vercel's every-minute timer.** (Design E1.)
+Premises, read 10:45Z by a general-purpose-sonnet refutation helper. Holds: Hobby cron once a day, Pro once a minute; Cron "a legacy
+feature and will be migrated to Schedules"; Schedules beta, 10,000 per team on Pro (vercel.com docs). Hobby "always use[s] the
+Basic build machine". 13 Vercel build logs for hooks-gg-website in the record name "Enhanced Build Machine", e.g.
+`verification/fix-delete-dead-cron/devops/vercel-build-log-prod-0c14d5b.txt`. So the plan is paid: an inference, plan not read
+(G1). A pasted-link browser send needs no bot (sendWebhook.ts, useValidateWebhook.ts; read from code, not run). fetchWebhooks reads
+tokens through the bot, with a filter as stated. Discord's rules on interactive components from non-app webhooks, crosspost
+MANAGE_MESSAGES, and username/avatar on execute only (discord docs). Discohook schedules from a saved link with no bot (source).
+WebhookStudio and Discord Webhook Manager were not re-checked this turn: the helper tried the wrong domain, and GitHub was blocked.
+Both rest on the research's census row 22 (D and v) and on the 10:33Z helper's read of webhookstudios.com.
+Carried open: G1, the Vercel plan, is a precondition of E1. The plan reads it before relying on the 1-minute repeat. Recipients:
+architect-scheduling (owning stage), by pointer to this block.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
