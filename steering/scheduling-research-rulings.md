@@ -173,6 +173,20 @@ and was refused again, then decoded to stdout. Its Write of a report file was re
 human check on Carl-bot's Authorize, alerted at 10:50:53Z, is waiting on the owner. The researcher waits up to 30 min, else
 records the walk as not done.
 
+## 2026-12-01T10:58:49Z — OWNER ANSWER (his words, typed in steering-hooks-new2's pane) — Q5, put as plain text
+
+The selection prompt was refused by prompt-gate-hook: prompts were off from 10:50:01Z, set by steering-coordinator. The question
+went in plain message form at about 10:53Z. Options: *Agent: count it (Recommended)*, adding "send after N user messages" (census
+row 49) as a ledger row, the same family as his counted activity item, needing the bot to count messages. *Agent: leave it out*.
+His reply, verbatim:
+
+> count it
+
+Read as the selection *Agent: count it*. Premises read at 10:55Z by a sonnet helper: Sapphire's guide lists six schedule types,
+the sixth "Sends the message after a specific number of user messages"; its first line says "it is currently disabled. A fix is
+being worked on." (docs.sapph.xyz/guides/schedule-message.md). Row 49 is counted. Its one cell is Sapphire (F9b, D). Ledger rows
+for F9b's 15 columns are added next.
+
 ---
 
 # Requirement ledger — scheduling parity with all competitors (requirement block 2026-12-01T10:13:50Z)
