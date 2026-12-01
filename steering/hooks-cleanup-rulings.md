@@ -565,3 +565,9 @@ only. They come from `retrospectives/fixes-2026-11-30-steering-hooks-cleanup-ret
 `statbot:steering/coordinator-rulings.md` 2026-11-30T23:41:14Z (`1d91fde96c`), read this turn. The coordinator reads it as follows.
 steering.md's Usage gates 98% `weekly_all` close does not fire for any chain until the weekly reset, read as 2026-12-05T17:00Z. The 90%
 session-limit hold stands. No chain of this thread is in flight.
+
+## 2026-12-01T01:27:06Z — the 98% lift has ended: the weekly limit reset
+
+`steering-coordinator` relayed his words verbatim: "reset occurred". Its block is `statbot:steering/coordinator-rulings.md`
+2026-12-01T01:26:44Z (`31f4580cfb`). This thread read `plan-usage.py --json` at 01:27Z: source live, `weekly_all` 0.0%. His lift of block
+2026-11-30T23:41:36Z ran "until it resets", so it has ended. The 98% weekly close of steering.md's Usage gates is in force again.

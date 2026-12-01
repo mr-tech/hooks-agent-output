@@ -2,13 +2,9 @@
 
 Rewritten whole at every touch; declarative; each entry points into `steering/hooks-cleanup-rulings.md` by block heading time.
 
-As of: 2026-11-30T23:41Z (rulings file through block 2026-11-30T23:41:36Z)
+As of: 2026-12-01T01:27Z (rulings file through block 2026-12-01T01:27:06Z; the 98% lift ended at the reset)
 
 ## In force
-
-- The 98% `weekly_all` close of steering.md's Usage gates is lifted until the weekly reset (read as 2026-12-05T17:00Z). The 90%
-  session-limit hold stands. His words, relayed by the coordinator: "lift the 98% gate until it resets."
-  (`statbot:steering/coordinator-rulings.md` block 2026-11-30T23:41:14Z; this file's block 2026-11-30T23:41:36Z)
 
 - Work that cuts future work time (PI008) goes first wherever it competes for a shared resource: the parallelizer, the 12 local CPUs,
   a shared tree, steering attention. PI008's asks of the hooks record come first. Other chains keep moving on what it leaves. His
