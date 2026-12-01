@@ -4,10 +4,10 @@ Origin: scheduling-groundwork-2026-12-01
 UUID: d8964468
 Status: Active
 Status-Detail: >-
-  Pre-planning design delivered: sender, executor, credential and table as one design, with
-  alternatives. Verdict APPROVED_WITH_CHANGES for the scheduling effort, conditional on the owner's
-  selection on the sender and the executor (Owner Choice). Stays Active until he selects and a planner
-  cites this document; closes no later than that chain's devops Stage 1.
+  Owner selected 2026-12-01T10:47Z: sender S2 built S1 first, trigger E1. Verdict
+  APPROVED_WITH_CHANGES on that design. G1 (Vercel plan tier) open as E1's precondition. No chain
+  open; a plan opens only on his word. Stays Active until a planner cites this document; closes no
+  later than that chain's devops Stage 1.
 ---
 
 # Architecture findings — scheduling: who sends, what fires it, what is stored
@@ -17,6 +17,7 @@ Status-Detail: >-
 | When (UTC) | Who | Handoff context | Outcome |
 |---|---|---|---|
 | 2026-12-01T10:42 | architect-scheduling | Brief `steering/hooks-new2-briefs/architect-scheduling.md` from steering-hooks-new2; owner selection block 2026-12-01T10:37:21Z ("Agent: architect designs it, you decide"); input `research/scheduling-groundwork-2026-12-01.md` at d70ae2e6 | Document created; verdict APPROVED_WITH_CHANGES; two owner choices drafted |
+| 2026-12-01T10:48 | architect-scheduling | steering-hooks-new2 relayed the owner's selection, rulings block 2026-12-01T10:47:38Z (commit 4a202766aa) | Owner Choice and Verdict updated to his selection: S2 built S1 first; E1. G1 carried as E1's precondition; two of three saved-link competitors noted as not re-checked |
 
 ## Scope and reads
 
@@ -273,7 +274,7 @@ settles it. If it holds, S1 sends carry the header.
 
 | # | Unknown | What would close it | Who |
 |---|---|---|---|
-| G1 | Vercel plan tier (E1 needs Pro or Enterprise) | A read-only `vercel` read under the team, or the owner's word | a stage with the Vercel read |
+| G1 | Vercel plan tier — **precondition of E1, which he selected**; inferred paid from build logs, not read | A read-only `vercel` read under the team, or the owner's word, before the plan relies on the 1-minute repeat; a Hobby result reopens the trigger choice | a stage with the Vercel read |
 | G2 | Rows in production `ScheduledMessages` | A read-only count | a stage with the database read |
 | G3 | The bot's granted permissions across its guilds | A read of the invite URL's permission integer and a sample of guild member permissions | analyst |
 | G4 | AF-9 | A probe on the test server | analyst |
@@ -281,10 +282,27 @@ settles it. If it holds, S1 sends carry the header.
 
 ## Verdict
 
-**APPROVED_WITH_CHANGES** for a scheduling effort, on the design above, with AF-1 to AF-7 as
-required changes, conditional on the owner's selection below. Nothing is decided on his behalf.
+**APPROVED_WITH_CHANGES** for a scheduling effort on the design the owner selected (2026-12-01T10:47Z):
+sender **S2, built S1 first** (bot-resolved webhook core; encrypted pasted-link limb as its own later
+milestone) and trigger **E1** (Vercel Cron every minute, one trigger-agnostic route), with AF-1 to AF-7
+as required changes. E1 holds only on a paid Vercel plan: **G1 is a precondition** the plan reads
+before it relies on the 1-minute repeat; a Hobby read reopens the trigger choice (E4). No chain is
+open, and a plan opens only on his word.
 
-## Owner Choice (to be put by steering; plain words, options as drafted)
+## Owner Choice — selected 2026-12-01T10:47Z
+
+Recorded in `steering/scheduling-research-rulings.md`, block 2026-12-01T10:47:38Z (commit 4a202766aa),
+labels his, wording steering's: **Sender: "both senders, bot first"** (Recommended) → S2, S1 first.
+**Trigger: "Vercel's every-minute timer"** (Recommended) → E1. The drafts as put are kept below.
+
+**Premise read with his selection** (steering's refutation helper, 10:45Z, per that block): Discohook's
+saved-link, no-bot scheduling held (its source). **WebhookStudio and Discord Webhook Manager were not
+re-checked** at the mechanism that turn; their "saved link, no bot" rests on the research's census row
+22 (D and v) and a 10:33Z helper read. The S2 link limb's competitor basis is therefore one verified
+and two documented-only; the planner's analyst re-reads both before the link-limb milestone is
+scoped (research G5).
+
+### The drafts as put
 
 Context for him: he asked the architect to design who sends scheduled posts, what fires them and how
 the webhook address is kept, and to bring the choice back before any plan.
